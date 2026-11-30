@@ -406,8 +406,8 @@
       {
         "git_mode": "100644",
         "path": "CHANGELOG.md",
-        "sha256": "9b4064277a9af0b17b2e75835ddbfe838c4243b58a62fd7a1b95d6fdbc98e63c",
-        "size_bytes": 358447
+        "sha256": "75ff949b3d1cf81e3813ec2edd3b5ba3c6e25c8d418e49e1ad1ecb924f812310",
+        "size_bytes": 358895
       },
       {
         "git_mode": "100644",
@@ -592,8 +592,8 @@
       {
         "git_mode": "100644",
         "path": "README.md",
-        "sha256": "a1dc6dfb8fa03774cd7be778fd26ec72521f04027810b2567efdbde7e709e014",
-        "size_bytes": 111995
+        "sha256": "12ef9911f3eb5972849e796938833bb0e8756681f5c960a1e4985c3d17ba94bc",
+        "size_bytes": 112410
       },
       {
         "git_mode": "100644",
@@ -19030,8 +19030,8 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/mathematical-results-guide-current/edition.json",
-        "sha256": "d5253aab368ec9d79422b5eab8b22cb2ecf59f930ed145f1ccd715b8d4a75b0f",
-        "size_bytes": 137952
+        "sha256": "bee552fda83211cb90d67e95958ddea9cc4264c0dedd20fd555619ea3e9ee8ca",
+        "size_bytes": 138085
       },
       {
         "git_mode": "100644",
@@ -39976,8 +39976,8 @@
       {
         "git_mode": "100644",
         "path": "crates/pid-python/README.md",
-        "sha256": "f119680abc6f6db9f0727dd9a2385e1995083a0f2101c04a5f3d2288276dc1da",
-        "size_bytes": 19557
+        "sha256": "2c9f9264a2f2d33bdb03d481430358e10d528530ebd2dc9c2ce41701a11cf4ba",
+        "size_bytes": 20119
       },
       {
         "git_mode": "100644",
@@ -40018,8 +40018,8 @@
       {
         "git_mode": "100644",
         "path": "crates/pid-python/tests/test_experimental_migration.py",
-        "sha256": "c2c6c422d33a2e10ee38a6d37d081b146a31af079a3062720d552f8a26e95f12",
-        "size_bytes": 33614
+        "sha256": "d2367019ae27901c71657a5d0240ad7cb676bcae698609d62cfc109b9f49ca7e",
+        "size_bytes": 34695
       },
       {
         "git_mode": "100644",
@@ -41572,7 +41572,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-lean-toolchain-freeze.py",
-        "sha256": "668ad51c49443bf184afe36818d97993330f420142385036b244c6d4bfb86019",
+        "sha256": "493287160523fc792bdab068219d27917fa799b27b8106a4117ed5ad3c5a7c8f",
         "size_bytes": 140337
       },
       {
@@ -42578,7 +42578,7 @@
         "size_bytes": 8040
       }
     ],
-    "entries_sha256": "eae6a1fdacd8ac136c73a16e87a49a19a94d2334366e63278389b0539e4c1793",
+    "entries_sha256": "8d60acabafdeac3f10100d02df316c552d7c85d25adfe8b504d7f2b4e7716f19",
     "entry_count": 7072
   },
   "subprojections": [
@@ -42591,7 +42591,7 @@
       ]
     },
     {
-      "entries_sha256": "5b028f2da61bab5a72f24030ef29c7cf385fb4c8d3bc165ca1e76e985936f069",
+      "entries_sha256": "8703bc964b7fb94ffef8e0476657cc372f1752bb3b43f2296f3e335fa7b5d51c",
       "entry_count": 2534,
       "name": "formal_sources_and_receipts",
       "selectors": [
@@ -42607,7 +42607,7 @@
       ]
     },
     {
-      "entries_sha256": "d0a6de9c9324cb3d5b7a498c99f520a9c5b2c79eaf0b2089a13ac3741aa846b7",
+      "entries_sha256": "e737d5d5ffe33a9a6cb0b6e1cddb0261112c1d91baac5b5dfd14632b022413e0",
       "entry_count": 3,
       "name": "release_documents",
       "selectors": [

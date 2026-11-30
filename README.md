@@ -1095,10 +1095,15 @@ pytest crates/pid-python/tests -q
 `compute_categorical_sxpid2/3` and `compute_categorical_sxpid` accept two-dimensional `int64`
 arrays and dense-encode complete signed-label rows without treating their magnitude as meaningful.
 `EqualWidthQuantizer.fit(...)` and `compute_fitted_quantized_sxpid2(...)` preserve fitted edges and
-occupancy in typed result objects. Inputs are copied/validated before long-running work releases the
-GIL. A default wheel built locally from this source contains no continuous-PID, hyperbolic,
+occupancy in typed result objects. These stable functions accept read-only arrays and views that
+skip memory locations. They copy values in logical row and column order before a long calculation
+releases Python’s global interpreter lock. A default wheel built locally from this source contains no continuous-PID, hyperbolic,
 heuristic, hierarchy, or same-sample PLS entry points; pre-1.0 compatibility functions exist only
 in an explicitly experimental source build under `pid_core_rs.experimental.migration`.
+
+In that migration namespace, both `compute_mi` and `compute_mi_report` require C-contiguous
+`float64` inputs. A C-contiguous matrix stores each row in consecutive memory locations, followed
+by the next row. Use `numpy.ascontiguousarray(x)` to convert a sliced or transposed view.
 
 That migration namespace also contains same-sample quantization adapters with a deliberately weaker
 contract. `compute_discrete_pid2/3` apply Williams–Beer `I_min`, whereas

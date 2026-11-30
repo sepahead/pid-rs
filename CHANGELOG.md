@@ -7,6 +7,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+The stable Python interface reads NumPy matrices in logical row and column order. The two experimental KSG mutual information calls require C-contiguous inputs. Both Python guides now describe the distinction and show how to convert a view. The migration tests cover a matrix stored by columns, recovery of the original estimate after conversion, and a neighbor rank equal to the number of samples. [Python interface](crates/pid-python/README.md)
+
 - Add a proof of the logarithm remainder bound from two successive partial sums. Keeping the first omitted term reduces the real interval width by a factor of 15 in the worked example for $\ln 2-2/3$. The report and its diagram distinguish this bound from the verifier's integer allowance. [Proof and exact endpoints](audit/research/signed-log-certificate-enclosure/EXPOSITION.md#how-much-can-one-more-term-save)
 
 - Update the recorded-office and finite categorical publication checks to read the corrected method catalog. Preserve their earlier source profiles and the two admitted PDF references.

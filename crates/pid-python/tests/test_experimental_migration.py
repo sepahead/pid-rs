@@ -971,3 +971,26 @@ def test_hyperbolic_mi_report_preserves_typed_geometry_and_warning():
     assert "hyperbolic_consistency_not_established" in {
         warning["code"] for warning in report["warnings"]
     }
+
+
+def test_chebyshev_mi_rejects_fortran_layout_and_preserves_values_after_copy():
+    rng = np.random.default_rng(7)
+    x = rng.standard_normal((300, 3))
+    y = np.ascontiguousarray(x[:, :1] + 0.1 * rng.standard_normal((300, 1)))
+    x_fortran = np.asfortranarray(x)
+    assert x_fortran.flags.f_contiguous and not x_fortran.flags.c_contiguous
+    api = migration()
+    support = "assume_regular_full_dimensional"
+    with pytest.raises(ValueError, match="C-contiguous"):
+        api.compute_mi(x_fortran, y, support_contract=support)
+    value = api.compute_mi(x, y, support_contract=support)
+    reconstructed = api.compute_mi(np.ascontiguousarray(x_fortran), y, support_contract=support)
+    assert np.isfinite(value) and reconstructed == value
+
+
+def test_chebyshev_mi_rejects_k_equal_to_sample_count():
+    rng = np.random.default_rng(19)
+    x = rng.standard_normal((12, 2))
+    y = rng.standard_normal((12, 1))
+    with pytest.raises(ValueError, match="invalid k=12 for n=12"):
+        migration().compute_mi(x, y, k=12, support_contract="assume_regular_full_dimensional")

@@ -35,7 +35,7 @@ build would not establish scientific validity.
 | Experimental continuous PID2/PID3 | Available only in an explicitly experimental source build; PID2 and the full lattice have paper-defined cores, pid-rs's incomplete PID3 result is a project-defined availability diagnostic, and the full lattice remains research-only here. |
 | Experimental heuristics / Lorentz KSG | Project-defined heuristic bindings and a paper-derived Lorentz-KSG research adaptation; no shared-exclusions-paper or manifold-consistency claim follows from importability. |
 | Added Gaussian-noise provenance | No Python binding exists. The project-defined experimental implementation is local Rust code with no defining method paper. |
-| Wrapper types and GIL/cancellation behavior | Python/Rust interface engineering, not a statistical method or a separate scientific contribution claim. |
+| Wrapper types, the Python global interpreter lock (GIL), and cancellation | Python/Rust interface engineering, not a statistical method or a separate scientific contribution claim. |
 | `software_identity()` | Stable binding of a project-defined Rust software contract; local code exists, no defining paper or scientific-novelty claim, and no binary attestation. |
 
 ## Install or build
@@ -60,6 +60,13 @@ attribute. The old scalar and research calls are not re-exported at module root.
 metric spellings remain accepted by the experimental report and geometry-diagnostic functions,
 which dispatch to the typed `experimental::hyperbolic` Rust APIs without changing stable Rust
 types.
+
+The stable `pid_core_rs.compute_mi_report` reads values in logical row and column order.
+It accepts read-only, transposed and strided views. A strided view can skip memory locations
+between successive values. The experimental `compute_mi` and `compute_mi_report` in
+`pid_core_rs.experimental.migration` require C-contiguous `float64` inputs. A C-contiguous
+matrix stores each row in consecutive memory locations, followed by the next row. Use
+`numpy.ascontiguousarray(x)` to convert a view to this layout.
 
 The deprecated migration module uses a fixed compatibility ceiling of 1 GiB for Rust-owned
 wrapper/core work and 10 billion coarse operations; it does not accept caller-configurable
@@ -297,7 +304,7 @@ Failures use subclasses of `PidRsError`:
 Each instance has a stable string `code` and a `fields: dict[str, str]` payload. No stable result
 uses an unexplained `NaN` sentinel.
 
-Long Rust computations release the GIL only after each NumPy argument has been validated and copied
+In the stable interface, long Rust computations release the GIL only after each NumPy argument has been validated and copied
 into Rust-owned row-major memory. This ownership boundary is essential: another Python thread may
 mutate the original array after the copy without racing Rust reads. It also means noncontiguous and
 read-only arrays are accepted by logical shape, then normalized safely. While an owned Rust worker
