@@ -1,6 +1,6 @@
 # Mathematical results guide for November 2026
 
-**Sepehr Mahmoudian · 28 November 2026**
+**Sepehr Mahmoudian · 30 November 2026**
 
 Which claims about information measures can the project check? Pages 2–5 compare neuron stimuli, robot failure labels, matched count tables and a target copied from measured force. Later sections cover counts, logarithms, nested sources and strict neighbour counts. The angular example gives two sharp thresholds and the fewest moments for the full range. LP2 and LP3 assign different class labels to the same 47 recorded cases. The [foundation guide](MATHEMATICAL_RESULTS_GUIDE.md) and its [28-page PDF](output/pdf/mathematical-results-guide.pdf) cover nine result families.
 
@@ -204,7 +204,7 @@ Suppose a producer submits an ordered pair of output-grid integers $a\leq b$. If
 
 For the count-table verifier, $d=N2^{24}$ for total count $N\geq1$. A separate argument about the counted data supplies $u-l\leq1385(1+80N)$ when the input has up to 1,024 occupied rows. Nine stock Lean declarations include the deduction from this integer bound to $u-l<d$ and $W\leq2$. The real logarithm identity, the input bound and the relation to the program each need their own evidence. [Exact statements and stock replay](audit/research/signed-log-certificate-enclosure/grid/README.md) · [Proof, worked inputs and scope](audit/research/signed-log-certificate-enclosure/EXPOSITION.md)
 
-A separate Linux run checked two existing real inequalities from Mathlib, the Lean mathematics library. For an argument from zero up to one, excluding one, they bound the logarithm using a finite sum of odd powers. The stock compiler and a fresh checker accepted both declarations. The signed-logarithm study gives a separate written argument for the sharper tail and its connection to the integer sum. [Exact statements, worked interval and all three runs](audit/formal/real-log-library-read/HOSTED-RESULTS.md)
+Mathlib, the Lean mathematics library, supplies two inequalities for the sum of odd powers at $0\leq x<1$. On Linux the stock compiler and a fresh checker accepted both declarations. The project derives a sharper bound from two successive sums. For $\ln 2-2/3$, one more term reduces the interval width from $1/324$ to $1/4860$ before rounding. [Exact statements, worked interval and all three runs](audit/formal/real-log-library-read/HOSTED-RESULTS.md)
 
 ---
 

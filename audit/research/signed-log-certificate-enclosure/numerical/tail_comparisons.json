@@ -1,0 +1,226 @@
+{
+  "first_two_terms_against_false_ceiling": [
+    "23/480",
+    "1/24"
+  ],
+  "fixed_rational_cases": 24,
+  "reference": "Independent all-power logarithm enclosure, split exact integral, shifted odd-power enclosure. Finite retrospective evaluation.",
+  "rows": [
+    {
+      "argument": "0",
+      "crosschecked_lower_floor_at_1e18": "0",
+      "crosschecked_upper_floor_at_1e18": "0",
+      "exact_three_enclosures_sha256": "ae9cdb812fd5bf6ed98aab2e0e83e24a641afb0dea950299f78f10477d9fd7ae",
+      "lower": "0",
+      "n": 0,
+      "upper": "0"
+    },
+    {
+      "argument": "0",
+      "crosschecked_lower_floor_at_1e18": "0",
+      "crosschecked_upper_floor_at_1e18": "0",
+      "exact_three_enclosures_sha256": "ae9cdb812fd5bf6ed98aab2e0e83e24a641afb0dea950299f78f10477d9fd7ae",
+      "lower": "0",
+      "n": 1,
+      "upper": "0"
+    },
+    {
+      "argument": "0",
+      "crosschecked_lower_floor_at_1e18": "0",
+      "crosschecked_upper_floor_at_1e18": "0",
+      "exact_three_enclosures_sha256": "ae9cdb812fd5bf6ed98aab2e0e83e24a641afb0dea950299f78f10477d9fd7ae",
+      "lower": "0",
+      "n": 3,
+      "upper": "0"
+    },
+    {
+      "argument": "0",
+      "crosschecked_lower_floor_at_1e18": "0",
+      "crosschecked_upper_floor_at_1e18": "0",
+      "exact_three_enclosures_sha256": "ae9cdb812fd5bf6ed98aab2e0e83e24a641afb0dea950299f78f10477d9fd7ae",
+      "lower": "0",
+      "n": 8,
+      "upper": "0"
+    },
+    {
+      "argument": "1/17",
+      "crosschecked_lower_floor_at_1e18": "58891517828191727",
+      "crosschecked_upper_floor_at_1e18": "58891517828191727",
+      "exact_three_enclosures_sha256": "183885c7d798daef760c1c7710eeb5ea7ae16efcff56e84137a64032b757b578",
+      "lower": "1/17",
+      "n": 0,
+      "upper": "17/288"
+    },
+    {
+      "argument": "1/17",
+      "crosschecked_lower_floor_at_1e18": "67988416427021",
+      "crosschecked_upper_floor_at_1e18": "67988416427021",
+      "exact_three_enclosures_sha256": "72d9105715fabd2c870d99f8a243eb6c6d85e27c61e43f6c377d65a8ed46c55e",
+      "lower": "1/14739",
+      "n": 1,
+      "upper": "1/14688"
+    },
+    {
+      "argument": "1/17",
+      "crosschecked_lower_floor_at_1e18": "349084089",
+      "crosschecked_upper_floor_at_1e18": "349084089",
+      "exact_three_enclosures_sha256": "21fe25f066ae0df49000c0f06b817177c46daf413b46d216529ce11a3451f346",
+      "lower": "1/2872370711",
+      "n": 3,
+      "upper": "1/2862431712"
+    },
+    {
+      "argument": "1/17",
+      "crosschecked_lower_floor_at_1e18": "0",
+      "crosschecked_upper_floor_at_1e18": "0",
+      "exact_three_enclosures_sha256": "053e5e87a88c10d9126a1ace80016840b84d642a6e0a0fc12fea67e77ae68b85",
+      "lower": "1/14063084452067724991009",
+      "n": 8,
+      "upper": "1/14014423260192058122528"
+    },
+    {
+      "argument": "1/3",
+      "crosschecked_lower_floor_at_1e18": "346573590279972654",
+      "crosschecked_upper_floor_at_1e18": "346573590279972654",
+      "exact_three_enclosures_sha256": "c45fdbb0b5fc906de7e7fcd454db88fc182dac3b0d136fd62197899b3d83dce9",
+      "lower": "1/3",
+      "n": 0,
+      "upper": "3/8"
+    },
+    {
+      "argument": "1/3",
+      "crosschecked_lower_floor_at_1e18": "13240256946639321",
+      "crosschecked_upper_floor_at_1e18": "13240256946639321",
+      "exact_three_enclosures_sha256": "b6e6ddb88431d80f050fe2fbfeb742a792ae16529395c2351be82748d48635b6",
+      "lower": "1/81",
+      "n": 1,
+      "upper": "1/72"
+    },
+    {
+      "argument": "1/3",
+      "crosschecked_lower_floor_at_1e18": "71532666803930",
+      "crosschecked_upper_floor_at_1e18": "71532666803930",
+      "exact_three_enclosures_sha256": "c4dafece476c860c4c79a83cdd5053f1bf62547aacd3001362be9a5e15d0778d",
+      "lower": "1/15309",
+      "n": 3,
+      "upper": "1/13608"
+    },
+    {
+      "argument": "1/3",
+      "crosschecked_lower_floor_at_1e18": "505851996",
+      "crosschecked_upper_floor_at_1e18": "505851996",
+      "exact_three_enclosures_sha256": "b18a50fc7a6686281d2d0ce76ef4694e722852ba17d9fb983965d95af290e7fb",
+      "lower": "1/2195382771",
+      "n": 8,
+      "upper": "1/1951451352"
+    },
+    {
+      "argument": "1/2",
+      "crosschecked_lower_floor_at_1e18": "549306144334054845",
+      "crosschecked_upper_floor_at_1e18": "549306144334054845",
+      "exact_three_enclosures_sha256": "4ddae6cab7374e387f5d792c718bba81235c595b62a83bade96d2943c88bdeda",
+      "lower": "1/2",
+      "n": 0,
+      "upper": "2/3"
+    },
+    {
+      "argument": "1/2",
+      "crosschecked_lower_floor_at_1e18": "49306144334054845",
+      "crosschecked_upper_floor_at_1e18": "49306144334054845",
+      "exact_three_enclosures_sha256": "c8f8d7cacc06b8b83712990c30c8bf15eb4712f2c5434002280c88f343a80194",
+      "lower": "1/24",
+      "n": 1,
+      "upper": "1/18"
+    },
+    {
+      "argument": "1/2",
+      "crosschecked_lower_floor_at_1e18": "1389477667388179",
+      "crosschecked_upper_floor_at_1e18": "1389477667388179",
+      "exact_three_enclosures_sha256": "e85688b005c083877554286dccb6a9f4cc17f8d64822e23f323ecaf6680ab926",
+      "lower": "1/896",
+      "n": 3,
+      "upper": "1/672"
+    },
+    {
+      "argument": "1/2",
+      "crosschecked_lower_floor_at_1e18": "578616135612",
+      "crosschecked_upper_floor_at_1e18": "578616135612",
+      "exact_three_enclosures_sha256": "b635629aeee7b88e32644029beba2e1df314e9c15c426b1ccb67fcef49eaa280",
+      "lower": "1/2228224",
+      "n": 8,
+      "upper": "1/1671168"
+    },
+    {
+      "argument": "3/4",
+      "crosschecked_lower_floor_at_1e18": "972955074527307086",
+      "crosschecked_upper_floor_at_1e18": "972955074527669170",
+      "exact_three_enclosures_sha256": "4846aa2743d10e7a9ffc71d095ccb33c36d651fec0ef0713332583745b86c9a5",
+      "lower": "3/4",
+      "n": 0,
+      "upper": "12/7"
+    },
+    {
+      "argument": "3/4",
+      "crosschecked_lower_floor_at_1e18": "222955074527307086",
+      "crosschecked_upper_floor_at_1e18": "222955074527669170",
+      "exact_three_enclosures_sha256": "5eb1e8c50df0164979cf06a81fd6f508aa8a7b692c1b871d3a095b17996b0547",
+      "lower": "9/64",
+      "n": 1,
+      "upper": "9/28"
+    },
+    {
+      "argument": "3/4",
+      "crosschecked_lower_floor_at_1e18": "34869137027307086",
+      "crosschecked_upper_floor_at_1e18": "34869137027669170",
+      "exact_three_enclosures_sha256": "0c5a06f8fd3ec7ba3cd66903cfc98af85e11a887f8f1297670d537e96e344bfd",
+      "lower": "2187/114688",
+      "n": 3,
+      "upper": "2187/50176"
+    },
+    {
+      "argument": "3/4",
+      "crosschecked_lower_floor_at_1e18": "899330363957473",
+      "crosschecked_upper_floor_at_1e18": "899330364319557",
+      "exact_three_enclosures_sha256": "ba0dd1d3c8730f17e82cacbc46682a6c056faf82df1a9fbedec96502b8d75c35",
+      "lower": "129140163/292057776128",
+      "n": 8,
+      "upper": "129140163/127775277056"
+    },
+    {
+      "argument": "15/16",
+      "crosschecked_lower_floor_at_1e18": "1716571396960732727",
+      "crosschecked_upper_floor_at_1e18": "1717062073309222992",
+      "exact_three_enclosures_sha256": "77eb67717a33f5ebb596a007d51a23218e9fd8806ef7bc4a6be570d6948fdf4f",
+      "lower": "15/16",
+      "n": 0,
+      "upper": "240/31"
+    },
+    {
+      "argument": "15/16",
+      "crosschecked_lower_floor_at_1e18": "779071396960732727",
+      "crosschecked_upper_floor_at_1e18": "779562073309222992",
+      "exact_three_enclosures_sha256": "f25246d1867906637ab08732e52940eeae7434bb095a404c726275f3063fa76f",
+      "lower": "1125/4096",
+      "n": 1,
+      "upper": "1125/496"
+    },
+    {
+      "argument": "15/16",
+      "crosschecked_lower_floor_at_1e18": "359573907031533508",
+      "crosschecked_upper_floor_at_1e18": "360064583380023774",
+      "exact_three_enclosures_sha256": "aa342d17d0a7d3fc983d9a3c17b0482088f7f92ef4643c09a4020695f98bf0ac",
+      "lower": "170859375/1879048192",
+      "n": 3,
+      "upper": "170859375/227540992"
+    },
+    {
+      "argument": "15/16",
+      "crosschecked_lower_floor_at_1e18": "103226082625739882",
+      "crosschecked_upper_floor_at_1e18": "103716758974230147",
+      "exact_three_enclosures_sha256": "fd95e2cdb78e4941f76fd0d2e5d34260d763984b1a71fd5944996de9159ccf6f",
+      "lower": "98526125335693359375/5017514388048998039552",
+      "n": 8,
+      "upper": "98526125335693359375/607589632927808356352"
+    }
+  ]
+}

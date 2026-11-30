@@ -1,4 +1,8 @@
-# Session handoff — updated 28 November 2026
+# Session handoff — updated 30 November 2026
+
+## A real bound from two successive partial sums
+
+A finite difference gives another proof of the logarithm remainder bound. The new example shows why one extra term narrows the exact rational interval for the same logarithm error. The two existing library theorems and the four unsuccessful sharper formal submissions retain their original results. [Written proofs](audit/formal/real-log-odd-tail/ROUTES.md) · [Exact intervals and figure](audit/research/signed-log-certificate-enclosure/EXPOSITION.md#how-much-can-one-more-term-save)
 
 ## Real logarithm checks and their original outcomes, 28 November 2026
 

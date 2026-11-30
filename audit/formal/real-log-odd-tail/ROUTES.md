@@ -80,6 +80,17 @@ $$
 
 Both differences vanish at zero. The four formal submissions have their original outcomes. [Original proof attempts](HOSTED-RESULTS.md) · [Two checked Mathlib inequalities](../real-log-library-read/HOSTED-RESULTS.md)
 
+## A proof by taking one more term
+
+Let $m=2n+1$, $t_n=x^m/m$ and $D_n=U_n(x)-H_n(x)$. Here $n$ is a nonnegative integer and $x$ is fixed in $[0,1)$. The checked library bound $0\le H_n(x)\le x^m/(1-x^2)$ shows that $H_n(x)$ tends to zero as $n$ increases. So do $U_n(x)$ and $D_n$. Subtracting one more term gives $H_n-H_{n+1}=t_n$, hence
+$$
+D_n-D_{n+1}=U_n-t_n-U_{n+1}
+ =\frac{x^{m+2}}{1-x^2}\left(\frac1m-\frac1{m+2}\right).
+$$
+Each such difference is positive for $x>0$. The sum from $n$ to $M-1$ equals $D_n-D_M$. Taking the limit gives $D_n>0$. Also $H_n=t_n+t_{n+1}+H_{n+2}>t_n$ there. All bounds equal zero at $x=0$. Thus $1-x^2<H_n/U_n<1$ for $0<x<1$. For fixed $n$ the ratio tends to one at zero. The constant one in this upper bound is sharp. [Worked example for the full logarithm](../../research/signed-log-certificate-enclosure/EXPOSITION.md#how-much-can-one-more-term-save)
+
+A calculus variant keeps the final endpoint $x>0$ fixed. Compare $H_n(t)$ with $t^m/[m(1-x^2)]$ for $0\leq t\leq x$. The difference vanishes at zero. Its derivative is $t^{2n}[(1-x^2)^{-1}-(1-t^2)^{-1}]>0$ for $0<t<x$. Hence the strict upper bound holds at $x$. At $x=1$ the classical log ratio has a zero denominator. In the Lean model division by zero and the logarithm of zero return zero. At that excluded endpoint the definitions give $H_1(1)=-1$ and $U_1(1)=0$. [Exact model](Model.lean)
+
 ## Scope of critical review
 
 The author examined the domain of the logarithm, positivity of its argument, the factor one half, the outer factor of two, the empty sum, the exact index origin, the last included summand, the first omitted power, the first omitted divisor, casts from natural numbers, exact real division, the closed endpoint at zero, the excluded pole at one, odd parity, use of a positive denominator, the monotonicity direction, strictness on the interior, strictness versus equality at zero, differentiability, continuity at each endpoint, the domain of the derivative formula, the power rule for $n=0$, the positive one-more-term comparison, algebra after clearing denominators, the applicability of the mean-value theorem, and a concrete case with $x=1/2$. The analysis also covers law normalization, units, PMF support, finite categories, row multiplicities, zero weights, joint support, the rational-to-real map, signed exponents, outward integer rounding, the precision schedule, grid units, strict versus non-strict output tests, and the distinction among different PIDs. The execution review covers theorem name, exact elaborated statement, proof type, compiled dependency identity, downloaded cache trust, stock tool hashes, source integrity, transitive axioms, fresh proof replay, proof payload ownership, independent judge ownership, false controls, time and memory ceilings, missing runner outcomes, provider object readback, earlier rejection retention and the limits of model review. Each check has the specific source or test described in the contract. Counting checks does not validate the result.

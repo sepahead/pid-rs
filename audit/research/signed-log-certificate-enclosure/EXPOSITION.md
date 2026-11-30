@@ -1,6 +1,6 @@
 # Signed logarithm enclosures for finite categorical information
 
-**Sepehr Mahmoudian · 25 November 2026**
+**Sepehr Mahmoudian · 30 November 2026**
 
 [Standalone report](../../../output/pdf/signed-log-certificate-enclosure.pdf) · [Calculations, sources and proof records](EVIDENCE.md)
 
@@ -261,6 +261,45 @@ The choice $l=d-1$ and $u=l+h$ attains it. If $u-l\le d+1$, the width lies betwe
 For padding, let $[a,b]$ be an ordered interval with integer endpoints on this output grid. Suppose it overlaps $[l/d,u/d]$. Equivalently, $l\le bd$ and $ad\le u$. If $u-l\le d$, then $l\ge(a-1)d$ and $u\le(b+1)d$. Hence $a-1\le L\le U\le b+1$. This threshold is sharp for a guarantee over all overlaps. At gap $d+1$, take $[a,b]=[0,0]$ and $[l,u]=[-d-1,0]$. Its lower index is below $-1$, so padding also fails for the supplied single cell $[0,1]$. With $d=4$, raw numerators $[-1,1]$ round to $[-1,1]$. Both ends of a supplied singleton $[0,0]$ then need expansion. This is an abstract grid example. Another consequence at gap at most $d$ is that $L<a$ implies $U\le a+1$, since $W\le2$.
 
 For a positive total count $N$, take $d=N2^{24}$. The separate categorical argument gives $u-l\le1385(1+80N)$ under its stated support and computation assumptions. These integer premises imply $u-l<d$ and $0\le W\le2$. The nine stock declarations cover these integer results. They take the bound on $u-l$ as a hypothesis. The real logarithm and the source of that bound have their separate arguments. [All nine statements and their proofs](grid/Proof.lean) · [Finite checks, proof attempts and replay](grid/README.md)
+
+<!-- page -->
+## A bound from two successive partial sums
+
+The odd-power series is classical. This study uses the two Mathlib inequalities to bound its truncation error by comparing two successive sums. Fix a real $x$ with $0\leq x<1$. Let $J$ be a nonnegative integer and set $m=2J+1$. Write $E_J(x)$ for the error in half the natural logarithm after these $J$ terms. On this larger domain the definition is
+$$
+ E_J(x)=\frac12\ln\frac{1+x}{1-x}-\sum_{i=0}^{J-1}\frac{x^{2i+1}}{2i+1}.
+$$
+Here $i$ runs over the integers from zero through $J-1$. The sum is empty at $J=0$. On the interval used by the verifier, $R_J(x)=2E_J(x)$. Write $t_J=x^m/m$ for the first term left out and $U_J=t_J/(1-x^2)$ for the proposed upper bound on the error. The two checked library inequalities give $0\leq E_J(x)\leq x^m/(1-x^2)$. Their right side tends to zero as $J$ increases at fixed $x<1$. So do $E_J(x)$ and $U_J$. [Library statements and stock results](../../formal/real-log-library-read/HOSTED-RESULTS.md)
+
+Subtract one more term. The remainder satisfies $E_J-E_{J+1}=t_J$. Define the difference $D_J=U_J-E_J$. The following calculation uses ordinary fractions. The argument $x$ stays fixed throughout.
+$$
+\begin{aligned}
+D_J-D_{J+1}
+ &= U_J-t_J-U_{J+1}\\
+ &= \frac{x^{m+2}}{1-x^2}
+    \left(\frac1m-\frac1{m+2}\right)
+  = \frac{2x^{m+2}}{m(m+2)(1-x^2)}.
+\end{aligned}
+$$
+For $0<x<1$ this difference is positive. Sum from $J$ through $M-1$, where $M>J$. The intermediate differences cancel and give $D_J-D_M$. As $M$ tends to infinity, $D_M$ tends to zero. The sum contains a positive first term. Hence $D_J>0$ and $E_J<U_J$. The lower bound at $J+2$ also gives $E_{J+1}=t_{J+1}+E_{J+2}>0$, so $E_J>t_J$. At $x=0$ every remainder and bound is zero. This proof includes the empty sum at $J=0$. The real logarithm in the definition requires $x<1$ here.
+
+For $0<x<1$, division by $U_J>0$ gives $1-x^2<E_J/U_J<1$. Thus $E_J/U_J$ tends to one as $x$ decreases to zero at fixed $J$. No constant less than one can multiply $U_J$ and give an upper bound throughout this range. The result concerns the real truncation error. The older checks in Lean establish the two weaker starting inequalities. [Other written proofs and original submissions](../../formal/real-log-odd-tail/ROUTES.md)
+
+<!-- page -->
+## How much can one more term save?
+
+We can bound the same error by keeping its first omitted term exactly. For $0<x<1$ the two endpoints for $E_J$ are then $t_J+t_{J+1}$ and $t_J+U_{J+1}$. Both comparisons are strict. The old interval has width $U_J-t_J=x^{m+2}/[m(1-x^2)]$. The new interval has width $U_{J+1}-t_{J+1}$. Dividing the second width by the first gives $x^2m/(m+2)$. Doubling both intervals gives the same width ratio for the full logarithm.
+
+Take $x=1/3$ and $J=1$. The full error is $\ln 2-2/3$. The first two omitted half-logarithm terms are $t_1=1/81$ and $t_2=1/1215$. The upper bounds are $U_1=1/72$ and $U_2=1/1080$. Substitution gives
+$$
+ \frac{2}{81}<\frac{32}{1215}<\ln 2-\frac23
+       <\frac{43}{1620}<\frac1{36}.
+$$
+The outer interval has width $1/324$. The inner interval has width $1/4860$, one fifteenth as large. The count verifier still uses its stated integer allowance. This example concerns the real error before rounding.
+
+![The wider and narrower rational intervals for the same full logarithm error. Positions use the same linear scale.](figures/remainder-bounds.svg)
+
+A larger divisor can give a false upper bound. At $J=1$ and $x=1/2$, replacing $m=3$ by four in $U_J$ would give $1/24$. The first two omitted positive terms already sum to $1/24+1/160=23/480>1/24$. The finite check evaluates three rational enclosures at 24 specified inputs. It also verifies this counterexample. [Inputs, outputs and reproduction](EVIDENCE.md)
 
 <!-- page -->
 ## Rust implementation and computational cost

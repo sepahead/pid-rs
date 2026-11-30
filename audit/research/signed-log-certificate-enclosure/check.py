@@ -14,6 +14,7 @@ EXPECTED = {
     "counted": "e4064d202075824beb40756cc516523217d26804cf254375e45fe0bcc7c93e04",
     "padding": "fe54800b7d7f11eac6ed132a2fd13e0ded7407367787251f9301c5b9cd1cb2b2",
     "outer": "9bd9c8f9a1ca4e29cbafb1ece10fb00f164fa823aa107721f99612c151d729e3",
+    "tail_comparisons": "25114367508f8238d06c2c2b881c790e38a659a020c1f95816f158ce1a28265b",
     "tail": "6cf31a303b7f57b282a626e6c5baf0fe627e35e4bd565e363a339b105103e8f0",
     "trace": "419716f1bd406a9397feec5ecc8e82cb63e6004b474c0cb8fc7936a1b9e54c3e",
 }
@@ -34,7 +35,7 @@ def main():
     summary = {}
     for name, digest in EXPECTED.items():
         command = [*launcher, HERE/"numerical"/(name + ".py")]
-        if name != "tail":
+        if name not in ("tail", "tail_comparisons"):
             command.append(ORIGINAL)
         result = subprocess.run(command, capture_output=True, check=True, timeout=90)
         reference = (HERE/"numerical"/(name + ".json")).read_bytes()

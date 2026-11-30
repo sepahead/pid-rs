@@ -15,7 +15,7 @@ TEX_PATH = Path("audit/formal/latex/signed-log-certificate-enclosure")
 LATEX = Path("audit/formal/latex")
 ENV = dict(
     os.environ,
-    SOURCE_DATE_EPOCH="1795564800",
+    SOURCE_DATE_EPOCH="1795910400",
     TZ="UTC",
     LC_ALL="C",
     max_print_line="800",
@@ -29,13 +29,14 @@ def latex_body():
         .read_text(encoding="utf-8")
         .split("<!-- body -->\n", 1)[1]
     )
-    image_line = re.findall(
-        r"^!\[.*?\]\(figures/intervals\.svg\)$", source, re.MULTILINE
-    )
-    if len(image_line) != 1:
-        raise ValueError("expected one logarithm figure")
-    figure = r"\par\smallskip\noindent\makebox[\linewidth][c]{\includegraphics[width=0.94\linewidth]{intervals.pdf}}\par"
-    source = source.replace(image_line[0], figure)
+    for name in ("intervals", "remainder-bounds"):
+        line = re.findall(r"^!\[.*?\]\(figures/" + re.escape(name) + r"\.svg\)$",
+                          source, re.MULTILINE)
+        if len(line) != 1:
+            raise ValueError(f"expected one {name} figure")
+        figure = (r"\par\smallskip\noindent\makebox[\linewidth][c]{"
+                  r"\includegraphics[width=0.94\linewidth]{" + name + r".pdf}}\par")
+        source = source.replace(line[0], figure)
 
     fragments = []
     for page in source.split("<!-- page -->"):
@@ -76,9 +77,8 @@ def build(output, assets):
         shutil.copytree(
             assets / LATEX / "source-coupling-compression/fonts", work / "fonts"
         )
-        shutil.copyfile(
-            STUDY / "figures/intervals.pdf", work / "intervals.pdf"
-        )
+        for name in ("intervals.pdf", "remainder-bounds.pdf"):
+            shutil.copyfile(STUDY / "figures" / name, work / name)
         before = None
         for run in range(3):
             proc = subprocess.run(

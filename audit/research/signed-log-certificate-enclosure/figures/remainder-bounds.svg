@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="415" viewBox="0 0 960 415" role="img" aria-labelledby="title desc">
+  <title id="title">Two bounds for the logarithm error</title>
+  <desc id="desc">The error ln(2) minus 2/3 lies strictly inside both intervals. The outer interval runs from 2/81 to 1/36. Using one more term gives 32/1215 to 43/1620. The inner width is the outer width divided by 15. Both rows use the same linear scale.</desc>
+  <rect x="0" y="0" width="960" height="415" fill="#FFFFFF" />
+  <g font-family="Source Sans Pro, sans-serif">
+    <text x="30" y="40" text-anchor="start" font-size="29" fill="#1F3F60" font-weight="600">Two bounds for the same logarithm error</text>
+    <text x="30" y="72" text-anchor="start" font-size="20" fill="#2C3E50" font-weight="400">Full logarithm error = ln 2 minus 2/3. Both rows use the same scale.</text>
+    <line x1="150.0" y1="112" x2="150.0" y2="310" stroke="#D2E0E2" stroke-width="1.5" />
+    <line x1="800.0" y1="112" x2="800.0" y2="310" stroke="#D2E0E2" stroke-width="1.5" />
+    <line x1="496.667" y1="112" x2="496.667" y2="310" stroke="#D2E0E2" stroke-width="1.5" />
+    <line x1="540.0" y1="112" x2="540.0" y2="310" stroke="#D2E0E2" stroke-width="1.5" />
+    <text x="30" y="111" text-anchor="start" font-size="21" fill="#1F3F60" font-weight="600">First bound</text>
+    <text x="30" y="212" text-anchor="start" font-size="21" fill="#1F6968" font-weight="600">One more term</text>
+    <line x1="150.0" y1="158" x2="800.0" y2="158" stroke="#1F3F60" stroke-width="6" />
+    <line x1="150.0" y1="148" x2="150.0" y2="168" stroke="#1F3F60" stroke-width="4" />
+    <line x1="800.0" y1="148" x2="800.0" y2="168" stroke="#1F3F60" stroke-width="4" />
+    <text x="143.0" y="141" text-anchor="end" font-size="22" fill="#1F3F60" font-weight="600">2/81</text>
+    <text x="807.0" y="141" text-anchor="start" font-size="22" fill="#1F3F60" font-weight="600">1/36</text>
+    <line x1="496.667" y1="255" x2="540.0" y2="255" stroke="#1F6968" stroke-width="6" stroke-dasharray="7,4" />
+    <line x1="496.667" y1="245" x2="496.667" y2="265" stroke="#1F6968" stroke-width="4" />
+    <line x1="540.0" y1="245" x2="540.0" y2="265" stroke="#1F6968" stroke-width="4" />
+    <text x="489.667" y="238" text-anchor="end" font-size="22" fill="#1F6968" font-weight="600">32/1215</text>
+    <text x="547.0" y="238" text-anchor="start" font-size="22" fill="#1F6968" font-weight="600">43/1620</text>
+    <line x1="99" y1="310" x2="856" y2="310" stroke="#2C3E50" stroke-width="1.5" />
+    <line x1="215.0" y1="305" x2="215.0" y2="316" stroke="#2C3E50" stroke-width="2" />
+    <text x="215.0" y="343" text-anchor="middle" font-size="19" fill="#2C3E50" font-weight="400">0.025</text>
+    <line x1="425.6" y1="305" x2="425.6" y2="316" stroke="#2C3E50" stroke-width="2" />
+    <text x="425.6" y="343" text-anchor="middle" font-size="19" fill="#2C3E50" font-weight="400">0.026</text>
+    <line x1="636.2" y1="305" x2="636.2" y2="316" stroke="#2C3E50" stroke-width="2" />
+    <text x="636.2" y="343" text-anchor="middle" font-size="19" fill="#2C3E50" font-weight="400">0.027</text>
+    <text x="30" y="373" text-anchor="start" font-size="20" fill="#2C3E50" font-weight="400">One more term reduces the width from 1/324 to 1/4860.</text>
+    <text x="30" y="402" text-anchor="start" font-size="17" fill="#2C3E50" font-weight="400">Series from NIST DLMF 4.6.4. Project calculation for the count verifier, before rounding.</text>
+  </g>
+</svg>
