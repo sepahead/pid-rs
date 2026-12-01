@@ -1,0 +1,8 @@
+{
+  "guard": "9ce6efb658f8fb32c017a417fd4163addeedddf8db684a188d6f68bfe2a2b94b",
+  "max_sampled_rss": 326303744,
+  "original_result": "6b2a6142b566687cfb021a8f605f7c9403d69c4a2db23895d05f977324c72897",
+  "reason": "unexpected native result WholeProof-compile",
+  "seconds": 38.08894975000294,
+  "subject": "b911d90e616da2b5cc99d9f13c8c96d0b2dee52db82379bf03a887b66591ad58"
+}

@@ -1,0 +1,57 @@
+{
+  "combined-fresh-resource": {
+    "complete_original_receipt_sha256": "3a515d46f86c33d7370e09ef3cf6122fbf52045997aefd0c5f9e8eaf4509448f",
+    "elapsed_seconds": 28.86159079207573,
+    "max_sampled_group_rss_bytes": 1093615616,
+    "reason": "local memory, pressure or wall boundary reached",
+    "rss_limit_bytes": 1073741824,
+    "samples": 29,
+    "start_utc": "2026-11-26T10:39:51.182807+00:00",
+    "status": null,
+    "wall_limit_seconds": 600
+  },
+  "missing-compiled-module": {
+    "complete_original_receipt_sha256": "bd5815313c5980a0c0640cadb10c420084063967db3497e71e3ba3f9bded0ee3",
+    "elapsed_seconds": 2.093701250036247,
+    "max_sampled_group_rss_bytes": 30769152,
+    "reason": null,
+    "rss_limit_bytes": 1073741824,
+    "samples": 2,
+    "start_utc": "2026-11-26T10:29:53.929586+00:00",
+    "status": 1,
+    "wall_limit_seconds": 650
+  },
+  "selected-optimized": {
+    "complete_original_receipt_sha256": "326fd93909f169d2b21e9f28663249790d9b53654995ecbbed0d2bbbab2918fe",
+    "elapsed_seconds": 86.04642358294223,
+    "max_sampled_group_rss_bytes": 1015791616,
+    "reason": null,
+    "rss_limit_bytes": 1073741824,
+    "samples": 84,
+    "start_utc": "2026-11-26T10:49:12.662681+00:00",
+    "status": 0,
+    "wall_limit_seconds": 650
+  },
+  "selected-ordinary": {
+    "complete_original_receipt_sha256": "3671ed99be82eaf11000e11cfecfa6512b8f7f729eba7e9a87a95b5ddc0996e9",
+    "elapsed_seconds": 84.33231237507425,
+    "max_sampled_group_rss_bytes": 1013923840,
+    "reason": null,
+    "rss_limit_bytes": 1073741824,
+    "samples": 82,
+    "start_utc": "2026-11-26T10:47:00.802822+00:00",
+    "status": 0,
+    "wall_limit_seconds": 650
+  },
+  "split-qualification": {
+    "complete_original_receipt_sha256": "e51266352bf42d73c22b2240bc518f83b90c22819704ca4b4242a62c8ca231c6",
+    "elapsed_seconds": 50.34523487498518,
+    "max_sampled_group_rss_bytes": 1012727808,
+    "reason": null,
+    "rss_limit_bytes": 1073741824,
+    "samples": 49,
+    "start_utc": "2026-11-26T10:44:26.116417+00:00",
+    "status": 0,
+    "wall_limit_seconds": 650
+  }
+}

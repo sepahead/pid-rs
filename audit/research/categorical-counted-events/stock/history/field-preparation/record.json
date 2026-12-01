@@ -1,0 +1,28 @@
+{
+  "before_first_proof": true,
+  "first_refusal": "The original fixture omitted the import that supplies the #guard command. The stock compiler refused it before any scientific proof attempt.",
+  "stages": [
+    {
+      "original_guard_sha256": "03373dce62e24a3ce005e668d5f70226f784c8d58929e6d9d47ce8cdfb2ebaea",
+      "original_guard_status": 1,
+      "scientific_proof_candidate": false,
+      "source_stage": 1,
+      "visible_check_stdout_sha256": "a1ae33ed4693d57a110fd50512030430320eee5de5a63afd23467faeb065e662"
+    },
+    {
+      "original_guard_sha256": "58e75f07cb9691b49f8ae52a524e0d42729a84cd2ccc6a1d65dd6b940e4f8671",
+      "original_guard_status": 0,
+      "scientific_proof_candidate": false,
+      "source_stage": 2,
+      "visible_check_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "original_guard_sha256": "f142d833c4afd12e4135973b9aaddf67bd1c26efd8528651b434613ef818906b",
+      "original_guard_status": 0,
+      "scientific_proof_candidate": false,
+      "source_stage": 3,
+      "visible_check_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "subsequent_refinement": "Before the first candidate, the final registry check added non-inclusion, exhaustion by the independent enumeration and the empty-family case."
+}

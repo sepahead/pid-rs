@@ -1,0 +1,67 @@
+{
+  "actual_count_value": {
+    "bytes": 3112,
+    "filename": "EventModel.lean",
+    "sha256": "ec9a10a545bdb56fe1c7d5cadd227fe5501903ca3906808a47b22b003f2fa7e7"
+  },
+  "actual_decoded_table": {
+    "bytes": 4552,
+    "filename": "WholeModel.lean",
+    "sha256": "ace7208e54dda3c94b1111b7660f67cec7c196c038177d6abe498539e9d951d5"
+  },
+  "actual_event_correspondence": {
+    "bytes": 7962,
+    "filename": "EventProof.lean",
+    "sha256": "bcc3b854d3a5d7592720d1af12f539c219d949841bc8b2bcaa75f87607d351f8"
+  },
+  "claim": {
+    "bytes": 10608,
+    "filename": "claim-v1.md",
+    "sha256": "3c0ce09a17d1925a01f54d35733c6f01effbdd6ae3d081d194a7fadf6e04b31b"
+  },
+  "conventions": {
+    "bytes": 11831,
+    "filename": "conventions.md",
+    "sha256": "2d14bea9d6f0a2d07493ddaf7d89a130f4ad62680319cb9efba465590c2250c7"
+  },
+  "current_decision": {
+    "bytes": 16915,
+    "filename": "decision-v3.md",
+    "sha256": "24544d7b3af575ecff706e88d20b8c8e18372c13711fc508e60cd31beffcc152"
+  },
+  "literal_register": {
+    "bytes": 1223,
+    "filename": "RegistryData.lean",
+    "sha256": "8be251ddd8fc6ac3706f174dae53203990308fe6e7480fa3d961da99dd19a79a"
+  },
+  "node_definitions": {
+    "bytes": 2458,
+    "filename": "OrderModel.lean",
+    "sha256": "7ea77a98640fd6473db8c920ef25ee6aba64c419b5e2c64abb5834896d1831a7"
+  },
+  "numeric_six": {
+    "bytes": 10423,
+    "filename": "arithmetic.py",
+    "sha256": "b8e01525e86297b370b845c0d63be5a21b1bcccc702c9d172a9af3664cc9f6e2"
+  },
+  "obligations": {
+    "bytes": 13533,
+    "filename": "obligations.md",
+    "sha256": "054bfc40bc18bdbc86918b1b47f169aa69b7e6343d5faa85e4940933583269fe"
+  },
+  "order_correspondence": {
+    "bytes": 7847,
+    "filename": "OrderProof.lean",
+    "sha256": "c71b75133b1302ccd6f9406f39489f985cc7c29d5353929751af082a71f3a1db"
+  },
+  "source": {
+    "bytes": 35510,
+    "filename": "source-correspondence-v4.md",
+    "sha256": "cc2f228fec62603da61e5fd3f75550a727978aeda20225abe80b5d9be2fdce0d"
+  },
+  "two_sources": {
+    "bytes": 47567,
+    "filename": "TwoSourceMobiusAtomBridge.lean",
+    "sha256": "bc282ca506f50ac5af661b87b166cc76561a4da308ffe39892ad8df7f2fd875e"
+  }
+}

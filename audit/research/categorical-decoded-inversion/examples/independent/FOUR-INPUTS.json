@@ -1,0 +1,19 @@
+{
+  "copy": {
+    "compared": 108,
+    "two_copies_of_each_outcome_all_informative_cumulatives": 16,
+    "word": "caca9815edb8ca9b970d7da395ec1e779bb95df72df9f732b87672673958c0de"
+  },
+  "negative": {
+    "compared": 108,
+    "word": "3c3e8c1779c7f30f07dcd75fbc37aca39eb78de0f4d7fbba1d18335c3bdc5c61"
+  },
+  "revealing": {
+    "compared": 108,
+    "word": "ab2014014194680451daa3b7fb1dc0bc94f0a40986518c4151e642c023e15284"
+  },
+  "uneven": {
+    "compared": 108,
+    "word": "a2283be441dbbd8709fe1132713b8db668e21700c66826577c370749d5a42d92"
+  }
+}

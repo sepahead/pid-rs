@@ -1,0 +1,12 @@
+{
+  "arithmetic.py.source": "audit/research/three-source-six-certificate-observations/arithmetic.py",
+  "conventions.md.source": "claims/SX-CERTIFIED-AVERAGED-PID3-001/conventions.md",
+  "count-weighting.md.source": "claims/SX-CERTIFIED-AVERAGED-PID3-001/failures/count-weighting.md",
+  "event-fixtures.lean.source": "audit/research/categorical-counted-events/stock/contract/EventFixtures.lean",
+  "event-model.lean.source": "audit/research/categorical-counted-events/stock/contract/EventModel.lean",
+  "event-proof.lean.source": "audit/research/categorical-counted-events/stock/EventProof.lean",
+  "negative-net-atom.md.source": "claims/SX-CERTIFIED-AVERAGED-PID3-001/failures/negative-net-atom.md",
+  "obligations.md.source": "claims/SX-CERTIFIED-AVERAGED-PID3-001/obligations.md",
+  "whole-model.lean.source": "audit/research/categorical-counted-events/stock/contract/prior/WholeModel.lean",
+  "whole-proof.lean.source": "audit/research/categorical-counted-events/stock/contract/prior/WholeProof.lean"
+}

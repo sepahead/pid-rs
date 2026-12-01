@@ -1,0 +1,87 @@
+\section{The question}\label{the-question}
+
+A three-source count table records which combinations of source and target values occurred. A value can itself contain several labels. A reader must recover all labels of one value, in order, and leave the start of the next field untouched. If it merges two labels or consumes the next field\textquotesingle s comma, it can change the joint outcomes that the table represents. This report proves where one such value ends. It also tests the original complete-input reader on 100 complete input byte strings. \href{https://github.com/sepahead/pid-rs/blob/main/claims/SX-CERTIFIED-AVERAGED-PID3-001/bindings.md}{Count-table specification} · \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-count-table-encoding/README.md}{Earlier input proof}
+
+A \textbf{byte} is an integer from 0 to 255. A \textbf{word} is a finite, ordered list of bytes. \textbf{ASCII}, the American Standard Code for Information Interchange, assigns a number to each character used here. A \textbf{token} contains 1 to 128 ASCII bytes. It can use the letters A--Z and a--z, the digits 0--9, the period, underscore, colon and hyphen. A \textbf{state} is an ordered list of 1 to 64 tokens. The same token can occur twice. A \textbf{prefix} starts a word. The \textbf{suffix} contains all bytes after that prefix. An empty suffix is legal. \href{https://github.com/sepahead/pid-rs/blob/main/claims/SX-CERTIFIED-AVERAGED-PID3-001/bindings.md}{Original state and token limits} · \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-state-token/README.md}{Quoted token proof}
+
+The state uses an array in JavaScript Object Notation (JSON). In the project\textquotesingle s spelling, a left square bracket opens the array. Each token has a double quote at each end. A comma separates each pair of consecutive tokens. The right square bracket closes the array. No spaces occur inside that spelling. Generic JSON accepts additional spellings and permits empty arrays. \href{https://www.rfc-editor.org/rfc/rfc8259\#section-5}{JSON standard, §§2 and 5}
+
+For example, \texttt{{[}"A","A"{]}} and \texttt{{[}"AA"{]}} name different states. The first has two identical tokens. The second has a single token of two bytes. Three source states and a target state form a complete joint key. Equal keys in successive records are a different matter. Each occupied key occurs once with a positive integer count. Dividing that count by the total gives its empirical probability. The published categorical shared-exclusions measure of Makkeh, Gutknecht and Wibral uses such a distribution. The byte format and this proof are project contributions. \href{https://doi.org/10.1103/PhysRevE.103.032149}{Defining paper} · \href{https://github.com/sepahead/pid-rs/blob/main/claims/SX-CERTIFIED-AVERAGED-PID3-001/bindings.md}{Coordinate and input requirements}
+
+\clearpage
+
+\section{Recovering a state and its suffix}\label{recovering-a-state-and-its-suffix}
+
+Let \(w\) be a byte word, \(s\) any list of candidate tokens, and \(r\) any byte suffix. Write \(E(s)\) for the bytes that the encoder writes, \(u\mathbin{+\!\!+}v\) for concatenation, and \(D(w)\) for the reader\textquotesingle s result. The reader returns either a state and suffix or a failure. Write \(V(s)\) when \(s\) has 1 to 64 tokens and each token meets the character and length rules. The next equivalence is the project theorem for this field. \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-state-arrays/stock/StateProof.lean}{Formal statement and proof} · \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-state-arrays/stock/contract/StateModel.lean}{Reader definition}
+
+\[
+D(w)=(s,r)
+\quad\Longleftrightarrow\quad
+V(s)\ \text{and}\ w=E(s)\mathbin{+\!\!+}r.
+\]
+
+This includes both directions. Every legal state returns with its exact suffix, even if the suffix contains an unmatched bracket, a quote or byte 255. Every successful return reconstructs the original prefix exactly and gives a legal state. Hence the reader fails precisely when no legal state starts the input. The enclosing reader decides whether it permits the returned suffix.
+
+\textbf{Worked example.} Read the byte word \(91,34,65,34,44,34,65,34,93,44,255\). The first 91 is \texttt{{[}}. The two copies of 65 are the character A. Each pair of 34s marks one token. The first 44, between the two quoted tokens, separates them. Byte 93 closes the state. The reader returns the two tokens A and A. It leaves the final bytes \(44,255\) untouched. A full table may reject those bytes at this position. This example concerns one field.
+
+\par
+
+\smallskip\noindent\makebox[\linewidth][c]{\includegraphics[width=0.94\linewidth]{state-array-bytes.pdf}}
+
+\par
+
+\clearpage
+
+\section{Why the reader and encoder agree}\label{why-the-reader-and-encoder-agree}
+
+The original token reader starts at an opening quote. It consumes permitted characters, tests their length and requires a closing quote. Its earlier proof shows that every accepted word starts with exactly the token encoding followed by the returned suffix. It also shows that prepending a legal quoted token to any suffix recovers both. The new proof uses this established prefix property. \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-state-arrays/stock/contract/Proof.lean}{Earlier token model and proof}
+
+To read an array with capacity \(n\), reject a zero capacity and check for a left bracket. Read one token. Then allow at most \(n-1\) further tokens. At each step the reader treats the next byte as follows.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A right bracket finishes the array. The reader returns all later bytes as its suffix.
+\item
+  A comma requires another token. If the remaining capacity is zero, the reader fails. Otherwise it reads one token, decreases the remaining capacity by one and repeats.
+\item
+  An empty input or any other byte fails at this step. In particular a comma followed by a closing bracket cannot supply the required next token.
+\end{enumerate}
+
+For the forward construction, use induction on the number of remaining tokens. With no further tokens, the encoded tail consists of the closing bracket. With a first remaining token, its preceding comma is forced. The token inverse recovers that value and leaves the rest of the encoding. Induction recovers the rest and its arbitrary suffix.
+
+For the converse, use induction on the remaining capacity. A successful stop must have seen a closing bracket. The empty remaining list then meets the capacity bound. A successful continuation must have seen a comma and a legal token. The token inverse reconstructs its precise spelling. Induction reconstructs what follows and bounds its length. Joining the comma, token and reconstructed tail gives the original bytes. The leading bracket and required first token then give the full equivalence. These arguments also hold for a different element type if its own reader has the stated prefix property. The specialization uses the original token theorem. \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-state-arrays/stock/observed/printed-proof.txt}{Nine checked results}
+
+One legal state encoding cannot be a proper prefix of another. Suppose \(E(a)\mathbin{+\!\!+}e=E(b)\) for legal states \(a,b\). Reading the same word gives both \((a,e)\) and \((b,[])\), where \([]\) is the empty suffix. A deterministic reader has one result. Thus \(a=b\) and \(e=[]\).
+
+\clearpage
+
+\section{Successful length and the complete-input tests}\label{successful-length-and-the-complete-input-tests}
+
+Suppose a state has \(m\) tokens, with \(1\le m\le64\). Let \(t_i\) be the length of token \(i\) in bytes. The state uses two brackets, two quotes per token, and \(m-1\) commas. Its byte length is therefore
+
+\[
+2+2m+(m-1)+\sum_{i=1}^{m} t_i
+=1+3m+\sum_{i=1}^{m}t_i.
+\]
+
+Each \(t_i\) lies between 1 and 128. At a fixed \(m\), the two bounds are \(1+4m\) and \(1+131m\). Repeating a one-byte token attains the first. Repeating a token of 128 Z characters attains the second. Over all allowed \(m\), the least length is 5 for \texttt{{[}"A"{]}}. The greatest is 8,385 for 64 tokens with 128 bytes each. The complete input permits 1 to 1,024 distinct occupied keys, in increasing order. The count for each key is a quoted positive decimal string with at most 4,096 digits. Their positive integer total has at most 8,192 binary digits. The complete word ends with one line feed and has at most 4 mebibytes, equal to \(4\times2^{20}\) bytes. The state theorem also applies to words that fail an enclosing rule. \href{https://github.com/sepahead/pid-rs/blob/main/claims/SX-CERTIFIED-AVERAGED-PID3-001/bindings.md}{Program limits}
+
+The executable comparison substituted each test word into each of the three source positions and the target position of a valid one-row table, with count one. It then ran the original complete-input Python reader. It read all 32 legal inputs, recovered the expected key and count, and serialized each table to its original bytes. This included both length extremes. It rejected all 68 altered inputs. The 17 changes tested empty or oversized arrays, empty or oversized tokens, missing or repeated delimiters, spaces, escapes, a numeric element and illegal character bytes. These are 25 distinct field words tested at four positions. \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-state-arrays/stock/observed/whole-input.json}{Actual 100 outcomes} · \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-state-arrays/stock/original/wire.py}{Original executable reference}
+
+Three false statements were also sent to the stock proof checker. One said an empty array succeeds. Another said the reader can discard a comma after the closing bracket. The third claimed success on 65 otherwise legal tokens. All three produced an error at their false mathematical assertions. The original nine statements and their proofs passed. \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-state-arrays/EVIDENCE.md}{Exact evidence and rules}
+
+\clearpage
+
+\section{Rust implementation and computational cost}\label{rust-implementation-and-computational-cost}
+
+The public Rust function \texttt{discrete\_sxpid3\_averaged} calculates categorical information from categorical observations. The array theorem concerns the project's research count-table input. This field has no separate public Rust parsing function or feature gate. It supplies no sampling, training, resampling or inference procedure. A generic JSON parser plus canonical reserialization is a useful direct check on available files. The new theorem supplies a universal statement about a prefix reader in its explicit formal model. Connecting either executable parser to that model for all inputs remains an open obligation. \href{https://github.com/sepahead/pid-rs/blob/main/crates/pid-core/src/sxpid.rs}{Rust API source} · \href{https://github.com/sepahead/pid-rs/blob/main/RUST_IMPLEMENTATION_AND_COST.md}{Cost reference}
+
+The model permits at most 64 token-reader calls per state. On success the token scans and delimiter tests take work proportional to the consumed bytes for this representation. A malformed token can contain a long run of permitted bytes before its first illegal character. The successful 8,385-byte limit alone gives no maximum scanning cost for such a word. The complete-input reference checks its own byte cap before JSON decoding. No online estimator latency is reported.
+
+Lean is a proof assistant. The checks used unmodified Lean 4.34.1 on an arm64 macOS host. For each of five modules a new process compiled the source and a separate stock \texttt{leanchecker\ -\/-fresh} command rechecked its eligible declarations. The recorded trust level for reading compiled imports was 1025. The named proof terms and their full lists of mathematical dependencies were read from the resulting modules. Three logical principles appear. \texttt{propext} equates logically equivalent propositions. \texttt{Quot.sound} equates quotient images of related representatives. \texttt{Classical.choice} selects an element of a nonempty type. The concrete inverse and prefix theorems use the first two. The proof of the final byte bounds also uses choice. \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-state-arrays/EVIDENCE.md}{Per-theorem dependency table and native inputs}
+
+The ordinary and optimized Python runs each gave the same 16 native command outcomes, five compiled objects and nine named proof terms. The first complete run took 20.53 seconds and used up to 666,615,808 sampled group bytes. The second took 18.54 seconds and used up to 170,246,144 sampled group bytes. A single process group ran at a time under a 1-gibibyte cap, or \(2^{30}\) bytes. These are proof-and-test measurements for this host. The nine theorems cover the state field. A later stock proof checks the complete positive input, the integer count at every key and the exact suffix. The output certificate, probability calculations and a production parser require separate evidence. \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-whole-count-input/README.md}{Whole-input theorem} · \href{https://github.com/sepahead/pid-rs/blob/main/output/pdf/categorical-whole-count-input.pdf}{Whole-input PDF}
+
+\textbf{Citation.} Sepehr Mahmoudian, \emph{Where does a categorical state end?} (2026). Include the exact repository commit or release. The project proof and its tests used model-assisted drafting and review with shared sources. \href{https://github.com/sepahead/pid-rs/blob/main/CITATION.cff}{Software citation} · \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-state-arrays/EVIDENCE.md}{Reproducible evidence}

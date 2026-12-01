@@ -1,0 +1,19 @@
+{
+  "axioms": {},
+  "candidate": "qualification",
+  "commands": [
+    {
+      "bytes": 614,
+      "exit": 1,
+      "label": "compile-JoinControl",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "859f4147af7404d9110c8cedef16b0d596500ef5911fe3dce90371ec9cce5a24"
+    }
+  ],
+  "field": "14d742bd1bc4d15803a079137dda319536ddbdf649215a4e25ef4fe53d704924",
+  "objects": {},
+  "pass": false,
+  "proof_sha": null,
+  "reason": "compile JoinControl: unexpected native outcome compile-JoinControl",
+  "terms": {}
+}

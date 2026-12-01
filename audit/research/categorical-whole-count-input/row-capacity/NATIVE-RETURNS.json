@@ -1,0 +1,45 @@
+{
+  "count_envelope_inputs": "all 1 through 1024 occupied row counts and 27 small count-sum/dimension cases",
+  "digits_normal_and_optimized_output_sha256": "b4b985d1be7ce757a376a5d64fcf8c60232d4714f493eadfc8064befd701a20d",
+  "original_wire_sha256": "de02bbc22fb26c7d94c3cd79af7f4dee075c5096ac3bceab571756a0bd2a0608",
+  "original_word_cases": {
+    "117": {
+      "optimized": {
+        "complete_native_event_sha256": "6a0be60b0fb0c1ac2e560a2805785c9ba05504c0b883c7b7ecb7c13753c26056",
+        "elapsed_seconds": 2.0650294169900008,
+        "native_status": 0,
+        "sampled_peak_rss_bytes": 45301760,
+        "stdout_sha256": "64c41d60c64a0e695424abba77407b588ae68f9ad500042747c9039f75976506"
+      },
+      "ordinary": {
+        "complete_native_event_sha256": "9fae6e51225ecf63f7ad6f093e991bc359f571cfd5e9e2279aa95fbf3fe5a6b6",
+        "elapsed_seconds": 2.0631805829470977,
+        "native_status": 0,
+        "sampled_peak_rss_bytes": 44826624,
+        "stdout_sha256": "64c41d60c64a0e695424abba77407b588ae68f9ad500042747c9039f75976506"
+      }
+    },
+    "125": {
+      "optimized": {
+        "complete_native_event_sha256": "dab6e6034ff5133606e7b357691070d5a59b776eafea3839b4fad88de33a4d09",
+        "elapsed_seconds": 2.0651804170338437,
+        "native_status": 0,
+        "sampled_peak_rss_bytes": 72728576,
+        "stdout_sha256": "3b5415912384b1c4a1104b9d27664cfcda4a5137a7bfe9b8cbb1ff5648df830d"
+      },
+      "ordinary": {
+        "complete_native_event_sha256": "ed448f0d228cd02129d70c87c2c9d510be3ba8ec94901ca2072a34cd6a5d1e0e",
+        "elapsed_seconds": 2.078483624965884,
+        "native_status": 0,
+        "sampled_peak_rss_bytes": 72237056,
+        "stdout_sha256": "3b5415912384b1c4a1104b9d27664cfcda4a5137a7bfe9b8cbb1ff5648df830d"
+      }
+    }
+  },
+  "preselection": "The two exact thresholds were derived exploratorily before the corresponding bounded, separately fixed native executions.",
+  "published_note_math_markdown_findings": 0,
+  "scientific_boundary": "New mathematical size accounting and original native fixture results. The field of 28 stock declarations contains neither minimum row-count statement.",
+  "source_command_example": "See MINIMUM-OCCUPIED-ROWS.md. Each original run had a 120-second, 1-GiB cap.",
+  "source_revision": "89d2051396a5159feaa00569363ca72267c4ae44",
+  "units": "bytes and positive integer multiplicities"
+}

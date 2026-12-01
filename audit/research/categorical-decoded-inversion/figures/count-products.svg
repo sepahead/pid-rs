@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 342" width="940" height="342" role="img" aria-labelledby="title description">
+<title id="title">The same source counts give two different signed results</title>
+<desc id="description">Three observations with unchanged source values are assigned either a constant target or a target that the second source reveals. Matching sources one and two gives signed cumulative products one and twenty-seven fourths.</desc>
+<rect width="940" height="342" fill="#ffffff"/>
+<text x="16" y="33" text-anchor="start" font-family="DejaVu Sans" font-size="30" font-weight="700" fill="#1f3f60">Three observations, two target assignments</text>
+<text x="16" y="63" text-anchor="start" font-family="DejaVu Sans" font-size="20" font-weight="400" fill="#2c3e50">Matching rule: sources 1 and 2 both match their values in the observation.</text>
+<path d="M 16 79 L 924 79" fill="none" stroke="#1f6968" stroke-width="2"/>
+<text x="16" y="111" text-anchor="start" font-family="DejaVu Sans" font-size="23" font-weight="700" fill="#1f6968">Observed values and counts</text>
+<text x="464" y="111" text-anchor="start" font-family="DejaVu Sans" font-size="23" font-weight="700" fill="#1f6968">Product over all three observations</text>
+<text x="16" y="146" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="600" fill="#1f3f60">Sources</text>
+<text x="156" y="146" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="600" fill="#1f3f60">Count</text>
+<text x="252" y="146" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="600" fill="#1f3f60">Target A</text>
+<text x="352" y="146" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="600" fill="#1f3f60">Target B</text>
+<text x="16" y="180" text-anchor="start" font-family="DejaVu Sans" font-size="23" font-weight="400" fill="#2c3e50">0 0 0</text>
+<text x="185" y="180" text-anchor="middle" font-family="DejaVu Sans" font-size="23" font-weight="400" fill="#2c3e50">2</text>
+<text x="288" y="180" text-anchor="middle" font-family="DejaVu Sans" font-size="23" font-weight="400" fill="#2c3e50">0</text>
+<text x="386" y="180" text-anchor="middle" font-family="DejaVu Sans" font-size="23" font-weight="400" fill="#2c3e50">0</text>
+<text x="16" y="216" text-anchor="start" font-family="DejaVu Sans" font-size="23" font-weight="400" fill="#2c3e50">0 1 0</text>
+<text x="185" y="216" text-anchor="middle" font-family="DejaVu Sans" font-size="23" font-weight="400" fill="#2c3e50">1</text>
+<text x="288" y="216" text-anchor="middle" font-family="DejaVu Sans" font-size="23" font-weight="400" fill="#2c3e50">0</text>
+<text x="386" y="216" text-anchor="middle" font-family="DejaVu Sans" font-size="23" font-weight="400" fill="#2c3e50">1</text>
+<path d="M 440 100 L 440 236" fill="none" stroke="#d2e0e2" stroke-width="1.5"/>
+<text x="472" y="146" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="600" fill="#1f3f60">Component</text>
+<text x="786" y="146" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="600" fill="#1f3f60">A</text>
+<text x="881" y="146" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="600" fill="#1f3f60">B</text>
+<text x="472" y="177" text-anchor="start" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="#2c3e50">Informative</text>
+<text x="786" y="177" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="600" fill="#1f3f60">27/4</text>
+<text x="881" y="177" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="600" fill="#1f3f60">27/4</text>
+<text x="472" y="205" text-anchor="start" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="#2c3e50">Misinformative</text>
+<text x="786" y="205" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="600" fill="#1f3f60">27/4</text>
+<text x="881" y="205" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="600" fill="#1f3f60">1</text>
+<text x="472" y="233" text-anchor="start" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="#2c3e50">Signed quotient</text>
+<text x="786" y="233" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="600" fill="#1f3f60">1</text>
+<text x="881" y="233" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="600" fill="#1f3f60">27/4</text>
+<path d="M 16 252 L 924 252" fill="none" stroke="#1f6968" stroke-width="2"/>
+<text x="16" y="284" text-anchor="start" font-family="DejaVu Sans" font-size="22" font-weight="700" fill="#1f3f60">Mean signed information</text>
+<text x="16" y="315" text-anchor="start" font-family="DejaVu Sans" font-size="18" font-weight="400" fill="#2c3e50">Take the natural logarithm of the signed product and divide by 3.</text>
+<text x="665" y="287" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#1f6968">A</text>
+<text x="688" y="287" text-anchor="start" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="#2c3e50">0 nats</text>
+<text x="776" y="287" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#1f6968">B</text>
+<text x="799" y="287" text-anchor="start" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="#2c3e50">0.6365 nats</text>
+</svg>

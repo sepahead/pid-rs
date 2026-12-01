@@ -1,0 +1,189 @@
+{
+  "terms_exact": [
+    "simp only [terms, CountedEvent.observed_exact]"
+  ],
+  "terms_rows": [
+    "simp [terms, List.map_map, Function.comp_def]"
+  ],
+  "term_iff": [
+    "unfold readTerms at ok",
+    "cases hw : D1Whole.readFile w",
+    "case none => simp [hw] at ok",
+    "case some rows =>",
+    "  cases hm : CountedEvent.registry[i]?",
+    "  case none => simp [hw, hm] at ok",
+    "  case some ms =>",
+    "    simp [hw, hm] at ok",
+    "    rcases ok with \u27e8rfl,rfl\u27e9",
+    "    constructor",
+    "    \u00b7 intro h",
+    "      rcases List.mem_map.mp h with \u27e8a,ha,eq\u27e9",
+    "      cases eq",
+    "      refine \u27e8ha,?_\u27e9",
+    "      simp [CountedEvent.readCounts, hw, hm]",
+    "    \u00b7 rintro \u27e8hr,hv\u27e9",
+    "      simp [CountedEvent.readCounts, hw, hm] at hv",
+    "      subst v",
+    "      exact List.mem_map_of_mem hr"
+  ],
+  "accepted_terms": [
+    "have saved := ok",
+    "unfold readTerms at ok",
+    "cases hw : D1Whole.readFile w",
+    "case none => simp [hw] at ok",
+    "case some rows =>",
+    "  cases hm : CountedEvent.registry[i]?",
+    "  case none => simp [hw, hm] at ok",
+    "  case some ms =>",
+    "    simp [hw, hm] at ok",
+    "    rcases ok with \u27e8rfl,rfl\u27e9",
+    "    have ha := ((D1Whole.file_iff w rows).mp hw).1",
+    "    refine \u27e8ha, terms_rows _ _, ?_\u27e9",
+    "    intro r v h",
+    "    obtain \u27e8hr,hv\u27e9 := (term_iff w i rows _ r v saved).mp h",
+    "    have hrw := (D1Whole.map_graph rows ha r.2 r.1).mp hr",
+    "    have hp : 0 < D1Whole.weight rows r.2 := by",
+    "      rw [hrw.2]",
+    "      exact hrw.1",
+    "    have hb := CountedEvent.decoded_bounds w i r.2 rows v hv hp",
+    "    refine \u27e8hrw.1,hrw.2,?_\u27e9",
+    "    simpa only [hrw.2] using hb.2"
+  ],
+  "fold_net": [
+    "induction es",
+    "case nil => rfl",
+    "case cons e es ih =>",
+    "  simp [fold, ih, localFactor, mul, div, power, Nat.mul_pow, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]"
+  ],
+  "factor_positive": [
+    "cases c",
+    "case informative => exact \u27e8hn,hu\u27e9",
+    "case misinformative => exact \u27e8ht,hv\u27e9",
+    "case net => exact \u27e8Nat.mul_pos hn hv, Nat.mul_pos hu ht\u27e9"
+  ],
+  "fold_positive": [
+    "induction es",
+    "case nil => exact \u27e8Nat.zero_lt_one,Nat.zero_lt_one\u27e9",
+    "case cons e es ih =>",
+    "  have he := h e List.mem_cons_self",
+    "  have htail : \u2200 a \u2208 es, positive (localFactor c a.2) := by",
+    "    intro a ha",
+    "    exact h a (List.mem_cons_of_mem e ha)",
+    "  have ht := ih htail",
+    "  exact \u27e8Nat.mul_pos (Nat.pow_pos he.1) ht.1, Nat.mul_pos (Nat.pow_pos he.2) ht.2\u27e9"
+  ],
+  "fold_scalar": [
+    "cases c <;> induction rs",
+    "case informative.nil => rfl",
+    "case informative.cons r rs ih =>",
+    "  simp [fold, localFactor, fourProducts, natFold, power, mul, ih]",
+    "case misinformative.nil => rfl",
+    "case misinformative.cons r rs ih =>",
+    "  simp [fold, localFactor, fourProducts, natFold, power, mul, ih]",
+    "case net.nil => rfl",
+    "case net.cons r rs ih =>",
+    "  simp [fold, localFactor, fourProducts, natFold, power, mul, ih, Nat.mul_pow, Nat.mul_assoc, Nat.mul_left_comm]"
+  ],
+  "cumulative_reference": [
+    "unfold cumulative reference",
+    "rw [terms_exact]",
+    "exact fold_scalar _ _ _"
+  ],
+  "decoded_product_iff": [
+    "constructor",
+    "\u00b7 intro ok",
+    "  cases hw : D1Whole.readFile w",
+    "  case none => simp [readCumulative, readTerms, hw] at ok",
+    "  case some rs =>",
+    "    cases hm : CountedEvent.registry[i]?",
+    "    case none => simp [readCumulative, readTerms, hw, hm] at ok",
+    "    case some ms =>",
+    "      have hq : cumulative rs ms c = q := by",
+    "        simpa [readCumulative, readTerms, hw, hm, cumulative] using ok",
+    "      have hf := (D1Whole.file_iff w rs).mp hw",
+    "      exact \u27e8rs,ms,hf.1,hf.2,rfl,hq.symm.trans (cumulative_reference _ _ _)\u27e9",
+    "\u00b7 rintro \u27e8rs,ms,ha,hw,hm,rfl\u27e9",
+    "  have hf := (D1Whole.file_iff w rs).mpr \u27e8ha,hw\u27e9",
+    "  simpa [readCumulative, readTerms, hf, hm, cumulative] using congrArg some (cumulative_reference rs ms c)"
+  ],
+  "decoded_positive": [
+    "cases hx : readTerms w i",
+    "case none => simp [readCumulative, hx] at ok",
+    "case some xs =>",
+    "  rcases xs with \u27e8rs,es\u27e9",
+    "  have hq : fold c es = q := by",
+    "    simpa [readCumulative, hx] using ok",
+    "  rw [\u2190 hq]",
+    "  apply fold_positive",
+    "  intro e he",
+    "  rcases e with \u27e8r,v\u27e9",
+    "  obtain \u27e8hp,hw,hv,hu,hn,ht,hnt\u27e9 := (accepted_terms w i rs es hx).2.2 r v he",
+    "  have goodV : 0 < v.v := Nat.lt_of_lt_of_le hp hv",
+    "  have goodU : 0 < v.u := Nat.lt_of_lt_of_le goodV hu",
+    "  exact factor_positive c v (Nat.lt_of_lt_of_le goodU hn) goodU (Nat.lt_of_lt_of_le goodV ht) goodV"
+  ],
+  "local_fold_quotient": [
+    "exact fold_net _"
+  ],
+  "index_components": [
+    "have hi := i.isLt",
+    "have par : partAt (offset c + i.val) = c := by",
+    "  cases c",
+    "  case informative => simp [offset,partAt,hi]",
+    "  case misinformative =>",
+    "    have h1 : \u00ac 18 + i.val < 18 := by",
+    "      omega",
+    "    have h2 : 18 + i.val < 36 := by",
+    "      omega",
+    "    simp [offset,partAt,h1,h2]",
+    "  case net =>",
+    "    have h1 : \u00ac 36 + i.val < 18 := by",
+    "      omega",
+    "    have h2 : \u00ac 36 + i.val < 36 := by",
+    "      omega",
+    "    simp [offset,partAt,h1,h2]",
+    "have hmod : (offset c + i.val) % 18 = i.val := by",
+    "  cases c <;> simp only [offset] <;> omega",
+    "have he : (\u27e8(offset c+i.val)%18,Nat.mod_lt _ (by decide)\u27e9 : Fin 18) = i := Fin.ext hmod",
+    "have hb : offset c + i.val < 54 := by",
+    "  cases c <;> simp only [offset] <;> omega",
+    "refine \u27e8?_,hb\u27e9",
+    "unfold indexed",
+    "rw [par,he]"
+  ],
+  "every_slot": [
+    "have hj := j.isLt",
+    "unfold partAt",
+    "split",
+    "next h => simp only [offset] <;> omega",
+    "next h => split <;> simp only [offset] <;> omega"
+  ],
+  "slot_unique": [
+    "have hi := i.isLt",
+    "have hj := j.isLt",
+    "cases c <;> cases d <;> simp_all [offset, Fin.ext_iff] <;> omega"
+  ],
+  "exact_pack_length": [
+    "simp [pack]"
+  ],
+  "decoded_54": [
+    "have hh := index_components c i",
+    "have file := (D1Whole.file_iff w rs).mp ok",
+    "have hi : i.val < CountedEvent.registry.length := by",
+    "  simpa only [CountedEvent.registry_facts.1] using i.isLt",
+    "have here : CountedEvent.registry[i.val]? = some (node i) := List.getElem?_eq_getElem hi",
+    "have got := (decoded_product_iff w i.val c (reference rs (node i) c)).mpr \u27e8rs,node i,file.1,file.2,here,rfl\u27e9",
+    "refine \u27e8pack rs,?_,exact_pack_length rs,?_,decoded_positive w i.val c _ got\u27e9",
+    "\u00b7 simp [read54,ok]",
+    "\u00b7 simp only [pack,List.getElem?_map,List.getElem?_range hh.2,Option.map_some,item,hh.1,cumulative_reference]"
+  ],
+  "bad_input": [
+    "simp [read54,readCumulative,readTerms,h]"
+  ],
+  "bad_node": [
+    "have hi : CountedEvent.registry.length \u2264 i := by",
+    "  simpa only [CountedEvent.registry_facts.1] using h",
+    "have hm := List.getElem?_eq_none hi",
+    "cases hw : D1Whole.readFile w <;> simp [readCumulative,readTerms,hw,hm]"
+  ]
+}

@@ -1,0 +1,47 @@
+prelude
+import A1Proof
+import A2Proof
+import CountProof
+set_option maxHeartbeats 10000000
+set_option maxRecDepth 16000
+namespace A2.Decoded
+
+theorem base_positive (w : D1Whole.Bytes) (rs : D1Whole.Table)
+    (ok : D1Whole.readFile w = some rs) (c : A1.Part) (i : Node) :
+    A1.positive (A1.cumulative rs (A1.node i) c) := by
+@@PROOF base_positive@@
+
+theorem exact_recovery (w : D1Whole.Bytes) (rs : D1Whole.Table)
+    (ok : D1Whole.readFile w = some rs) (c : A1.Part) (i : Node) :
+    0 < cumulative rs c i ∧ 0 < atom rs c i ∧
+    act zeta (atom rs c) i = cumulative rs c i := by
+@@PROOF exact_recovery@@
+
+theorem positive_value (w : D1Whole.Bytes) (rs : D1Whole.Table)
+    (ok : D1Whole.readFile w = some rs) (l : Layer) (c : A1.Part) (i : Node) :
+    0 < (make rs l c i).2.2.2 := by
+@@PROOF positive_value@@
+
+theorem all_positions (w : D1Whole.Bytes) (rs : D1Whole.Table)
+    (ok : D1Whole.readFile w = some rs) (j : Fin 108) :
+    ∃ xs, read108 w = some xs ∧ xs.length = 108 ∧
+      xs[j.val]? = some (coord rs j.val) ∧ 0 < (coord rs j.val).2.2.2 := by
+@@PROOF all_positions@@
+
+theorem true_lower_interval (w : D1Whole.Bytes) (rs : D1Whole.Table)
+    (ok : D1Whole.readFile w = some rs) (c : A1.Part) (i : Node) :
+    (∀ j : Node, (zeta i).count (true,j) = (if CountOrder.bitOrder i j then 1 else 0) ∧
+      (zeta i).count (false,j) = 0) ∧
+    act zeta (atom rs c) i = asRat (A1.reference rs (A1.node i) c) := by
+@@PROOF true_lower_interval@@
+
+theorem signed_from_counts (w : D1Whole.Bytes) (rs : D1Whole.Table)
+    (ok : D1Whole.readFile w = some rs) (i : Node) :
+    0 < atom rs .net i ∧ atom rs .net i = atom rs .informative i / atom rs .misinformative i ∧
+    atom rs .net i = localAction (mobius i) (observationRows rs .net rs) := by
+@@PROOF signed_from_counts@@
+
+theorem rejected_input (w : D1Whole.Bytes) (bad : D1Whole.readFile w = none) :
+    A1.read54 w = none ∧ read108 w = none := by
+@@PROOF rejected_input@@
+end A2.Decoded

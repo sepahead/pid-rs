@@ -1,0 +1,11 @@
+{
+  "complete_native_result": false,
+  "elapsed_seconds": 168.4198730000062,
+  "max_sampled_group_rss_bytes": 1080033280,
+  "observed_scope": "Second original packaged extra-parent run on the same host and official toolchain. The monitor stopped the run at its group limit. A separate read found no remaining member of the owned group.",
+  "reason": "local memory, pressure or wall boundary reached",
+  "rss_limit_bytes": 1073741824,
+  "samples": 163,
+  "source_guard_sha256": "2557552d2cb98b77a0127f4a1a41f403dd56385117ee65b12821a56da0f3aef7",
+  "status": null
+}

@@ -1,0 +1,58 @@
+{
+  "all_1024_row_counts_envelope_sha256": "69acec628b883d8082fe1ce57869661c0fd08c3ceba795a2aba5c0a971c33650",
+  "byte_cap": 4194304,
+  "coarse_individual_only_bound_at_116": 4182780,
+  "first_row_count_unrestricted": 117,
+  "first_row_count_when_all_counts_equal_one": 125,
+  "if_all_states_have_one_token_largest_pre_cap": 3115183,
+  "if_all_tokens_have_one_byte_largest_pre_cap": 3627183,
+  "note": "Maximum raw lengths in this census omit the complete-file byte cap but retain all other original domain limits. The loose syntax-only comparison omits the total-count limit and gives no admissible witness.",
+  "raw_wire_length_formula": "168 + r*(50+4*(1+k*(3+t))) + D, when all four states have k tokens of t bytes and D is the sum of decimal count digits",
+  "sharp_global_digit_bound_selected_rows": {
+    "1": {
+      "longest_before_file_cap": 36225,
+      "maximum_all_counts_one": 33759,
+      "min_complete_size": 239,
+      "r": 1
+    },
+    "116": {
+      "longest_before_file_cap": 4182540,
+      "maximum_all_counts_one": 3896724,
+      "min_complete_size": 8404,
+      "r": 116
+    },
+    "117": {
+      "longest_before_file_cap": 4218594,
+      "maximum_all_counts_one": 3930315,
+      "min_complete_size": 8475,
+      "r": 117
+    },
+    "124": {
+      "longest_before_file_cap": 4470971,
+      "maximum_all_counts_one": 4165452,
+      "min_complete_size": 8972,
+      "r": 124
+    },
+    "125": {
+      "longest_before_file_cap": 4507025,
+      "maximum_all_counts_one": 4199043,
+      "min_complete_size": 9043,
+      "r": 125
+    },
+    "130": {
+      "longest_before_file_cap": 4687294,
+      "maximum_all_counts_one": 4366998,
+      "min_complete_size": 9398,
+      "r": 130
+    },
+    "1024": {
+      "longest_before_file_cap": 36919471,
+      "maximum_all_counts_one": 34397352,
+      "min_complete_size": 72872,
+      "r": 1024
+    }
+  },
+  "small_exhaustive_count_digit_cases": 27,
+  "total_bound_bits": 8192,
+  "using_only_the_syntactic_4096_digit_cap_first_possible": 112
+}

@@ -1,0 +1,6 @@
+{
+  "correlation": "exact four-way factorization",
+  "different-total": "total 256",
+  "duplicate": "all 324 comparisons",
+  "wrong-native-value": "all original 108 decoded source count evaluations"
+}

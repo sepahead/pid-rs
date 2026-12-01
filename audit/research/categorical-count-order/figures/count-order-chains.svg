@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="493" viewBox="0 0 900 493" role="img" aria-labelledby="title desc">
+<title id="title">One nine-row file, three target queries and an event inclusion</title>
+<desc id="desc">Three binary sources are compared with the same source query, zero zero zero. The three target labels each occur with three source rows of weight one. Numbers in a circle mark matching source positions. Requiring both sources one and two gives target-specific counts two, one, one. Requiring source one gives three, one, two. Every component of the first count vector is at most its counterpart in the second. These three targets recover all 324 ordered comparisons of the 18 rules on the specified file.</desc>
+<rect width="900" height="493" fill="white"/>
+<text x="24" y="34" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="26" font-weight="700" text-anchor="start" fill="#1F3F60">Match the same source query at three target values</text>
+<text x="24" y="64" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#2C3E50">Each source query is 000. Each displayed row represents one observation.</text>
+<rect x="24" y="82" width="273" height="178" rx="4" fill="#FFFFFF" stroke="#D2E0E2"/>
+<rect x="24" y="82" width="273" height="36" rx="4" fill="#F7F3E9" stroke="#D2E0E2"/>
+<text x="39" y="107" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#1F3F60">Target 1</text>
+<text x="40" y="143" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#1F6968">Source row</text>
+<text x="151" y="143" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#1F6968">Matches query at</text>
+<text x="42" y="174" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#2C3E50">0 0 0</text>
+<circle cx="169" cy="167" r="11" fill="#1F3F60"/>
+<text x="169" y="172" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">1</text>
+<circle cx="204" cy="167" r="11" fill="#1F3F60"/>
+<text x="204" y="172" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">2</text>
+<circle cx="239" cy="167" r="11" fill="#1F3F60"/>
+<text x="239" y="172" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">3</text>
+<text x="42" y="206" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#2C3E50">0 0 1</text>
+<circle cx="169" cy="199" r="11" fill="#1F3F60"/>
+<text x="169" y="204" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">1</text>
+<circle cx="204" cy="199" r="11" fill="#1F3F60"/>
+<text x="204" y="204" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">2</text>
+<text x="42" y="238" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#2C3E50">0 1 1</text>
+<circle cx="169" cy="231" r="11" fill="#1F3F60"/>
+<text x="169" y="236" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">1</text>
+<rect x="313" y="82" width="273" height="178" rx="4" fill="#FFFFFF" stroke="#D2E0E2"/>
+<rect x="313" y="82" width="273" height="36" rx="4" fill="#F7F3E9" stroke="#D2E0E2"/>
+<text x="328" y="107" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#1F3F60">Target 2</text>
+<text x="329" y="143" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#1F6968">Source row</text>
+<text x="440" y="143" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#1F6968">Matches query at</text>
+<text x="331" y="174" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#2C3E50">0 0 0</text>
+<circle cx="458" cy="167" r="11" fill="#1F3F60"/>
+<text x="458" y="172" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">1</text>
+<circle cx="493" cy="167" r="11" fill="#1F3F60"/>
+<text x="493" y="172" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">2</text>
+<circle cx="528" cy="167" r="11" fill="#1F3F60"/>
+<text x="528" y="172" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">3</text>
+<text x="331" y="206" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#2C3E50">1 0 0</text>
+<circle cx="493" cy="199" r="11" fill="#1F3F60"/>
+<text x="493" y="204" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">2</text>
+<circle cx="528" cy="199" r="11" fill="#1F3F60"/>
+<text x="528" y="204" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">3</text>
+<text x="331" y="238" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#2C3E50">1 0 1</text>
+<circle cx="493" cy="231" r="11" fill="#1F3F60"/>
+<text x="493" y="236" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">2</text>
+<rect x="602" y="82" width="273" height="178" rx="4" fill="#FFFFFF" stroke="#D2E0E2"/>
+<rect x="602" y="82" width="273" height="36" rx="4" fill="#F7F3E9" stroke="#D2E0E2"/>
+<text x="617" y="107" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#1F3F60">Target 3</text>
+<text x="618" y="143" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#1F6968">Source row</text>
+<text x="729" y="143" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="15" font-weight="700" text-anchor="start" fill="#1F6968">Matches query at</text>
+<text x="620" y="174" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#2C3E50">0 0 0</text>
+<circle cx="747" cy="167" r="11" fill="#1F3F60"/>
+<text x="747" y="172" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">1</text>
+<circle cx="782" cy="167" r="11" fill="#1F3F60"/>
+<text x="782" y="172" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">2</text>
+<circle cx="817" cy="167" r="11" fill="#1F3F60"/>
+<text x="817" y="172" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">3</text>
+<text x="620" y="206" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#2C3E50">0 1 0</text>
+<circle cx="747" cy="199" r="11" fill="#1F3F60"/>
+<text x="747" y="204" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">1</text>
+<circle cx="817" cy="199" r="11" fill="#1F3F60"/>
+<text x="817" y="204" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">3</text>
+<text x="620" y="238" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="21" font-weight="400" text-anchor="start" fill="#2C3E50">1 1 0</text>
+<circle cx="817" cy="231" r="11" fill="#1F3F60"/>
+<text x="817" y="236" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="white">3</text>
+<text x="24" y="298" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#1F3F60">Count rows that satisfy each rule and target</text>
+<text x="420" y="331" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#1F6968">Target 1</text>
+<text x="581" y="331" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#1F6968">Target 2</text>
+<text x="742" y="331" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#1F6968">Target 3</text>
+<text x="28" y="370" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#2C3E50">Source 1 AND source 2</text>
+<rect x="397" y="345" width="46" height="33" rx="4" fill="#F7F3E9" stroke="#1F3F60"/>
+<text x="420" y="369" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#2C3E50">2</text>
+<rect x="558" y="345" width="46" height="33" rx="4" fill="#F7F3E9" stroke="#1F3F60"/>
+<text x="581" y="369" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#2C3E50">1</text>
+<rect x="719" y="345" width="46" height="33" rx="4" fill="#F7F3E9" stroke="#1F3F60"/>
+<text x="742" y="369" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#2C3E50">1</text>
+<text x="28" y="411" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="19" font-weight="700" text-anchor="start" fill="#2C3E50">Source 1</text>
+<rect x="397" y="386" width="46" height="33" rx="4" fill="#FFFFFF" stroke="#1F3F60"/>
+<text x="420" y="410" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#2C3E50">3</text>
+<rect x="558" y="386" width="46" height="33" rx="4" fill="#FFFFFF" stroke="#1F3F60"/>
+<text x="581" y="410" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#2C3E50">1</text>
+<rect x="719" y="386" width="46" height="33" rx="4" fill="#FFFFFF" stroke="#1F3F60"/>
+<text x="742" y="410" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#2C3E50">2</text>
+<text x="24" y="450" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#2C3E50">Both sources can match only where source 1 matches. The three inequalities are</text>
+<text x="24" y="477" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="18" font-weight="700" text-anchor="start" fill="#1F3F60">2 ≤ 3, 1 ≤ 1 and 1 ≤ 2. Reversing the comparison fails at targets 1 and 3.</text>
+</svg>

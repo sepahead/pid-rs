@@ -1,0 +1,16 @@
+{
+  "model": "CountedEvent.readCounts on the canonical input through its original EventFixtures.onlyCounts",
+  "original_event_model_sha256": "ec9a10a545bdb56fe1c7d5cadd227fe5501903ca3906808a47b22b003f2fa7e7",
+  "source_commitment": "c3d6b0c2c03489fb2fdbcd50a037bb36635daba6854b64c993beadc1adc69727",
+  "status": 0,
+  "stdouts_and_stderrs_empty": true,
+  "stock_compiler": "Original Lean 4.34.1 (Apple Silicon), one worker and original 600 MiB Lean memory setting inside a serial 1 GiB process-group limit.",
+  "stock_original_guard_sha256": "95a1c9fb93cfa5a7dce1a045b9d4909ae530a492eec59470d37f4a7751ee5abb",
+  "stock_scope": "54 concrete original guarded reads on 18 positions at each of the three occupied query targets. This is a worked example, distinct from a formal theorem of minimality.",
+  "two_python_modes": {
+    "optimized": "55359d8c184a6f95d8cc1919e70734902e6dac46c782318af376aacbe3b6bfad",
+    "ordinary": "55359d8c184a6f95d8cc1919e70734902e6dac46c782318af376aacbe3b6bfad"
+  },
+  "verification_commitment": "44ec065340537c4604a2487fb75472a01dd5d66c1c13e12282bd454047c3e4a2",
+  "worked_fixture": "8c033c6aed50e2fe5cc798c6ebb6384a0511b60a0b47180fc3ba05dcff1ff8f4"
+}

@@ -1,0 +1,119 @@
+{
+  "altered": {
+    "conjunction": [
+      2,
+      1,
+      1
+    ],
+    "source_one": [
+      3,
+      1,
+      2
+    ],
+    "wrong_ordered_pairs": [
+      [
+        3,
+        7
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        14
+      ],
+      [
+        10,
+        7
+      ],
+      [
+        11,
+        1
+      ],
+      [
+        12,
+        7
+      ],
+      [
+        12,
+        9
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        13,
+        2
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        15,
+        1
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        15,
+        14
+      ],
+      [
+        17,
+        1
+      ],
+      [
+        17,
+        14
+      ]
+    ]
+  },
+  "altered_word": "526cebdda10a8bc20ba5eafbe3a137b836b6cc3f05c919b7b1d0bcb265cbb3a0",
+  "bytes_per_word": 807,
+  "comparisons_per_word": 324,
+  "current_altered_source": "selected count file required",
+  "observations_per_word": 9,
+  "original_chart_on_altered": {
+    "pdf": "a4d3134b1f00629a6ed7f0150c94f45378544264133df9161ceda36138ea8f4c",
+    "svg": "b279150fe895035feec59dd0c5aacf9208ecf5a0cb17747b135a9df4cbdc5415"
+  },
+  "original_chart_on_selected": {
+    "pdf": "fc51e47bd2f91f2c3fe0fb0f8de916e22fe66da269c097bc40856faa4d13d38a",
+    "svg": "ea7c18d6faad38c2d8c09e741da94b7bf0ea8c3b30d36bee92fe3b75c2281800"
+  },
+  "selected": {
+    "conjunction": [
+      2,
+      1,
+      1
+    ],
+    "source_one": [
+      3,
+      1,
+      2
+    ],
+    "wrong_ordered_pairs": []
+  },
+  "selected_word": "56078de1c0d8a693c2e109e4df342e2110f235e361078d513edba8a393144849"
+}

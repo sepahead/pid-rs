@@ -1,0 +1,23 @@
+# Evidence, domain and reproduction
+
+Sepehr Mahmoudian, 2026.
+
+A source branch compares selected coordinates with one fixed vector. The first claim concerns independence of that agreement pattern and a finite categorical target. Its probability version has no positive-intersection assumption. A finite signed logarithm at every rule and every positive target requires the complete reference key at each such target. This separates observable references from arbitrary queries. The second claim compares raw joint event counts at one table with mutually independent nonconstant binary source coordinates and all target labels occupied at the reference. Its target may depend on the sources. The probability of a successful test under independent sampling is a third mathematical object. No independence of successive observations is needed to count one supplied table. These are project applications of the published categorical measure. None defines a new PID functional. [MGW, fixed revision](https://arxiv.org/abs/2002.03356v5) · [Formal-logic source](https://arxiv.org/abs/2008.09535v2) · [Report and proofs](README.md)
+
+The defining paper PDF used for the comparison has SHA-256 5939ce0f4c727f1998040421c07a1689af1b8d9a35a0ee3c83fe25cd85263dc6. Its original TeX source has SHA-256 60ac061c9874149d65d6fab21e627ca66f96d9e4d4990d1ee243632776faaf61. The published categorical expression uses log base two. This report uses natural logarithms. The zero test uses equality of the unlogged probabilities. Finite inclusion and exclusion and symmetric chain partitions are classical. The project result states exactly what is identified, exhibits the nonbinary counterexample, and optimizes the constrained test-table size. Historical priority is open. [Boolean inversion](https://doi.org/10.1007/BF00531932) · [Original symmetric-chain paper](https://pure.tue.nl/ws/portalfiles/portal/4373475/597494.pdf)
+
+The original control had 24 observations and uniform source bits. It remains sharp when fairness is required. Using 24 as the lower bound under independence alone fails on the ten-key input with 16 observations. For an unrestricted count comparison with no source-independence premise, a different nine-observation control remains valid. The six sufficient biased-product tests in an earlier construction concern an independent target in each of several different distributions. For three sources, three such distributions suffice and are necessary under that other protocol. This does not give a three-target one-table construction with a target independent of the complete source vector.
+
+The printed four-observation example preserves a real difference between two categorical states. A calculation using only one target, only singleton rules, or an aggregate over references can hide a different dependence. The exact program rejects these shortcuts on their specified examples. Direct examination of the contingency table or mutual information between the whole tuple and the target is the simpler choice if dependence of the original labels is the question. No causal effect, out-of-sample gain, new biological finding or estimator calibration follows from the synthetic test.
+
+Run the following commands in this directory. Ordinary Python 3.10 or later suffices for the arithmetic. The report builder also uses Pandoc, LuaLaTeX and the repository's publication assets.
+
+```sh
+python3 -I -S -B check.py
+python3 -I -S -B -O check.py
+python3 -I -S -B independent/check.py independent/wire.py --save-encoded-word independent/TEN-KEYS-16-OBSERVATIONS.json
+python3 -I -S -B sampling.py
+python3 -I -S -B build.py --output ../../../output/pdf/categorical-agreement-and-test-size.pdf
+```
+
+These are written proofs and retrospective exact computations. The two enumerations used the same source definitions and machine. Their representations differ. The first enumerates integer marginal triples. The second enumerates complete source tables and calls the pinned encoder and decoder. The stored arithmetic output from Python with and without optimization agrees. The unchanged reference word, missing-query, missing-source-state and changed-cell controls distinguish their respective assumptions. A refusal, resource limit or interruption is a failed execution. Neither enumeration checks a theorem in Lean, an executable refinement, a continuous PID, an arbitrary source population or a real-time deployment. Model-assisted review is separate from independent human review. The original four-key example, lower-bound proof, all-target condition and the limits on the earlier claims have worked examples in the report.

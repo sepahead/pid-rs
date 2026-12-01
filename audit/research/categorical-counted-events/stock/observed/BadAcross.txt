@@ -1,0 +1,3 @@
+BadAcross.lean:7:0: error: Expression
+  Option.map Counts.u (onlyCounts sourceWord 7 zero) == some 1
+did not evaluate to `true`

@@ -1,0 +1,132 @@
+{
+  "controls": [
+    "duplicate chain",
+    "missing pattern",
+    "opposed pair",
+    "three repetitions of one product distribution"
+  ],
+  "n": {
+    "2": {
+      "laws": {
+        "binary-index": {
+          "false": 7,
+          "keys_per_table": 8,
+          "least_positive_best-target-count-margin": 2,
+          "observations_per_table": [
+            30,
+            30
+          ],
+          "reversals_lost_by_one_deletion": [
+            1,
+            1
+          ],
+          "true": 9
+        },
+        "decreasing-probabilities": {
+          "false": 7,
+          "keys_per_table": 8,
+          "least_positive_best-target-count-margin": 2,
+          "observations_per_table": [
+            16,
+            16
+          ],
+          "reversals_lost_by_one_deletion": [
+            1,
+            1
+          ],
+          "true": 9
+        }
+      },
+      "rule_count": 4,
+      "separate_distributions": 2
+    },
+    "3": {
+      "laws": {
+        "binary-index": {
+          "false": 195,
+          "keys_per_table": 16,
+          "least_positive_best-target-count-margin": 2,
+          "observations_per_table": [
+            510,
+            510,
+            510
+          ],
+          "reversals_lost_by_one_deletion": [
+            14,
+            14,
+            14
+          ],
+          "true": 129
+        },
+        "decreasing-probabilities": {
+          "false": 195,
+          "keys_per_table": 16,
+          "least_positive_best-target-count-margin": 8,
+          "observations_per_table": [
+            256,
+            256,
+            256
+          ],
+          "reversals_lost_by_one_deletion": [
+            14,
+            14,
+            14
+          ],
+          "true": 129
+        }
+      },
+      "rule_count": 18,
+      "separate_distributions": 3
+    },
+    "4": {
+      "laws": {
+        "binary-index": {
+          "false": 20310,
+          "keys_per_table": 32,
+          "least_positive_best-target-count-margin": 2,
+          "observations_per_table": [
+            131070,
+            131070,
+            131070,
+            131070,
+            131070,
+            131070
+          ],
+          "reversals_lost_by_one_deletion": [
+            464,
+            518,
+            172,
+            221,
+            335,
+            172
+          ],
+          "true": 7246
+        },
+        "decreasing-probabilities": {
+          "false": 20310,
+          "keys_per_table": 32,
+          "least_positive_best-target-count-margin": 128,
+          "observations_per_table": [
+            65536,
+            65536,
+            65536,
+            65536,
+            65536,
+            65536
+          ],
+          "reversals_lost_by_one_deletion": [
+            464,
+            335,
+            172,
+            221,
+            518,
+            172
+          ],
+          "true": 7246
+        }
+      },
+      "rule_count": 166,
+      "separate_distributions": 6
+    }
+  }
+}

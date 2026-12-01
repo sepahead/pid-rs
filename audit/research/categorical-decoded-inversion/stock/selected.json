@@ -1,0 +1,34 @@
+{
+  "all_positions": [
+    "obtain ⟨xs, hx, hn, hs⟩ := decoded_layout w rs ok (locate j.val).1 (locate j.val).2.1 (locate j.val).2.2",
+    "have hj := location_complete j",
+    "rw [hj] at hs",
+    "exact ⟨xs, hx, hn, hs, positive_value w rs ok (locate j.val).1 (locate j.val).2.1 (locate j.val).2.2⟩"
+  ],
+  "base_positive": [
+    "obtain ⟨xs, hx, hn, hi, hp⟩ := A1.decoded_54 w rs ok c i",
+    "rw [A1.cumulative_reference]",
+    "exact hp"
+  ],
+  "exact_recovery": [
+    "have hp := base_positive w rs ok c",
+    "have h := empirical_recovery rs c hp i",
+    "exact ⟨ratio_positive _ (hp i), h.2, h.1⟩"
+  ],
+  "positive_value": [
+    "cases l",
+    "· exact (exact_recovery w rs ok c i).1",
+    "· exact (exact_recovery w rs ok c i).2.1"
+  ],
+  "rejected_input": [
+    "exact ⟨(A1.bad_input w bad).1, bad_wire w bad⟩"
+  ],
+  "signed_from_counts": [
+    "exact ⟨(exact_recovery w rs ok .net i).2.1, signed_atom_quotient rs i, atom_from_rows rs .net i⟩"
+  ],
+  "true_lower_interval": [
+    "refine ⟨A2.Incidence.exact_count i, ?_⟩",
+    "rw [← A1.cumulative_reference]",
+    "exact (exact_recovery w rs ok c i).2.2"
+  ]
+}

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="427" viewBox="0 0 900 427" role="img" aria-labelledby="title desc">
+<title id="title">Changing the source rule changes two exact counts</title>
+<desc id="desc">For query (0,0,0,0) the occupied keys (0,0,0,0), (0,0,0,1) and (0,1,0,0) represent respectively two, five and seven observations. Compare a single branch requiring sources one and two to a rule allowing either source. Both rules have total fourteen and target count nine. The one-branch source and joint counts are seven and two. For either source the counts are fourteen and nine. Bar lengths give observations and the values at the ends also give the exact counts.</desc>
+<rect x="0" y="0" width="900" height="427" fill="#FFFFFF"/>
+<text x="25" y="34" text-anchor="start" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="25" font-weight="700" fill="#1F3F60">Three occupied rows represent fourteen observations</text>
+<text x="25" y="61" text-anchor="start" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#2C3E50">The query is (0, 0, 0, 0). The first three positions are sources. The last is the target.</text>
+<rect x="26" y="77" width="270" height="45" fill="#F7F3E9" stroke="#D2E0E2"/>
+<text x="39" y="106" text-anchor="start" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="20" font-weight="700" fill="#2C3E50">(0, 0, 0, 0)   ×   2</text>
+<rect x="314" y="77" width="270" height="45" fill="#F7F3E9" stroke="#D2E0E2"/>
+<text x="327" y="106" text-anchor="start" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="20" font-weight="700" fill="#2C3E50">(0, 0, 0, 1)   ×   5</text>
+<rect x="602" y="77" width="270" height="45" fill="#F7F3E9" stroke="#D2E0E2"/>
+<text x="615" y="106" text-anchor="start" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="20" font-weight="700" fill="#2C3E50">(0, 1, 0, 0)   ×   7</text>
+<text x="25" y="156" text-anchor="start" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="23" font-weight="700" fill="#1F3F60">Count each matching observation once</text>
+<text x="25" y="181" text-anchor="start" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#2C3E50">Dark bars count source matches. Outlined bars count source and target matches.</text>
+<path d="M281 201L281 344" fill="none" stroke="#D2E0E2" stroke-width="1"/>
+<text x="281" y="365" text-anchor="middle" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#2C3E50">0</text>
+<path d="M357 201L357 344" fill="none" stroke="#D2E0E2" stroke-width="1"/>
+<text x="357" y="365" text-anchor="middle" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#2C3E50">2</text>
+<path d="M433 201L433 344" fill="none" stroke="#D2E0E2" stroke-width="1"/>
+<text x="433" y="365" text-anchor="middle" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#2C3E50">4</text>
+<path d="M509 201L509 344" fill="none" stroke="#D2E0E2" stroke-width="1"/>
+<text x="509" y="365" text-anchor="middle" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#2C3E50">6</text>
+<path d="M585 201L585 344" fill="none" stroke="#D2E0E2" stroke-width="1"/>
+<text x="585" y="365" text-anchor="middle" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#2C3E50">8</text>
+<path d="M661 201L661 344" fill="none" stroke="#D2E0E2" stroke-width="1"/>
+<text x="661" y="365" text-anchor="middle" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#2C3E50">10</text>
+<path d="M737 201L737 344" fill="none" stroke="#D2E0E2" stroke-width="1"/>
+<text x="737" y="365" text-anchor="middle" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#2C3E50">12</text>
+<path d="M813 201L813 344" fill="none" stroke="#D2E0E2" stroke-width="1"/>
+<text x="813" y="365" text-anchor="middle" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="15" font-weight="400" fill="#2C3E50">14</text>
+<text x="26" y="232" text-anchor="start" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="18" font-weight="700" fill="#1F6968">Source 1 AND source 2</text>
+<rect x="281" y="206" width="266" height="22" fill="#1F3F60" stroke="#1F3F60"/>
+<text x="556" y="223" text-anchor="start" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#2C3E50">7</text>
+<rect x="281" y="234" width="76" height="22" fill="#F7F3E9" stroke="#1F3F60"/>
+<text x="366" y="251" text-anchor="start" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#2C3E50">2</text>
+<text x="26" y="307" text-anchor="start" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="18" font-weight="700" fill="#1F6968">Source 1 OR source 2</text>
+<rect x="281" y="281" width="532" height="22" fill="#1F3F60" stroke="#1F3F60"/>
+<text x="822" y="298" text-anchor="start" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#2C3E50">14</text>
+<rect x="281" y="309" width="342" height="22" fill="#F7F3E9" stroke="#1F3F60"/>
+<text x="632" y="326" text-anchor="start" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#2C3E50">9</text>
+<text x="553" y="390" text-anchor="middle" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#2C3E50">Number of observations</text>
+<text x="25" y="416" text-anchor="start" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="16" font-weight="400" fill="#2C3E50">The total count is 14 and the target count is 9 under both source rules.</text>
+</svg>

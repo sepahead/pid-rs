@@ -1,0 +1,3 @@
+BadLeading.lean:7:0: error: Expression
+  readFile zeroLeadingInput == some unitRows
+did not evaluate to `true`

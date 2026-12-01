@@ -1,0 +1,160 @@
+{
+  "distinct_profiles_after_one_removal": {
+    "000:a": "unoccupied query",
+    "000:b": "unoccupied query",
+    "001:a": 13,
+    "010:a": 13,
+    "011:a": 13,
+    "100:a": 13,
+    "101:a": 13,
+    "110:a": 13
+  },
+  "distinct_profiles_with_unit_counts": 7,
+  "observations": 65,
+  "occupied_joint_keys": 8,
+  "reference_sha256": "ec00bae5901c376fb8fdd4ef7415c97fd918c385069504cbf5cbb6c1e2609bc2",
+  "reversed_unordered_pairs": 153,
+  "rule_count": 18,
+  "signed_factors": [
+    {
+      "branch_masks": [
+        1
+      ],
+      "target_a": "715/736",
+      "target_b": "65/23"
+    },
+    {
+      "branch_masks": [
+        2
+      ],
+      "target_a": "507/512",
+      "target_b": "13/8"
+    },
+    {
+      "branch_masks": [
+        3
+      ],
+      "target_a": "325/384",
+      "target_b": "65/6"
+    },
+    {
+      "branch_masks": [
+        4
+      ],
+      "target_a": "3705/3712",
+      "target_b": "65/58"
+    },
+    {
+      "branch_masks": [
+        5
+      ],
+      "target_a": "1105/1152",
+      "target_b": "65/18"
+    },
+    {
+      "branch_masks": [
+        6
+      ],
+      "target_a": "2145/2176",
+      "target_b": "65/34"
+    },
+    {
+      "branch_masks": [
+        7
+      ],
+      "target_a": "65/128",
+      "target_b": "65/2"
+    },
+    {
+      "branch_masks": [
+        1,
+        2
+      ],
+      "target_a": "455/456",
+      "target_b": "65/57"
+    },
+    {
+      "branch_masks": [
+        1,
+        4
+      ],
+      "target_a": "2015/2016",
+      "target_b": "65/63"
+    },
+    {
+      "branch_masks": [
+        1,
+        6
+      ],
+      "target_a": "351/352",
+      "target_b": "13/11"
+    },
+    {
+      "branch_masks": [
+        2,
+        4
+      ],
+      "target_a": "4095/4096",
+      "target_b": "65/64"
+    },
+    {
+      "branch_masks": [
+        2,
+        5
+      ],
+      "target_a": "3575/3584",
+      "target_b": "65/56"
+    },
+    {
+      "branch_masks": [
+        3,
+        4
+      ],
+      "target_a": "3965/3968",
+      "target_b": "65/62"
+    },
+    {
+      "branch_masks": [
+        3,
+        5
+      ],
+      "target_a": "1365/1408",
+      "target_b": "65/22"
+    },
+    {
+      "branch_masks": [
+        3,
+        6
+      ],
+      "target_a": "2405/2432",
+      "target_b": "65/38"
+    },
+    {
+      "branch_masks": [
+        5,
+        6
+      ],
+      "target_a": "637/640",
+      "target_b": "13/10"
+    },
+    {
+      "branch_masks": [
+        1,
+        2,
+        4
+      ],
+      "target_a": "1",
+      "target_b": "1"
+    },
+    {
+      "branch_masks": [
+        3,
+        5,
+        6
+      ],
+      "target_a": "3445/3456",
+      "target_b": "65/54"
+    }
+  ],
+  "word_sha256": "d50ce1bd615fb5b864716e80a6e1052da2e8a13d50ed5d176bc3a18b651ce84e"
+}

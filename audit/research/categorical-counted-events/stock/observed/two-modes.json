@@ -1,0 +1,30 @@
+{
+  "calls_per_run": 56,
+  "candidate": "fcc80939a3d8520ffb94310a694f989f694525cdf0d2dfe7de158f449475a7ff",
+  "declarations": 21,
+  "field": "91eec3f7289a50c17afe8edde04e99059e319d57595641717a89abbeeb74b789",
+  "graph_nodes": 11429,
+  "independence": "Same source, stock distribution and host; separate fresh directories and interpreter modes.",
+  "joined_expression_bytes": 1089968,
+  "joined_expression_sha256": "be9c41e6f50fa8b0bf0738cf6e9c8c04e593588981a0db8778e67078d1c86434",
+  "native_runs": [
+    {
+      "elapsed_seconds": 195.8021258750232,
+      "guard_result_sha256": "0f60a06a05b74832bc7c712f696c1887c5720b74fa895774a8da97968c6cf70b",
+      "max_sampled_group_bytes": 1031929856,
+      "mode": "ordinary",
+      "native_result_sha256": "593c7510874471aa98ea4dc32b94634ec15add2b13ccc6839b198e5850baeba9",
+      "stop_memory_bytes": 1073741824,
+      "stop_wall_seconds": 700
+    },
+    {
+      "elapsed_seconds": 193.6871507500764,
+      "guard_result_sha256": "f3e3f6eeac15a28d0179b9ec9d12038b2a91f339c375775436cce73b613c3fdc",
+      "max_sampled_group_bytes": 1032241152,
+      "mode": "optimized",
+      "native_result_sha256": "51aa9adc4107bf37d50d619de045de2bc9c03b3bc5188bc5d79089cfa4d6f63f",
+      "stop_memory_bytes": 1073741824,
+      "stop_wall_seconds": 700
+    }
+  ]
+}

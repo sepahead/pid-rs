@@ -1,0 +1,8 @@
+{
+  "before": "first mathematical proof-line payload",
+  "field": "91eec3f7289a50c17afe8edde04e99059e319d57595641717a89abbeeb74b789",
+  "id": "r01",
+  "kind": "first attempt, shared source and judge; no independent holdout",
+  "route": "typed mask and coordinate finite cases, filter reflection, count induction, retained decoder inverse and canonical position",
+  "selection": "first full success, repeat in optimized mode; preserve failure"
+}

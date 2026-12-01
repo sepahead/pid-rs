@@ -1,0 +1,6 @@
+prelude
+import A1Fixtures
+import Lean.Elab.Tactic.Guard
+set_option maxRecDepth 16000
+open A1 A1.Examples
+#guard ratioIs (measured negative .net 10) 1 1

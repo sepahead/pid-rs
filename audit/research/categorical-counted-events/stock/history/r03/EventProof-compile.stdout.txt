@@ -1,0 +1,8 @@
+EventProof.lean:163:27: error: Application type mismatch: The argument
+  hy
+has type
+  registry[i]? = some ms
+but is expected to have type
+  some ms = some ms
+in the application
+  And.intro hy

@@ -1,0 +1,65 @@
+WholeProof.lean:43:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (b, s).snd
+in the target expression
+  f.allowed (b, s).fst ∧ f.emit b ++ s = f.emit (b, s).fst ++ p ++ r
+
+case mp.refl
+α : Type
+f : Field α
+p : Bytes
+h : D1Array.Exact f
+w r : D1Array.Bytes
+b : α
+s : D1Array.Bytes
+hb : f.read w = some (b, s)
+hz : takeLit p (b, s).snd = some r
+ha : f.allowed b
+hw : w = f.emit b ++ s
+⊢ f.allowed (b, s).fst ∧ f.emit b ++ s = f.emit (b, s).fst ++ p ++ r
+WholeProof.lean:139:8: error: exponent 4096 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+WholeProof.lean:169:2: error: Type mismatch: After simplification, term
+  D1Array.state_iff w ts r
+ has type
+  Iff (D1Array.read D1Array.token 64 w = some (ts, r))
+    (ts ≠ [] ∧
+      List.length ts ≤ 64 ∧
+        (∀ (t : D1Array.Bytes), t ∈ ts → D1Token.Admissible t) ∧ w = D1Array.put D1Array.token ts ++ r)
+but is expected to have type
+  Iff (state.read w = some (ts, r))
+    (ts ≠ [] ∧ List.length ts ≤ 64 ∧ D1Array.All D1Array.token ts ∧ w = state.emit ts ++ r)
+WholeProof.lean:190:2: error: Type mismatch: After simplification, term
+  D1Array.array_iff row row_exact 1024 w rs r
+ has type
+  Iff (D1Array.read row 1024 w = some (rs, r))
+    (rs ≠ [] ∧ List.length rs ≤ 1024 ∧ D1Array.All row rs ∧ w = D1Array.put row rs ++ r)
+but is expected to have type
+  Iff ((nonemptyArray row 1024).read w = some (rs, r))
+    (rs ≠ [] ∧ List.length rs ≤ 1024 ∧ D1Array.All row rs ∧ w = (nonemptyArray row 1024).emit rs ++ r)
+WholeProof.lean:258:66: error: Type mismatch
+  List.length_map
+has type
+  ∀ (f : ?m.66 → ?m.67), (List.map f ?m.68).length = List.length ?m.68
+but is expected to have type
+  List.length (digits q.fst) = (Nat.toDigits 10 q.fst).length
+WholeProof.lean:347:4: error: unsolved goals
+case left.refine_1
+large : 2 ^ 5 ≤ 2 ^ 8192
+⊢ (Nat.toDigits 10 1).length ≤ 4096
+WholeProof.lean:353:6: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+WholeProof.lean:358:6: error: unsolved goals
+case right.refine_1.inl
+large : 2 ^ 5 ≤ 2 ^ 8192
+⊢ (Nat.toDigits 10 1).length ≤ 4096
+WholeProof.lean:360:6: error: unsolved goals
+case right.refine_1.inr.inl
+large : 2 ^ 5 ≤ 2 ^ 8192
+⊢ (Nat.toDigits 10 9).length ≤ 4096
+WholeProof.lean:362:6: error: unsolved goals
+case right.refine_1.inr.inr
+large : 2 ^ 5 ≤ 2 ^ 8192
+⊢ (Nat.toDigits 10 10).length ≤ 4096
+WholeProof.lean:366:6: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information

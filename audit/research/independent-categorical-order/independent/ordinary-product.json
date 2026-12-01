@@ -1,0 +1,237 @@
+{
+  "dyadic_prefix": [
+    {
+      "all_half_extra_comparisons": 2,
+      "false": 7,
+      "laws": 2,
+      "losses_after_dropping_a_law": [
+        1,
+        1
+      ],
+      "middle_sets_and_orders": [
+        [
+          1,
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          2,
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "observations_per_law": 16,
+      "occupied_cells_per_law": 8,
+      "one_law_extra_comparisons": [
+        1
+      ],
+      "ordered_comparisons": 16,
+      "rule_count": 4,
+      "sources": 2,
+      "three_source_words": [],
+      "true": 9
+    },
+    {
+      "all_half_extra_comparisons": 60,
+      "false": 195,
+      "laws": 3,
+      "losses_after_dropping_a_law": [
+        14,
+        14,
+        14
+      ],
+      "middle_sets_and_orders": [
+        [
+          1,
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          4,
+          [
+            2,
+            0,
+            1
+          ]
+        ],
+        [
+          2,
+          [
+            1,
+            2,
+            0
+          ]
+        ]
+      ],
+      "observations_per_law": 256,
+      "occupied_cells_per_law": 16,
+      "one_law_extra_comparisons": [
+        42
+      ],
+      "ordered_comparisons": 324,
+      "rule_count": 18,
+      "sources": 3,
+      "three_source_words": [
+        {
+          "bytes": 1312,
+          "sha256": "743aee4bbb955cc2256800a086caff435685da2848aacb6bd1a07956dba20318"
+        },
+        {
+          "bytes": 1312,
+          "sha256": "9c949a380d4df92a1bf0b46d5f4bffa747d848151d4301d6b72fd52d4a6ac0cb"
+        },
+        {
+          "bytes": 1312,
+          "sha256": "3dd9a4123c5e1df958124c0178136203112d7df71a9788d831cc039060d2f286"
+        }
+      ],
+      "true": 129
+    },
+    {
+      "all_half_extra_comparisons": 7827,
+      "false": 20310,
+      "laws": 6,
+      "losses_after_dropping_a_law": [
+        464,
+        335,
+        172,
+        221,
+        518,
+        172
+      ],
+      "middle_sets_and_orders": [
+        [
+          3,
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          9,
+          [
+            3,
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          5,
+          [
+            2,
+            0,
+            3,
+            1
+          ]
+        ],
+        [
+          12,
+          [
+            2,
+            3,
+            0,
+            1
+          ]
+        ],
+        [
+          6,
+          [
+            1,
+            2,
+            3,
+            0
+          ]
+        ],
+        [
+          10,
+          [
+            1,
+            3,
+            0,
+            2
+          ]
+        ]
+      ],
+      "observations_per_law": 65536,
+      "occupied_cells_per_law": 32,
+      "one_law_extra_comparisons": [
+        6615
+      ],
+      "ordered_comparisons": 27556,
+      "rule_count": 166,
+      "sources": 4,
+      "three_source_words": [],
+      "true": 7246
+    }
+  ],
+  "three_source_9_10": {
+    "all_half_extra_comparisons": 60,
+    "false": 195,
+    "laws": 3,
+    "losses_after_dropping_a_law": [
+      15,
+      15,
+      15
+    ],
+    "middle_sets_and_orders": [
+      [
+        1,
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      [
+        2,
+        [
+          1,
+          2,
+          0
+        ]
+      ],
+      [
+        4,
+        [
+          2,
+          0,
+          1
+        ]
+      ]
+    ],
+    "observations_per_law": 400,
+    "occupied_cells_per_law": 16,
+    "one_law_extra_comparisons": [
+      43
+    ],
+    "ordered_comparisons": 324,
+    "rule_count": 18,
+    "sources": 3,
+    "three_source_words": [
+      {
+        "bytes": 1308,
+        "sha256": "31b1518292a73b2b7cc85e45f32d3dd5a692035f14f484832014142775486996"
+      },
+      {
+        "bytes": 1308,
+        "sha256": "536d0a13dbcd5d1de6bc552834900adc04b4da860505a2c8991f6950bbde7820"
+      },
+      {
+        "bytes": 1308,
+        "sha256": "1129bf67e714508940c519579de0f0ab62e0e3ba85b083f33ddf92ac41c24245"
+      }
+    ],
+    "true": 129
+  },
+  "wire": "de02bbc22fb26c7d94c3cd79af7f4dee075c5096ac3bceab571756a0bd2a0608"
+}

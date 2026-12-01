@@ -1,0 +1,9 @@
+{
+  "budget": "standing 1 GiB serial group, 480 seconds; first complete success among at most six",
+  "candidate_before_creation": true,
+  "field": "f41998317fecdbd7b1cbac20c281b6af137e2483985584e335fafd96675b49a5",
+  "prequalification": "3629fac4c3fb201fafff0d71896549bec6eed2420f58d7dfbda86046c69594bb",
+  "prequalification_guard": "757c39df032ba94601e4ef1af3c5c5c70278a88ccc704921608c8e909dce4537",
+  "proposal": 1,
+  "scope": "Only supplied tactic lists in the 16 protected holes"
+}

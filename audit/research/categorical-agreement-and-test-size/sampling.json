@@ -1,0 +1,20 @@
+{
+  "all_assignments_checked": 729,
+  "coefficients": [
+    72,
+    0,
+    486,
+    756,
+    2673,
+    2430,
+    4833,
+    5346,
+    2187,
+    900
+  ],
+  "full_factorial_any_complete_test": "35/21233664",
+  "full_factorial_one_multiset": "35/254803968",
+  "matched_marginal_false_acceptances": 60,
+  "positive_factorial_cells": 24,
+  "successful_nine_key_assignments": 12
+}

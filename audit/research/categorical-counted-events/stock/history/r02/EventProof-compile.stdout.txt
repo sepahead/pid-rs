@@ -1,0 +1,44 @@
+EventProof.lean:135:2: error: unsolved goals
+case refine_1
+rs : Table
+m : Mask
+ms : List Mask
+z : Key
+hu : matchOne (m :: m :: ms) z = matchOne (m :: ms) z
+⊢ { n := D1Whole.total rs, u := massWhere (matchOne (m :: ms) z) rs, t := massWhere (matchTarget z) rs,
+      v := massWhere (matchBoth (m :: m :: ms) z) rs } =
+    { n := D1Whole.total rs, u := massWhere (matchOne (m :: ms) z) rs, t := massWhere (matchTarget z) rs,
+      v := massWhere (matchBoth (m :: ms) z) rs }
+EventProof.lean:135:24: error: This simp argument is unused:
+  matchBoth
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [observe, hu]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+EventProof.lean:150:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  @Eq (Option ?m.24) (Option.bind ?m.27 ?m.28) (some ?m.25)
+in the target expression
+  @Eq (Option (Table × Counts))
+    (do
+      let rows ← D1Whole.readFile w
+      let ms ← registry[i]?
+      pure (rows, observe rows ms z))
+    (some (rs, result))
+
+case mp
+w : Bytes
+i : Nat
+z : Key
+rs : Table
+result : Counts
+ok :
+  (do
+      let rows ← D1Whole.readFile w
+      let ms ← registry[i]?
+      pure (rows, observe rows ms z)) =
+    some (rs, result)
+⊢ D1Whole.admitted rs ∧ w = D1Whole.emit rs ∧ ∃ ms, registry[i]? = some ms ∧ result = mathematicalCounts rs ms z
+EventProof.lean:178:75: error(lean.invalidField): Invalid field `le`: The environment does not contain `Eq.le`, so it is not possible to project the field `le` from an expression
+  registry_facts.left
+of type `registry.length = 18`

@@ -1,0 +1,3 @@
+WrongLabel.lean:5:0: error: Expression
+  List.map code (node 0) == [2]
+did not evaluate to `true`

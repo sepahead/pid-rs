@@ -1,0 +1,112 @@
+WholeProof.lean:19:10: error: This simp argument is unused:
+  List.take_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.drop_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+WholeProof.lean:19:26: error: This simp argument is unused:
+  List.drop_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.take_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+WholeProof.lean:43:29: error(lean.unknownIdentifier): Unknown identifier `z`
+WholeProof.lean:84:27: error: `if_neg` has been deprecated: Use `ite_eq_right` instead
+WholeProof.lean:119:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  List.map (fun c => charOf (byteOf c)) (Nat.toDigits 10 n)
+in the target expression
+  Nat.ofDigitChars 10 (List.map (charOf ∘ byteOf) (Nat.toDigits 10 n)) 0 = n
+
+n : Nat
+eqs : List.map (fun c => charOf (byteOf c)) (Nat.toDigits 10 n) = List.map id (Nat.toDigits 10 n)
+⊢ Nat.ofDigitChars 10 (List.map (charOf ∘ byteOf) (Nat.toDigits 10 n)) 0 = n
+WholeProof.lean:134:2: error: exponent 8192 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+WholeProof.lean:135:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a ^ (?m * ?n)
+in the target expression
+  Nat.pow 2 (2 * 4096) ≤ Nat.pow 10 4096
+
+n : Nat
+h : n < 2 ^ 8192
+⊢ Nat.pow 2 (2 * 4096) ≤ Nat.pow 10 4096
+WholeProof.lean:165:2: error: Type mismatch
+  D1Array.state_iff w ts r
+has type
+  D1Array.read D1Array.token 64 w = some (ts, r) ↔
+    ts ≠ [] ∧
+      List.length ts ≤ 64 ∧
+        (∀ (t : D1Array.Bytes), t ∈ ts → D1Token.Admissible t) ∧ w = D1Array.put D1Array.token ts ++ r
+but is expected to have type
+  state.read w = some (ts, r) ↔ state.allowed ts ∧ w = state.emit ts ++ r
+WholeProof.lean:185:2: error: Type mismatch
+  D1Array.array_iff row row_exact 1024 w rs r
+has type
+  D1Array.read row 1024 w = some (rs, r) ↔
+    rs ≠ [] ∧ List.length rs ≤ 1024 ∧ D1Array.All row rs ∧ w = D1Array.put row rs ++ r
+but is expected to have type
+  (nonemptyArray row 1024).read w = some (rs, r) ↔
+    (nonemptyArray row 1024).allowed rs ∧ w = (nonemptyArray row 1024).emit rs ++ r
+WholeProof.lean:214:8: error: Tactic `subst` failed: did not find equation for eliminating 'r'
+
+w : Bytes
+rs : Table
+hl : List.length w ≤ 4194304
+xs : Table
+r : Bytes
+hp : readPrefix w = some (xs, r)
+hr : (xs, r).snd = []
+he : some (xs, r).fst = some rs
+⊢ admitted rs ∧ w = emit rs
+WholeProof.lean:221:8: error: `if_pos` has been deprecated: Use `ite_eq_left` instead
+WholeProof.lean:251:35: error: unexpected token '·'; expected ':=' or '|'
+WholeProof.lean:251:7: error: Missing cases:
+WholeProof.lean:246:78: error: unsolved goals
+q : Row
+h : validRow q
+ha : 5 ≤ List.length (state.emit q.snd.fst)
+hb : 5 ≤ List.length (state.emit q.snd.snd.fst)
+hc : 5 ≤ List.length (state.emit q.snd.snd.snd.fst)
+ht : 5 ≤ List.length (state.emit q.snd.snd.snd.snd)
+hd : 0 < List.length (digits q.fst)
+⊢ 70 ≤ List.length (row.emit q)
+WholeProof.lean:264:6: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  b ≥ 70
+  b + c + d ≤ 236
+where
+ b := ↑(List.length (row.emit a))
+ c := ↑(List.length fileHead)
+ d := ↑(List.length ending)
+WholeProof.lean:267:6: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  g ≥ 0
+  f ≥ 0
+  e ≥ 0
+  d ≥ 0
+  c ≥ 70
+  c + d + e + f + g ≤ 236
+where
+ c := ↑(List.length (row.emit a))
+ d := ↑(List.length fileHead)
+ e := ↑(List.length (row.emit b))
+ f := ↑(List.length (D1Array.putTail row bs))
+ g := ↑(List.length ending)
+WholeProof.lean:266:128: error: This simp argument is unused:
+  List.length_nil
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [emit, shape, after, before, nonemptyArray, D1Array.put, D1Array.putTail, List.length_append,
+    List.length_cons]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+WholeProof.lean:336:4: error: exponent 8192 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+WholeProof.lean:337:4: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+WholeProof.lean:339:4: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information

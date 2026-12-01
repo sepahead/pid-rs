@@ -1,0 +1,298 @@
+{
+  "all_positive_three_bit_compositions": {
+    "8": {
+      "eligible_query_tables": [],
+      "empirical_product_tables": 1,
+      "positive_compositions": 1
+    },
+    "9": {
+      "eligible_query_tables": [],
+      "empirical_product_tables": 0,
+      "positive_compositions": 8
+    },
+    "10": {
+      "eligible_query_tables": [],
+      "empirical_product_tables": 0,
+      "positive_compositions": 36
+    },
+    "11": {
+      "eligible_query_tables": [],
+      "empirical_product_tables": 0,
+      "positive_compositions": 120
+    },
+    "12": {
+      "eligible_query_tables": [],
+      "empirical_product_tables": 6,
+      "positive_compositions": 330
+    },
+    "13": {
+      "eligible_query_tables": [],
+      "empirical_product_tables": 0,
+      "positive_compositions": 792
+    },
+    "14": {
+      "eligible_query_tables": [],
+      "empirical_product_tables": 0,
+      "positive_compositions": 1716
+    },
+    "15": {
+      "eligible_query_tables": [],
+      "empirical_product_tables": 0,
+      "positive_compositions": 3432
+    },
+    "16": {
+      "eligible_query_tables": [
+        [
+          3,
+          1,
+          3,
+          1,
+          3,
+          1,
+          3,
+          1
+        ],
+        [
+          3,
+          3,
+          1,
+          1,
+          3,
+          3,
+          1,
+          1
+        ],
+        [
+          3,
+          3,
+          3,
+          3,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "empirical_product_tables": 7,
+      "positive_compositions": 6435
+    }
+  },
+  "canonical_bytes": 878,
+  "canonical_sha256": "738576bb969cd385e7b0663c578207ee578348b17e332a81bbcf8b7bf093327f",
+  "fixed_three_bit_example": {
+    "anchors": [
+      "1",
+      "2",
+      "3"
+    ],
+    "controls": 3,
+    "counts_in_lex_binary_source_order": [
+      3,
+      3,
+      3,
+      3,
+      1,
+      1,
+      1,
+      1
+    ],
+    "false_comparisons": 195,
+    "joint_keys": 10,
+    "profiles": {
+      "128": [
+        1,
+        1,
+        1
+      ],
+      "136": [
+        4,
+        1,
+        1
+      ],
+      "160": [
+        1,
+        1,
+        4
+      ],
+      "168": [
+        4,
+        1,
+        4
+      ],
+      "170": [
+        7,
+        1,
+        4
+      ],
+      "192": [
+        1,
+        2,
+        1
+      ],
+      "200": [
+        4,
+        2,
+        1
+      ],
+      "204": [
+        4,
+        3,
+        1
+      ],
+      "224": [
+        1,
+        2,
+        4
+      ],
+      "232": [
+        4,
+        2,
+        4
+      ],
+      "234": [
+        7,
+        2,
+        4
+      ],
+      "236": [
+        4,
+        3,
+        4
+      ],
+      "238": [
+        7,
+        3,
+        4
+      ],
+      "240": [
+        1,
+        2,
+        5
+      ],
+      "248": [
+        4,
+        2,
+        5
+      ],
+      "250": [
+        7,
+        2,
+        5
+      ],
+      "252": [
+        4,
+        3,
+        5
+      ],
+      "254": [
+        7,
+        3,
+        5
+      ]
+    },
+    "total": 16,
+    "true_comparisons": 129
+  },
+  "minima_and_one_odds_numerator_vector": {
+    "2": [
+      6,
+      [
+        1,
+        2
+      ]
+    ],
+    "3": [
+      16,
+      [
+        1,
+        1,
+        3
+      ]
+    ],
+    "4": [
+      48,
+      [
+        1,
+        1,
+        2,
+        3
+      ]
+    ],
+    "5": [
+      144,
+      [
+        1,
+        1,
+        1,
+        2,
+        5
+      ]
+    ],
+    "6": [
+      432,
+      [
+        1,
+        1,
+        1,
+        2,
+        2,
+        5
+      ]
+    ],
+    "7": [
+      1152,
+      [
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3
+      ]
+    ],
+    "8": [
+      3456,
+      [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        3
+      ]
+    ],
+    "9": [
+      8748,
+      [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    ],
+    "10": [
+      26244,
+      [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    ]
+  },
+  "wire_reference_sha256": "de02bbc22fb26c7d94c3cd79af7f4dee075c5096ac3bceab571756a0bd2a0608"
+}

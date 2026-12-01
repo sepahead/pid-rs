@@ -1,0 +1,65 @@
+{
+  "axioms": {},
+  "candidate": "3801dbbb25d6e3a7cd34374f807a89e31a78d102a836e9dd3d93b1cbf35bcf7f",
+  "commands": [
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "compile-RegistryData",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "fresh-RegistryData",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "compile-OrderModel",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "fresh-OrderModel",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "compile-Controls",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "fresh-Controls",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 830,
+      "exit": 1,
+      "label": "compile-OrderProof",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "f05b41dd3aaa65b30f44f19c52570eeb233e7f036ceb87f7ff17ae176305e2b1"
+    }
+  ],
+  "field": "f41998317fecdbd7b1cbac20c281b6af137e2483985584e335fafd96675b49a5",
+  "objects": {
+    "Controls.olean": "63dfc8d78671e24c8cbccdb08f886513cd16c18b328d8e9b0823f88f05518a72",
+    "OrderModel.olean": "175a58809f72c7416a90c7c2a9c2fdb0bebb8db6608a4ca4c11975a92018509b",
+    "RegistryData.olean": "741c19981af4e2df78c131c355b03e831249198a47c2f3a083113d13d4b39a28"
+  },
+  "pass": false,
+  "proof_sha": "846bbdb5a0839adf390f0d97ba366bbf580e0ca82fd95a682d90c13f08f56edc",
+  "reason": "compile OrderProof: unexpected native outcome compile-OrderProof",
+  "terms": {}
+}

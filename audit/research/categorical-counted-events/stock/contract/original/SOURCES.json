@@ -1,0 +1,65 @@
+{
+  "commit": "89d2051396a5159feaa00569363ca72267c4ae44",
+  "files": {
+    "arithmetic.py": {
+      "blob": "7922c494142ee6491ec07dd657ab5e8f7d92790c",
+      "path": "audit/research/three-source-six-certificate-observations/arithmetic.py",
+      "sha256": "b8e01525e86297b370b845c0d63be5a21b1bcccc702c9d172a9af3664cc9f6e2"
+    },
+    "negative/B.json": {
+      "blob": "7ddda3846ce2ba194816184b79db79903c7efd40",
+      "path": "audit/research/three-source-six-certificate-observations/cases/negative/B.json",
+      "sha256": "3c3e8c1779c7f30f07dcd75fbc37aca39eb78de0f4d7fbba1d18335c3bdc5c61"
+    },
+    "permute_negative/B.json": {
+      "blob": "f29ddb7a930fedc8b15ed1a16e2dae4c7daf7023",
+      "path": "audit/research/three-source-six-certificate-observations/cases/permute_negative/B.json",
+      "sha256": "87004dd282b13ea6aa9d877d08b4975b4554e221e598906955a0541aaeaf6fea"
+    },
+    "relabel_negative/B.json": {
+      "blob": "e69dedb9ece0a93d70fe59da4b2fd0e7108edcf2",
+      "path": "audit/research/three-source-six-certificate-observations/cases/relabel_negative/B.json",
+      "sha256": "5dc9e709d78edba20ace41be7130f670c5382a21eae7ea3f2c774ced8087b840"
+    },
+    "replicate_unit/B.json": {
+      "blob": "dbbd72f37372b695795ea29c7ad30f9705596a12",
+      "path": "audit/research/three-source-six-certificate-observations/cases/replicate_unit/B.json",
+      "sha256": "afbfd3782b7e512f0342cee264c55a4728b737e6a81bb5fc4fde1e612b2cc6ec"
+    },
+    "specification/conventions.md": {
+      "blob": "7b46d1cf3c93b1a226905cacc3267886e25ed171",
+      "path": "claims/SX-CERTIFIED-AVERAGED-PID3-001/conventions.md",
+      "sha256": "2d14bea9d6f0a2d07493ddaf7d89a130f4ad62680319cb9efba465590c2250c7"
+    },
+    "specification/failures/event-connective-and-target-mutations.md": {
+      "blob": "cf7bbbb8c7d3b07f824f3ff8af2abbf21932dbc7",
+      "path": "claims/SX-CERTIFIED-AVERAGED-PID3-001/failures/event-connective-and-target-mutations.md",
+      "sha256": "b16b5210f98b5f5f148faa27a4cb4d27ed235d9fec30624214cf6bf6ebf339ad"
+    },
+    "specification/obligations.md": {
+      "blob": "61fdbc3825cc877d0c7cf70f6c6e60c1d3136427",
+      "path": "claims/SX-CERTIFIED-AVERAGED-PID3-001/obligations.md",
+      "sha256": "054bfc40bc18bdbc86918b1b47f169aa69b7e6343d5faa85e4940933583269fe"
+    },
+    "specification/source-correspondence-v4.md": {
+      "blob": "8b806a7a257352ceb4500e8905a4d7a2a36bc9b9",
+      "path": "claims/SX-CERTIFIED-AVERAGED-PID3-001/source-correspondence-v4.md",
+      "sha256": "cc2f228fec62603da61e5fd3f75550a727978aeda20225abe80b5d9be2fdce0d"
+    },
+    "unit/B.json": {
+      "blob": "3759bd1af1c7c4df420b79b6f2e1d726add02cb1",
+      "path": "audit/research/three-source-six-certificate-observations/cases/unit/B.json",
+      "sha256": "41de74265a1875a0d8bb8164ab9f3559c661c1b3925a845c6a1739ae9136b9e6"
+    },
+    "weighted/B.json": {
+      "blob": "d184ec22b16f0395af29a286d227d209df55e35a",
+      "path": "audit/research/three-source-six-certificate-observations/cases/weighted/B.json",
+      "sha256": "a2283be441dbbd8709fe1132713b8db668e21700c66826577c370749d5a42d92"
+    },
+    "wire.py": {
+      "blob": "a1af87ddf06d1be1c3de9b3363491cb3efcd579a",
+      "path": "audit/research/categorical-count-table-encoding/wire.py",
+      "sha256": "de02bbc22fb26c7d94c3cd79af7f4dee075c5096ac3bceab571756a0bd2a0608"
+    }
+  }
+}

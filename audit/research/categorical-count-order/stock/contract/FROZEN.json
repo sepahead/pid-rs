@@ -1,0 +1,21 @@
+{
+  "Controls.lean": "e80c63e330f2b9da6953ffb3976201b5f66d5ecfd52e778371ecd824ecc97f1b",
+  "Fin3Contract.lean.source": "61c8d92c30a934c91aa025c27d24468619f6974fdc9154edba57d5deb701a55e",
+  "OrderAudit.lean": "6a65bb82a63dc85a1437f9ba2477fb2cb51d60caaca7a91d11dae0b897077900",
+  "OrderModel.lean": "7ea77a98640fd6473db8c920ef25ee6aba64c419b5e2c64abb5834896d1831a7",
+  "OrderProof.template": "ae7515555a2e58ac93575ca49d18d3f8a4043a06647bfb067f27ce2202f8255d",
+  "OrderRecords.lean": "a4335bf22b2004da984f3f592247ddb0e7ac6381a9b6f38881fb22a611c34293",
+  "PRIOR-OBJECTS.json": "f7cb33cbd670ddf8555c45f7f4ca07b70c2fb7730684246a0b5a13772c7cf6fa",
+  "RegistryData.lean": "8be251ddd8fc6ac3706f174dae53203990308fe6e7480fa3d961da99dd19a79a",
+  "SUPPLIER.json": "34fcc7c8a5b76726cf790bea57c761fa7b46fed07a900f44dd0afde2d5f97897",
+  "TASK.md": "4055da01c9a47ea3876512de7e167acc1c95f137e8905e7d5f50fb83dff5a257",
+  "W02.smt2": "e503d85f5b6fe842c0900043283147f23055a4c5f4cf19e2914080cfbab692a0",
+  "WrongDirection.lean": "135819d1deae6f7101e7096b0ba6175347f60d984f5d45396b6f2646da53baaf",
+  "WrongFull.lean": "1c61c18418b3d3328df146b0f102f583e427fbe12218fd912a4bf0f2d22b6b6c",
+  "WrongLabel.lean": "0a7a8f834c27931f9302df2cfcc932df11565bf45631f67fcbb2e1908eddec45",
+  "WrongTable.lean": "b72625b3858ccd0826dfc2cb37aac627ecc679dc02c3870442d51bbc78d2a37c",
+  "WrongTarget.lean": "cfa48957e842af98115e1954c0c9ea16ebcf6f473d2c4200eff7c6385160e52a",
+  "WrongWidth.lean": "620d63bbfded5c4c7f9882c22552a506f03da1b4da28d1ec67199e32f44137aa",
+  "interface.py": "a6819be8a4bdfc7bc38e23b4f8211402e6b1ca21fd91c64ea01557d0b24fa2df",
+  "stock_judge.py": "8e4205fc24d0b2dc79eb39df823a0df453f743189bc18f4d85bf540bffa70817"
+}

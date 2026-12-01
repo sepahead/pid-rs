@@ -1,0 +1,305 @@
+{
+  "controls": {
+    "all-unit-number-distinct": 7,
+    "omit-occupied-a": "both complete query keys must be occupied",
+    "omit-occupied-b": "both complete query keys must be occupied",
+    "omit-pattern-1": [
+      0,
+      13
+    ],
+    "omit-pattern-2": [
+      1,
+      14
+    ],
+    "omit-pattern-3": [
+      2,
+      6
+    ],
+    "omit-pattern-4": [
+      3,
+      15
+    ],
+    "omit-pattern-5": [
+      1,
+      11
+    ],
+    "omit-pattern-6": [
+      0,
+      9
+    ]
+  },
+  "distinct_profiles": 18,
+  "individual_profiles": [
+    {
+      "accepted_proper_weight": 21,
+      "family": [
+        1
+      ],
+      "signed_factors": [
+        "715/736",
+        "65/23"
+      ],
+      "target_conditionals": [
+        "22/23",
+        "1/23"
+      ]
+    },
+    {
+      "accepted_proper_weight": 38,
+      "family": [
+        2
+      ],
+      "signed_factors": [
+        "507/512",
+        "13/8"
+      ],
+      "target_conditionals": [
+        "39/40",
+        "1/40"
+      ]
+    },
+    {
+      "accepted_proper_weight": 4,
+      "family": [
+        3
+      ],
+      "signed_factors": [
+        "325/384",
+        "65/6"
+      ],
+      "target_conditionals": [
+        "5/6",
+        "1/6"
+      ]
+    },
+    {
+      "accepted_proper_weight": 56,
+      "family": [
+        4
+      ],
+      "signed_factors": [
+        "3705/3712",
+        "65/58"
+      ],
+      "target_conditionals": [
+        "57/58",
+        "1/58"
+      ]
+    },
+    {
+      "accepted_proper_weight": 16,
+      "family": [
+        5
+      ],
+      "signed_factors": [
+        "1105/1152",
+        "65/18"
+      ],
+      "target_conditionals": [
+        "17/18",
+        "1/18"
+      ]
+    },
+    {
+      "accepted_proper_weight": 32,
+      "family": [
+        6
+      ],
+      "signed_factors": [
+        "2145/2176",
+        "65/34"
+      ],
+      "target_conditionals": [
+        "33/34",
+        "1/34"
+      ]
+    },
+    {
+      "accepted_proper_weight": 0,
+      "family": [
+        7
+      ],
+      "signed_factors": [
+        "65/128",
+        "65/2"
+      ],
+      "target_conditionals": [
+        "1/2",
+        "1/2"
+      ]
+    },
+    {
+      "accepted_proper_weight": 55,
+      "family": [
+        1,
+        2
+      ],
+      "signed_factors": [
+        "455/456",
+        "65/57"
+      ],
+      "target_conditionals": [
+        "56/57",
+        "1/57"
+      ]
+    },
+    {
+      "accepted_proper_weight": 61,
+      "family": [
+        1,
+        4
+      ],
+      "signed_factors": [
+        "2015/2016",
+        "65/63"
+      ],
+      "target_conditionals": [
+        "62/63",
+        "1/63"
+      ]
+    },
+    {
+      "accepted_proper_weight": 53,
+      "family": [
+        1,
+        6
+      ],
+      "signed_factors": [
+        "351/352",
+        "13/11"
+      ],
+      "target_conditionals": [
+        "54/55",
+        "1/55"
+      ]
+    },
+    {
+      "accepted_proper_weight": 62,
+      "family": [
+        2,
+        4
+      ],
+      "signed_factors": [
+        "4095/4096",
+        "65/64"
+      ],
+      "target_conditionals": [
+        "63/64",
+        "1/64"
+      ]
+    },
+    {
+      "accepted_proper_weight": 54,
+      "family": [
+        2,
+        5
+      ],
+      "signed_factors": [
+        "3575/3584",
+        "65/56"
+      ],
+      "target_conditionals": [
+        "55/56",
+        "1/56"
+      ]
+    },
+    {
+      "accepted_proper_weight": 60,
+      "family": [
+        3,
+        4
+      ],
+      "signed_factors": [
+        "3965/3968",
+        "65/62"
+      ],
+      "target_conditionals": [
+        "61/62",
+        "1/62"
+      ]
+    },
+    {
+      "accepted_proper_weight": 20,
+      "family": [
+        3,
+        5
+      ],
+      "signed_factors": [
+        "1365/1408",
+        "65/22"
+      ],
+      "target_conditionals": [
+        "21/22",
+        "1/22"
+      ]
+    },
+    {
+      "accepted_proper_weight": 36,
+      "family": [
+        3,
+        6
+      ],
+      "signed_factors": [
+        "2405/2432",
+        "65/38"
+      ],
+      "target_conditionals": [
+        "37/38",
+        "1/38"
+      ]
+    },
+    {
+      "accepted_proper_weight": 48,
+      "family": [
+        5,
+        6
+      ],
+      "signed_factors": [
+        "637/640",
+        "13/10"
+      ],
+      "target_conditionals": [
+        "49/50",
+        "1/50"
+      ]
+    },
+    {
+      "accepted_proper_weight": 63,
+      "family": [
+        1,
+        2,
+        4
+      ],
+      "signed_factors": [
+        "1",
+        "1"
+      ],
+      "target_conditionals": [
+        "64/65",
+        "1/65"
+      ]
+    },
+    {
+      "accepted_proper_weight": 52,
+      "family": [
+        3,
+        5,
+        6
+      ],
+      "signed_factors": [
+        "3445/3456",
+        "65/54"
+      ],
+      "target_conditionals": [
+        "53/54",
+        "1/54"
+      ]
+    }
+  ],
+  "opposite_signs_across_unordered_pairs": 153,
+  "rows": 8,
+  "targets": 2,
+  "total": 65,
+  "word_bytes": 738,
+  "word_sha256": "d50ce1bd615fb5b864716e80a6e1052da2e8a13d50ed5d176bc3a18b651ce84e"
+}

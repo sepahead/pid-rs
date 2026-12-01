@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640pt" height="323pt" viewBox="0 0 640 323" role="img" aria-labelledby="title desc">
+<title id="title">How three observations give a negative signed information contribution</title>
+<desc id="desc">Each observation is used as a reference. A match to source 2 or source 3 gives counts 2, 2 and 3. The ratio of the two products is nine sixteenths.</desc>
+<rect x="0" y="0" width="640" height="323" fill="#fff"/>
+<text x="18" y="24" font-family="Source Sans Pro, sans-serif" font-size="11" text-anchor="start" font-weight="700" fill="#1F6968">COUNTS IN A THREE-SOURCE FREQUENCY TABLE</text>
+<text x="18" y="52" font-family="Source Sans Pro, sans-serif" font-size="23" text-anchor="start" font-weight="700" fill="#1F3F60">How a signed atom becomes negative</text>
+<text x="18" y="73" font-family="Source Sans Pro, sans-serif" font-size="13" text-anchor="start" font-weight="400" fill="#2C3E50">Count every observation that matches source 2 or source 3 of the reference. Count each match once.</text>
+<path d="M18 87H622" stroke="#D2E0E2" stroke-width="1"/>
+<text x="51" y="106" font-family="Source Sans Pro, sans-serif" font-size="11.6" text-anchor="middle" font-weight="700" fill="#1F6968">Reference</text>
+<text x="141" y="106" font-family="Source Sans Pro, sans-serif" font-size="11.6" text-anchor="middle" font-weight="700" fill="#1F6968">Sources 1, 2, 3</text>
+<text x="224" y="106" font-family="Source Sans Pro, sans-serif" font-size="11.6" text-anchor="middle" font-weight="700" fill="#1F6968">Target</text>
+<text x="318" y="106" font-family="Source Sans Pro, sans-serif" font-size="11.6" text-anchor="middle" font-weight="700" fill="#1F6968">Source match</text>
+<text x="409" y="106" font-family="Source Sans Pro, sans-serif" font-size="11.6" text-anchor="middle" font-weight="700" fill="#1F6968">Same target</text>
+<text x="500" y="106" font-family="Source Sans Pro, sans-serif" font-size="11.6" text-anchor="middle" font-weight="700" fill="#1F6968">Both</text>
+<text x="581" y="106" font-family="Source Sans Pro, sans-serif" font-size="11.6" text-anchor="middle" font-weight="700" fill="#1F6968">Count</text>
+<text x="51" y="130" font-family="Source Sans Pro, sans-serif" font-size="14" text-anchor="middle" font-weight="400" fill="#2C3E50">1</text>
+<text x="141" y="130" font-family="Source Sans Pro, sans-serif" font-size="14" text-anchor="middle" font-weight="400" fill="#2C3E50">(1, 0, 1)</text>
+<text x="224" y="130" font-family="Source Sans Pro, sans-serif" font-size="14" text-anchor="middle" font-weight="400" fill="#2C3E50">1</text>
+<text x="318" y="130" font-family="Source Sans Pro, sans-serif" font-size="14" text-anchor="middle" font-weight="400" fill="#2C3E50">2</text>
+<text x="409" y="130" font-family="Source Sans Pro, sans-serif" font-size="14" text-anchor="middle" font-weight="400" fill="#2C3E50">2</text>
+<text x="500" y="130" font-family="Source Sans Pro, sans-serif" font-size="14" text-anchor="middle" font-weight="400" fill="#2C3E50">1</text>
+<text x="581" y="130" font-family="Source Sans Pro, sans-serif" font-size="14" text-anchor="middle" font-weight="400" fill="#2C3E50">1</text>
+<text x="51" y="151" font-family="Source Sans Pro, sans-serif" font-size="14" text-anchor="middle" font-weight="400" fill="#2C3E50">2</text>
+<text x="141" y="151" font-family="Source Sans Pro, sans-serif" font-size="14" text-anchor="middle" font-weight="400" fill="#2C3E50">(1, 1, 0)</text>
+<text x="224" y="151" font-family="Source Sans Pro, sans-serif" font-size="14" text-anchor="middle" font-weight="400" fill="#2C3E50">1</text>
+<text x="318" y="151" font-family="Source Sans Pro, sans-serif" font-size="14" text-anchor="middle" font-weight="400" fill="#2C3E50">2</text>
+<text x="409" y="151" font-family="Source Sans Pro, sans-serif" font-size="14" text-anchor="middle" font-weight="400" fill="#2C3E50">2</text>
+<text x="500" y="151" font-family="Source Sans Pro, sans-serif" font-size="14" text-anchor="middle" font-weight="400" fill="#2C3E50">1</text>
+<text x="581" y="151" font-family="Source Sans Pro, sans-serif" font-size="14" text-anchor="middle" font-weight="400" fill="#2C3E50">1</text>
+<text x="51" y="172" font-family="Source Sans Pro, sans-serif" font-size="14" text-anchor="middle" font-weight="400" fill="#2C3E50">3</text>
+<text x="141" y="172" font-family="Source Sans Pro, sans-serif" font-size="14" text-anchor="middle" font-weight="400" fill="#2C3E50">(1, 1, 1)</text>
+<text x="224" y="172" font-family="Source Sans Pro, sans-serif" font-size="14" text-anchor="middle" font-weight="400" fill="#2C3E50">0</text>
+<text x="318" y="172" font-family="Source Sans Pro, sans-serif" font-size="14" text-anchor="middle" font-weight="400" fill="#2C3E50">3</text>
+<text x="409" y="172" font-family="Source Sans Pro, sans-serif" font-size="14" text-anchor="middle" font-weight="400" fill="#2C3E50">1</text>
+<text x="500" y="172" font-family="Source Sans Pro, sans-serif" font-size="14" text-anchor="middle" font-weight="400" fill="#2C3E50">1</text>
+<text x="581" y="172" font-family="Source Sans Pro, sans-serif" font-size="14" text-anchor="middle" font-weight="400" fill="#2C3E50">1</text>
+<path d="M18 184H622" stroke="#D2E0E2" stroke-width="1"/>
+<text x="18" y="206" font-family="Source Sans Pro, sans-serif" font-size="13.6" text-anchor="start" font-weight="700" fill="#1F3F60">Informative product</text>
+<text x="280" y="206" font-family="Source Sans Pro, sans-serif" font-size="14.2" text-anchor="start" font-weight="400" fill="#2C3E50">(3/2) × (3/2) × 1</text>
+<text x="621" y="206" font-family="Source Sans Pro, sans-serif" font-size="15" text-anchor="end" font-weight="700" fill="#1F3F60">9/4</text>
+<text x="18" y="229" font-family="Source Sans Pro, sans-serif" font-size="13.6" text-anchor="start" font-weight="700" fill="#1F3F60">Misinformative product</text>
+<text x="280" y="229" font-family="Source Sans Pro, sans-serif" font-size="14.2" text-anchor="start" font-weight="400" fill="#2C3E50">2 × 2 × 1</text>
+<text x="621" y="229" font-family="Source Sans Pro, sans-serif" font-size="15" text-anchor="end" font-weight="700" fill="#1F3F60">4</text>
+<rect x="18" y="243" width="604" height="39" rx="3" fill="#F7F3E9"/>
+<text x="29" y="267" font-family="Source Sans Pro, sans-serif" font-size="16" text-anchor="start" font-weight="700" fill="#743E37">Signed product  =  (9/4) ÷ 4  =  9/16</text>
+<text x="612" y="267" font-family="Source Sans Pro, sans-serif" font-size="15" text-anchor="end" font-weight="700" fill="#743E37">ln(9/16) / 3  =  -0.19179 nats</text>
+<text x="18" y="301" font-family="Source Sans Pro, sans-serif" font-size="12.2" text-anchor="start" font-weight="400" fill="#2C3E50">The only lower rule also permits a match to source 1. It always matches because source 1 is constant.</text>
+<text x="18" y="318" font-family="Source Sans Pro, sans-serif" font-size="12.2" text-anchor="start" font-weight="400" fill="#2C3E50">Both products at that lower rule equal one. Dividing them out leaves the displayed atom products.</text>
+</svg>

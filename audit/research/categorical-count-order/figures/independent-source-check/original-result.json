@@ -1,0 +1,214 @@
+{
+  "missing-pattern-5": {
+    "bytes": 807,
+    "diagnostic": [],
+    "disagreements": 19,
+    "generated": {
+      "count-order-chains.pdf": "a4d3134b1f00629a6ed7f0150c94f45378544264133df9161ceda36138ea8f4c",
+      "count-order-chains.svg": "b279150fe895035feec59dd0c5aacf9208ecf5a0cb17747b135a9df4cbdc5415"
+    },
+    "input": "526cebdda10a8bc20ba5eafbe3a137b836b6cc3f05c919b7b1d0bcb265cbb3a0",
+    "native_status": 0,
+    "source": "58f93253926b3f6c1938d1bde7a36afc72b1778a81e04d3833441ac60367097e",
+    "total_comparisons": 324,
+    "two_triples": [
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        3,
+        1,
+        2
+      ]
+    ],
+    "wrong_ordered_pairs": [
+      [
+        3,
+        7
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        14
+      ],
+      [
+        10,
+        7
+      ],
+      [
+        11,
+        1
+      ],
+      [
+        12,
+        7
+      ],
+      [
+        12,
+        9
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        13,
+        2
+      ],
+      [
+        13,
+        14
+      ],
+      [
+        15,
+        1
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        15,
+        14
+      ],
+      [
+        17,
+        1
+      ],
+      [
+        17,
+        14
+      ]
+    ]
+  },
+  "new-missing-pattern-2": {
+    "bytes": 807,
+    "diagnostic": [],
+    "disagreements": 14,
+    "generated": {
+      "count-order-chains.pdf": "02204cc415ff96e4860f94543b46abd7e29fce29b799187a7ba99145d8f521b6",
+      "count-order-chains.svg": "090a0a3ea2c3bee9a4e5fa5e135604a09cd89c93d52552b5ce5a8f7de0795c00"
+    },
+    "input": "794005131581315222610acf4d772783139ab2681984b6447af524b458cd3c5e",
+    "native_status": 0,
+    "source": "58f93253926b3f6c1938d1bde7a36afc72b1778a81e04d3833441ac60367097e",
+    "total_comparisons": 324,
+    "two_triples": [
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        3,
+        1,
+        2
+      ]
+    ],
+    "wrong_ordered_pairs": [
+      [
+        1,
+        8
+      ],
+      [
+        1,
+        9
+      ],
+      [
+        1,
+        12
+      ],
+      [
+        1,
+        14
+      ],
+      [
+        1,
+        17
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        10,
+        8
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        11,
+        8
+      ],
+      [
+        11,
+        9
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        11,
+        17
+      ],
+      [
+        16,
+        8
+      ]
+    ]
+  },
+  "original": {
+    "bytes": 807,
+    "diagnostic": [],
+    "disagreements": 0,
+    "generated": {
+      "count-order-chains.pdf": "fc51e47bd2f91f2c3fe0fb0f8de916e22fe66da269c097bc40856faa4d13d38a",
+      "count-order-chains.svg": "ea7c18d6faad38c2d8c09e741da94b7bf0ea8c3b30d36bee92fe3b75c2281800"
+    },
+    "input": "56078de1c0d8a693c2e109e4df342e2110f235e361078d513edba8a393144849",
+    "native_status": 0,
+    "source": "58f93253926b3f6c1938d1bde7a36afc72b1778a81e04d3833441ac60367097e",
+    "total_comparisons": 324,
+    "two_triples": [
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        3,
+        1,
+        2
+      ]
+    ],
+    "wrong_ordered_pairs": []
+  }
+}

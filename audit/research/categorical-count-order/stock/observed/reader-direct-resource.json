@@ -1,0 +1,20 @@
+{
+  "direct_judge": {
+    "elapsed_seconds": 125.70323870808352,
+    "max_sampled_group_rss_bytes": 1048461312,
+    "reason": null,
+    "rss_limit_bytes": 1073741824,
+    "source_receipt_sha256": "4afdf2c5ad9c4bbdbd9a9fcbcc92174e2d9de2c97a8b059df18141a814ce8a0f",
+    "status": 0
+  },
+  "evidence": "Separate observer on the same host, underlying field and toolchain. First invocation stopped under the group ceiling. The direct judge then reproduced each of 66 streams, five object identities, 16 complete declaration records and the original final scientific result.",
+  "extra_parent": {
+    "elapsed_seconds": 114.34885829198174,
+    "max_sampled_group_rss_bytes": 1080623104,
+    "reason": "local memory, pressure or wall boundary reached",
+    "rss_limit_bytes": 1073741824,
+    "source_receipt_sha256": "4c59fcadf1b0e1f76c4c119aa059096fdf38980cf0beb5c64a90461f6428b3b8",
+    "status": null
+  },
+  "scientific_sha256": "802b0056e4c87b45830a77e832bf809ba3e2bee658e9a627f8b5b099f907b0a0"
+}

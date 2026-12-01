@@ -1,0 +1,62 @@
+prelude
+import OrderModel
+import Init.Omega
+set_option autoImplicit false
+set_option maxRecDepth 12000
+set_option maxHeartbeats 7000000
+namespace CountOrder
+open CountedEvent
+open D1Whole (Table Key Bytes)
+
+theorem lookup_node (i : Node) : registry[i.val]? = some (node i) := by
+@@PROOF lookup_node@@
+theorem source_identities : ∀ i : Node,
+    (node i).map code = Literals.registryMasks i ∧
+    Literals.familyLiterals[i.val]? = some (familyCode (node i)) := by
+@@PROOF source_identities@@
+theorem row_bits (i j : Node) : Literals.expectedZeta i j = true ↔ bitOrder i j := by
+@@PROOF row_bits@@
+theorem three_counts (i j : Node) : Literals.expectedZeta i j = true ↔ SOrder i j := by
+@@PROOF three_counts@@
+theorem pattern_bound (z x : Key) : CountedEvent.pattern z x < 8 := by
+@@PROOF pattern_bound@@
+theorem mask_at (ms : List Mask) (z x : Key) :
+    accepts ms (CountedEvent.pattern z x) = matchOne ms z x := by
+@@PROOF mask_at@@
+theorem probe_admission : ∀ k : Chain,
+    D1Whole.readFile (D1Whole.emit (probeRows k)) = some (probeRows k) ∧
+    0 < D1Whole.weight (probeRows k) (center "0") := by
+@@PROOF probe_admission@@
+theorem combined_admission : D1Whole.readFile (D1Whole.emit combined) = some combined ∧
+    ∀ k : Chain, 0 < D1Whole.weight combined (center (stratum k)) := by
+@@PROOF combined_admission@@
+theorem probes_joint : ∀ (i : Node) (k : Chain),
+    (observe (probeRows k) (node i) (center "0")).v = sig i k ∧
+    stratifiedSig i k = sig i k := by
+@@PROOF probes_joint@@
+theorem read_node (w : Bytes) (rs : Table) (i : Node) (z : Key)
+    (h : D1Whole.readFile w = some rs) :
+    readCounts w i.val z = some (rs,observe rs (node i) z) := by
+@@PROOF read_node@@
+theorem table_mono (i j : Node) (h : bitOrder i j) (rs : Table) (z : Key) :
+    (observe rs (node i) z).u ≤ (observe rs (node j) z).u ∧
+    (observe rs (node i) z).v ≤ (observe rs (node j) z).v := by
+@@PROOF table_mono@@
+theorem universal_u (i j : Node) : Literals.expectedZeta i j = true ↔ Universal Counts.u i j := by
+@@PROOF universal_u@@
+theorem universal_v (i j : Node) : Literals.expectedZeta i j = true ↔ Universal Counts.v i j := by
+@@PROOF universal_v@@
+theorem one_table (i j : Node) : Literals.expectedZeta i j = true ↔
+    ∀ k : Chain, stratifiedSig i k ≤ stratifiedSig j k := by
+@@PROOF one_table@@
+theorem opposed_pairs :
+    Literals.expectedZeta low1 high1 = false ∧ Literals.expectedZeta low2 high2 = false ∧
+    Literals.expectedZeta low3 high3 = false ∧
+    Literals.expectedZeta low1 high2 = true ∧ Literals.expectedZeta low1 high3 = true ∧
+    Literals.expectedZeta low2 high1 = true ∧ Literals.expectedZeta low2 high3 = true ∧
+    Literals.expectedZeta low3 high1 = true ∧ Literals.expectedZeta low3 high2 = true := by
+@@PROOF opposed_pairs@@
+theorem two_measurements_impossible (f g : Node → Nat) :
+    ¬ (∀ i j : Node, Literals.expectedZeta i j = true ↔ f i ≤ f j ∧ g i ≤ g j) := by
+@@PROOF two_measurements_impossible@@
+end CountOrder

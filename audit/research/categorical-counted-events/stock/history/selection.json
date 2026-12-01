@@ -1,0 +1,35 @@
+{
+  "attempts": [
+    {
+      "candidate": "184bdbeafafd217613cfe4d3fe0428afe192861a90eecfa9f5aa6f8f61a12e3e",
+      "id": "r01",
+      "original": "36d37b755a82c840d3f4c6ae25af2f4f5c6d6dbc2aec6518ce0aa885d309df4f",
+      "reason": "restricted proof syntax: proof alphabet",
+      "status": "failed"
+    },
+    {
+      "candidate": "986e889baa03c62c936b1f50352efa214badf839de8b80339cb95b51885fd91b",
+      "id": "r02",
+      "original": "701d1c35dcc040c97cf99e75394c6e0349bc48b45c392eda81895ca3b8e01eb7",
+      "reason": "EventProof: unexpected command outcome EventProof-compile",
+      "status": "failed"
+    },
+    {
+      "candidate": "86ff85f2d09d6408cdf4f886d4ef66ecb456cee1df50796112fc351232b2b3a8",
+      "id": "r03",
+      "original": "35c98e15f7e623ba689ea57b59b430328deec3956fb09d3196ad623eab01e080",
+      "reason": "EventProof: unexpected command outcome EventProof-compile",
+      "status": "failed"
+    },
+    {
+      "candidate": "fcc80939a3d8520ffb94310a694f989f694525cdf0d2dfe7de158f449475a7ff",
+      "id": "r04",
+      "original": "593c7510874471aa98ea4dc32b94634ec15add2b13ccc6839b198e5850baeba9",
+      "reason": null,
+      "status": "passed"
+    }
+  ],
+  "maximum": 12,
+  "selected": "r04",
+  "selection": "first full pass and fixed optimized repeat; visible judge reused during development"
+}

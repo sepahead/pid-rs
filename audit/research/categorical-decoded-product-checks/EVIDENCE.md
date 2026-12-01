@@ -1,0 +1,23 @@
+# Evidence for the finite comparison
+
+Sepehr Mahmoudian, 2026.
+
+The inputs are twenty named categorical frequency tables, eight rejected inputs and six earlier reports. The population for each positive example is its own positive integer count table. The two calculations use the exact categorical MGW definition. Both have the same source family, target, labels, units and observation weights. The first program forms the source events for individual observations and removes lower products there. The reference collects exponents at each rule and applies the integer inverse. Nine adverse output changes check that matching magnitudes, labels, orientation, signs and exact fractions are required. The test panel and the original reference values were visible to the author of the reader. There is one registered candidate and the selection rule stopped at its first ordinary and optimized pass. These finite checks test the declared examples. [Task](original/field/TASK.md) · [Original routes](original/ROUTES-BEFORE-CANDIDATES.md) · [Review questions](original/field/COUNCIL.md) · [Protected inputs](original/field/FROZEN.json) · [Original candidate registration](original/attempt/REGISTERED.json)
+
+The two original executions returned identical result bytes with SHA-256 `9b1c07b1cf50be5c17a203c40b6238bb3dad5e89e7c58d1b460cdf4629b715f8`. Two further runs of the portable checker compared the complete standard output, standard error and exit status for all 28 input files. Each recovered all 2,160 products and refused all nine changed outputs. The new checker uses the unit tests, data and definitions supplied with the original comparison. The input and mathematical assumptions are shared across the runs. The test also retains the unreduced input and a negative signed atom. Neither repeating the program nor comparing two arithmetic routes constitutes a new human review. [Original ordinary result](original/attempt/ordinary/ACCEPTED.json) · [Original optimized result](original/attempt/optimized/ACCEPTED.json) · [Portable check](check.py)
+
+The positive rational products have a different scope from a certified interval for the natural logarithm of each product. A consistency or calibration theorem for an estimated distribution would require a sampling design. The real-arithmetic result for a count table and its finite Python reader supply neither a general binary64 guarantee nor validation of a continuous or mixed-variable method. The four-page report cites the defining categorical paper and states the size limits. [Printed report](../../../output/pdf/categorical-decoded-product-checks.pdf) · [Primary source](https://arxiv.org/abs/2002.03356v5)
+
+## Read the counts in the figure
+
+The figure generator reads each of three distinct observations from the original negative example. It computes the three source-match counts, the three target counts and the three intersections. It multiplies their ratios and checks those actual fractions against the named signed, informative and misinformative atom products. The lower rule accepts every observation because the first source is constant. The products at that lower rule are one. The colours identify parts of the calculation. Text, integer values, column names, position and signs carry every distinction in grayscale. The first print used space-separated source digits. The selected print encloses the three source values in parentheses and names their order. [Original three observations](original/field/words/old-negative.json) · [Generator](draw_example.py) · [Selected figure](figures/negative-atom.svg)
+
+The publication check examined all four A4 pages at normal size and enlarged the worked example. It checked visual hierarchy, type, column alignment, spacing, reading order, motif source and coherence, restraint, palette identity, separation of ornament from data, redundant labels, grayscale, searchable text, print reproduction, embedded fonts, actual link actions, repeatability, original and derived assets, local style dependencies and the enlarged figure. The counts, formulas and source identities were checked independently of the page layout. To reproduce the PDF from this directory in a full pid-rs checkout, use the commands below. Output paths must be writable. The source figure needs the repository's Source Sans Pro fonts and librsvg. The report needs Pandoc, LuaLaTeX and the repository's publication packages.
+
+~~~
+python3 -I -S -B draw_example.py /tmp/negative-atom.svg
+python3 -I -S -B render_figure.py --output /tmp/negative-atom.pdf
+python3 -I -S -B build.py --output /tmp/categorical-decoded-product-checks.pdf
+~~~
+
+Cite this evidence with the exact software commit or release and the report title. [Software citation](../../../CITATION.cff)

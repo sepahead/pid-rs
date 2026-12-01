@@ -1,0 +1,53 @@
+prelude
+import StateModel
+
+namespace D1Array
+
+theorem tail_complete {α : Type} (f : Field α) (good : Exact f)
+    (xs : List α) (n : Nat) (r : Bytes) (bound : xs.length ≤ n) (ok : All f xs) :
+    readTail f n (putTail f xs ++ r) = some (xs, r) := by
+@@PROOF tailComplete@@
+
+theorem tail_sound {α : Type} (f : Field α) (good : Exact f)
+    (n : Nat) (w : Bytes) (xs : List α) (r : Bytes)
+    (h : readTail f n w = some (xs, r)) :
+    xs.length ≤ n ∧ All f xs ∧ w = putTail f xs ++ r := by
+@@PROOF tailSound@@
+
+theorem array_iff {α : Type} (f : Field α) (good : Exact f)
+    (n : Nat) (w : Bytes) (xs : List α) (r : Bytes) :
+    read f n w = some (xs, r) ↔
+      xs ≠ [] ∧ xs.length ≤ n ∧ All f xs ∧ w = put f xs ++ r := by
+@@PROOF arrayIff@@
+
+theorem state_iff (w : Bytes) (ts : List Bytes) (r : Bytes) :
+    read token 64 w = some (ts, r) ↔
+      ts ≠ [] ∧ ts.length ≤ 64 ∧ (∀ t ∈ ts, D1Token.Admissible t) ∧
+      w = put token ts ++ r := by
+@@PROOF stateIff@@
+
+theorem state_prefix_free (xs ys : List Bytes) (extra : Bytes)
+    (hx : xs ≠ [] ∧ xs.length ≤ 64 ∧ All token xs)
+    (hy : ys ≠ [] ∧ ys.length ≤ 64 ∧ All token ys)
+    (h : put token xs ++ extra = put token ys) : xs = ys ∧ extra = [] := by
+@@PROOF prefixFree@@
+
+theorem tail_length (ts : List Bytes) :
+    (putTail token ts).length = 1 + 3 * ts.length + size ts := by
+@@PROOF tailLength@@
+
+theorem state_length (ts : List Bytes) (nonempty : ts ≠ []) :
+    (put token ts).length = 1 + 3 * ts.length + size ts := by
+@@PROOF stateLength@@
+
+theorem token_mass_bounds (ts : List Bytes) (ok : All token ts) :
+    ts.length ≤ size ts ∧ size ts ≤ 128 * ts.length := by
+@@PROOF massBounds@@
+
+theorem consumed_size (w : Bytes) (ts : List Bytes) (r : Bytes)
+    (h : read token 64 w = some (ts, r)) :
+    5 ≤ (put token ts).length ∧ (put token ts).length ≤ 8385 ∧
+      w.length = (put token ts).length + r.length := by
+@@PROOF consumedSize@@
+
+end D1Array

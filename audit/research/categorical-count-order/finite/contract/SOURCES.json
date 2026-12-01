@@ -1,0 +1,67 @@
+{
+  "EventModel.lean.source": {
+    "bytes": 3112,
+    "sha256": "ec9a10a545bdb56fe1c7d5cadd227fe5501903ca3906808a47b22b003f2fa7e7",
+    "source": "identified in the installed decoded-event package"
+  },
+  "EventProof.lean.source": {
+    "bytes": 7962,
+    "sha256": "bcc3b854d3a5d7592720d1af12f539c219d949841bc8b2bcaa75f87607d351f8",
+    "source": "identified in the installed decoded-event package"
+  },
+  "Fin3Candidate.lean.source": {
+    "bytes": 7782,
+    "sha256": "b14b664a8b808563fe4f34ccebdb31cbd0e2e19250028b16da8a7433b705d36b",
+    "source": "audit/research/finite-three-source-controls/lean/Candidate.lean"
+  },
+  "Fin3Contract.lean.source": {
+    "bytes": 4229,
+    "sha256": "61c8d92c30a934c91aa025c27d24468619f6974fdc9154edba57d5deb701a55e",
+    "source": "audit/research/finite-three-source-controls/lean/Contract.lean"
+  },
+  "W02.smt2": {
+    "bytes": 43261,
+    "sha256": "e503d85f5b6fe842c0900043283147f23055a4c5f4cf19e2914080cfbab692a0",
+    "source": "audit/formal/finite-smt39-qualification-v1/raw/W02-exactly-18-distinct/generator.stdout.smt2"
+  },
+  "W02Candidate.lean.source": {
+    "bytes": 632,
+    "sha256": "e2259d9743113946d6ea56e6f702f819d77a91269a4c4e7d86c9140fe377220d",
+    "source": "audit/research/three-source-w02/lean/W02Candidate.lean"
+  },
+  "W02Data.lean.source": {
+    "bytes": 147393,
+    "sha256": "fec52a6f4a724aa8e12cae13522e86ca37e4cd4c838aacacc7513d79590f3053",
+    "source": "audit/research/three-source-w02/lean/W02OriginalData.lean"
+  },
+  "arithmetic.py": {
+    "bytes": 10423,
+    "sha256": "b8e01525e86297b370b845c0d63be5a21b1bcccc702c9d172a9af3664cc9f6e2",
+    "source": "identified in the installed decoded-event package"
+  },
+  "fin3_smt.py": {
+    "bytes": 32608,
+    "sha256": "62cd492b20b3d908d26e3838d9d648475d1ea92b9ba5c714bab5844e3a4e6eeb",
+    "source": "audit/formal/finite-smt39-qualification-v1/fin3_smt.py"
+  },
+  "finite-replay.json": {
+    "bytes": 10484,
+    "sha256": "800648409214a1cef9e40a42bbb01eeb9b4b6feaac4bdff9b3c17d8535b8e2f9",
+    "source": "audit/research/finite-three-source-controls/observations.json"
+  },
+  "w02-constructor.py": {
+    "bytes": 2514,
+    "sha256": "73913ccab97e64878c472c52ff8b9fd1cf6f8f861dac584d58f2acd3818aa274",
+    "source": "audit/research/three-source-w02/lean_literals.py"
+  },
+  "w02-source.py": {
+    "bytes": 7129,
+    "sha256": "8826c1380b6fd9d6f8945672c0281aa69e7431e75152652c3109650440632302",
+    "source": "audit/research/three-source-w02/source_reader.py"
+  },
+  "wire.py": {
+    "bytes": 5833,
+    "sha256": "de02bbc22fb26c7d94c3cd79af7f4dee075c5096ac3bceab571756a0bd2a0608",
+    "source": "identified in the installed decoded-event package"
+  }
+}

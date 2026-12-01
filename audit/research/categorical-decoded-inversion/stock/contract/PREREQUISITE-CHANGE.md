@@ -1,0 +1,1 @@
+The original source-only qualification stopped before any candidate because the genuine compiled A2Model also imports the checked A2Rows module. This revision supplies its original compiler output, bound by the complete successful algebra return. The seven statements, tests, judge, trust and observation code retain their exact prior bytes.

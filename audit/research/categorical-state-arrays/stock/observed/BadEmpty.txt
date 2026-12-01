@@ -1,0 +1,3 @@
+BadEmpty.lean:4:53: error: Tactic `decide` proved that the proposition
+  D1Array.read token 64 [91, 93] = some ([], [])
+is false

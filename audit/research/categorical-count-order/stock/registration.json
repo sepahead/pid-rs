@@ -1,0 +1,10 @@
+{
+  "attempt": 4,
+  "field": "f41998317fecdbd7b1cbac20c281b6af137e2483985584e335fafd96675b49a5",
+  "predecessor": "ad171339a4424011d020a91865de5ff244dc3b567b6a717ce3729fb6e663d3db",
+  "previous_return": "b1a28a01ecba498b15e0aaf342caae5397a70f4ad3670b55c3db09fa01ef2000",
+  "previous_stdout": "cc1a4b5ee577714c0c0f584e519730f28b82f19e7d5f4a9e0a84a6200316bbe5",
+  "registered_before_edit": true,
+  "route": "Use extensional equality of Fin indices with closed concrete positions, avoiding a partly open index with an inessential proof-valued variable. Earlier full nine-row admitted proof and arithmetic remain unchanged.",
+  "selection": "first successful of six existing slots"
+}

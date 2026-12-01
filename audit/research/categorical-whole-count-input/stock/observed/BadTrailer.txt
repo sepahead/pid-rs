@@ -1,0 +1,3 @@
+BadTrailer.lean:7:0: error: Expression
+  readFile (unitInput ++ [44]) == some unitRows
+did not evaluate to `true`

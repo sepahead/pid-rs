@@ -1,0 +1,92 @@
+prelude
+import A1Model
+import Init.Omega
+namespace A1
+open D1Whole (Key Row Table Bytes)
+open CountedEvent (Counts Mask)
+
+theorem terms_exact (rs : Table) (ms : List Mask) :
+    terms rs ms = rs.map (fun r => (r, CountedEvent.mathematicalCounts rs ms r.2)) := by
+@@PROOF terms_exact@@
+
+theorem terms_rows (rs : Table) (ms : List Mask) : (terms rs ms).map Prod.fst = rs := by
+@@PROOF terms_rows@@
+
+theorem term_iff (w : Bytes) (i : Nat) (rs : Table) (es : List Entry) (r : Row) (v : Counts)
+    (ok : readTerms w i = some (rs,es)) :
+    (r,v) ∈ es ↔ r ∈ rs ∧ CountedEvent.readCounts w i r.2 = some (rs,v) := by
+@@PROOF term_iff@@
+
+theorem accepted_terms (w : Bytes) (i : Nat) (rs : Table) (es : List Entry)
+    (ok : readTerms w i = some (rs,es)) :
+    D1Whole.admitted rs ∧ es.map Prod.fst = rs ∧
+    ∀ r v, (r,v) ∈ es → 0 < r.1 ∧ D1Whole.weight rs r.2 = r.1 ∧
+      r.1 ≤ v.v ∧ v.v ≤ v.u ∧ v.u ≤ v.n ∧ v.v ≤ v.t ∧ v.t ≤ v.n := by
+@@PROOF accepted_terms@@
+
+theorem fold_net (es : List Entry) :
+    fold .net es = div (fold .informative es) (fold .misinformative es) := by
+@@PROOF fold_net@@
+
+theorem factor_positive (c : Part) (v : Counts)
+    (hn : 0 < v.n) (hu : 0 < v.u) (ht : 0 < v.t) (hv : 0 < v.v) :
+    positive (localFactor c v) := by
+@@PROOF factor_positive@@
+
+theorem fold_positive (c : Part) (es : List Entry)
+    (h : ∀ e ∈ es, positive (localFactor c e.2)) : positive (fold c es) := by
+@@PROOF fold_positive@@
+
+theorem fold_scalar (c : Part) (get : Key → Counts) (rs : Table) :
+    fold c (rs.map fun r => (r, get r.2)) = localFactor c (fourProducts get rs) := by
+@@PROOF fold_scalar@@
+
+theorem cumulative_reference (rs : Table) (ms : List Mask) (c : Part) :
+    cumulative rs ms c = reference rs ms c := by
+@@PROOF cumulative_reference@@
+
+theorem decoded_product_iff (w : Bytes) (i : Nat) (c : Part) (q : Ratio) :
+    readCumulative w c i = some q ↔
+    ∃ rs ms, D1Whole.admitted rs ∧ w = D1Whole.emit rs ∧
+      CountedEvent.registry[i]? = some ms ∧ q = reference rs ms c := by
+@@PROOF decoded_product_iff@@
+
+theorem decoded_positive (w : Bytes) (i : Nat) (c : Part) (q : Ratio)
+    (ok : readCumulative w c i = some q) : positive q := by
+@@PROOF decoded_positive@@
+
+theorem local_fold_quotient (rs : Table) (ms : List Mask) :
+    cumulative rs ms .net = div (cumulative rs ms .informative) (cumulative rs ms .misinformative) := by
+@@PROOF local_fold_quotient@@
+
+theorem index_components (c : Part) (i : Fin 18) :
+    indexed (offset c + i.val) = (c, node i) ∧ offset c + i.val < 54 := by
+@@PROOF index_components@@
+
+theorem every_slot (j : Fin 54) :
+    offset (partAt j.val) + j.val % 18 = j.val := by
+@@PROOF every_slot@@
+
+theorem slot_unique (c d : Part) (i j : Fin 18)
+    (same : offset c + i.val = offset d + j.val) : c = d ∧ i = j := by
+@@PROOF slot_unique@@
+
+theorem exact_pack_length (rs : Table) : (pack rs).length = 54 := by
+@@PROOF exact_pack_length@@
+
+theorem decoded_54 (w : Bytes) (rs : Table) (ok : D1Whole.readFile w = some rs)
+    (c : Part) (i : Fin 18) :
+    ∃ xs, read54 w = some xs ∧ xs.length = 54 ∧
+      xs[offset c + i.val]? = some (c, node i, reference rs (node i) c) ∧
+      positive (reference rs (node i) c) := by
+@@PROOF decoded_54@@
+
+theorem bad_input (w : Bytes) (h : D1Whole.readFile w = none) :
+    read54 w = none ∧ ∀ c i, readCumulative w c i = none := by
+@@PROOF bad_input@@
+
+theorem bad_node (w : Bytes) (c : Part) (i : Nat) (h : 18 ≤ i) :
+    readCumulative w c i = none := by
+@@PROOF bad_node@@
+
+end A1

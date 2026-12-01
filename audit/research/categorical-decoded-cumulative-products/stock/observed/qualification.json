@@ -1,0 +1,107 @@
+{
+  "axioms": {},
+  "candidate": "qualification",
+  "commands": [
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "compile-A1Model",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "fresh-A1Model",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "compile-A1Fixtures",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "fresh-A1Fixtures",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "compile-A1Controls",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "fresh-A1Controls",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 119,
+      "exit": 1,
+      "label": "WrongUniform",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "5bea6aa295506ca4ab832ce7d9ccb0c9ebd688b513ee9497f62786b04234f186"
+    },
+    {
+      "bytes": 119,
+      "exit": 1,
+      "label": "WrongSwap",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e4b395b2e89320161e382103771f019da4a0af3014be6e49174914e43f6c0b91"
+    },
+    {
+      "bytes": 120,
+      "exit": 1,
+      "label": "WrongNetDirection",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "265b4324295948eede1f552e1049e1768210a612437a43a26e605a8f974db0fe"
+    },
+    {
+      "bytes": 118,
+      "exit": 1,
+      "label": "WrongPositiveNet",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "4590e141bf4f351ea1ca386d1f2d22bcf452c2b25bd8583c4bf257b88a20d917"
+    },
+    {
+      "bytes": 146,
+      "exit": 1,
+      "label": "WrongBlock",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "44231fd12ea720619613f925820da4366439cf70fe259572791bd09d462615ce"
+    },
+    {
+      "bytes": 128,
+      "exit": 1,
+      "label": "WrongReplication",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e30f582d7b1f9f24ca72c1bae1f5f3a6d9251f26057ec758276b05f574f9a1b4"
+    },
+    {
+      "bytes": 89,
+      "exit": 1,
+      "label": "WrongMissing",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "c4fa493625e3b3c5c379cff03eb75a4d4d8d1e2911e0a9e6936ccd78a2b5547e"
+    }
+  ],
+  "field": "3d521f68f8e9f46c665325c830389448cb5dfec71acb3246e9aaf022d80d43e0",
+  "objects": {
+    "A1Controls.olean": "7034d6bbcdcd764ddfb0ee40b9719a96a5ac1ba9eae80164af5e655b198c6ca2",
+    "A1Fixtures.olean": "d13e6c6d11f96a3061e226aa148637bf550099940ad8a45940d5e2531cdd3d86",
+    "A1Model.olean": "54c604bdf6033e46fba613d1a2ba1ca6fdc0d1236c12bd86cf71518d10b1aa32"
+  },
+  "pass": true,
+  "proof_sha": null,
+  "reason": null,
+  "terms": {}
+}

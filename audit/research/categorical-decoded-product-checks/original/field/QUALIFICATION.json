@@ -1,0 +1,32 @@
+[
+  {
+    "mutation_rejections": [
+      "bool-total",
+      "unknown-field",
+      "reversed-names",
+      "doubled-coefficient",
+      "transposed-order",
+      "dropped-sign",
+      "unreduced",
+      "permuted-fields",
+      "truncated"
+    ],
+    "reference_panel": 20,
+    "sandbox_author_files": "unreadable"
+  },
+  {
+    "mutation_rejections": [
+      "bool-total",
+      "unknown-field",
+      "reversed-names",
+      "doubled-coefficient",
+      "transposed-order",
+      "dropped-sign",
+      "unreduced",
+      "permuted-fields",
+      "truncated"
+    ],
+    "reference_panel": 20,
+    "sandbox_author_files": "unreadable"
+  }
+]

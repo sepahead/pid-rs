@@ -1,0 +1,3 @@
+WrongWidth.lean:5:0: error: Expression
+  sig 6 0 == 0
+did not evaluate to `true`

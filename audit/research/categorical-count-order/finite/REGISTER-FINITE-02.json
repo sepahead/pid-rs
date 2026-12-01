@@ -1,0 +1,12 @@
+{
+  "attempt": 2,
+  "candidate_after_registration": "submission.json; identity will be in a differently named IDENTITY.json",
+  "cause": "The generator output and its custody record shared a case-folded path. The original judge rejected that actual offer for its wrong shape.",
+  "earlier_attempt": "295ae7850bb7c37c77949cf8139bd9c6a0a6120ac136fda4af8313efb7f26515",
+  "earlier_predicate": "4ec6f4afe0ff73810fd84c56a34cf216382a058c3bf1690ccd2841ed61e20a40",
+  "earlier_submission_actually_scored": "787e23154ebdfbde0e05613ef692dd8daeba548c0c5530d8697ede3c3330c1a1",
+  "field": "6f2233533b738df8f859a7c3b36d74d01399723f7b88fa04fe330d446fd6e29e",
+  "resource": "two sequential original modes under existing 1 GiB shared guard",
+  "selection": "first full pass, up to four legal submissions; prior refusal retained",
+  "unchanged_generator": "47c73ececdc8756223568bc918d84923eb78b496c7c8b9c4965e529b54a5a567"
+}

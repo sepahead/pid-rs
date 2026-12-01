@@ -1,0 +1,3 @@
+WrongDirection.lean:5:0: error: Expression
+  Literals.expectedZeta 0 2
+did not evaluate to `true`

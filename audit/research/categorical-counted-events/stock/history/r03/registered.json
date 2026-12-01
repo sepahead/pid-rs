@@ -1,0 +1,8 @@
+{
+  "before": "third candidate after unmodified compiler refused 3 definitions of the second r02 candidate",
+  "field": "91eec3f7289a50c17afe8edde04e99059e319d57595641717a89abbeeb74b789",
+  "id": "r03",
+  "kind": "first attempt, shared source and judge; no independent holdout",
+  "route": "preserve eighteen without edits; explicit joint predicate equality and Option cases plus equality transport for length",
+  "selection": "first full success, repeat in optimized mode; preserve failure"
+}

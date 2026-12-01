@@ -1,0 +1,510 @@
+{
+  "accepted": 32,
+  "bad_distinct_fields": 17,
+  "cases": {
+    "0:False:0": [
+      false,
+      "ValueError",
+      "7f1f52ffd65acf6b581e801f2e73b443498ada8c6d61a0e7a9f2935dfc2a5683"
+    ],
+    "0:False:1": [
+      false,
+      "ValueError",
+      "91824b6ea76ae473ad9b4758e6a238f0d2fa84d7e511f509a5cb3f858351ac9e"
+    ],
+    "0:False:10": [
+      false,
+      "ValueError",
+      "1f6a480d00a2012c1eca30ede6ef7acd91ce499689f2f0e06494967d74751516"
+    ],
+    "0:False:11": [
+      false,
+      "ValueError",
+      "593f64e52e2123fdcb73c70e282bcb2938081cf927f7ab48af844fbb8ac5d482"
+    ],
+    "0:False:12": [
+      false,
+      "ValueError",
+      "855c86a360a4227ecfeffb43b826488e973b8d0b5dd1adcf29357b45cd588e00"
+    ],
+    "0:False:13": [
+      false,
+      "ValueError",
+      "d91673ed08e04cc0009314f60a3e8eb5312b44073f490d85013e7e8852c2d80f"
+    ],
+    "0:False:14": [
+      false,
+      "ValueError",
+      "71fc7d3383b4df5b6c08034ac7316df1dfaa8d494d57dd6cb0703540ed1117b9"
+    ],
+    "0:False:15": [
+      false,
+      "ValueError",
+      "76d3bda0a08989f15103ee8e6da3f061de165c0a1893df1d7f60f1fa5fd35757"
+    ],
+    "0:False:16": [
+      false,
+      "UnicodeDecodeError",
+      "7fee12e976e8252adf15129042b0b2e978800a9b131982f567a64ca408786623"
+    ],
+    "0:False:2": [
+      false,
+      "JSONDecodeError",
+      "805b36b9e3534a5da53d1b5cf290c7f7c8b0caf109db3189e7347e4ef54462b4"
+    ],
+    "0:False:3": [
+      false,
+      "JSONDecodeError",
+      "52d7deb04e74d3bf9708bb29396ca690fd55af94e8b60c2fc7eb1bc10352b6c1"
+    ],
+    "0:False:4": [
+      false,
+      "JSONDecodeError",
+      "e490b0e0ee65ebffc3265435c20700aa64a059324e3fc70890fea399dafd8644"
+    ],
+    "0:False:5": [
+      false,
+      "JSONDecodeError",
+      "021b27603ab7909b868bf5d440127d4acff318143888723c012c25c3529ca5f6"
+    ],
+    "0:False:6": [
+      false,
+      "ValueError",
+      "e4ea0942804d5054fd29629a498dedf729fcb9755ffd0b08463b3278078957cb"
+    ],
+    "0:False:7": [
+      false,
+      "ValueError",
+      "2190753a36521761172bcab6560dd7e8d1bb2935e78f8d346ec7b99e23b661c4"
+    ],
+    "0:False:8": [
+      false,
+      "JSONDecodeError",
+      "e239ea31f5f70eacd8154bc85245cecf88817303bbb57b0e025642a7822bc31b"
+    ],
+    "0:False:9": [
+      false,
+      "JSONDecodeError",
+      "77980d693d2bab446247c0c80f26130a3d301ea649552296d4f8c8e07228c9cf"
+    ],
+    "0:True:0": [
+      true,
+      1,
+      "63d6b3ce7fa63c4787e4d4c027042612ac4d14907f14fb50c2528c7ecf3f0941"
+    ],
+    "0:True:1": [
+      true,
+      2,
+      "14d275b2865fcfdb06a77665b108b9ae91d28935ffdae111f37693ba85e96606"
+    ],
+    "0:True:2": [
+      true,
+      1,
+      "ae536bfa27126a194b4d1e52ca9674b3482d2fc9a3ffd8b7869c0bb96131c0b3"
+    ],
+    "0:True:3": [
+      true,
+      2,
+      "400e66459d243ba28eeb638bf36b327aba0a1ce999447c36511c957ce66acd82"
+    ],
+    "0:True:4": [
+      true,
+      1,
+      "098cd00fcfea8a04ddcbcdc26ca20d6b24ee5e683271914873145afdec1564c2"
+    ],
+    "0:True:5": [
+      true,
+      1,
+      "3ec748b71295f074c12d356b3b985ced9d379a5cf359b9c090a915fd15929750"
+    ],
+    "0:True:6": [
+      true,
+      64,
+      "2c1ea1ef619da639f6c94d27385d5b605e62173536e70b34af21946a41782ffd"
+    ],
+    "0:True:7": [
+      true,
+      64,
+      "e331b3c14f9aeaa5fb3238c6d7d4169d9603c1b65d26f166a9f737fe235ecce0"
+    ],
+    "1:False:0": [
+      false,
+      "ValueError",
+      "705d301531d00e5a1458adf12b5961ea5d86c70df392cbd11dcea019bd60a412"
+    ],
+    "1:False:1": [
+      false,
+      "ValueError",
+      "0e7c4445e7c930b9a8826e4147d5ec1265d391f4765f72270ef411e72338d4da"
+    ],
+    "1:False:10": [
+      false,
+      "ValueError",
+      "801bcce892ede9a38a5670daf3c0f5972998bb0ee1818531fdff0061d79c94a1"
+    ],
+    "1:False:11": [
+      false,
+      "ValueError",
+      "cb500de93490afaa03c6208a23cf346d234ad7b561d2155e4cd30e47b3b8812c"
+    ],
+    "1:False:12": [
+      false,
+      "ValueError",
+      "fe5af4952a5e3b3247131e8811fcb7a7f28e7a894c461b15e819c1d5b290a848"
+    ],
+    "1:False:13": [
+      false,
+      "ValueError",
+      "99325f4e230273ad7354d5e2595eef2f4e066354a9ffc1796c2a8eea0915918b"
+    ],
+    "1:False:14": [
+      false,
+      "ValueError",
+      "3545eeb3085b6b2700c07d15a7cd4d25dcb46b9e10d3d0d1858ef92a19167d3a"
+    ],
+    "1:False:15": [
+      false,
+      "ValueError",
+      "ff8ea1c715e61db34a699194939ecdcb301f9f1b524c1f28edfc402669493026"
+    ],
+    "1:False:16": [
+      false,
+      "UnicodeDecodeError",
+      "da243a7b9604656f9f17cb8c05c203ea5206b9fa23bc225df25c10db44ae99d8"
+    ],
+    "1:False:2": [
+      false,
+      "JSONDecodeError",
+      "b9a0650b746317c1cf0275e52fe85ddb222f93e52ca2b99ca6e412f9a6dd518b"
+    ],
+    "1:False:3": [
+      false,
+      "JSONDecodeError",
+      "62a207fd197b1ae9837d9e00b604d52b1955d3c0853adfc3ce73322ac78e98b2"
+    ],
+    "1:False:4": [
+      false,
+      "JSONDecodeError",
+      "bf87564c83d844343ca6a50360b9ab98fad751e20bdbe7b628a171ea02fdf440"
+    ],
+    "1:False:5": [
+      false,
+      "JSONDecodeError",
+      "8c8bf5fe5258c72c59ccb1d4aefc9f7dc61a45d32ae61af7a3e4b6737b4e6660"
+    ],
+    "1:False:6": [
+      false,
+      "ValueError",
+      "c968c1580677732ac8649907d54ce963b2b3f1c8b5d98a9e9ce339cc68e33b4d"
+    ],
+    "1:False:7": [
+      false,
+      "ValueError",
+      "83bc269a964a5383de0d96d2790ea23b854fcc51e1ea1c1039c075e5573ee87b"
+    ],
+    "1:False:8": [
+      false,
+      "JSONDecodeError",
+      "f414b36673155d9f5c59b2de5d56e128c5fceaaf305b15e40c70c1f492d08db7"
+    ],
+    "1:False:9": [
+      false,
+      "JSONDecodeError",
+      "0b4c1d23b6358313964a0a2ac5a52f547fad69f84f29265175076c504ec1af7f"
+    ],
+    "1:True:0": [
+      true,
+      1,
+      "e57722493ef676dea4ce17420d8f0e6d54ea06578cd21764e141ebcc4fd3637a"
+    ],
+    "1:True:1": [
+      true,
+      2,
+      "df06df128f17b87295a52519c00b5a5524048cc99a9866181f51711de62b7ec6"
+    ],
+    "1:True:2": [
+      true,
+      1,
+      "e11b8a09877384ad5dac2ac269b42bb0b7a41f7cce0dc00bb28683f1919793e7"
+    ],
+    "1:True:3": [
+      true,
+      2,
+      "adef76d93d49d356867e2c26ffc483cc8192cffe9c3bae606507ebce2f919762"
+    ],
+    "1:True:4": [
+      true,
+      1,
+      "0d35589397100d2d4b16ae022b11495e23768c70fe631c2480d0b032944f363b"
+    ],
+    "1:True:5": [
+      true,
+      1,
+      "842b47fcc17d2a84d1681210d13b24af17621b95cb1f02f3488722f11d7bbd38"
+    ],
+    "1:True:6": [
+      true,
+      64,
+      "44649f32af33a3f3b122a01432b247dd8924cd4f03cfbc9bcb361ed33a50d7fe"
+    ],
+    "1:True:7": [
+      true,
+      64,
+      "8ae2b659876be9a599df429f8fbf37ffc209ed7cebfa43e1899d742492cdb11d"
+    ],
+    "2:False:0": [
+      false,
+      "ValueError",
+      "c47b809c2ee335a00d5acf67fdc0d6e361c17d9e8c54aa32722de3d9ff0f0d22"
+    ],
+    "2:False:1": [
+      false,
+      "ValueError",
+      "9a1393e8d422a73d52e3cfd1e2d2c1c15a07ad0512ed70fb8e5c048a6bbb06e2"
+    ],
+    "2:False:10": [
+      false,
+      "ValueError",
+      "1110f65546105fa4a214d7de79585df791410db49a7c7fcb84b7775e6833608a"
+    ],
+    "2:False:11": [
+      false,
+      "ValueError",
+      "66c5787b3ba3f99fb34b2248195e9a9269d4e31ec729cec8f7fecb7b5a3741ac"
+    ],
+    "2:False:12": [
+      false,
+      "ValueError",
+      "1a6f3fdf688d3da8a82e42267667da755d03c4be7704fd777bf666af33c95a72"
+    ],
+    "2:False:13": [
+      false,
+      "ValueError",
+      "c31a0d0f38284a0a3df741706f4f734502fd4aea4e1ffcb3d78be0f6693590f6"
+    ],
+    "2:False:14": [
+      false,
+      "ValueError",
+      "63e9d47d1de9733c9e408bd3b9c3f58279394942a6d27b4a43332a406cdded32"
+    ],
+    "2:False:15": [
+      false,
+      "ValueError",
+      "93621f343ac1ac4a69494726f89e94adebd57ec7d13e712162d1abedfd85ba08"
+    ],
+    "2:False:16": [
+      false,
+      "UnicodeDecodeError",
+      "0a35c07ab6b7e8da005fa866e956c9c48955d9244629111f8db8450ff9e7e399"
+    ],
+    "2:False:2": [
+      false,
+      "JSONDecodeError",
+      "814f04a05e84954b372b3be7a45540d7b17791d53b694aa9ecc11ca6560c318a"
+    ],
+    "2:False:3": [
+      false,
+      "JSONDecodeError",
+      "68064dff7f20db991996d6fb7836da31d4e036998478eb773e5b6e1048fba52b"
+    ],
+    "2:False:4": [
+      false,
+      "JSONDecodeError",
+      "c4aecf01305d309166a9fbfa8d9634e19ee70b31b69d5fb0b722e7c98c58b7c5"
+    ],
+    "2:False:5": [
+      false,
+      "JSONDecodeError",
+      "3d4f02aaf93496c7e52fe5ba53e1ad252d271d42a54e4bfee8a193d8d9572e49"
+    ],
+    "2:False:6": [
+      false,
+      "ValueError",
+      "95b418340b91831337aa3fc60769df4ae5943f114c418d1059503b1f3277590f"
+    ],
+    "2:False:7": [
+      false,
+      "ValueError",
+      "6effcc789699e58fa883ab81fa0743a0d04105a2c4673b44b5e757d7ed6b601d"
+    ],
+    "2:False:8": [
+      false,
+      "JSONDecodeError",
+      "0b022e0f3b2eadce09bfd2d7b6c5d004bed1b9d8b5a6805aaa591ea41edfb8d3"
+    ],
+    "2:False:9": [
+      false,
+      "JSONDecodeError",
+      "2d15fa6fa1cf3429927020959e821f3b3af4df0a271669c9c09ad8768016e1cd"
+    ],
+    "2:True:0": [
+      true,
+      1,
+      "53ac7b9aaba4a1e2021e7bf49d98114c5bc219c32f41596ab9a0dd86c6689239"
+    ],
+    "2:True:1": [
+      true,
+      2,
+      "d9796b7292cbe67bbe1ac652548c0236534dee6348e049a9052d613dd1b2a38d"
+    ],
+    "2:True:2": [
+      true,
+      1,
+      "a68e63eaceb12f3b325af52e756aaf0b9870c9e31151ce0f5e9db00a8feec05f"
+    ],
+    "2:True:3": [
+      true,
+      2,
+      "8141f34a9492cec454f28c8278593713736e203e4a895a9e35da2c7c36cdef86"
+    ],
+    "2:True:4": [
+      true,
+      1,
+      "bec2421ea7d452fb20d85a4b3abcd99f95f913fcc620067d916200cbb555949f"
+    ],
+    "2:True:5": [
+      true,
+      1,
+      "04c05e359a5646d3611f4e9fca66079fbd109a7d737cef7baa3b5534cb3ba39f"
+    ],
+    "2:True:6": [
+      true,
+      64,
+      "2714a9749d994148e7ff53bfef9c099b7d527ecd8e4dc38c69569c040034ded8"
+    ],
+    "2:True:7": [
+      true,
+      64,
+      "5e4eaee4acce5ce45493a0207a705d7f37d2a745c6534b9cdc25fa211070f2c6"
+    ],
+    "3:False:0": [
+      false,
+      "ValueError",
+      "d33300ff2562ff8dcdfa9bfb806a0a27c3798f57ce636ee1b411848df82efb3b"
+    ],
+    "3:False:1": [
+      false,
+      "ValueError",
+      "c8f4877c1d74bb5e12fc85cd1addbe4d2cd8582d6da5dd88d069bf59b766d37c"
+    ],
+    "3:False:10": [
+      false,
+      "ValueError",
+      "393f7d0295aac0b1c0fee3124096f333fa96d7a69ae1822fe5d11bb1fe291556"
+    ],
+    "3:False:11": [
+      false,
+      "ValueError",
+      "85a60f5956d62210dab6c29e2e108fa47b7310e4b620e183b74abfa6dbf32b1c"
+    ],
+    "3:False:12": [
+      false,
+      "ValueError",
+      "36e141c789f752f4257dd7c52f6cc5e926d75cf5bd2335e278104ac12007b292"
+    ],
+    "3:False:13": [
+      false,
+      "ValueError",
+      "718cb4af5e42f634e09ba32978f676f2c41a947acb7ac49e216a0141226552eb"
+    ],
+    "3:False:14": [
+      false,
+      "ValueError",
+      "b4a1e323cfaca46838d1c3cb9e5b98f64f991763eb3f2d962096692916cd668d"
+    ],
+    "3:False:15": [
+      false,
+      "ValueError",
+      "b660b76812f638f08b4bea24af297979ba8714f7ede197bef29a8bb8d9bfaf65"
+    ],
+    "3:False:16": [
+      false,
+      "UnicodeDecodeError",
+      "119aa2c0c8982663c41e55ae6bdfd81cf41fbad5ee503b4d1bb2e5c1d6bfa949"
+    ],
+    "3:False:2": [
+      false,
+      "JSONDecodeError",
+      "3fbb06a7e819135aefed7cf00ebd986da24c4abcbf5bf547f37050577a4d6c1f"
+    ],
+    "3:False:3": [
+      false,
+      "JSONDecodeError",
+      "14a3edbfdae32546b666892181d0a7d6a34a97373ddb5cff19e13c73578e4ae4"
+    ],
+    "3:False:4": [
+      false,
+      "JSONDecodeError",
+      "a8ff964da9e66af2a237c67871d6f56f7c5ee17e110821b08164a17620aeb8ae"
+    ],
+    "3:False:5": [
+      false,
+      "JSONDecodeError",
+      "29a9e51380c34cb0028ccb596f5c0bcd3e683c213ecd410703a59e7fb33d21cf"
+    ],
+    "3:False:6": [
+      false,
+      "ValueError",
+      "a49b7294610a2c006565402eeb12168e1e79b5731bc9094c69aa48e2e15b0587"
+    ],
+    "3:False:7": [
+      false,
+      "ValueError",
+      "25aeb696d0f9eb4dcd593ba28ca153da969915fee56e8837d228d3e0c18e0074"
+    ],
+    "3:False:8": [
+      false,
+      "JSONDecodeError",
+      "2d8d9775b1a369ca6b6e0d21a91e248d078bccac8df7a4ba75eed081968132df"
+    ],
+    "3:False:9": [
+      false,
+      "JSONDecodeError",
+      "c00dfe60b1ec2cf3a82796821ad0ee6bdcd958049dcbe3d895c8524696f97d88"
+    ],
+    "3:True:0": [
+      true,
+      1,
+      "e959a6d7982f1833cb3b3dc527d64bb7a2b5c92b58e056fac20fe0aed7888c03"
+    ],
+    "3:True:1": [
+      true,
+      2,
+      "954dd22f3b71ac17bb4926260e1157f8a0d3ec1fd5034187f3eaeddcfcc549b5"
+    ],
+    "3:True:2": [
+      true,
+      1,
+      "40f6f76b484c089903e0161644dafb706cc553b72800c05025a9732cbc790cf6"
+    ],
+    "3:True:3": [
+      true,
+      2,
+      "c31b0f92d2668941fa286281301d7bc4afa2a98627b3eb3e23a67a331ef5f135"
+    ],
+    "3:True:4": [
+      true,
+      1,
+      "ddd3c0ef17fce53864d0a7eba3432f0fa3e9aad673e34fbbf049057de886a6a4"
+    ],
+    "3:True:5": [
+      true,
+      1,
+      "2fa6f1fb8183a643882367c3961ff0a21f7eab5a87fa2e58e8dd7ccfd82da289"
+    ],
+    "3:True:6": [
+      true,
+      64,
+      "02f78ce67a6c833a5fb1995f84c2b984e43c703e897435d793c4eab2beb78b1c"
+    ],
+    "3:True:7": [
+      true,
+      64,
+      "4886aba1cd433074d2b6f39a58728b90ec3a03debdd1ecadb0c3c4dce8ad6304"
+    ]
+  },
+  "good_distinct_fields": 8,
+  "longest_accepted_field": 8385,
+  "refused": 68,
+  "scope": "frozen Python complete-input reader, each of four source and target field positions"
+}

@@ -1,0 +1,17 @@
+OrderProof.lean:33:2: error: failed to synthesize
+  Decidable
+    (∀ (k : Chain),
+      D1Whole.readFile (D1Whole.emit (probeRows k)) = some (probeRows k) ∧
+        0 < D1Whole.weight (probeRows k) (center "0"))
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+OrderProof.lean:36:2: error: failed to synthesize
+  Decidable
+    (D1Whole.readFile (D1Whole.emit combined) = some combined ∧
+      ∀ (k : Chain), 0 < D1Whole.weight combined (center (stratum k)))
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+OrderProof.lean:56:4: error: 'change' tactic failed, pattern
+  (matchOne (node j) z x && decide (matchTarget z x = true)) = true
+is not definitionally equal to target
+  matchBoth (node j) z x = true

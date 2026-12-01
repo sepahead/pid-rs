@@ -1,0 +1,16 @@
+{
+  "JoinAudit.lean": "3f4eb98282b2d60a5038dd539c698ebcdf96a1133df77414c473515280ad8b00",
+  "JoinControl.lean": "4f2ae44f1052210a67264bf53fdd1a34938cb095ef32ab666a5fc991b51f3d8f",
+  "JoinProof.template": "df4273671c48563c092bcaf797efd603b7a303e3793b2bb9f5fb9a60c61d4d8d",
+  "JoinRecords.lean": "146e4adbefa9c07644b977f11fe4e07b4e6814e9931177af14c33552b90e1276",
+  "ORIGIN.json": "00941303994263d70ca069a35108debb4458beb693440bf8b348a7dbfca19575",
+  "PREREQUISITE-CHANGE.md": "afa6fb693b935fae6114a9c22a9fe54f36ac9b97bc073130a543a9f78b7f4dc9",
+  "PRIOR-OBJECTS.json": "c4bc9ef651b1316d5f88cdb44f16d3038bdce0cad954380649b4220e043d6fd4",
+  "SUPPLIER.json": "34fcc7c8a5b76726cf790bea57c761fa7b46fed07a900f44dd0afde2d5f97897",
+  "TASK.md": "b1e24750fd91cbb638e4fd8921bef0079fd20c6db997584e6ee3e9bdf6001cd9",
+  "WrongLowerDuplicate.lean": "40bc1cc4a948cd5118c82cbeba111d201039c55a80a7efc36b4cb5367de31e14",
+  "WrongSignedValue.lean": "ca47826e6a63f4ffcbfd5bae9e15a8e85b01f7f3e31f0afeb6f5bf4418b3b991",
+  "WrongTrailing.lean": "6e2dbd575ed12ab4f812309d96f50e4fb03e2e520227850b4c86a46c9e5e0e50",
+  "interface.py": "fc475d6a649237ffb01c19b0af330066d9a4c280e1136e6ea63d7534668015dd",
+  "judge.py": "e94e0b11ae48de189073653afd1e3fc9c20e821824fee4341733a5686aaf19db"
+}

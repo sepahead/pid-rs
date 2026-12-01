@@ -1,0 +1,67 @@
+{
+  "named_declarations": 19,
+  "original_19_stock_return_runs": [
+    {
+      "mode": "ordinary",
+      "peak_sampled_group_bytes": 1032585216,
+      "stock_result": "2bd70eaa2c14715c42dfc6142519c06da9bc6c1d19f8760c38c4aae5bbc85fa5",
+      "wall_seconds": 93.62300645792857
+    },
+    {
+      "mode": "optimized",
+      "peak_sampled_group_bytes": 1032355840,
+      "stock_result": "2bd70eaa2c14715c42dfc6142519c06da9bc6c1d19f8760c38c4aae5bbc85fa5",
+      "wall_seconds": 92.6600070829736
+    }
+  ],
+  "permitted_attempts": 8,
+  "protected_field": "3d521f68f8e9f46c665325c830389448cb5dfec71acb3246e9aaf022d80d43e0",
+  "public_field": "bd55aaccde29deb7c6676e72af26fa0a188f8af1e391c8ea06fbe17055668f16",
+  "public_projection_native_repeats": [
+    {
+      "case": "selected",
+      "commands": 37,
+      "mode": "ordinary",
+      "normalised_result_and_all_native_streams_compared": true,
+      "peak_sampled_group_bytes": 1002618880,
+      "return_sha256": "1b164e498620d3505a022b5c419c8c8651df3f65a24b035110bec58c2e8d120b",
+      "status": 0,
+      "wall_seconds": 92.61481345898937
+    },
+    {
+      "case": "selected",
+      "commands": 37,
+      "mode": "optimized",
+      "normalised_result_and_all_native_streams_compared": true,
+      "peak_sampled_group_bytes": 1031897088,
+      "return_sha256": "1b164e498620d3505a022b5c419c8c8651df3f65a24b035110bec58c2e8d120b",
+      "status": 0,
+      "wall_seconds": 92.60637383395806
+    },
+    {
+      "case": "failed",
+      "commands": 7,
+      "mode": "ordinary",
+      "normalised_result_and_all_native_streams_compared": true,
+      "peak_sampled_group_bytes": 1002143744,
+      "return_sha256": "e890621838f0dc30d8a3eb22d833d4a3c35b865b603a847f43a02eb9299f860e",
+      "status": 1,
+      "wall_seconds": 58.67788270895835
+    },
+    {
+      "case": "qualification",
+      "commands": 13,
+      "mode": "ordinary",
+      "normalised_result_and_all_native_streams_compared": true,
+      "peak_sampled_group_bytes": 1031700480,
+      "return_sha256": "f12f4e3969db53c5f82421ca98d3cc8eb92ccad24e1bbe2861516b98d1337d6b",
+      "status": 0,
+      "wall_seconds": 60.71276512509212
+    }
+  ],
+  "recorded_graph_nodes": 10132,
+  "replay_scope": "Stock reads and source transport share the declared definitions, toolchain and host. The 54 finite cumulative products precede the logarithm, atom inversion and report printer.",
+  "selected_submission": 2,
+  "separate_original_reader_all_74_streams_and_five_objects_equal": "2bd70eaa2c14715c42dfc6142519c06da9bc6c1d19f8760c38c4aae5bbc85fa5",
+  "submitted_scored_candidates": 2
+}

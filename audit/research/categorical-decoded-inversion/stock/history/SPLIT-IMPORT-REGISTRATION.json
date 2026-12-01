@@ -1,0 +1,19 @@
+{
+  "actual_old_resource": "3a515d46f86c33d7370e09ef3cf6122fbf52045997aefd0c5f9e8eaf4509448f",
+  "candidate": "44e19648765c603a4549c7bcaf693780b7edbb6be1d946022e817b60dbc00d18",
+  "candidate_exposure": "unchanged proposed text existed before this operational split; no candidate previously scored",
+  "current_field": "aa1e5566730518ccb8412b917f623d86b92dd84cb97ef5659d4ce02231b8760d",
+  "only_positive_source_changes": [
+    "removed unused imports from the example module",
+    "added exact joint proof import-only module",
+    "compiled/fresh-replayed both; same other commands"
+  ],
+  "original_compiled_positive_module": "2decd10a71f1361abf066a2478bec36a34b4c6fc1074925987ff0ae5d8982a9d",
+  "original_field": "ebc2f93aafbc33aaaa2a239c496b7e9698a1a34225a665e90d5ec82ea2cf0ba0",
+  "unchanged_false_inputs": {
+    "WrongLowerDuplicate.lean": "40bc1cc4a948cd5118c82cbeba111d201039c55a80a7efc36b4cb5367de31e14",
+    "WrongSignedValue.lean": "ca47826e6a63f4ffcbfd5bae9e15a8e85b01f7f3e31f0afeb6f5bf4418b3b991",
+    "WrongTrailing.lean": "6e2dbd575ed12ab4f812309d96f50e4fb03e2e520227850b4c86a46c9e5e0e50"
+  },
+  "unchanged_proof_template": "df4273671c48563c092bcaf797efd603b7a303e3793b2bb9f5fb9a60c61d4d8d"
+}

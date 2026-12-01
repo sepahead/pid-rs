@@ -1,0 +1,65 @@
+{
+  "axioms": {},
+  "candidate": "42d8c229bcbb2083f8c2ea4f912b548a0864475c0d48cb710e36f6a124c865ea",
+  "commands": [
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "compile-A1Model",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "fresh-A1Model",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "compile-A1Fixtures",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "fresh-A1Fixtures",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "compile-A1Controls",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "fresh-A1Controls",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5576,
+      "exit": 1,
+      "label": "compile-A1Proof",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "de5ce13ad2e9c155474c4bb3b4681a0e6bf2522c0cf2e809f0fa4342f0bb68af"
+    }
+  ],
+  "field": "3d521f68f8e9f46c665325c830389448cb5dfec71acb3246e9aaf022d80d43e0",
+  "objects": {
+    "A1Controls.olean": "7034d6bbcdcd764ddfb0ee40b9719a96a5ac1ba9eae80164af5e655b198c6ca2",
+    "A1Fixtures.olean": "d13e6c6d11f96a3061e226aa148637bf550099940ad8a45940d5e2531cdd3d86",
+    "A1Model.olean": "54c604bdf6033e46fba613d1a2ba1ca6fdc0d1236c12bd86cf71518d10b1aa32"
+  },
+  "pass": false,
+  "proof_sha": "bfea7d32617a1030704cfb3790fb0329f6ee60649bd61bde701f60e233f927c3",
+  "reason": "compile A1Proof: unexpected native outcome compile-A1Proof",
+  "terms": {}
+}

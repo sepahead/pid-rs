@@ -1,0 +1,3 @@
+BadScale.lean:7:0: error: Expression
+  unitInput == nineInput
+did not evaluate to `true`

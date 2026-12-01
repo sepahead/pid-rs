@@ -1,0 +1,56 @@
+{
+  "assumptions": "All four label states have at most 64 tokens of at most 128 bytes; positive counts total less than 2^8192; keys strictly sorted; exact original three-source fixed word. The maximum byte count is independent of the numerical-certificate field.",
+  "exact_max_row_bytes": 36056,
+  "examples": [
+    {
+      "bytes": 239,
+      "decode": "exact return",
+      "encode": "exact return",
+      "name": "smallest-complete-file",
+      "rows": 1,
+      "sha256": "f5042fd8859701ac08d92eebd3b37add8ab4a125f1655db5667921329fbf42ef",
+      "total_bits": 1
+    },
+    {
+      "bytes": 36225,
+      "decode": "exact return",
+      "encode": "exact return",
+      "name": "largest-one-row",
+      "rows": 1,
+      "sha256": "c8ea50faf7508969bf79f23406d60c692539b774389e1bc0c72b050d7bf113c8",
+      "total_bits": 8192
+    },
+    {
+      "bytes": 4194303,
+      "decode": "exact return",
+      "encode": "exact return",
+      "name": "first-possible-row-count--1",
+      "rows": 117,
+      "sha256": "002e51264f6b1d9b2bb5cfd9054eca78ce973760267c97fbec2bd64b353c5c48",
+      "total_bits": 7504
+    },
+    {
+      "bytes": 4194304,
+      "decode": "exact return",
+      "encode": "exact return",
+      "name": "first-possible-row-count-0",
+      "rows": 117,
+      "sha256": "5b26ec6b964cdd547710e92bdf10742fc97e76d79fb25d6bf84b03ecc25a4089",
+      "total_bits": 7504
+    },
+    {
+      "bytes": 4194305,
+      "decode": "ValueError: input length and line feed",
+      "encode": "ValueError: complete input length",
+      "name": "first-possible-row-count-1",
+      "rows": 117,
+      "sha256": "011e037f9d8f78918be4558161cab6fcd7d278717ff43fd32cf3b287c139656c",
+      "total_bits": 7504
+    }
+  ],
+  "first_number_of_occupied_rows_at_four_MiB": 117,
+  "fixed_file_bytes_before_rows_and_row_commas": 169,
+  "min_row_bytes": 70,
+  "source_sha256": "de02bbc22fb26c7d94c3cd79af7f4dee075c5096ac3bceab571756a0bd2a0608",
+  "upper_bound_at_116_rows": 4182780
+}

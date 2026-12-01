@@ -1,0 +1,12 @@
+{
+  "fixed_finite_predicate": [
+    "Enumerate every positive integer composition into eight labeled source states at each total 8 through 16. For each state insist that both of its binary marginal counts and their third counterpart multiply to N^2 times that complete observed source count. Retain all exact product laws and fixed-query counts. For all N below 16 zero admissible source tables may have count at 000 at least 3; at 16 some must.",
+    "Use the written 10-key witness, total 16. Serialize and parse with the Git-frozen 6a9f087b original public Python reference. Check all 324 logical inclusion truth values independently using monotone truth sets and target counts. Independently enumerate source-cell integer odds including all normalizing multipliers through 16.",
+    "Use the exact written recurrence for n=2 through 10 with the middle binomial coefficient. Compare finite cases for n=2,3,4 to an enumeration of nondecreasing positive vectors bounded by the explicit one-tilted-coordinate construction.",
+    "Negative controls: shorten the fixed query by one of three distinct target anchors; erase all-mismatch state; adjust one nonquery source count by one. The derivative must demonstrably lose one respectively of common-query occupancy, 8-source support, exact empirical factorization."
+  ],
+  "resource": "One ordinary and one optimized process, serial, standard library, fixed finite domains; original mild guarantees carry through as written.",
+  "scope": "Independent retrospective test of the fixed written three-source sharp total. This was not an unseen empirical test.",
+  "wire_sha256": "de02bbc22fb26c7d94c3cd79af7f4dee075c5096ac3bceab571756a0bd2a0608",
+  "written_first": "54dd6ee1a5eaaf4c605bf0c4fdcb036e116287b9ec3a558e81e84c17ef29b11f"
+}

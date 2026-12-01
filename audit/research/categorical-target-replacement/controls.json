@@ -1,0 +1,108 @@
+{
+  "candidate": "c00875ae59e6db763a28c1f3bf5bd61a683b9454875acf6baf9a8b0927e9ea57",
+  "controls": [
+    {
+      "case": "delay-equality",
+      "exit": 1,
+      "input": "19bf17493398d52e04a676960db0509d913be3fbccadbe4f8ff070f7c6f5aa82",
+      "optimized": false,
+      "reason": "false inclusion"
+    },
+    {
+      "case": "delay-equality",
+      "exit": 1,
+      "input": "19bf17493398d52e04a676960db0509d913be3fbccadbe4f8ff070f7c6f5aa82",
+      "optimized": true,
+      "reason": "false inclusion"
+    },
+    {
+      "case": "early-loss",
+      "exit": 1,
+      "input": "bafd377a1c7754b4b1eff7ab6e20d440471895143fbd967b4de74a4cf471c55f",
+      "optimized": false,
+      "reason": "false inclusion"
+    },
+    {
+      "case": "early-loss",
+      "exit": 1,
+      "input": "bafd377a1c7754b4b1eff7ab6e20d440471895143fbd967b4de74a4cf471c55f",
+      "optimized": true,
+      "reason": "false inclusion"
+    },
+    {
+      "case": "missing-rule",
+      "exit": 1,
+      "input": "54d27f7057384d99ec0cfbc98b7e37d8eacfde49e6fdcaaeee3a3b3d7bb661af",
+      "optimized": false,
+      "reason": "bound actual order"
+    },
+    {
+      "case": "missing-rule",
+      "exit": 1,
+      "input": "54d27f7057384d99ec0cfbc98b7e37d8eacfde49e6fdcaaeee3a3b3d7bb661af",
+      "optimized": true,
+      "reason": "bound actual order"
+    },
+    {
+      "case": "reverse-order",
+      "exit": 1,
+      "input": "7eae96e26957fb4242af6043d6535c3ae5464011bcd2903d95f4bfcdf9e3c1a1",
+      "optimized": false,
+      "reason": "bound actual order"
+    },
+    {
+      "case": "reverse-order",
+      "exit": 1,
+      "input": "7eae96e26957fb4242af6043d6535c3ae5464011bcd2903d95f4bfcdf9e3c1a1",
+      "optimized": true,
+      "reason": "bound actual order"
+    },
+    {
+      "case": "wrong-margin",
+      "exit": 1,
+      "input": "ce6a9e1fb3c98263a3fa4aaba212883e4fa3f47f5ecc9ac212c156bb056f7a1e",
+      "optimized": false,
+      "reason": "uniform minimum affine claim"
+    },
+    {
+      "case": "wrong-margin",
+      "exit": 1,
+      "input": "ce6a9e1fb3c98263a3fa4aaba212883e4fa3f47f5ecc9ac212c156bb056f7a1e",
+      "optimized": true,
+      "reason": "uniform minimum affine claim"
+    },
+    {
+      "case": "wrong-example",
+      "exit": 1,
+      "input": "6f2913569d6c8ad5f9125962aa4f6beffcba902120ebc4e60e67e42aed44ecf1",
+      "optimized": false,
+      "reason": "original rule names"
+    },
+    {
+      "case": "wrong-example",
+      "exit": 1,
+      "input": "6f2913569d6c8ad5f9125962aa4f6beffcba902120ebc4e60e67e42aed44ecf1",
+      "optimized": true,
+      "reason": "original rule names"
+    },
+    {
+      "case": "changed-row",
+      "exit": 1,
+      "input": "47b5009b0b4c1df05b70e9b09ede9373d16d898a9aaa4d059820cd4f03ea1245",
+      "optimized": false,
+      "reason": "source identity"
+    },
+    {
+      "case": "changed-row",
+      "exit": 1,
+      "input": "47b5009b0b4c1df05b70e9b09ede9373d16d898a9aaa4d059820cd4f03ea1245",
+      "optimized": true,
+      "reason": "source identity"
+    }
+  ],
+  "judge": "99fac3a72a3616fcfa7b840f0dadedecaf06d71e8baf248fb443feca6f72828a",
+  "normal": "afc5e2a9627e04b3d4b4b7814ea0fa8764ecea3117faecff7333b3d74af0ee45",
+  "optimized": "afc5e2a9627e04b3d4b4b7814ea0fa8764ecea3117faecff7333b3d74af0ee45",
+  "result": "c99e0f6827bceede1c6114c14818aebc7333427b08a65a7fe048384ba3ac1045",
+  "task": "d695faa516919b0a25aea1c99745e1cffad3b1e4cbb8175239f7cd55b883d69a"
+}

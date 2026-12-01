@@ -1,0 +1,3 @@
+BadLimit.lean:6:44: error: Tactic `decide` proved that the proposition
+  D1Array.read token 64 (put token (List.replicate 65 [65])) = some (List.replicate 65 [65], [])
+is false

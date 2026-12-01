@@ -1,0 +1,159 @@
+{
+  "cases": {
+    "absent-key-both-sources": {
+      "N_U_T_V": [
+        14,
+        7,
+        9,
+        2
+      ],
+      "branches_one_based": [
+        [
+          1,
+          2
+        ]
+      ],
+      "enters_empirical_product": false,
+      "full_key_count": 0,
+      "informative_ratio": "2",
+      "misinformative_ratio": "9/2",
+      "query": [
+        "0",
+        "0",
+        "1",
+        "0"
+      ],
+      "signed_ratio": "4/9"
+    },
+    "absent-key-either-source": {
+      "N_U_T_V": [
+        14,
+        14,
+        9,
+        9
+      ],
+      "branches_one_based": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "enters_empirical_product": false,
+      "full_key_count": 0,
+      "informative_ratio": "1",
+      "misinformative_ratio": "1",
+      "query": [
+        "0",
+        "0",
+        "1",
+        "0"
+      ],
+      "signed_ratio": "1"
+    },
+    "absent-required-source": {
+      "N_U_T_V": [
+        14,
+        0,
+        9,
+        0
+      ],
+      "branches_one_based": [
+        [
+          1
+        ]
+      ],
+      "enters_empirical_product": false,
+      "full_key_count": 0,
+      "informative_ratio": null,
+      "misinformative_ratio": null,
+      "query": [
+        "9",
+        "0",
+        "0",
+        "0"
+      ],
+      "signed_ratio": null
+    },
+    "absent-target": {
+      "N_U_T_V": [
+        14,
+        14,
+        0,
+        0
+      ],
+      "branches_one_based": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "enters_empirical_product": false,
+      "full_key_count": 0,
+      "informative_ratio": "1",
+      "misinformative_ratio": null,
+      "query": [
+        "0",
+        "0",
+        "1",
+        "absent"
+      ],
+      "signed_ratio": null
+    },
+    "disjoint-positive-marginals": {
+      "N_U_T_V": [
+        14,
+        7,
+        5,
+        0
+      ],
+      "branches_one_based": [
+        [
+          2
+        ]
+      ],
+      "enters_empirical_product": false,
+      "full_key_count": 0,
+      "informative_ratio": "2",
+      "misinformative_ratio": null,
+      "query": [
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      "signed_ratio": null
+    },
+    "occupied-reference": {
+      "N_U_T_V": [
+        14,
+        7,
+        9,
+        2
+      ],
+      "branches_one_based": [
+        [
+          1,
+          2
+        ]
+      ],
+      "enters_empirical_product": true,
+      "full_key_count": 2,
+      "informative_ratio": "2",
+      "misinformative_ratio": "9/2",
+      "query": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "signed_ratio": "4/9"
+    }
+  },
+  "complete_input_bytes": 381,
+  "complete_input_sha256": "b55260741c7b1ec71bc9b2a0f7c99e7d2a7758291e8585919f96fdfe6292cdfd",
+  "original_wire_sha256": "de02bbc22fb26c7d94c3cd79af7f4dee075c5096ac3bceab571756a0bd2a0608"
+}

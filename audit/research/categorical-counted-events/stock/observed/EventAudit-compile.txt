@@ -1,0 +1,80 @@
+CountedEvent.mask_reflects : ∀ (m : CountedEvent.Mask) (z x : D1Whole.Key),
+  CountedEvent.matchMask m z x = true ↔ CountedEvent.requirement m z x
+'CountedEvent.mask_reflects' depends on axioms: [propext, Quot.sound]
+CountedEvent.union_reflects : ∀ (ms : List CountedEvent.Mask) (z x : D1Whole.Key),
+  CountedEvent.matchOne ms z x = true ↔ CountedEvent.sourceEvent ms z x
+'CountedEvent.union_reflects' depends on axioms: [propext, Quot.sound]
+CountedEvent.target_reflects : ∀ (z x : D1Whole.Key),
+  CountedEvent.matchTarget z x = true ↔ CountedEvent.label z = CountedEvent.label x
+'CountedEvent.target_reflects' depends on axioms: [propext]
+CountedEvent.joint_reflects : ∀ (ms : List CountedEvent.Mask) (z x : D1Whole.Key),
+  CountedEvent.matchBoth ms z x = true ↔ CountedEvent.sourceEvent ms z x ∧ CountedEvent.label z = CountedEvent.label x
+'CountedEvent.joint_reflects' depends on axioms: [propext, Quot.sound]
+CountedEvent.counted_set : ∀ (rs : D1Whole.Table) (hit : D1Whole.Key → Bool) (p : D1Whole.Key → Prop),
+  (∀ (x : D1Whole.Key), hit x = true ↔ p x) → CountedEvent.massWhere hit rs = CountedEvent.setMass p rs
+'CountedEvent.counted_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountedEvent.observed_exact : ∀ (rs : D1Whole.Table) (ms : List CountedEvent.Mask) (z : D1Whole.Key),
+  CountedEvent.observe rs ms z = CountedEvent.mathematicalCounts rs ms z
+'CountedEvent.observed_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountedEvent.mass_mono : ∀ (rs : D1Whole.Table) (a b : D1Whole.Key → Bool),
+  (∀ (x : D1Whole.Key), a x = true → b x = true) → CountedEvent.massWhere a rs ≤ CountedEvent.massWhere b rs
+'CountedEvent.mass_mono' depends on axioms: [propext, Quot.sound]
+CountedEvent.mass_all : ∀ (rs : D1Whole.Table), CountedEvent.massWhere (fun x => true) rs = D1Whole.total rs
+'CountedEvent.mass_all' depends on axioms: [propext]
+CountedEvent.mass_none : ∀ (rs : D1Whole.Table), CountedEvent.massWhere (fun x => false) rs = 0
+'CountedEvent.mass_none' depends on axioms: [propext]
+CountedEvent.mass_congr_on : ∀ (rs : D1Whole.Table) (a b : D1Whole.Key → Bool),
+  (∀ (q : D1Whole.Row), q ∈ rs → a q.snd = b q.snd) → CountedEvent.massWhere a rs = CountedEvent.massWhere b rs
+'CountedEvent.mass_congr_on' depends on axioms: [propext]
+CountedEvent.member_mass : ∀ (rs : D1Whole.Table) (q : D1Whole.Row) (hit : D1Whole.Key → Bool),
+  q ∈ rs → hit q.snd = true → q.fst ≤ CountedEvent.massWhere hit rs
+'CountedEvent.member_mass' depends on axioms: [propext, Quot.sound]
+CountedEvent.own_event : ∀ (ms : List CountedEvent.Mask),
+  ms ≠ [] → ∀ (z : D1Whole.Key), CountedEvent.matchBoth ms z z = true
+'CountedEvent.own_event' depends on axioms: [propext, Quot.sound]
+CountedEvent.source_bounds : ∀ (rs : D1Whole.Table) (ms : List CountedEvent.Mask) (z : D1Whole.Key),
+  ms ≠ [] →
+    0 < D1Whole.weight rs z →
+      D1Whole.weight rs z ≤ (CountedEvent.observe rs ms z).v ∧
+        (CountedEvent.observe rs ms z).v ≤ (CountedEvent.observe rs ms z).u ∧
+          (CountedEvent.observe rs ms z).u ≤ (CountedEvent.observe rs ms z).n ∧
+            (CountedEvent.observe rs ms z).v ≤ (CountedEvent.observe rs ms z).t ∧
+              (CountedEvent.observe rs ms z).t ≤ (CountedEvent.observe rs ms z).n
+'CountedEvent.source_bounds' depends on axioms: [propext, Quot.sound]
+CountedEvent.target_absent : ∀ (rs : D1Whole.Table) (ms : List CountedEvent.Mask) (z : D1Whole.Key),
+  (∀ (q : D1Whole.Row), q ∈ rs → CountedEvent.label z ≠ CountedEvent.label q.snd) →
+    (CountedEvent.observe rs ms z).t = 0 ∧ (CountedEvent.observe rs ms z).v = 0
+'CountedEvent.target_absent' depends on axioms: [propext]
+CountedEvent.target_constant : ∀ (rs : D1Whole.Table) (ms : List CountedEvent.Mask) (z : D1Whole.Key),
+  (∀ (q : D1Whole.Row), q ∈ rs → CountedEvent.label z = CountedEvent.label q.snd) →
+    (CountedEvent.observe rs ms z).t = (CountedEvent.observe rs ms z).n ∧
+      (CountedEvent.observe rs ms z).v = (CountedEvent.observe rs ms z).u
+'CountedEvent.target_constant' depends on axioms: [propext]
+CountedEvent.repeat_once : ∀ (rs : D1Whole.Table) (m : CountedEvent.Mask) (ms : List CountedEvent.Mask)
+  (z : D1Whole.Key), CountedEvent.observe rs (m :: m :: ms) z = CountedEvent.observe rs (m :: ms) z
+'CountedEvent.repeat_once' depends on axioms: [propext, Quot.sound]
+CountedEvent.registry_facts : CountedEvent.registry.length = 18 ∧
+  CountedEvent.registry.Nodup ∧
+    (∀ (ms : List CountedEvent.Mask), ms ∈ CountedEvent.registry → ms ≠ []) ∧
+      ∀ (ms : List CountedEvent.Mask), ms ∈ CountedEvent.registry → List.Pairwise CountedEvent.incomparable ms
+'CountedEvent.registry_facts' depends on axioms: [propext]
+CountedEvent.wire_iff : ∀ (w : D1Whole.Bytes) (i : Nat) (z : D1Whole.Key) (rs : D1Whole.Table)
+  (result : CountedEvent.Counts),
+  CountedEvent.readCounts w i z = some (rs, result) ↔
+    D1Whole.admitted rs ∧
+      w = D1Whole.emit rs ∧ ∃ ms, CountedEvent.registry[i]? = some ms ∧ result = CountedEvent.mathematicalCounts rs ms z
+'CountedEvent.wire_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountedEvent.decoded_bounds : ∀ (w : D1Whole.Bytes) (i : Nat) (z : D1Whole.Key) (rs : D1Whole.Table)
+  (result : CountedEvent.Counts),
+  CountedEvent.readCounts w i z = some (rs, result) →
+    0 < D1Whole.weight rs z →
+      0 < D1Whole.weight rs z ∧
+        D1Whole.weight rs z ≤ result.v ∧
+          result.v ≤ result.u ∧ result.u ≤ result.n ∧ result.v ≤ result.t ∧ result.t ≤ result.n
+'CountedEvent.decoded_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountedEvent.rejected_bytes : ∀ (w : D1Whole.Bytes) (i : Nat) (z : D1Whole.Key),
+  D1Whole.readFile w = none → CountedEvent.readCounts w i z = none
+'CountedEvent.rejected_bytes' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountedEvent.rejected_node : ∀ (w : D1Whole.Bytes) (i : Nat) (z : D1Whole.Key),
+  18 ≤ i → CountedEvent.readCounts w i z = none
+'CountedEvent.rejected_node' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+WrongTable.lean:5:0: error: Expression
+  D1Whole.readFile [] == some (probeRows 0)
+did not evaluate to `true`

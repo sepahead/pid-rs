@@ -1,0 +1,20 @@
+# Review of the finite calculation before candidate work
+
+Two model readers fixed their own proposals before seeing any new A1/A2 candidate. The edition reader tied multiplicities and the order direction to a case with a varying target. The second reader started at admitted bytes and supplied a different constant-target example, an all-copy law and the positivity boundary. The edition reader corrected an earlier count of coordinates affected by a swap; the first version and its correction remain stored. Both readers and the author have seen earlier tables. They share the original paper, tool installation, platform and institutional setting. Neither has independently certified the complete scientific chain. Their main disagreement concerned whether the first narrow result should cover 54 or 108 products. The formal fields separately assess the two cuts. This finite study checks both. The preceding twelve-route comparison gives each alternative, the assumption for using it, its failure and the evidence for reconsideration. Native stock checking, strictly positive rational arithmetic and local-then-average inversion are distinct evidence routes.
+
+These are the concrete review questions and their dispositions for this field.
+
+| Lenses used | Finding or action |
+|---|---|
+| Primary revision, author identity, original equation, paper typesetting, published units | Bind v5. Read the logical event, the joint expectation, the order and the inversion. Convert bits to nats only when interpreting logarithms. |
+| Scientific object, number of sources, order of sources, choice of target, source alphabets | Only the categorical construction is used. Include more than two possible token states and all six permutations of three named source coordinates. |
+| Pointwise support, null target event, empty table, zero multiplicity, missing keys | Each averaged input key has positive mass. Reject zero count or empty files. Give absent keys no weight. |
+| Token boundaries, tuple order, exact equality, canonical wire grammar, duplicate input keys | The states (a,bc) and (ab,c) differ. Repeated fields or whole keys and out-of-order files refuse. |
+| Boolean conjunction, Boolean disjunction, empty branch, comparable branches, carrier completeness | Generate nonempty subsets of three named sources. A rule is a nonempty antichain. Match at least one full branch. Require all eighteen names. |
+| Order direction, rule identity, semantic zeta, matrix transpose, stable output blocks | Check all 324 relations and the individual labels. The copy input distinguishes bottom from top. The weighted input distinguishes positions 03 and 04. |
+| Total mass, source mass, target mass, intersection mass, denominator positivity | Read all counts directly. The supported record supplies a witness. Count expansion checks multiplicity. |
+| Averaging order, signed quotient, negative atom, exact zero, logarithm normalization | Invert at single records, then aggregate. Compare with average then invert in the earlier reference. Record N separately. Use reduced rationals and their exact order relative to one. |
+| Population identification, independence of samples, exchangeability, observation design, multiple testing | The fixed words describe distributions of counts. No sampling error, field calibration, or statistical significance is inferred. |
+| Source-label relabelling, target-label relabelling, replication, constant target, Shannon baseline | Test each property explicitly. The full-source net product gives a separate mutual-information check. A classification or ablation study would address another question. |
+| Resource growth, maximum support, certified refusal, cancellation, platform trust | Limit all execution examples before expansion. Keep exact representations and host-guard returns. Neither resource refusal nor incomplete execution establishes a value. |
+| Selection exposure, reviewer independence, software sharing, semantic dependence, field transfer | Both codings implement the same published definition. Fund, deploy, compare another PID, test a decision loss, or infer a causal effect only with separately specified evidence. |

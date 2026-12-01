@@ -1,0 +1,18 @@
+{
+  "DECISION.md": "9d6b633ec618e0914865e8f3b6de697aa79e09c8e45d6fa31cbc588ea92bef47",
+  "SOURCES.json": "c1e1ac20ff5f9c1964780c7f9d51b9d669b18e2ba7e8801c016447866a4149f4",
+  "finite_judge.py": "5e4756d9b836dc8b4dff751b775c684b8e7673e8071f02f07beda10d68edbf1b",
+  "source/EventModel.lean.source": "ec9a10a545bdb56fe1c7d5cadd227fe5501903ca3906808a47b22b003f2fa7e7",
+  "source/EventProof.lean.source": "bcc3b854d3a5d7592720d1af12f539c219d949841bc8b2bcaa75f87607d351f8",
+  "source/Fin3Candidate.lean.source": "b14b664a8b808563fe4f34ccebdb31cbd0e2e19250028b16da8a7433b705d36b",
+  "source/Fin3Contract.lean.source": "61c8d92c30a934c91aa025c27d24468619f6974fdc9154edba57d5deb701a55e",
+  "source/W02.smt2": "e503d85f5b6fe842c0900043283147f23055a4c5f4cf19e2914080cfbab692a0",
+  "source/W02Candidate.lean.source": "e2259d9743113946d6ea56e6f702f819d77a91269a4c4e7d86c9140fe377220d",
+  "source/W02Data.lean.source": "fec52a6f4a724aa8e12cae13522e86ca37e4cd4c838aacacc7513d79590f3053",
+  "source/arithmetic.py": "b8e01525e86297b370b845c0d63be5a21b1bcccc702c9d172a9af3664cc9f6e2",
+  "source/fin3_smt.py": "62cd492b20b3d908d26e3838d9d648475d1ea92b9ba5c714bab5844e3a4e6eeb",
+  "source/finite-replay.json": "800648409214a1cef9e40a42bbb01eeb9b4b6feaac4bdff9b3c17d8535b8e2f9",
+  "source/w02-constructor.py": "73913ccab97e64878c472c52ff8b9fd1cf6f8f861dac584d58f2acd3818aa274",
+  "source/w02-source.py": "8826c1380b6fd9d6f8945672c0281aa69e7431e75152652c3109650440632302",
+  "source/wire.py": "de02bbc22fb26c7d94c3cd79af7f4dee075c5096ac3bceab571756a0bd2a0608"
+}

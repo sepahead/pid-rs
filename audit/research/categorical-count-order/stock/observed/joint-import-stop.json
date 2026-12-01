@@ -1,0 +1,17 @@
+{
+  "commitment": "2e2ff2a5fae033be85b437143540ce2e72cbcf410ab8dfbb78b06bf99005f0cc",
+  "elapsed_seconds": 2.0958501669811085,
+  "environment": "Apple Silicon Darwin, official Lean 4.34.1, one native worker",
+  "group_rss_limit": 1073741824,
+  "nonempty_native_stdout_observed": false,
+  "sampled_group_rss_bytes": 1122484224,
+  "scope": "original Mathlib Fin-3 and complete decoder name lookup only",
+  "sha256_original_resource_record": "4a5d958f8dde61cc39c0f94c1dbc6418d6815cdadb9f0044cd5b0bb7595e3bdd",
+  "status": "incomplete; standing memory limit terminated the load before any compiled proof or theorem-name return",
+  "supplied_roots": [
+    "Contract",
+    "Candidate",
+    "EventProof"
+  ],
+  "wall_limit_seconds": 105
+}

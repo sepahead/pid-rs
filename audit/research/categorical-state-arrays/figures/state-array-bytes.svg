@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img" aria-labelledby="title description">
+<title id="title">Reading one categorical state and bounding its length</title>
+<desc id="description">The example has two one-byte tokens A and A. Bytes 91,34,65,34,44,34,65,34,93 form a 9-byte state. The following comma 44 and byte 255 remain in the suffix. For m from one through 64 tokens, with one to 128 allowed ASCII bytes per token, the exact minimum and maximum encoded lengths are 1+4m and 1+131m bytes. The global limits are five and 8,385 bytes.</desc>
+<rect width="900" height="470" fill="#FFFFFF"/>
+<text x="22.00" y="28.00" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="bold" fill="#1F3F60">The closing bracket ends the state</text>
+<rect x="23" y="44" width="68" height="54" rx="3" fill="#F7F3E9" stroke="#1F6968" stroke-width="1.6"/>
+<text x="57.00" y="65.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#2C3E50">91</text>
+<text x="57.00" y="89.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="bold" fill="#1F3F60">[</text>
+<rect x="100" y="44" width="68" height="54" rx="3" fill="#D2E0E2" stroke="#1F6968" stroke-width="1.6"/>
+<text x="134.00" y="65.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#2C3E50">34</text>
+<text x="134.00" y="89.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="bold" fill="#1F3F60">&quot;</text>
+<rect x="177" y="44" width="68" height="54" rx="3" fill="#D2E0E2" stroke="#1F6968" stroke-width="1.6"/>
+<text x="211.00" y="65.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#2C3E50">65</text>
+<text x="211.00" y="89.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="bold" fill="#1F3F60">A</text>
+<rect x="254" y="44" width="68" height="54" rx="3" fill="#D2E0E2" stroke="#1F6968" stroke-width="1.6"/>
+<text x="288.00" y="65.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#2C3E50">34</text>
+<text x="288.00" y="89.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="bold" fill="#1F3F60">&quot;</text>
+<rect x="331" y="44" width="68" height="54" rx="3" fill="#F7F3E9" stroke="#1F6968" stroke-width="1.6"/>
+<text x="365.00" y="65.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#2C3E50">44</text>
+<text x="365.00" y="89.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="bold" fill="#1F3F60">,</text>
+<rect x="408" y="44" width="68" height="54" rx="3" fill="#D2E0E2" stroke="#1F6968" stroke-width="1.6"/>
+<text x="442.00" y="65.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#2C3E50">34</text>
+<text x="442.00" y="89.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="bold" fill="#1F3F60">&quot;</text>
+<rect x="485" y="44" width="68" height="54" rx="3" fill="#D2E0E2" stroke="#1F6968" stroke-width="1.6"/>
+<text x="519.00" y="65.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#2C3E50">65</text>
+<text x="519.00" y="89.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="bold" fill="#1F3F60">A</text>
+<rect x="562" y="44" width="68" height="54" rx="3" fill="#D2E0E2" stroke="#1F6968" stroke-width="1.6"/>
+<text x="596.00" y="65.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#2C3E50">34</text>
+<text x="596.00" y="89.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="bold" fill="#1F3F60">&quot;</text>
+<rect x="639" y="44" width="68" height="54" rx="3" fill="#F7F3E9" stroke="#1F6968" stroke-width="1.6"/>
+<text x="673.00" y="65.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#2C3E50">93</text>
+<text x="673.00" y="89.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="bold" fill="#1F3F60">]</text>
+<rect x="728" y="44" width="68" height="54" rx="3" fill="#FFFFFF" stroke="#916400" stroke-width="1.6"/>
+<text x="762.00" y="65.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#2C3E50">44</text>
+<text x="762.00" y="89.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="bold" fill="#1F3F60">,</text>
+<rect x="805" y="44" width="68" height="54" rx="3" fill="#FFFFFF" stroke="#916400" stroke-width="1.6"/>
+<text x="839.00" y="65.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#2C3E50">255</text>
+<text x="839.00" y="89.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="bold" fill="#1F3F60">raw</text>
+<path d="M23.00,109.00 L708.00,109.00" stroke="#1F6968" stroke-width="2" fill="none"/>
+<path d="M728.00,109.00 L872.00,109.00" stroke="#916400" stroke-width="2" fill="none" stroke-dasharray="6 3"/>
+<text x="23.00" y="131.00" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="bold" fill="#1F6968">State prefix · 9 bytes · two tokens</text>
+<text x="727.00" y="131.00" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="bold" fill="#916400">Suffix · 2 bytes</text>
+<path d="M23.00,152.00 L875.00,152.00" stroke="#D2E0E2" stroke-width="1" fill="none"/>
+<text x="23.00" y="180.00" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="bold" fill="#1F3F60">How many bytes can a legal state use?</text>
+<text x="23.00" y="202.00" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="normal" fill="#2C3E50">Each token contains 1 to 128 permitted ASCII bytes.</text>
+<path d="M106.00,407.00 L658.00,407.00" stroke="#D2E0E2" stroke-width="1" fill="none"/>
+<text x="97.00" y="411.00" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="normal" fill="#2C3E50">0</text>
+<path d="M106.00,364.67 L658.00,364.67" stroke="#D2E0E2" stroke-width="1" fill="none"/>
+<text x="97.00" y="368.67" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="normal" fill="#2C3E50">2,000</text>
+<path d="M106.00,322.35 L658.00,322.35" stroke="#D2E0E2" stroke-width="1" fill="none"/>
+<text x="97.00" y="326.35" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="normal" fill="#2C3E50">4,000</text>
+<path d="M106.00,280.02 L658.00,280.02" stroke="#D2E0E2" stroke-width="1" fill="none"/>
+<text x="97.00" y="284.02" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="normal" fill="#2C3E50">6,000</text>
+<path d="M106.00,237.70 L658.00,237.70" stroke="#D2E0E2" stroke-width="1" fill="none"/>
+<text x="97.00" y="241.70" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="normal" fill="#2C3E50">8,000</text>
+<path d="M106.00,407.00 L106.00,412.00" stroke="#2C3E50" stroke-width="1" fill="none"/>
+<text x="106.00" y="429.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="normal" fill="#2C3E50">1</text>
+<path d="M237.43,407.00 L237.43,412.00" stroke="#2C3E50" stroke-width="1" fill="none"/>
+<text x="237.43" y="429.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="normal" fill="#2C3E50">16</text>
+<path d="M377.62,407.00 L377.62,412.00" stroke="#2C3E50" stroke-width="1" fill="none"/>
+<text x="377.62" y="429.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="normal" fill="#2C3E50">32</text>
+<path d="M517.81,407.00 L517.81,412.00" stroke="#2C3E50" stroke-width="1" fill="none"/>
+<text x="517.81" y="429.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="normal" fill="#2C3E50">48</text>
+<path d="M658.00,407.00 L658.00,412.00" stroke="#2C3E50" stroke-width="1" fill="none"/>
+<text x="658.00" y="429.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="normal" fill="#2C3E50">64</text>
+<path d="M106.00,225.00 L106.00,407.00" stroke="#2C3E50" stroke-width="1" fill="none"/>
+<path d="M106.00,407.00 L658.00,407.00" stroke="#2C3E50" stroke-width="1" fill="none"/>
+<polygon points="106.0,406.8941860465116 658.0,401.56116279069767 658.0,229.55 106.0,404.206511627907" fill="#D2E0E2" opacity="0.45"/>
+<path d="M106.00,404.21 L658.00,229.55" stroke="#1F3F60" stroke-width="3" fill="none"/>
+<path d="M106.00,406.89 L658.00,401.56" stroke="#1F6968" stroke-width="3" fill="none" stroke-dasharray="8 5"/>
+<path d="M658.0,224.55 l5,5 -5,5 -5,-5 z" fill="#1F3F60"/>
+<rect x="654.0" y="397.56116279069767" width="8" height="8" fill="#1F6968"/>
+<text x="671.00" y="234.55" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="bold" fill="#1F3F60">8,385 bytes</text>
+<text x="671.00" y="255.55" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#1F3F60">maximum 1 + 131m</text>
+<text x="671.00" y="404.56" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="bold" fill="#1F6968">257 bytes</text>
+<text x="671.00" y="425.56" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="normal" fill="#1F6968">minimum 1 + 4m</text>
+<text x="20.00" y="223.00" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="bold" fill="#2C3E50">Bytes</text>
+<text x="382.00" y="454.00" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="normal" fill="#2C3E50">Tokens in one state (m)</text>
+</svg>

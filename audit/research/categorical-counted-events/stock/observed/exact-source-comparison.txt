@@ -1,0 +1,54 @@
+{
+  "accepted_antichains": 18,
+  "adverse_products": {
+    "across": {
+      "mutated": [
+        "4",
+        "4",
+        "1"
+      ],
+      "true": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "inside": {
+      "mutated": [
+        "1",
+        "1",
+        "1"
+      ],
+      "true": [
+        "4",
+        "4",
+        "1"
+      ]
+    },
+    "target": {
+      "mutated": [
+        "1",
+        "1/4",
+        "4"
+      ],
+      "true": [
+        "1",
+        "1",
+        "1"
+      ]
+    }
+  },
+  "cases_by_label": 522,
+  "distinct_complete_bytes": 520,
+  "joint_count_digest": "1efe575077eada08a3ae64c62df3e9c8182e56c6018bea270e8ca792045a4468",
+  "malformed_complete_input_refusals": [
+    "input length and line feed",
+    "support size",
+    "canonical spelling",
+    "positive initial digit"
+  ],
+  "original_cumulative_products": 28188,
+  "possible_nonempty_mask_families": 127,
+  "six_historical_inputs": 6,
+  "weighted_query_node_counts": 37206
+}

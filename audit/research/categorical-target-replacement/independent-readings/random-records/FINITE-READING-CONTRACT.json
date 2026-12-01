@@ -1,0 +1,15 @@
+{
+  "budget": "finite arithmetic only, no fitting, no visual or native book run, no published revision, no hosted action",
+  "calculations": [
+    "Enumerate all 729 assignments of labels to the six proper source patterns; for each, compare the true universal 18-by-18 relation with directly computed raw counts at three labels. Evaluate all 27 assignments of anchors and require all three common-source queries to be occupied. Tabulate every successful nine-label assignment by its Hamming distance and compare all coefficients to the two-factor formula.",
+    "Check that if all and only nine original support cells are available, arbitrary positive repetitions preserve chains and every omitted support point is fatal to the protocol. Compute the iid m-draw coverage probability by two exact methods and check the first n reaching 90%, 95% and 99%.",
+    "For the exact population channel, measure signed-profile identity classes, both-direction crossings and equality at all three breakpoint intervals, preserving the strictly positive square support and the actual finite zero-weight distinction."
+  ],
+  "expected_inputs": [
+    "56078de1c0d8a693c2e109e4df342e2110f235e361078d513edba8a393144849",
+    "31ba4252bac54b050abd5f2ec845e9256059b4c7b2e1e193f6218fcf2bb38508"
+  ],
+  "fixed_before_comparison": "1ef97f8bf5e0e16d9b854712130905c9f3a77bfe0bb856e5a5b02291d69d9ecb",
+  "prior_exposure": "The written two-factor probability and chain/separation proof preceded other analyses. After that first, the independent root supplied its Hamming-distance counts, e=3/5 and e=1 values, and the separate iid occupancy formula and three threshold results. The remaining execution is a confirmatory deterministic calculation only for its explicit finite quantities; the iid results are checked following exposure.",
+  "scope": "Exact finite checks for fixed-row random reassignment plus separate iid uncorrupted rows, for the previous two label-permuted nine-key count words. The published-source model and earlier 12 of 729 are shared."
+}

@@ -1,0 +1,111 @@
+{
+  "combined_admission": [
+    "decide"
+  ],
+  "lookup_node": [
+    "revert i",
+    "decide"
+  ],
+  "mask_at": [
+    "rfl"
+  ],
+  "one_table": [
+    "constructor",
+    "· intro h k",
+    "  rw [(probes_joint i k).2,(probes_joint j k).2]",
+    "  exact (three_counts i j).mp h k",
+    "· intro h",
+    "  apply (three_counts i j).mpr",
+    "  intro k",
+    "  rw [← (probes_joint i k).2,← (probes_joint j k).2]",
+    "  exact h k"
+  ],
+  "opposed_pairs": [
+    "decide"
+  ],
+  "pattern_bound": [
+    "unfold CountedEvent.pattern",
+    "split <;> split <;> split <;> decide"
+  ],
+  "probe_admission": [
+    "decide"
+  ],
+  "probes_joint": [
+    "decide"
+  ],
+  "read_node": [
+    "simp [readCounts,h,lookup_node]"
+  ],
+  "row_bits": [
+    "revert i j",
+    "decide"
+  ],
+  "source_identities": [
+    "decide"
+  ],
+  "table_mono": [
+    "have hs : ∀ x, matchOne (node i) z x = true → matchOne (node j) z x = true := by",
+    "  intro x hx",
+    "  rw [← mask_at] at hx ⊢",
+    "  exact h ⟨_,pattern_bound z x⟩ hx",
+    "constructor",
+    "· exact mass_mono rs _ _ hs",
+    "· apply mass_mono",
+    "  intro x hx",
+    "  change matchOne (node j) z x && matchTarget z x = true",
+    "  change matchOne (node i) z x && matchTarget z x = true at hx",
+    "  exact Bool.and_eq_true_iff.mpr ⟨hs x (Bool.and_eq_true_iff.mp hx).1,(Bool.and_eq_true_iff.mp hx).2⟩"
+  ],
+  "three_counts": [
+    "revert i j",
+    "decide"
+  ],
+  "two_measurements_impossible": [
+    "intro h",
+    "have n1 := mt (h low1 high1).mpr (by decide)",
+    "have n2 := mt (h low2 high2).mpr (by decide)",
+    "have n3 := mt (h low3 high3).mpr (by decide)",
+    "have c12 := (h low1 high2).mp (by decide)",
+    "have c13 := (h low1 high3).mp (by decide)",
+    "have c21 := (h low2 high1).mp (by decide)",
+    "have c23 := (h low2 high3).mp (by decide)",
+    "have c31 := (h low3 high1).mp (by decide)",
+    "have c32 := (h low3 high2).mp (by decide)",
+    "omega"
+  ],
+  "universal_u": [
+    "constructor",
+    "· intro h w rs z hw hz",
+    "  exact ⟨_,_,read_node w rs i z hw,read_node w rs j z hw,(table_mono i j ((row_bits i j).mp h) rs z).1⟩",
+    "· intro h",
+    "  apply (three_counts i j).mpr",
+    "  intro k",
+    "  have hf := probe_admission k",
+    "  rcases h _ _ _ hf.1 hf.2 with ⟨ci,cj,hi,hj,hle⟩",
+    "  rw [read_node _ _ i _ hf.1] at hi",
+    "  rw [read_node _ _ j _ hf.1] at hj",
+    "  have ei : observe (probeRows k) (node i) (center _) = ci := congrArg Prod.snd (Option.some.inj hi)",
+    "  have ej : observe (probeRows k) (node j) (center _) = cj := congrArg Prod.snd (Option.some.inj hj)",
+    "  subst ci",
+    "  subst cj",
+    "  exact hle"
+  ],
+  "universal_v": [
+    "constructor",
+    "· intro h w rs z hw hz",
+    "  exact ⟨_,_,read_node w rs i z hw,read_node w rs j z hw,(table_mono i j ((row_bits i j).mp h) rs z).2⟩",
+    "· intro h",
+    "  apply (three_counts i j).mpr",
+    "  intro k",
+    "  have hf := probe_admission k",
+    "  rcases h _ _ _ hf.1 hf.2 with ⟨ci,cj,hi,hj,hle⟩",
+    "  rw [read_node _ _ i _ hf.1] at hi",
+    "  rw [read_node _ _ j _ hf.1] at hj",
+    "  have ei : observe (probeRows k) (node i) (center _) = ci := congrArg Prod.snd (Option.some.inj hi)",
+    "  have ej : observe (probeRows k) (node j) (center _) = cj := congrArg Prod.snd (Option.some.inj hj)",
+    "  subst ci",
+    "  subst cj",
+    "  rw [← (probes_joint i k).1,← (probes_joint j k).1]",
+    "  exact hle"
+  ]
+}

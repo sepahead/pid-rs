@@ -1,0 +1,45 @@
+# A smallest count file that recovers every three-source event inclusion
+
+Sepehr Mahmoudian, 2026. Cite this study with the exact repository revision used. The event definition is due to Makkeh, Gutknecht and Wibral. The minimal size and the finite construction below are project derivations. [Defining paper, revision 5, equations 5–8](https://arxiv.org/abs/2002.03356v5) · [Original project conventions](https://github.com/sepahead/pid-rs/blob/89d2051396a5159feaa00569363ca72267c4ae44/claims/SX-CERTIFIED-AVERAGED-PID3-001/conventions.md)
+
+## What one file must decide
+
+Consider three categorical sources and a categorical target. An occupied row stores a different combination of their four states and a positive integer count. The counts sum to the number of observations. A query specifies all four states. A source branch requires equality at every source that it names. A source rule accepts a row if it matches any of the branches in the rule. The 18 registered rules are the nonempty families of nonempty source subsets in which no branch contains another. Such a family is an antichain.
+
+Fix one source vector. All queried keys use this source vector and different target states. Every queried key must itself be occupied. For rule $F$ and queried target $t$, write $V(F,t)$ for the number of observations that match the source rule and have target $t$. This is an integer count. The question is whether one file alone suffices for all the order comparisons. For each ordered pair $F,G$, the receiver compares the two integers at each queried target. It declares inclusion if every $V(F,t)$ is at most $V(G,t)$. No other decision procedure is allowed here.
+
+A pattern $S$ records the subset of the three source positions that agree with the fixed query vector. Let $E(F)$ be the set of patterns that contain at least one branch of $F$. This set is upward closed. Adding matching positions never turns an accepted pattern into a rejected one. It contains the full pattern and excludes the empty pattern. Consequently $E(F)\subseteq E(G)$ implies the count inequality for every table, query and target by inclusion of the counted observations. If a pattern lies in $E(F)$ alone, one observation with that pattern and one with full agreement at the same target give a counterexample. The full-agreement observation makes the query occupied. Thus this inclusion is precisely the universal comparison. In the original certificate $Z_{ij}=1$ exactly when $E(F_i)\subseteq E(F_j)$. The source-rule order has the reverse orientation.
+
+## Nine observations suffice
+
+The sharp minima are three queried targets, nine distinct occupied four-state keys, nine observations and seven different three-source vectors. They are attained simultaneously. These counts use different units.
+
+Use binary sources and query the zero source vector. Each row in the table below lists the three source vectors assigned to one target. Each of the nine resulting keys has count one. In the pattern column, the indices name the sources equal to zero.
+
+| Queried target | Three source vectors | Two proper agreement patterns |
+|---|---|---|
+| a | 000, 011, 001 | {1} contained in {1,2} |
+| b | 000, 101, 100 | {2} contained in {2,3} |
+| c | 000, 110, 010 | {3} contained in {1,3} |
+
+Every rule accepts the row at vector 000. On either of the two other rows at a given target, every rule accepts an upper segment of the indicated pair. There are just three such segments. Their lengths are zero, one and two, so $V$ equals one, two or three. Inclusion of two upper segments is exactly comparison of their lengths. Taken together, the three pairs contain all six proper, nonempty source patterns. All rules agree at the other two patterns. Thus the three calculated integers recover the universal comparison of every ordered pair of rules. For example, the rule that requires source 1 has counts $(3,1,2)$. Requiring sources 1 and 2 gives $(2,1,1)$. The second event is contained in the first, with a strict count difference at two targets. [Canonical test file](NINE-ROW.json)
+
+## Why fewer rows cannot work
+
+First fix a nonempty proper pattern $S$. One legal rule accepts all patterns containing $S$. Another accepts just the strict supersets of $S$ and can be represented by the inclusion-minimal strict supersets. Both accept the full pattern. Their only difference is at $S$. To distinguish their failed inclusion, a row with that pattern must occur at some queried target. This argument gives six required rows with six different patterns.
+
+To count the required targets, consider the eight upward sets that include all patterns with at least two positions and freely choose which of the three singleton patterns to include. For index $i$, take $A_i$ to include just singleton $i$ and $B_i$ to include the two other singletons. $A_i$ fails inclusion in $B_i$, while $A_i$ is included in each $B_j$ with $j\ne i$. A coordinate that detects the failed inclusion must assign $A_i$ a strictly larger integer than $B_i$. If that same coordinate detected the corresponding failure for $j$, the two true crossed inequalities would create a strict cycle among four integers. Each target can therefore detect at most one of these three failures. At least three targets are necessary. Each must have its own occupied full-agreement key in addition to the six proper-pattern keys. At least nine distinct full keys are necessary, and each counts at least one observation. The six different proper patterns plus full agreement also require at least seven source vectors.
+
+At nine rows there are exactly three anchors, and each proper pattern occurs at just one target. Suppose two incomparable patterns $S,R$ occur at the same target. Take all strict supersets of either, and add $S$ for one rule or $R$ for the other. Their events are incomparable. All coordinates except that target agree. A comparison of the remaining two scalar values necessarily asserts at least one incorrect inclusion. Thus the patterns assigned to a target form a chain. A chain of nonempty proper subsets of three positions has at most two members. All three chains must therefore have two. There are two ways to pair the three singletons with containing doubletons, and six ways to label the chains by the three targets. Conversely, either pairing with arbitrary positive weights still orders all three upper segments strictly. At exactly nine observations the positive weights must all be one.
+
+For the original byte format, the fixed prefix has 87 bytes and the suffix 82. The shortest possible row uses 70 bytes. Each state in that row has one one-character token and the multiplicity has one decimal digit. Adjacent rows require one comma. The shortest possible nine-row input therefore has $87+82+9\cdot70+8=807$ bytes. The original encoder and decoder accepted the example above at exactly 807 bytes and returned every key and count. This wire-size conclusion depends on the particular canonical format.
+
+## Independent numerical checks and scope
+
+The checked original file gives 129 true and 195 false entries across the 324 ordered rule comparisons. Both ordinary and optimized Python agreed on all 54 four-count results. Of the 729 ways to assign the six indispensable patterns to three labelled targets, 12 recovered the full order. Changing positive weights and permuting the three named sources preserved the predicted comparisons. Dropping any queried target changed 34 decisions. Ignoring the target changed 60. The enumeration checks the minimal shape specified above. The counting and order arguments give the lower bounds over all admissible files. [Portable computation](check_order_file.py) · [Complete outcomes](SINGLE-FILE-ORDER.json)
+
+These targets must be occupied at the common source vector. Without that requirement, the six proper-pattern rows alone can separate the rules by their intersection counts. The source-only count is the same at all queried targets and cannot recover the order. Allowing a custom coded identifier, a different source query or a different comparison procedure changes the minimum problem. This example determines an order of events. It gives no sampling or predictive claim.
+
+## Rust implementation and computational cost
+
+The stable categorical Rust functions take typed observations and compute shared-exclusions information values. This particular complete count-file reader and scalar order test have separate interfaces. For these nine rows direct weighted filtering is enough. For $r$ occupied rows, each of the 18 rules at each of three targets takes a bounded number of row scans. Equality checks may inspect every token in a state, and additions have costs that depend on the count's bit length. Once the 54 counts are available, the order matrix requires at most 972 scalar comparisons. This is an offline implementation check on a synthetic design. No runtime or population-calibration measurement is claimed. The earlier 21 checked declarations establish the mathematical event counts on their named model. The sharpness proof in this note is a separate written derivation.

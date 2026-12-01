@@ -1,0 +1,132 @@
+{
+  "actual_native_runs": {
+    "optimized": {
+      "commands": 33,
+      "fresh_roots": [
+        "fresh-RegistryData",
+        "fresh-OrderModel",
+        "fresh-Controls",
+        "fresh-OrderProof",
+        "fresh-OrderAudit"
+      ],
+      "guard_sha256": "2578495a47eb9f841ff44a5e9775c1d23fb63a252927c2acb66fda5470153470",
+      "peak_sampled": 1048248320,
+      "positive_commands": 26,
+      "purposeful_nonzero_commands": 7,
+      "selected_proof": "c71b75133b1302ccd6f9406f39489f985cc7c29d5353929751af082a71f3a1db",
+      "wall_seconds": 132.02785337495152
+    },
+    "ordinary": {
+      "commands": 33,
+      "fresh_roots": [
+        "fresh-RegistryData",
+        "fresh-OrderModel",
+        "fresh-Controls",
+        "fresh-OrderProof",
+        "fresh-OrderAudit"
+      ],
+      "guard_sha256": "d0d175252532b2b7b976305c3384303859ee02b5c3151966bfe2d077f3dc7304",
+      "peak_sampled": 1048002560,
+      "positive_commands": 26,
+      "purposeful_nonzero_commands": 7,
+      "selected_proof": "c71b75133b1302ccd6f9406f39489f985cc7c29d5353929751af082a71f3a1db",
+      "wall_seconds": 124.59546629199758
+    }
+  },
+  "axioms": {
+    "CountOrder.combined_admission": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CountOrder.lookup_node": [
+      "propext"
+    ],
+    "CountOrder.mask_at": [
+      "propext"
+    ],
+    "CountOrder.one_table": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CountOrder.opposed_pairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CountOrder.pattern_bound": [],
+    "CountOrder.probe_admission": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CountOrder.probes_joint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CountOrder.read_node": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CountOrder.row_bits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CountOrder.source_identities": [
+      "propext"
+    ],
+    "CountOrder.table_mono": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CountOrder.three_counts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CountOrder.two_measurements_impossible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CountOrder.universal_u": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CountOrder.universal_v": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "boundary": "All quantified native count claims are on the admitted three-source formal byte language and the 18 indexed event rules. Three small counterexample tables ensure nonvacuity, a nine-row combined table provides the equivalence. The two-measurement impossibility has type Node -> Nat for each coordinate. The general-source resource proof, real logarithms, signed crossing, rankings, Rust and continuous or mixed support require separate evidence. No independent human review.",
+  "complete_expressions_sha256": "d9e62d02ff4122d5cbd94fcfeb4d60677f1a9ed3f2c159a2a966b0f8642246fc",
+  "complete_type_proof_bytes": 1874252,
+  "dag_nodes": 20539,
+  "original_roster": [
+    "lookup_node",
+    "source_identities",
+    "row_bits",
+    "three_counts",
+    "pattern_bound",
+    "mask_at",
+    "probe_admission",
+    "combined_admission",
+    "probes_joint",
+    "read_node",
+    "table_mono",
+    "universal_u",
+    "universal_v",
+    "one_table",
+    "opposed_pairs",
+    "two_measurements_impossible"
+  ],
+  "original_stopping_rule": "Fourth candidate selected after three retained failures. The two direct native readers use the frozen judge and separate preceding D2 object trees.",
+  "restored_files": 50,
+  "scientific_return": "802b0056e4c87b45830a77e832bf809ba3e2bee658e9a627f8b5b099f907b0a0"
+}

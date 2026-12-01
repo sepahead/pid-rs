@@ -1,0 +1,60 @@
+{
+  "cases": {
+    "r01": {
+      "guard": "b10309aa15763bdf6704e9d667a1929386d5fae81f39aa104051513aa39c6279",
+      "max_sampled_rss": 30146560,
+      "original_result": "0868c9d340cb90661d6230c97c822f860d8a2e3b7499476e3c9a984b1f198e22",
+      "reason": "proof alphabet",
+      "seconds": 3.093081000028178,
+      "subject": "4a6712debe451923342308709f2a5b586d88af6f0613d913a0d2d9ddd3278bcd"
+    },
+    "r02": {
+      "guard": "9ce6efb658f8fb32c017a417fd4163addeedddf8db684a188d6f68bfe2a2b94b",
+      "max_sampled_rss": 326303744,
+      "original_result": "6b2a6142b566687cfb021a8f605f7c9403d69c4a2db23895d05f977324c72897",
+      "reason": "unexpected native result WholeProof-compile",
+      "seconds": 38.08894975000294,
+      "subject": "b911d90e616da2b5cc99d9f13c8c96d0b2dee52db82379bf03a887b66591ad58"
+    },
+    "r03": {
+      "guard": "286c6dc0f313cc9751c6de67afd72a9bf526a2c41d7fb74238a210844d8cc233",
+      "max_sampled_rss": 546029568,
+      "original_result": "185efb03a574206cfda0761e432966fff509aad375772a82b7d2142e5863e39b",
+      "reason": "unexpected native result WholeProof-compile",
+      "seconds": 41.19675424997695,
+      "subject": "acbd7c307614debaad9f0340576258bb9799c15725e48ce520a304408c3a37b5"
+    },
+    "r04": {
+      "guard": "35e6873bdedc02b39deee6640ce4cf1529dba501ff8b17481597bf5b1ccbdc59",
+      "max_sampled_rss": 545947648,
+      "original_result": "919381157738b407e595367928974f32b92a01bc9ef8326a39f65f18a64fb2ce",
+      "reason": "unexpected native result WholeProof-compile",
+      "seconds": 40.014183291990776,
+      "subject": "a9e8f267f5d4946b795dcdc5b570c083529ce95cd000803cce8f535a74334f97"
+    },
+    "r05": {
+      "guard": "7f50e34b90bb90395ef814e15e2bc7e1a060886c127dbe2143dd1457c4222500",
+      "max_sampled_rss": 2489303040,
+      "original_result": null,
+      "reason": "local memory, pressure or wall boundary reached",
+      "seconds": 85.17773641698295,
+      "subject": "225dbf82cae69efd2eb94db3bbe51283f17b0c596896bc850963e98772a3ea0e"
+    }
+  },
+  "field": "d7b10b4f77e270ba3487213bee5375a43a53ad220d1d88d14ba8cbe513439974",
+  "last_compiler": {
+    "Fixtures.olean": "1d787d332084719b63d978e23cd6dfb1e4c40c6b158ba75682d050c9c1d47ffc",
+    "Model.olean": "bda4aab0b06b9fed916c6f563af6bdf679cdfe1950a129e536c5fefee9ee4372",
+    "Observer.olean": "e540baa3d1e0daff64a2e278e7a86209220936d1569040dcc01c347d58de9e80",
+    "Proof.olean": "cf2826d5bcd142aa7b62487cc1101186588303da99580d10a521437657b2aaea",
+    "StateModel.olean": "ad97cb073a1c67f5ff72110dd7d9ae810d61639edf4d16a83759fd54902a4acb",
+    "StateProof.olean": "d4d02ab44cbd3087d483d224a4fe020edca329c48bf533451e0047c2bde94766",
+    "WholeModel.olean": "a2b9ca63b5ff03b406614595789a20bce638c4b4a176ad9a91e75412cab6ce0f",
+    "WholeProof.olean": "d3d63200f953ad79d49a9726ff907fe94643075d81353fe4315cdbdf88685c9d"
+  },
+  "last_named_scope": "28 real stock declarations and 12 finite stock Boolean examples compiled, all eight local modules freshly checked. The next combined raw expression display did not return; the true 4 false and 57 external field checks were separately exercised only in pre-candidate qualification.",
+  "last_observer_stdout": "077b9571dffcb1b3e96af526abca383a0d407d3764d0e030dce3a97904affca6",
+  "last_proof_source": "f02362192fc100a216b35e9d46730c993d7745388613bba7457cabc485cf6560",
+  "requires_successor": "new observer-over-existing-fixed-proof, prior scientific source and terms permanently experienced. Original failed grade preserved; no original strict-complete credit.",
+  "strict_pass": false
+}

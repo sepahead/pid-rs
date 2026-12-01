@@ -1,0 +1,10 @@
+{
+  "attempt": 1,
+  "family": "3d521f68f8e9f46c665325c830389448cb5dfec71acb3246e9aaf022d80d43e0",
+  "original_registration_sha256": "73660255bf1a6a883f5125ceb0ef248969e32f8d519be15f49e2394b92b09b51",
+  "prior_return": null,
+  "qualification": "69eaead620513195cfbd9d5cac42c0cee3f19333ae0eab11364b833ff699f8f9",
+  "route": "Use the original two mathematical/set callbacks, row-list covariance and exact count bounds. Prove the four scalar-aggregate equivalence by list induction, full net factorization by natural associativity and distributivity of powers over multiplication, and recover each of the 54 slots by finite-index arithmetic.",
+  "selection": "first complete of at most eight unchanged-field attempts; normal and optimized native replays",
+  "time_utc": "2026-11-26T07:25:08.171789+00:00"
+}

@@ -1,0 +1,7 @@
+{
+  "scope": "Both existing nine-row words, no new empirical inference. The three-source original finite rule definition supplies the comparison over all eight binary agreement patterns.",
+  "before_numeric": "b37d95e77392f9c92683c496469dc3f87ed3904b9e40655179849aea340d22b2",
+  "inputs": ["56078de1c0d8a693c2e109e4df342e2110f235e361078d513edba8a393144849", "31ba4252bac54b050abd5f2ec845e9256059b4c7b2e1e193f6218fcf2bb38508"],
+  "predicate": "Generate every monotone boolean truth table on the three-coordinate subsets with bottom false and top true. Compare the componentwise counts with universal inclusion for every ordered pair at the endpoints, every exact rational breakpoint, and a rational interior point of each resulting interval. Separately evaluate the constructive H matrix giving every proper row the first target and keeping the three occupied anchors. Check the calculated 3/5 first loss and the exhibited witness against the two previous actual words. Preserve the complete discovered breakpoint and disagreement counts.",
+  "selection": "Two original files chosen before this question. No parameter, data or judge resampling."
+}

@@ -1,0 +1,8 @@
+{
+  "candidate": "184bdbeafafd217613cfe4d3fe0428afe192861a90eecfa9f5aa6f8f61a12e3e",
+  "commands": [],
+  "field": "91eec3f7289a50c17afe8edde04e99059e319d57595641717a89abbeeb74b789",
+  "original_result_sha256": "36d37b755a82c840d3f4c6ae25af2f4f5c6d6dbc2aec6518ce0aa885d309df4f",
+  "passed": false,
+  "reason": "restricted proof syntax: proof alphabet"
+}

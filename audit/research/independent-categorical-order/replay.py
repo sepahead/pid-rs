@@ -1,0 +1,33 @@
+"""Recompute and compare the three positive-product calculations and their adverse controls."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import subprocess
+import sys
+
+
+def main():
+    root=Path(__file__).resolve().parent
+    py=[sys.executable,"-I","-S","-B"]+(["-O"] if sys.flags.optimize else [])
+    tests=[
+        (["reference/judge.py","tables","observed/stock-108.txt"],"observed/three-tables.json"),
+        (["general/check.py"],"observed/two-general-constructions.json"),
+        (["reference/check_controls.py"],"observed/controls.json"),
+        (["independent/product_tables.py","reference/wire.py"],"independent/ordinary-product.json")]
+    for command,record in tests:
+        outcome=subprocess.run(py+command,cwd=root,capture_output=True,timeout=35)
+        if outcome.returncode!=0 or outcome.stderr or outcome.stdout!=(root/record).read_bytes():
+            raise ValueError(f"Exact finite output differs for {command[0]}.")
+    with TemporaryDirectory(prefix="positive-product-tables-") as scratch:
+        directory=Path(scratch)
+        subprocess.run(py+["construct.py",str(directory)],cwd=root,check=True,timeout=35)
+        names=sorted(p.name for p in directory.iterdir())
+        if names!=["chain-1.json","chain-2.json","chain-3.json"]:
+            raise ValueError("Unexpected reconstructed word selection.")
+        for name in names:
+            if (directory/name).read_bytes()!=(root/"tables"/name).read_bytes():
+                raise ValueError(f"Canonical word differs for {name}.")
+    print("Verified three reconstructed count words, 108 supplied native counts, 4,683 scalar rank patterns and both product-law constructions for n=2,3,4. Four altered scientific reports were refused.")
+
+
+if __name__=="__main__":
+    main()

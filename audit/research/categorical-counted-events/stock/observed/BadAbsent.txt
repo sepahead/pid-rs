@@ -1,0 +1,3 @@
+BadAbsent.lean:7:0: error: Expression
+  Option.map Counts.v (onlyCounts sourceWord 7 missing) == some 0
+did not evaluate to `true`

@@ -1,0 +1,942 @@
+{
+  "README.md": {
+    "bytes": 6708,
+    "sha256": "6a32ba99c94e42b378356114f6f9cf47d93efb6c9fe856fb03087885087869f4"
+  },
+  "algebra/A2Proof.lean": {
+    "bytes": 10455,
+    "sha256": "ff149d9d601cedcd3dceb072b4481d0b29e4460caf364332770943ce76b5f661"
+  },
+  "algebra/contract/A1Fixtures.lean": {
+    "bytes": 883,
+    "sha256": "5cd1a925611652bcb8c0a4c4e38b6f3cdb264a4ca5cf99342c56ddf17aa716b2"
+  },
+  "algebra/contract/A1Model.lean": {
+    "bytes": 2711,
+    "sha256": "b83da8d1e5392a28dc943fcc118876a8fb5f64ff58a8283ccd0bc3201391f733"
+  },
+  "algebra/contract/A2Audit.lean": {
+    "bytes": 2204,
+    "sha256": "1d1033318b9bf33a0a6049db4dce7b5f623469bb596027eee2560306c4f18279"
+  },
+  "algebra/contract/A2Controls.lean": {
+    "bytes": 2504,
+    "sha256": "92992d2f34f86f33f55fe4c247beae0cf8af1adf4e4991d706de6c677249ac4c"
+  },
+  "algebra/contract/A2Fixtures.lean": {
+    "bytes": 473,
+    "sha256": "911f7fd201ff7258fd5636288d412f12484c5b2c8975b343bc3980cf21229a86"
+  },
+  "algebra/contract/A2Model.lean": {
+    "bytes": 2466,
+    "sha256": "af0ad7681ddcc53f275a465d1c7d263c34f0869e033f11c9dd092449823fb7a9"
+  },
+  "algebra/contract/A2Proof.template": {
+    "bytes": 5431,
+    "sha256": "8d0bd45e5d3f2ccda17da9224ad61d2f6224f56adade22e355d5f3c65a7a1a5a"
+  },
+  "algebra/contract/A2Records.lean": {
+    "bytes": 3415,
+    "sha256": "fda4e022afe2bd3d54a932209bb2afc16463b2e57931c26346cb6d7a8652a1b0"
+  },
+  "algebra/contract/A2Rows.lean": {
+    "bytes": 2875,
+    "sha256": "d77f3d917228dd151d0129200fdff00c69add2172fbd34c4e22104c86f0408ea"
+  },
+  "algebra/contract/FROZEN.json": {
+    "bytes": 2962,
+    "sha256": "e3832cebe3308fbe2370188a4a280f7756cb46a91490613ded42d1895f48ed4d"
+  },
+  "algebra/contract/ORIGINS.json": {
+    "bytes": 1242,
+    "sha256": "32dfa4aa925e2d7aff8be25f804f7ef8d5b4741fc60b5dee37b5ecd3c425cd36"
+  },
+  "algebra/contract/PRIOR-OBJECTS.json": {
+    "bytes": 1440,
+    "sha256": "5586bf1bb0cccdbc91a60a0ec12be6ebbd7cf327a54ecf5263a8ba66873cdaab"
+  },
+  "algebra/contract/REFERENCE.json": {
+    "bytes": 9608,
+    "sha256": "c76410ed08cf9a5f3b757870a220d8e8c73dda94b17dd889195e6ff98c788ca7"
+  },
+  "algebra/contract/SUPPLIER.json": {
+    "bytes": 1539338,
+    "sha256": "34fcc7c8a5b76726cf790bea57c761fa7b46fed07a900f44dd0afde2d5f97897"
+  },
+  "algebra/contract/TASK.md": {
+    "bytes": 10247,
+    "sha256": "9ed5aa1b7d93667ffc7db046bd3c9888435b099381549dc6f6863490e89976b2"
+  },
+  "algebra/contract/WrongBlock.lean": {
+    "bytes": 137,
+    "sha256": "a645de87e169a4e7530ee2eaa0fb2b34d7f2247ca2c706a151e2b288fca5e47d"
+  },
+  "algebra/contract/WrongBottom.lean": {
+    "bytes": 111,
+    "sha256": "faba2f7af1a6032f0dd85bf82c671eb62ff8d4d764934f727956b62761c5143f"
+  },
+  "algebra/contract/WrongMultiplicity.lean": {
+    "bytes": 138,
+    "sha256": "353bf53c9ca4eeedd844a6817eea598390f5e46b6fe858ee7fcbaff4dac5e189"
+  },
+  "algebra/contract/WrongNet.lean": {
+    "bytes": 136,
+    "sha256": "3fe7b19c15c801ca396bc95ca82e6c95ec0fb35ab7116f9bc6023d5867e580c6"
+  },
+  "algebra/contract/WrongSign.lean": {
+    "bytes": 139,
+    "sha256": "e8fa71f6a1137e4f33b3f72a00e365e6aa6d108ea42ad9526fd05a8dc0dfebef"
+  },
+  "algebra/contract/WrongTail.lean": {
+    "bytes": 130,
+    "sha256": "f22d8d6e0e4650a67055d2fffe670f346ac8889971654a9482d26370662a941e"
+  },
+  "algebra/contract/WrongTranspose.lean": {
+    "bytes": 104,
+    "sha256": "87adda4e24baa7cb9c55551f78e430a777a41ff6f0b3e77d957dc5f24179b1bb"
+  },
+  "algebra/contract/WrongZero.lean": {
+    "bytes": 168,
+    "sha256": "7433c93fc74c89fe88f9c0166735d6b619f48e16e49e242cfd64b122263cc044"
+  },
+  "algebra/contract/interface.py": {
+    "bytes": 3543,
+    "sha256": "3eb155de88e6459b70304d95744a780524d0ceae7042206c1066d1578955a4fb"
+  },
+  "algebra/contract/judge.py": {
+    "bytes": 7875,
+    "sha256": "fed38d4bb545defa822a5772acd8edd0c43d6dff3ea1aa7cec4b19f31000d699"
+  },
+  "algebra/contract/original/OrderModel.lean": {
+    "bytes": 2458,
+    "sha256": "7ea77a98640fd6473db8c920ef25ee6aba64c419b5e2c64abb5834896d1831a7"
+  },
+  "algebra/contract/original/OrderProof.lean": {
+    "bytes": 7847,
+    "sha256": "c71b75133b1302ccd6f9406f39489f985cc7c29d5353929751af082a71f3a1db"
+  },
+  "algebra/contract/original/RegistryData.lean": {
+    "bytes": 1223,
+    "sha256": "8be251ddd8fc6ac3706f174dae53203990308fe6e7480fa3d961da99dd19a79a"
+  },
+  "algebra/contract/original/bindings.md": {
+    "bytes": 10446,
+    "sha256": "bffd5f422b109335070011fd315034d4d4aa7bed54032a4c9426d43dd2a6507b"
+  },
+  "algebra/contract/original/conventions.md": {
+    "bytes": 11831,
+    "sha256": "2d14bea9d6f0a2d07493ddaf7d89a130f4ad62680319cb9efba465590c2250c7"
+  },
+  "algebra/contract/original/decision-v3.md": {
+    "bytes": 16915,
+    "sha256": "24544d7b3af575ecff706e88d20b8c8e18372c13711fc508e60cd31beffcc152"
+  },
+  "algebra/contract/original/obligations.md": {
+    "bytes": 13533,
+    "sha256": "054bfc40bc18bdbc86918b1b47f169aa69b7e6343d5faa85e4940933583269fe"
+  },
+  "algebra/contract/reference.py": {
+    "bytes": 1827,
+    "sha256": "410c1deea02e2b9e4e8700a7c39fe7080d54f464fe189c4cc74ffea8b15d5229"
+  },
+  "algebra/contract/roster.py": {
+    "bytes": 2560,
+    "sha256": "365c5a04bb1223be0b5636dd887609705fa66ffdeab8990958952477867a517f"
+  },
+  "algebra/selected.json": {
+    "bytes": 7648,
+    "sha256": "ca0ea419b010315fea660c01b296c9b492675e9b944a91146575ab5a09b9bc81"
+  },
+  "history/RESOURCES.json": {
+    "bytes": 1845,
+    "sha256": "48944a96b042135b77ce3c96535ece49724080e11d53094a78648f6297685f70"
+  },
+  "history/candidate-free-field.json": {
+    "bytes": 2881,
+    "sha256": "99729207ccb0b4069f6d0b91628ce15ce4f15be89e7e614902a47cd99d213059"
+  },
+  "history/candidate-free.json": {
+    "bytes": 5747,
+    "sha256": "8d03e84e0635914b18b804a3cf06bb6433d3e02c5966bf850e3fb1de527141a8"
+  },
+  "history/initial-FROZEN.json": {
+    "bytes": 2962,
+    "sha256": "6f080542b7c26d5f3ec8e67481cb788aa52cde50dc0537640d8f204ad4057404"
+  },
+  "history/initial-TASK.md": {
+    "bytes": 9758,
+    "sha256": "13894b9e4252568afcfafbc08f235e6c87d04199c806b6cfdc279a23283edef7"
+  },
+  "history/initial-interface.py": {
+    "bytes": 3437,
+    "sha256": "1fe609e5b6cec2b1705c579c8c6c62cee893cd04a497d7e2650f768c97f85e0b"
+  },
+  "history/r01-ORIGINAL.json": {
+    "bytes": 329,
+    "sha256": "22450d862e83b8053885884fe71aeba26ea07675e42766e2566d252c4ebd149e"
+  },
+  "history/r01-PAYLOAD.json": {
+    "bytes": 7394,
+    "sha256": "24c39be9f42459ed98291c884da98b31516cbb8df036ae96ead42e54c939ecf2"
+  },
+  "history/r02-ORIGINAL.json": {
+    "bytes": 4195,
+    "sha256": "2f17de757dcd17f913d7e729dee37dfe4d4d6b1d321b2c128b69de15077940e6"
+  },
+  "history/r02-PAYLOAD.json": {
+    "bytes": 7474,
+    "sha256": "738bf8bcac0c8f97384175f68cc4a72329195ddb10fcc01ba54a1b61e857a0b1"
+  },
+  "history/r02-actual-compiler.txt": {
+    "bytes": 3723,
+    "sha256": "6196887240f47724af7260594a73afcc376e2c2d27c0dd26631c71508a99ae22"
+  },
+  "history/r03-ORIGINAL.json": {
+    "bytes": 4195,
+    "sha256": "dfa64f73e2a4b8fae9fccff5389e4be8de9eae7e7beca6e656f96f3d897dc579"
+  },
+  "history/r03-PAYLOAD.json": {
+    "bytes": 7359,
+    "sha256": "22f06ddb51df46274927470c032e4b80dc1cd09e62926709d567a33e1444c15f"
+  },
+  "history/r03-actual-compiler.txt": {
+    "bytes": 2041,
+    "sha256": "430ba53f803f2dd7ee80139d75ebfbf19c44f531e35223f2498e48e383e6adf9"
+  },
+  "history/r04-ORIGINAL.json": {
+    "bytes": 29241,
+    "sha256": "51c9e87fc38094d5285caccb6de86033b5082b7dc9145e783368792a73f04df8"
+  },
+  "history/r04-PAYLOAD.json": {
+    "bytes": 7648,
+    "sha256": "ca0ea419b010315fea660c01b296c9b492675e9b944a91146575ab5a09b9bc81"
+  },
+  "multiplicity/CountProof.lean": {
+    "bytes": 356,
+    "sha256": "073b5ad5720d2c818c524a6b9e6922b8ea77d8286ecd30b36ba45fed2bc9e68a"
+  },
+  "multiplicity/contract/CountAudit.lean": {
+    "bytes": 172,
+    "sha256": "392dc67cfefcdccc401c347f774e525e84394240acda542bd569e350c5e5b894"
+  },
+  "multiplicity/contract/CountControl.lean": {
+    "bytes": 270,
+    "sha256": "07707c3fdce2324ac25aa188cdb5f647e66a1aa39c7c00855d52e4be47133720"
+  },
+  "multiplicity/contract/CountProof.template": {
+    "bytes": 383,
+    "sha256": "90bbc4ffbceb3eab5de0e4ca47182bae54424e85c466cc70a5d672877db43145"
+  },
+  "multiplicity/contract/CountRecords.lean": {
+    "bytes": 2739,
+    "sha256": "222c24175bfbd761fc51ef21c945dcef9f0d99bc32fde6a85e0a1a56ab1cee64"
+  },
+  "multiplicity/contract/FROZEN.json": {
+    "bytes": 973,
+    "sha256": "ed35f20183555c96c52ad27c9474bc971914960e18087fa8f928944ce039fc5a"
+  },
+  "multiplicity/contract/ORIGIN.json": {
+    "bytes": 381,
+    "sha256": "b7921d1da00cd8f84a916038024eb1df148fa9af3d38ab3b13a33c745666161c"
+  },
+  "multiplicity/contract/PRIOR-OBJECTS.json": {
+    "bytes": 1700,
+    "sha256": "25dd51c89942948003c99eda95ce66fa2293dd51c7d0a16563b77dece39be9ff"
+  },
+  "multiplicity/contract/SUPPLIER.json": {
+    "bytes": 1539338,
+    "sha256": "34fcc7c8a5b76726cf790bea57c761fa7b46fed07a900f44dd0afde2d5f97897"
+  },
+  "multiplicity/contract/TASK.md": {
+    "bytes": 1604,
+    "sha256": "c168dba1e700a015dc6096b29cf2f1d14781f7ece2e697fc4039d0b377f476c8"
+  },
+  "multiplicity/contract/WrongDuplicate.lean": {
+    "bytes": 145,
+    "sha256": "2cac26f3b20cd2b3bf4cc618554212c4db4efc08e367f46ff65f3442a9f2abbb"
+  },
+  "multiplicity/contract/interface.py": {
+    "bytes": 598,
+    "sha256": "f3a37d87ff7b22c07c013b04bb075c6fed96616eb3d17baf2bbb10f044201171"
+  },
+  "multiplicity/contract/judge.py": {
+    "bytes": 6637,
+    "sha256": "ec70f9f0573662160f53017908e52a95249b3738957bd66b5290ed64dceb650c"
+  },
+  "multiplicity/selected.json": {
+    "bytes": 53,
+    "sha256": "de47a7cd47f5f96a8cd5692034521be2b32b8e8c3d1e269817f8541b53c904c2"
+  },
+  "observed/algebra-optimized.json": {
+    "bytes": 29241,
+    "sha256": "51c9e87fc38094d5285caccb6de86033b5082b7dc9145e783368792a73f04df8"
+  },
+  "observed/algebra-ordinary.json": {
+    "bytes": 29241,
+    "sha256": "51c9e87fc38094d5285caccb6de86033b5082b7dc9145e783368792a73f04df8"
+  },
+  "observed/algebra-original-streams/WrongBlock.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/WrongBlock.stdout": {
+    "bytes": 122,
+    "sha256": "280ad03cac697c4bbf9836a0e5c1a71edb7432af58ac127a87133e7a21dba7f6"
+  },
+  "observed/algebra-original-streams/WrongBottom.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/WrongBottom.stdout": {
+    "bytes": 97,
+    "sha256": "575307cc8705bf1abd73f9cc17c8d192a726b30694096c2282f970c186d8b58c"
+  },
+  "observed/algebra-original-streams/WrongMultiplicity.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/WrongMultiplicity.stdout": {
+    "bytes": 130,
+    "sha256": "32e5764954c82b6982a92460c2c05dda7cf0c836c6f3deea83aa0dbc79f1d865"
+  },
+  "observed/algebra-original-streams/WrongNet.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/WrongNet.stdout": {
+    "bytes": 119,
+    "sha256": "87fa44358f773f271f5e4f687dce00e8817e6c2c973a4c054ba9eef0be300d71"
+  },
+  "observed/algebra-original-streams/WrongSign.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/WrongSign.stdout": {
+    "bytes": 123,
+    "sha256": "fb0b28716992cf332e6746909b7fbe62a7eaa5363b09214c3cd40f57ed095d33"
+  },
+  "observed/algebra-original-streams/WrongTail.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/WrongTail.stdout": {
+    "bytes": 112,
+    "sha256": "0687155418ff92726d437b8d64c51076080c7942d5e89eb5f0ff60a134e6fce9"
+  },
+  "observed/algebra-original-streams/WrongTranspose.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/WrongTranspose.stdout": {
+    "bytes": 103,
+    "sha256": "30462950a0f6e91763b07126f9706311502a8fa0d7e46c7d9c223aae60ae81dd"
+  },
+  "observed/algebra-original-streams/WrongZero.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/WrongZero.stdout": {
+    "bytes": 167,
+    "sha256": "1c494a7a0db33f49fa1b1a92600e4f677ab0559834e696ac4edff80fe7ef618f"
+  },
+  "observed/algebra-original-streams/compile-A1Fixtures.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/compile-A1Fixtures.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/compile-A1Model.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/compile-A1Model.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/compile-A2Audit.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/compile-A2Audit.stdout": {
+    "bytes": 7627,
+    "sha256": "142626a7a450946c9387f1cc7b330e979d3aa4d2d17d71e1aab1cd1ba9a55436"
+  },
+  "observed/algebra-original-streams/compile-A2Controls.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/compile-A2Controls.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/compile-A2Fixtures.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/compile-A2Fixtures.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/compile-A2Model.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/compile-A2Model.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/compile-A2Proof.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/compile-A2Proof.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/compile-A2Rows.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/compile-A2Rows.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/fresh-A1Fixtures.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/fresh-A1Fixtures.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/fresh-A1Model.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/fresh-A1Model.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/fresh-A2Audit.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/fresh-A2Audit.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/fresh-A2Controls.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/fresh-A2Controls.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/fresh-A2Fixtures.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/fresh-A2Fixtures.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/fresh-A2Model.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/fresh-A2Model.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/fresh-A2Proof.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/fresh-A2Proof.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/fresh-A2Rows.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/fresh-A2Rows.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-atom_from_rows.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-atom_from_rows.stdout": {
+    "bytes": 62153,
+    "sha256": "a0e415ae16ff0470272516f90d0ce1643f982cfbc90859c0939549ef7a7a1f8d"
+  },
+  "observed/algebra-original-streams/term-bad_wire.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-bad_wire.stdout": {
+    "bytes": 135631,
+    "sha256": "38f0a6bc471f99d4d3e5a8372f4ecf8b40342c8c4ec096d33857e4f4b3b23cd8"
+  },
+  "observed/algebra-original-streams/term-both_integer_inverses.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-both_integer_inverses.stdout": {
+    "bytes": 10104,
+    "sha256": "111c7783dd5c535687a6f0d03690098f8283d43e3082e868453534b81624cc63"
+  },
+  "observed/algebra-original-streams/term-cumulative_from_rows.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-cumulative_from_rows.stdout": {
+    "bytes": 59192,
+    "sha256": "e692ff8a13a163ecb65c18f5ab8c432a0fee0996da43b0009181b3585bf1f16b"
+  },
+  "observed/algebra-original-streams/term-decoded_layout.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-decoded_layout.stdout": {
+    "bytes": 147439,
+    "sha256": "8df79c71dd71bd5b9279fbf31cb095579d1d57fb86b56a7a0869591bfbf1dfc0"
+  },
+  "observed/algebra-original-streams/term-empirical_recovery.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-empirical_recovery.stdout": {
+    "bytes": 67337,
+    "sha256": "dcb893f8271aa42d40b26b8385ba4efdf40869223c699f295b6042036d9c5950"
+  },
+  "observed/algebra-original-streams/term-eval_append.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-eval_append.stdout": {
+    "bytes": 57358,
+    "sha256": "e9d6690e004fe9ea558d37b0076517968e9c462cf938ab42eed0690f61ab8fc8"
+  },
+  "observed/algebra-original-streams/term-eval_flipped.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-eval_flipped.stdout": {
+    "bytes": 60626,
+    "sha256": "8a138101fb2e544531fcde46693630ab679e3c39cc021c4248c133de16210406"
+  },
+  "observed/algebra-original-streams/term-eval_mul.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-eval_mul.stdout": {
+    "bytes": 59799,
+    "sha256": "1650a87d88f8a3adfd9706340ea1aaad6b631286c7f2339f04a3805d7f8013ee"
+  },
+  "observed/algebra-original-streams/term-eval_normal.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-eval_normal.stdout": {
+    "bytes": 72920,
+    "sha256": "3fb35220b91c395082731dbb5267b52fdcead40bc65259b1c0cb821b66151e78"
+  },
+  "observed/algebra-original-streams/term-eval_one.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-eval_one.stdout": {
+    "bytes": 62940,
+    "sha256": "9f2eca6ef5a1dcb77323d8e2d98b63d7c6a0520a0cd0cfe25a64ea187a644629"
+  },
+  "observed/algebra-original-streams/term-eval_positive.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-eval_positive.stdout": {
+    "bytes": 63035,
+    "sha256": "749bc123da8a0349161b1ff5cc82e7474a47eaacc076cca3591f4954ee44c231"
+  },
+  "observed/algebra-original-streams/term-eval_power.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-eval_power.stdout": {
+    "bytes": 62313,
+    "sha256": "f54ff4cf2dca8aaad3f5326977e4416f11e3616590f02295cbafcbafe5f1d28b"
+  },
+  "observed/algebra-original-streams/term-eval_quotient.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-eval_quotient.stdout": {
+    "bytes": 57749,
+    "sha256": "2546506d79c5b5433b28587e1f0f40f0e22a1b8e0f9b5456f4acb4c4283376b7"
+  },
+  "observed/algebra-original-streams/term-eval_reciprocal.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-eval_reciprocal.stdout": {
+    "bytes": 64991,
+    "sha256": "6e589c6b8cd1fbea1ad9c45232f1685fb428f1bb3d87c41d51a27e6fd493daa7"
+  },
+  "observed/algebra-original-streams/term-eval_removed.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-eval_removed.stdout": {
+    "bytes": 67433,
+    "sha256": "5df5e0c8f751ab72a05b706883f65bc3ffdd35144a31553d6ceb4e9de9aa2ebb"
+  },
+  "observed/algebra-original-streams/term-eval_substitute.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-eval_substitute.stdout": {
+    "bytes": 66133,
+    "sha256": "96e304c7b7efcfda2ffb9f10798c24029a6f741f0365c9aa5a1434deed5d47ef"
+  },
+  "observed/algebra-original-streams/term-factor_flip.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-factor_flip.stdout": {
+    "bytes": 58043,
+    "sha256": "eefd3d62b76f1599142a2802d814d86955acb1cee47fa056209681c0652cdb32"
+  },
+  "observed/algebra-original-streams/term-factor_mul.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-factor_mul.stdout": {
+    "bytes": 62244,
+    "sha256": "8cdf0c671f22bfe11297cfcb3e6f002f84f4d036495e76f3beefdc74e95fafb8"
+  },
+  "observed/algebra-original-streams/term-factor_positive.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-factor_positive.stdout": {
+    "bytes": 64725,
+    "sha256": "131eb75cb2c9c75614d7e796abc4aa93f85c66cedeef5f7f11931f61765162d8"
+  },
+  "observed/algebra-original-streams/term-four_mul.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-four_mul.stdout": {
+    "bytes": 54860,
+    "sha256": "65dd06d89e532ce624804271a9745dff248d6d58bac1f63156ceabe3c6b5f854"
+  },
+  "observed/algebra-original-streams/term-interchange.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-interchange.stdout": {
+    "bytes": 54685,
+    "sha256": "36ee5571215fa4dfb4d9917294e6e7434918e8c74441eaefaa82d6b1855d06bf"
+  },
+  "observed/algebra-original-streams/term-literal_zeta.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-literal_zeta.stdout": {
+    "bytes": 125331,
+    "sha256": "742eb501183968a62562088735e4b7d6e309e0919138c47ed9f78acda91de575"
+  },
+  "observed/algebra-original-streams/term-location_complete.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-location_complete.stdout": {
+    "bytes": 8519,
+    "sha256": "32cf09ecebd6eb44bbade7dbcc7b30220ec2b0a1b17e27d37cd79d1a5ae2a5f0"
+  },
+  "observed/algebra-original-streams/term-locations.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-locations.stdout": {
+    "bytes": 18854,
+    "sha256": "bd13dfee392f9dfa3d9ee3512ba47e1de0fa68856bdcba5e9f2d49f8a0196654"
+  },
+  "observed/algebra-original-streams/term-ratio_cross.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-ratio_cross.stdout": {
+    "bytes": 54129,
+    "sha256": "9c52b6d2f372d45ac395cb1ad11d309e085fcaa7daa54935f9f2e556c353759d"
+  },
+  "observed/algebra-original-streams/term-ratio_div.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-ratio_div.stdout": {
+    "bytes": 59348,
+    "sha256": "5473d7ad7d23cf88a44706cdfd570c503e2f36285fab496bf587d5bd5a2a8baa"
+  },
+  "observed/algebra-original-streams/term-ratio_mul.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-ratio_mul.stdout": {
+    "bytes": 55137,
+    "sha256": "0553dbb08869ec96b31aad2fed3668c2b4bb32d64d11ff6c0be8afc6f0e4aa78"
+  },
+  "observed/algebra-original-streams/term-ratio_positive.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-ratio_positive.stdout": {
+    "bytes": 64687,
+    "sha256": "f19ec7481959bca13e40912139b7af44cdc9deb976d547dfdde52322089fc405"
+  },
+  "observed/algebra-original-streams/term-ratio_power.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-ratio_power.stdout": {
+    "bytes": 59449,
+    "sha256": "204b70368c2bbc4e22f56b1c6e0d33e07d59d4651273876cab3f0d482d39871c"
+  },
+  "observed/algebra-original-streams/term-recover_atoms.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-recover_atoms.stdout": {
+    "bytes": 67946,
+    "sha256": "a112f9bd799dec9dc0dd0bda92432a951a2909a13371f1151e17f04c4acd6b74"
+  },
+  "observed/algebra-original-streams/term-recover_cumulatives.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-recover_cumulatives.stdout": {
+    "bytes": 67957,
+    "sha256": "54f3499c62247feed9f3fbfb6f515246611e718ee8ac742101d59302437d6929"
+  },
+  "observed/algebra-original-streams/term-registry_agrees.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-registry_agrees.stdout": {
+    "bytes": 15350,
+    "sha256": "6328c8507d2ff7854008ee0a739055eee25a3cb5dacaddee31308823f9a07fa6"
+  },
+  "observed/algebra-original-streams/term-semantic_zeta.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-semantic_zeta.stdout": {
+    "bytes": 124302,
+    "sha256": "9619be30b6fc0b01ffaaa482bf45199f969424fb2bdb662da9801b709ea2d9a2"
+  },
+  "observed/algebra-original-streams/term-signed_atom_quotient.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-signed_atom_quotient.stdout": {
+    "bytes": 62233,
+    "sha256": "d877a9284c23e824f93a7bd2cb6bae8e735c17b4e60550092c2c5bc183b64aae"
+  },
+  "observed/algebra-original-streams/term-signed_local_fold.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-signed_local_fold.stdout": {
+    "bytes": 66348,
+    "sha256": "3835b0285607bc7825eb3a4936e4e9f953ff6b6d2e5451ef5b8842821f7b567e"
+  },
+  "observed/algebra-original-streams/term-weighted_commutes.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-weighted_commutes.stdout": {
+    "bytes": 61492,
+    "sha256": "5634a2b586b00f29a1dd6cd9a5a2f187bf809bb14a9261f10aae31315d99cf9b"
+  },
+  "observed/algebra-original-streams/term-weighted_original_fold.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/term-weighted_original_fold.stdout": {
+    "bytes": 64199,
+    "sha256": "63ed250812b2e3ab5b832145037d9d5845bca973f3d5124f65a936d201274043"
+  },
+  "observed/algebra-original-streams/unknown-name.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/algebra-original-streams/unknown-name.stdout": {
+    "bytes": 53,
+    "sha256": "cc06236fdae1fe047e5488a1426c3c6ce2541b6cb437139bca10028fa5644382"
+  },
+  "observed/multiplicity-optimized.json": {
+    "bytes": 3741,
+    "sha256": "283b85a48a648027826eb86699475a98ce2014b2b27dc7104fde1bd0c8ae2b4f"
+  },
+  "observed/multiplicity-ordinary.json": {
+    "bytes": 3741,
+    "sha256": "283b85a48a648027826eb86699475a98ce2014b2b27dc7104fde1bd0c8ae2b4f"
+  },
+  "observed/multiplicity-original-streams/WrongDuplicate.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/multiplicity-original-streams/WrongDuplicate.stdout": {
+    "bytes": 151,
+    "sha256": "dee93451176dc66eacb534dfa2cc0829c3f238fbcbcd8017fd0bdf42f16246d7"
+  },
+  "observed/multiplicity-original-streams/compile-CountAudit.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/multiplicity-original-streams/compile-CountAudit.stdout": {
+    "bytes": 353,
+    "sha256": "b43acfc479bb4873107e32c876c01ebf9d136899b7ef6faec390a982d50bf95f"
+  },
+  "observed/multiplicity-original-streams/compile-CountControl.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/multiplicity-original-streams/compile-CountControl.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/multiplicity-original-streams/compile-CountProof.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/multiplicity-original-streams/compile-CountProof.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/multiplicity-original-streams/fresh-CountAudit.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/multiplicity-original-streams/fresh-CountAudit.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/multiplicity-original-streams/fresh-CountControl.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/multiplicity-original-streams/fresh-CountControl.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/multiplicity-original-streams/fresh-CountProof.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/multiplicity-original-streams/fresh-CountProof.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/multiplicity-original-streams/term-exact_count.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/multiplicity-original-streams/term-exact_count.stdout": {
+    "bytes": 16135,
+    "sha256": "1c2f4983b0297323818be22ba94b66b131a6adde4b818e6843272883f6830145"
+  },
+  "observed/multiplicity-original-streams/term-no_duplicate.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/multiplicity-original-streams/term-no_duplicate.stdout": {
+    "bytes": 9187,
+    "sha256": "a67bc492703245f7d2741e0d436be2b4b25a09c93c6a45205a309f5c66f057b2"
+  },
+  "observed/multiplicity-original-streams/unknown-name.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "observed/multiplicity-original-streams/unknown-name.stdout": {
+    "bytes": 56,
+    "sha256": "da201673ab15027c41227f939deb5688f770657570fb75a42248e937bff3a37d"
+  },
+  "prerequisite/EventAudit.lean": {
+    "bytes": 1678,
+    "sha256": "7fc9470f6cf2180a4a6392538b4a43015debbf9adf7d43359d6a00e671c921d1"
+  },
+  "prerequisite/EventChecks.lean": {
+    "bytes": 1731,
+    "sha256": "5af6f3a625203c101c5c63bdd9077f57fe3a315e8472bcf6d96001331a64b0c6"
+  },
+  "prerequisite/EventFixtures.lean": {
+    "bytes": 1110,
+    "sha256": "12211980fb1568e599a50f0dae667347a2a9af3d2836b449582382e32a6cf9a1"
+  },
+  "prerequisite/EventModel.lean": {
+    "bytes": 3112,
+    "sha256": "ec9a10a545bdb56fe1c7d5cadd227fe5501903ca3906808a47b22b003f2fa7e7"
+  },
+  "prerequisite/EventProof.lean": {
+    "bytes": 7962,
+    "sha256": "bcc3b854d3a5d7592720d1af12f539c219d949841bc8b2bcaa75f87607d351f8"
+  },
+  "prerequisite/ExpressionDag.lean": {
+    "bytes": 6565,
+    "sha256": "cf1eee0776fd8100b7d2b7e811b43c466742eef96f6ae83a5a900c64de225239"
+  },
+  "prerequisite/Fixtures.lean": {
+    "bytes": 2633,
+    "sha256": "897d34c1dba3d657109cf5477e2e8506f789ed1813d06512314cbb09a4c3ca5d"
+  },
+  "prerequisite/Model.lean": {
+    "bytes": 1069,
+    "sha256": "ea5cfe90a37815a3d80a2f5fa6068c8e8dde8710991e83486d83f7624fa87793"
+  },
+  "prerequisite/OrderModel.lean": {
+    "bytes": 2458,
+    "sha256": "7ea77a98640fd6473db8c920ef25ee6aba64c419b5e2c64abb5834896d1831a7"
+  },
+  "prerequisite/OrderProof.lean": {
+    "bytes": 7847,
+    "sha256": "c71b75133b1302ccd6f9406f39489f985cc7c29d5353929751af082a71f3a1db"
+  },
+  "prerequisite/Proof.lean": {
+    "bytes": 1798,
+    "sha256": "5071098c7809b77c9cedc8ae21307a32e935668382056c7272dd4dd179867598"
+  },
+  "prerequisite/RegistryData.lean": {
+    "bytes": 1223,
+    "sha256": "8be251ddd8fc6ac3706f174dae53203990308fe6e7480fa3d961da99dd19a79a"
+  },
+  "prerequisite/SOURCES.json": {
+    "bytes": 1424,
+    "sha256": "9b680c9a460a416363afb701f843f5682b994d4030fbf9ab6f0422f335155d83"
+  },
+  "prerequisite/StateModel.lean": {
+    "bytes": 1677,
+    "sha256": "b7f5ff7f5e1c6afcbbef853218f013e4558d0e3ed9d3c9495e45e4e14c4b18c7"
+  },
+  "prerequisite/StateProof.lean": {
+    "bytes": 6353,
+    "sha256": "75d4960f5384cf0e8512c33cb615f69d2437e84786fbd7bedd00611a70b5cdc4"
+  },
+  "prerequisite/WholeModel.lean": {
+    "bytes": 4552,
+    "sha256": "ace7208e54dda3c94b1111b7660f67cec7c196c038177d6abe498539e9d951d5"
+  },
+  "prerequisite/WholeProof.lean": {
+    "bytes": 15373,
+    "sha256": "f02362192fc100a216b35e9d46730c993d7745388613bba7457cabc485cf6560"
+  },
+  "replay.py": {
+    "bytes": 5864,
+    "sha256": "8800844dd58a55572904c3fbae44c2aff5593116f7fbd9f322eab386049598bc"
+  }
+}

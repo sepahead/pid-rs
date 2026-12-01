@@ -1,0 +1,119 @@
+{
+  "cases": [
+    {
+      "chains": [
+        [
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "compared_pairs": 16,
+      "false_pairs": 7,
+      "indispensable_proper_patterns": 2,
+      "n": 2,
+      "occupied_keys": 4,
+      "rules": 4,
+      "signed_equal_ordered_pairs": 6,
+      "source_vectors": 3,
+      "target_values": 2,
+      "true_count_pairs_with_distinct_signed_profiles": 4,
+      "true_pairs": 9,
+      "wrong_after_omitting_each_target": [
+        3,
+        3
+      ]
+    },
+    {
+      "chains": [
+        [
+          1,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          2,
+          6
+        ]
+      ],
+      "compared_pairs": 324,
+      "false_pairs": 195,
+      "indispensable_proper_patterns": 6,
+      "n": 3,
+      "occupied_keys": 9,
+      "rules": 18,
+      "signed_equal_ordered_pairs": 24,
+      "source_vectors": 7,
+      "target_values": 3,
+      "true_count_pairs_with_distinct_signed_profiles": 108,
+      "true_pairs": 129,
+      "wrong_after_omitting_each_target": [
+        34,
+        34,
+        34
+      ]
+    },
+    {
+      "chains": [
+        [
+          1,
+          3,
+          7
+        ],
+        [
+          8,
+          9,
+          11
+        ],
+        [
+          4,
+          5,
+          13
+        ],
+        [
+          12
+        ],
+        [
+          2,
+          6,
+          14
+        ],
+        [
+          10
+        ]
+      ],
+      "compared_pairs": 27556,
+      "false_pairs": 20310,
+      "indispensable_proper_patterns": 14,
+      "n": 4,
+      "occupied_keys": 20,
+      "rules": 166,
+      "signed_equal_ordered_pairs": 172,
+      "source_vectors": 15,
+      "target_values": 6,
+      "true_count_pairs_with_distinct_signed_profiles": 7077,
+      "true_pairs": 7246,
+      "wrong_after_omitting_each_target": [
+        1178,
+        1178,
+        1178,
+        714,
+        1178,
+        714
+      ]
+    }
+  ],
+  "payload_sha256": "84e5f35eb26eb9c07e13df2ce16f7ef0db806ca13fc8ec9ca4726d2c98f24846",
+  "rejected_adverse_designs": [
+    "width",
+    "nesting",
+    "partition",
+    "agreement pattern",
+    "nesting",
+    "agreement pattern"
+  ]
+}

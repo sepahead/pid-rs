@@ -1,0 +1,168 @@
+{
+  "accepted": true,
+  "axioms": {
+    "array_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "consumed_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "state_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "state_length": [
+      "Quot.sound",
+      "propext"
+    ],
+    "state_prefix_free": [
+      "Quot.sound",
+      "propext"
+    ],
+    "tail_complete": [
+      "propext"
+    ],
+    "tail_length": [
+      "Quot.sound",
+      "propext"
+    ],
+    "tail_sound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "token_mass_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "commands": [
+    {
+      "exit": 0,
+      "label": "version",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "20f42f897511ec814f7616bd9a193ae7504aa2f52fb05299eb752936eb77ca6e"
+    },
+    {
+      "exit": 0,
+      "label": "Model-compile",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "exit": 0,
+      "label": "Model-fresh",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "exit": 0,
+      "label": "Proof-compile",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "exit": 0,
+      "label": "Proof-fresh",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "exit": 0,
+      "label": "StateModel-compile",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "exit": 0,
+      "label": "StateModel-fresh",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "exit": 0,
+      "label": "StateProof-compile",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "exit": 0,
+      "label": "StateProof-fresh",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "exit": 0,
+      "label": "Observer-compile",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "69a6deaf48db66591380984e42e4b2deea29035ddb1e7bcc87c098647533bf5c"
+    },
+    {
+      "exit": 0,
+      "label": "Observer-fresh",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "exit": 0,
+      "label": "kernel-records",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "69be3a92c16e1c2563d490ba83cfcbd7b19aa357bc8a03c14e4c140018e5b1e3"
+    },
+    {
+      "exit": 1,
+      "label": "BadEmpty",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "fefbcf114ae6abec7a79f9642ab8c84377df9168095c4eb827e01b3650d9b4cd"
+    },
+    {
+      "exit": 1,
+      "label": "BadSuffix",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "f214e5b10fb851f919d8129b5fbf3f61f06e78c2bd2af812f69d26c7c086e47f"
+    },
+    {
+      "exit": 1,
+      "label": "BadLimit",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "4cda16a332d4ce8456fa31a6dd301e20e7752629a918d63995373a044e681c6f"
+    },
+    {
+      "exit": 0,
+      "label": "actual-complete-input",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "0504c10d16defc9ab659f8df2f2aab1e21e7fd115fc921ea9017e21474e2065b"
+    }
+  ],
+  "extra": {
+    "actual_input": {
+      "approved": 32,
+      "largest": 8385,
+      "refused": 68,
+      "source": "de02bbc22fb26c7d94c3cd79af7f4dee075c5096ac3bceab571756a0bd2a0608"
+    }
+  },
+  "field": "c38396008e0353317fbb7a4ae2537604fb93df8a09b1ee9f527610f1994da74b",
+  "objects": {
+    "Model.olean": "bda4aab0b06b9fed916c6f563af6bdf679cdfe1950a129e536c5fefee9ee4372",
+    "Observer.olean": "29487aa45423495acb0698283bf46ccb8d1e61a8071d399b247f73f64c5f7ab8",
+    "Proof.olean": "cf2826d5bcd142aa7b62487cc1101186588303da99580d10a521437657b2aaea",
+    "StateModel.olean": "ad97cb073a1c67f5ff72110dd7d9ae810d61639edf4d16a83759fd54902a4acb",
+    "StateProof.olean": "d4d02ab44cbd3087d483d224a4fe020edca329c48bf533451e0047c2bde94766"
+  },
+  "payload": "2bfc2243f9b60b48776d439e6d652b5157284b0eed7356b503889616ed4763a2",
+  "sources": {
+    "BadEmpty.lean": "1e11196ae4f99ba92ae51fa4e8cef221a0ee898c184c555d3eaa8bcb03e54e12",
+    "BadLimit.lean": "ff4fbbf2298058e5167347c5862c3c3627616602e7ec36ce78effabf60c291e6",
+    "BadSuffix.lean": "1ca7a5590239dfd70887ab3c8af7cdc7243bc4058e30bef12f8be3e180fa4de1",
+    "Model.lean": "ea5cfe90a37815a3d80a2f5fa6068c8e8dde8710991e83486d83f7624fa87793",
+    "Observer.lean": "9911b0863f0a009e11e4e76a1968e5f92f1563e6758a1979b75874fdafd6d9df",
+    "Proof.lean": "5071098c7809b77c9cedc8ae21307a32e935668382056c7272dd4dd179867598",
+    "Records.lean": "fb3420871e1d843f5ef5c05f3d83c0367b7a745425622fcf8ed1674dd79a502f",
+    "StateModel.lean": "b7f5ff7f5e1c6afcbbef853218f013e4558d0e3ed9d3c9495e45e4e14c4b18c7",
+    "StateProof.lean": "75d4960f5384cf0e8512c33cb615f69d2437e84786fbd7bedd00611a70b5cdc4"
+  }
+}

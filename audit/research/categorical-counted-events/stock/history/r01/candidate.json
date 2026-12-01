@@ -1,0 +1,140 @@
+{
+  "countedSet": [
+    "induction rs",
+    "case nil => rfl",
+    "case cons q rs ih =>",
+    "  cases hh : hit q.2",
+    "  case false =>",
+    "    have hp : ¬p q.2 := fun hq => Bool.noConfusion (hh.symm.trans ((h q.2).mpr hq))",
+    "    simpa [massWhere, setMass, hh, hp] using ih",
+    "  case true =>",
+    "    have hp := (h q.2).mp hh",
+    "    simpa [massWhere, setMass, hh, hp] using congrArg (fun k => q.1+k) ih"
+  ],
+  "decodedBounds": [
+    "obtain ⟨ha, hw, ms, hm, he⟩ := (wire_iff w i z rs result).mp ok",
+    "have hn := registry_facts.2.2.1 ms (List.mem_of_getElem? hm)",
+    "have hv : result = observe rs ms z := he.trans (observed_exact rs ms z).symm",
+    "rw [hv]",
+    "exact ⟨positive, source_bounds rs ms z hn positive⟩"
+  ],
+  "jointReflects": [
+    "simp only [matchBoth, Bool.and_eq_true_iff, union_reflects, target_reflects]"
+  ],
+  "maskReflects": [
+    "cases m <;> by_cases a : z.1 = x.1 <;> by_cases b : z.2.1 = x.2.1 <;> by_cases c : z.2.2.1 = x.2.2.1",
+    "all_goals simp_all [matchMask, pattern, code, requirement, columns, coordinate]"
+  ],
+  "massAll": [
+    "induction rs",
+    "case nil => rfl",
+    "case cons q rs ih => simpa [massWhere, D1Whole.total] using congrArg (fun k => q.1+k) ih"
+  ],
+  "massCongr": [
+    "induction rs",
+    "case nil => rfl",
+    "case cons q rs ih =>",
+    "  have he := h q List.mem_cons_self",
+    "  have ht := ih (fun k hk => h k (List.mem_cons_of_mem _ hk))",
+    "  simp only [massWhere, he, ht]"
+  ],
+  "massMono": [
+    "induction rs",
+    "case nil => exact Nat.le_refl _",
+    "case cons q rs ih =>",
+    "  have step := h q.2",
+    "  cases ha : a q.2 <;> cases hb : b q.2 <;> simp [massWhere, ha, hb] at step ⊢ <;> omega"
+  ],
+  "massNone": [
+    "induction rs",
+    "case nil => rfl",
+    "case cons q rest ih => simp [massWhere, ih]"
+  ],
+  "memberMass": [
+    "induction rs",
+    "case nil => simp at hm",
+    "case cons a rs ih =>",
+    "  rcases List.mem_cons.mp hm with he | ht",
+    "  · subst a",
+    "    simp [massWhere, hh]",
+    "  · have bound := ih ht",
+    "    change q.1 ≤ (if hit a.2 then a.1 else 0) + massWhere hit rs",
+    "    omega"
+  ],
+  "observedExact": [
+    "unfold observe mathematicalCounts",
+    "rw [counted_set rs _ _ (union_reflects ms z), counted_set rs _ _ (target_reflects z), counted_set rs _ _ (joint_reflects ms z)]"
+  ],
+  "ownEvent": [
+    "cases ms",
+    "case nil => contradiction",
+    "case cons a rest =>",
+    "  apply (joint_reflects _ _ _).mpr",
+    "  exact ⟨⟨a, List.mem_cons_self, fun _ _ => rfl⟩, rfl⟩"
+  ],
+  "registryFacts": [
+    "decide"
+  ],
+  "rejectedBytes": [
+    "simp [readCounts, h]"
+  ],
+  "rejectedNode": [
+    "have he : registry[i]? = none := List.getElem?_eq_none (registry_facts.1.symm ▸ h)",
+    "cases hf : D1Whole.readFile w <;> simp [readCounts, hf, he]"
+  ],
+  "repeatOnce": [
+    "refine (fun hu : matchOne (m :: m :: ms) z = matchOne (m :: ms) z => ?_) ?_",
+    "· simp only [observe, matchBoth, hu]",
+    "· funext x",
+    "  cases hm : matchMask m z x <;> simp [matchOne, hm]"
+  ],
+  "sourceBounds": [
+    "have lower := member_mass rs (D1Whole.weight rs z,z) (matchBoth ms z) (D1Whole.member_of_weight rs z positive) (own_event ms hne z)",
+    "have vu := mass_mono rs (matchBoth ms z) (matchOne ms z) (fun _ hx => (Bool.and_eq_true_iff.mp hx).1)",
+    "have vt := mass_mono rs (matchBoth ms z) (matchTarget z) (fun _ hx => (Bool.and_eq_true_iff.mp hx).2)",
+    "have un := mass_mono rs (matchOne ms z) (fun _ => true) (fun _ _ => rfl)",
+    "have tn := mass_mono rs (matchTarget z) (fun _ => true) (fun _ _ => rfl)",
+    "rw [mass_all rs] at un tn",
+    "exact ⟨lower, vu, un, vt, tn⟩"
+  ],
+  "targetAbsent": [
+    "constructor",
+    "· refine (mass_congr_on rs (matchTarget z) (fun _ => false) ?_).trans (mass_none rs)",
+    "  intro r hr",
+    "  simp [matchTarget, h r hr]",
+    "· refine (mass_congr_on rs (matchBoth ms z) (fun _ => false) ?_).trans (mass_none rs)",
+    "  intro r hr",
+    "  simp [matchBoth, matchTarget, h r hr]"
+  ],
+  "targetConstant": [
+    "constructor",
+    "· refine (mass_congr_on rs (matchTarget z) (fun _ => true) ?_).trans (mass_all rs)",
+    "  intro r hr",
+    "  simp [matchTarget, h r hr]",
+    "· apply mass_congr_on rs (matchBoth ms z) (matchOne ms z)",
+    "  intro r hr",
+    "  simp [matchBoth, matchTarget, h r hr]"
+  ],
+  "targetReflects": [
+    "simp [matchTarget]"
+  ],
+  "unionReflects": [
+    "simp only [matchOne, List.any_eq_true, sourceEvent, mask_reflects]"
+  ],
+  "wireIff": [
+    "unfold readCounts",
+    "constructor",
+    "· intro ok",
+    "  rw [Option.bind_eq_some_iff] at ok",
+    "  rcases ok with ⟨xs, hxs, ok⟩",
+    "  rw [Option.bind_eq_some_iff] at ok",
+    "  rcases ok with ⟨ms, hms, ok⟩",
+    "  change some (xs, observe xs ms z) = some (rs,result) at ok",
+    "  cases Option.some.inj ok",
+    "  obtain ⟨ha, hw⟩ := (D1Whole.file_iff w _).mp hxs",
+    "  exact ⟨ha, hw, ms, hms, observed_exact _ ms z⟩",
+    "· rintro ⟨ha, hw, ms, hms, hr⟩",
+    "  have hb := (D1Whole.file_iff w rs).mpr ⟨ha, hw⟩",
+    "  simp [hb, hms, hr, observed_exact]"
+  ]
+}

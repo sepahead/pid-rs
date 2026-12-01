@@ -1,0 +1,243 @@
+{
+  "axioms": {
+    "A2.Decoded.all_positions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A2.Decoded.base_positive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A2.Decoded.exact_recovery": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A2.Decoded.positive_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A2.Decoded.rejected_input": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A2.Decoded.signed_from_counts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A2.Decoded.true_lower_interval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "candidate": "44e19648765c603a4549c7bcaf693780b7edbb6be1d946022e817b60dbc00d18",
+  "commands": [
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "compile-JoinControl",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "fresh-JoinControl",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "compile-JoinImportQualification",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "fresh-JoinImportQualification",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "compile-JoinProof",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "fresh-JoinProof",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2451,
+      "exit": 0,
+      "label": "compile-JoinAudit",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "4f9ec5ae17ada07c22f429f56f20a176f3e8e020de92b8db45015ad8949a5b05"
+    },
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "fresh-JoinAudit",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 130,
+      "exit": 1,
+      "label": "WrongSignedValue",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "0dec173701d15eb0bdb91a95bf4de91df50bae55672bcbb22ff27ca7f8289d95"
+    },
+    {
+      "bytes": 116,
+      "exit": 1,
+      "label": "WrongTrailing",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "de67a3efbfc5cc3a89f68b47c13ab4e4bc256703ec13ed35aed15d3210353084"
+    },
+    {
+      "bytes": 128,
+      "exit": 1,
+      "label": "WrongLowerDuplicate",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "eb1089407c8e163da448be52d52333709494ed887d78623d28f46cba8641ad0c"
+    },
+    {
+      "bytes": 144096,
+      "exit": 0,
+      "label": "term-base_positive",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "2d4e66166563a920d100d98b9773c4fd0bb7c7491b96982e93255733f5c9d597"
+    },
+    {
+      "bytes": 156994,
+      "exit": 0,
+      "label": "term-exact_recovery",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "f65a2439bf3cd09da3f3c0ac7ea7b4b7e99e4ac38d8a78545ea8d474db56d4f1"
+    },
+    {
+      "bytes": 158314,
+      "exit": 0,
+      "label": "term-positive_value",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "35cff88bbc04a93c305c08282159569a6f4a5b56861d047103ce9aa7f0a4641c"
+    },
+    {
+      "bytes": 165323,
+      "exit": 0,
+      "label": "term-all_positions",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e6670bc322e1cfe11ad1a1133031021b13bd87e21d54fcdd5926247780f11f12"
+    },
+    {
+      "bytes": 159157,
+      "exit": 0,
+      "label": "term-true_lower_interval",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "1dd5c2734b5e57324feac1db81ff9fa8bb0343247befaa4ba8298141c99cf905"
+    },
+    {
+      "bytes": 157908,
+      "exit": 0,
+      "label": "term-signed_from_counts",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "8b0c387e6e7de675e8e8ae5be1cd13ab819f5ef4ead3cafaa76b23b040bf2b86"
+    },
+    {
+      "bytes": 135941,
+      "exit": 0,
+      "label": "term-rejected_input",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "bb6e98f8149e47a594e2325ec06f6d146d3d2923112d3f2b95cf32e627ef1655"
+    },
+    {
+      "bytes": 55,
+      "exit": 1,
+      "label": "unknown-name",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "fdb0c8629db5e97368470f47b6ea6597b6ae2abae7ebd9415146dd203fe5a0f4"
+    }
+  ],
+  "field": "aa1e5566730518ccb8412b917f623d86b92dd84cb97ef5659d4ce02231b8760d",
+  "objects": {
+    "JoinAudit.olean": "6377e8b494d0ad2353b3f26de4b8c6df51ec5de78ddd09cc2878b779498be4e9",
+    "JoinControl.olean": "f624f42c3dccc2834068d8a81eed6faae7628a093d666280f1f8a9cdecf050d6",
+    "JoinImportQualification.olean": "4b072ca3e5fbd703be0f6ee38ef33b9cc4b8fb2e70ef62dbb0be58a17f5c0f9e",
+    "JoinProof.olean": "6edf6a4160b6904d5d042d2d4c922582c2d437626aeede26b1fa97012b5378ec"
+  },
+  "pass": true,
+  "proof_sha": "e786e1c0ccd201d9c3f7deed29a85b63328036819180f639baca6bf8bb583f78",
+  "reason": null,
+  "terms": {
+    "A2.Decoded.all_positions": {
+      "bytes": 165323,
+      "dependencies": 4607,
+      "nodes": 527,
+      "proofRoot": 526,
+      "sha256": "e6670bc322e1cfe11ad1a1133031021b13bd87e21d54fcdd5926247780f11f12",
+      "typeRoot": 120
+    },
+    "A2.Decoded.base_positive": {
+      "bytes": 144096,
+      "dependencies": 3984,
+      "nodes": 364,
+      "proofRoot": 363,
+      "sha256": "2d4e66166563a920d100d98b9773c4fd0bb7c7491b96982e93255733f5c9d597",
+      "typeRoot": 30
+    },
+    "A2.Decoded.exact_recovery": {
+      "bytes": 156994,
+      "dependencies": 4573,
+      "nodes": 140,
+      "proofRoot": 139,
+      "sha256": "f65a2439bf3cd09da3f3c0ac7ea7b4b7e99e4ac38d8a78545ea8d474db56d4f1",
+      "typeRoot": 58
+    },
+    "A2.Decoded.positive_value": {
+      "bytes": 158314,
+      "dependencies": 4582,
+      "nodes": 166,
+      "proofRoot": 165,
+      "sha256": "35cff88bbc04a93c305c08282159569a6f4a5b56861d047103ce9aa7f0a4641c",
+      "typeRoot": 62
+    },
+    "A2.Decoded.rejected_input": {
+      "bytes": 135941,
+      "dependencies": 3912,
+      "nodes": 70,
+      "proofRoot": 69,
+      "sha256": "bb6e98f8149e47a594e2325ec06f6d146d3d2923112d3f2b95cf32e627ef1655",
+      "typeRoot": 37
+    },
+    "A2.Decoded.signed_from_counts": {
+      "bytes": 157908,
+      "dependencies": 4621,
+      "nodes": 123,
+      "proofRoot": 122,
+      "sha256": "8b0c387e6e7de675e8e8ae5be1cd13ab819f5ef4ead3cafaa76b23b040bf2b86",
+      "typeRoot": 74
+    },
+    "A2.Decoded.true_lower_interval": {
+      "bytes": 159157,
+      "dependencies": 4587,
+      "nodes": 206,
+      "proofRoot": 205,
+      "sha256": "1dd5c2734b5e57324feac1db81ff9fa8bb0343247befaa4ba8298141c99cf905",
+      "typeRoot": 115
+    }
+  }
+}

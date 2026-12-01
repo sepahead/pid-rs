@@ -1,0 +1,59 @@
+CountOrder.lookup_node : ∀ (i : CountOrder.Node), CountedEvent.registry[↑i]? = some (CountOrder.node i)
+'CountOrder.lookup_node' depends on axioms: [propext]
+CountOrder.source_identities : ∀ (i : CountOrder.Node),
+  List.map CountedEvent.code (CountOrder.node i) = CountOrder.Literals.registryMasks i ∧
+    CountOrder.Literals.familyLiterals[↑i]? = some (CountOrder.familyCode (CountOrder.node i))
+'CountOrder.source_identities' depends on axioms: [propext]
+CountOrder.row_bits : ∀ (i j : CountOrder.Node), CountOrder.Literals.expectedZeta i j = true ↔ CountOrder.bitOrder i j
+'CountOrder.row_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountOrder.three_counts : ∀ (i j : CountOrder.Node), CountOrder.Literals.expectedZeta i j = true ↔ CountOrder.SOrder i j
+'CountOrder.three_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountOrder.pattern_bound : ∀ (z x : D1Whole.Key), CountedEvent.pattern z x < 8
+'CountOrder.pattern_bound' does not depend on any axioms
+CountOrder.mask_at : ∀ (ms : List CountedEvent.Mask) (z x : D1Whole.Key),
+  CountOrder.accepts ms (CountedEvent.pattern z x) = CountedEvent.matchOne ms z x
+'CountOrder.mask_at' depends on axioms: [propext]
+CountOrder.probe_admission : ∀ (k : CountOrder.Chain),
+  D1Whole.readFile (D1Whole.emit (CountOrder.probeRows k)) = some (CountOrder.probeRows k) ∧
+    0 < D1Whole.weight (CountOrder.probeRows k) (CountOrder.center "0")
+'CountOrder.probe_admission' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountOrder.combined_admission : D1Whole.readFile (D1Whole.emit CountOrder.combined) = some CountOrder.combined ∧
+  ∀ (k : CountOrder.Chain), 0 < D1Whole.weight CountOrder.combined (CountOrder.center (CountOrder.stratum k))
+'CountOrder.combined_admission' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountOrder.probes_joint : ∀ (i : CountOrder.Node) (k : CountOrder.Chain),
+  (CountedEvent.observe (CountOrder.probeRows k) (CountOrder.node i) (CountOrder.center "0")).v = CountOrder.sig i k ∧
+    CountOrder.stratifiedSig i k = CountOrder.sig i k
+'CountOrder.probes_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountOrder.read_node : ∀ (w : D1Whole.Bytes) (rs : D1Whole.Table) (i : CountOrder.Node) (z : D1Whole.Key),
+  D1Whole.readFile w = some rs →
+    CountedEvent.readCounts w (↑i) z = some (rs, CountedEvent.observe rs (CountOrder.node i) z)
+'CountOrder.read_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountOrder.table_mono : ∀ (i j : CountOrder.Node),
+  CountOrder.bitOrder i j →
+    ∀ (rs : D1Whole.Table) (z : D1Whole.Key),
+      (CountedEvent.observe rs (CountOrder.node i) z).u ≤ (CountedEvent.observe rs (CountOrder.node j) z).u ∧
+        (CountedEvent.observe rs (CountOrder.node i) z).v ≤ (CountedEvent.observe rs (CountOrder.node j) z).v
+'CountOrder.table_mono' depends on axioms: [propext, Quot.sound]
+CountOrder.universal_u : ∀ (i j : CountOrder.Node),
+  CountOrder.Literals.expectedZeta i j = true ↔ CountOrder.Universal CountedEvent.Counts.u i j
+'CountOrder.universal_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountOrder.universal_v : ∀ (i j : CountOrder.Node),
+  CountOrder.Literals.expectedZeta i j = true ↔ CountOrder.Universal CountedEvent.Counts.v i j
+'CountOrder.universal_v' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountOrder.one_table : ∀ (i j : CountOrder.Node),
+  CountOrder.Literals.expectedZeta i j = true ↔
+    ∀ (k : CountOrder.Chain), CountOrder.stratifiedSig i k ≤ CountOrder.stratifiedSig j k
+'CountOrder.one_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountOrder.opposed_pairs : CountOrder.Literals.expectedZeta CountOrder.low1 CountOrder.high1 = false ∧
+  CountOrder.Literals.expectedZeta CountOrder.low2 CountOrder.high2 = false ∧
+    CountOrder.Literals.expectedZeta CountOrder.low3 CountOrder.high3 = false ∧
+      CountOrder.Literals.expectedZeta CountOrder.low1 CountOrder.high2 = true ∧
+        CountOrder.Literals.expectedZeta CountOrder.low1 CountOrder.high3 = true ∧
+          CountOrder.Literals.expectedZeta CountOrder.low2 CountOrder.high1 = true ∧
+            CountOrder.Literals.expectedZeta CountOrder.low2 CountOrder.high3 = true ∧
+              CountOrder.Literals.expectedZeta CountOrder.low3 CountOrder.high1 = true ∧
+                CountOrder.Literals.expectedZeta CountOrder.low3 CountOrder.high2 = true
+'CountOrder.opposed_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountOrder.two_measurements_impossible : ∀ (f g : CountOrder.Node → Nat),
+  ¬∀ (i j : CountOrder.Node), CountOrder.Literals.expectedZeta i j = true ↔ f i ≤ f j ∧ g i ≤ g j
+'CountOrder.two_measurements_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]

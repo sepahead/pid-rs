@@ -1,0 +1,877 @@
+'D1Array.tail_complete' depends on axioms: [propext]
+'D1Array.tail_sound' depends on axioms: [propext, Quot.sound]
+'D1Array.array_iff' depends on axioms: [propext, Quot.sound]
+'D1Array.state_iff' depends on axioms: [propext, Quot.sound]
+'D1Array.state_prefix_free' depends on axioms: [propext, Quot.sound]
+'D1Array.tail_length' depends on axioms: [propext, Quot.sound]
+'D1Array.state_length' depends on axioms: [propext, Quot.sound]
+'D1Array.token_mass_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D1Array.consumed_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem D1Array.tail_complete : ∀ {α : Type} (f : Field α),
+  Exact f →
+    ∀ (xs : List α) (n : Nat) (r : Bytes), xs.length ≤ n → All f xs → readTail f n (putTail f xs ++ r) = some (xs, r) :=
+fun {α} f good xs n r bound ok =>
+  List.rec (motive := fun xs => ∀ (n : Nat), xs.length ≤ n → All f xs → readTail f n (putTail f xs ++ r) = some (xs, r))
+    (fun n bound ok =>
+      Nat.casesAuxOn (motive := fun a => n = a → readTail f n (putTail f [] ++ r) = some ([], r)) n
+        (fun h =>
+          Eq.ndrec (motive := fun n => [].length ≤ n → readTail f n (putTail f [] ++ r) = some ([], r))
+            (fun bound =>
+              of_eq_true
+                (Eq.trans
+                  (congrFun'
+                    (congrArg Eq
+                      (Eq.trans (readTail.eq_2 f 93 r) (ite_eq_left_of_eq_true (some ([], r)) none (eq_self 93))))
+                    (some ([], r)))
+                  (eq_self (some ([], r)))))
+            (Eq.symm h) bound)
+        (fun n_1 h =>
+          Eq.ndrec (motive := fun n => [].length ≤ n → readTail f n (putTail f [] ++ r) = some ([], r))
+            (fun bound =>
+              of_eq_true
+                (Eq.trans
+                  (congrFun'
+                    (congrArg Eq
+                      (Eq.trans (readTail.eq_4 f n_1 93 r)
+                        (ite_eq_left_of_eq_true (some ([], r))
+                          (if 93 = 44 then
+                            match f.read r with
+                            | none => none
+                            | some (a, wa) =>
+                              match readTail f n_1 wa with
+                              | none => none
+                              | some (as, r) => some (a :: as, r)
+                          else none)
+                          (eq_self 93))))
+                    (some ([], r)))
+                  (eq_self (some ([], r)))))
+            (Eq.symm h) bound)
+        (Eq.refl n))
+    (fun head tail tail_ih n bound ok =>
+      Nat.casesAuxOn (motive := fun a => n = a → readTail f n (putTail f (head :: tail) ++ r) = some (head :: tail, r))
+        n
+        (fun h =>
+          Eq.ndrec (motive := fun n =>
+            (head :: tail).length ≤ n → readTail f n (putTail f (head :: tail) ++ r) = some (head :: tail, r))
+            (fun bound =>
+              False.elim
+                (Eq.mp
+                  (Eq.trans (Nat.le_zero_eq (tail.length + 1))
+                    (Eq.trans Nat.add_eq_zero_iff._simp_1
+                      (Eq.trans (congr (congrArg And List.length_eq_zero_iff._simp_1) (Nat.succ_ne_self._simp_1 0))
+                        (and_false (tail = [])))))
+                  bound))
+            (Eq.symm h) bound)
+        (fun n_1 h =>
+          Eq.ndrec (motive := fun n =>
+            (head :: tail).length ≤ n → readTail f n (putTail f (head :: tail) ++ r) = some (head :: tail, r))
+            (fun bound =>
+              have ha := ok head List.mem_cons_self;
+              have hs := (List.forall_mem_cons.mp ok).right;
+              have hb := Nat.le_of_succ_le_succ bound;
+              have hr := (good (f.emit head ++ (putTail f tail ++ r)) head (putTail f tail ++ r)).mpr ⟨ha, rfl⟩;
+              have dt := of_decide_eq_true (id (Eq.refl true));
+              of_eq_true
+                (Eq.trans
+                  (congrFun'
+                    (congrArg Eq
+                      (Eq.trans
+                        (Eq.trans
+                          (congrArg (readTail f (n_1 + 1))
+                            (congrArg (List.cons 44) (List.append_assoc (f.emit head) (putTail f tail) r)))
+                          (readTail.eq_4 f n_1 44 (f.emit head ++ (putTail f tail ++ r))))
+                        (Eq.trans
+                          (ite_eq_right_of_eq_false (some ([], f.emit head ++ (putTail f tail ++ r)))
+                            (if 44 = 44 then
+                              match f.read (f.emit head ++ (putTail f tail ++ r)) with
+                              | none => none
+                              | some (a, wa) =>
+                                match readTail f n_1 wa with
+                                | none => none
+                                | some (as, r) => some (a :: as, r)
+                            else none)
+                            (eq_false dt))
+                          (Eq.trans
+                            (ite_eq_left_of_eq_true
+                              (match f.read (f.emit head ++ (putTail f tail ++ r)) with
+                              | none => none
+                              | some (a, wa) =>
+                                match readTail f n_1 wa with
+                                | none => none
+                                | some (as, r) => some (a :: as, r))
+                              none (eq_self 44))
+                            (Eq.trans
+                              (congrArg
+                                (fun x =>
+                                  match x with
+                                  | none => none
+                                  | some (a, wa) =>
+                                    match readTail f n_1 wa with
+                                    | none => none
+                                    | some (as, r) => some (a :: as, r))
+                                hr)
+                              (congrArg
+                                (fun x =>
+                                  match x with
+                                  | none => none
+                                  | some (as, r) => some (head :: as, r))
+                                (tail_ih n_1 hb hs)))))))
+                    (some (head :: tail, r)))
+                  (eq_self (some (head :: tail, r)))))
+            (Eq.symm h) bound)
+        (Eq.refl n))
+    xs n bound ok
+theorem D1Array.tail_sound : ∀ {α : Type} (f : Field α),
+  Exact f →
+    ∀ (n : Nat) (w : Bytes) (xs : List α) (r : Bytes),
+      readTail f n w = some (xs, r) → xs.length ≤ n ∧ All f xs ∧ w = putTail f xs ++ r :=
+fun {α} f good n w xs r h =>
+  Nat.recAux (motive := fun n =>
+    ∀ (w : Bytes) (xs : List α) (r : Bytes),
+      readTail f n w = some (xs, r) → xs.length ≤ n ∧ All f xs ∧ w = putTail f xs ++ r)
+    (fun w xs r h =>
+      List.casesOn (motive := fun t => w = t → xs.length ≤ 0 ∧ All f xs ∧ w = putTail f xs ++ r) w
+        (fun h_1 =>
+          Eq.ndrec (motive := fun w => readTail f 0 w = some (xs, r) → xs.length ≤ 0 ∧ All f xs ∧ w = putTail f xs ++ r)
+            (fun h => False.elim (Eq.mp (eq_false' fun h => False.elim (noConfusion_of_Nat Option.ctorIdx h)) h))
+            (Eq.symm h_1) h)
+        (fun head tail h_1 =>
+          Eq.ndrec (motive := fun w => readTail f 0 w = some (xs, r) → xs.length ≤ 0 ∧ All f xs ∧ w = putTail f xs ++ r)
+            (fun h =>
+              if hd : head = 93 then
+                Eq.ndrec (motive := fun d =>
+                  readTail f 0 (d :: tail) = some (xs, r) → xs.length ≤ 0 ∧ All f xs ∧ d :: tail = putTail f xs ++ r)
+                  (fun h =>
+                    And.casesOn
+                      (Eq.mp
+                        (Eq.trans
+                          (Eq.trans
+                            (congrFun' (congrArg Eq (ite_eq_left_of_eq_true (some ([], tail)) none (eq_self 93)))
+                              (some (xs, r)))
+                            (Option.some.injEq ([], tail) (xs, r)))
+                          (Eq.trans (Prod.mk.injEq [] tail xs r)
+                            (congrFun' (congrArg And List.nil_eq._simp_1) (tail = r))))
+                        h)
+                      fun left right =>
+                      Eq.symm left ▸
+                        right ▸
+                          of_eq_true
+                            (Eq.trans
+                              (congr (congrArg And (Std.le_refl._simp_1 0))
+                                (Eq.trans
+                                  (congr
+                                    (congrArg And
+                                      (Eq.trans
+                                        (forall_congr fun x =>
+                                          Eq.trans (implies_congr List.not_mem_nil._simp_1 (Eq.refl (f.allowed x)))
+                                            (false_implies (f.allowed x)))
+                                        (implies_true α)))
+                                    (eq_self (93 :: tail)))
+                                  (and_self True)))
+                              (and_self True)))
+                  (Eq.symm hd) h
+              else
+                False.elim
+                  (Eq.mp
+                    (Eq.trans
+                      (congrFun' (congrArg Eq (ite_eq_right_of_eq_false (some ([], tail)) none (eq_false hd)))
+                        (some (xs, r)))
+                      (eq_false' fun h => False.elim (noConfusion_of_Nat Option.ctorIdx h)))
+                    h))
+            (Eq.symm h_1) h)
+        (Eq.refl w))
+    (fun n a w xs r h =>
+      List.casesOn (motive := fun t => w = t → xs.length ≤ n + 1 ∧ All f xs ∧ w = putTail f xs ++ r) w
+        (fun h_1 =>
+          Eq.ndrec (motive := fun w =>
+            readTail f (n + 1) w = some (xs, r) → xs.length ≤ n + 1 ∧ All f xs ∧ w = putTail f xs ++ r)
+            (fun h => False.elim (Eq.mp (eq_false' fun h => False.elim (noConfusion_of_Nat Option.ctorIdx h)) h))
+            (Eq.symm h_1) h)
+        (fun head tail h_1 =>
+          Eq.ndrec (motive := fun w =>
+            readTail f (n + 1) w = some (xs, r) → xs.length ≤ n + 1 ∧ All f xs ∧ w = putTail f xs ++ r)
+            (fun h =>
+              if hd : head = 93 then
+                Eq.ndrec (motive := fun d =>
+                  readTail f (n + 1) (d :: tail) = some (xs, r) →
+                    xs.length ≤ n + 1 ∧ All f xs ∧ d :: tail = putTail f xs ++ r)
+                  (fun h =>
+                    And.casesOn
+                      (Eq.mp
+                        (Eq.trans
+                          (Eq.trans
+                            (congrFun'
+                              (congrArg Eq
+                                (ite_eq_left_of_eq_true (some ([], tail))
+                                  (if 93 = 44 then
+                                    match f.read tail with
+                                    | none => none
+                                    | some (a, wa) =>
+                                      match readTail f n wa with
+                                      | none => none
+                                      | some (as, r) => some (a :: as, r)
+                                  else none)
+                                  (eq_self 93)))
+                              (some (xs, r)))
+                            (Option.some.injEq ([], tail) (xs, r)))
+                          (Eq.trans (Prod.mk.injEq [] tail xs r)
+                            (congrFun' (congrArg And List.nil_eq._simp_1) (tail = r))))
+                        h)
+                      fun left right =>
+                      Eq.symm left ▸
+                        right ▸
+                          of_eq_true
+                            (Eq.trans
+                              (congr (congrArg And (Nat.le_add_left._simp_1 0 (n + 1)))
+                                (Eq.trans
+                                  (congr
+                                    (congrArg And
+                                      (Eq.trans
+                                        (forall_congr fun x =>
+                                          Eq.trans (implies_congr List.not_mem_nil._simp_1 (Eq.refl (f.allowed x)))
+                                            (false_implies (f.allowed x)))
+                                        (implies_true α)))
+                                    (eq_self (93 :: tail)))
+                                  (and_self True)))
+                              (and_self True)))
+                  (Eq.symm hd) h
+              else
+                if hc : head = 44 then
+                  Eq.ndrec (motive := fun d =>
+                    readTail f (n + 1) (d :: tail) = some (xs, r) →
+                      ¬d = 93 → xs.length ≤ n + 1 ∧ All f xs ∧ d :: tail = putTail f xs ++ r)
+                    (fun h hd =>
+                      Option.casesOn (motive := fun t =>
+                        f.read tail = t → xs.length ≤ n + 1 ∧ All f xs ∧ 44 :: tail = putTail f xs ++ r) (f.read tail)
+                        (fun h_2 =>
+                          Eq.ndrec (motive := fun x =>
+                            f.read tail = x → xs.length ≤ n + 1 ∧ All f xs ∧ 44 :: tail = putTail f xs ++ r)
+                            (fun ha =>
+                              False.elim
+                                (Eq.mp
+                                  (Eq.trans
+                                    (congrFun'
+                                      (congrArg Eq
+                                        (Eq.trans
+                                          (ite_eq_right_of_eq_false (some ([], tail))
+                                            (if 44 = 44 then
+                                              match f.read tail with
+                                              | none => none
+                                              | some (a, wa) =>
+                                                match readTail f n wa with
+                                                | none => none
+                                                | some (as, r) => some (a :: as, r)
+                                            else none)
+                                            (eq_false hd))
+                                          (Eq.trans
+                                            (ite_eq_left_of_eq_true
+                                              (match f.read tail with
+                                              | none => none
+                                              | some (a, wa) =>
+                                                match readTail f n wa with
+                                                | none => none
+                                                | some (as, r) => some (a :: as, r))
+                                              none (eq_self 44))
+                                            (congrArg
+                                              (fun x =>
+                                                match x with
+                                                | none => none
+                                                | some (a, wa) =>
+                                                  match readTail f n wa with
+                                                  | none => none
+                                                  | some (as, r) => some (a :: as, r))
+                                              ha))))
+                                      (some (xs, r)))
+                                    (eq_false' fun h => False.elim (noConfusion_of_Nat Option.ctorIdx h)))
+                                  h))
+                            (Eq.symm h_2) (Eq.refl (f.read tail)))
+                        (fun val h_2 =>
+                          Eq.ndrec (motive := fun x =>
+                            f.read tail = x → xs.length ≤ n + 1 ∧ All f xs ∧ 44 :: tail = putTail f xs ++ r)
+                            (fun ha =>
+                              Prod.casesOn (motive := fun x =>
+                                f.read tail = some x → xs.length ≤ n + 1 ∧ All f xs ∧ 44 :: tail = putTail f xs ++ r)
+                                val
+                                (fun a_1 wa ha =>
+                                  Option.casesOn (motive := fun t =>
+                                    readTail f n wa = t → xs.length ≤ n + 1 ∧ All f xs ∧ 44 :: tail = putTail f xs ++ r)
+                                    (readTail f n wa)
+                                    (fun h_3 =>
+                                      Eq.ndrec (motive := fun x =>
+                                        readTail f n wa = x →
+                                          xs.length ≤ n + 1 ∧ All f xs ∧ 44 :: tail = putTail f xs ++ r)
+                                        (fun ht =>
+                                          False.elim
+                                            (Eq.mp
+                                              (Eq.trans
+                                                (congrFun'
+                                                  (congrArg Eq
+                                                    (Eq.trans
+                                                      (ite_eq_right_of_eq_false (some ([], tail))
+                                                        (if 44 = 44 then
+                                                          match f.read tail with
+                                                          | none => none
+                                                          | some (a, wa) =>
+                                                            match readTail f n wa with
+                                                            | none => none
+                                                            | some (as, r) => some (a :: as, r)
+                                                        else none)
+                                                        (eq_false hd))
+                                                      (Eq.trans
+                                                        (ite_eq_left_of_eq_true
+                                                          (match f.read tail with
+                                                          | none => none
+                                                          | some (a, wa) =>
+                                                            match readTail f n wa with
+                                                            | none => none
+                                                            | some (as, r) => some (a :: as, r))
+                                                          none (eq_self 44))
+                                                        (Eq.trans
+                                                          (congrArg
+                                                            (fun x =>
+                                                              match x with
+                                                              | none => none
+                                                              | some (a, wa) =>
+                                                                match readTail f n wa with
+                                                                | none => none
+                                                                | some (as, r) => some (a :: as, r))
+                                                            ha)
+                                                          (congrArg
+                                                            (fun x =>
+                                                              match x with
+                                                              | none => none
+                                                              | some (as, r) => some (a_1 :: as, r))
+                                                            ht)))))
+                                                  (some (xs, r)))
+                                                (eq_false' fun h => False.elim (noConfusion_of_Nat Option.ctorIdx h)))
+                                              h))
+                                        (Eq.symm h_3) (Eq.refl (readTail f n wa)))
+                                    (fun val h_3 =>
+                                      Eq.ndrec (motive := fun x =>
+                                        readTail f n wa = x →
+                                          xs.length ≤ n + 1 ∧ All f xs ∧ 44 :: tail = putTail f xs ++ r)
+                                        (fun ht =>
+                                          Prod.casesOn (motive := fun x =>
+                                            readTail f n wa = some x →
+                                              xs.length ≤ n + 1 ∧ All f xs ∧ 44 :: tail = putTail f xs ++ r)
+                                            val
+                                            (fun as sf ht =>
+                                              And.casesOn
+                                                (Eq.mp
+                                                  (Eq.trans
+                                                    (Eq.trans
+                                                      (congrFun'
+                                                        (congrArg Eq
+                                                          (Eq.trans
+                                                            (ite_eq_right_of_eq_false (some ([], tail))
+                                                              (if 44 = 44 then
+                                                                match f.read tail with
+                                                                | none => none
+                                                                | some (a, wa) =>
+                                                                  match readTail f n wa with
+                                                                  | none => none
+                                                                  | some (as, r) => some (a :: as, r)
+                                                              else none)
+                                                              (eq_false hd))
+                                                            (Eq.trans
+                                                              (ite_eq_left_of_eq_true
+                                                                (match f.read tail with
+                                                                | none => none
+                                                                | some (a, wa) =>
+                                                                  match readTail f n wa with
+                                                                  | none => none
+                                                                  | some (as, r) => some (a :: as, r))
+                                                                none (eq_self 44))
+                                                              (Eq.trans
+                                                                (congrArg
+                                                                  (fun x =>
+                                                                    match x with
+                                                                    | none => none
+                                                                    | some (a, wa) =>
+                                                                      match readTail f n wa with
+                                                                      | none => none
+                                                                      | some (as, r) => some (a :: as, r))
+                                                                  ha)
+                                                                (congrArg
+                                                                  (fun x =>
+                                                                    match x with
+                                                                    | none => none
+                                                                    | some (as, r) => some (a_1 :: as, r))
+                                                                  ht)))))
+                                                        (some (xs, r)))
+                                                      (Option.some.injEq (a_1 :: as, sf) (xs, r)))
+                                                    (Prod.mk.injEq (a_1 :: as) sf xs r))
+                                                  h)
+                                                fun left right =>
+                                                left ▸
+                                                  right ▸
+                                                    And.casesOn (a wa as sf ht) fun hn right =>
+                                                      And.casesOn right fun hok hb =>
+                                                        And.casesOn ((good tail a_1 wa).mp ha) fun hx hw =>
+                                                          ⟨Nat.succ_le_succ hn,
+                                                            ⟨List.forall_mem_cons.mpr ⟨hx, hok⟩,
+                                                              of_eq_true
+                                                                (Eq.trans
+                                                                  (congr
+                                                                    (congrArg Eq
+                                                                      (congrArg (List.cons 44)
+                                                                        (Eq.trans hw
+                                                                          (congrArg (HAppend.hAppend (f.emit a_1))
+                                                                            hb))))
+                                                                    (congrArg (List.cons 44)
+                                                                      (List.append_assoc (f.emit a_1) (putTail f as)
+                                                                        sf)))
+                                                                  (eq_self
+                                                                    (44 :: (f.emit a_1 ++ (putTail f as ++ sf)))))⟩⟩)
+                                            ht)
+                                        (Eq.symm h_3) (Eq.refl (readTail f n wa)))
+                                    (Eq.refl (readTail f n wa)))
+                                ha)
+                            (Eq.symm h_2) (Eq.refl (f.read tail)))
+                        (Eq.refl (f.read tail)))
+                    (Eq.symm hc) h hd
+                else
+                  False.elim
+                    (Eq.mp
+                      (Eq.trans
+                        (congrFun'
+                          (congrArg Eq
+                            (Eq.trans
+                              (ite_eq_right_of_eq_false (some ([], tail))
+                                (if head = 44 then
+                                  match f.read tail with
+                                  | none => none
+                                  | some (a, wa) =>
+                                    match readTail f n wa with
+                                    | none => none
+                                    | some (as, r) => some (a :: as, r)
+                                else none)
+                                (eq_false hd))
+                              (ite_eq_right_of_eq_false
+                                (match f.read tail with
+                                | none => none
+                                | some (a, wa) =>
+                                  match readTail f n wa with
+                                  | none => none
+                                  | some (as, r) => some (a :: as, r))
+                                none (eq_false hc))))
+                          (some (xs, r)))
+                        (eq_false' fun h => False.elim (noConfusion_of_Nat Option.ctorIdx h)))
+                      h))
+            (Eq.symm h_1) h)
+        (Eq.refl w))
+    n w xs r h
+theorem D1Array.array_iff : ∀ {α : Type} (f : Field α),
+  Exact f →
+    ∀ (n : Nat) (w : Bytes) (xs : List α) (r : Bytes),
+      D1Array.read f n w = some (xs, r) ↔ xs ≠ [] ∧ xs.length ≤ n ∧ All f xs ∧ w = put f xs ++ r :=
+fun {α} f good n w xs r =>
+  {
+    mp := fun h =>
+      Nat.casesAuxOn (motive := fun a => n = a → xs ≠ [] ∧ xs.length ≤ n ∧ All f xs ∧ w = put f xs ++ r) n
+        (fun h_1 =>
+          Eq.ndrec (motive := fun n =>
+            D1Array.read f n w = some (xs, r) → xs ≠ [] ∧ xs.length ≤ n ∧ All f xs ∧ w = put f xs ++ r)
+            (fun h => False.elim (Eq.mp (eq_false' fun h => False.elim (noConfusion_of_Nat Option.ctorIdx h)) h))
+            (Eq.symm h_1) h)
+        (fun n_1 h_1 =>
+          Eq.ndrec (motive := fun n =>
+            D1Array.read f n w = some (xs, r) → xs ≠ [] ∧ xs.length ≤ n ∧ All f xs ∧ w = put f xs ++ r)
+            (fun h =>
+              List.casesOn (motive := fun t => w = t → xs ≠ [] ∧ xs.length ≤ n_1 + 1 ∧ All f xs ∧ w = put f xs ++ r) w
+                (fun h_2 =>
+                  Eq.ndrec (motive := fun w =>
+                    D1Array.read f (n_1 + 1) w = some (xs, r) →
+                      xs ≠ [] ∧ xs.length ≤ n_1 + 1 ∧ All f xs ∧ w = put f xs ++ r)
+                    (fun h =>
+                      False.elim (Eq.mp (eq_false' fun h => False.elim (noConfusion_of_Nat Option.ctorIdx h)) h))
+                    (Eq.symm h_2) h)
+                (fun head tail h_2 =>
+                  Eq.ndrec (motive := fun w =>
+                    D1Array.read f (n_1 + 1) w = some (xs, r) →
+                      xs ≠ [] ∧ xs.length ≤ n_1 + 1 ∧ All f xs ∧ w = put f xs ++ r)
+                    (fun h =>
+                      if hd : head = 91 then
+                        Eq.ndrec (motive := fun d =>
+                          D1Array.read f (n_1 + 1) (d :: tail) = some (xs, r) →
+                            xs ≠ [] ∧ xs.length ≤ n_1 + 1 ∧ All f xs ∧ d :: tail = put f xs ++ r)
+                          (fun h =>
+                            Option.casesOn (motive := fun t =>
+                              f.read tail = t → xs ≠ [] ∧ xs.length ≤ n_1 + 1 ∧ All f xs ∧ 91 :: tail = put f xs ++ r)
+                              (f.read tail)
+                              (fun h_3 =>
+                                Eq.ndrec (motive := fun x =>
+                                  f.read tail = x →
+                                    xs ≠ [] ∧ xs.length ≤ n_1 + 1 ∧ All f xs ∧ 91 :: tail = put f xs ++ r)
+                                  (fun ha =>
+                                    False.elim
+                                      (Eq.mp
+                                        (Eq.trans
+                                          (congrFun'
+                                            (congrArg Eq
+                                              (Eq.trans
+                                                (ite_eq_left_of_eq_true
+                                                  (match f.read tail with
+                                                  | none => none
+                                                  | some (a, wa) =>
+                                                    match readTail f n_1 wa with
+                                                    | none => none
+                                                    | some (as, r) => some (a :: as, r))
+                                                  none (eq_self 91))
+                                                (congrArg
+                                                  (fun x =>
+                                                    match x with
+                                                    | none => none
+                                                    | some (a, wa) =>
+                                                      match readTail f n_1 wa with
+                                                      | none => none
+                                                      | some (as, r) => some (a :: as, r))
+                                                  ha)))
+                                            (some (xs, r)))
+                                          (eq_false' fun h => False.elim (noConfusion_of_Nat Option.ctorIdx h)))
+                                        h))
+                                  (Eq.symm h_3) (Eq.refl (f.read tail)))
+                              (fun val h_3 =>
+                                Eq.ndrec (motive := fun x =>
+                                  f.read tail = x →
+                                    xs ≠ [] ∧ xs.length ≤ n_1 + 1 ∧ All f xs ∧ 91 :: tail = put f xs ++ r)
+                                  (fun ha =>
+                                    Prod.casesOn (motive := fun x =>
+                                      f.read tail = some x →
+                                        xs ≠ [] ∧ xs.length ≤ n_1 + 1 ∧ All f xs ∧ 91 :: tail = put f xs ++ r)
+                                      val
+                                      (fun a wa ha =>
+                                        Option.casesOn (motive := fun t =>
+                                          readTail f n_1 wa = t →
+                                            xs ≠ [] ∧ xs.length ≤ n_1 + 1 ∧ All f xs ∧ 91 :: tail = put f xs ++ r)
+                                          (readTail f n_1 wa)
+                                          (fun h_4 =>
+                                            Eq.ndrec (motive := fun x =>
+                                              readTail f n_1 wa = x →
+                                                xs ≠ [] ∧ xs.length ≤ n_1 + 1 ∧ All f xs ∧ 91 :: tail = put f xs ++ r)
+                                              (fun ht =>
+                                                False.elim
+                                                  (Eq.mp
+                                                    (Eq.trans
+                                                      (congrFun'
+                                                        (congrArg Eq
+                                                          (Eq.trans
+                                                            (ite_eq_left_of_eq_true
+                                                              (match f.read tail with
+                                                              | none => none
+                                                              | some (a, wa) =>
+                                                                match readTail f n_1 wa with
+                                                                | none => none
+                                                                | some (as, r) => some (a :: as, r))
+                                                              none (eq_self 91))
+                                                            (Eq.trans
+                                                              (congrArg
+                                                                (fun x =>
+                                                                  match x with
+                                                                  | none => none
+                                                                  | some (a, wa) =>
+                                                                    match readTail f n_1 wa with
+                                                                    | none => none
+                                                                    | some (as, r) => some (a :: as, r))
+                                                                ha)
+                                                              (congrArg
+                                                                (fun x =>
+                                                                  match x with
+                                                                  | none => none
+                                                                  | some (as, r) => some (a :: as, r))
+                                                                ht))))
+                                                        (some (xs, r)))
+                                                      (eq_false' fun h =>
+                                                        False.elim (noConfusion_of_Nat Option.ctorIdx h)))
+                                                    h))
+                                              (Eq.symm h_4) (Eq.refl (readTail f n_1 wa)))
+                                          (fun val h_4 =>
+                                            Eq.ndrec (motive := fun x =>
+                                              readTail f n_1 wa = x →
+                                                xs ≠ [] ∧ xs.length ≤ n_1 + 1 ∧ All f xs ∧ 91 :: tail = put f xs ++ r)
+                                              (fun ht =>
+                                                Prod.casesOn (motive := fun x =>
+                                                  readTail f n_1 wa = some x →
+                                                    xs ≠ [] ∧
+                                                      xs.length ≤ n_1 + 1 ∧ All f xs ∧ 91 :: tail = put f xs ++ r)
+                                                  val
+                                                  (fun as sf ht =>
+                                                    And.casesOn
+                                                      (Eq.mp
+                                                        (Eq.trans
+                                                          (Eq.trans
+                                                            (congrFun'
+                                                              (congrArg Eq
+                                                                (Eq.trans
+                                                                  (ite_eq_left_of_eq_true
+                                                                    (match f.read tail with
+                                                                    | none => none
+                                                                    | some (a, wa) =>
+                                                                      match readTail f n_1 wa with
+                                                                      | none => none
+                                                                      | some (as, r) => some (a :: as, r))
+                                                                    none (eq_self 91))
+                                                                  (Eq.trans
+                                                                    (congrArg
+                                                                      (fun x =>
+                                                                        match x with
+                                                                        | none => none
+                                                                        | some (a, wa) =>
+                                                                          match readTail f n_1 wa with
+                                                                          | none => none
+                                                                          | some (as, r) => some (a :: as, r))
+                                                                      ha)
+                                                                    (congrArg
+                                                                      (fun x =>
+                                                                        match x with
+                                                                        | none => none
+                                                                        | some (as, r) => some (a :: as, r))
+                                                                      ht))))
+                                                              (some (xs, r)))
+                                                            (Option.some.injEq (a :: as, sf) (xs, r)))
+                                                          (Prod.mk.injEq (a :: as) sf xs r))
+                                                        h)
+                                                      fun left right =>
+                                                      left ▸
+                                                        right ▸
+                                                          And.casesOn (tail_sound f good n_1 wa as sf ht)
+                                                            fun hn right =>
+                                                            And.casesOn right fun hok hb =>
+                                                              And.casesOn ((good tail a wa).mp ha) fun hx hw =>
+                                                                ⟨List.cons_ne_nil a as,
+                                                                  ⟨Nat.succ_le_succ hn,
+                                                                    ⟨List.forall_mem_cons.mpr ⟨hx, hok⟩,
+                                                                      of_eq_true
+                                                                        (Eq.trans
+                                                                          (congr
+                                                                            (congrArg Eq
+                                                                              (congrArg (List.cons 91)
+                                                                                (Eq.trans hw
+                                                                                  (congrArg (HAppend.hAppend (f.emit a))
+                                                                                    hb))))
+                                                                            (congrArg (List.cons 91)
+                                                                              (List.append_assoc (f.emit a)
+                                                                                (putTail f as) sf)))
+                                                                          (eq_self
+                                                                            (91 ::
+                                                                              (f.emit a ++ (putTail f as ++ sf)))))⟩⟩⟩)
+                                                  ht)
+                                              (Eq.symm h_4) (Eq.refl (readTail f n_1 wa)))
+                                          (Eq.refl (readTail f n_1 wa)))
+                                      ha)
+                                  (Eq.symm h_3) (Eq.refl (f.read tail)))
+                              (Eq.refl (f.read tail)))
+                          (Eq.symm hd) h
+                      else
+                        False.elim
+                          (Eq.mp
+                            (Eq.trans
+                              (congrFun'
+                                (congrArg Eq
+                                  (ite_eq_right_of_eq_false
+                                    (match f.read tail with
+                                    | none => none
+                                    | some (a, wa) =>
+                                      match readTail f n_1 wa with
+                                      | none => none
+                                      | some (as, r) => some (a :: as, r))
+                                    none (eq_false hd)))
+                                (some (xs, r)))
+                              (eq_false' fun h => False.elim (noConfusion_of_Nat Option.ctorIdx h)))
+                            h))
+                    (Eq.symm h_2) h)
+                (Eq.refl w))
+            (Eq.symm h_1) h)
+        (Eq.refl n),
+    mpr := fun a =>
+      And.casesOn a fun hp right =>
+        And.casesOn right fun hn right =>
+          And.casesOn right fun hok right =>
+            Eq.symm right ▸
+              List.casesOn (motive := fun t => xs = t → D1Array.read f n (put f xs ++ r) = some (xs, r)) xs
+                (fun h =>
+                  Eq.ndrec (motive := fun xs =>
+                    xs ≠ [] → xs.length ≤ n → All f xs → D1Array.read f n (put f xs ++ r) = some (xs, r))
+                    (fun hp hn hok => absurd (Eq.refl []) hp) (Eq.symm h) hp hn hok)
+                (fun head tail h =>
+                  Eq.ndrec (motive := fun xs =>
+                    xs ≠ [] → xs.length ≤ n → All f xs → D1Array.read f n (put f xs ++ r) = some (xs, r))
+                    (fun hp hn hok =>
+                      Nat.casesAuxOn (motive := fun a =>
+                        n = a → D1Array.read f n (put f (head :: tail) ++ r) = some (head :: tail, r)) n
+                        (fun h =>
+                          Eq.ndrec (motive := fun n =>
+                            (head :: tail).length ≤ n →
+                              D1Array.read f n (put f (head :: tail) ++ r) = some (head :: tail, r))
+                            (fun hn =>
+                              False.elim
+                                (Eq.mp
+                                  (Eq.trans (Nat.le_zero_eq (tail.length + 1))
+                                    (Eq.trans Nat.add_eq_zero_iff._simp_1
+                                      (Eq.trans
+                                        (congr (congrArg And List.length_eq_zero_iff._simp_1)
+                                          (Nat.succ_ne_self._simp_1 0))
+                                        (and_false (tail = [])))))
+                                  hn))
+                            (Eq.symm h) hn)
+                        (fun n_1 h =>
+                          Eq.ndrec (motive := fun n =>
+                            (head :: tail).length ≤ n →
+                              D1Array.read f n (put f (head :: tail) ++ r) = some (head :: tail, r))
+                            (fun hn =>
+                              have ha := hok head List.mem_cons_self;
+                              have hs := (List.forall_mem_cons.mp hok).right;
+                              have hb := Nat.le_of_succ_le_succ hn;
+                              have hr :=
+                                (good (f.emit head ++ (putTail f tail ++ r)) head (putTail f tail ++ r)).mpr ⟨ha, rfl⟩;
+                              of_eq_true
+                                (Eq.trans
+                                  (congrFun'
+                                    (congrArg Eq
+                                      (Eq.trans
+                                        (congrArg
+                                          (fun x =>
+                                            match n_1 + 1, 91 :: x with
+                                            | 0, x => none
+                                            | n.succ, [] => none
+                                            | n.succ, d :: w =>
+                                              if d = 91 then
+                                                match f.read w with
+                                                | none => none
+                                                | some (a, wa) =>
+                                                  match readTail f n wa with
+                                                  | none => none
+                                                  | some (as, r) => some (a :: as, r)
+                                              else none)
+                                          (List.append_assoc (f.emit head) (putTail f tail) r))
+                                        (Eq.trans
+                                          (ite_eq_left_of_eq_true
+                                            (match f.read (f.emit head ++ (putTail f tail ++ r)) with
+                                            | none => none
+                                            | some (a, wa) =>
+                                              match readTail f n_1 wa with
+                                              | none => none
+                                              | some (as, r) => some (a :: as, r))
+                                            none (eq_self 91))
+                                          (Eq.trans
+                                            (congrArg
+                                              (fun x =>
+                                                match x with
+                                                | none => none
+                                                | some (a, wa) =>
+                                                  match readTail f n_1 wa with
+                                                  | none => none
+                                                  | some (as, r) => some (a :: as, r))
+                                              hr)
+                                            (congrArg
+                                              (fun x =>
+                                                match x with
+                                                | none => none
+                                                | some (as, r) => some (head :: as, r))
+                                              (tail_complete f good tail n_1 r hb hs))))))
+                                    (some (head :: tail, r)))
+                                  (eq_self (some (head :: tail, r)))))
+                            (Eq.symm h) hn)
+                        (Eq.refl n))
+                    (Eq.symm h) hp hn hok)
+                (Eq.refl xs) }
+theorem D1Array.state_iff : ∀ (w : Bytes) (ts : List Bytes) (r : Bytes),
+  D1Array.read token 64 w = some (ts, r) ↔
+    ts ≠ [] ∧ ts.length ≤ 64 ∧ (∀ (t : Bytes), t ∈ ts → D1Token.Admissible t) ∧ w = put token ts ++ r :=
+fun w ts r => array_iff token D1Token.read_iff 64 w ts r
+theorem D1Array.state_prefix_free : ∀ (xs ys : List Bytes) (extra : Bytes),
+  xs ≠ [] ∧ xs.length ≤ 64 ∧ All token xs →
+    ys ≠ [] ∧ ys.length ≤ 64 ∧ All token ys → put token xs ++ extra = put token ys → xs = ys ∧ extra = [] :=
+fun xs ys extra hx hy h =>
+  have x := (state_iff (put token xs ++ extra) xs extra).mpr ⟨hx.left, ⟨hx.right.left, ⟨hx.right.right, rfl⟩⟩⟩;
+  have y :=
+    (state_iff (put token ys) ys []).mpr
+      ⟨hy.left, ⟨hy.right.left, ⟨hy.right.right, Eq.symm (List.append_nil (put token ys))⟩⟩⟩;
+  Eq.mp (Eq.trans (Option.some.injEq (xs, extra) (ys, [])) (Prod.mk.injEq xs extra ys []))
+    (Eq.mp
+      (congrArg (fun _a => _a = some (ys, []))
+        (Eq.mp (congrArg (fun _a => D1Array.read token 64 _a = some (xs, extra)) h) x))
+      y)
+theorem D1Array.tail_length : ∀ (ts : List Bytes), List.length (putTail token ts) = 1 + 3 * ts.length + size ts :=
+fun ts =>
+  List.rec (Eq.refl (List.length (putTail token [])))
+    (fun head tail tail_ih =>
+      Eq.mpr
+        (id
+          (congr
+            (congrArg Eq
+              (Eq.trans
+                (congrArg List.length
+                  (congrArg (List.cons 44)
+                    (congrArg (List.cons 34)
+                      (List.append_assoc head [34]
+                        (putTail { emit := D1Token.emit, read := D1Token.read, allowed := D1Token.Admissible } tail)))))
+                (congrFun' (congrArg HAdd.hAdd (congrFun' (congrArg HAdd.hAdd List.length_append) 1)) 1)))
+            (congrArg (HAdd.hAdd (1 + 3 * (tail.length + 1))) (congrArg List.sum List.map_cons))))
+        (Decidable.byContradiction fun a => tail_length._proof_1_6 head tail tail_ih a))
+    ts
+theorem D1Array.state_length : ∀ (ts : List Bytes),
+  ts ≠ [] → List.length (put token ts) = 1 + 3 * ts.length + size ts :=
+fun ts nonempty =>
+  List.casesOn (motive := fun t => ts = t → List.length (put token ts) = 1 + 3 * ts.length + size ts) ts
+    (fun h =>
+      Eq.ndrec (motive := fun ts => ts ≠ [] → List.length (put token ts) = 1 + 3 * ts.length + size ts)
+        (fun nonempty => absurd (Eq.refl []) nonempty) (Eq.symm h) nonempty)
+    (fun head tail h =>
+      Eq.ndrec (motive := fun ts => ts ≠ [] → List.length (put token ts) = 1 + 3 * ts.length + size ts)
+        (fun nonempty =>
+          have h := tail_length tail;
+          Eq.mpr
+            (id
+              (congr
+                (congrArg Eq
+                  (Eq.trans
+                    (congrArg List.length
+                      (congrArg (List.cons 91)
+                        (congrArg (List.cons 34)
+                          (List.append_assoc head [34]
+                            (putTail { emit := D1Token.emit, read := D1Token.read, allowed := D1Token.Admissible }
+                              tail)))))
+                    (congrFun' (congrArg HAdd.hAdd (congrFun' (congrArg HAdd.hAdd List.length_append) 1)) 1)))
+                (congrArg (HAdd.hAdd (1 + 3 * (tail.length + 1))) (congrArg List.sum List.map_cons))))
+            (Decidable.byContradiction fun a => state_length._proof_1_6 head tail h a))
+        (Eq.symm h) nonempty)
+    (Eq.refl ts)
+theorem D1Array.token_mass_bounds : ∀ (ts : List Bytes),
+  All token ts → ts.length ≤ size ts ∧ size ts ≤ 128 * ts.length :=
+fun ts ok =>
+  List.rec (motive := fun ts => All token ts → ts.length ≤ size ts ∧ size ts ≤ 128 * ts.length)
+    (fun ok =>
+      of_eq_true
+        (Eq.trans
+          (congr (congrArg And (Eq.trans (congrArg (LE.le 0) (congrArg List.sum List.map_nil)) (Std.le_refl._simp_1 0)))
+            (Eq.trans (congrFun' (congrArg LE.le (congrArg List.sum List.map_nil)) 0) (Std.le_refl._simp_1 0)))
+          (and_self True)))
+    (fun head tail tail_ih ok =>
+      have ht := ok head List.mem_cons_self;
+      have hs := (List.forall_mem_cons.mp ok).right;
+      have hlow := ht.left;
+      have hhigh := ht.right.left;
+      And.casesOn (tail_ih hs) fun a b =>
+        Eq.mpr
+          (id
+            (congr (congrArg And (congrArg (LE.le (tail.length + 1)) (congrArg List.sum List.map_cons)))
+              (congrFun' (congrArg LE.le (congrArg List.sum List.map_cons)) (128 * (tail.length + 1)))))
+          (Decidable.byContradiction fun a_1 => token_mass_bounds._proof_1_2 head tail hlow hhigh a b a_1))
+    ts ok
+theorem D1Array.consumed_size : ∀ (w : Bytes) (ts : List Bytes) (r : Bytes),
+  D1Array.read token 64 w = some (ts, r) →
+    5 ≤ List.length (put token ts) ∧
+      List.length (put token ts) ≤ 8385 ∧ List.length w = List.length (put token ts) + List.length r :=
+fun w ts r h =>
+  And.casesOn ((state_iff w ts r).mp h) fun hp right =>
+    And.casesOn right fun hn right =>
+      And.casesOn right fun ha hw =>
+        And.casesOn (token_mass_bounds ts ha) fun slo shi =>
+          have len := state_length ts hp;
+          have pos := List.length_pos_iff.mpr hp;
+          ⟨Decidable.byContradiction fun a => consumed_size._proof_1_1 ts hn slo shi len pos a,
+            ⟨Decidable.byContradiction fun a => consumed_size._proof_1_2 ts hn shi len pos a,
+              Eq.mpr (id (congrArg (fun _a => List.length _a = List.length (put token ts) + List.length r) hw))
+                (Eq.mpr (id (congrArg (fun _a => _a = List.length (put token ts) + List.length r) List.length_append))
+                  (Eq.refl (List.length (put token ts) + List.length r)))⟩⟩

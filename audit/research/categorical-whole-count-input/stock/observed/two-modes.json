@@ -1,0 +1,30 @@
+{
+  "commands_per_mode": 55,
+  "complete_declarations": 28,
+  "encoded_graph_nodes": 26901,
+  "graph_bytes": 2452963,
+  "graph_sha256": "319072af807a4870c1bbe7f0ba5cd107515ee2db4ba2680ae0215d864c10cb69",
+  "runs": [
+    {
+      "accepted": true,
+      "elapsed_seconds": 146.19081366597675,
+      "mode": "ordinary",
+      "observed_group_peak_bytes": 1000620032,
+      "original_receipt": "c98d139f0729b307926c16e2b32afa8d818429c56ca3c87c4417884be19d3b8e",
+      "os_child_high_water_bytes": 1002422272
+    },
+    {
+      "accepted": true,
+      "elapsed_seconds": 143.15475433401298,
+      "mode": "optimized",
+      "observed_group_peak_bytes": 1030914048,
+      "original_receipt": "5c94cc54bec750ce1e78268d6d325132a34a6d718ad058212f1dfaec4c1d6187",
+      "os_child_high_water_bytes": 1002405888
+    }
+  ],
+  "stock_records": {
+    "accepted_observer": "1e6ee1cd9c32f8a06733755ca27a595a8ab827b2150357a17030ce57ddaf9c06",
+    "first_observer": "5bc5b50e6a5d40e29d912f33ee484279f44a9cb6e319691286fa1b079c131a4a",
+    "original_field": "d7b10b4f77e270ba3487213bee5375a43a53ad220d1d88d14ba8cbe513439974"
+  }
+}

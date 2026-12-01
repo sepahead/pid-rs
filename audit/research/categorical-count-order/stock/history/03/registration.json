@@ -1,0 +1,10 @@
+{
+  "attempt": 3,
+  "before_candidate": true,
+  "field": "f41998317fecdbd7b1cbac20c281b6af137e2483985584e335fafd96675b49a5",
+  "previous": "8f5b0a00832d7b84a4da293f1755af4c415c17595786494bb1798e08c0503e56",
+  "previous_failure": "ad8cec757bb1174db156c4853bcc87f364f25dca5ce035747b450436e518d8c6",
+  "previous_stdout": "abe17613d97d33c4d22244c6009de941cbef31b62ae632cb73ce3e4f64272467",
+  "route": "factor decoder through previously proved complete file iff. Give small explicit traces for validity, finite cardinality and ordering. Bound total by monotonicity from 2^5, avoiding the large exponent normalization.",
+  "selection": "fixed original maximum six, first complete success"
+}

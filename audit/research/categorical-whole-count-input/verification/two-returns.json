@@ -1,0 +1,22 @@
+{
+  "equal_all_output_and_object_bytes": true,
+  "equal_compiled_bodies": false,
+  "equal_compiled_declaration_types": true,
+  "files": {
+    "ExpressionDag-compile.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ExpressionDag-compile.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ExpressionDag-fresh.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ExpressionDag-fresh.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ExpressionDag.lean": "cf1eee0776fd8100b7d2b7e811b43c466742eef96f6ae83a5a900c64de225239",
+    "ExpressionDag.olean": "1b4be334d7c37a544256b3c4ce621d0a8e97fa9e25282687ab6c0f0be04ef350",
+    "SameType-compile.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "SameType-compile.stdout": "e7e44742fd2d823223768e5b8fa6968c3eca5b72fc13f99a84e54534d17be43d",
+    "SameType-fresh.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "SameType-fresh.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "SameType.lean": "d772da26a1482b184a4eeae827b32c4e6d025fec53b2460e1efa26ebdef8d071",
+    "SameType.olean": "c7233b284750a8086b9cd29b0ad400160522e3e4dbb403382712489d2d1c1632"
+  },
+  "original_body": "True.intro",
+  "shared_proposition": "True",
+  "substitute_body": "BodyWitness.direct"
+}

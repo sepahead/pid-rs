@@ -1,0 +1,29 @@
+{
+  "new_command_outputs": 38,
+  "original_returns": {
+    "cold-normal": "acc42cd2f66a26a8fbc1df4944bd0c9e904d97cb311840b94ee2ecb4279b56db",
+    "cold-optimized": "acc42cd2f66a26a8fbc1df4944bd0c9e904d97cb311840b94ee2ecb4279b56db"
+  },
+  "reader-decoded-inversion-24-recovered-inputs": {
+    "elapsed_seconds": 336.33765549992677,
+    "limit_bytes": 1073741824,
+    "observed_peak_bytes": 1031667712,
+    "receipt_sha256": "0b31f90580825fb82c4e2e68d0fc3507e6524d547a0b13c83caae5872e284995",
+    "status": 0
+  },
+  "reader-joined-cold-return-normal": {
+    "elapsed_seconds": 87.48106966691557,
+    "limit_bytes": 1073741824,
+    "observed_peak_bytes": 1013350400,
+    "receipt_sha256": "c7bbd164f35480cecae72277f524ba36c06d34d0d2d04de2b2aa3fe70dc1c89b",
+    "status": 0
+  },
+  "reader-joined-cold-return-optimized": {
+    "elapsed_seconds": 86.39673520810902,
+    "limit_bytes": 1073741824,
+    "observed_peak_bytes": 1013448704,
+    "receipt_sha256": "a0a31795fecdc8f3fb11ed78c83b320a3c99440b8dd0c306f1647bb8da924ffd",
+    "status": 0
+  },
+  "total_rebuilt_objects": 24
+}

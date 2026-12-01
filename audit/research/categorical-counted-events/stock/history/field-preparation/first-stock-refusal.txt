@@ -1,0 +1,1 @@
+VisibleChecks.lean:6:0: error: unexpected token '#'; expected command

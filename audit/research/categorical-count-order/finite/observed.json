@@ -1,0 +1,186 @@
+{
+  "actual_frozen_inputs": 16,
+  "all_source_permutations": 6,
+  "combined_bytes": 807,
+  "constant_target_signed_products_equal_one": 54,
+  "coordinatewise_comparisons": 324,
+  "cube_nodes_in_subset_order": [
+    17,
+    9,
+    11,
+    7,
+    12,
+    8,
+    10,
+    16
+  ],
+  "explicit_refusals": {
+    "changed-diagonal": "stored matrix orientation or bit",
+    "distinct-but-invalid-literal": "an original literal names an invalid family",
+    "drop-anchor": "single-target fixture 0",
+    "duplicate-combined-weight": "combined occupied keys, targets or counts",
+    "duplicate-family": "cardinality and distinct literals",
+    "extra-newline": "canonical spelling",
+    "malformed-empty": "input length and line feed",
+    "replace-proper-pattern": "single-target fixture 0",
+    "transposed-order": "stored matrix orientation or bit",
+    "typed-source-label-swap": "typed mask or source label differs",
+    "unmatched-target": "occupied named target queries",
+    "wrong-query-source": "occupied named target queries"
+  },
+  "false_entries": 195,
+  "node_signatures": [
+    [
+      3,
+      1,
+      2
+    ],
+    [
+      2,
+      3,
+      1
+    ],
+    [
+      2,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      3
+    ],
+    [
+      1,
+      1,
+      2
+    ],
+    [
+      1,
+      2,
+      1
+    ],
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      3,
+      3,
+      2
+    ],
+    [
+      3,
+      2,
+      3
+    ],
+    [
+      3,
+      2,
+      2
+    ],
+    [
+      2,
+      3,
+      3
+    ],
+    [
+      2,
+      3,
+      2
+    ],
+    [
+      2,
+      2,
+      3
+    ],
+    [
+      2,
+      1,
+      2
+    ],
+    [
+      2,
+      2,
+      1
+    ],
+    [
+      1,
+      2,
+      2
+    ],
+    [
+      3,
+      3,
+      3
+    ],
+    [
+      2,
+      2,
+      2
+    ]
+  ],
+  "opposed_left": 5,
+  "opposed_right": 6,
+  "original_literal_family_codes": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    3,
+    9,
+    33,
+    10,
+    18,
+    12,
+    20,
+    36,
+    48,
+    11,
+    52
+  ],
+  "separate_bytes": [
+    381,
+    381,
+    381
+  ],
+  "sha256_words": [
+    "6e2e810ac4a88032fc9688610ac4b4c30b5b8177186a4d7e12f3ce48da95fb11",
+    "ebfefecd54bbb8e885fa998b54f6cd7cb2982f00a0978f0d2f8ab2210e6bff86",
+    "d6d4b6df9a0e8fc4645c416991178b02106a035615f7502320efc3417551f1ec",
+    "56078de1c0d8a693c2e109e4df342e2110f235e361078d513edba8a393144849"
+  ],
+  "six_isolated_missing_pattern_pairs": {
+    "1": [
+      0,
+      13
+    ],
+    "2": [
+      1,
+      14
+    ],
+    "3": [
+      2,
+      6
+    ],
+    "4": [
+      3,
+      15
+    ],
+    "5": [
+      4,
+      6
+    ],
+    "6": [
+      5,
+      6
+    ]
+  },
+  "target_leak_comparison_mismatches": 60,
+  "true_entries": 129,
+  "w02_original_typed_tree": "930417ff3a668fac765ac123b82bcccf6e797330eb59550600128e2ba35d78e5"
+}

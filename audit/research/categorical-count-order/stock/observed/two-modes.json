@@ -1,0 +1,33 @@
+{
+  "both_complete_native_modes": [
+    {
+      "elapsed_seconds": 151.19173012499232,
+      "group_limit_bytes": 1073741824,
+      "mode": "ordinary",
+      "native_resource_sha256": "201385fca69b885d97ebe6270f7665e22a0933fe7f8a6ba6f5b4e6af144e21b4",
+      "native_scientific_sha256": "802b0056e4c87b45830a77e832bf809ba3e2bee658e9a627f8b5b099f907b0a0",
+      "sampled_peak_group_bytes": 1049100288,
+      "wall_limit_seconds": 480
+    },
+    {
+      "elapsed_seconds": 173.4311235419009,
+      "group_limit_bytes": 1073741824,
+      "mode": "optimized",
+      "native_resource_sha256": "58fb113fb83207e6a4de4e37aa2e18c248b0ec49e6272bddf9f3170be1807431",
+      "native_scientific_sha256": "802b0056e4c87b45830a77e832bf809ba3e2bee658e9a627f8b5b099f907b0a0",
+      "sampled_peak_group_bytes": 1048985600,
+      "wall_limit_seconds": 480
+    }
+  ],
+  "candidate": "bdfa3896f86a8716be50e7cf936a9bd2f725cf9400d0eed48c8abe48e31c6fb4",
+  "candidate_source_scope": "ordinary tactic lists in 16 fixed declarations",
+  "expected_false_controls": 6,
+  "external_outcomes_per_run": 33,
+  "field": "f41998317fecdbd7b1cbac20c281b6af137e2483985584e335fafd96675b49a5",
+  "matched_checked_object_count": 5,
+  "positive_concrete_controls": 20,
+  "source": "c71b75133b1302ccd6f9406f39489f985cc7c29d5353929751af082a71f3a1db",
+  "structured_graph_total_nodes": 20539,
+  "transferred": "all 33 outcome streams, five checked compiled identities, 16 type/body/axiom records; the independent source client and finite study have their own checks",
+  "version": "Lean 4.34.1, upstream 5045d0056413266e57c625dcd7c365b10e377c52, Darwin arm64; one worker; Python 3.15"
+}

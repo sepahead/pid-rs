@@ -1,0 +1,63 @@
+D1Whole.literal_iff (p w r : Bytes) : takeLit p w = some r ↔ w = p ++ r
+'D1Whole.literal_iff' depends on axioms: [propext]
+D1Whole.before_exact {α : Type} (p : Bytes) (f : Field α) (h : D1Array.Exact f) : D1Array.Exact (before p f)
+'D1Whole.before_exact' depends on axioms: [propext, Quot.sound]
+D1Whole.after_exact {α : Type} (f : Field α) (p : Bytes) (h : D1Array.Exact f) : D1Array.Exact (after f p)
+'D1Whole.after_exact' depends on axioms: [propext, Quot.sound]
+D1Whole.seq_exact {α β : Type} (f : Field α) (g : Field β) (hf : D1Array.Exact f) (hg : D1Array.Exact g) :
+  D1Array.Exact (seq f g)
+'D1Whole.seq_exact' depends on axioms: [propext, Quot.sound]
+D1Whole.quote_complete (ds r : Bytes) (h : quoteFree ds) : endQuote (ds ++ 34 :: r) = some (ds, r)
+'D1Whole.quote_complete' depends on axioms: [propext]
+D1Whole.quote_sound (w ds r : Bytes) (h : endQuote w = some (ds, r)) : quoteFree ds ∧ w = ds ++ 34 :: r
+'D1Whole.quote_sound' depends on axioms: [propext, Quot.sound]
+D1Whole.quoted_exact : D1Array.Exact quoted
+'D1Whole.quoted_exact' depends on axioms: [propext, Quot.sound]
+D1Whole.decimal_char (n : Nat) (c : Char) (h : c ∈ Nat.toDigits 10 n) :
+  charOf (byteOf c) = c ∧ 48 ≤ (byteOf c).toNat ∧ (byteOf c).toNat ≤ 57
+'D1Whole.decimal_char' depends on axioms: [propext, Quot.sound]
+D1Whole.decimal_value (n : Nat) : number (digits n) = n
+'D1Whole.decimal_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+D1Whole.decimal_quote_free (n : Nat) : quoteFree (digits n)
+'D1Whole.decimal_quote_free' depends on axioms: [propext, Quot.sound]
+D1Whole.count_length_bound (n : Nat) (h : n < 2 ^ 8192) : List.length (digits n) ≤ 4096
+'D1Whole.count_length_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+D1Whole.count_exact : D1Array.Exact positiveCount
+'D1Whole.count_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+D1Whole.state_exact : D1Array.Exact state
+'D1Whole.state_exact' depends on axioms: [propext, Quot.sound]
+D1Whole.row_exact : D1Array.Exact row
+'D1Whole.row_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+D1Whole.shape_exact : D1Array.Exact shape
+'D1Whole.shape_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+D1Whole.prefix_iff (w : Bytes) (rs : Table) (r : Bytes) : readPrefix w = some (rs, r) ↔ admitted rs ∧ w = emit rs ++ r
+'D1Whole.prefix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+D1Whole.file_iff (w : Bytes) (rs : Table) : readFile w = some rs ↔ admitted rs ∧ w = emit rs
+'D1Whole.file_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+D1Whole.prefix_unique (xs ys : Table) (s : Bytes) (hx : admitted xs) (hy : admitted ys) (e : emit xs ++ s = emit ys) :
+  xs = ys ∧ s = []
+'D1Whole.prefix_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+D1Whole.prefix_size (w r : Bytes) (rs : Table) (h : readPrefix w = some (rs, r)) :
+  List.length (emit rs) ≤ 4194304 ∧ List.length w = List.length (emit rs) + List.length r
+'D1Whole.prefix_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+D1Whole.state_min_size (s : State) (h : validState s) : 5 ≤ List.length (state.emit s)
+'D1Whole.state_min_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+D1Whole.row_min_size (q : Row) (h : validRow q) : 70 ≤ List.length (row.emit q)
+'D1Whole.row_min_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+D1Whole.file_min_size (rs : Table) (h : admitted rs) : 239 ≤ List.length (emit rs)
+'D1Whole.file_min_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+D1Whole.weight_of_member (rs : Table) (h : List.Pairwise earlier rs) (k : Key) (n : Nat) (hm : (n, k) ∈ rs) :
+  weight rs k = n
+'D1Whole.weight_of_member' depends on axioms: [propext]
+D1Whole.member_of_weight (rs : Table) (k : Key) (hp : 0 < weight rs k) : (weight rs k, k) ∈ rs
+'D1Whole.member_of_weight' depends on axioms: [propext]
+D1Whole.map_graph (rs : Table) (h : admitted rs) (k : Key) (n : Nat) : (n, k) ∈ rs ↔ 0 < n ∧ weight rs k = n
+'D1Whole.map_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+D1Whole.sorted_map_ext (xs ys : Table) (hx : admitted xs) (hy : admitted ys)
+  (hw : ∀ (k : Key), weight xs k = weight ys k) : xs = ys
+'D1Whole.sorted_map_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+D1Whole.map_wire_iff (xs ys : Table) (hx : admitted xs) (hy : admitted ys) :
+  emit xs = emit ys ↔ ∀ (k : Key), weight xs k = weight ys k
+'D1Whole.map_wire_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+D1Whole.two_tables_admitted : admitted unitRows ∧ admitted prefixRows
+'D1Whole.two_tables_admitted' depends on axioms: [propext, Classical.choice, Quot.sound]

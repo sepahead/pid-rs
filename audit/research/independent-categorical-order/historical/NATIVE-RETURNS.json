@@ -1,0 +1,19 @@
+{
+  "new_reader": "7abdf8c7bc1a50e8a7401986e94068cd1f714907b078e855f548ccf7804703f2",
+  "old_reader": "6fe1da2ce798474ca27b0dbdc4bde8adc2d1aafc689fa61b783e5da504bfae69",
+  "revision_1": {
+    "diagnostic_excerpt": "unexpected token ':'; expected ']' or term",
+    "exit": 1,
+    "line": 10,
+    "scientific_calls_completed": 0,
+    "source_return_sha256": "367704df0c33231791239e59dd93c57103ff75d592f0158a812502e156097e3e"
+  },
+  "revision_2": {
+    "calls": 108,
+    "malformed_read_exit": 1,
+    "malformed_stderr": "uncaught exception: original decoded count function returned none\n",
+    "valid_finite_read_exit": 0,
+    "valid_stdout": "017d3a64455a67a268e92c9f59f039f90af615bb3974ef070938f170aad0c0cd"
+  },
+  "scope": "Only the range syntax changed. Both use the same original decoded-count function. These are concrete native computations. Neither adds a new formal theorem."
+}

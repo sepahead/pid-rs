@@ -1,0 +1,60 @@
+{
+  "first_possible_rows_with_unit_counts": 125,
+  "original_wire_sha256": "de02bbc22fb26c7d94c3cd79af7f4dee075c5096ac3bceab571756a0bd2a0608",
+  "profiles": [
+    {
+      "bytes": 4165452,
+      "decode": "exact return",
+      "encode": "exact return",
+      "name": "unit-counts-124-maximal",
+      "rows": 124,
+      "sha256": "8112f7dbd027e0b41e248448e5a16ee06125d401a29690176180ea6621825af3",
+      "total_bits": 7
+    },
+    {
+      "bytes": 4194303,
+      "decode": "exact return",
+      "encode": "exact return",
+      "name": "unit-counts-125--1",
+      "rows": 125,
+      "sha256": "04a30695deab441ef51771deea9a94cab6394c1fb9046f97c77b970f857a2a42",
+      "total_bits": 7
+    },
+    {
+      "bytes": 4194304,
+      "decode": "exact return",
+      "encode": "exact return",
+      "name": "unit-counts-125-0",
+      "rows": 125,
+      "sha256": "0e49b94b1e3d96afdee5e5520d6c6e0f16adbd96826c90455fae58e89777dca5",
+      "total_bits": 7
+    },
+    {
+      "bytes": 4194305,
+      "decode": "ValueError: input length and line feed",
+      "encode": "ValueError: complete input length",
+      "name": "unit-counts-125-1",
+      "rows": 125,
+      "sha256": "9a13a4e78a94230d744d480063b8988301fe225b05a56bda277c7559405bf818",
+      "total_bits": 7
+    },
+    {
+      "bytes": 4182540,
+      "decode": "exact return",
+      "encode": "exact return",
+      "name": "maximal-global-digits-116",
+      "rows": 116,
+      "sha256": "423de99bad0c79f16d4abbfd63c79594fb57a231eb49ad1add9e591f772c14eb",
+      "total_bits": 8192
+    },
+    {
+      "bytes": 4218594,
+      "decode": "ValueError: input length and line feed",
+      "encode": "ValueError: complete input length",
+      "name": "maximal-global-digits-117",
+      "rows": 117,
+      "sha256": "4a86531733d3435881157a5a6c2c963bc8052d62b18a460a158cabfafd6bc1cc",
+      "total_bits": 8192
+    }
+  ]
+}

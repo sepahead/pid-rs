@@ -1,0 +1,33 @@
+{
+  "both_matched": true,
+  "candidate_sha256": "2bfc2243f9b60b48776d439e6d652b5157284b0eed7356b503889616ed4763a2",
+  "complete_input_stdout_sha256": "0504c10d16defc9ab659f8df2f2aab1e21e7fd115fc921ea9017e21474e2065b",
+  "native_group": [
+    {
+      "elapsed_seconds": 20.532373875030316,
+      "max_sampled_group_rss_bytes": 666615808,
+      "mode": "ordinary",
+      "original_host_cycle_sha256": "a53c5e44ba8c72c468e1baa2553c1a69113bc56a5eba2bd7fb7a40159e7c4931",
+      "reason": null,
+      "rss_limit_bytes": 1073741824,
+      "samples": 20,
+      "status": 0,
+      "wall_limit_seconds": 420
+    },
+    {
+      "elapsed_seconds": 18.535764915985055,
+      "max_sampled_group_rss_bytes": 170246144,
+      "mode": "optimized",
+      "original_host_cycle_sha256": "6b74867fbb0d4e394defc8ba7a7e37ac26b5e95bf5173503d299553e7b127785",
+      "reason": null,
+      "rss_limit_bytes": 1073741824,
+      "samples": 18,
+      "status": 0,
+      "wall_limit_seconds": 420
+    }
+  ],
+  "print_sha256": "69a6deaf48db66591380984e42e4b2deea29035ddb1e7bcc87c098647533bf5c",
+  "raw_stdout_sha256": "69be3a92c16e1c2563d490ba83cfcbd7b19aa357bc8a03c14e4c140018e5b1e3",
+  "registered_field_sha256": "c38396008e0353317fbb7a4ae2537604fb93df8a09b1ee9f527610f1994da74b",
+  "wording": "the two local executions share data, formal definitions, stock supplier and source author"
+}

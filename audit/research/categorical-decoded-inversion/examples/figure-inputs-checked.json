@@ -1,0 +1,15 @@
+{
+  "controls": [
+    {
+      "change": "2 observations at 000 become 3",
+      "changed_file": "91c7d642a72fa082893ff48e9ec8dafd7bf1fb4f88fb008d969e33e3f3f6f279",
+      "native_reader_count": 4,
+      "refusal": "wrong selected input uneven"
+    },
+    {
+      "change": "reciprocal at the unplotted signed atom",
+      "refusal": "the 432 checked, source-labeled products have changed"
+    }
+  ],
+  "selected_plot_recovered": true
+}

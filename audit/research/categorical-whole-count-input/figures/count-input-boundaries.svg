@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="428" viewBox="0 0 900 428" role="img" aria-labelledby="title description">
+<title id="title">An exact 239-byte table and two different count spellings</title>
+<desc id="description">One occupied joint key has four one-byte state tokens. The input uses 86 bytes before the row array, one opening bracket, 70 bytes in its row, one closing bracket and 81 final bytes through the line feed. Byte offsets start at zero and stop before 239. Three bytes supplied by a caller remain an untouched suffix. At this same key, multiplicities one and nine give the same empirical probability one but emit different count digit bytes 49 and 57. Both complete canonical files have 239 bytes.</desc>
+<rect x="0" y="0" width="900" height="428" fill="#FFFFFF"/>
+<text x="25" y="34" text-anchor="start" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="26" font-weight="700" fill="#1F3F60">The smallest one-row input uses 239 bytes</text>
+<text x="25" y="62" text-anchor="start" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="18" font-weight="400" fill="#2C3E50">Each of its four categorical states contains one token of one byte.</text>
+<rect x="36.000" y="98.000" width="274.552" height="42.000" fill="#D2E0E2" stroke="none" stroke-width="1"/>
+<rect x="310.552" y="98.000" width="3.192" height="42.000" fill="#916400" stroke="none" stroke-width="1"/>
+<rect x="313.745" y="98.000" width="223.473" height="42.000" fill="#1F6968" stroke="none" stroke-width="1"/>
+<rect x="537.218" y="98.000" width="3.192" height="42.000" fill="#916400" stroke="none" stroke-width="1"/>
+<rect x="540.410" y="98.000" width="258.590" height="42.000" fill="#D2E0E2" stroke="none" stroke-width="1"/>
+<rect x="799.000" y="98.000" width="9.577" height="42.000" fill="#F7F3E9" stroke="none" stroke-width="1"/>
+<text x="173.27615062761507" y="125" text-anchor="middle" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="18" font-weight="700" fill="#1F3F60">86-byte header</text>
+<text x="425.4811715481172" y="125" text-anchor="middle" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">70-byte row</text>
+<text x="669.7050209205021" y="125" text-anchor="middle" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="18" font-weight="700" fill="#1F3F60">81-byte ending</text>
+<path d="M 36.0 140 L 36.0 150" fill="none" stroke="#2C3E50" stroke-width="1"/>
+<text x="36.0" y="172" text-anchor="middle" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#2C3E50">0</text>
+<path d="M 310.55230125523013 140 L 310.55230125523013 150" fill="none" stroke="#2C3E50" stroke-width="1"/>
+<text x="308.55230125523013" y="172" text-anchor="middle" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#2C3E50">[</text>
+<path d="M 537.2175732217573 140 L 537.2175732217573 150" fill="none" stroke="#2C3E50" stroke-width="1"/>
+<text x="539.2175732217573" y="172" text-anchor="middle" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#2C3E50">]</text>
+<path d="M 799.0 140 L 799.0 150" fill="none" stroke="#2C3E50" stroke-width="1"/>
+<text x="799.0" y="172" text-anchor="middle" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#2C3E50">239</text>
+<path d="M 799.0 91 L 799.0 145" fill="none" stroke="#1F3F60" stroke-width="2"/>
+<path d="M 802.1924686192469 97 L 849 78" fill="none" stroke="#916400" stroke-width="1"/>
+<text x="870" y="77" text-anchor="end" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="17" font-weight="700" fill="#916400">Suffix</text>
+<text x="25" y="207" text-anchor="start" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#2C3E50">The brackets each use one byte. The last input byte is a line feed.</text>
+<path d="M 25 227 L 875 227" fill="none" stroke="#D2E0E2" stroke-width="1"/>
+<text x="25" y="262" text-anchor="start" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="24" font-weight="700" fill="#1F3F60">The same empirical probability can have different input bytes</text>
+<text x="25" y="290" text-anchor="start" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#2C3E50">This example has one occupied key. Its count equals the total count.</text>
+<rect x="28.000" y="309.000" width="403.000" height="76.000" fill="#F7F3E9" stroke="#D2E0E2" stroke-width="1"/>
+<text x="42" y="338" text-anchor="start" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="21" font-weight="700" fill="#1F6968">Count 1</text>
+<text x="42" y="367" text-anchor="start" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#2C3E50">Probability 1 / 1 = 1, digit byte 49</text>
+<rect x="465.000" y="309.000" width="403.000" height="76.000" fill="#F7F3E9" stroke="#D2E0E2" stroke-width="1"/>
+<text x="479" y="338" text-anchor="start" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="21" font-weight="700" fill="#1F6968">Count 9</text>
+<text x="479" y="367" text-anchor="start" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#2C3E50">Probability 9 / 9 = 1, digit byte 57</text>
+<text x="25" y="414" text-anchor="start" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="17" font-weight="400" fill="#2C3E50">Both inputs use 239 bytes. The count is 1 in the first input and 9 in the second.</text>
+</svg>

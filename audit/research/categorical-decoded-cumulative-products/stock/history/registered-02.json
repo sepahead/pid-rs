@@ -1,0 +1,10 @@
+{
+  "attempt": 2,
+  "family": "3d521f68f8e9f46c665325c830389448cb5dfec71acb3246e9aaf022d80d43e0",
+  "original_registration_sha256": "26cbaea2acca199f75277aec974e7cf434c540014a9b641d13f8b12d87e0a00a",
+  "prior_return": "7f7b22f17f8aa406bb3f02c73cd3744f2494c187956af84b5a33e8c7cc9dddfc",
+  "qualification": "69eaead620513195cfbd9d5cac42c0cee3f19333ae0eab11364b833ff699f8f9",
+  "route": "Use explicit transitivity for occupied counts, constructor equations for the 18-slot offsets, a non-keyword witness name and stock compiler-directed simplifier changes. Every conclusion and checker remains fixed.",
+  "selection": "first complete of at most eight unchanged-field attempts; normal and optimized native replays",
+  "time_utc": "2026-11-26T10:08:32.218809+00:00"
+}

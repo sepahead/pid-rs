@@ -1,0 +1,3 @@
+WrongTarget.lean:5:0: error: Expression
+  (observe combined (node 6) (center "1")).v == 3
+did not evaluate to `true`

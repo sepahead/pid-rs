@@ -1,0 +1,14 @@
+{
+  "admission": "Enumerate exactly all nonconstant monotone binary rules with empty rejected and full accepted, at two, three and four sources. Prebound the reflected chain partition and dyadic prefix construction. Additionally test the three cyclic designs with probabilities 9/10, 1/2, 1/10. Use the original codec on all three-source words.",
+  "boundaries": "General n is written only. The displayed observation totals are sufficient. No finite random sample or non-three-source parser claim. No human or institutional review.",
+  "budget": "One finite n\u22644 standard-library script per mode, no stochastic search or installed proof kernel.",
+  "date": "2026-11-26T04:59:26.803092+00:00",
+  "first": "79a72377d15c42aed37fb32d10e1a10702a5b68628c5f7e59e87ff067d163fad",
+  "grade": "deterministic small cases for a previously selected analytic proof; the three-source numbers were exposed before this numerical check",
+  "success": [
+    "Every occupied joint cell is positive; target cross-products certify an independent fair target; each source marginal and full joint agrees by integer arithmetic with the advertised product",
+    "Every ordered comparison agrees with direct subset containment, each omitted law produces an error, and each middlerank clash is isolated by its own one law",
+    "All source-only signed information profiles equal zero; collapse label/coordinate roles, common match probabilities and wrong scalar direction separately to test failure",
+    "Commit two source modes to exactly the same canonical JSON and preserve first failures rather than changing their outcome"
+  ]
+}

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="456" viewBox="0 0 1000 456" role="img" aria-labelledby="title desc">
+<title id="title">Three independent count distributions at target zero</title>
+<desc id="desc">Each table contains 256 observations, with all 16 joint keys occupied. The fixed source query is 000. At target zero, the counts of matches on source one, two or three are 112,64,16 in table one, 16,112,64 in table two and 64,16,112 in table three. Omitting any one of the three tables gives fifteen false rule implications. For example, omitting table one falsely suggests that source one implies source three.</desc>
+<rect width="1000" height="456" fill="#fff"/>
+<text x="22" y="39" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="32" font-weight="700" text-anchor="start" fill="#1F3F60">Four independent variables in each table</text>
+<text x="23" y="76" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="22" font-weight="400" text-anchor="start" fill="#2C3E50">Each table has 256 observations. At query 000, count each source match at target zero.</text>
+<circle cx="45" cy="116" r="8" fill="#1F6968"/>
+<text x="61" y="123" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#2C3E50">Source 1</text>
+<rect x="184" y="109" width="14" height="14" fill="#916400"/>
+<text x="207" y="123" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#2C3E50">Source 2</text>
+<path d="M337 107 l9 16 h-18 z" fill="#743E37"/>
+<text x="353" y="123" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="20" font-weight="400" text-anchor="start" fill="#2C3E50">Source 3</text>
+<line x1="150.0" y1="156" x2="150.0" y2="341" stroke="#D2E0E2" stroke-width="1.5" stroke-dasharray="3 7"/>
+<text x="150.0" y="369" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#2C3E50">0</text>
+<line x1="260.4" y1="156" x2="260.4" y2="341" stroke="#D2E0E2" stroke-width="1.5" stroke-dasharray="3 7"/>
+<text x="260.4" y="369" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#2C3E50">32</text>
+<line x1="370.8" y1="156" x2="370.8" y2="341" stroke="#D2E0E2" stroke-width="1.5" stroke-dasharray="3 7"/>
+<text x="370.8" y="369" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#2C3E50">64</text>
+<line x1="481.20000000000005" y1="156" x2="481.20000000000005" y2="341" stroke="#D2E0E2" stroke-width="1.5" stroke-dasharray="3 7"/>
+<text x="481.20000000000005" y="369" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#2C3E50">96</text>
+<line x1="591.6" y1="156" x2="591.6" y2="341" stroke="#D2E0E2" stroke-width="1.5" stroke-dasharray="3 7"/>
+<text x="591.6" y="369" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="18" font-weight="400" text-anchor="middle" fill="#2C3E50">128</text>
+<text x="646" y="120" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="22" font-weight="700" text-anchor="start" fill="#1F6968">If this table is omitted</text>
+<text x="646" y="146" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="17" font-weight="400" text-anchor="start" fill="#2C3E50">One false implication between matches</text>
+<line x1="621" y1="101" x2="621" y2="342" stroke="#D2E0E2" stroke-width="2"/>
+<text x="23" y="191" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#1F3F60">Table 1</text>
+<line x1="150" y1="185" x2="591.6" y2="185" stroke="#D2E0E2" stroke-width="1.5"/>
+<circle cx="536.4000000000001" cy="185" r="8" fill="#1F6968"/>
+<text x="536.4000000000001" y="171" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#2C3E50">112</text>
+<rect x="363.8" y="178" width="14" height="14" fill="#916400"/>
+<text x="370.8" y="171" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#2C3E50">64</text>
+<path d="M205.2 176 l9 16 h-18 z" fill="#743E37"/>
+<text x="205.2" y="171" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#2C3E50">16</text>
+<text x="646" y="192" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="21" font-weight="500" text-anchor="start" fill="#2C3E50">Match 1 implies match 3</text>
+<text x="23" y="261" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#1F3F60">Table 2</text>
+<line x1="150" y1="255" x2="591.6" y2="255" stroke="#D2E0E2" stroke-width="1.5"/>
+<circle cx="205.2" cy="255" r="8" fill="#1F6968"/>
+<text x="205.2" y="241" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#2C3E50">16</text>
+<rect x="529.4000000000001" y="248" width="14" height="14" fill="#916400"/>
+<text x="536.4000000000001" y="241" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#2C3E50">112</text>
+<path d="M370.8 246 l9 16 h-18 z" fill="#743E37"/>
+<text x="370.8" y="241" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#2C3E50">64</text>
+<text x="646" y="262" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="21" font-weight="500" text-anchor="start" fill="#2C3E50">Match 2 implies match 1</text>
+<text x="23" y="331" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="21" font-weight="700" text-anchor="start" fill="#1F3F60">Table 3</text>
+<line x1="150" y1="325" x2="591.6" y2="325" stroke="#D2E0E2" stroke-width="1.5"/>
+<circle cx="370.8" cy="325" r="8" fill="#1F6968"/>
+<text x="370.8" y="311" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#2C3E50">64</text>
+<rect x="198.2" y="318" width="14" height="14" fill="#916400"/>
+<text x="205.2" y="311" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#2C3E50">16</text>
+<path d="M536.4000000000001 316 l9 16 h-18 z" fill="#743E37"/>
+<text x="536.4000000000001" y="311" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="19" font-weight="600" text-anchor="middle" fill="#2C3E50">112</text>
+<text x="646" y="332" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="21" font-weight="500" text-anchor="start" fill="#2C3E50">Match 3 implies match 2</text>
+<text x="371" y="400" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#1F6968">Count for the specified source at target zero</text>
+<line x1="23" y1="415" x2="976" y2="415" stroke="#D2E0E2" stroke-width="1.5"/>
+<text x="23" y="443" font-family="Atkinson Hyperlegible,DejaVu Sans,sans-serif" font-size="18" font-weight="500" text-anchor="start" fill="#1F3F60">All 16 joint keys occur in each table. Each omission produces 15 false inclusions among 324 comparisons.</text>
+</svg>

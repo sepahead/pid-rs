@@ -1,0 +1,34 @@
+{
+  "joint-law/FIRST.md": {
+    "displayed": "a75c259688ac1e4ada8b737d7f4275c0d7439c04a55b416894358bd8a84d5998",
+    "original": "b37d95e77392f9c92683c496469dc3f87ed3904b9e40655179849aea340d22b2"
+  },
+  "joint-law/NUMERICAL-FIRST.json": {
+    "displayed": "163fd8f5cd44ad2f8b3a619d744b55096207e06a0078c325f324d84fc650b839",
+    "original": "d277b53c141cba40b15ab6512a0a086d8ab8e82025c169edae27d74a6ff34555"
+  },
+  "joint-law/check.py": {
+    "displayed": "d196dd2c9850feeeba153be8dce06b5277a80df40f51c059c3535627ffd67ef8",
+    "original": "2f1b782146b0cf843de71b04c50873e5cce90c4f065d9bf752d3b5afac4a63fa"
+  },
+  "joint-law/ordinary.json": {
+    "displayed": "9731bea36ffbbb4b936f7cd9679fdfe51d5da175d23851a910f43376321a89ec",
+    "original": "9731bea36ffbbb4b936f7cd9679fdfe51d5da175d23851a910f43376321a89ec"
+  },
+  "random-records/FINITE-READING-CONTRACT.json": {
+    "displayed": "cb68e1b6953a7e992ba495628f95ebd74ee2f601654cb7e9e50d4d191ed8c488",
+    "original": "cb68e1b6953a7e992ba495628f95ebd74ee2f601654cb7e9e50d4d191ed8c488"
+  },
+  "random-records/FIRST.md": {
+    "displayed": "178e4c9d94ca4d8135d221283a215da5864f01a305b6dff69a9d74956a0ff5fa",
+    "original": "1ef97f8bf5e0e16d9b854712130905c9f3a77bfe0bb856e5a5b02291d69d9ecb"
+  },
+  "random-records/ordinary.json": {
+    "displayed": "0285c5c5df858c91e8451b91e5d9a4b17ff9f3ad3b0d9a4aa10546e530a27471",
+    "original": "0285c5c5df858c91e8451b91e5d9a4b17ff9f3ad3b0d9a4aa10546e530a27471"
+  },
+  "random-records/sample_designs.py": {
+    "displayed": "8c047c2370aa4b7b4458e045062196cbb160c2235431b3d1d80164809709d768",
+    "original": "1b235061e3176a6ced8752f8416623eece951205114f35d579151c4fc8c53a5e"
+  }
+}

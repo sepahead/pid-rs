@@ -1,0 +1,3 @@
+WrongFull.lean:5:0: error: Expression
+  sig 6 1 == sig 16 1
+did not evaluate to `true`

@@ -1,0 +1,106 @@
+prelude
+import WholeModel
+import Fixtures
+
+namespace D1Whole
+
+theorem literal_iff (p w r : Bytes) : takeLit p w = some r ↔ w = p ++ r := by
+@@PROOF literal@@
+
+theorem before_exact {α : Type} (p : Bytes) (f : Field α) (h : D1Array.Exact f) :
+    D1Array.Exact (before p f) := by
+@@PROOF beforeExact@@
+
+theorem after_exact {α : Type} (f : Field α) (p : Bytes) (h : D1Array.Exact f) :
+    D1Array.Exact (after f p) := by
+@@PROOF afterExact@@
+
+theorem seq_exact {α β : Type} (f : Field α) (g : Field β)
+    (hf : D1Array.Exact f) (hg : D1Array.Exact g) : D1Array.Exact (seq f g) := by
+@@PROOF seqExact@@
+
+theorem quote_complete (ds r : Bytes) (h : quoteFree ds) :
+    endQuote (ds ++ 34 :: r) = some (ds, r) := by
+@@PROOF quoteComplete@@
+
+theorem quote_sound (w ds r : Bytes) (h : endQuote w = some (ds, r)) :
+    quoteFree ds ∧ w = ds ++ 34 :: r := by
+@@PROOF quoteSound@@
+
+theorem quoted_exact : D1Array.Exact quoted := by
+@@PROOF quotedExact@@
+
+theorem decimal_char (n : Nat) (c : Char) (h : c ∈ Nat.toDigits 10 n) :
+    charOf (byteOf c) = c ∧ 48 ≤ (byteOf c).toNat ∧ (byteOf c).toNat ≤ 57 := by
+@@PROOF decimalChar@@
+
+theorem decimal_value (n : Nat) : number (digits n) = n := by
+@@PROOF decimalValue@@
+
+theorem decimal_quote_free (n : Nat) : quoteFree (digits n) := by
+@@PROOF decimalQuoteFree@@
+
+theorem count_length_bound (n : Nat) (h : n < 2^8192) : (digits n).length ≤ 4096 := by
+@@PROOF countLength@@
+
+theorem count_exact : D1Array.Exact positiveCount := by
+@@PROOF countExact@@
+
+theorem state_exact : D1Array.Exact state := by
+@@PROOF stateExact@@
+
+theorem row_exact : D1Array.Exact row := by
+@@PROOF rowExact@@
+
+theorem shape_exact : D1Array.Exact shape := by
+@@PROOF shapeExact@@
+
+theorem prefix_iff (w : Bytes) (rs : Table) (r : Bytes) :
+    readPrefix w = some (rs, r) ↔ admitted rs ∧ w = emit rs ++ r := by
+@@PROOF prefixIff@@
+
+theorem file_iff (w : Bytes) (rs : Table) :
+    readFile w = some rs ↔ admitted rs ∧ w = emit rs := by
+@@PROOF fileIff@@
+
+theorem prefix_unique (xs ys : Table) (s : Bytes) (hx : admitted xs) (hy : admitted ys)
+    (e : emit xs ++ s = emit ys) : xs = ys ∧ s = [] := by
+@@PROOF prefixUnique@@
+
+theorem prefix_size (w r : Bytes) (rs : Table) (h : readPrefix w = some (rs, r)) :
+    (emit rs).length ≤ 4194304 ∧ w.length = (emit rs).length + r.length := by
+@@PROOF prefixSize@@
+
+theorem state_min_size (s : State) (h : validState s) : 5 ≤ (state.emit s).length := by
+@@PROOF stateMin@@
+
+theorem row_min_size (q : Row) (h : validRow q) : 70 ≤ (row.emit q).length := by
+@@PROOF rowMin@@
+
+theorem file_min_size (rs : Table) (h : admitted rs) : 239 ≤ (emit rs).length := by
+@@PROOF fileMin@@
+
+theorem weight_of_member (rs : Table) (h : rs.Pairwise earlier)
+    (k : Key) (n : Nat) (hm : (n,k) ∈ rs) : weight rs k = n := by
+@@PROOF weightOfMember@@
+
+theorem member_of_weight (rs : Table) (k : Key) (hp : 0 < weight rs k) :
+    (weight rs k, k) ∈ rs := by
+@@PROOF memberOfWeight@@
+
+theorem map_graph (rs : Table) (h : admitted rs) (k : Key) (n : Nat) :
+    (n,k) ∈ rs ↔ 0 < n ∧ weight rs k = n := by
+@@PROOF mapGraph@@
+
+theorem sorted_map_ext (xs ys : Table) (hx : admitted xs) (hy : admitted ys)
+    (hw : ∀ k, weight xs k = weight ys k) : xs = ys := by
+@@PROOF mapExt@@
+
+theorem map_wire_iff (xs ys : Table) (hx : admitted xs) (hy : admitted ys) :
+    emit xs = emit ys ↔ ∀ k, weight xs k = weight ys k := by
+@@PROOF mapWire@@
+
+theorem two_tables_admitted : admitted Fixtures.unitRows ∧ admitted Fixtures.prefixRows := by
+@@PROOF realTables@@
+
+end D1Whole

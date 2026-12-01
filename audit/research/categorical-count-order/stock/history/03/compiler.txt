@@ -1,0 +1,72 @@
+OrderProof.lean:38:58: error: Expected type must not contain free variables
+  0 < D1Whole.weight (probeRows ⟨0, hv⟩) (center "0")
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+OrderProof.lean:38:58: error: Expected type must not contain free variables
+  0 < D1Whole.weight (probeRows ⟨1, hv⟩) (center "0")
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+OrderProof.lean:38:58: error: Expected type must not contain free variables
+  0 < D1Whole.weight (probeRows ⟨2, hv⟩) (center "0")
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+OrderProof.lean:41:16: error: Expected type must not contain free variables
+  probeRows ⟨0, hv⟩ ≠ []
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+OrderProof.lean:41:28: error: Expected type must not contain free variables
+  List.length (probeRows ⟨0, hv⟩) ≤ 1024
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+OrderProof.lean:46:6: error: Expected type must not contain free variables
+  List.Pairwise D1Whole.earlier (probeRows ⟨0, hv⟩)
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+OrderProof.lean:47:35: error: Expected type must not contain free variables
+  D1Whole.total (probeRows ⟨0, hv⟩) < 2 ^ 5
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+OrderProof.lean:48:6: error: Expected type must not contain free variables
+  List.length (D1Whole.shape.emit (probeRows ⟨0, hv⟩)) ≤ 4194304
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+OrderProof.lean:51:16: error: Expected type must not contain free variables
+  probeRows ⟨1, hv⟩ ≠ []
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+OrderProof.lean:51:28: error: Expected type must not contain free variables
+  List.length (probeRows ⟨1, hv⟩) ≤ 1024
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+OrderProof.lean:56:6: error: Expected type must not contain free variables
+  List.Pairwise D1Whole.earlier (probeRows ⟨1, hv⟩)
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+OrderProof.lean:57:35: error: Expected type must not contain free variables
+  D1Whole.total (probeRows ⟨1, hv⟩) < 2 ^ 5
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+OrderProof.lean:58:6: error: Expected type must not contain free variables
+  List.length (D1Whole.shape.emit (probeRows ⟨1, hv⟩)) ≤ 4194304
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+OrderProof.lean:61:16: error: Expected type must not contain free variables
+  probeRows ⟨2, hv⟩ ≠ []
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+OrderProof.lean:61:28: error: Expected type must not contain free variables
+  List.length (probeRows ⟨2, hv⟩) ≤ 1024
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+OrderProof.lean:66:6: error: Expected type must not contain free variables
+  List.Pairwise D1Whole.earlier (probeRows ⟨2, hv⟩)
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+OrderProof.lean:67:35: error: Expected type must not contain free variables
+  D1Whole.total (probeRows ⟨2, hv⟩) < 2 ^ 5
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+OrderProof.lean:68:6: error: Expected type must not contain free variables
+  List.length (D1Whole.shape.emit (probeRows ⟨2, hv⟩)) ≤ 4194304
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables

@@ -1,0 +1,1 @@
+PASS two stock proofs of exactly True, equal declared types, different closed bodies, altered full proof refused

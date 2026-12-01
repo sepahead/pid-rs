@@ -1,0 +1,44 @@
+[
+  {
+    "original": "25945de5c1c3fe3668720f98667e47bbfac6ece2393eaf2beed65470c8d17b1f",
+    "peak_bytes": 178667520,
+    "reason": null,
+    "status": 1,
+    "trial": "spec-initial-r01"
+  },
+  {
+    "original": "50f298204e2abed9676cb99cd237e23945c5b5647dc9de30f1112107f7902eb9",
+    "peak_bytes": 245760,
+    "reason": null,
+    "status": 0,
+    "trial": "spec-initial-r02"
+  },
+  {
+    "original": "95ca7f617920d5c14bbd3ff0c3c81b8fe40b9ed8c369a6aaa265fc4e70c23aea",
+    "peak_bytes": 1191198720,
+    "reason": "local memory, pressure or wall boundary reached",
+    "status": null,
+    "trial": "prebound-fixture-r01"
+  },
+  {
+    "original": "2ff4b6cf9f94e3395f14f384de8850beff21ff7f785f2532d29e2229e428abb6",
+    "peak_bytes": 245760,
+    "reason": null,
+    "status": 1,
+    "trial": "prebound-fixture-r02"
+  },
+  {
+    "original": "9addbda33b444ae7ee1bed6ab8d1551fa667a82655263a983cc39477636a33dc",
+    "peak_bytes": 424034304,
+    "reason": null,
+    "status": 1,
+    "trial": "prebound-fixture-r03"
+  },
+  {
+    "original": "d145a19b1a4f8d460489a842d1f40483b37758b58f7f5f9457ec44d7a9a77c5b",
+    "peak_bytes": 566149120,
+    "reason": null,
+    "status": 0,
+    "trial": "prebound-fixture-r04"
+  }
+]

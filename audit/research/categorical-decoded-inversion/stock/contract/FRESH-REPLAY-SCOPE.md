@@ -1,0 +1,5 @@
+# Complete fresh checks of the source examples and mathematical imports
+
+The second candidate-free field compiled all seven numerical assertions. The shared host guard stopped the original combined start of its fresh replay at 1,093,615,616 resident bytes. No candidate file had been scored. Its first complete stock module object, partial replay streams, original bound field and guard receipt remain available.
+
+The third field replays the numerical control module with precisely the definitions it references, then separately compiles and replays one empty module importing all three required mathematical proof modules together. The seven native positive expressions and three negative files are unchanged. The candidate theorem module, audit module, complete seven proof-term observations and transitive axiom policy retain their original whole-module checks. All four genuine fresh replay calls use the stock checker on the complete constants map of their own modules. These two source-only checks prevent an unrelated elaborator for a test directive from becoming a prerequisite of a proof. The 1 GiB host limit and all mathematical predicates are unchanged.

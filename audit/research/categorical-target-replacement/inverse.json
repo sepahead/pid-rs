@@ -1,0 +1,54 @@
+{
+  "0": {
+    "candidate_originals_checked": [
+      "0"
+    ],
+    "negative_cell_at": "1/2",
+    "observed_011_2": "0",
+    "product_011_2": "1/27",
+    "upper": "0"
+  },
+  "1": {
+    "candidate_originals_checked": [
+      "0",
+      "1/2"
+    ],
+    "negative_cell_at": null,
+    "observed_011_2": "1/27",
+    "product_011_2": "1/27",
+    "upper": "1"
+  },
+  "1/2": {
+    "candidate_originals_checked": [
+      "0",
+      "1/4",
+      "1/2"
+    ],
+    "negative_cell_at": "3/4",
+    "observed_011_2": "1/54",
+    "product_011_2": "1/27",
+    "upper": "1/2"
+  },
+  "3/4": {
+    "candidate_originals_checked": [
+      "0",
+      "3/8",
+      "3/4"
+    ],
+    "negative_cell_at": "7/8",
+    "observed_011_2": "1/36",
+    "product_011_2": "1/27",
+    "upper": "3/4"
+  },
+  "3/5": {
+    "candidate_originals_checked": [
+      "0",
+      "3/10",
+      "3/5"
+    ],
+    "negative_cell_at": "4/5",
+    "observed_011_2": "1/45",
+    "product_011_2": "1/27",
+    "upper": "3/5"
+  }
+}

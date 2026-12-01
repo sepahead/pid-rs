@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="234" viewBox="0 0 800 234" role="img" aria-labelledby="title desc">
+<title id="title">Two source labels merge when the query tests equality</title>
+<desc id="desc">Four equally weighted observations at a common query 000. In the complete source table, label 100 occurs only with target a and label 200 only with target b. Equality with each query coordinate puts those labels in one row. Every agreement row now has one a and one b.</desc>
+<rect width="800" height="234" fill="white"/>
+<g font-family="Helvetica, Arial, sans-serif" fill="#2C3E50">
+<text x="24" y="29" font-size="21" font-weight="bold" fill="#1F3F60">Recorded source values</text>
+<text x="435" y="29" font-size="21" font-weight="bold" fill="#1F3F60">Positions matching 000</text>
+<g font-size="17">
+<text x="26" y="62">Source tuple</text><text x="235" y="62" text-anchor="middle">Target a</text><text x="322" y="62" text-anchor="middle">Target b</text>
+<text x="438" y="62">Matching positions</text><text x="647" y="62" text-anchor="middle">Target a</text><text x="737" y="62" text-anchor="middle">Target b</text>
+</g>
+<path d="M24 73 H363 M435 73 H779" fill="none" stroke="#1F3F60" stroke-width="2"/>
+<rect x="24" y="113" width="339" height="75" rx="4" fill="#F7F3E9"/><rect x="435" y="126" width="344" height="49" rx="4" fill="#F7F3E9"/>
+<path d="M365 95 H423 M365 133 Q390 133 401 149 H423 M365 172 Q390 172 401 149" stroke="#1F6968" stroke-width="2.4" fill="none"/>
+<path d="M417 90 l7 5 -7 5 M417 144 l7 5 -7 5" stroke="#1F6968" stroke-width="2.4" fill="none"/>
+<g font-size="21">
+<text x="27" y="102">000</text><text x="27" y="140">100</text><text x="27" y="178">200</text>
+<g text-anchor="middle"><text x="235" y="102">1</text><text x="322" y="102">1</text>
+<text x="235" y="140">1</text><text x="322" y="140">0</text><text x="235" y="178">0</text><text x="322" y="178">1</text></g>
+<text x="438" y="102">1, 2 and 3</text><text x="438" y="157">2 and 3</text>
+<g text-anchor="middle"><text x="647" y="102">1</text><text x="737" y="102">1</text><text x="647" y="157">1</text><text x="737" y="157">1</text></g>
+</g>
+<text x="26" y="221" font-size="16" fill="#1F3F60">Given 100, the target is always a.</text>
+<text x="436" y="221" font-size="16" fill="#1F3F60">Each pattern gives a with probability ½.</text>
+</g></svg>

@@ -1,0 +1,106 @@
+prelude
+import EventModel
+import Init.Data.List.Lemmas
+import Init.Data.List.Find
+import Init.Data.Option.Lemmas
+import Init.Omega
+
+namespace CountedEvent
+open D1Whole (Key Row Table Bytes)
+
+theorem mask_reflects (m : Mask) (z x : Key) :
+    matchMask m z x = true ↔ requirement m z x := by
+@@PROOF maskReflects@@
+
+theorem union_reflects (ms : List Mask) (z x : Key) :
+    matchOne ms z x = true ↔ sourceEvent ms z x := by
+@@PROOF unionReflects@@
+
+theorem target_reflects (z x : Key) :
+    matchTarget z x = true ↔ label z = label x := by
+@@PROOF targetReflects@@
+
+theorem joint_reflects (ms : List Mask) (z x : Key) :
+    matchBoth ms z x = true ↔ sourceEvent ms z x ∧ label z = label x := by
+@@PROOF jointReflects@@
+
+theorem counted_set (rs : Table) (hit : Key → Bool) (p : Key → Prop)
+    (h : ∀ x, hit x = true ↔ p x) : massWhere hit rs = setMass p rs := by
+  classical
+@@PROOF countedSet@@
+
+theorem observed_exact (rs : Table) (ms : List Mask) (z : Key) :
+    observe rs ms z = mathematicalCounts rs ms z := by
+@@PROOF observedExact@@
+
+theorem mass_mono (rs : Table) (a b : Key → Bool)
+    (h : ∀ x, a x = true → b x = true) : massWhere a rs ≤ massWhere b rs := by
+@@PROOF massMono@@
+
+theorem mass_all (rs : Table) : massWhere (fun _ => true) rs = D1Whole.total rs := by
+@@PROOF massAll@@
+
+theorem mass_none (rs : Table) : massWhere (fun _ => false) rs = 0 := by
+@@PROOF massNone@@
+
+theorem mass_congr_on (rs : Table) (a b : Key → Bool)
+    (h : ∀ q ∈ rs, a q.2 = b q.2) : massWhere a rs = massWhere b rs := by
+@@PROOF massCongr@@
+
+theorem member_mass (rs : Table) (q : Row) (hit : Key → Bool)
+    (hm : q ∈ rs) (hh : hit q.2 = true) : q.1 ≤ massWhere hit rs := by
+@@PROOF memberMass@@
+
+theorem own_event (ms : List Mask) (hne : ms ≠ []) (z : Key) :
+    matchBoth ms z z = true := by
+@@PROOF ownEvent@@
+
+theorem source_bounds (rs : Table) (ms : List Mask) (z : Key) (hne : ms ≠ [])
+    (positive : 0 < D1Whole.weight rs z) :
+    D1Whole.weight rs z ≤ (observe rs ms z).v ∧
+    (observe rs ms z).v ≤ (observe rs ms z).u ∧
+    (observe rs ms z).u ≤ (observe rs ms z).n ∧
+    (observe rs ms z).v ≤ (observe rs ms z).t ∧
+    (observe rs ms z).t ≤ (observe rs ms z).n := by
+@@PROOF sourceBounds@@
+
+theorem target_absent (rs : Table) (ms : List Mask) (z : Key)
+    (h : ∀ q ∈ rs, label z ≠ label q.2) :
+    (observe rs ms z).t = 0 ∧ (observe rs ms z).v = 0 := by
+@@PROOF targetAbsent@@
+
+theorem target_constant (rs : Table) (ms : List Mask) (z : Key)
+    (h : ∀ q ∈ rs, label z = label q.2) :
+    (observe rs ms z).t = (observe rs ms z).n ∧
+    (observe rs ms z).v = (observe rs ms z).u := by
+@@PROOF targetConstant@@
+
+theorem repeat_once (rs : Table) (m : Mask) (ms : List Mask) (z : Key) :
+    observe rs (m :: m :: ms) z = observe rs (m :: ms) z := by
+@@PROOF repeatOnce@@
+
+theorem registry_facts : registry.length = 18 ∧ registry.Nodup ∧
+    ∀ ms ∈ registry, ms ≠ [] := by
+@@PROOF registryFacts@@
+
+theorem wire_iff (w : Bytes) (i : Nat) (z : Key) (rs : Table) (result : Counts) :
+    readCounts w i z = some (rs,result) ↔
+    D1Whole.admitted rs ∧ w = D1Whole.emit rs ∧
+    ∃ ms, registry[i]? = some ms ∧ result = mathematicalCounts rs ms z := by
+@@PROOF wireIff@@
+
+theorem decoded_bounds (w : Bytes) (i : Nat) (z : Key) (rs : Table) (result : Counts)
+    (ok : readCounts w i z = some (rs,result)) (positive : 0 < D1Whole.weight rs z) :
+    0 < D1Whole.weight rs z ∧ D1Whole.weight rs z ≤ result.v ∧ result.v ≤ result.u ∧
+    result.u ≤ result.n ∧ result.v ≤ result.t ∧ result.t ≤ result.n := by
+@@PROOF decodedBounds@@
+
+theorem rejected_bytes (w : Bytes) (i : Nat) (z : Key) (h : D1Whole.readFile w = none) :
+    readCounts w i z = none := by
+@@PROOF rejectedBytes@@
+
+theorem rejected_node (w : Bytes) (i : Nat) (z : Key) (h : 18 ≤ i) :
+    readCounts w i z = none := by
+@@PROOF rejectedNode@@
+
+end CountedEvent

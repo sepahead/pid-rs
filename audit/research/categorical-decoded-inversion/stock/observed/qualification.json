@@ -1,0 +1,64 @@
+{
+  "axioms": {},
+  "candidate": "qualification",
+  "commands": [
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "compile-JoinControl",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "fresh-JoinControl",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "compile-JoinImportQualification",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "exit": 0,
+      "label": "fresh-JoinImportQualification",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 130,
+      "exit": 1,
+      "label": "WrongSignedValue",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "0dec173701d15eb0bdb91a95bf4de91df50bae55672bcbb22ff27ca7f8289d95"
+    },
+    {
+      "bytes": 116,
+      "exit": 1,
+      "label": "WrongTrailing",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "de67a3efbfc5cc3a89f68b47c13ab4e4bc256703ec13ed35aed15d3210353084"
+    },
+    {
+      "bytes": 128,
+      "exit": 1,
+      "label": "WrongLowerDuplicate",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "eb1089407c8e163da448be52d52333709494ed887d78623d28f46cba8641ad0c"
+    }
+  ],
+  "field": "aa1e5566730518ccb8412b917f623d86b92dd84cb97ef5659d4ce02231b8760d",
+  "objects": {
+    "JoinControl.olean": "f624f42c3dccc2834068d8a81eed6faae7628a093d666280f1f8a9cdecf050d6",
+    "JoinImportQualification.olean": "4b072ca3e5fbd703be0f6ee38ef33b9cc4b8fb2e70ef62dbb0be58a17f5c0f9e"
+  },
+  "pass": true,
+  "proof_sha": null,
+  "reason": null,
+  "terms": {}
+}

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="425" viewBox="0 0 760 425" role="img" aria-labelledby="title desc">
+<title id="title">False source-rule inclusions after target replacement</title>
+<desc id="desc">The number of false inclusions is zero below three fifths, six from three fifths, twenty-four from three quarters, and sixty at one. Filled dots mark included endpoints. Open circles mark excluded endpoints.</desc>
+<rect width="760" height="425" fill="#FFF"/>
+<text x="22" y="34" font-family="Source Sans Pro, sans-serif" font-size="23" font-weight="700" text-anchor="start" fill="#1F3F60">How many false inclusions does the count test accept?</text>
+<text x="22" y="64" font-family="Source Sans Pro, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill="#2C3E50">All 129 genuine inclusions hold throughout. The plot counts errors among the other 195 pairs.</text>
+<line x1="90" y1="291" x2="655" y2="291" stroke="#D2E0E2" stroke-width="1" stroke-dasharray="none"/>
+<text x="70" y="296" font-family="Source Sans Pro, sans-serif" font-size="16" font-weight="600" text-anchor="end" fill="#2C3E50">0</text>
+<line x1="90" y1="272.1" x2="655" y2="272.1" stroke="#D2E0E2" stroke-width="1" stroke-dasharray="none"/>
+<text x="70" y="277.1" font-family="Source Sans Pro, sans-serif" font-size="16" font-weight="600" text-anchor="end" fill="#2C3E50">6</text>
+<line x1="90" y1="215.4" x2="655" y2="215.4" stroke="#D2E0E2" stroke-width="1" stroke-dasharray="none"/>
+<text x="70" y="220.4" font-family="Source Sans Pro, sans-serif" font-size="16" font-weight="600" text-anchor="end" fill="#2C3E50">24</text>
+<line x1="90" y1="102" x2="655" y2="102" stroke="#D2E0E2" stroke-width="1" stroke-dasharray="none"/>
+<text x="70" y="107" font-family="Source Sans Pro, sans-serif" font-size="16" font-weight="600" text-anchor="end" fill="#2C3E50">60</text>
+<line x1="90" y1="297" x2="90" y2="102" stroke="#D2E0E2" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="90" y="325" font-family="Source Sans Pro, sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#2C3E50">0</text>
+<line x1="429" y1="297" x2="429" y2="102" stroke="#D2E0E2" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="429" y="325" font-family="Source Sans Pro, sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#2C3E50">3/5</text>
+<line x1="513.75" y1="297" x2="513.75" y2="102" stroke="#D2E0E2" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="513.75" y="325" font-family="Source Sans Pro, sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#2C3E50">3/4</text>
+<line x1="655" y1="297" x2="655" y2="102" stroke="#D2E0E2" stroke-width="1" stroke-dasharray="3 4"/>
+<text x="655" y="325" font-family="Source Sans Pro, sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#2C3E50">1</text>
+<line x1="90" y1="291" x2="429" y2="291" stroke="#1F6968" stroke-width="3" stroke-dasharray="none"/>
+<line x1="429" y1="291" x2="429" y2="272.1" stroke="#916400" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="90" cy="291" r="5.5" fill="#1F3F60" stroke="#1F3F60" stroke-width="2.4"/>
+<circle cx="429" cy="291" r="5.5" fill="#FFF" stroke="#1F3F60" stroke-width="2.4"/>
+<line x1="429" y1="272.1" x2="513.75" y2="272.1" stroke="#1F6968" stroke-width="3" stroke-dasharray="none"/>
+<line x1="513.75" y1="272.1" x2="513.75" y2="215.4" stroke="#916400" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="429" cy="272.1" r="5.5" fill="#1F3F60" stroke="#1F3F60" stroke-width="2.4"/>
+<circle cx="513.75" cy="272.1" r="5.5" fill="#FFF" stroke="#1F3F60" stroke-width="2.4"/>
+<line x1="513.75" y1="215.4" x2="655" y2="215.4" stroke="#1F6968" stroke-width="3" stroke-dasharray="none"/>
+<line x1="655" y1="215.4" x2="655" y2="102" stroke="#916400" stroke-width="1.5" stroke-dasharray="4 4"/>
+<circle cx="513.75" cy="215.4" r="5.5" fill="#1F3F60" stroke="#1F3F60" stroke-width="2.4"/>
+<circle cx="655" cy="215.4" r="5.5" fill="#FFF" stroke="#1F3F60" stroke-width="2.4"/>
+<circle cx="655" cy="102" r="5.5" fill="#1F3F60" stroke="#1F3F60" stroke-width="2.4"/>
+<text x="371" y="357" font-family="Source Sans Pro, sans-serif" font-size="17" font-weight="600" text-anchor="middle" fill="#2C3E50">Probability of replacing each target by an independent draw</text>
+<circle cx="53" cy="391" r="5.5" fill="#1F3F60" stroke="#1F3F60" stroke-width="2.4"/>
+<text x="69" y="397" font-family="Source Sans Pro, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#2C3E50">value at the endpoint</text>
+<circle cx="306" cy="391" r="5.5" fill="#FFF" stroke="#1F3F60" stroke-width="2.4"/>
+<text x="322" y="397" font-family="Source Sans Pro, sans-serif" font-size="15" font-weight="400" text-anchor="start" fill="#2C3E50">value just below the endpoint</text>
+</svg>
