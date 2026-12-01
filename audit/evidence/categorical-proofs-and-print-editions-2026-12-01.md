@@ -20,4 +20,6 @@ The stable pairwise mutual-information report evaluates the Kraskov–Stögbauer
 
 The shared PDF readers now require the exact pypdf 6.21.4 wheel. The 26 recorded alerts affected version 6.16.1. Four historical producers keep their original, separately scoped reproduction inputs. [Version, wheel hash and advisory ranges](pdf-validation-dependency-2026-11-26.md)
 
+The secret scanner reported 212 matches in 13 restored input lists. All 91 distinct key and digest pairs were recomputed from the named public files or stock Lean files. The added exceptions match the exact path, key and digest. None matched any of 212 changed values. The scanner detected the same 210 changed values with the old and new policies. Both policies left the same two synthetic changes unreported. The Git history scan then reported zero findings.
+
 Cite Sepehr Mahmoudian, *Categorical proofs, recorded examples and print editions* (2026), with the exact repository revision or release. [Software citation](../../CITATION.cff)

@@ -376,8 +376,8 @@
       {
         "git_mode": "100644",
         "path": ".gitleaks.toml",
-        "sha256": "b660551d674bed02e00d705b8a58c171f961dcdfb11c03e9131a0fab40043a78",
-        "size_bytes": 7927
+        "sha256": "0f040368694a95e098400d36a878e2b86fe05f7a374704601cbead51b878f11e",
+        "size_bytes": 30130
       },
       {
         "git_mode": "100644",
@@ -3598,8 +3598,8 @@
       {
         "git_mode": "100644",
         "path": "audit/evidence/categorical-proofs-and-print-editions-2026-12-01.md",
-        "sha256": "df7f28d322dc29e24602433ea3432e53428285242b97d5c7c8f1e5a31cbfe947",
-        "size_bytes": 4150
+        "sha256": "37898af028b5f6ef5b62a454b668bc9bbc91814201fe49d4b806c4d1c35b9c68",
+        "size_bytes": 4612
       },
       {
         "git_mode": "100644",
@@ -19240,7 +19240,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/mathematical-results-guide-current/edition.json",
-        "sha256": "2ef2756d44513740d7c691e8abc425df82e166f38bfbc50cf238e9243f311cea",
+        "sha256": "38bd7aaa69bc643d12da612c3a4399b0a0a6bd7053c3b8bb0c70cac8a8c94538",
         "size_bytes": 298606
       },
       {
@@ -48206,7 +48206,7 @@
         "size_bytes": 8040
       }
     ],
-    "entries_sha256": "8a55f44fc6445b4efa96d9d4853e38a6a72b7c123797ed6f15d452393c484774",
+    "entries_sha256": "361d29f2a189f67945d7bd8f6c7cee82bdac473dc35086e4da3f8c1fc186671e",
     "entry_count": 8010
   },
   "subprojections": [
@@ -48219,7 +48219,7 @@
       ]
     },
     {
-      "entries_sha256": "6e93b81807c4be7b7fe61fc9d52c59023fdf4c11028cf34091366a466ce41500",
+      "entries_sha256": "3aa27b00a56e686dbcbebbce6f4cd79ab50a2257fe53f2335682812baf52fa6d",
       "entry_count": 2592,
       "name": "formal_sources_and_receipts",
       "selectors": [

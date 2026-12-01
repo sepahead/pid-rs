@@ -138,3 +138,187 @@ id = "generic-api-key"
     '''^audit/formal/latex/mathematical-results-guide-current/edition-2026-11-25-logarithm-library-and-numerical-checks[.]json$''',
     '''^audit/formal/latex/mathematical-results-guide-current/edition-2026-11-26-categorical-applications-and-measured-force-copy[.]json$''',
   ]
+
+# Verified hashes in restored publication, input and compiler records.
+# Each expression binds a complete JSON key and its exact public file digest.
+
+  [[rules.allowlists]]
+  description = "Verified file digests in 2026-11-25-five-categorical-positions-and-angular-orders/edition.json"
+  condition = "AND"
+  regexTarget = "line"
+  regexes = [
+    '''(?m)^[ \t]*"output/pdf/categorical\-state\-token\.pdf":[ \t]*"6a25b3c1a1f6e888f7fbb9c0511452ac83fa13f381ccdaa1c3d226d857aa0ed3",?[ \t]*$''',
+  ]
+  paths = [
+    '''^audit/archive/november\-guide\-editions/2026\-11\-25\-five\-categorical\-positions\-and\-angular\-orders/edition\.json$''',
+    '''^audit/archive/november\-guide\-editions/2026\-11\-25\-logarithm\-library\-and\-numerical\-checks/edition\.json$''',
+  ]
+
+  [[rules.allowlists]]
+  description = "Verified file digests in 2026-11-25-five-categorical-positions-and-angular-orders/edition.json"
+  condition = "AND"
+  regexTarget = "line"
+  regexes = [
+    '''(?m)^[ \t]*"audit/research/categorical\-state\-token/figures/quoted\-token\-boundaries\.pdf":[ \t]*"eedb96823fe028f906aa5707e21827e5e5b14ad41517a0ebd86a0966dede491f",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-state\-token/figures/quoted\-token\-boundaries\.svg":[ \t]*"fa72b044cc94e1deb6521a061f9cb4e57edeb45dde58280ff6829cfa3e3d89d0",?[ \t]*$''',
+  ]
+  paths = [
+    '''^audit/archive/november\-guide\-editions/2026\-11\-25\-five\-categorical\-positions\-and\-angular\-orders/edition\.json$''',
+    '''^audit/archive/november\-guide\-editions/2026\-11\-25\-logarithm\-library\-and\-numerical\-checks/edition\.json$''',
+    '''^audit/archive/november\-guide\-editions/2026\-11\-26\-categorical\-count\-order/edition\.json$''',
+    '''^audit/archive/november\-guide\-editions/2026\-11\-26\-categorical\-target\-replacement\-and\-product\-designs/edition\.json$''',
+    '''^audit/archive/november\-guide\-editions/2026\-11\-26\-complete\-categorical\-count\-input/edition\.json$''',
+    '''^audit/archive/november\-guide\-editions/2026\-11\-26\-decoded\-categorical\-events/edition\.json$''',
+    '''^audit/archive/november\-guide\-editions/2026\-11\-26\-decoded\-products\-and\-dendritic\-stimulus\-resolution/edition\.json$''',
+    '''^audit/archive/november\-guide\-editions/2026\-11\-26\-reader\-terminology\-and\-application\-comparisons/edition\.json$''',
+  ]
+
+  [[rules.allowlists]]
+  description = "Verified file digests in 2026-11-26-categorical-count-order/edition.json"
+  condition = "AND"
+  regexTarget = "line"
+  regexes = [
+    '''(?m)^[ \t]*"output/pdf/categorical\-state\-token\.pdf":[ \t]*"9e2f4e44ae09f17ce795c8894c192dd2fcebb8063fe0e6babac6d156357b093c",?[ \t]*$''',
+  ]
+  paths = [
+    '''^audit/archive/november\-guide\-editions/2026\-11\-26\-categorical\-count\-order/edition\.json$''',
+    '''^audit/archive/november\-guide\-editions/2026\-11\-26\-categorical\-target\-replacement\-and\-product\-designs/edition\.json$''',
+    '''^audit/archive/november\-guide\-editions/2026\-11\-26\-complete\-categorical\-count\-input/edition\.json$''',
+    '''^audit/archive/november\-guide\-editions/2026\-11\-26\-decoded\-categorical\-events/edition\.json$''',
+    '''^audit/archive/november\-guide\-editions/2026\-11\-26\-decoded\-products\-and\-dendritic\-stimulus\-resolution/edition\.json$''',
+    '''^audit/archive/november\-guide\-editions/2026\-11\-26\-reader\-terminology\-and\-application\-comparisons/edition\.json$''',
+    '''^audit/formal/latex/mathematical\-results\-guide\-current/edition\.json$''',
+  ]
+
+  [[rules.allowlists]]
+  description = "Verified file digests in 2026-11-26-categorical-target-replacement-and-product-designs/edition.json"
+  condition = "AND"
+  regexTarget = "line"
+  regexes = [
+    '''(?m)^[ \t]*"audit/research/categorical\-target\-replacement/independent\-readings/relabeled\-keys\.json":[ \t]*"31ba4252bac54b050abd5f2ec845e9256059b4c7b2e1e193f6218fcf2bb38508",?[ \t]*$''',
+  ]
+  paths = [
+    '''^audit/archive/november\-guide\-editions/2026\-11\-26\-categorical\-target\-replacement\-and\-product\-designs/edition\.json$''',
+    '''^audit/archive/november\-guide\-editions/2026\-11\-26\-decoded\-products\-and\-dendritic\-stimulus\-resolution/edition\.json$''',
+    '''^audit/archive/november\-guide\-editions/2026\-11\-26\-reader\-terminology\-and\-application\-comparisons/edition\.json$''',
+    '''^audit/formal/latex/mathematical\-results\-guide\-current/edition\.json$''',
+  ]
+
+  [[rules.allowlists]]
+  description = "Verified file digests in 2026-11-26-decoded-products-and-dendritic-stimulus-resolution/edition.json"
+  condition = "AND"
+  regexTarget = "line"
+  regexes = [
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/optimized/accepted\-tokens\-123\.status":[ \t]*"5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/optimized/accepted\-tokens\-123\.stderr":[ \t]*"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/optimized/accepted\-tokens\-123\.stdout":[ \t]*"d868184d1d6eec3cd3f2149c4733dbef0c8e77a81aa84c65b52992e2e5bc2993",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/optimized/accepted\-tokens\-132\.status":[ \t]*"5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/optimized/accepted\-tokens\-132\.stderr":[ \t]*"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/optimized/accepted\-tokens\-132\.stdout":[ \t]*"4c092b18bb0c06d9738d09014930a735d62fbe76cf37bea11e644dea7ed45678",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/optimized/accepted\-tokens\-213\.status":[ \t]*"5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/optimized/accepted\-tokens\-213\.stderr":[ \t]*"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/optimized/accepted\-tokens\-213\.stdout":[ \t]*"b923779ad768ccbd55324a72d9680429a778366d6d6afdd801c076ec29367121",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/optimized/accepted\-tokens\-231\.status":[ \t]*"5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/optimized/accepted\-tokens\-231\.stderr":[ \t]*"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/optimized/accepted\-tokens\-231\.stdout":[ \t]*"1cdddcc98ddd902d7ef26f1ba605a2645877b08b07a8102a12d4f94f646b9064",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/optimized/accepted\-tokens\-312\.status":[ \t]*"5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/optimized/accepted\-tokens\-312\.stderr":[ \t]*"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/optimized/accepted\-tokens\-312\.stdout":[ \t]*"d9fd72aaf71bdd71dacf7716f0f4ad10c293e6739b92950450d979ea3d639712",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/optimized/accepted\-tokens\-321\.status":[ \t]*"5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/optimized/accepted\-tokens\-321\.stderr":[ \t]*"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/optimized/accepted\-tokens\-321\.stdout":[ \t]*"d4120b2833d709cd2cb695e98a8cabb352e7cc94cd81e785eec72b121f18907a",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/optimized/rejected\-empty\-token\-state\.status":[ \t]*"d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/optimized/rejected\-empty\-token\-state\.stderr":[ \t]*"bf1d2276c19d4964d69524677045b90a28ab63ebf02d8f528c2b8aa87c2f0af0",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/optimized/rejected\-empty\-token\-state\.stdout":[ \t]*"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/optimized/rejected\-repeated\-key\.status":[ \t]*"d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/optimized/rejected\-repeated\-key\.stderr":[ \t]*"bf1d2276c19d4964d69524677045b90a28ab63ebf02d8f528c2b8aa87c2f0af0",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/optimized/rejected\-repeated\-key\.stdout":[ \t]*"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/ordinary/accepted\-tokens\-123\.status":[ \t]*"5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/ordinary/accepted\-tokens\-123\.stderr":[ \t]*"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/ordinary/accepted\-tokens\-123\.stdout":[ \t]*"d868184d1d6eec3cd3f2149c4733dbef0c8e77a81aa84c65b52992e2e5bc2993",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/ordinary/accepted\-tokens\-132\.status":[ \t]*"5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/ordinary/accepted\-tokens\-132\.stderr":[ \t]*"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/ordinary/accepted\-tokens\-132\.stdout":[ \t]*"4c092b18bb0c06d9738d09014930a735d62fbe76cf37bea11e644dea7ed45678",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/ordinary/accepted\-tokens\-213\.status":[ \t]*"5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/ordinary/accepted\-tokens\-213\.stderr":[ \t]*"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/ordinary/accepted\-tokens\-213\.stdout":[ \t]*"b923779ad768ccbd55324a72d9680429a778366d6d6afdd801c076ec29367121",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/ordinary/accepted\-tokens\-231\.status":[ \t]*"5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/ordinary/accepted\-tokens\-231\.stderr":[ \t]*"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/ordinary/accepted\-tokens\-231\.stdout":[ \t]*"1cdddcc98ddd902d7ef26f1ba605a2645877b08b07a8102a12d4f94f646b9064",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/ordinary/accepted\-tokens\-312\.status":[ \t]*"5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/ordinary/accepted\-tokens\-312\.stderr":[ \t]*"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/ordinary/accepted\-tokens\-312\.stdout":[ \t]*"d9fd72aaf71bdd71dacf7716f0f4ad10c293e6739b92950450d979ea3d639712",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/ordinary/accepted\-tokens\-321\.status":[ \t]*"5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/ordinary/accepted\-tokens\-321\.stderr":[ \t]*"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/ordinary/accepted\-tokens\-321\.stdout":[ \t]*"d4120b2833d709cd2cb695e98a8cabb352e7cc94cd81e785eec72b121f18907a",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/ordinary/rejected\-empty\-token\-state\.status":[ \t]*"d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/ordinary/rejected\-empty\-token\-state\.stderr":[ \t]*"bf1d2276c19d4964d69524677045b90a28ab63ebf02d8f528c2b8aa87c2f0af0",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/ordinary/rejected\-empty\-token\-state\.stdout":[ \t]*"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/ordinary/rejected\-repeated\-key\.status":[ \t]*"d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/ordinary/rejected\-repeated\-key\.stderr":[ \t]*"bf1d2276c19d4964d69524677045b90a28ab63ebf02d8f528c2b8aa87c2f0af0",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/attempt/ordinary/rejected\-repeated\-key\.stdout":[ \t]*"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/field/invalid/empty\-token\-state\.json":[ \t]*"726333bd879cd1f19ff0607bc69e207c1eddcb78d3aa4878dd34198da4981afe",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/field/invalid/repeated\-key\.json":[ \t]*"afbf1554f94db1d968ead1c570544837121fbf70891618594cd8868c4701f005",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/field/words/token\-target\-renamed\.json":[ \t]*"893031d17f12f319808702b14dfbc22864049b0ecdd20fa3f7c3bc328a47713d",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/field/words/tokens\-123\.json":[ \t]*"017d4780271462dfb2bef3d777bdc0a6ec6587d744191400a10476e36989e77b",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/field/words/tokens\-132\.json":[ \t]*"59c3c69a62e70de42ecabe90a3253d2edf90568c8bb314fdf792fc2f57b87335",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/field/words/tokens\-213\.json":[ \t]*"d53750618d561ddeb07335d6f35766ec12ae8b46a8b058b34a84e92c1d686c5d",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/field/words/tokens\-231\.json":[ \t]*"8124a546da4b7441f4ecdc6e9d1c03a5930732d592c5d2057e3821f26b0d9bc8",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/field/words/tokens\-312\.json":[ \t]*"c6dec2b7f598c4db58fe1e22d6610f539ab374158f6fa7b23b53c48d25110f6a",?[ \t]*$''',
+    '''(?m)^[ \t]*"audit/research/categorical\-decoded\-product\-checks/original/field/words/tokens\-321\.json":[ \t]*"4d7aa5c1e6a2e403d14fc26da5c2cfd23f96545c8bfd884e4244fce67333fca5",?[ \t]*$''',
+  ]
+  paths = [
+    '''^audit/archive/november\-guide\-editions/2026\-11\-26\-decoded\-products\-and\-dendritic\-stimulus\-resolution/edition\.json$''',
+    '''^audit/formal/latex/mathematical\-results\-guide\-current/edition\.json$''',
+  ]
+
+  [[rules.allowlists]]
+  description = "Verified file digests in contract/RUNTIME.json"
+  condition = "AND"
+  regexTarget = "line"
+  regexes = [
+    '''(?m)^[ \t]*"lib/lean/Init/Data/Iterators/Consumers/Access\.ir":[ \t]*"a73def84cbf7f8fc48756b56fe7e700b745d97de1dabf10ee524536706429c2c",?[ \t]*$''',
+    '''(?m)^[ \t]*"lib/lean/Init/Data/Iterators/Consumers/Access\.ir\.sig":[ \t]*"6f7d41934d3259eddef5263adf5496f111363329bdfd6bafd67d51a38274cfd4",?[ \t]*$''',
+    '''(?m)^[ \t]*"lib/lean/Init/Data/Iterators/Consumers/Access\.olean":[ \t]*"c4a4c4ac9fa9d2c5f36aa18b2441fa933061e0b590c82296d4eefb5536f074fb",?[ \t]*$''',
+    '''(?m)^[ \t]*"lib/lean/Init/Data/Iterators/Consumers/Access\.olean\.private":[ \t]*"54558149f20c1e5e2482b84c7538a80663d7a9ada93a3bc9e111fdd94828b7a9",?[ \t]*$''',
+    '''(?m)^[ \t]*"lib/lean/Init/Data/Iterators/Consumers/Access\.olean\.server":[ \t]*"a552fb9620e0d80d18f27d10fb51b935dfb0e9c9098a2c53a0e29f1cc01a098b",?[ \t]*$''',
+    '''(?m)^[ \t]*"lib/lean/Init/Data/Iterators/Consumers/Monadic/Access\.ir":[ \t]*"4a189060009ba1bf13140a2a8e1f2142c7ac50de805898f4d9e34d13831e339b",?[ \t]*$''',
+    '''(?m)^[ \t]*"lib/lean/Init/Data/Iterators/Consumers/Monadic/Access\.ir\.sig":[ \t]*"8de9b4eb82f307e75d1d1b5505be793e8bf3c9604b038a5294fa1d6767b84c11",?[ \t]*$''',
+    '''(?m)^[ \t]*"lib/lean/Init/Data/Iterators/Consumers/Monadic/Access\.olean":[ \t]*"8bc56ea17906af016335dd8303aa6a5cbccdc44a431b046e2375785081954ecd",?[ \t]*$''',
+    '''(?m)^[ \t]*"lib/lean/Init/Data/Iterators/Consumers/Monadic/Access\.olean\.private":[ \t]*"0c00494a4afa5af683879db5ef96e9e3918d880dff9cd6990b435c8d129fa88c",?[ \t]*$''',
+    '''(?m)^[ \t]*"lib/lean/Init/Data/Iterators/Consumers/Monadic/Access\.olean\.server":[ \t]*"82dfbd945f50b745e1f66c708319da89e4db1aaea209a82fa40151f6d58eae7d",?[ \t]*$''',
+    '''(?m)^[ \t]*"lib/lean/Init/Data/Iterators/Lemmas/Consumers/Access\.ir":[ \t]*"76cc79fa3b8763779dbc1b48ede72c31faf997b114394a7c1c46ad24d59756c2",?[ \t]*$''',
+    '''(?m)^[ \t]*"lib/lean/Init/Data/Iterators/Lemmas/Consumers/Access\.ir\.sig":[ \t]*"609846ee64b7a8f15c35d294139765690231d13b226ca7c7210470d15f56298b",?[ \t]*$''',
+    '''(?m)^[ \t]*"lib/lean/Init/Data/Iterators/Lemmas/Consumers/Access\.olean":[ \t]*"bf4ab2c742c0fd12acacd74588a627223db97fd4e5c4223256c4b4c1a28cfad9",?[ \t]*$''',
+    '''(?m)^[ \t]*"lib/lean/Init/Data/Iterators/Lemmas/Consumers/Access\.olean\.private":[ \t]*"3d1df9007a4e44e050223ae5fbe9699caf7bd2718b6d1ad4f1eab15448042c32",?[ \t]*$''',
+    '''(?m)^[ \t]*"lib/lean/Init/Data/Iterators/Lemmas/Consumers/Access\.olean\.server":[ \t]*"d8932e2f9af6ce04306ddd71b5198f42807eeadda223ba73a61fde8329aa957a",?[ \t]*$''',
+    '''(?m)^[ \t]*"lib/lean/Init/System/CancelToken\.ir":[ \t]*"5ea14403ce9929eb4bddf4ce11212c228e8c01419ef93789289d408aea8204d4",?[ \t]*$''',
+    '''(?m)^[ \t]*"lib/lean/Init/System/CancelToken\.ir\.sig":[ \t]*"16b05fe2055e7b930b23d9617b839a16d29c8afe0b42e3ddb05e656ee764ffa7",?[ \t]*$''',
+    '''(?m)^[ \t]*"lib/lean/Init/System/CancelToken\.olean":[ \t]*"bf4cc685ad4ff3347c70d4b122e5934c41c1b7acb425f45065fbb38b94978f0f",?[ \t]*$''',
+    '''(?m)^[ \t]*"lib/lean/Init/System/CancelToken\.olean\.private":[ \t]*"3475998509a656228cb8b1b532e41e7e5771725977c453e63bbb3f9473c5b52a",?[ \t]*$''',
+    '''(?m)^[ \t]*"lib/lean/Init/System/CancelToken\.olean\.server":[ \t]*"c2bb8301e521d4675b2d21966973711134fd2fb4e91516068f9eb40a080bceca",?[ \t]*$''',
+  ]
+  paths = [
+    '''^audit/research/categorical\-counted\-events/stock/contract/RUNTIME\.json$''',
+    '''^audit/research/categorical\-state\-arrays/stock/contract/RUNTIME\.json$''',
+    '''^audit/research/categorical\-whole\-count\-input/stock/contract/RUNTIME\.json$''',
+  ]
+
+  [[rules.allowlists]]
+  description = "Verified file digests in field/FROZEN.json"
+  condition = "AND"
+  regexTarget = "line"
+  regexes = [
+    '''(?m)^[ \t]*"invalid/empty\-token\-state\.json":[ \t]*"726333bd879cd1f19ff0607bc69e207c1eddcb78d3aa4878dd34198da4981afe",?[ \t]*$''',
+    '''(?m)^[ \t]*"invalid/repeated\-key\.json":[ \t]*"afbf1554f94db1d968ead1c570544837121fbf70891618594cd8868c4701f005",?[ \t]*$''',
+    '''(?m)^[ \t]*"words/token\-target\-renamed\.json":[ \t]*"893031d17f12f319808702b14dfbc22864049b0ecdd20fa3f7c3bc328a47713d",?[ \t]*$''',
+    '''(?m)^[ \t]*"words/tokens\-123\.json":[ \t]*"017d4780271462dfb2bef3d777bdc0a6ec6587d744191400a10476e36989e77b",?[ \t]*$''',
+    '''(?m)^[ \t]*"words/tokens\-132\.json":[ \t]*"59c3c69a62e70de42ecabe90a3253d2edf90568c8bb314fdf792fc2f57b87335",?[ \t]*$''',
+    '''(?m)^[ \t]*"words/tokens\-213\.json":[ \t]*"d53750618d561ddeb07335d6f35766ec12ae8b46a8b058b34a84e92c1d686c5d",?[ \t]*$''',
+    '''(?m)^[ \t]*"words/tokens\-231\.json":[ \t]*"8124a546da4b7441f4ecdc6e9d1c03a5930732d592c5d2057e3821f26b0d9bc8",?[ \t]*$''',
+    '''(?m)^[ \t]*"words/tokens\-312\.json":[ \t]*"c6dec2b7f598c4db58fe1e22d6610f539ab374158f6fa7b23b53c48d25110f6a",?[ \t]*$''',
+    '''(?m)^[ \t]*"words/tokens\-321\.json":[ \t]*"4d7aa5c1e6a2e403d14fc26da5c2cfd23f96545c8bfd884e4244fce67333fca5",?[ \t]*$''',
+  ]
+  paths = [
+    '''^audit/research/categorical\-decoded\-product\-checks/original/field/FROZEN\.json$''',
+  ]
