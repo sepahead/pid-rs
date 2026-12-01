@@ -1,0 +1,21 @@
+{
+  "darwin_bins": {
+    "lean": "1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554",
+    "leanchecker": "cfde41cb11dde58c84e9c60c551fd104bb2fc1104ad44dca932a923120272a35"
+  },
+  "id": "sxpid3-decoded-real-means-r01",
+  "origins_sha256": "52e2c92954af364b75aa188efa24648ed38594f02bbf15711ebdbdb1cebe3012",
+  "protected": {
+    "CheckInputs.lean": "8f4848e8684c5ca3804b96f12cbfc85665e966ea9932f5761caf491c1461ef88",
+    "CoordinateAudit.lean": "0b3c3cfb623fd4ab65fd6874a99dd9967c13d596432b68b092663dcbdf58d8cd",
+    "CoordinateModel.lean": "a3968f8c146bce76c7bc7d09919d351844203a8178baa8a0961fdefbff7210b4",
+    "CoordinateProof.template": "dec619c3493cafd7e0c14cfb9fa1d23259d384341dec7e464c4b3657f451c99a",
+    "CoordinateRecords.lean": "6f2b59566b75b4c84c19871614fa44a2ece2db8db914ddb9322c1e520fcb4d8b",
+    "FixedSourceControls.lean": "8d6ba972a14de676105fa9b41fd04438552a970877c1d4e804581b3cff9cf77d",
+    "REVIEW.md": "4d6e2a9546e5ad3c2090fcb7ab11bd708412614f7727951550dddf2036446795",
+    "ReversedSign.lean": "8478836809f564d1de655d772eb5402d4a7d06b880f2da0e936dbcf55556a3b0",
+    "TASK.md": "ba2e6befa97f05e0db21ad3693efaa97af3012cf7c07cf679a1dc8557c45ddf3",
+    "verify.py": "47e9bccfe1d262ab9ecdd5f61b635ad43a420ff18d80fe5b140534d3796b64c2"
+  },
+  "revision": 1
+}

@@ -1,0 +1,49 @@
+{
+  "commands": {
+    "compile-CoordinateAudit": {
+      "code": 0,
+      "seconds": 1.1933229580026818,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "1c8266002b8d567651ea16e619fd6349d898a20e03735ea8fea57184a04aad3d"
+    },
+    "compile-CoordinateModel": {
+      "code": 0,
+      "seconds": 1.1831455000065034,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile-CoordinateProof": {
+      "code": 0,
+      "seconds": 1.3816284580098,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile-FixedSourceControls": {
+      "code": 0,
+      "seconds": 0.3239663330023177,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fresh-CoordinateModel": {
+      "code": 0,
+      "seconds": 111.34979220799869,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fresh-CoordinateProof": {
+      "code": 0,
+      "seconds": 112.72119399999792,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fresh-FixedSourceControls": {
+      "code": 0,
+      "seconds": 31.459844709010213,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "detail": "named type observations",
+  "status": "incomplete",
+  "terms": {}
+}

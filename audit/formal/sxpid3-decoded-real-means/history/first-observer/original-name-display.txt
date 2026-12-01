@@ -1,0 +1,30 @@
+sample_positive : ∀ (w : D1Whole.Bytes) (rs : D1Whole.Table), D1Whole.readFile w = some rs → 0 < D1Whole.total rs
+point_positive : ∀ (w : D1Whole.Bytes) (rs : D1Whole.Table),
+  D1Whole.readFile w = some rs → ∀ r ∈ rs, ∀ (c : A1.Part) (i : Node), 0 < pointRatio rs r c i
+mean_from_counts : ∀ (w : D1Whole.Bytes) (rs : D1Whole.Table),
+  D1Whole.readFile w = some rs → ∀ (l : Layer) (c : A1.Part) (i : Node), logValue rs l c i = countMean rs l c i
+exact_sign : ∀ (w : D1Whole.Bytes) (rs : D1Whole.Table),
+  D1Whole.readFile w = some rs →
+    ∀ (l : Layer) (c : A1.Part) (i : Node),
+      (logValue rs l c i < 0 ↔ (make rs l c i).2.2.2 < 1) ∧
+        (logValue rs l c i = 0 ↔ (make rs l c i).2.2.2 = 1) ∧ (0 < logValue rs l c i ↔ 1 < (make rs l c i).2.2.2)
+signed_atom : ∀ (w : D1Whole.Bytes) (rs : D1Whole.Table),
+  D1Whole.readFile w = some rs →
+    ∀ (i : Node),
+      logValue rs Layer.atom A1.Part.net i =
+        logValue rs Layer.atom A1.Part.informative i - logValue rs Layer.atom A1.Part.misinformative i
+returned_mean : ∀ (w : D1Whole.Bytes) (rs : D1Whole.Table),
+  D1Whole.readFile w = some rs →
+    ∀ (j : Fin 108),
+      ∃ xs,
+        read108 w = some xs ∧
+          xs.length = 108 ∧
+            xs[↑j]? = some (coord rs ↑j) ∧
+              Real.log ↑(coord rs ↑j).2.2.2 / ↑(D1Whole.total rs) =
+                countMean rs (locate ↑j).1 (locate ↑j).2.1 (locate ↑j).2.2
+'A2.RealValues.sample_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2.RealValues.point_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2.RealValues.mean_from_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2.RealValues.exact_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2.RealValues.signed_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A2.RealValues.returned_mean' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,47 @@
+name: Three-source categorical empirical means
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, verify/sxpid3-decoded-means-20261201]
+    paths:
+      - .github/workflows/sxpid3-decoded-real-means.yml
+      - audit/formal/sxpid3-decoded-real-means/**
+      - audit/formal/decoded-real-log-import/**
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Rebuild the original inputs and check the six real-valued statements
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/three-source-real"
+          mkdir -p "$root/evidence"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD 'HEAD^{tree}' > "$root/evidence/event.txt"
+          python3 -I -S -B audit/formal/sxpid3-decoded-real-means/hosted.py --root "$root"
+      - name: Retain the native streams from all completed steps
+        if: ${{ always() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: three-source-real-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/three-source-real/evidence
+            ${{ runner.temp }}/three-source-real/real-ordinary/*.json
+            ${{ runner.temp }}/three-source-real/real-ordinary/*.stdout
+            ${{ runner.temp }}/three-source-real/real-ordinary/*.stderr
+            ${{ runner.temp }}/three-source-real/real-optimized/*.json
+            ${{ runner.temp }}/three-source-real/real-optimized/*.stdout
+            ${{ runner.temp }}/three-source-real/real-optimized/*.stderr
+          if-no-files-found: error
+          retention-days: 30

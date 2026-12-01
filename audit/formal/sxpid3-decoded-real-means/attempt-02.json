@@ -1,0 +1,9 @@
+{
+  "attempt": "02",
+  "when_utc": "2026-12-01T08:23:02.012817+00:00",
+  "purpose": "verify the identical six proofs with full namespace display in the observer",
+  "previous_candidate_sha256": "8cc3c3a0dc1d3e7a75f183d41824087ad25d512ad29a8b5838fa458329bc84f6",
+  "candidate_sha256": "8cc3c3a0dc1d3e7a75f183d41824087ad25d512ad29a8b5838fa458329bc84f6",
+  "packet_sha256": "4803012e8872ad434298c501daf4be0acaa2ae96672de0d513df4d7b667c0243",
+  "feedback": "Lean compiled six checked proofs and the independent types. Its short display names failed the original full-name comparison. Only the printer setting changed."
+}

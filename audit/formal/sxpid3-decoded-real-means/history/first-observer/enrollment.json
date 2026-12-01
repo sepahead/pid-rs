@@ -1,0 +1,9 @@
+{
+  "attempt": "01",
+  "when_utc": "2026-12-01T08:13:07.631325+00:00",
+  "purpose": "initial proof for six statements from accepted count files",
+  "choice": "all six under the frozen predicate",
+  "packet_sha256": "7467c40c4035f595460594b4633f7af6be7b7a32ebaab70fec6568abbb059afc",
+  "previous_body": "none",
+  "exposure": "same author knows positive and negative controls"
+}

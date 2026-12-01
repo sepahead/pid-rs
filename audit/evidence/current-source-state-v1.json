@@ -309,6 +309,12 @@
       },
       {
         "git_mode": "100644",
+        "path": ".github/workflows/sxpid3-decoded-real-means.yml",
+        "sha256": "9d943cf1ff41c395abec261284456af71544e85f19b7b38b777a6e2e1dff6a2e",
+        "size_bytes": 1856
+      },
+      {
+        "git_mode": "100644",
         "path": ".github/workflows/sxpid3-informative-invariance.yml",
         "sha256": "f6b13f3d0e9d0c28b2d5bc234035f23570e8c9359558e9daa2b46664bbf07be1",
         "size_bytes": 6354
@@ -31575,6 +31581,120 @@
       },
       {
         "git_mode": "100644",
+        "path": "audit/formal/sxpid3-decoded-real-means/CheckInputs.lean",
+        "sha256": "8f4848e8684c5ca3804b96f12cbfc85665e966ea9932f5761caf491c1461ef88",
+        "size_bytes": 153
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/sxpid3-decoded-real-means/CoordinateAudit.lean",
+        "sha256": "05a0316c661640503f3aa86cc2a5e30664d9f9645305b353630ab89f43c293dc",
+        "size_bytes": 2183
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/sxpid3-decoded-real-means/CoordinateModel.lean",
+        "sha256": "a3968f8c146bce76c7bc7d09919d351844203a8178baa8a0961fdefbff7210b4",
+        "size_bytes": 1076
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/sxpid3-decoded-real-means/CoordinateProof.lean",
+        "sha256": "8cc3c3a0dc1d3e7a75f183d41824087ad25d512ad29a8b5838fa458329bc84f6",
+        "size_bytes": 7507
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/sxpid3-decoded-real-means/CoordinateProof.template",
+        "sha256": "dec619c3493cafd7e0c14cfb9fa1d23259d384341dec7e464c4b3657f451c99a",
+        "size_bytes": 1750
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/sxpid3-decoded-real-means/CoordinateRecords.lean",
+        "sha256": "6f2b59566b75b4c84c19871614fa44a2ece2db8db914ddb9322c1e520fcb4d8b",
+        "size_bytes": 2870
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/sxpid3-decoded-real-means/FROZEN.json",
+        "sha256": "4803012e8872ad434298c501daf4be0acaa2ae96672de0d513df4d7b667c0243",
+        "size_bytes": 1288
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/sxpid3-decoded-real-means/FixedSourceControls.lean",
+        "sha256": "8d6ba972a14de676105fa9b41fd04438552a970877c1d4e804581b3cff9cf77d",
+        "size_bytes": 957
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/sxpid3-decoded-real-means/REVIEW.md",
+        "sha256": "4d6e2a9546e5ad3c2090fcb7ab11bd708412614f7727951550dddf2036446795",
+        "size_bytes": 4077
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/sxpid3-decoded-real-means/ReversedSign.lean",
+        "sha256": "8478836809f564d1de655d772eb5402d4a7d06b880f2da0e936dbcf55556a3b0",
+        "size_bytes": 300
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/sxpid3-decoded-real-means/TASK.md",
+        "sha256": "ba2e6befa97f05e0db21ad3693efaa97af3012cf7c07cf679a1dc8557c45ddf3",
+        "size_bytes": 3219
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/sxpid3-decoded-real-means/attempt-02.json",
+        "sha256": "d4750b2faf8286336e2ce32dbb198c08718a7a701054ca5d0d49d34e24c9d8aa",
+        "size_bytes": 617
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/sxpid3-decoded-real-means/history/first-observer/CoordinateAudit.lean",
+        "sha256": "0b3c3cfb623fd4ab65fd6874a99dd9967c13d596432b68b092663dcbdf58d8cd",
+        "size_bytes": 2154
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/sxpid3-decoded-real-means/history/first-observer/FROZEN.json",
+        "sha256": "7467c40c4035f595460594b4633f7af6be7b7a32ebaab70fec6568abbb059afc",
+        "size_bytes": 1288
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/sxpid3-decoded-real-means/history/first-observer/enrollment.json",
+        "sha256": "434a1af5dce405801d884b249f250380e37fa6ec85e8564ef49af78a0376b4f7",
+        "size_bytes": 377
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/sxpid3-decoded-real-means/history/first-observer/original-name-display.txt",
+        "sha256": "1c8266002b8d567651ea16e619fd6349d898a20e03735ea8fea57184a04aad3d",
+        "size_bytes": 1987
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/sxpid3-decoded-real-means/history/first-observer/original-result.json",
+        "sha256": "db8b64e286922448a5107051e4a4c83b32ec96aa8adf9f1fa0dedb7f33c0c78d",
+        "size_bytes": 1929
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/sxpid3-decoded-real-means/hosted.py",
+        "sha256": "636cf86754dcee293fb4a4240291e9591eeafb348aaa798921de83ed2872dd73",
+        "size_bytes": 2770
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/sxpid3-decoded-real-means/verify.py",
+        "sha256": "47e9bccfe1d262ab9ecdd5f61b635ad43a420ff18d80fe5b140534d3796b64c2",
+        "size_bytes": 7531
+      },
+      {
+        "git_mode": "100644",
         "path": "audit/formal/three-source-original-premises/README.md",
         "sha256": "3eab2222da676009c31b8985a81063f8175014c5b13574adc903d447070ffdd0",
         "size_bytes": 12316
@@ -42578,8 +42698,8 @@
         "size_bytes": 8040
       }
     ],
-    "entries_sha256": "8d60acabafdeac3f10100d02df316c552d7c85d25adfe8b504d7f2b4e7716f19",
-    "entry_count": 7072
+    "entries_sha256": "48c04ce92a500e0495f05ce79c4587c333d5d4fd33f8fab2cdc0f03f8e6dc6db",
+    "entry_count": 7092
   },
   "subprojections": [
     {
@@ -42591,8 +42711,8 @@
       ]
     },
     {
-      "entries_sha256": "8703bc964b7fb94ffef8e0476657cc372f1752bb3b43f2296f3e335fa7b5d51c",
-      "entry_count": 2534,
+      "entries_sha256": "7e9ab040a79fbf3ec755f94c0fd4eb142d7b8788a8e99b684ce68ec6e1fc0323",
+      "entry_count": 2553,
       "name": "formal_sources_and_receipts",
       "selectors": [
         "audit/formal/"
