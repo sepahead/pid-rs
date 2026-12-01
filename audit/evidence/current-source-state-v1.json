@@ -412,8 +412,8 @@
       {
         "git_mode": "100644",
         "path": "CHANGELOG.md",
-        "sha256": "039e41f0b58241d0590a8cfb6e5bc17dd2cd353ae8147ee8c0f26be16b06efa4",
-        "size_bytes": 364198
+        "sha256": "c6d4ba78a81b6afd8958361e9118e21efd390f11ef2c8448dacb30880ed88ba4",
+        "size_bytes": 364467
       },
       {
         "git_mode": "100644",
@@ -19252,7 +19252,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/mathematical-results-guide-current/edition.json",
-        "sha256": "7977abd26eaaecd46bc8f6cdad4243adda0ff5ae385abe8892308ae93715dc78",
+        "sha256": "6394a2d9aa03a5cbea5346c44c1c4d4e235ccc97d8caad12e08d5581b1360a44",
         "size_bytes": 304833
       },
       {
@@ -47404,7 +47404,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-lean-toolchain-freeze.py",
-        "sha256": "5e847e14d3ffec43f99cfed7376a4fd9bcce7de1c7068df3ba4a10aa359ca875",
+        "sha256": "c0c16b385195daacd3437afec080c13cae2dbb022c9f7390442884704c9c8aad",
         "size_bytes": 140337
       },
       {
@@ -47776,7 +47776,7 @@
       {
         "git_mode": "100755",
         "path": "scripts/check-pid-discovery-verification-blueprint-pdf.sh",
-        "sha256": "4c068ad259347dd7d78212cc6891bfd43b9168aa569d512816e118e5d7be0f02",
+        "sha256": "98a19ef08b9fed194bbf56ee8b1981535c33ad8838afb610cc486c1c8266d920",
         "size_bytes": 46489
       },
       {
@@ -48410,7 +48410,7 @@
         "size_bytes": 8040
       }
     ],
-    "entries_sha256": "81ece2132909efb8cac43bb09add5bd835807450b54da32376793c45bb4394e9",
+    "entries_sha256": "cf5bdf2143618dc3c418a9428366675329de9cfe1876eab5b8f7fd37e98ff828",
     "entry_count": 8044
   },
   "subprojections": [
@@ -48423,7 +48423,7 @@
       ]
     },
     {
-      "entries_sha256": "2c30eae15546cd52d596c370ae2fbc044df9acbcfdfee91cd7fb037c7f4c86fc",
+      "entries_sha256": "6856e0ff81bd8909276fd7d642ad438dd130ac40bf80e086626dc36fb050f519",
       "entry_count": 2594,
       "name": "formal_sources_and_receipts",
       "selectors": [
@@ -48439,7 +48439,7 @@
       ]
     },
     {
-      "entries_sha256": "7ea16be13e28f239cc48f54a72024607f32642ecf643f0892493b5d9f5fd4d19",
+      "entries_sha256": "584954de1eaa1ede843f0013bf7952dcece99244a3e0850dd8f763877f695451",
       "entry_count": 3,
       "name": "release_documents",
       "selectors": [
