@@ -193,7 +193,7 @@ COMMON_RADIUS_BRIDGE_SENTINELS = (
 # checked surface. It supplements the limits above; it never replaces them.
 EXPECTED_CENSUS = {
     "direct_paragraphs": 192,
-    "direct_sentences": 629,
+    "direct_sentences": 632,
     "list_items": 129,
     "list_sentences": 182,
     "headings": 31,

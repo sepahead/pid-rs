@@ -1,0 +1,436 @@
+{
+  "diagnostics": [
+    {
+      "anchors": [
+        {
+          "line": 296,
+          "text": "\\begin{document}"
+        }
+      ],
+      "message": "Package microtype Warning: Unable to apply patch `footnote' on input line 296."
+    },
+    {
+      "anchors": [],
+      "message": "Package footnotehyper Warning: \n(footnotehyper)    Failed to analyse \\@makefntext into something usable.\n(footnotehyper)    Using as fall-back the article class code.\n(footnotehyper)    You may try to email the author this problematic meaning:\n(footnotehyper)    \\protected\\long macro:#1->\\noindent \\socket_use:nn {tagsuppo\nrt/fntext/mark}{\\socket_use:n {fntext/mark}}\\socket_use:nn {tagsupport/fntext/t\next}{\\socket_use:nn {fntext/text}{#1}}\n(footnotehyper)    together with the document preamble (in particular if\n(footnotehyper)    footnote numbers do not show at bottom of page)."
+    },
+    {
+      "anchors": [
+        {
+          "line": 297,
+          "text": "\\maketitle"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text-unit/user'.\n(tagpdf)                Relation is not allowed (struct 3, /text --> struct 4)\n(tagpdf)                on line 297"
+    },
+    {
+      "anchors": [
+        {
+          "line": 297,
+          "text": "\\maketitle"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text/user'.\n(tagpdf)                Relation is not allowed (struct 4, /text-unit -->\n(tagpdf)                struct 5) on line 297"
+    },
+    {
+      "anchors": [
+        {
+          "line": 297,
+          "text": "\\maketitle"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text-unit/user'.\n(tagpdf)                Relation is not allowed (struct 9, /text --> struct\n(tagpdf)                10) on line 297"
+    },
+    {
+      "anchors": [
+        {
+          "line": 297,
+          "text": "\\maketitle"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text/user'.\n(tagpdf)                Relation is not allowed (struct 10, /text-unit -->\n(tagpdf)                struct 11) on line 297"
+    },
+    {
+      "anchors": [
+        {
+          "line": 297,
+          "text": "\\maketitle"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text-unit/user'.\n(tagpdf)                Relation is not allowed (struct 9, /text --> struct\n(tagpdf)                12) on line 297"
+    },
+    {
+      "anchors": [
+        {
+          "line": 297,
+          "text": "\\maketitle"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text/user'.\n(tagpdf)                Relation is not allowed (struct 12, /text-unit -->\n(tagpdf)                struct 13) on line 297"
+    },
+    {
+      "anchors": [
+        {
+          "line": 297,
+          "text": "\\maketitle"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text-unit/user'.\n(tagpdf)                Relation is not allowed (struct 15, /text --> struct\n(tagpdf)                16) on line 297"
+    },
+    {
+      "anchors": [
+        {
+          "line": 297,
+          "text": "\\maketitle"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text/user'.\n(tagpdf)                Relation is not allowed (struct 16, /text-unit -->\n(tagpdf)                struct 17) on line 297"
+    },
+    {
+      "anchors": [
+        {
+          "line": 297,
+          "text": "\\maketitle"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text-unit/user'.\n(tagpdf)                Relation is not allowed (struct 19, /text --> struct\n(tagpdf)                20) on line 297"
+    },
+    {
+      "anchors": [
+        {
+          "line": 297,
+          "text": "\\maketitle"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text/user'.\n(tagpdf)                Relation is not allowed (struct 20, /text-unit -->\n(tagpdf)                struct 21) on line 297"
+    },
+    {
+      "anchors": [
+        {
+          "line": 373,
+          "text": "Label"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text-unit/user'.\n(tagpdf)                Relation is not allowed (struct 141, /text --> struct\n(tagpdf)                142) on line 373"
+    },
+    {
+      "anchors": [
+        {
+          "line": 373,
+          "text": "Label"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text/user'.\n(tagpdf)                Relation is not allowed (struct 142, /text-unit -->\n(tagpdf)                struct 143) on line 373"
+    },
+    {
+      "anchors": [
+        {
+          "line": 375,
+          "text": "Meaning"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text-unit/user'.\n(tagpdf)                Relation is not allowed (struct 145, /text --> struct\n(tagpdf)                146) on line 375"
+    },
+    {
+      "anchors": [
+        {
+          "line": 375,
+          "text": "Meaning"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text/user'.\n(tagpdf)                Relation is not allowed (struct 146, /text-unit -->\n(tagpdf)                struct 147) on line 375"
+    },
+    {
+      "anchors": [
+        {
+          "line": 377,
+          "text": "Boundary"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text-unit/user'.\n(tagpdf)                Relation is not allowed (struct 149, /text --> struct\n(tagpdf)                150) on line 377"
+    },
+    {
+      "anchors": [
+        {
+          "line": 377,
+          "text": "Boundary"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text/user'.\n(tagpdf)                Relation is not allowed (struct 150, /text-unit -->\n(tagpdf)                struct 151) on line 377"
+    },
+    {
+      "anchors": [
+        {
+          "line": 419,
+          "text": "Lane"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text-unit/user'.\n(tagpdf)                Relation is not allowed (struct 195, /text --> struct\n(tagpdf)                196) on line 419"
+    },
+    {
+      "anchors": [
+        {
+          "line": 419,
+          "text": "Lane"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text/user'.\n(tagpdf)                Relation is not allowed (struct 196, /text-unit -->\n(tagpdf)                struct 197) on line 419"
+    },
+    {
+      "anchors": [
+        {
+          "line": 421,
+          "text": "Object in this repository"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text-unit/user'.\n(tagpdf)                Relation is not allowed (struct 199, /text --> struct\n(tagpdf)                200) on line 421"
+    },
+    {
+      "anchors": [
+        {
+          "line": 421,
+          "text": "Object in this repository"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text/user'.\n(tagpdf)                Relation is not allowed (struct 200, /text-unit -->\n(tagpdf)                struct 201) on line 421"
+    },
+    {
+      "anchors": [
+        {
+          "line": 423,
+          "text": "Do not conflate it with"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text-unit/user'.\n(tagpdf)                Relation is not allowed (struct 203, /text --> struct\n(tagpdf)                204) on line 423"
+    },
+    {
+      "anchors": [
+        {
+          "line": 423,
+          "text": "Do not conflate it with"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text/user'.\n(tagpdf)                Relation is not allowed (struct 204, /text-unit -->\n(tagpdf)                struct 205) on line 423"
+    },
+    {
+      "anchors": [
+        {
+          "line": 453,
+          "text": "\\Needspace{150mm}\\begin{figure}[H]\\centering\\includegraphics[width=0.96\\linewidth,height=150mm,keepaspectratio]{audit/formal/latex/figures/mathematical-results-guide/semantic-firewall.pdf}\\caption{Semantic firewall for the five non-interchangeable method lanes.}\\label{fig:semantic-firewall}\\end{figure}"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text-unit/user'.\n(tagpdf)                Relation is not allowed (struct 244, /text --> struct\n(tagpdf)                245) on line 453"
+    },
+    {
+      "anchors": [
+        {
+          "line": 453,
+          "text": "\\Needspace{150mm}\\begin{figure}[H]\\centering\\includegraphics[width=0.96\\linewidth,height=150mm,keepaspectratio]{audit/formal/latex/figures/mathematical-results-guide/semantic-firewall.pdf}\\caption{Semantic firewall for the five non-interchangeable method lanes.}\\label{fig:semantic-firewall}\\end{figure}"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text/user'.\n(tagpdf)                Relation is not allowed (struct 245, /text-unit -->\n(tagpdf)                struct 246) on line 453"
+    },
+    {
+      "anchors": [
+        {
+          "line": 511,
+          "text": "Family"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text-unit/user'.\n(tagpdf)                Relation is not allowed (struct 268, /text --> struct\n(tagpdf)                269) on line 511"
+    },
+    {
+      "anchors": [
+        {
+          "line": 511,
+          "text": "Family"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text/user'.\n(tagpdf)                Relation is not allowed (struct 269, /text-unit -->\n(tagpdf)                struct 270) on line 511"
+    },
+    {
+      "anchors": [
+        {
+          "line": 513,
+          "text": "Status and evidence"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text-unit/user'.\n(tagpdf)                Relation is not allowed (struct 272, /text --> struct\n(tagpdf)                273) on line 513"
+    },
+    {
+      "anchors": [
+        {
+          "line": 513,
+          "text": "Status and evidence"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text/user'.\n(tagpdf)                Relation is not allowed (struct 273, /text-unit -->\n(tagpdf)                struct 274) on line 513"
+    },
+    {
+      "anchors": [
+        {
+          "line": 515,
+          "text": "Detailed source"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text-unit/user'.\n(tagpdf)                Relation is not allowed (struct 276, /text --> struct\n(tagpdf)                277) on line 515"
+    },
+    {
+      "anchors": [
+        {
+          "line": 515,
+          "text": "Detailed source"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text/user'.\n(tagpdf)                Relation is not allowed (struct 277, /text-unit -->\n(tagpdf)                struct 278) on line 515"
+    },
+    {
+      "anchors": [
+        {
+          "line": 582,
+          "text": "\\clearpage\\begin{landscape}\\thispagestyle{fancy}\\begin{figure}[H]\\centering\\includegraphics[width=0.97\\linewidth,height=0.82\\textheight,keepaspectratio]{audit/formal/latex/figures/mathematical-results-guide/result-evidence-map-readable.pdf}\\caption{Evidence and publication status map for the nine foundational families. Companion packages are indexed separately.}\\label{fig:result-evidence-map}\\end{figure}\\end{landscape}\\clearpage"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text-unit/user'.\n(tagpdf)                Relation is not allowed (struct 353, /text --> struct\n(tagpdf)                354) on line 582"
+    },
+    {
+      "anchors": [
+        {
+          "line": 582,
+          "text": "\\clearpage\\begin{landscape}\\thispagestyle{fancy}\\begin{figure}[H]\\centering\\includegraphics[width=0.97\\linewidth,height=0.82\\textheight,keepaspectratio]{audit/formal/latex/figures/mathematical-results-guide/result-evidence-map-readable.pdf}\\caption{Evidence and publication status map for the nine foundational families. Companion packages are indexed separately.}\\label{fig:result-evidence-map}\\end{figure}\\end{landscape}\\clearpage"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text/user'.\n(tagpdf)                Relation is not allowed (struct 354, /text-unit -->\n(tagpdf)                struct 355) on line 582"
+    },
+    {
+      "anchors": [
+        {
+          "line": 601,
+          "text": "Package"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text-unit/user'.\n(tagpdf)                Relation is not allowed (struct 361, /text --> struct\n(tagpdf)                362) on line 601"
+    },
+    {
+      "anchors": [
+        {
+          "line": 601,
+          "text": "Package"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text/user'.\n(tagpdf)                Relation is not allowed (struct 362, /text-unit -->\n(tagpdf)                struct 363) on line 601"
+    },
+    {
+      "anchors": [
+        {
+          "line": 603,
+          "text": "Useful result and current evidence"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text-unit/user'.\n(tagpdf)                Relation is not allowed (struct 365, /text --> struct\n(tagpdf)                366) on line 603"
+    },
+    {
+      "anchors": [
+        {
+          "line": 603,
+          "text": "Useful result and current evidence"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text/user'.\n(tagpdf)                Relation is not allowed (struct 366, /text-unit -->\n(tagpdf)                struct 367) on line 603"
+    },
+    {
+      "anchors": [
+        {
+          "line": 605,
+          "text": "Standalone source and PDF"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text-unit/user'.\n(tagpdf)                Relation is not allowed (struct 369, /text --> struct\n(tagpdf)                370) on line 605"
+    },
+    {
+      "anchors": [
+        {
+          "line": 605,
+          "text": "Standalone source and PDF"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text/user'.\n(tagpdf)                Relation is not allowed (struct 370, /text-unit -->\n(tagpdf)                struct 371) on line 605"
+    },
+    {
+      "anchors": [
+        {
+          "line": 1509,
+          "text": "Data/question"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text-unit/user'.\n(tagpdf)                Relation is not allowed (struct 836, /text --> struct\n(tagpdf)                837) on line 1509"
+    },
+    {
+      "anchors": [
+        {
+          "line": 1509,
+          "text": "Data/question"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text/user'.\n(tagpdf)                Relation is not allowed (struct 837, /text-unit -->\n(tagpdf)                struct 838) on line 1509"
+    },
+    {
+      "anchors": [
+        {
+          "line": 1511,
+          "text": "First route"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text-unit/user'.\n(tagpdf)                Relation is not allowed (struct 840, /text --> struct\n(tagpdf)                841) on line 1511"
+    },
+    {
+      "anchors": [
+        {
+          "line": 1511,
+          "text": "First route"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text/user'.\n(tagpdf)                Relation is not allowed (struct 841, /text-unit -->\n(tagpdf)                struct 842) on line 1511"
+    },
+    {
+      "anchors": [
+        {
+          "line": 1513,
+          "text": "Still required"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text-unit/user'.\n(tagpdf)                Relation is not allowed (struct 844, /text --> struct\n(tagpdf)                845) on line 1513"
+    },
+    {
+      "anchors": [
+        {
+          "line": 1513,
+          "text": "Still required"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text/user'.\n(tagpdf)                Relation is not allowed (struct 845, /text-unit -->\n(tagpdf)                struct 846) on line 1513"
+    },
+    {
+      "anchors": [
+        {
+          "line": 1758,
+          "text": "\\Needspace{155mm}\\begin{figure}[H]\\centering\\includegraphics[width=\\linewidth,height=155mm,keepaspectratio]{audit/formal/latex/figures/mathematical-results-guide/common-radius-small-ball-bridge.pdf}\\caption{The two sources use separate coordinates of the same measured space \\(M\\). Each event \\(E_{i,r}\\) is the preimage under \\(S_i\\) of a radius-\\(r\\) ball with volume \\(v_r\\). The displayed overlap conditions give leading terms with a common factor \\(w_rv_r\\). Inclusion--exclusion and cancellation give the conditional population limit. A nonzero first-order source overlap changes the union denominator. The result is a conditional population lemma, not a finite-sample estimator theorem.}\\label{fig:common-radius-small-ball-bridge}\\end{figure}"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text-unit/user'.\n(tagpdf)                Relation is not allowed (struct 968, /text --> struct\n(tagpdf)                969) on line 1758"
+    },
+    {
+      "anchors": [
+        {
+          "line": 1758,
+          "text": "\\Needspace{155mm}\\begin{figure}[H]\\centering\\includegraphics[width=\\linewidth,height=155mm,keepaspectratio]{audit/formal/latex/figures/mathematical-results-guide/common-radius-small-ball-bridge.pdf}\\caption{The two sources use separate coordinates of the same measured space \\(M\\). Each event \\(E_{i,r}\\) is the preimage under \\(S_i\\) of a radius-\\(r\\) ball with volume \\(v_r\\). The displayed overlap conditions give leading terms with a common factor \\(w_rv_r\\). Inclusion--exclusion and cancellation give the conditional population limit. A nonzero first-order source overlap changes the union denominator. The result is a conditional population lemma, not a finite-sample estimator theorem.}\\label{fig:common-radius-small-ball-bridge}\\end{figure}"
+        }
+      ],
+      "message": "Package tagpdf Warning: Parent-Child 'P/' --> 'text/user'.\n(tagpdf)                Relation is not allowed (struct 969, /text-unit -->\n(tagpdf)                struct 970) on line 1758"
+    }
+  ],
+  "pdf_ua_claim": false,
+  "profile": "canonical-pandoc-3.10.2-texlive-2024-guide-support-v7",
+  "schema": "guide-scoped-diagnostics-v1",
+  "scope": "content-visual-structure-profile-only",
+  "tex_sha256": "3c54a7a31a33e90c16af038477b6095731147ba40e9407a941afd288095e8183"
+}

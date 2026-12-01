@@ -24,8 +24,7 @@ proposed and unsupported. Neither status changes the other.
 ## 1. Reading conventions and semantic firewall
 
 “New in pid-rs” describes repository implementation, rederivation, theorem composition, counterexamples or assurance work and makes no claim of scientific priority.
-A finite probability distribution assigns probabilities to a finite set of joint outcomes.
-In a count table, divide each outcome’s count by the total number of observations.
+A data row records the source values and target for one observation. A count-table row groups observations with one combination of values, and its count divided by the total gives its empirical probability. All probabilities are nonnegative and sum to one.
 This guide measures information in **nats** using natural logarithms.
 Convert bits in the paper by Makkeh, Gutknecht and Wibral (MGW) to nats by multiplying by $\ln 2$, preserving signs and equalities.
 
@@ -40,7 +39,7 @@ Convert bits in the paper by Makkeh, Gutknecht and Wibral (MGW) to nats by multi
 | **[E]** | Executable observation/test | Not a proof of its specification or runtime |
 | **[O]** | Open obligation or prohibited transfer | Does not negate a narrower accepted result |
 
-A **functional** takes a probability law as its input. An **estimator** infers a functional from
+A **functional** takes a probability distribution as its input. An **estimator** infers a functional from
 samples. A PID **cumulative** belongs to a lattice node. Möbius inversion produces an **atom** from
 the cumulatives.
 
@@ -67,8 +66,7 @@ for either of these ideas:
 ### Lattice positions versus audit coordinates
 
 Categorical shared exclusions has 4, 18 and 166 rules for two, three and four sources, each with a cumulative value and an atom.
-At an observed outcome, the informative component is the surprise of a source match, the negative natural logarithm of its probability.
-Subtract the misinformative component, the surprise of that match given the observed target, from the informative component to obtain the signed, or net, value.
+A rule lists groups of sources. A match occurs when all sources in at least one group agree with the reference observation. At an outcome of positive probability, the informative part is the negative natural logarithm of the match probability. For the misinformative part, take the negative natural logarithm of the match probability given the target value. Subtract it from the informative part to obtain the signed cumulative value.
 
 $$
 24=4\times2\times3,
@@ -106,9 +104,9 @@ publication checks and open replay obligations remain separate.
 
 | Package | Useful result and current evidence | Standalone source and PDF |
 |---|---|---|
-| Prefix mean | Actual finite-row expectation approaches the specified MGW atom. Three locally accepted Lean targets **[R]**. Hosted proof replay open **[O]** | [Mean exposition](audit/formal/lean-prefix-mgw-mean/EXPOSITION.current.md) · [PDF](output/pdf/prefix-mgw-mean.pdf) |
+| Prefix mean | The mean of a statistic of finitely many observations approaches the specified MGW atom. Three locally accepted Lean targets **[R]**. Hosted proof replay open **[O]** | [Mean exposition](audit/formal/lean-prefix-mgw-mean/EXPOSITION.current.md) · [PDF](output/pdf/prefix-mgw-mean.pdf) |
 | Prefix bias | Explicit finite-horizon error bounds under population premises. Five locally accepted Lean targets **[R]**. Coverage remains open **[O]** | [Bias paper](audit/formal/lean-prefix-mgw-bias/EXPOSITION.md) · [PDF](output/pdf/prefix-mgw-bias.pdf) |
-| Prefix gradient | Full-row score identity, derivative error and second moments. Eleven locally accepted Lean targets **[R]**. Useful training remains unproved **[O]** | [Gradient paper](audit/research/finite-prefix-mgw-gradient/EXPOSITION.md) · [PDF](output/pdf/finite-prefix-mgw-gradient.pdf) |
+| Prefix gradient | Score contributions from all observations, derivative error and second moments. Eleven locally accepted Lean targets **[R]**. Useful training remains unproved **[O]** | [Gradient paper](audit/research/finite-prefix-mgw-gradient/EXPOSITION.md) · [PDF](output/pdf/finite-prefix-mgw-gradient.pdf) |
 | Support-change cusp | Zero cell tangents can coexist with opposing MI derivatives. Handwritten negative example **[R,X]**. Formalization open **[O]** | [Cusp argument](audit/research/support-change-mi-cusp/EXPOSITION.md) · [PDF](output/pdf/support-change-mi-cusp.pdf) |
 | Target-copy synergy | Exact identity, same-source-law invariance and entropy bounds. Eleven locally accepted Lean targets **[R]**. Complete replay acceptance open **[O]** | [Target-copy note](audit/evidence/finite-target-copy-mgw-synergy.md) · [PDF](output/pdf/finite-target-copy-mgw-synergy.pdf) |
 | Fixed-world comparison | Equal synergy can accompany different added Shannon information. Twenty-one locally checked Lean targets **[R,X]**. Public replay remains open **[O]** | [Fixed-world note](audit/evidence/mgw-fixed-world-added-information-2026-09-09.md) · [PDF](output/pdf/mgw-fixed-world-added-information.pdf) |
@@ -117,9 +115,7 @@ publication checks and open replay obligations remain separate.
 
 ### 3.1 Foundational semantic audit
 
-**Scope and formula.** The formula uses a supported finite key $z=(s,t)$ and an antichain
-$\alpha$. The symbol $p$ denotes the finite probability law. The symbol $A_\alpha(s)$ denotes the
-MGW disjunction of matching source events. The cumulative components are:
+**Scope and formula.** Let $p$ be the joint distribution of the sources and target and choose an outcome $z=(s,t)$ with $p(s,t)>0$. Here $s$ gives the source values and $t$ the target value. An antichain $\alpha$ lists nonempty groups of sources, with none containing another. Its match event $A_\alpha(s)$ contains $s$, so the match, the target value and their intersection all have positive probability. The local cumulative values are
 
 $$
 c_\alpha^+=-\log p(A_\alpha),\qquad
@@ -254,8 +250,7 @@ $g_J(0)=g_J(1)=0$. The other definitions are
 $W_\alpha=\sum_\beta|M_{\alpha\beta}|g_{J_\beta}$ and
 $s_\alpha=\sum_\beta M_{\alpha\beta}$.
 
-Here, $M_{\alpha\beta}$ is a coefficient of the fixed Möbius inverse. The branch count is
-$J_\beta=|\beta|$. The quantity $s_\alpha$ is a row sum of that inverse. The atom bounds are:
+In the inverse matrix, row $\alpha$ gives one coefficient $M_{\alpha\beta}$ per rule $\beta$. Their sum is $s_\alpha$. The branch count $J_\beta=|\beta|$ is the number of groups in rule $\beta$. The atom bounds are
 
 $$
 |\Delta\Pi_\alpha^+|\le E_\vee+W_\alpha,\quad
@@ -468,9 +463,7 @@ v3`](claims/SX-CERTIFIED-AVERAGED-PID2-001/decision-v3.md).
   same logarithm base.
 - When transformed coordinates are compared: one literally fixed finite transform on both sides.
 
-“Source marginal” means the joint law $P_S$ of $(S_1,S_2,S_3)$. The term does not mean three
-separate marginals. The set $E_\alpha(s)$ is the supplied source-only shared-exclusions event for
-key $s$ and node $\alpha$. For supported source keys, the informative cumulative is:
+The source marginal $P_S$ gives probabilities to complete triples $s=(s_1,s_2,s_3)$. For rule $\alpha$, the supplied event $E_\alpha(s)$ contains the comparison triples $s'$ that match $s$. The informative cumulative averages the negative log match probability over triples with $P_S(s)>0$.
 
 $$
 I_\alpha^+(P)=\sum_{s:P_S(s)>0}P_S(s)\left[-\log\sum_{s'\in E_\alpha(s)}P_S(s')\right]=G_\alpha(P_S).
@@ -481,7 +474,7 @@ linear transform to equal cumulatives gives equal transformed coordinates. Equal
 marginals need **not** preserve misinformative/net components. Exact counterexamples also show that
 equal separate one-source marginals do not determine the informative vector.
 
-On one common finite source--target alphabet, marginalization contracts total variation:
+Let $P$ and $Q$ be two joint distributions on one finite source--target alphabet. Marginalization contracts total variation.
 
 $$
 d_{\mathrm{TV}}(P_S,Q_S)\le d_{\mathrm{TV}}(P_{S,T},Q_{S,T}).
@@ -1155,10 +1148,7 @@ policy. It does not certify every sentence in a publication or close a hosted re
 
 ### 7.1 A row experiment whose mean approaches an MGW atom
 
-Fix finite alphabets, a nonempty finite source set and a normalized joint law $p$. Fix a node
-$\alpha$ in the complete redundancy lattice. Let $\theta_\alpha$ be its population signed MGW
-atom. For an integer horizon $h\ge0$, draw $h+1$ IID complete source-and-target rows.
-The first is the fresh anchor. Coordinates within each row may depend arbitrarily.
+Fix a nonempty finite set of sources and a target, all with finite alphabets and joint distribution $p$. Let $\theta_\alpha$ be the signed population MGW atom for rule $\alpha$ in the complete redundancy lattice. For integer $h\ge0$, draw $h+1$ independent observations from $p$, each containing every source and the target. Compare each later observation, in order, with the first (the anchor). Variables within an observation may depend on each other.
 
 The specified statistic $B_h(\alpha)$ sums signed arrival increments. A positive increment
 checks the joined source-mismatch pattern and divides by raw arrival rank. A join test is false
@@ -1220,9 +1210,7 @@ and [theorem map](audit/formal/lean-prefix-mgw-bias/THEOREM_MAP.md).
 ### 7.3 Prefix derivatives and the score of every row
 
 Let $p_t$ be probability distributions on fixed finite alphabets with the same positive-probability outcomes throughout an open neighborhood of $t_0$.
-Each cell has tangent $d_z$ at $t_0$. Write $p=p_{t_0}$ and $p_z=p(z)$. Require
-$|d_z|\le Lp_z$ for $L\ge0$. Set $s(z)=d_z/p_z$ on positive support and zero elsewhere.
-The derivative statistic includes the score of the random anchor:
+For outcome $z$, let $p_z=p_{t_0}(z)$ and let $d_z$ be the derivative of its probability at $t_0$. Require $|d_z|\le Lp_z$ for $L\ge0$. The score $s(z)$ equals $d_z/p_z$ when $p_z>0$ and zero elsewhere. The independent observations $Z_0,\ldots,Z_h$ have distribution $p=p_{t_0}$, and the sum includes the anchor $Z_0$.
 
 $$
 G_h=B_h(\alpha)\sum_{r=0}^{h}s(Z_r),\qquad
@@ -1233,7 +1221,7 @@ $$
 For the atom-derivative bound, additionally require every target-fiber tangent to be zero and
 the supported MGW inverse identities to hold locally.
 Let $\mathcal Z_{\mathrm{lat}}$ be the zeta transform on the fixed redundancy lattice.
-Let $c_\alpha$ be the complete inverse row, so
+The row $c_\alpha$ of the inverse matrix has one coefficient per rule $\beta$, so
 $\sum_\beta c_\alpha(\beta)(\mathcal Z_{\mathrm{lat}}f)(\beta)=f(\alpha)$ for every node function $f$.
 Set $q_{z,\beta}=P_{p_{t_0}}(E_\beta(z)\cap\{T=t_z\})$ and
 $C_\alpha(p)=\sum_\beta|c_\alpha(\beta)|\sum_{z:p_z>0}p_z/q_{z,\beta}$.
@@ -1287,16 +1275,14 @@ continuity theorem or show that common support is necessary for every differenti
 
 ### 7.5 Target-copy identities and conditional-entropy bounds
 
-Take any normalized finite joint law with $T=(S_1,U)$ throughout its positive support.
-No independence or full-support assumption is needed. At a supported source pair $(x,y)$,
+Let the two sources $S_1,S_2$ and a residual variable $U$ have any joint distribution on finite alphabets. The target is $T=(S_1,U)$ at every outcome of positive probability. For any positive-probability source pair $(x,y)$,
 write $a=P(S_1=x)$, $c=P(S_2=y)$ and $j=P(S_1=x,S_2=y)$. The signed local MGW synergy is
 
 $$
 s(x,y)=\log\frac{ac}{j(a+c-j)}.
 $$
 
-Its average depends on the complete source joint law, even as the residual target channel
-changes within this family. The formal same-law comparison uses one common residual alphabet.
+The average $S$ depends only on the joint distribution of the two sources, even if the conditional distribution of the residual changes. The formal same-law comparison uses one common residual alphabet.
 The local and averaged bounds are
 
 $$

@@ -207,7 +207,7 @@ function Table(element)
     return {
       element,
       landscape_figure_block(
-        "audit/formal/latex/figures/mathematical-results-guide/result-evidence-map.pdf",
+        "audit/formal/latex/figures/mathematical-results-guide/result-evidence-map-readable.pdf",
         "Evidence and publication status map for the nine foundational families. Companion packages are indexed separately.",
         "fig:result-evidence-map"
       ),

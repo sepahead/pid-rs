@@ -325,8 +325,8 @@ def main() -> int:
     cases += 1
 
     reflowed = source.replace(
-        'This guide maps nine foundational result families and six companion packages in pid-rs.\nEach result card identifies the mathematical object and its assumptions. Each card also gives\nthe central formula, evidence, cost, use, strongest nonclaim, and complete proof or publication\nartifact. Section 2 separates the two inventories. Section 7 explains the companion results.',
-        'This guide maps nine foundational result families and six companion packages in pid-rs. Each result card identifies the mathematical object and its assumptions. Each card also gives the central formula, evidence, cost, use, strongest nonclaim, and complete proof or publication artifact. Section 2 separates the two inventories. Section 7 explains the companion results.',
+        'This guide covers nine families of results and six related studies.\nEach account gives the mathematical object, assumptions, formula, evidence, cost, intended use and limits.\nSection 2 lists the two groups and Section 7 explains the related studies.',
+        'This guide covers nine families of results and six related studies. Each account gives the mathematical object, assumptions, formula, evidence, cost, intended use and limits. Section 2 lists the two groups and Section 7 explains the related studies.',
         1,
     )
     if reflowed == source:

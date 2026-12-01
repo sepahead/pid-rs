@@ -8,10 +8,10 @@ HGENERIC_URI_CONTENTS_COMPAT="$ROOT/audit/formal/latex/mathematical-results-guid
 L3PDFFILE_FILESPEC_COMPAT="$ROOT/audit/formal/latex/mathematical-results-guide/l3pdffile-filespec-f-compat.tex"
 PANDOC_TEX_NORMALIZER="$ROOT/scripts/normalize-mathematical-results-guide-pandoc-tex-v4.py"
 DIAGNOSTIC_CHECK="$ROOT/scripts/check-mathematical-results-guide-diagnostics.py"
-CANONICAL_DIAGNOSTICS="$ROOT/audit/formal/latex/mathematical-results-guide/canonical-diagnostics-terminology-v6.json"
-LINUX_DIAGNOSTICS="$ROOT/audit/formal/latex/mathematical-results-guide/linux-diagnostics-terminology-v6.json"
-RAW_TEX_FIXTURE="$ROOT/audit/evidence/mathematical-results-guide-pandoc-3.10.2-v6-normalizer-input-2026-11-26.tex"
-RAW_TEX_FIXTURE_SHA256=1cc03e8c27523da391099d0e856cb95d6da42c3788c7f43798af980fce5f40a4
+CANONICAL_DIAGNOSTICS="$ROOT/audit/formal/latex/mathematical-results-guide/canonical-diagnostics-support-v7.json"
+LINUX_DIAGNOSTICS="$ROOT/audit/formal/latex/mathematical-results-guide/linux-diagnostics-support-v7.json"
+RAW_TEX_FIXTURE="$ROOT/audit/evidence/mathematical-results-guide-pandoc-3.10.2-v7-normalizer-input-2026-11-27.tex"
+RAW_TEX_FIXTURE_SHA256=d0bd878fae1e7e13e31842e86e6881a61dba31b872ab23794c7921f9a58a007f
 PANDOC_TEMPLATE_LICENSE="$ROOT/audit/formal/latex/mathematical-results-guide/pandoc-templates-bsd-3-clause-3.1.3-and-3.10.2.txt"
 FIGURE_ASSET_MANIFEST="$ROOT/audit/formal/latex/mathematical-results-guide/canonical-figure-pdfs.json"
 FIGURE_ASSET_CHECK="$ROOT/scripts/check-mathematical-results-guide-figure-assets.py"
@@ -46,6 +46,8 @@ for source in "$BUILDER" "$TAGPDF_OPENACTION_COMPAT" "$HGENERIC_URI_CONTENTS_COM
     "$GUIDE_FIGURE_DIRECTORY/semantic-firewall.pdf" \
     "$GUIDE_FIGURE_DIRECTORY/result-evidence-map.svg" \
     "$GUIDE_FIGURE_DIRECTORY/result-evidence-map.pdf" \
+    "$GUIDE_FIGURE_DIRECTORY/result-evidence-map-readable.svg" \
+    "$GUIDE_FIGURE_DIRECTORY/result-evidence-map-readable.pdf" \
     "$GUIDE_FIGURE_DIRECTORY/common-radius-small-ball-bridge.svg" \
     "$GUIDE_FIGURE_DIRECTORY/common-radius-small-ball-bridge.pdf" \
     "$CROSSWALK_DIRECTORY/audit-coordinate-crosswalk.svg" \
@@ -112,8 +114,8 @@ cp "$L3PDFFILE_FILESPEC_COMPAT" \
 cp "$PANDOC_TEX_NORMALIZER" \
   "$FIXTURE_REPO/scripts/normalize-mathematical-results-guide-pandoc-tex-v4.py"
 cp "$DIAGNOSTIC_CHECK" "$FIXTURE_REPO/scripts/check-mathematical-results-guide-diagnostics.py"
-cp "$CANONICAL_DIAGNOSTICS" "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/canonical-diagnostics-terminology-v6.json"
-cp "$LINUX_DIAGNOSTICS" "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/linux-diagnostics-terminology-v6.json"
+cp "$CANONICAL_DIAGNOSTICS" "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/canonical-diagnostics-support-v7.json"
+cp "$LINUX_DIAGNOSTICS" "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/linux-diagnostics-support-v7.json"
 cp "$PANDOC_TEMPLATE_LICENSE" \
   "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/pandoc-templates-bsd-3-clause-3.1.3-and-3.10.2.txt"
 cp "$FIGURE_ASSET_MANIFEST" \
@@ -140,6 +142,10 @@ cp "$GUIDE_FIGURE_DIRECTORY/result-evidence-map.svg" \
   "$FIXTURE_REPO/audit/formal/latex/figures/mathematical-results-guide/result-evidence-map.svg"
 cp "$GUIDE_FIGURE_DIRECTORY/result-evidence-map.pdf" \
   "$FIXTURE_REPO/audit/formal/latex/figures/mathematical-results-guide/result-evidence-map.pdf"
+cp "$GUIDE_FIGURE_DIRECTORY/result-evidence-map-readable.svg" \
+  "$FIXTURE_REPO/audit/formal/latex/figures/mathematical-results-guide/result-evidence-map-readable.svg"
+cp "$GUIDE_FIGURE_DIRECTORY/result-evidence-map-readable.pdf" \
+  "$FIXTURE_REPO/audit/formal/latex/figures/mathematical-results-guide/result-evidence-map-readable.pdf"
 cp "$GUIDE_FIGURE_DIRECTORY/common-radius-small-ball-bridge.svg" \
   "$FIXTURE_REPO/audit/formal/latex/figures/mathematical-results-guide/common-radius-small-ball-bridge.svg"
 cp "$GUIDE_FIGURE_DIRECTORY/common-radius-small-ball-bridge.pdf" \
@@ -185,8 +191,8 @@ required_sources=(
   "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/l3pdffile-filespec-f-compat.tex"
   "$FIXTURE_REPO/scripts/normalize-mathematical-results-guide-pandoc-tex-v4.py"
   "$FIXTURE_REPO/scripts/check-mathematical-results-guide-diagnostics.py"
-  "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/canonical-diagnostics-terminology-v6.json"
-  "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/linux-diagnostics-terminology-v6.json"
+  "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/canonical-diagnostics-support-v7.json"
+  "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/linux-diagnostics-support-v7.json"
   "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/pandoc-templates-bsd-3-clause-3.1.3-and-3.10.2.txt"
   "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/canonical-figure-pdfs.json"
   "$FIXTURE_REPO/scripts/check-mathematical-results-guide-figure-assets.py"
@@ -202,6 +208,8 @@ required_sources=(
   "$FIXTURE_REPO/audit/formal/latex/figures/mathematical-results-guide/semantic-firewall.pdf"
   "$FIXTURE_REPO/audit/formal/latex/figures/mathematical-results-guide/result-evidence-map.svg"
   "$FIXTURE_REPO/audit/formal/latex/figures/mathematical-results-guide/result-evidence-map.pdf"
+  "$FIXTURE_REPO/audit/formal/latex/figures/mathematical-results-guide/result-evidence-map-readable.svg"
+  "$FIXTURE_REPO/audit/formal/latex/figures/mathematical-results-guide/result-evidence-map-readable.pdf"
   "$FIXTURE_REPO/audit/formal/latex/figures/mathematical-results-guide/common-radius-small-ball-bridge.svg"
   "$FIXTURE_REPO/audit/formal/latex/figures/mathematical-results-guide/common-radius-small-ball-bridge.pdf"
   "$FIXTURE_REPO/audit/formal/latex/figures/sxpid3-source-marginal-and-bounded-audit/audit-coordinate-crosswalk.svg"
@@ -737,8 +745,8 @@ write_preflight_pandoc
 
 for diagnostic_source in \
     "$FIXTURE_REPO/scripts/check-mathematical-results-guide-diagnostics.py" \
-    "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/canonical-diagnostics-terminology-v6.json" \
-    "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/linux-diagnostics-terminology-v6.json"; do
+    "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/canonical-diagnostics-support-v7.json" \
+    "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/linux-diagnostics-support-v7.json"; do
   cp "$diagnostic_source" "$TEST_ROOT/diagnostic-source-before"
   printf '\n' >>"$diagnostic_source"
   expect_mutated_source_failure "diagnostic policy digest drift" "diagnostic policy digest changed"
@@ -802,7 +810,7 @@ from pathlib import Path
 import sys
 manifest, output = map(Path, sys.argv[1:])
 raw = manifest.read_bytes()
-if hashlib.sha256(raw).hexdigest() != "1e4064cbc6bfb315c2f826b313b193e867dd28deb7594cf82be55622e9a399e8":
+if hashlib.sha256(raw).hexdigest() != "c5d55b2830e8490fa3633ec94ac7abcc907a3ced40655bc532aa6a74f29b418b":
     raise SystemExit("canonical diagnostic fixture digest changed")
 messages = [item["message"] for item in json.loads(raw)["diagnostics"]]
 if len(messages) != 48:

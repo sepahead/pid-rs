@@ -15,10 +15,10 @@ PANDOC_TEX_NORMALIZER="$ROOT/scripts/normalize-mathematical-results-guide-pandoc
 PANDOC_TEX_NORMALIZER_SHA256=73f61bc865cafecb45faecbe8a87b9332923a4bed984ae22f65e1fa2affe7ac6
 DIAGNOSTIC_CHECK="$ROOT/scripts/check-mathematical-results-guide-diagnostics.py"
 DIAGNOSTIC_CHECK_SHA256=b383e58845ac8655fbc3a6d11cffc133deee7815f134b4f26120dd7c8ac6dea6
-CANONICAL_DIAGNOSTICS="$ROOT/audit/formal/latex/mathematical-results-guide/canonical-diagnostics-terminology-v6.json"
-CANONICAL_DIAGNOSTICS_SHA256=1e4064cbc6bfb315c2f826b313b193e867dd28deb7594cf82be55622e9a399e8
-LINUX_DIAGNOSTICS="$ROOT/audit/formal/latex/mathematical-results-guide/linux-diagnostics-terminology-v6.json"
-LINUX_DIAGNOSTICS_SHA256=b85c4e94e1fbe99dbfc53596b3a3b06d1da774c778dc830d6ecb01fdf136ab0b
+CANONICAL_DIAGNOSTICS="$ROOT/audit/formal/latex/mathematical-results-guide/canonical-diagnostics-support-v7.json"
+CANONICAL_DIAGNOSTICS_SHA256=c5d55b2830e8490fa3633ec94ac7abcc907a3ced40655bc532aa6a74f29b418b
+LINUX_DIAGNOSTICS="$ROOT/audit/formal/latex/mathematical-results-guide/linux-diagnostics-support-v7.json"
+LINUX_DIAGNOSTICS_SHA256=f4b46b780a6cbceaecd4dee7a479d1f5124a511917fb0d6cb87384486970c563
 PANDOC_TEMPLATE_LICENSE="$ROOT/audit/formal/latex/mathematical-results-guide/pandoc-templates-bsd-3-clause-3.1.3-and-3.10.2.txt"
 PANDOC_TEMPLATE_LICENSE_SHA256=cf5b70694cf50403b51f3315f98d010de6435022ff984911819219034a088180
 CANONICAL_PANDOC_VERSION="pandoc 3.10.2"
@@ -45,7 +45,7 @@ FONT_ROSTER_CHECK_SHA256=39e53d5c731a8c232f41691eb5378fb02df94b9a62819bcc6bcc3c8
 GUIDE_FIGURE_DIRECTORY="$ROOT/audit/formal/latex/figures/mathematical-results-guide"
 CROSSWALK_DIRECTORY="$ROOT/audit/formal/latex/figures/sxpid3-source-marginal-and-bounded-audit"
 DEFAULT_OUTPUT="$ROOT/output/pdf/mathematical-results-guide.pdf"
-SOURCE_DATE_EPOCH_VALUE=1795651200
+SOURCE_DATE_EPOCH_VALUE=1795737600
 JOB_NAME="mathematical-results-guide"
 MODE="--exact"
 
@@ -97,6 +97,8 @@ required_sources=(
   "$GUIDE_FIGURE_DIRECTORY/semantic-firewall.pdf"
   "$GUIDE_FIGURE_DIRECTORY/result-evidence-map.svg"
   "$GUIDE_FIGURE_DIRECTORY/result-evidence-map.pdf"
+  "$GUIDE_FIGURE_DIRECTORY/result-evidence-map-readable.svg"
+  "$GUIDE_FIGURE_DIRECTORY/result-evidence-map-readable.pdf"
   "$GUIDE_FIGURE_DIRECTORY/common-radius-small-ball-bridge.svg"
   "$GUIDE_FIGURE_DIRECTORY/common-radius-small-ball-bridge.pdf"
   "$CROSSWALK_DIRECTORY/audit-coordinate-crosswalk.svg"
@@ -298,6 +300,13 @@ if ! printf '%s  %s\n' "$PANDOC_TEMPLATE_LICENSE_SHA256" "$PANDOC_TEMPLATE_LICEN
   echo "Mathematical results guide PDF build failed: Pandoc template license evidence digest changed" >&2
   exit 1
 fi
+if ! printf '%s  %s\n' \
+    "c1119e6cd6d51c741c47b2dbfe0bd633b8f8d9b2d78865e0bd9c25821ce18c44" "$GUIDE_FIGURE_DIRECTORY/result-evidence-map-readable.svg" \
+    "8b949b82554cad3fae0621917790a88709fde16c54f0ff3201c8353fc350806c" "$GUIDE_FIGURE_DIRECTORY/result-evidence-map-readable.pdf" \
+    | shasum -a 256 --check --status; then
+  echo "Mathematical results guide PDF build failed: readable result-map source or vector changed" >&2
+  exit 1
+fi
 if ! printf '%s  %s\n' "$FIGURE_ASSET_MANIFEST_SHA256" "$FIGURE_ASSET_MANIFEST" \
     | shasum -a 256 --check --status; then
   echo "Mathematical results guide PDF build failed: canonical figure-asset manifest digest changed" >&2
@@ -396,8 +405,8 @@ build_once() {
   local staged_checker="$staged_root/scripts/check-mathematical-results-guide-figure-assets.py"
   local staged_normalizer="$staged_root/scripts/normalize-mathematical-results-guide-pandoc-tex-v4.py"
   local staged_diagnostic_check="$staged_root/scripts/check-mathematical-results-guide-diagnostics.py"
-  local staged_canonical_diagnostics="$staged_contract_directory/canonical-diagnostics-terminology-v6.json"
-  local staged_linux_diagnostics="$staged_contract_directory/linux-diagnostics-terminology-v6.json"
+  local staged_canonical_diagnostics="$staged_contract_directory/canonical-diagnostics-support-v7.json"
+  local staged_linux_diagnostics="$staged_contract_directory/linux-diagnostics-support-v7.json"
   local staged_pandoc_template_license="$staged_contract_directory/pandoc-templates-bsd-3-clause-3.1.3-and-3.10.2.txt"
   local staged_regeneration="$staged_contract_directory/open-font-figure-regeneration-v1.json"
   local staged_regenerator="$staged_root/scripts/regenerate-mathematical-results-guide-open-font-figures.py"
@@ -444,6 +453,8 @@ build_once() {
   cp "$GUIDE_FIGURE_DIRECTORY/semantic-firewall.pdf" "$staged_guide_figures/semantic-firewall.pdf"
   cp "$GUIDE_FIGURE_DIRECTORY/result-evidence-map.svg" "$staged_guide_figures/result-evidence-map.svg"
   cp "$GUIDE_FIGURE_DIRECTORY/result-evidence-map.pdf" "$staged_guide_figures/result-evidence-map.pdf"
+  cp "$GUIDE_FIGURE_DIRECTORY/result-evidence-map-readable.svg" "$staged_guide_figures/result-evidence-map-readable.svg"
+  cp "$GUIDE_FIGURE_DIRECTORY/result-evidence-map-readable.pdf" "$staged_guide_figures/result-evidence-map-readable.pdf"
   cp "$GUIDE_FIGURE_DIRECTORY/common-radius-small-ball-bridge.svg" \
     "$staged_guide_figures/common-radius-small-ball-bridge.svg"
   cp "$GUIDE_FIGURE_DIRECTORY/common-radius-small-ball-bridge.pdf" \
@@ -479,6 +490,8 @@ build_once() {
     "$staged_guide_figures/semantic-firewall.pdf"
     "$staged_guide_figures/result-evidence-map.svg"
     "$staged_guide_figures/result-evidence-map.pdf"
+    "$staged_guide_figures/result-evidence-map-readable.svg"
+    "$staged_guide_figures/result-evidence-map-readable.pdf"
     "$staged_guide_figures/common-radius-small-ball-bridge.svg"
     "$staged_guide_figures/common-radius-small-ball-bridge.pdf"
     "$staged_crosswalk/audit-coordinate-crosswalk.svg"
@@ -527,7 +540,7 @@ build_once() {
         --include-in-header=mathematical-results-guide-header.tex \
         --metadata=title:'Mathematical results in pid-rs' \
         --metadata=author:'Sepehr Mahmoudian' \
-        --metadata=date:'Revised 26 November 2026' \
+        --metadata=date:'Revised 27 November 2026' \
         --variable=colorlinks=true --variable=linkcolor:PidTeal \
         --variable=toccolor:PidTeal \
         --variable=urlcolor:PidBronze --variable=citecolor:PidTeal \
@@ -691,12 +704,12 @@ build_once() {
     'This is LuaHBTeX, Version 1.18.0 (TeX Live 2024)  '*)
       diagnostic_manifest="$staged_canonical_diagnostics"
       diagnostic_sha256="$CANONICAL_DIAGNOSTICS_SHA256"
-      diagnostic_profile=canonical-pandoc-3.10.2-texlive-2024-guide-terminology-v6
+      diagnostic_profile=canonical-pandoc-3.10.2-texlive-2024-guide-support-v7
       ;;
     'This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)  '*)
       diagnostic_manifest="$staged_linux_diagnostics"
       diagnostic_sha256="$LINUX_DIAGNOSTICS_SHA256"
-      diagnostic_profile=linux-pandoc-3.10.2-texlive-2023-debian-guide-terminology-v6
+      diagnostic_profile=linux-pandoc-3.10.2-texlive-2023-debian-guide-support-v7
       ;;
     *)
       echo "Mathematical results guide PDF build failed: unreviewed diagnostic producer" >&2
