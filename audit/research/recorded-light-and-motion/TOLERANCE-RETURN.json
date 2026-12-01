@@ -1,0 +1,83 @@
+{
+  "interval_denominator": 1000000000000,
+  "later": {
+    "light_atom_before_after_before_minus_after": [
+      [
+        -13296440300,
+        -13296440299
+      ],
+      [
+        60268146143,
+        60268146144
+      ],
+      [
+        -73564586444,
+        -73564586443
+      ]
+    ],
+    "reversed_difference_rejected": true,
+    "rows": 5888,
+    "signed_changes": {
+      "first shared": [
+        41886536959,
+        41886536960
+      ],
+      "light alone": [
+        -73564586444,
+        -73564586443
+      ],
+      "second shared": [
+        44940995403,
+        44940995404
+      ]
+    },
+    "upper_only_test_falsely_accepts_light": true,
+    "within_one_twentieth_nat": {
+      "first shared": true,
+      "light alone": false,
+      "second shared": true
+    },
+    "wrong_AND_event_rejected": true
+  },
+  "sense": "old minus after setting both PIR bits to zero",
+  "tolerance_nats": "1/20",
+  "whole": {
+    "light_atom_before_after_before_minus_after": [
+      [
+        21246470924,
+        21246470925
+      ],
+      [
+        190830889928,
+        190830889929
+      ],
+      [
+        -169584419004,
+        -169584419003
+      ]
+    ],
+    "reversed_difference_rejected": true,
+    "rows": 10129,
+    "signed_changes": {
+      "first shared": [
+        34349206645,
+        34349206646
+      ],
+      "light alone": [
+        -169584419004,
+        -169584419003
+      ],
+      "second shared": [
+        72923315059,
+        72923315060
+      ]
+    },
+    "upper_only_test_falsely_accepts_light": true,
+    "within_one_twentieth_nat": {
+      "first shared": true,
+      "light alone": false,
+      "second shared": false
+    },
+    "wrong_AND_event_rejected": true
+  }
+}

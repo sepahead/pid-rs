@@ -19,6 +19,8 @@ The geometry diagnostic now retains the spread of adjacent binary64 distances. T
 
 ## What the signed categorical results add
 
+For three categorical sources, a checked proof now links all 108 returned products to real information values. It gives the same answer when one first computes a local value at each occupied outcome and then averages with its count. In a three-observation example, a signed atom has product $9/16$ and mean $\ln(9/16)/3<0$ nats. The proof fixes the sign even when a floating-point calculation is close to zero. [Exact statements and worked examples](audit/formal/sxpid3-decoded-real-means/README.md) · [Printed proof and input limits](output/pdf/categorical-decoded-inversion.pdf)
+
 Four examples compare Makkeh, Gutknecht and Wibral's categorical shared exclusions (MGW) with simpler calculations on the **same counts**. An information contribution, also called an *atom*, is the part assigned to one combination of sources. Its signed mean can be negative. Natural logarithms give units of nats.
 
 - **A neuron simulation, 651 stimulus settings.** Round basal and tuft input counts down to multiples of 100. Also retain one bit recording whether the original basal count exceeded the original tuft count. Predicting the most frequent spike class gives **486/651 correct** with or without that bit. Conditional mutual information gives its added information, **0.011554 nats per setting**. MGW assigns **−0.059624** to the bit alone and positive amounts to four other positions. Williams and Beer's minimum-specific-information method assigns exactly zero to the bit-alone position and three others and the entire gain to all three sources together. Predicting a withheld input level is a separate test. Adding the bit improved mean log loss for both ways of withholding levels at width 100 and worsened both at width 50. [Worked comparison and five signed values](audit/research/dendritic-stimulus-resolution/README.md) · [11-page report](output/pdf/dendritic-stimulus-resolution.pdf)
@@ -36,7 +38,7 @@ Use conditional mutual information for added information, or score predictions u
 > evidence of completed line, model, human, formal, or scientific review. Model review is advisory
 > and is not independent human or institutional review. The immutable `v0.9.0` tag preserves its
 > original wording; this correction does not rewrite tag history. The prerelease contains no
-> registry packages, wheels, binaries, SBOMs, or docs.rs publication.
+> registry packages, wheels, binaries, software bills of materials (SBOMs), or docs.rs publication.
 
 Distribution is GitHub-only: crates.io and PyPI are not published for this 0.9.0 review prerelease.
 This 0.9.0 review prerelease makes no 1.x compatibility promise.
@@ -54,29 +56,43 @@ Git history and the changelog links to immutable commit IDs; no earlier GitHub R
   <img src="https://img.shields.io/badge/pid--core-unsafe%20forbidden-success.svg" alt="pid-core: unsafe forbidden">
 </p>
 
-`pid-rs` exposes two distinct shared-exclusions constructions that share notation but are not
-identified by a general mapping theorem:
+Partial information decomposition (PID) describes which information about a target is shared by
+several sources, is unique to one source, or is available only from sources together. This project exposes two shared-exclusions constructions. Each has its own input domain.
 
-- stable direct empirical-PMF categorical SxPID, including the pointwise informative,
-  misinformative, and signed-net construction of Makkeh, Gutknecht & Wibral (2021); and
-- the default-off, gauge-dependent continuous functional of Ehrlich et al. (2024), estimated by a
-  source-disjunction k-nearest-neighbour procedure adapted from KSG-style counting.
+- **Categorical shared exclusions (SxPID).** One observation records all source states and the target
+  together. A distinct joint tuple is a key. Its count divided by the number of observations
+  gives its empirical probability mass. These masses form the probability mass function (PMF).
+  Choose a query and a collection of source groups. An observation matches if it agrees with the query
+  on every source in at least one group. At an observed complete state, the informative term is
+  minus the natural logarithm of the fraction of matching rows. For the misinformative term, use
+  the matching fraction among rows with the observed target. Subtract the second term from the
+  first to obtain the signed shared information. [Four observations worked by hand](TERMINOLOGY.md#from-four-observations-to-one-information-value) · [Shared exclusions, Williams–Beer and direct class choices on the same robot records](audit/research/robot-wrist-slope-signs/EXPOSITION.md#what-changes-with-a-different-definition-of-shared-information) · [Makkeh, Gutknecht and Wibral (2021)](https://doi.org/10.1103/PhysRevE.103.032149)
+- **Continuous shared exclusions.** The experimental estimator counts nearby rows in the union of
+  source neighbourhoods. The relative source scales affect the quantity. State those scales and
+  the population support assumptions before use. The feature is off by default.
+  [Ehrlich et al. (2024)](https://doi.org/10.1103/PhysRevE.110.014115)
 
-Continuous PID2 separately combines the Ehrlich redundancy estimate with three KSG mutual-
-information coordinates. Neither shared notation nor shared kNN machinery identifies any of these
-functionals or estimators.
+Mutual information (MI) measures dependence between two variables. The separate estimator of
+Kraskov, Stögbauer and Grassberger (KSG) selects nearby rows by distance. The stable report uses
+Chebyshev distance, the largest absolute coordinate difference. In the two-source continuous
+decomposition (PID2), three KSG estimates pair the target with source 1, source 2 and the two
+sources together. The redundancy estimate comes from the continuous shared-exclusions estimator.
+[Kraskov et al. (2004)](https://doi.org/10.1103/PhysRevE.69.066138) ·
+[Method definitions](METHODS.md)
 
 It also supplies diagnostics and statistics needed to assess a result: geometry checks, Shannon
 invariants, explicitly declared resampling distributions, typed permutation/surrogate nulls,
 multiple-testing correction, preprocessing, and structured run-logs. Generic resampling summaries
 are descriptive unless a statistic-specific calibration theorem is supplied. The estimator core is
-safe Rust (`#![forbid(unsafe_code)]`) and reports all information quantities in nats.
+safe Rust (`#![forbid(unsafe_code)]`) and uses natural logarithms to report information in nats.
 
 The estimator and run-log runtime code is implemented in Rust. The optional Python bindings call
 the Rust core; Python scripts support verification, reference calculations, proof orchestration,
 and publication tooling.
 
 ## Read, use, or continue the project
+
+Two four-observation tables have the same 16 Shannon subset entropies and perfect target prediction. The absolute masses of their five signed categorical atoms differ after averaging. For a copied target and constant middle source, the occupied cells give an exact test for zero mass. For the separate four-angle population, the amplitude range determines whether four, seven or 7,278 even joint moments give the required accuracy. At zero amplitude the absolute error is zero and the relative error is undefined. At the first four-moment threshold, the error on the first harmonic axis equals the tolerance and fails the strict test. Above unit amplitude the proposed weight cannot define a probability density. [Count tables and applications](audit/research/categorical-third-source-budget-sharpness/EXPOSITION.md) · [Angular order choice](audit/research/angular-ray-monotonicity/MODEL-SELECTION.md) · [Public corrections and counterexamples](audit/evidence/corrections-and-counterexamples.md)
 
 Choose the entry point for your task. Read the input assumptions and scientific cautions before
 you interpret an estimate.
@@ -89,16 +105,23 @@ you interpret an estimate.
 | Assess implementation and compute cost | [Rust implementation and cost](RUST_IMPLEMENTATION_AND_COST.md) | Current APIs, source-derived time and memory costs, resource limits, and unimplemented research routes |
 | Decide when four moments give the requested accuracy | [Two threshold proofs](audit/research/angular-ray-monotonicity/EXPOSITION.md) · [PDF](output/pdf/angular-ray-monotonicity.pdf) · [Earlier extremum](audit/research/angular-truncation-extremum/EXPOSITION.md) · [Unit-amplitude result](audit/research/angular-unit-boundary/EXPOSITION.md) · [Finite grid](audit/research/angular-quadrature-grid/EXPOSITION.md) | For one four-angle population law in a fixed radian scale, keep the three lower-order terms exact. At radius 0.29 every direction passes the strict one-part-per-million test. At 0.33 some pass. At 0.35 none pass. A total of 7,278 even joint moments is necessary and sufficient to pass at every positive radius through one. The model uses the continuous shared exclusions of Ehrlich and coauthors. |
 | Calculate which neighbours enter an estimate | [Count and distance geometry](audit/research/strict-neighbour-count-geometry/README.md) · [Illustrated PDF](output/pdf/strict-neighbour-count-geometry.pdf) | A strict-count triangle applies separately to scalar KSG mutual information and two-source continuous shared exclusions. With three rows and rank one, the lowest local value is −1/2 nat and the lowest three-row mean is −1/3 nat. The five-row example also checks the actual two-source Rust report. |
-| Check a quoted categorical state field | [Four token statements](audit/research/categorical-state-token/README.md) · [PDF](output/pdf/categorical-state-token.pdf) · [Original logical premises](audit/formal/three-source-original-premises/README.md) | The four field lemmas give an exact inverse on admitted tokens and preserve any following bytes. A separate source-bound checker reproduces 65 assignments for 22 original logical premises. Neither check certifies a complete document parser. |
+| Read a complete categorical count table | [Token](audit/research/categorical-state-token/README.md) · [State array](audit/research/categorical-state-arrays/README.md) · [Complete input and worked example](audit/research/categorical-whole-count-input/README.md) · [PDF](output/pdf/categorical-whole-count-input.pdf) | For up to 1,024 occupied keys and four mebibytes, two admissible files are equal exactly when their integer counts agree at every key. The stock proofs distinguish a prefix from a complete file. A separate size proof reaches the four-mebibyte limit first at 117 rows, or 125 with counts fixed at one. The output certificate has a separate specification. |
+| Count source and target events in a decoded three-source table | [Worked question and proof](audit/research/categorical-counted-events/README.md) · [Paper](output/pdf/categorical-counted-events.pdf) · [Evidence and failed controls](audit/research/categorical-counted-events/EVIDENCE.md) | Stock Lean checked 21 statements connecting the decoded table to four weighted totals at each of its 18 registered rules. Write $V$ for the count in both the source event and the target event. Both local logarithms are finite exactly when $V>0$. Even an unoccupied full query can meet this condition. The empirical mean uses occupied keys and their positive relative counts. |
+| Recover the order of the 18 categorical source rules | [Nine-row example and proof](audit/research/categorical-count-order/README.md) · [Illustrated paper](output/pdf/categorical-count-order.pdf) · [Exact checks](audit/research/categorical-count-order/EVIDENCE.md) | Three target counts at one occupied source query recover all 324 ordered comparisons on the designed table. The signed scores of any unequal pair can change order between two target labels. |
+| Test the effect of a wrong target label | [Worked nine-record example](audit/research/categorical-target-replacement/README.md) · [Illustrated paper](output/pdf/categorical-target-replacement.pdf) | Keep each source row. With probability $e$, independently redraw its outcome from the original label distribution. In the exact law of this example the count test first accepts six false inclusions at $e=3/5$. A single set of randomly relabelled records has a separate success probability. |
+| Design independent categorical test tables | [Construct the independent tables](audit/research/independent-categorical-order/README.md) · [Illustrated paper](output/pdf/independent-categorical-order.pdf) | At a common source query, three tables are necessary and sufficient when the three binary sources and the target are mutually independent within each table. The test compares all 324 ordered rule pairs. The worked tables have 256 observations each. Removing any one of them makes the test accept 15 false inclusions. |
+| Decide whether to record which stimulus setting is larger | [Shai simulation data](https://modeldb.science/180373) · [Study and simpler comparisons](audit/research/dendritic-stimulus-resolution/README.md) · [Illustrated report](output/pdf/dendritic-stimulus-resolution.pdf) | With settings recorded in ranges of 100 inputs, the bit leaves 486 of 651 class decisions correct and changes their probabilities. The signed shared-exclusions and Williams–Beer definitions allocate the same 0.01155 nats differently. |
 | Compare recorded robot wrist trends | [Donor experiment](https://doi.org/10.1007/978-1-4615-5725-8_23) · [UCI data](https://doi.org/10.24432/C5M89N) · [Study](audit/research/robot-wrist-slope-signs/EXPOSITION.md) · [PDF](output/pdf/robot-wrist-slope-signs.pdf) · [Trace comparison](audit/research/robot-wrist-slope-signs/trace-provenance.json) | Five task tables use 463 records. LP2 and LP3 assign different targets to the same 47 transfer cases. An extra trend can reduce same-table log loss even when the most frequent class stays the same. |
 | Trace corrections and counterexamples | [Public findings index](audit/evidence/corrections-and-counterexamples.md) · [Changelog](CHANGELOG.md) | Exact assumptions, adverse examples, source revisions and current results |
-| Study the mathematics | [November results guide](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) · [PDF](output/pdf/mathematical-results-guide-current.pdf) · [Foundation guide](MATHEMATICAL_RESULTS_GUIDE.md) | Finite categorical results, continuous angular accuracy, neighbour counts, worked examples and the source and limits of each check |
+| Study the mathematics | [November results guide](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) · [PDF](output/pdf/mathematical-results-guide-current.pdf) · [Foundation guide](MATHEMATICAL_FOUNDATIONS_2026_11.md) | Finite categorical results, continuous angular accuracy, neighbour counts, worked examples and the source and limits of each check |
 | Recompute the November 2026 finite results | [Dependent-window counterexample](DEPENDENCY_COLORED_SXPID_CONCENTRATION.md), [registry controls](audit/research/finite-three-source-controls/README.md) and [three-source weighted counts](audit/research/three-source-alphabet-counts/README.md) ([PDF](output/pdf/three-source-alphabet-counts.pdf)) | Exact counting for 300 overlapping triples, twelve finite-registry controls and 22 Lean theorems for heterogeneous labels and finite row weights. A [separate stock proof](audit/research/three-source-w02/README.md) checks both assertions of the original eighteen-family test. |
 | Find the supported states of three categorical sources and a target | [Proof and examples](audit/research/three-source-supported-states/README.md), [PDF](output/pdf/three-source-supported-states.pdf) and [22 weighted-count statements](audit/research/three-source-supported-states/LEDGER.md) | The weight of a complete state determines where all 18 local shared-exclusion calculations are finite. An eight-row parity example tests what happens at an absent state. |
 | Recompute two target-conditioned information ratios | [Definitions and numerical examples](audit/research/normalized-shannon-arithmetic/README.md) · [PDF](output/pdf/normalized-shannon-arithmetic.pdf) | Exact rounding from supplied binary64 inputs, including the comparison of 184 Rust reports with two reference calculations |
 | Analyze coarse, middle and fine categorical readings | [Structural proof and count examples](audit/research/nested-categorical-sources/EXPOSITION.md) · [PDF](output/pdf/nested-categorical-sources.pdf) | When every finer label determines the next coarser label on the support, only three of 18 atom nodes can carry information about the chosen target. A separate count product tests this relation. Its smallest failing value depends on the total count and the number of occupied fine labels. |
 | Check what Lean verified about real logarithms | [Two library bounds](audit/formal/real-log-library-read/HOSTED-RESULTS.md) · [Four proof attempts](audit/formal/real-log-odd-tail/HOSTED-RESULTS.md) · [Two import runs](audit/formal/decoded-real-log-import/HOSTED-RESULTS.md) | Two existing inequalities and a joint library import passed. The sharper remainder claim has four recorded unsuccessful attempts. |
 | Bound rounding in finite categorical information | [Signed logarithm proof](audit/research/signed-log-certificate-enclosure/EXPOSITION.md) · [PDF](output/pdf/signed-log-certificate-enclosure.pdf) | For a returned coordinate from an admitted three-source table with up to 1,024 occupied rows, the interval is at most two output grid units wide. Two occupied rows attain the bound at each scheduled precision. A worked example gives a narrower real bound after one more term. |
+| Decide what a zero source-match value can tell you | [Agreement patterns and minimum test sizes](audit/research/categorical-agreement-and-test-size/README.md) · [Illustrated report](output/pdf/categorical-agreement-and-test-size.pdf) | Four observations give zero at all 18 rules and both targets, while the original labels carry half a bit of mutual information. A complete count-order test for three independent, nonconstant source bits needs ten occupied keys and sixteen observations when all three target labels occur at one reference. |
+| Check all three-source information products | [Proof for every admitted mathematical input](audit/research/categorical-decoded-inversion/README.md) · [Six-page report](output/pdf/categorical-decoded-inversion.pdf) · [Two calculations on 20 inputs](audit/research/categorical-decoded-product-checks/README.md) | Each file gives 108 positive rational products. The product of the appropriate lower atoms recovers each cumulative value. Two exact calculations agreed on 2,160 entries, including the 648 from six earlier certificates. |
 | Read six three-source categorical certificates | [Count tables, outputs and worked examples](audit/research/three-source-six-certificate-observations/README.md) · [PDF](output/pdf/three-source-six-certificate-observations.pdf) | The six tables supply 648 coordinate values and 360 checked relations, including a negative signed atom. |
 | Recover useful archived findings | [Current research notes in output](output/RESEARCH_NOTES_2026_10_10.md), [10 October map](RESEARCH_RESULTS_2026_10_10.md) | Categorical entropy bounds, signed-cancellation and predictor examples, stopped-gradient cost and uncertainty, fault-game controls, event logic, useful failures and unrun application plans; current qualified PDF remains open |
 | Study finite-prefix MGW means | [Standalone mean bridge](audit/formal/lean-prefix-mgw-mean/PUBLICATION.md), [PDF](output/pdf/prefix-mgw-mean.pdf) | Three separately verified formal results for a project-defined categorical statistic; no new estimator API or finite-sample coverage claim |
@@ -152,8 +175,8 @@ Three further archived formulas reached the same proof step in a second stock Le
 
 A separate test of one artificial example with 83 table positions recovered 167 declaration records. The 85th term reader exceeded its 4 GiB memory limit before it returned a record. The two remaining term readers and the numerical checks did not run. [Inputs, measured limit and partial results](audit/evidence/index-family-observer-v4-attempt-2026-11-21/README.md)
 
-The [foundation guide](MATHEMATICAL_RESULTS_GUIDE.md) and its
-[28-page PDF](output/pdf/mathematical-results-guide.pdf) map nine foundational result families and six
+The [foundation guide](MATHEMATICAL_FOUNDATIONS_2026_11.md) and its
+[28-page PDF](output/pdf/mathematical-foundations-reader.pdf) map nine foundational result families and six
 companion packages to their exact objects, assumptions, formulas, evidence, costs, uses, nonclaims,
 and governing sources. The guide
 keeps categorical MGW shared exclusions, continuous Ehrlich shared exclusions, Williams–Beer
@@ -465,9 +488,9 @@ bias, remove the exponential alphabet factor, or calibrate repeated alerts.
 
 The separate
 [SxPID concentration analysis under a dependency coloring](DEPENDENCY_COLORED_SXPID_CONCENTRATION.md)
-gives a separate result for a declared deterministic coloring. All complete source-target rows
-must share one common finite law. The rows in each nonempty color class must be mutually
-independent.
+applies to a declared deterministic grouping of observations. Each complete source–target
+observation has the same probability distribution on a finite set of joint states.
+The observations in each nonempty color class must be mutually independent.
 Dependence across colors can be arbitrary. For class sizes $n_j$, it uses the exact proof proxy
 
 $$
@@ -539,7 +562,7 @@ research families; opt-in features do not change their scientific status.
 | Empirical categorical SxPID (2–4 sources) | Stable | Direct binary64 evaluation on the empirical categorical PMF. |
 | Fitted quantized categorical PID | Stable quantized estimands | SxPID or $I_{\min}$ of variables transformed by declared, reusable bin edges; neither path is continuous PID. |
 | Williams–Beer $I_{\min}$ | Stable legacy comparator | A different redundancy definition; never pool these atoms with SxPID atoms. |
-| Euclidean/Chebyshev KSG MI report | Conditional stable estimator | Software-stable under the explicit regular continuous-law and support contract. |
+| Pairwise KSG MI report | Stable | Uses Chebyshev distance on real coordinates. The caller must declare a regular, full-dimensional continuous law with finite mutual information. |
 | Continuous two-source shared exclusions and PID2 | Experimental | Paper-defined Ehrlich-et-al. redundancy and PID2 atom construction; algebraic reconstruction does not remove finite-sample error in separately estimated terms. |
 | Partial continuous PID3 | Experimental incomplete diagnostic | Dynamically available coordinates are not a complete PID. |
 | Full continuous PID3 | Research-only | Mixed-dimensional branches lack a general consistency result. |
@@ -817,7 +840,7 @@ These estimators are not interchangeable with ground truth.
   not constitute a manifold-KSG consistency theorem; scalar/local APIs, concatenated invariants, and
   shared exclusions reject it. Lorentz KSG and geometry diagnostics use typed entry points under
   `experimental::hyperbolic`; enabling that feature does not add variants or fields to stable
-  types. The [mathematical results guide](MATHEMATICAL_RESULTS_GUIDE.md#a-proved-population-level-transfer-and-why-it-stops-there)
+  types. The [mathematical results guide](MATHEMATICAL_FOUNDATIONS_2026_11.md#a-proved-population-level-transfer-and-why-it-stops-there)
   proves only a conditional common-radius population representation of Ehrlich's local formula.
   It does not provide the missing estimator, product-manifold kernel, or PID implementation.
 - `sampled_four_point_delta_summary` reports a distribution over sampled quadruples. Its mean and
@@ -1200,3 +1223,7 @@ The source-specific mathematical-results-guide Pandoc TeX normalizer is distribu
 notice, exact tag and commit locators, and transfer boundaries are in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The normalizer is repository tooling and is not
 part of a published Cargo package.
+
+The recovery record lists the 38 categorical checks and 20 application checks. [Recovered proofs, recorded sensor examples and original print editions](audit/evidence/categorical-proofs-and-print-editions-2026-12-01.md)
+
+The November foundation guide defines data rows, count-table rows, rule indices and inverse-matrix rows separately. It includes a revised diagram that connects each result to its evidence. The September edition keeps its original print and checks. [November foundation guide](MATHEMATICAL_FOUNDATIONS_2026_11.md) · [November PDF](output/pdf/mathematical-foundations-reader.pdf) · [Original November print inputs](https://github.com/sepahead/pid-rs/tree/7d129069df6e649a04a1c81770061526c01d0f40) · [September edition](MATHEMATICAL_RESULTS_GUIDE.md)

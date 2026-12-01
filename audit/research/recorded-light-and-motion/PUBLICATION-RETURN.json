@@ -1,0 +1,84 @@
+{
+  "author": "Sepehr Mahmoudian",
+  "changed_normal_renders_100dpi": [
+    1,
+    2,
+    4,
+    5
+  ],
+  "class_result": "e7971e50a8126bae39bd4d650950f3cb39f3459c335178396474850b011cfd74",
+  "final_pages": 6,
+  "first_actual_article": "72aa319b8f93b663222f2952c3e10a0e2bb059f43c98195dc63af967762fe4a2",
+  "first_pages": 6,
+  "native_profile": "A4, PDF 1.7. Direct LuaLaTeX production. The final two native passes agree byte for byte.",
+  "native_read": {
+    "page_1": {
+      "final": "0a69852e9807717976f38c041e94f4e35c0c934864a242412a1f96436dd7616f",
+      "prior": "6a2e828d9592ae6faeb9ae262e3e9845983f81e82004b232566b2498e0a83048"
+    },
+    "page_2": {
+      "final": "241ba78b45fdf009181339e2ddb9d45906ea0da12468efb7f604e40e769775b4",
+      "prior": "76e86f99433a90e9f793c8bd75687208d4a40855bbc98ade6c4a243def4dfa86"
+    },
+    "page_3": {
+      "final": "f7a2cbacb5e1c2e5dd48e04301454ba2182cf805de6b8355ed5fa084847c22ea",
+      "prior": "f7a2cbacb5e1c2e5dd48e04301454ba2182cf805de6b8355ed5fa084847c22ea"
+    },
+    "page_4": {
+      "final": "4324a40d65a3acca7d43862af0af8d0a925dd0757e0aa95c9b1c56c2228d97a0",
+      "prior": "2efa411ff7946e2db1b44c7caf78074bdfdedb99e7197cef0432b7df0b358563"
+    },
+    "page_5": {
+      "final": "a0280b7c4e62fa2f976d5ee606967a04381c5bcc2d6434aa4fc12da0c4b5f5ce",
+      "prior": "1fb1faac1b6fe4982083a2694c8a3bd2d9183df6f0d93c352489363e35e88547"
+    },
+    "page_6": {
+      "final": "544965702601814032319b18b5a62b19b44b2aa8b1142526437d422d6ce60f3e",
+      "prior": "544965702601814032319b18b5a62b19b44b2aa8b1142526437d422d6ce60f3e"
+    }
+  },
+  "native_source_checks": "Required author, actual six-page text, embedded fonts, allowed HTTPS URI actions and images at the declared scales.",
+  "original_science_and_resource_record": "5f6da6ef54dd24bc9479c3d6075d10971e66fb229bbd63b1bd05f7bdcd04ca6f",
+  "retained_adverse_controls": {
+    "native_text_query": "The literal text query for 'incorrect' missed the word across an actual line break. The original six-page PDF was preserved. Rejoining alphabetic line-break hyphens for the text query allows it to match. The extracted original and actual pixels remain available.",
+    "one_unchanged_input": "At one node old and change coincide. Reversing the value and its identical counterpart made no test mutation. Both candidate figure checks refused the premature positive. The revised input truly changes the count; four altered graphics/data reports are refused in both modes.",
+    "source_improvements": "The prior six-page issue is preserved. The selected text introduces lux and UCI on first use, defines the target-specific count where used, states conservative directed bounds and links the per-class forecast results."
+  },
+  "review_scales": {
+    "enlarged_pages_at_150dpi": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "normal_dpi": 100,
+    "standalone_figure_dpi": 130
+  },
+  "scientific_and_human_scope": "Author and other model readers have common data, methods and hardware. This finite source and physical record supplies no human or institutional scientific disposition or future-room validation.",
+  "scientific_result": "452bd766540d8bec7647b8961634b449ece6d35ccec61892c79df3700f7b679e",
+  "scope": "Artifact source, native editing and model-assisted physical read. No new data, algorithm, or scientific test is selected by an editorial revision.",
+  "selected_native_paper": "5196e1d576e5d5c25df43a8b21b04fafbd2d388d287b47d3eb8c23c2af2a7410",
+  "source_files": {
+    "audit/formal/latex/recorded-light-and-motion/body.tex": "50d85873e59435f73de919bab1f111c69edbf809470e71229e4c890d12269d5a",
+    "audit/formal/latex/recorded-light-and-motion/publication.tex": "ecfe5be3699d207483f80a9e15c696fc4c7003534bcb4bcad00d116f48171c27",
+    "audit/research/recorded-light-and-motion/EVIDENCE.md": "1d43b76c749446e7e89f3022a86ed529a485188b474d2040259c8e810f7b0835",
+    "audit/research/recorded-light-and-motion/README.md": "35803c42f769125525db05cfc017896e1f7eaf624d1abb4796adbb4ea1225a3c",
+    "audit/research/recorded-light-and-motion/draw.py": "908aa7b2a0c835bbe06ec8d522e79fb60a5e3ec3d61bc7341aed561233d2c690",
+    "audit/research/recorded-light-and-motion/figures/measured-light-and-motion.pdf": "a18b27ed9dac5d7e7b57d87ad3106d59463bc141b98a6be78d6cdf64744b04b1",
+    "audit/research/recorded-light-and-motion/figures/measured-light-and-motion.svg": "d185429d3071901903b1235bcb9eb19f29571e6ca4cc589d4b2a4926b741ac1e",
+    "output/pdf/recorded-light-and-motion.pdf": "5196e1d576e5d5c25df43a8b21b04fafbd2d388d287b47d3eb8c23c2af2a7410"
+  },
+  "title": "What a recorded light level adds to a motion comparison",
+  "visual_lenses": {
+    "determinism and portable sources": "The two last native prints agree. Both editable figure and complete manuscript sources are supplied with their data.",
+    "grayscale and redundant labels": "Numerical values, named rules, dates and tally text distinguish every series without colour.",
+    "grid, spacing and sequence": "The count table precedes the comparison. Figure, method, decision and resource scope occupy consecutive pages.",
+    "hierarchy and typography": "Title, subordinate headings, caption, table text and centre equations are distinct. The byline is visible.",
+    "motif origin, coherence and restraint": "The repository's restrained title-page and footer elements repeat without encoding values.",
+    "normal and critical visual read": "All six normal pages, additional enlarged mathematical/table pages and the separate two-panel illustration were inspected.",
+    "palette and data separation": "Lapis, turquoise and earth accents follow the report palette. Legend text and distinct symbols identify the two periods.",
+    "print, links and native profile": "A4 size, embedded fonts, permitted source actions and the vector figure appear on the actual pages.",
+    "searchability and extraction": "Byline, probability formula, all six plotted counts and losses, and both reported atom pairs are printed as text."
+  }
+}

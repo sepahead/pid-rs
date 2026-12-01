@@ -1,0 +1,80 @@
+[
+  {
+    "kind": "external",
+    "authors": "Makkeh, Gutknecht and Wibral",
+    "title": "Introducing a differentiable measure of pointwise shared information",
+    "uri": "https://arxiv.org/pdf/2002.03356v5",
+    "doi": "10.1103/PhysRevE.103.032149",
+    "sha256": "5939ce0f4c727f1998040421c07a1689af1b8d9a35a0ee3c83fe25cd85263dc6",
+    "use": "Finite events Eqs. (15a,b) and inversion, component positivity Theorem IV.3; exclusive-or example Fig. 3H and section VI.B."
+  },
+  {
+    "kind": "external",
+    "authors": "Gutknecht, Wibral and Makkeh",
+    "title": "Bits and Pieces: Understanding Information Decomposition from Part-whole Relationships and Formal Logic",
+    "uri": "https://arxiv.org/pdf/2008.09535v2",
+    "doi": "10.1098/rspa.2021.0110",
+    "sha256": "dc65320690c85aa9617a0af469692200f991f24784aac5d7399fa2c6854533d3",
+    "use": "Antichains, parthood order and logical reconstruction."
+  },
+  {
+    "kind": "external",
+    "authors": "Lyu, Clark and Raviv",
+    "title": "Multivariate Partial Information Decomposition: Constructions, Inconsistencies, and Alternative Measures",
+    "uri": "https://arxiv.org/pdf/2508.05530v2",
+    "doi": "10.1103/8rzp-w5z1",
+    "sha256": "8d1b05fe87e78af58916c005200375b6d740b6e356b6a4ad05e3ca39ac09896c",
+    "use": "Preprint p.9 Eqs. (6), (8), (9) and p.16 Theorem 2. Its additional independent-identity and monotonicity hypotheses distinguish it from the signed MGW calculation."
+  },
+  {
+    "kind": "external",
+    "authors": "Gutknecht",
+    "title": "Partial Information Decomposition When Some Sources Are Known: A Source Chain Rule and a No-Go Theorem",
+    "uri": "https://arxiv.org/pdf/2610.33743v1",
+    "doi": "10.48550/arXiv.2610.33743",
+    "sha256": "e74541ab24496475a1a318aacb80c7662ff5e2c800437cef95da51979fddec57",
+    "use": "Context f_c(a)=f(a union c), Def. 3.1 and Thm. 3.9. A known context and the marginalized measured-source rule are different operations."
+  },
+  {
+    "kind": "external",
+    "authors": "Williams and Beer",
+    "title": "Nonnegative Decomposition of Multivariate Information",
+    "uri": "https://arxiv.org/pdf/1004.2515v1",
+    "doi": "10.48550/arXiv.1004.2515",
+    "sha256": "5654e8083b45f1c4fc92669996f647712322a3563a56252dbeb1d0ec46b24678",
+    "use": "Minimum over specific source information and redundancy lattice."
+  },
+  {
+    "kind": "data",
+    "authors": "Singh and Chaudhari",
+    "title": "Room Occupancy Estimation",
+    "uri": "https://archive.ics.uci.edu/static/public/864/room+occupancy+estimation.zip",
+    "doi": "10.24432/C5P605",
+    "sha256": "a0db79ee96ea297c22458ac77a28fba20d41246e75d24b2655ca3ab624cc08fd",
+    "use": "Exact UCI ZIP, 10,129 unfiltered empirical rows. CC BY 4.0."
+  },
+  {
+    "kind": "project",
+    "authors": "Sepehr Mahmoudian",
+    "title": "SXPID_ALLOCATION_L1_BOUND_2026_10_12.md.txt",
+    "uri": "https://github.com/sepahead/pid-rs/blob/287a2857269102eac6b17b0a7d752d7b2b67b4cd/audit/archive/retained-worktree-fragments-20261113/payload/shared-pending-v1/output/SXPID_ALLOCATION_L1_BOUND_2026_10_12.md.txt",
+    "sha256": "9512bd9c5a22595c12ac4dd1ed1690a5befcead54ad66937affa5eee417a0414",
+    "use": "Earlier one-retained-source upper bound, exact overlap identity and constant-source embedding."
+  },
+  {
+    "kind": "project",
+    "authors": "Sepehr Mahmoudian",
+    "title": "CONSTANT_CHANNEL_OCCUPANCY_SCREEN_2026_10_12.md.txt",
+    "uri": "https://github.com/sepahead/pid-rs/blob/287a2857269102eac6b17b0a7d752d7b2b67b4cd/audit/archive/retained-worktree-fragments-20261113/payload/shared-pending-v1/output/CONSTANT_CHANNEL_OCCUPANCY_SCREEN_2026_10_12.md.txt",
+    "sha256": "f80ce815ac954bedad6e1885ca5676839afabb2d2f41084543379c6910d9c65d",
+    "use": "Original exact recorded counts, 13-node test, same-data prediction and acquisition limitations."
+  },
+  {
+    "kind": "external",
+    "authors": "Bertschinger, Rauh, Olbrich, Jost and Ay",
+    "title": "Quantifying Unique Information",
+    "uri": "https://www.mdpi.com/1099-4300/16/4/2161",
+    "doi": "10.3390/e16042161",
+    "use": "Bivariate minimization over fixed individual source–target marginals; exclusive-or comparator. Version-of-record article consulted online."
+  }
+]

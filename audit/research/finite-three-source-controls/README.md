@@ -70,4 +70,6 @@ Review therefore distinguished carrier membership, antichain validity, empty fam
 
 The companion [weighted-count study](../three-source-alphabet-counts/README.md) uses the same three source positions to prove 22 statements about arbitrary coordinate labels and finite weighted observations.
 
+On 26 November 2026 a separate [count-file study](../categorical-count-order/README.md) checked the original 18 positions and all 324 matrix entries against actual integer event counts. Three target queries recover the full order. It gives an additional test of the decoded count interface. The twelve altered-definition comparisons above retain their original scope. [Standalone paper](../../../output/pdf/categorical-count-order.pdf)
+
 **Citation.** Sepehr Mahmoudian (2026), *Twelve controls for a finite three-source registry*. Include the exact repository commit or release. [Software citation](../../../CITATION.cff)

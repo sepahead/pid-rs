@@ -1,0 +1,69 @@
+{
+  "four_observations": {
+    "after_replacement": {
+      "0,0": "1/2",
+      "1,1": "1/2"
+    },
+    "after_selection": {
+      "0,0": "1/2",
+      "1,1": "1/2"
+    },
+    "observations": 4,
+    "reading_and_target": {
+      "0,0": "1/2",
+      "1,1": "1/2"
+    },
+    "selected_observations": 2
+  },
+  "october_recording": {
+    "observations": 10129,
+    "selected_observations": 8931,
+    "source_sha256": "f80ce815ac954bedad6e1885ca5676839afabb2d2f41084543379c6910d9c65d",
+    "target_zero_given_motion_00": "8204/8931",
+    "target_zero_overall": "8228/10129"
+  },
+  "one_equal_conditional": {
+    "after_replacement": {
+      "0,0": "1/2",
+      "1,1": "1/2"
+    },
+    "after_selection": {
+      "0,0": "1/2",
+      "1,1": "1/2"
+    },
+    "observations": 4,
+    "reading_and_target": {
+      "0,0": "1/2",
+      "1,1": "1/2"
+    },
+    "selected_observations": 2
+  },
+  "two_observations": {
+    "after_replacement": {
+      "0,0": "1/2",
+      "1,1": "1/2"
+    },
+    "after_selection": {
+      "0,0": "1"
+    },
+    "observations": 2,
+    "reading_and_target": {
+      "0,0": "1/2",
+      "1,1": "1/2"
+    },
+    "selected_observations": 1
+  },
+  "unobserved_label": {
+    "after_replacement": {
+      "0,0": "1/2",
+      "1,1": "1/2"
+    },
+    "after_selection": null,
+    "observations": 2,
+    "reading_and_target": {
+      "0,0": "1/2",
+      "1,1": "1/2"
+    },
+    "selected_observations": 0
+  }
+}

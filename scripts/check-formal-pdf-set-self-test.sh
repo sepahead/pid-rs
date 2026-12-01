@@ -110,6 +110,19 @@ MARKDOWN_SOURCES=(
   audit/formal/lean-prefix-mgw-mean/EXPOSITION.current.md
   audit/evidence/real-occupancy-sensors-example-2026-09-08.md
   SXPID3_SOURCE_MARGINAL_AND_BOUNDED_AUDIT.md
+  audit/research/categorical-state-arrays/README.md
+  audit/research/categorical-whole-count-input/README.md
+  audit/research/categorical-counted-events/README.md
+  audit/research/categorical-count-order/README.md
+  audit/research/categorical-target-replacement/README.md
+  audit/research/independent-categorical-order/README.md
+  audit/research/categorical-decoded-inversion/README.md
+  audit/research/categorical-decoded-product-checks/README.md
+  audit/research/categorical-agreement-and-test-size/README.md
+  audit/research/independent-label-shared-exclusions/README.md
+  audit/research/signed-motion-marginal-envelopes/README.md
+  audit/research/recorded-light-and-motion/README.md
+  MATHEMATICAL_FOUNDATIONS_2026_11.md
 )
 STANDALONE=(
   angular-four-moment-radius
@@ -168,6 +181,19 @@ STANDALONE=(
   sxpid3-source-marginal-and-bounded-audit
   canonical-count-tables
   two-source-sxpid-count-atom-bridge
+  categorical-state-arrays
+  categorical-whole-count-input
+  categorical-counted-events
+  categorical-count-order
+  categorical-target-replacement
+  independent-categorical-order
+  categorical-decoded-inversion
+  categorical-decoded-product-checks
+  categorical-agreement-and-test-size
+  independent-label-shared-exclusions
+  signed-motion-marginal-envelopes
+  recorded-light-and-motion
+  mathematical-foundations-reader
 )
 FRAGMENT=pid-discovery-verification-and-durability-blueprint-header
 

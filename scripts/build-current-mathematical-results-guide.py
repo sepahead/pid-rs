@@ -86,8 +86,18 @@ def build_figures(work, env):
     sheet.write_text('text { font-family: "Source Sans Pro"; }\n', encoding="utf-8")
     render_env = {**env, "FONTCONFIG_FILE": str(config), "PANGOCAIRO_BACKEND": "fc"}
     for study, diagram in (
+        ("independent-label-shared-exclusions", "label-gap"),
+        ("signed-motion-marginal-envelopes", "motion-groups"),
+        ("recorded-light-and-motion", "measured-light-and-motion"),
         ("robot-wrist-copied-target", "force-copy-atoms"),
         ("dendritic-stimulus-resolution", "five-contributions"),
+        ("categorical-agreement-and-test-size", "query-agreement"),
+        ("categorical-decoded-inversion", "count-products"),
+        ("categorical-count-order", "count-order-chains"),
+        ("categorical-target-replacement", "replacement-thresholds"),
+        ("independent-categorical-order", "product-source-counts"),
+        ("categorical-counted-events", "counted-event-example"),
+        ("categorical-whole-count-input", "count-input-boundaries"),
         ("categorical-third-source-budget-sharpness", "copy-target-counts"),
         ("angular-ray-monotonicity", "angular-ray-thresholds"),
         ("strict-neighbour-count-geometry", "counts-and-distances"),

@@ -1,0 +1,174 @@
+{
+  "study": "MGW-FINITE-REPLACEMENT-SHARP-MARGINAL-01:r1",
+  "scope": "Single author-run reproducible finite count result and native print against shared original data. No hosted publication or empirical generalization is claimed.",
+  "scientific_code": {
+    "DETAILS.json": "4d93ab732b42956706e6bd57a15d4de710bb4124754e0912d45c20e9a8b7268a",
+    "RESULT.json": "b49fa056256d24df2dcc2b37bdc348761af1539b76ab0776caa19633a9e4183d",
+    "counts.py": "4dd7d8c4c3c00898ef797f2bcdad06d45ea216e0242c880bc7d08292eef53f9f"
+  },
+  "earlier_vector_sha256": "9ad12adc23e811616bad455014e092fc7a888b02c4f0632ed14f87d5e9c5909b",
+  "earlier_paper_sha256": "d67f169f9f102a8d040fe41ac585debadf85b82df62cea78ed8a6abce64465c9",
+  "current_paper_sha256": "ba1a0f9abd32fb06f0e16aaee176edc870009423489c3198b4b5285987527f74",
+  "current_vector_sha256": "bec5565b57f322383495cb2cf84e2ea3c69dda686b3a2d4a9b86d3eaffba0d32",
+  "current_svg_sha256": "5ab5a944451ba1efa225f1952f905b049ea6c091b2717440a6dec9823862d39d",
+  "original_layout_failure": "First TeX build refused a 17.86623-point overfull API name. The scientific result was unchanged.",
+  "first_decimal_display_failure": "Printed 0.05364 and 1.71175 are not respectively guaranteed lower and upper limits. The actual initial SVG fails the independently written assertion.",
+  "native_body_matches_markdown_after_final_eof_fix": true,
+  "visual_inspection": [
+    "Hierarchy: p1 title, question and numeric finding precede the event formulas.",
+    "Typography: the natural-log unit and atom definition are searchable and readable on p1.",
+    "Grid: table cells and group counts on pp2 and 5 align across columns.",
+    "Spacing: the figure, its legend, caption and following input-statistics paragraph fit together on p2.",
+    "Narrative order: pp3–5 establish projection, attainment and the two-member observation before comparison.",
+    "Motif provenance: the native publication uses the repository technical-report layout.",
+    "Motif coherence: repeated page header and faint corner mark keep the chart in the same report family.",
+    "Ornamental restraint: the corner pattern stays clear of formulas and text.",
+    "Palette identity: primary headings are lapis, subordinate styling turquoise, and the upper bound uses bronze.",
+    "Pattern/data separation: only explicit text, bars, x positions and shapes convey the numerical inputs.",
+    "Color-redundant labels: a circle, open square and diamond differentiate the three values, with textual roles.",
+    "Grayscale legibility: the different shape/labels and numerical column remain usable without hue.",
+    "Live text and logical extraction: all eight pages have the declared searchable anchors and 32 public URI annotations.",
+    "Print fidelity: compared the integral data on p2, quantifier on p5 and examples on p6 with their raw count outputs.",
+    "Page profile: eight searchable A4 PDF 1.7 pages. The included separate vector is PDF 1.7 or lower and the fonts are embedded.",
+    "Link scope: technical links resolve to the source locations; the native URI annotations are all HTTPS.",
+    "Determinism: last two original native passes and all scientific replay bytes match.",
+    "Source and derived artwork: the generator uses the stored rational grid endpoints, with a separate source-level verifier.",
+    "Portable dependencies: original packaged UCI ZIP and source accompany the native study. Its shared TeX assets belong to the repository.",
+    "Actual reading: opened all eight in two contact sheets and pp2,4,5,8 at 150dpi, plus the 130dpi stand-alone chart."
+  ],
+  "metadata_and_scope": {
+    "pages": 8,
+    "native_format": "PDF 1.7",
+    "data_text": "embedded and searchable",
+    "native_document_tagged": false,
+    "multirow_table": "source supplied, PDF untagged",
+    "byline": "Sepehr Mahmoudian",
+    "high_risk_pages": [
+      2,
+      4,
+      5,
+      8
+    ],
+    "pdf_links": 32
+  },
+  "checked_commands": {
+    "normal_finite": {
+      "status": 0,
+      "elapsed_seconds": 30.84831725002732,
+      "max_sampled_group_rss_bytes": 69189632,
+      "samples": 30,
+      "rss_limit_bytes": 1073741824,
+      "wall_limit_seconds": 600,
+      "result.json_sha256": "9eb7c3490a2bd94a85ade7425cf61dd18be4eaedeba6a4e4bb618bb268577705",
+      "stdout_sha256": "c5a7a105c94e94ce2e8fdab9f21635d302e58ea1b2ce150bd37baadb5b20a0da",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_stdout": {
+        "full_census_recomputed": true,
+        "record_alterations_rejected": [
+          "swapped donor cells",
+          "maximum time gap removed",
+          "wrong units",
+          "invented number of marginals",
+          "total movement equals zero target-copy loss",
+          "mutually independent marginal implies zero conditional gain",
+          "equal joint information implies equal minimum",
+          "all shared branches treated as a joint branch",
+          "maximum across 108 means substituted for signed sum",
+          "all occupied joint keys counted once",
+          "wrong retained-copy change direction"
+        ],
+        "source_and_counts": true
+      }
+    },
+    "optimized_finite": {
+      "status": 0,
+      "elapsed_seconds": 30.87572191702202,
+      "max_sampled_group_rss_bytes": 71467008,
+      "samples": 30,
+      "rss_limit_bytes": 1073741824,
+      "wall_limit_seconds": 600,
+      "result.json_sha256": "5760f5abecfdb3461d564fbf00965c9dff8745d3941dcaf998b06ce7e735ed11",
+      "stdout_sha256": "c5a7a105c94e94ce2e8fdab9f21635d302e58ea1b2ce150bd37baadb5b20a0da",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "actual_stdout": {
+        "full_census_recomputed": true,
+        "record_alterations_rejected": [
+          "swapped donor cells",
+          "maximum time gap removed",
+          "wrong units",
+          "invented number of marginals",
+          "total movement equals zero target-copy loss",
+          "mutually independent marginal implies zero conditional gain",
+          "equal joint information implies equal minimum",
+          "all shared branches treated as a joint branch",
+          "maximum across 108 means substituted for signed sum",
+          "all occupied joint keys counted once",
+          "wrong retained-copy change direction"
+        ],
+        "source_and_counts": true
+      }
+    },
+    "print": {
+      "status": 0,
+      "elapsed_seconds": 9.317403124994598,
+      "max_sampled_group_rss_bytes": 693960704,
+      "samples": 9,
+      "rss_limit_bytes": 1073741824,
+      "wall_limit_seconds": 720,
+      "result.json_sha256": "b51e1d80b169ea8dbdded869809fe2b19559f264cb908fc1b35fc49a895f3fcb",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "physical": {
+      "status": 0,
+      "elapsed_seconds": 3.093912958051078,
+      "max_sampled_group_rss_bytes": 67305472,
+      "samples": 3,
+      "rss_limit_bytes": 1073741824,
+      "wall_limit_seconds": 400,
+      "result.json_sha256": "b75f9b3e7e04bbcdf334e937c57f2840c672a1a927bf2cd80bbabc036d660689",
+      "stdout_sha256": "6881d4cff13b7912ea6e8a9713e795e3402ac157db76bf96a1e6ced3a3d33d8c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "figure_adverse": {
+    "ordinary": {
+      "stdout_sha256": "3dd354c91e12ee86f306140ee0319b93df76636dc719fa3b87f99caeab1483d9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data": {
+        "refused": [
+          "actual first vector",
+          "overstated shared limit",
+          "understated ceiling",
+          "approximation sign missing"
+        ],
+        "verified_five_decimal_limits": {
+          "ceiling": "1.71176",
+          "shared": "0.05363",
+          "synergy": "0.00546",
+          "unique_first": "0.01806",
+          "unique_second": "0.01973"
+        }
+      }
+    },
+    "optimized": {
+      "stdout_sha256": "3dd354c91e12ee86f306140ee0319b93df76636dc719fa3b87f99caeab1483d9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "data": {
+        "refused": [
+          "actual first vector",
+          "overstated shared limit",
+          "understated ceiling",
+          "approximation sign missing"
+        ],
+        "verified_five_decimal_limits": {
+          "ceiling": "1.71176",
+          "shared": "0.05363",
+          "synergy": "0.00546",
+          "unique_first": "0.01806",
+          "unique_second": "0.01973"
+        }
+      }
+    }
+  }
+}

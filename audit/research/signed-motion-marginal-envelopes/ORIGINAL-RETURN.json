@@ -1,0 +1,23 @@
+{
+  "optimized": {
+    "elapsed_seconds": 38.22903654095717,
+    "max_sampled_group_rss_bytes": 74530816,
+    "rss_limit_bytes": 1073741824,
+    "samples": 37,
+    "status": 0,
+    "wall_limit_seconds": 600
+  },
+  "ordinary": {
+    "elapsed_seconds": 37.16843316704035,
+    "max_sampled_group_rss_bytes": 66781184,
+    "rss_limit_bytes": 1073741824,
+    "samples": 36,
+    "status": 0,
+    "wall_limit_seconds": 600
+  },
+  "scientific_and_details": {
+    "DETAILS.json": "4d93ab732b42956706e6bd57a15d4de710bb4124754e0912d45c20e9a8b7268a",
+    "RESULT.json": "b49fa056256d24df2dcc2b37bdc348761af1539b76ab0776caa19633a9e4183d",
+    "counts.py": "4dd7d8c4c3c00898ef797f2bcdad06d45ea216e0242c880bc7d08292eef53f9f"
+  }
+}

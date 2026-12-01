@@ -1,0 +1,55 @@
+{
+  "kullback-leibler1951": {
+    "article_one_based_pdf_pages": [
+      81,
+      88
+    ],
+    "authors": [
+      "Solomon Kullback",
+      "Richard A. Leibler"
+    ],
+    "doi": "10.1214/aoms/1177729694",
+    "issue": 1,
+    "journal": "The Annals of Mathematical Statistics",
+    "printed_byline": "S. Kullback and R. A. Leibler",
+    "printed_pages": "79–86",
+    "scan_url": "https://archive.org/details/sim_annals-of-mathematical-statistics_1951-03_22_1/page/79/mode/1up",
+    "title": "On Information and Sufficiency",
+    "use": "Printed page 79 identifies the original authors. Printed page 80, equations 2.3–2.4, gives the directed mean log likelihood ratio. The present proof uses finite sums over the positive support.",
+    "volume": 22,
+    "whole_issue_bytes": 40911406,
+    "whole_issue_pages": 172,
+    "whole_issue_sha256": "e283390ed226bd30cb0bfa9904e11951f9f9872b6b474d4ec6c491b8a8b82078",
+    "year": 1951
+  },
+  "lee1999": {
+    "bytes": 703657,
+    "pages": 8,
+    "scope": "primary paper in its own terms",
+    "sha256": "909d85cc2aaeb62a4ef850d100d880662a822e16e900eca8a5e978dccf3ae94b",
+    "url": "https://aclanthology.org/P99-1004.pdf",
+    "use": "Section 4, originally defines the skew divergence with the second argument as reference"
+  },
+  "lee2001": {
+    "bytes": 155823,
+    "pages": 8,
+    "scope": "primary paper in its own terms",
+    "sha256": "e8494de13d44f758148a40cb283a085cd1863eeaf5b008ad09108babeb4b21ea",
+    "url": "https://proceedings.mlr.press/r3/lee01a/lee01a.pdf",
+    "use": "Table 1, s_alpha(q,r) = D(r || alpha q+(1-alpha)r)"
+  },
+  "mgw-v5": {
+    "bytes": 1002114,
+    "pages": 19,
+    "scope": "primary paper in its own terms",
+    "sha256": "5939ce0f4c727f1998040421c07a1689af1b8d9a35a0ee3c83fe25cd85263dc6",
+    "url": "https://arxiv.org/pdf/2002.03356v5"
+  },
+  "williams-beer-v1": {
+    "bytes": 1944029,
+    "pages": 14,
+    "scope": "primary paper in its own terms",
+    "sha256": "5654e8083b45f1c4fc92669996f647712322a3563a56252dbeb1d0ec46b24678",
+    "url": "https://arxiv.org/pdf/1004.2515v1"
+  }
+}

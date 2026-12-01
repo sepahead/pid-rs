@@ -309,18 +309,37 @@ an absolute $32\,\mathtt{f64::EPSILON}$-nat ceiling for categorical estimator ou
 separate stability cases use the documented $256\,\mathtt{f64::EPSILON}$ bounded-operation
 tolerance, exact positive zero, and naive-route separation rule.
 
-## Conditional KSG MI
+<a id="conditional-ksg-mi"></a>
 
-The stable Euclidean/Chebyshev KSG reporting API requires an explicit assertion of regular,
+## Population assumptions for the pairwise KSG estimate
+
+The stable report estimates the mutual information of two variables. It uses the largest absolute
+coordinate difference (Chebyshev distance). The caller must assume regular,
 full-dimensional, absolutely continuous marginal and joint population laws with finite mutual
 information. A finite sample cannot prove that assertion.
 
-- Exact ties, duplicate rows, zero radii, and ambiguous positive k-th shells are incompatible with
-  the implemented continuous rank formulas and fail closed.
+For a finite example, take the three points (0, 0), (1, ½) and (3, 4) and select one
+nearest neighbour. The strict marginal counts are (0, 1), (0, 1) and (2, 0). The three
+local terms are ½, ½ and 0 nats. Their mean is ⅓ nat. Swapping the two coordinates
+preserves the mean. The native report also records a refused tie and a two-point input
+with the smallest positive binary64 radius. Binary64 is the 64-bit floating-point
+format used here. [Original count reader](audit/evidence/ksg-three-row-counts-2026-11-26/native_count_reader.py)
+and [exact native output](audit/evidence/ksg-three-row-counts-2026-11-26/native-counts.json).
+
+To repeat the original native observation, give the count reader the directory that contains
+the recorded `binding-build-wheel-r2` build and a Git checkout containing commit
+`89d2051396a5159feaa00569363ca72267c4ae44`, in that order. It checks the wheel digest,
+the extracted files and the Cargo inputs before it calls the binding. Run it with the
+compatible Python interpreter and NumPy. The output records the source and wheel used.
+
+- The software rejects duplicate input rows, a zero joint radius, and a tie at the requested
+  neighbour rank. A unique neighbour at that distance can still count in one marginal. For
+  example, at joint distance 1 its coordinate distances can be 1 and ½. The strict test counts
+  this neighbour only in the second coordinate. [Counting rule and assumptions](audit/research/strict-neighbour-count-geometry/README.md)
 - All-unique observations do not prove continuity, a common reference measure, or finite MI.
 - A deterministic continuous map has singular joint support and can have infinite MI.
-- Bias and variance grow in high dimension, under strong dependence, and when neighbourhood radii
-  are nonlocal. Passing a one-dimensional Gaussian oracle is not universal validation.
+- High dimension and dependent observations can affect bias and variance. A distant neighbour
+  can lie in a region with a different density. The Gaussian benchmark covers its stated law.
 - Finite-sample KSG values can be negative. Scalar clamping is a presentation policy. PID2 uses
   the signed MI inputs. Replacing one before atom construction changes the supplied coordinates,
   while the exact-real reconstruction still holds for those coordinates. [Worked example](audit/evidence/pid2-signed-input-reconstruction-2026-11-18.md).

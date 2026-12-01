@@ -18,6 +18,8 @@ $$
 
 These are two different conditions. Pairwise distinctness says that the listed codes differ. Identifying this list with all valid families would also require showing $v(c_i)=1$ for each index. A list with one replaced by a distinct invalid code could still pass both conditions. The check should be cited for the conjunction it contains. [Exact second assertion](../../formal/finite-smt39-qualification-v1/raw/W02-exactly-18-distinct/generator.stdout.smt2)
 
+On 26 November 2026 a separate check verified that each of the 18 original literal codes is valid and occupies the expected position. One nine-row count file also recovers every rule comparison. W02 retains its two original conditions above. [Additional source and count checks](../categorical-count-order/README.md) · [Standalone paper](../../../output/pdf/categorical-count-order.pdf)
+
 ---
 
 ## Counting by hand

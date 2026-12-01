@@ -52,12 +52,21 @@ STANDALONE_MARKDOWN_PAPERS=(
   "angular-quadrature-grid"
   "angular-ray-monotonicity"
   "categorical-state-token"
+  "categorical-state-arrays"
+  "categorical-whole-count-input"
+  "categorical-counted-events"
+  "categorical-count-order"
+  "categorical-target-replacement"
+  "independent-categorical-order"
+  "categorical-decoded-inversion"
+  "categorical-decoded-product-checks"
+  "dendritic-stimulus-resolution"
+  "categorical-agreement-and-test-size"
   "strict-neighbour-count-geometry"
+  "categorical-third-source-budget-sharpness"
   "nested-categorical-sources"
   "signed-log-certificate-enclosure"
   "robot-wrist-slope-signs"
-  "dendritic-stimulus-resolution"
-  "categorical-third-source-budget-sharpness"
   "robot-wrist-copied-target"
   "mathematical-results-guide-current"
   "finite-copy-bootstrap-coverage"
@@ -87,6 +96,10 @@ STANDALONE_MARKDOWN_PAPERS=(
   "prefix-mgw-mean"
   "recorded-office-sensors"
   "sxpid3-source-marginal-and-bounded-audit"
+  "independent-label-shared-exclusions"
+  "signed-motion-marginal-envelopes"
+  "recorded-light-and-motion"
+  "mathematical-foundations-reader"
 )
 
 STANDALONE_MARKDOWN_SOURCES=(
@@ -96,12 +109,21 @@ STANDALONE_MARKDOWN_SOURCES=(
   "audit/research/angular-quadrature-grid/EXPOSITION.md"
   "audit/research/angular-ray-monotonicity/EXPOSITION.md"
   "audit/research/categorical-state-token/README.md"
+  "audit/research/categorical-state-arrays/README.md"
+  "audit/research/categorical-whole-count-input/README.md"
+  "audit/research/categorical-counted-events/README.md"
+  "audit/research/categorical-count-order/README.md"
+  "audit/research/categorical-target-replacement/README.md"
+  "audit/research/independent-categorical-order/README.md"
+  "audit/research/categorical-decoded-inversion/README.md"
+  "audit/research/categorical-decoded-product-checks/README.md"
+  "audit/research/dendritic-stimulus-resolution/README.md"
+  "audit/research/categorical-agreement-and-test-size/README.md"
   "audit/research/strict-neighbour-count-geometry/README.md"
+  "audit/research/categorical-third-source-budget-sharpness/EXPOSITION.md"
   "audit/research/nested-categorical-sources/EXPOSITION.md"
   "audit/research/signed-log-certificate-enclosure/EXPOSITION.md"
   "audit/research/robot-wrist-slope-signs/EXPOSITION.md"
-  "audit/research/dendritic-stimulus-resolution/README.md"
-  "audit/research/categorical-third-source-budget-sharpness/EXPOSITION.md"
   "audit/research/robot-wrist-copied-target/README.md"
   "MATHEMATICAL_RESULTS_GUIDE_CURRENT.md"
   "FINITE_COPY_BOOTSTRAP_COVERAGE.md"
@@ -131,6 +153,10 @@ STANDALONE_MARKDOWN_SOURCES=(
   "audit/formal/lean-prefix-mgw-mean/EXPOSITION.current.md"
   "audit/evidence/real-occupancy-sensors-example-2026-09-08.md"
   "SXPID3_SOURCE_MARGINAL_AND_BOUNDED_AUDIT.md"
+  "audit/research/independent-label-shared-exclusions/README.md"
+  "audit/research/signed-motion-marginal-envelopes/README.md"
+  "audit/research/recorded-light-and-motion/README.md"
+  "MATHEMATICAL_FOUNDATIONS_2026_11.md"
 )
 
 LATEX_RENDER_FRAGMENTS=(
@@ -331,6 +357,8 @@ python3 -O -I -S -B scripts/check-report-source-links.py
 
 python3 -I -S -B audit/research/robot-wrist-slope-signs/trace_provenance.py --self-test
 python3 -O -I -S -B audit/research/robot-wrist-slope-signs/trace_provenance.py --self-test
+python3 -I -S -B audit/research/robot-wrist-slope-signs/compare_imin.py --self-test
+python3 -O -I -S -B audit/research/robot-wrist-slope-signs/compare_imin.py --self-test
 
 # Exercise the finite checkers in both Python modes. The stock Lean proof
 # replays have their own commands and require the specified compiler.
@@ -346,11 +374,148 @@ for checker in \
   audit/research/angular-ray-monotonicity/replay.py \
   audit/research/categorical-state-token/finite.py \
   audit/research/strict-neighbour-count-geometry/check.py \
+  audit/research/categorical-third-source-budget-sharpness/replay.py \
   audit/research/nested-categorical-sources/replay.py \
   audit/formal/three-source-original-premises/replay.py; do
   python3 -I -S -B "$checker" --self-test
   python3 -O -I -S -B "$checker" --self-test
 done
+# Replay both original executable input panels. The saved mathematical proof
+# records and the full stock compiler replays have separate checks.
+(
+  input_work="$(mktemp -d "$FORMAL_TMP_ROOT/pid-rs-categorical-inputs.XXXXXX")"
+  trap 'rm -rf -- "$input_work"' EXIT
+  state_source="audit/research/categorical-state-arrays/stock"
+  table_source="audit/research/categorical-whole-count-input/stock"
+  event_source="audit/research/categorical-counted-events"
+  for mode in ordinary optimized; do
+    reader=(python3)
+    if [[ "$mode" == optimized ]]; then reader+=(-O); fi
+    reader+=(-I -S -B)
+    "${reader[@]}" "$state_source/contract/whole_input.py" "$state_source/original/wire.py" > "$input_work/states.json"
+    cmp "$state_source/observed/whole-input.json" "$input_work/states.json"
+    "${reader[@]}" "$table_source/contract/reference.py" "$table_source/original/wire.py" > "$input_work/tables.json"
+    cmp "$table_source/observed/true-reference.txt" "$input_work/tables.json"
+    echo "The 100 state-field inputs and 57 complete table inputs match in $mode Python."
+    cap_source="audit/research/categorical-whole-count-input/row-capacity"
+    wire="$table_source/original/wire.py"
+    wire_sha="de02bbc22fb26c7d94c3cd79af7f4dee075c5096ac3bceab571756a0bd2a0608"
+    "${reader[@]}" "$cap_source/count_envelopes.py" > "$input_work/digits.json"
+    cmp "$cap_source/digit-envelopes.json" "$input_work/digits.json"
+    "${reader[@]}" "$cap_source/endpoint_rows.py" "$wire" "$wire_sha" > "$input_work/variable.json"
+    cmp "$cap_source/original-wire-117.json" "$input_work/variable.json"
+    "${reader[@]}" "$cap_source/count_one_endpoint.py" "$wire" "$wire_sha" > "$input_work/unit.json"
+    cmp "$cap_source/original-wire-125.json" "$input_work/unit.json"
+    echo "The three row-capacity records match in $mode Python."
+    "${reader[@]}" "$table_source/replay.py" --self-test
+    "${reader[@]}" "$event_source/stock/replay.py" --self-test
+    "${reader[@]}" "$event_source/missing_query.py" > "$input_work/event-domain.json"
+    cmp "$event_source/MISSING-QUERY.json" "$input_work/event-domain.json"
+    echo "All six occupied and unoccupied event-domain cases match in $mode Python."
+  done
+)
+# Compare finite rational products and the 651-setting analysis in both Python modes.
+(
+  result_dir="$(mktemp -d "$FORMAL_TMP_ROOT/pid-rs-decoded-products.XXXXXX")"
+  trap 'rm -f -- "$result_dir/examples.json"; rmdir -- "$result_dir"' EXIT
+  joined="audit/research/categorical-decoded-inversion"
+  for mode in ordinary optimized; do
+    reader=(python3)
+    if [[ "$mode" == optimized ]]; then reader+=(-O); fi
+    reader+=(-I -S -B)
+    "${reader[@]}" audit/research/categorical-decoded-cumulative-products/stock/replay.py
+    "${reader[@]}" audit/research/categorical-decoded-cumulative-products/stock/replay.py --self-test
+    "${reader[@]}" "$joined/stock/replay.py" read
+    "${reader[@]}" "$joined/examples/check.py" > "$result_dir/examples.json"
+    cmp "$joined/examples/checked.json" "$result_dir/examples.json"
+    "${reader[@]}" audit/research/categorical-decoded-product-checks/check.py
+    "${reader[@]}" audit/research/dendritic-stimulus-resolution/check.py --self-test
+  done
+)
+
+# Check the reference-pattern comparison, sample-size construction and sampling cases.
+(
+  study="audit/research/categorical-agreement-and-test-size"
+  result_dir="$(mktemp -d "$FORMAL_TMP_ROOT/pid-rs-categorical-agreement.XXXXXX")"
+  trap 'rm -f -- "$result_dir/main.json" "$result_dir/independent.json" "$result_dir/word.json" "$result_dir/sampling.json"; rmdir -- "$result_dir"' EXIT
+  for mode in ordinary optimized; do
+    reader=(python3)
+    if [[ "$mode" == optimized ]]; then reader+=(-O); fi
+    reader+=(-I -S -B)
+    "${reader[@]}" "$study/check.py" > "$result_dir/main.json"
+    cmp "$study/ordinary.json" "$result_dir/main.json"
+    "${reader[@]}" "$study/independent/check.py" "$study/independent/wire.py" --save-encoded-word "$result_dir/word.json" > "$result_dir/independent.json"
+    cmp "$study/independent/ORDINARY.json" "$result_dir/independent.json"
+    cmp "$study/independent/TEN-KEYS-16-OBSERVATIONS.json" "$result_dir/word.json"
+    "${reader[@]}" "$study/sampling.py" > "$result_dir/sampling.json"
+    cmp "$study/sampling.json" "$result_dir/sampling.json"
+  done
+)
+
+# Read the finite count and score records against the selected source files.
+(
+  order_work="$(mktemp -d "$FORMAL_TMP_ROOT/pid-rs-count-order.XXXXXX")"
+  trap 'rm -rf -- "$order_work"' EXIT
+  cd "audit/research/categorical-count-order"
+
+  compare_order_record() {
+    local expected="$1"
+    shift
+    "${reader[@]}" "$@" > "$order_work/observed.json"
+    cmp "$expected" "$order_work/observed.json"
+  }
+
+  for mode in ordinary optimized; do
+    reader=(python3)
+    if [[ "$mode" == optimized ]]; then reader+=(-O); fi
+    reader+=(-I -S -B)
+    compare_order_record finite/observed.json finite/replay.py --self-test
+    compare_order_record finite/BYTE-ALPHABET.json finite/check_alphabet.py
+    compare_order_record single-table/SINGLE-FILE-ORDER.json single-table/replay.py --self-test
+    compare_order_record general/RESULT.json general/protected/judge.py general/candidate/partitions.json
+    compare_order_record signed/SIGNED.json signed/check.py --self-test
+    compare_order_record signed/universal/RESULT.json signed/universal/replay.py --self-test
+    compare_order_record signed/two-target/RESULT.json signed/two-target/check.py --self-test
+    compare_order_record figures/SOURCE-CHECK.json figures/check_source.py
+    compare_order_record figures/independent-source-check/original-result.json \
+      figures/independent-source-check/check.py --contract ../categorical-counted-events/stock/contract \
+      --selected finite/words/combined.json --generator figures/history/generate-before-source-check.py.source \
+      --work "$order_work/chart-earlier-$mode"
+    compare_order_record figures/independent-source-check/corrected-result.json \
+      figures/independent-source-check/check.py --contract ../categorical-counted-events/stock/contract \
+      --selected finite/words/combined.json --generator figures/generate.py \
+      --work "$order_work/chart-current-$mode" --fixed
+    compare_order_record signed/two-target/independent/ordinary.json \
+      signed/two-target/independent/count_profiles.py signed/two-target
+    "${reader[@]}" stock/replay.py
+    echo "Eleven categorical count-order records match in $mode Python."
+  done
+)
+
+# Repeat the two finite comparisons under both interpreter modes.
+(
+  comparison_work="$(mktemp -d "$FORMAL_TMP_ROOT/pid-rs-target-comparisons.XXXXXX")"
+  trap 'rm -f -- "$comparison_work/product-controls.json"; rmdir -- "$comparison_work"' EXIT
+  replacement="audit/research/categorical-target-replacement"
+  product="audit/research/independent-categorical-order"
+
+  for comparison_mode in ordinary optimized; do
+    comparison_reader=(python3)
+    if [[ "$comparison_mode" == optimized ]]; then comparison_reader+=(-O); fi
+    comparison_reader+=(-I -S -B)
+    "${comparison_reader[@]}" "$replacement/replay.py"
+    "${comparison_reader[@]}" "$product/replay.py"
+    "${comparison_reader[@]}" "$product/reference/check_controls.py" > "$comparison_work/product-controls.json"
+    cmp "$product/observed/controls.json" "$comparison_work/product-controls.json"
+    echo "The independent product controls match the stored record in $comparison_mode Python."
+    if [[ "$MODE" == "--exact" ]]; then
+      "${comparison_reader[@]}" "$replacement/publication-controls.py"
+      "${comparison_reader[@]}" "$product/figures/check.py" > /dev/null
+      echo "Both source-bound figures passed the original print controls in $comparison_mode Python."
+    fi
+  done
+)
+
 # The strict transcript controls use only the standard library. NumPy is
 # required for the full native comparison described by the September run.sh.
 python3 -I -S -B audit/evidence/cross-implementation-reverification-2026-09-26/python/checker_self_test_v2_controls.py
@@ -371,6 +536,7 @@ python3 -O -I -S -B audit/research/signed-log-certificate-enclosure/check.py
   python3 -O -I -S -B audit/research/signed-log-certificate-enclosure/counted-examples/replay.py --out "$counted_root/optimized"
 )
 
+# The sample laws and exact products have no external dependencies.
 (
   budget_work="$(mktemp -d "$FORMAL_TMP_ROOT/pid-rs-five-categorical-positions.XXXXXX")"
   trap 'rm -rf -- "$budget_work"' EXIT
@@ -394,6 +560,7 @@ python3 -O -I -S -B audit/research/signed-log-certificate-enclosure/check.py
     compare_count_record independent/copy-target/COPY-SUPPORT.json "${reader[@]}" independent/copy-target/copy_support.py --reference verify.py
     compare_count_record independent/paired-entropy/matched-normal.json "${reader[@]}" independent/paired-entropy/matched_shannon.py
     echo "Eight complete finite categorical records match in $mode Python."
+    "${reader[@]}" ../angular-ray-monotonicity/check_ranges.py
   done
 )
 
@@ -402,9 +569,17 @@ python3 -O -I -S -B audit/research/robot-wrist-copied-target/audit_results.py --
 python3 -I -S -B scripts/check-research-report-publication.py --self-test
 python3 -O -I -S -B scripts/check-research-report-publication.py --self-test
 
+# These publications have their own original build or data checks. Validate the
+# shipped PDF identities, metadata and printed bylines in both Python modes.
+for study in independent-label-shared-exclusions signed-motion-marginal-envelopes \
+  recorded-light-and-motion mathematical-foundations-reader; do
+  python3 -I -S -B scripts/check-research-report-publication.py --study "$study"
+  python3 -O -I -S -B scripts/check-research-report-publication.py --study "$study"
+done
+
 for study in \
   angular-four-moment-radius angular-truncation-extremum angular-unit-boundary robot-wrist-slope-signs \
-  angular-quadrature-grid angular-ray-monotonicity categorical-state-token strict-neighbour-count-geometry nested-categorical-sources signed-log-certificate-enclosure dendritic-stimulus-resolution categorical-third-source-budget-sharpness robot-wrist-copied-target; do
+  angular-quadrature-grid angular-ray-monotonicity categorical-state-token strict-neighbour-count-geometry nested-categorical-sources signed-log-certificate-enclosure dendritic-stimulus-resolution categorical-third-source-budget-sharpness robot-wrist-copied-target categorical-state-arrays categorical-whole-count-input categorical-counted-events categorical-count-order categorical-target-replacement independent-categorical-order categorical-decoded-inversion categorical-decoded-product-checks categorical-agreement-and-test-size; do
   study_source="audit/research/$study"
   python3 -I -S -B scripts/check-research-report-publication.py --study "$study"
   if [[ "$MODE" == "--exact" ]]; then

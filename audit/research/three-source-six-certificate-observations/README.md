@@ -1,6 +1,6 @@
 # Reading six three-source categorical shared-exclusion certificates
 
-**Sepehr Mahmoudian · 20 November 2026**
+**Sepehr Mahmoudian · 20 November 2026 · Revised 26 November 2026**
 
 How much information does each combination of sources supply about a target? From six counted tables we recovered 108 rational products per table. Comparing a product with one gives the sign of its logarithm. A second calculation bounded each logarithm divided by the table total. **All 648 values agreed with the records.** [Paired bytes](cases) · [Case identities](panel.json) · [Shared-exclusions definition](https://arxiv.org/abs/2002.03356v5)
 
@@ -8,11 +8,11 @@ How much information does each combination of sources supply about a target? Fro
 
 | Term | Meaning here |
 |---|---|
-| Source, target, joint state | One row $z$ records three input variables $X_1,X_2,X_3$ and the variable of interest $Y$. Each column contains an ordered array of categorical labels. Compare labels for equality within their own column. |
-| Count, occupied support, empirical distribution | The $r$ distinct rows with positive counts form the occupied support. The count $c_z$ tells how often row $z$ occurs. The table has total $N=\sum_z c_z$ and empirical probabilities $c_z/N$. |
+| Source, target, joint state | One observation records three input states and one target state together. Their tuple is its joint key $z$. Each state is an ordered array of categorical labels. Compare labels within the same variable. |
+| Count, occupied support, empirical distribution | Each of the $r$ distinct observed keys has one entry with count $c_z$. Its count is the number of observations with key $z$. The table represents $N=\sum_z c_z$ observations. Its empirical probability for key $z$ is $c_z/N$. |
 | Partial information decomposition (PID) | PID divides the information that sources give about a target into contributions indexed by source sets. Here those contributions use the definition of Makkeh, Gutknecht and Wibral. |
 | Mask, antichain, node | Masks 1, 2 and 4 identify sources one, two and three. Sums identify larger sets. A node is a nonempty family $\alpha$ of nonempty source sets with no member properly containing another. Such a family is an antichain. |
-| Event and mass | At a given row $z$, $E_\alpha(z)$ contains the rows that agree on all sources in at least one set of $\alpha$. $U_{\alpha,z}$ counts those rows with multiplicities, $T_z$ counts the target matches, and $V_{\alpha,z}$ counts both. |
+| Event and mass | For a query key $z$, the event $E_\alpha(z)$ requires agreement on every source in at least one set of $\alpha$. The count $U_{\alpha,z}$ includes all matching observations, $T_z$ counts target matches and $V_{\alpha,z}$ counts observations that satisfy both conditions. |
 | Cumulative, atom and component | A cumulative sums the atoms at and below its node. Surprise is minus the natural logarithm of a probability. The informative part ($+$) uses the source event, the misinformative part ($-$) uses it given the target, and the net is their difference. |
 | Product, natural logarithm, nat | A positive rational product $Q$ gives one value $\ln(Q)/N$ in nats, the information unit for natural logarithms. One bit equals $\ln2$ nats. |
 | Certificate and dyadic interval | B encodes the input table with one prescribed spelling. C records the products and intervals. Each endpoint is an integer times an integer power of two. The pair bounds the value. |
@@ -25,7 +25,9 @@ If the question is only how much the whole source tuple tells us about the targe
 
 ## From counts to coordinates
 
-Fix a supported row $z$ and a node $\alpha$. Matching all sources inside a mask means taking the intersection of their equality events. Matching at least one mask means taking the union of these intersections. The anchor row contributes to both $U_{\alpha,z}$ and $V_{\alpha,z}$, so every denominator below is positive. Multiplicity matters. The exact cumulative products are
+One output coordinate identifies a node, a cumulative or atom, and its informative, misinformative or signed component. Thus 18 nodes give 108 output values for one table. A counted entry is one input to these calculations.
+
+Fix an observed joint key $z$ and a node $\alpha$. Matching all sources inside a mask means taking the intersection of their equality events. Matching at least one mask means taking the union of these intersections. The observations with query key $z$ contribute to both $U_{\alpha,z}$ and $V_{\alpha,z}$, so every denominator below is positive. Multiplicity matters. The exact cumulative products are
 
 $$
 Q^+_\alpha=\prod_z (N/U_{\alpha,z})^{c_z},\qquad
@@ -33,9 +35,9 @@ Q^-_\alpha=\prod_z (T_z/V_{\alpha,z})^{c_z},\qquad
 Q^{\mathrm{net}}_\alpha=Q^+_\alpha/Q^-_\alpha .
 $$
 
-The products run over the occupied support. Write $\widehat P(E)$ for the sum of $c_z/N$ over the rows in an event $E$. For example, taking $\ln(Q^+_\alpha)/N$ gives the empirical mean of the pointwise informative value $-\ln\widehat P(E_\alpha(z))$. The misinformative analogue uses the event probability conditional on the observed value of $Y$. Their difference is signed.
+The products run over distinct observed joint keys $z$. For an event $E$, add $c_z/N$ for each joint key in that event to obtain its empirical probability $\widehat P(E)$. For example, taking $\ln(Q^+_\alpha)/N$ gives the empirical mean of the pointwise informative value $-\ln\widehat P(E_\alpha(z))$. The misinformative analogue uses the event probability conditional on the observed value of $Y$. Their difference is signed.
 
-For two nodes $\beta,\alpha$, write $\beta\preceq\alpha$ when every mask of $\alpha$ contains some mask of $\beta$. The zeta matrix has one row for each cumulative and one column for each atom, with $Z_{\alpha\beta}=1$ if $\beta\preceq\alpha$ and zero otherwise. Its inverse $\mu=Z^{-1}$ gives the atom product at $\alpha$ as $\prod_\beta (Q^u_\beta)^{\mu_{\alpha\beta}}$ for component $u$. Here $u$ is informative, misinformative or net. This finite inversion is the rule for subtracting strictly lower contributions. Rota described the general finite-order inversion in 1964 (DOI 10.1007/BF00531932). Each key lists its masks in increasing order as two-digit hexadecimal numbers. For example, `02+04` is a union of two one-source events, whereas `06` requires both source matches. The reader checks each key and mask tuple against the registered sequence. Two scopes times three components times 18 nodes give **108 named coordinates per table**. A product below, equal to, or above one gives the corresponding negative, zero, or positive sign exactly. [Registry and product construction](../../../claims/SX-CERTIFIED-AVERAGED-PID3-001/conventions.md) · [Executable arithmetic](arithmetic.py)
+For two nodes $\beta,\alpha$, write $\beta\preceq\alpha$ when every mask of $\alpha$ contains some mask of $\beta$. The zeta matrix has one row for each cumulative and one column for each atom, with $Z_{\alpha\beta}=1$ if $\beta\preceq\alpha$ and zero otherwise. Its inverse $\mu=Z^{-1}$ gives the atom product at $\alpha$ as $\prod_\beta (Q^u_\beta)^{\mu_{\alpha\beta}}$ for component $u$. Here $u$ is informative, misinformative or net. This finite inversion is the rule for subtracting strictly lower contributions. Rota described the general finite-order inversion in 1964 (DOI 10.1007/BF00531932). A rule key lists the masks of its node in increasing order as two-digit hexadecimal numbers. For example, `02+04` is a union of two one-source events, whereas `06` requires both source matches. The reader checks each rule key and its list of masks against the registered sequence. The two stages (cumulative or atom), three components and 18 nodes give **108 named coordinates per table**. A product below, equal to, or above one gives the corresponding negative, zero, or positive sign exactly. [Registry and product construction](../../../claims/SX-CERTIFIED-AVERAGED-PID3-001/conventions.md) · [Executable arithmetic](arithmetic.py)
 
 ## The six input tables and all 18 node keys
 
@@ -175,7 +177,7 @@ The program reads the printed base rows and node names, applies the stated trans
 
 The three public file names and expected digests in the `digest_domains` section of the profile allow a reader with the repository to check the claim, mathematical registry and resource-policy sources independently. The standalone reader compares their expected digest fields in every C coordinate; readback of the complete manifest's source bytes requires a separate custody record. The profile preserves the status language from its earlier synthetic preparation. The 648 later paired observations are dated execution evidence for the six tables, with their own register. [Original profile](profile.json) · [Observed panel](panel.json)
 
-On 25 November 2026, a separate study used the same paired reader on these six complete input and certificate pairs and four additional pairs. It also checked an altered rational product and a valid second certificate with wider intervals for the same input. Thus a certificate can enclose the same true values in more than one way. These observations concern ten named inputs. The universal relation between an accepted input and all its certificate coordinates remains open. [Ten-pair calculation and altered certificates](../categorical-state-token/README.md) · [Print edition](../../../output/pdf/categorical-state-token.pdf)
+On 25 November 2026, the paired reader checked these six inputs and four others, an altered product and a second valid certificate with wider intervals. The same input can admit different interval certificates. On 26 November, a stock proof gave all 108 rational products for every input accepted by the mathematical count-file reader. Two exact calculations agreed on 20 inputs, including the six reports studied here. The general relation to a serialized certificate and its outward bounds remains open. [Ten pairs and altered certificates](../categorical-state-token/README.md) · [Print edition](../../../output/pdf/categorical-state-token.pdf) · [Joined mathematical proof](../categorical-decoded-inversion/README.md) · [20 inputs](../categorical-decoded-product-checks/README.md)
 
 **Citation.** Sepehr Mahmoudian (2026), *Reading six three-source categorical shared-exclusion certificates*. Include the exact repository commit or release used and cite the defining paper separately. The project citation metadata applies to the software. [CITATION.cff](../../../CITATION.cff) · [Defining paper](https://doi.org/10.1103/PhysRevE.103.032149) · [Print edition](../../../output/pdf/three-source-six-certificate-observations.pdf)
 

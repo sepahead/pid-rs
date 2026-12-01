@@ -668,8 +668,8 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
     ".github/workflows/ksg-m1a-composite-v12.yml": (
         "c4b658a58f5afa93a25d918183de2f4e53559050c64f0bd723b5ed8f39a5e318"
     ),
-    "AGENTS.md": "3f4f4b1191268db93c79e0e568f9e88b5207f390a5676f11a0512559ae7ef986",
-    "CHANGELOG.md": "75ff949b3d1cf81e3813ec2edd3b5ba3c6e25c8d418e49e1ad1ecb924f812310",
+    "AGENTS.md": "cfdfe3c80f94fe35db0a1cab2c1bfd003ec06a64966efeb9100c4a58b7971b22",
+    "CHANGELOG.md": "20568ba4438f0867439585e7577da8e62bb0615d18d87d601a9cda7b00cbb1ea",
     "MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md": (
         "6ef6a9d1c81468db3c3698ccb5f65f1879d22c97db65ec5dd74b799a6ab62be7"
     ),
@@ -702,12 +702,12 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
     "output/pdf/mathematical-problem-solving-workflow.rendering-receipt.tsv": (
         "094c0ca99b86c473c4531be2216850c5f6499db9b3d5025e14658e70271402fe"
     ),
-    "scripts/README.md": 'f194ab9a6e408f230b803c3c55316ce0db54ba5bc68c5a696a88531f74f03117',
+    "scripts/README.md": 'c7bddd54d658b553c65b00a20e3bf8cfe627a1258e2f924e4cb8220191154ec1',
     "scripts/check-certified-sxpid2-claim-self-test.py": (
         "7a8127d281108149fba5d81176f0d1c0b54c7cd79aab27b2f3a71282b66b631b"
     ),
     "scripts/check-certified-sxpid2-claim.py": (
-        'ba13696f370ff6903c0dfad2dfd8c50e2546175da8c6464a93cf59f52e462c59'
+        '246feef05bf95814f0dba738d81c33495b15ad39a95175698e180e5c53ebc611'
     ),
     "scripts/check-cargo-deny-toolchain-self-test.sh": (
         "f1cf41670f187b622b1da2d5ca03faebad4cdc8111dfe6de6ac53e769f8c15cf"
@@ -716,7 +716,7 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
         "709b6ae98f0e88390260dcebfed8b3b87263ae8c578bd7cc2f45220678f5516e"
     ),
     "scripts/check-formal-pdf-set.sh": (
-        "2dd3390cb22e166272923dc96dd8b4649ac26d455783d3b950a4038caf2cc5a3"
+        "a598e45f88af4444c8d37ca37bbffdb62fb661180bc0368146b4c23191064caa"
     ),
     "scripts/build-finite-target-copy-mgw-pdf.py": (
         "fc30e56a969b91cbbff5510fb77f63192c8d5bd22fcbc15ee9696e7f31b6e2a5"
@@ -746,7 +746,7 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
         "49293633db5e61bb55dc628d0d1fef0c42ffc517c255536adf57dd2d48512043"
     ),
     "scripts/check-mathematical-workflow-pdf.sh": (
-        "db3d0d0368f28440362a9ceff294c985433037955b38197c811d2001dffb25bb"
+        "fd4c698dff9a180120c75f15137fe1490a96c0871efd5365c2fa78b08d95703b"
     ),
     "audit/evidence/mathematical-workflow-visual-receipt-2026-09-05.md": "4454d1975ff69a55944258f469e0603ce4cd9065b384218da013436cdfcef602",
     "audit/evidence/mathematical-workflow-visual-review-2026-09-05/actual-views.json": "7ebed4e3dd202180d5acc3fbcd5c985c15ff41c6a075e3894123f0fd608f9dae",
@@ -763,12 +763,12 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
     "audit/formal/latex/figures/mathematical-workflow/obligation-dag-minimal-cuts.pdf": "67dee90529aeb6e7e4c51c895d647da80bde5e24a7a1bfb03eac1f8e72bbe942",
     "audit/formal/latex/figures/mathematical-workflow/shared-oracle-correlated-routes.pdf": "e1dc5486b39e7559e812715304ada92ac10641c20b30800c86213348cfff022a",
     "audit/formal/latex/figures/mathematical-workflow/invalidation-publication-state-machine.pdf": "f9dd317f1d4d90b997b6abd6b9c6e93c43a113eb5fad70efe02ecb3997dd9e2f",
-    "audit/formal/requirements-pdf.txt": "90cda7a5c8dadda7ed0b0dbb2ef3767569b970fb7f86847bd866e63600addd49",
-    "scripts/check-ksg-m1a-composite-v4-process-pdf.sh": "4ffb79fb908a85073e79c961cb180b2d524aab70c7ae56e0e01ebe7db34800ea",
-    "scripts/check-ksg-m1a-composite-v5-boundary-pdf.sh": "78253973229858d968f93d43df6c3cbde9b7bcc458b9db14231c6964707031f1",
-    "scripts/check-ksg-m1a-composite-v6-boundary-pdf.sh": "661974e59388077bf1f1170392c7497d23f0e640eb269c10c8276b0e178838ed",
-    "scripts/check-ksg-m1a-composite-v6-pdf-portability.sh": "dbd56651861360560bc9e576427eb617f846a9ec29a13031f22339d6af24925e",
-    "scripts/check-ksg-m1a-composite-v7-boundary-pdf.sh": "0201923fdb5f3c0e54132100af753e75e64118719d89669c6d3d655b54597969",
+    "audit/formal/requirements-pdf.txt": "6c3793776e6b3c3d9a955e11b1eb2de1f192aa0990305fef4bb065f70b402261",
+    "scripts/check-ksg-m1a-composite-v4-process-pdf.sh": "b652b470219e6a960171a165e3b39eb4d4d3f604b9baaa1ec766a798dfa4e0da",
+    "scripts/check-ksg-m1a-composite-v5-boundary-pdf.sh": "e2cd72ec64e949c3b4d3db74149f039a5014bdc80a3270bb4f6f5a0ac18d6f37",
+    "scripts/check-ksg-m1a-composite-v6-boundary-pdf.sh": "29c4a7b14989ea781bc8fe8fcf3caa20e5a84a7ba68ff0de574312129bb86a11",
+    "scripts/check-ksg-m1a-composite-v6-pdf-portability.sh": "c4fae590020056bbc366f144b45fdc286d730de93fbfcdc3b89d590e6893fbab",
+    "scripts/check-ksg-m1a-composite-v7-boundary-pdf.sh": "834ddce804310fafc67291ad947ba845fb74cb60772e70f9921d6566bf7e1aad",
     'audit/formal/latex/ksg-m1a-composite-v4-process.tex': '147785dc2ecba0a0bd246875b9f95c1bb72680f25f5b8981869b4798e5e8ba2b',
     'audit/formal/latex/ksg-m1a-composite-v5-boundary.tex': '6d2c607629ecf6edf6ed96e3afe729e65adb6f1a37e7572e2257743149e2135c',
     'audit/formal/latex/ksg-m1a-composite-v6-boundary.tex': 'cda8ea85faa9521359864daeb67297f1ee30ffce26b0eb1204e295a6253a5c1b',

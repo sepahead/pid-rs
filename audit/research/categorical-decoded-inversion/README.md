@@ -1,6 +1,6 @@
 # Exact information products from a three-source count file
 
-Sepehr Mahmoudian, 26 November 2026. Cite *Exact information products from a three-source count file* (2026) with the repository commit or release. [Software citation](../../../CITATION.cff) · [Printed report](../../../output/pdf/categorical-decoded-inversion.pdf)
+Sepehr Mahmoudian, 26 November 2026. Revised 1 December 2026. Cite *Exact information products from a three-source count file* (2026) with the repository commit or release. [Software citation](../../../CITATION.cff) · [Printed report](../../../output/pdf/categorical-decoded-inversion.pdf)
 
 <!-- body -->
 
@@ -74,6 +74,23 @@ The stable default-feature averaged categorical function accepts two to four cat
 
 Let $K$ count distinct observed joint outcomes, $N$ observations and $D$ categorical columns. For the fixed 18 rules, a direct scan visits $O(18K^2)$ pairs of outcomes, with up to $O(D)$ comparisons per pair. Counted input avoids expanding all $N$ observations. The 18-node inversion uses a fixed number of rational products and divisions. Integer operand sizes grow with the counts. The input grammar admits 1 to 1,024 distinct joint outcomes, at most four mebibytes (one mebibyte is $2^{20}$ bytes) including the final line feed, and at most 8,192 binary digits in the positive total. There is no fitting or resampling.
 
-A separate finite reader recovered 2,160 rational products on 20 inputs, compared 648 reported quantities on six archived outputs, and rejected eight malformed files. The four worked files in this study were read by separate integer arithmetic and checked against 432 original Lean fixture values. These inputs share the formal definitions. The stock proof leaves executable certificate serialization, the Rust and Python floating-point implementations, and real logarithm evaluation and outward rounding open. A sensor decision still needs a target, a test distribution and application loss. [Twenty-input result](examples/independent-finite.json) · [Worked comparison](examples/check.py) · [Reproduction commands](REPLAY.md)
+A separate finite reader recovered 2,160 rational products on 20 inputs, compared 648 reported quantities on six archived outputs, and rejected eight malformed files. The four worked files in this study were read by separate integer arithmetic and checked against 432 original Lean fixture values. These inputs share the formal definitions. The original rational proof stops at the argument of the logarithm. Page seven gives the later exact-real theorem. Certificate serialization, floating-point logarithm evaluation in Rust and Python, and outward rounding for all outputs remain open. A sensor decision still needs a target, a test distribution and application loss. [Twenty-input result](examples/independent-finite.json) · [Worked comparison](examples/check.py) · [Reproduction commands](REPLAY.md)
 
 AI-assisted work proposed proof bodies and reviewed them under a fixed mathematical predicate. The native kernel and exact arithmetic checks supply the evidence. In the two selected joined runs, peak resident process-group memory was about 1.014 and 1.016 billion bytes. These are proof-checking measurements on the retained Apple Silicon installation. No estimator latency was measured. Cite Sepehr Mahmoudian, *Exact information products from a three-source count file* (2026), with the repository commit or release. [Software citation](../../../CITATION.cff)
+
+<!-- page -->
+
+## From the returned product to an empirical mean
+
+Let $z$ run over the occupied source and target combinations, $c_z$ be the count of $z$, and $N=\sum_z c_z>0$ the observation count. For a matching rule $i$, let $q_i(z)>0$ be the informative, misinformative or signed factor at that row. Repeated observations contribute repeated factors. A natural logarithm converts the product to a sum in nats. For the product before inversion,
+$$
+ \frac{\ln\!\left(\prod_z q_i(z)^{c_z}\right)}{N}
+ = \sum_z \frac{c_z}{N}\ln q_i(z).
+$$
+For an atom, let $\mu_{ij}$ be entry $(i,j)$ of the inverse of the incidence matrix of the 18 rules. On the right, replace $\ln q_i(z)$ by $\sum_j\mu_{ij}\ln q_j(z)$. On the left, use the product of the cumulative products raised to the same integer powers. A negative exponent gives a reciprocal in the product and a negative coefficient after taking logarithms. Finite sums over rules and occupied outcomes commute.
+
+**Formal result.** Six Lean declarations prove that $N$ and the occupied factors are positive, that the two means agree, that comparing the product with one gives the exact sign, that the signed atom is the difference of the component atoms, and that each real mean belongs to its specified output position. These conclusions hold for every file accepted by the mathematical reader. The count table defines an empirical distribution without a sampling assumption. The exact sign test on a given accepted table uses only rational arithmetic. [Model and statements](../../formal/sxpid3-decoded-real-means/README.md)
+
+For outcomes 1011, 1101 and 1110, each observed once, the last bit gives the target. Accept a match on source 2 or 3. Source counts are $2,2,3$, target counts $2,2,1$, and intersection counts $1,1,1$. The informative atom product is $9/4$ and the misinformative atom product is $4$. The only strict lower rule accepts a match on constant source 1, so it contributes a factor of one. The signed atom has mean $\ln(9/16)/3<0$ nats. This supplies a regression check on the direction of subtraction. [Input controls](../../formal/sxpid3-decoded-real-means/FixedSourceControls.lean)
+
+Both calculations of the atom use the same verified inverse. A separate real inverse built recursively from the order, a second solver, universal checks on reported intervals, and correspondence with compiled Rust remain open. The earlier type-only run and the first observer's failure on abbreviated names retain their recorded outcomes. [Proof terms and named assumptions](../../formal/sxpid3-decoded-real-means/observed/statements-and-axioms.txt)

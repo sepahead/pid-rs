@@ -1251,8 +1251,8 @@ def validate(report: PdfReader, figure: PdfReader, expected_pages: int, figure_p
         raise ValueError("figure Form placement is clipped, off-page, or unexpectedly scaled")
 
 
-if pypdf.__version__ != "6.16.1":
-    fail(f"requires pypdf 6.16.1, observed {pypdf.__version__}")
+if pypdf.__version__ != "6.21.4":
+    fail(f"requires pypdf 6.21.4, observed {pypdf.__version__}")
 repo = Path.cwd().resolve()
 if repo in Path(pypdf.__file__).resolve().parents:
     fail("pypdf resolved from inside the repository")

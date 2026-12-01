@@ -39,8 +39,10 @@ cargo check --locked
 ## Stable and experimental features
 
 `pid-core` has an empty default feature set. The default build contains empirical categorical
-estimators, fitted quantization, conditional report-first Euclidean KSG MI, and general
-diagnostics. Research families require an explicit feature:
+estimators, fitted quantization and general diagnostics. It also includes the pairwise
+mutual-information estimator of Kraskov, Stögbauer and Grassberger. Its report uses Chebyshev
+distance on real coordinates and requires a population-support declaration. Research families
+require an explicit feature.
 
 | Feature | Status |
 |---|---|

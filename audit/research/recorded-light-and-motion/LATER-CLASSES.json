@@ -1,0 +1,114 @@
+{
+  "denominator": 1000000000000,
+  "design": "same fixed later rows and same four fitted probabilities",
+  "empty_class_mean": null,
+  "later_target_classes": {
+    "0": {
+      "fitted_models": {
+        "light": {
+          "correct": 5594,
+          "mean_log_loss": [
+            307736665276,
+            307736665277
+          ]
+        },
+        "light_motion": {
+          "correct": 5589,
+          "mean_log_loss": [
+            175015477412,
+            175015477413
+          ]
+        },
+        "none": {
+          "correct": 5594,
+          "mean_log_loss": [
+            476577155552,
+            476577155553
+          ]
+        }
+      },
+      "rows": 5594
+    },
+    "1": {
+      "fitted_models": {
+        "light": {
+          "correct": 0,
+          "mean_log_loss": null
+        },
+        "light_motion": {
+          "correct": 0,
+          "mean_log_loss": null
+        },
+        "none": {
+          "correct": 0,
+          "mean_log_loss": null
+        }
+      },
+      "rows": 0
+    },
+    "2": {
+      "fitted_models": {
+        "light": {
+          "correct": 0,
+          "mean_log_loss": [
+            1306124515946,
+            1306124515947
+          ]
+        },
+        "light_motion": {
+          "correct": 12,
+          "mean_log_loss": [
+            1036861156616,
+            1036861156617
+          ]
+        },
+        "none": {
+          "correct": 0,
+          "mean_log_loss": [
+            1867627541998,
+            1867627541999
+          ]
+        }
+      },
+      "rows": 93
+    },
+    "3": {
+      "fitted_models": {
+        "light": {
+          "correct": 0,
+          "mean_log_loss": [
+            1594060879563,
+            1594060879564
+          ]
+        },
+        "light_motion": {
+          "correct": 137,
+          "mean_log_loss": [
+            1167134886259,
+            1167134886260
+          ]
+        },
+        "none": {
+          "correct": 0,
+          "mean_log_loss": [
+            2151502986328,
+            2151502986329
+          ]
+        }
+      },
+      "rows": 201
+    }
+  },
+  "light_motion_turns_correct_to_wrong": [
+    5,
+    0,
+    0,
+    0
+  ],
+  "light_motion_turns_wrong_to_correct": [
+    0,
+    0,
+    12,
+    137
+  ]
+}

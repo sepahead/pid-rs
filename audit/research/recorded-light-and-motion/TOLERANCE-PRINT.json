@@ -1,0 +1,52 @@
+{
+  "changed_normal_page_images_at_100dpi": [
+    1,
+    3
+  ],
+  "direct_event_checker": "5b5b9a1557751726bc3fae1b5973a19385870a915ea5d115b3e1ef53783ad95a",
+  "direct_event_output": "88b53627af58a2a1c862368b2452c9d096fdffad66bb33f516e62d79d9348152",
+  "edition": "2026-11-27 retrospective reading of a third atom, r1",
+  "final_permitted_uri_count": 27,
+  "first_archive": "6487740c803950ec849bf2ee33bbf45e6c6f372e9c6b0b6b39592e36749f1cc4",
+  "first_manifest": "bb65461646179a09e0d7f2bb71d37ac3f90e2c79b5c6fd1341b4705b9e46e9cd",
+  "first_native": "5196e1d576e5d5c25df43a8b21b04fafbd2d388d287b47d3eb8c23c2af2a7410",
+  "mode_returns": {
+    "optimized": {
+      "elapsed_seconds": 1.032700749929063,
+      "exit_status": 0,
+      "peak_sampled_process_group_rss_bytes": 245760,
+      "samples": 1,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "88b53627af58a2a1c862368b2452c9d096fdffad66bb33f516e62d79d9348152"
+    },
+    "ordinary": {
+      "elapsed_seconds": 1.0327942919684574,
+      "exit_status": 0,
+      "peak_sampled_process_group_rss_bytes": 245760,
+      "samples": 1,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "88b53627af58a2a1c862368b2452c9d096fdffad66bb33f516e62d79d9348152"
+    }
+  },
+  "negative_cases": "On both periods the erroneous conjunction yields a different product, reversing subtraction changes the sign, and omitting the lower tolerance bound admits the negative witness. Equality is accepted at both exact endpoints.",
+  "new_native": "ccd7cdba3b7b06bd51559b8216ef9f4a114113a93805513362d0254250e8cc1b",
+  "pages": 6,
+  "paper_council": "The new material affects only pages 1 and 3. The two-sided verbal definition is readable before the results. The three-atom example follows the figure. The two original period-mark shapes, colours, units, row counts, byline, fonts, header, native placement and operator costs keep their earlier scope.",
+  "previous_issue_modes_and_sequencing": "The first 24-member issue and its source, two true original modes, chart failure and return remain in the predecessor.",
+  "scientific_grade": "A previously recorded coordinate selected after seeing all 18 values. The original questions, data, results, timing and constraints are unchanged. Independent code paths share the count table, methods, computer and the prime decompositions for arithmetic. No new selection-unbiased evidence, claim of priority or human review.",
+  "selected_body_tex": "02ef9c91520127dac207d0af369776fb208e1f4e9168f944eb261f30f6acdfd5",
+  "selected_markdown": "956783cb03c0de1574c5f9417993ef8dce47677f466a9e9422197eea72512e87",
+  "two_native_prints_agree": true,
+  "two_sided_limit": "An atom passes precisely when |before minus after| is at most 1/20 nats.",
+  "unchanged_scientific_results_and_figure": {
+    "audit/research/recorded-light-and-motion/DETAILS.json": "b0b614efee7b100c91cb3421ef7a3703b954266032f3172f4d23afd35f711a96",
+    "audit/research/recorded-light-and-motion/EXACT-PRODUCTS.json": "4c9397050237adb5de20f9522bb2f0a54bd73c89ddd98f95acb3b4adc0f7b0f8",
+    "audit/research/recorded-light-and-motion/LATER-CLASSES.json": "e7971e50a8126bae39bd4d650950f3cb39f3459c335178396474850b011cfd74",
+    "audit/research/recorded-light-and-motion/ORIGINAL-RETURN.json": "5f6da6ef54dd24bc9479c3d6075d10971e66fb229bbd63b1bd05f7bdcd04ca6f",
+    "audit/research/recorded-light-and-motion/PUBLICATION-RETURN.json": "a121d4b637ffc97b6c9f4f43f441f760261c6ac98e20c1b1aac61515b905ef6c",
+    "audit/research/recorded-light-and-motion/RESULT.json": "452bd766540d8bec7647b8961634b449ece6d35ccec61892c79df3700f7b679e",
+    "audit/research/recorded-light-and-motion/figures/measured-light-and-motion.pdf": "a18b27ed9dac5d7e7b57d87ad3106d59463bc141b98a6be78d6cdf64744b04b1",
+    "audit/research/recorded-light-and-motion/figures/measured-light-and-motion.svg": "d185429d3071901903b1235bcb9eb19f29571e6ca4cc589d4b2a4926b741ac1e"
+  },
+  "visual_checks": "All six physical pages rendered at 100 and 150 dpi. The author inspected the normal paper and enlarged changed pages, and compared the four unchanged page rasters against the original six-page edition. Page 3 gives the exact direction and bound, cites the October source and identifies the retrospective choice."
+}

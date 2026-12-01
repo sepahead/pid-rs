@@ -319,6 +319,8 @@ on `M` approaches `2H3-G`, while the established upper bound is `2H3-G`.
 This proves supremum sharpness over the permitted alphabet family, not
 attainment for every fixed finite alphabet, a new formal theorem or priority.
 
+A later proof permits any fixed finite joint law of $U,V$, with $X_L$ uniform and independent of their pair. The conditional entropy terms then become $H(U,V)$ and $H(V\mid U)$. The added conditional mutual information is $H(U)$. If $m$ joint pair states have positive mass, the gap to the upper entropy bound is at most $2\ln[1+(m-1)/L]$ nats. This limit fixes the joint law as $L$ grows. In the original note $G$ names the *signed sum*. In the later report $G$ names the *gap* from the sum of the two entropy terms to the absolute mass. For any finite distribution this gap is zero exactly when the third source is determined given the first two and the target. [General fixed-law argument](../audit/research/categorical-third-source-budget-sharpness/independent/FIXED-DISTRIBUTION.md) · [Finite equality and counted examples](../audit/research/categorical-third-source-budget-sharpness/EXPOSITION.md)
+
 ## Duplicate inputs can harm a restricted predictor
 
 This is another assigned law, not the four-state, two-fair-bit example above. Let the binary

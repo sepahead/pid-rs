@@ -258,7 +258,7 @@ def dereference(value):
 def fail(message):
     raise SystemExit(f"stopped-prefix probability PDF object check failed: {message}")
 
-if pypdf.__version__ != "6.16.1":
+if pypdf.__version__ != "6.21.4":
     fail(f"unaudited pypdf version: {pypdf.__version__}")
 reader = PdfReader(path, strict=True)
 if str(reader.metadata.get("/Author")) != "Sepehr Mahmoudian":

@@ -5,7 +5,7 @@
 
 Safe-Rust (`#![forbid(unsafe_code)]`) information-theory estimators with a deliberately narrow 0.9
 review surface proposed for 1.0: empirical categorical SxPID, explicitly fitted quantized
-variables, Williams--Beer `I_min`, and report-first Euclidean/Chebyshev KSG MI. Version 0.9 makes no
+variables, Williams--Beer `I_min`, and pairwise KSG mutual-information reports using Chebyshev distance. Version 0.9 makes no
 1.x compatibility promise. Continuous shared exclusions, continuous PID, hyperbolic geometry,
 hierarchy, and target-adaptive pipelines are default-off research features.
 

@@ -41,7 +41,7 @@ MANIFEST = ROOT / "audit/evidence/post-publication-remote-heads-2026-09-02.tsv"
 # The dated receipt keeps its original builder and parser observations.
 HISTORICAL_BUILDER = ROOT / "audit/evidence/post-publication-custody/builder-pypdf-6.15.0.sh.txt"
 CURRENT_BUILDER = ROOT / "scripts/build-post-publication-custody-pdf.sh"
-EXPECTED_CURRENT_BUILDER_SHA256 = "25af0f6819d299cb8c9f889371258d54a0f6acc6511d2927861893a9f4bb2b2d"
+EXPECTED_CURRENT_BUILDER_SHA256 = "9e361f0bbbf0a958aab7f4ba35d1ce4fa62d22592ea38f64ae13ab69fe0c3829"
 HISTORICAL_AUTHORSHIP_INPUTS = {
     "markdown": ROOT / "audit/evidence/post-publication-custody-2026-09-02.authorship-preimage-v1.md.txt",
     "header": ROOT / "audit/evidence/post-publication-custody/header.authorship-preimage-v1.tex.txt",

@@ -1,6 +1,8 @@
 # PDF parser dependency update
 
-The current PDF dependency is pypdf 6.16.1. The requirements file pins the exact wheel by SHA-256:
+On 12 September 2026 the shared PDF checks used pypdf 6.16.1. The November record gives the later shared requirement and the four historical native producers. [November dependency record](pdf-validation-dependency-2026-11-26.md)
+
+The September requirements pinned this wheel by SHA-256:
 `63fec31c4092ae50b6729beedcb469055b60d20c834bde1c402df241f371f644`.
 
 The maintainer's [6.16.1 release](https://github.com/py-pdf/pypdf/releases/tag/6.16.1)

@@ -1,0 +1,53 @@
+[
+  {
+    "kind": "external",
+    "authors": "Makkeh, Gutknecht and Wibral",
+    "title": "Introducing a differentiable measure of pointwise shared information",
+    "uri": "https://arxiv.org/pdf/2002.03356v5",
+    "doi": "10.1103/PhysRevE.103.032149",
+    "sha256": "5939ce0f4c727f1998040421c07a1689af1b8d9a35a0ee3c83fe25cd85263dc6",
+    "use": "Finite signed agreement events and their inversion on supported tuples."
+  },
+  {
+    "kind": "external",
+    "authors": "Gutknecht, Wibral and Makkeh",
+    "title": "Bits and Pieces: Understanding Information Decomposition from Part-whole Relationships and Formal Logic",
+    "uri": "https://arxiv.org/pdf/2008.09535v2",
+    "doi": "10.1098/rspa.2021.0110",
+    "sha256": "dc65320690c85aa9617a0af469692200f991f24784aac5d7399fa2c6854533d3",
+    "use": "Antichains, parthood order and logical reconstruction."
+  },
+  {
+    "kind": "data",
+    "authors": "Singh and Chaudhari",
+    "title": "Room Occupancy Estimation",
+    "uri": "https://archive.ics.uci.edu/static/public/864/room+occupancy+estimation.zip",
+    "doi": "10.24432/C5P605",
+    "sha256": "a0db79ee96ea297c22458ac77a28fba20d41246e75d24b2655ca3ab624cc08fd",
+    "use": "The measured light, two motion readings, date, time and concurrent count on all 10,129 rows. Original ZIP is in data/. CC BY 4.0."
+  },
+  {
+    "kind": "project",
+    "authors": "Sepehr Mahmoudian",
+    "title": "SXPID_ALLOCATION_L1_BOUND_2026_10_12.md.txt",
+    "uri": "https://github.com/sepahead/pid-rs/blob/287a2857269102eac6b17b0a7d752d7b2b67b4cd/audit/archive/retained-worktree-fragments-20261113/payload/shared-pending-v1/output/SXPID_ALLOCATION_L1_BOUND_2026_10_12.md.txt",
+    "sha256": "9512bd9c5a22595c12ac4dd1ed1690a5befcead54ad66937affa5eee417a0414",
+    "use": "Earlier one-retained-source upper bound, exact overlap identity and constant-source embedding. In Step 2, lines 120 to 133, the retained singleton’s proper lower set gives its signed change. The measured application uses that earlier identity."
+  },
+  {
+    "kind": "project",
+    "authors": "Sepehr Mahmoudian",
+    "title": "CONSTANT_CHANNEL_OCCUPANCY_SCREEN_2026_10_12.md.txt",
+    "uri": "https://github.com/sepahead/pid-rs/blob/287a2857269102eac6b17b0a7d752d7b2b67b4cd/audit/archive/retained-worktree-fragments-20261113/payload/shared-pending-v1/output/CONSTANT_CHANNEL_OCCUPANCY_SCREEN_2026_10_12.md.txt",
+    "sha256": "f80ce815ac954bedad6e1885ca5676839afabb2d2f41084543379c6910d9c65d",
+    "use": "Original exact recorded counts, 13-node test, same-data prediction and acquisition limitations."
+  },
+  {
+    "kind": "project",
+    "authors": "Sepehr Mahmoudian",
+    "title": "What motion counts determine about information reallocation",
+    "uri": "../signed-motion-marginal-envelopes/README.md",
+    "sha256_pdf": "ba1a0f9abd32fb06f0e16aaee176edc870009423489c3198b4b5285987527f74",
+    "use": "Previously derived finite marginal minimum, non-identification and two shared rule group sum. The current report measures actual X and four-class fitted forecasts."
+  }
+]

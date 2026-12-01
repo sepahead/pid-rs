@@ -66,8 +66,8 @@ for path in \
 done
 python3 -I -B -c \
   'import pypdf, sys; sys.exit(getattr(pypdf, "__version__", None) != sys.argv[1])' \
-  "6.16.1" >/dev/null 2>&1 || {
-  echo "$CHECK_NAME: exact Python package pypdf==6.16.1 is required" >&2
+  "6.21.4" >/dev/null 2>&1 || {
+  echo "$CHECK_NAME: exact Python package pypdf==6.21.4 is required" >&2
   exit 2
 }
 python3 -I -B "$FIGURE_ASSET_CHECK"

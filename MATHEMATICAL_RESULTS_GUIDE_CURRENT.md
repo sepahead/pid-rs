@@ -1,6 +1,6 @@
 # Mathematical results guide for November 2026
 
-**Sepehr Mahmoudian · 30 November 2026**
+**Sepehr Mahmoudian · 1 December 2026**
 
 Which claims about information measures can the project check? Pages 2–5 compare neuron stimuli, robot failure labels, matched count tables and a target copied from measured force. Later sections cover counts, logarithms, nested sources and strict neighbour counts. The angular example gives two sharp thresholds and the fewest moments for the full range. LP2 and LP3 assign different class labels to the same 47 recorded cases. The [foundation guide](MATHEMATICAL_RESULTS_GUIDE.md) and its [28-page PDF](output/pdf/mathematical-results-guide.pdf) cover nine result families.
 
@@ -370,4 +370,194 @@ For three rows at rank one, the smallest local contribution is $-1/2$ nat. Its s
 
 **A sharper bound.** The remainder is this half-logarithm minus the finite sum. With $n$ terms, the proposed upper bound divides the existing bound on the remainder by the next odd exponent, $2n+1$. Four proof attempts reached their limit. The first text used a forbidden expression. On each of the next three attempts, Lean compiled the model and rejected the proposed proof. The records retain the original expressions and compiler messages. [Four proof attempts and their outcomes](audit/formal/real-log-odd-tail/HOSTED-RESULTS.md)
 
-**A type check for a count-table function.** Given a categorical count table, a rule and a component, Lean checked the expression that converts a rational factor to a real number and takes its natural logarithm. The first Linux run stopped at the joint import. After a source-header correction, the three fresh checks passed. Lean also rejected the deliberately incorrect request for a natural-number result at the intended line. The run checked 53 commands. An equality between this logarithm and an empirical information average remains a separate mathematical question. [Original and corrected imports](audit/formal/decoded-real-log-import/HOSTED-RESULTS.md) · [Recorded commands and compiler outputs](audit/formal/decoded-real-log-import/history/two-linux-runs/README.md)
+**A type check for a count-table function.** Given a categorical count table, a rule and a component, Lean checked the expression that converts a rational factor to a real number and takes its natural logarithm. The first Linux run stopped at the joint import. After a source-header correction, the three fresh checks passed. Lean also rejected the deliberately incorrect request for a natural-number result at the intended line. The run checked 53 commands. That run left equality with an empirical information average open. The next page gives the later proof for the model that uses the same inverse matrix. [Original and corrected imports](audit/formal/decoded-real-log-import/HOSTED-RESULTS.md) · [Recorded commands and compiler outputs](audit/formal/decoded-real-log-import/history/two-linux-runs/README.md)
+
+---
+
+### From a count file to 108 real information values
+
+A row records one distinct combination of three source labels and a target label. Its positive count says how many observations have that combination. The accepted file defines the entire empirical distribution. A match on any one of the source groups in a rule is sufficient. All labels in that group must agree. Makkeh, Gutknecht and Wibral define the categorical shared-exclusions measure used here. [Defining paper](https://doi.org/10.1103/PhysRevE.103.032149)
+
+**What the proof adds.** At each occupied row, count the observations that match the source rule, the target, and both. These counts give the informative, misinformative and signed factors. First multiply the factors over observations, or first take the logarithm at each row and average with its count. Six new Lean declarations prove that the two calculations agree at each of the 108 returned positions. These positions cover 18 rules, three components, and values before and after the lower contributions are removed. Both calculations use the same inverse matrix to remove those contributions. [Exact definitions and proof](audit/formal/sxpid3-decoded-real-means/README.md)
+
+**A negative contribution.** The three equally frequent outcomes are 1011, 1101 and 1110. The final bit is the target. For a match on source 2 or source 3 the informative atom product is $9/4$ and the misinformative one is $4$. Their quotient is $9/16$. The exact signed mean is $\ln(9/16)/3<0$ nats. Comparing the positive product with one gives all three possibilities, including exact cancellation. This comparison supplies a reference when rounded software values are near zero. [Worked counts and printed proof](output/pdf/categorical-decoded-inversion.pdf)
+
+The separate recursive construction from the rule order, a second solver, universal interval checks and production software still require their own proofs. Ten recovered studies give the original definitions, finite tests and recorded failures. [Study index](audit/research/categorical-studies-index.md)
+
+---
+
+## From four observations to one information value
+
+One observation records three source labels and one target label together. Write the target after the semicolon. Suppose four observations are (0,0,0;0), (0,0,0;0), (1,0,0;0) and (1,1,0;1). A **joint key** is a distinct tuple of all four labels. The three keys have **multiplicities** 2, 1 and 1. These counts give empirical probabilities 2/4, 1/4 and 1/4. Repeating a measurement increases its key's count.
+
+In the categorical method of Makkeh, Gutknecht and Wibral, each rule lists one or more nonempty source sets. None contains another. The **matching event** $A$ occurs if all labels in at least one set match the query. At an observed outcome with target label $t$, local redundancy is $\ln[P(T=t\mid A)/P(T=t)]$. Redundancy is its probability-weighted mean. [Defining categorical paper](https://doi.org/10.1103/PhysRevE.103.032149)
+
+Use the first observation as the query. Select the rule “source one has the query value”. Two of all four observations match. Of the three observations with target zero, two match. The informative component is the surprise of the match, $-\ln(2/4)=\ln 2$ nats. The misinformative component is its surprise conditional on that target, $-\ln(2/3)=\ln(3/2)$ nats. Subtracting gives the signed local redundancy $\ln(4/3)$ nats at this query. To get a mean, calculate the local value at each key and weight it by that key's share of observations. [Defining components in the categorical paper](https://arxiv.org/abs/2002.03356v5)
+
+The three-source certificate reports 18 rules. At each rule it gives a cumulative value and an atom. The cumulative includes the atom at that rule and the atoms at all strictly lower rules. Subtract the strictly lower atoms to obtain the atom at the chosen rule. For each of these two quantities it reports informative, misinformative and signed values. One **output coordinate** therefore identifies a rule, quantity and component. These choices give 108 coordinates for the entire counted table. A physical sensor coordinate, such as the vertical force component, is an input measurement. [Six complete certificate examples](audit/research/three-source-six-certificate-observations/README.md)
+
+---
+
+## When two complete count files represent the same counts
+
+The table has three source states and one target state at each occupied key. Give each key its positive integer count. Assign zero to every absent key. The **suffix** is the sequence of bytes after the table. A state reader consumes one bracketed list of one to 64 quoted tokens and leaves the suffix intact. The shortest state uses five bytes. The longest uses 8,385 bytes. [State proof and examples](audit/research/categorical-state-arrays/README.md) · [State report](output/pdf/categorical-state-arrays.pdf)
+
+Let $E(T)$ be the canonical bytes for an admitted table $T$. The prefix reader returns $T$ and suffix $s$ exactly when its input is $E(T)$ followed by $s$. Here $s$ can be any sequence of bytes. The complete-file reader also requires an empty suffix. The table must obey the byte, count and ordering limits in the section on reconstructing integer counts. Two such files are equal exactly when their integer counts agree at every key. [Whole-input proof](audit/research/categorical-whole-count-input/README.md) · [Illustrated report](output/pdf/categorical-whole-count-input.pdf)
+
+![Byte lengths in the shortest complete input. Using counts one and nine at its only key gives the same empirical law and different file bytes.](audit/research/categorical-whole-count-input/figures/count-input-boundaries.svg)
+
+For one row with count one and four one-character tokens, the row needs 70 bytes. The complete file needs $86+1+70+1+81=239$ bytes. Changing the digit to nine leaves the empirical probability at one and changes the file. This matters when two programs need the original number of observations.
+
+Stock Lean 4.34.1 checked nine state-array statements and, in a separate field, 28 complete-input statements. The original Python file reader accepted 14 examples and rejected 43. They include files at four mebibytes and one byte above. The Rust categorical estimator takes observations. A separate proof gives the first row count that can reach four mebibytes. It is 117 if counts may vary and 125 if all counts equal one. With 116 rows the sharp maximum is 4,182,540 bytes. The 28 Lean statements do not prove these new extrema. [Capacity proof and original file checks](audit/research/categorical-whole-count-input/row-capacity/MINIMUM-OCCUPIED-ROWS.md)
+
+The output certificate and universal agreement with an executable reader require further proof. [Formal scope and costs](audit/research/categorical-whole-count-input/EVIDENCE.md)
+
+---
+
+## Which observations enter a shared source event?
+
+Take a finite table with three categorical sources, one target and a positive integer count for each occupied four-state key. A **query** specifies all four states. A **branch** lists source positions that must all match the query. A row belongs to the **source event** if it matches at least one branch. Count a matching row once, with its stored weight. Let $N$ be the total weight, $U$ the source-event weight, $T$ the weight with the query target and $V$ the weight in both events. [Count definitions and proof](audit/research/categorical-counted-events/README.md)
+
+![Three rows with counts 2, 5 and 7. Requiring matches in both source positions gives source and joint counts 7 and 2. Allowing either position gives counts 14 and 9.](audit/research/categorical-counted-events/figures/counted-event-example.svg)
+
+Give the keys $(0,0,0,0)$, $(0,0,0,1)$ and $(0,1,0,0)$ counts 2, 5 and 7. Query the first key. Requiring both of the first two sources selects the first two rows. Only the first also matches the target. Thus $(N,U,T,V)=(14,7,9,2)$. Allowing either source selects all three rows and gives $(14,14,9,9)$.
+
+The local informative term is $\ln(N/U)$ and the misinformative term is $\ln(T/V)$ in nats. Both are finite exactly when $V>0$. The joint count is at most the source count and at most the target count. Both counts are at most $N$. Changing the query to $(0,0,1,0)$ leaves the two-source rule and target unchanged. The two logarithms still have positive arguments 2 and $9/2$. This full key has weight zero. The empirical mean weights each occupied full key by its count divided by $N$. [Absent-query cases](audit/research/categorical-counted-events/MISSING-QUERY.json)
+
+For every table accepted by the specified mathematical reader and every one of its 18 registered source rules, the four computed totals equal these weighted event counts. The 21 checked statements use the decoder’s returned table. The earlier 22 statements apply to general labeled indices with natural weights. [Exact checks and limits](audit/research/categorical-counted-events/EVIDENCE.md) · [Illustrated study](output/pdf/categorical-counted-events.pdf)
+
+---
+
+## When do three target counts recover a rule comparison?
+
+For three named categorical sources, a **rule** accepts a row if it matches the query on every position of at least one branch. Each of the 18 rules is written without redundant branches. A more permissive rule accepts every pattern accepted by a more restrictive rule. The source count and the source-and-target count of the restrictive rule are then at most the corresponding counts of the permissive rule. The converse holds when the inequality must hold for all admitted tables and occupied queries. [Rule definitions, proof and its order convention](audit/research/categorical-count-order/README.md)
+
+![The three target counts for a match on both sources 1 and 2 are 2, 1 and 1. For source 1 alone they are 3, 1 and 2. All six proper, nonempty patterns of agreement on the three source positions occur in this table.](audit/research/categorical-count-order/figures/count-order-chains.svg)
+
+One artificial table tests all 324 ordered comparisons. Keep the same source query at each of three distinct targets. At each target the corresponding full query key occurs in the table. For each rule, read its three joint counts and compare them coordinate by coordinate. The figure compares two of the 18 rules. Requiring both sources 1 and 2 gives counts $(2,1,1)$. Requiring source 1 alone gives $(3,1,2)$.
+
+Under this measurement procedure, three target queries and nine distinct occupied joint keys are necessary. Nine unit counts attain both bounds in an 807-byte input. The 16 kernel-checked declarations concern the specified decoded count model. The finite test also checks the original 18-rule register. [Input and complete count matrix](audit/research/categorical-count-order/single-table/README.md) · [Formal and finite scope](audit/research/categorical-count-order/EVIDENCE.md)
+
+---
+
+## When can a wrong outcome label hide a false implication?
+
+Keep the nine equally weighted records in the preceding example. Fix the source query at 000. Independently of the original pair, keep its target with probability $1-e$. With probability $e$ draw a fresh target from the three equally likely labels. The parameter $e$ ranges from zero to one. The new label can equal the old one. A **false inclusion** is a pair of rules for which the first accepts a pattern that the second refuses, although their measured joint counts suggest inclusion.
+
+![There are 0, 6, 24 and 60 false inclusions in the four specified ranges. Filled and open dots mark which endpoint is included.](audit/research/categorical-target-replacement/figures/replacement-thresholds.svg)
+
+The exact joint law gives zero false inclusions below $3/5$, six from $3/5$ up to $3/4$, 24 from $3/4$ up to one, and 60 at one. Each lower endpoint is included. All 129 genuine inclusions survive. The signed local information values keep their original order at each fixed target while $e<1$. At complete replacement they are all zero. These are different comparisons of the same categorical events. [Complete derivation and known-rate inverse](audit/research/categorical-target-replacement/README.md) · [Illustrated study](output/pdf/categorical-target-replacement.pdf)
+
+Random finite tables give other results. Relabel the nine fixed records independently at $e=1$. Only 72 of the 19,683 equally likely assignments retain all three occupied queries and all 324 correct comparisons. If instead each complete record is drawn independently from the original nine equally likely keys, success requires all nine keys to appear. The first sample size for a 95 percent chance is 44. These numbers can guide a test of a sensor log reader under the specified artificial designs. [All finite assignments and independent sampling checks](audit/research/categorical-target-replacement/EVIDENCE.md)
+
+---
+
+## How many independent test tables do we need?
+
+Each record has three binary source states and a fair binary target. Choose one common source query. Within each designed distribution the three sources and the target are mutually independent. Thus the joint probability of a rule and a target label is the rule's source probability times the label probability. All labels in one table give the same ordering. Across tables we can choose different source match probabilities.
+
+![Target-zero counts for the three one-source rules. The four variables are mutually independent within each table.](audit/research/independent-categorical-order/figures/product-source-counts.svg)
+
+Three tables are necessary and sufficient to test all 324 logical comparisons by these counts. Give the three source match probabilities the values $7/8$, $1/2$ and $1/8$, and rotate their positions across tables. Give every joint cell its exact positive integer count out of 256. Requiring source 1 alone has target-zero counts $(112,16,64)$. Requiring source 3 alone gives $(16,64,112)$. Only the first table rejects the false comparison by its target-zero counts, because 112 exceeds 16. Removing any one of the three tables loses 15 correct refusals. [Construction, proof and native count checks](audit/research/independent-categorical-order/README.md)
+
+For $n\ge2$ named binary sources the exact minimum number of such distributions is $\binom{n}{\lfloor n/2\rfloor}$, the number of subsets of size $\lfloor n/2\rfloor$. This is a minimum number of designs. Integer sample sizes and performance on recordings are separate questions. A direct Boolean calculation gives the logical answer. The tables test whether a count reader reproduces it for these independent inputs. [Illustrated study](output/pdf/independent-categorical-order.pdf)
+
+---
+
+## Why the same rule can give a higher and a lower signed score
+
+An event count and a signed pointwise score answer different questions. At an occupied query, let $q$ be the probability of the query target among rows accepted by the rule. Let $p$ be the probability of that target in the whole table. Both probabilities are positive. The signed score is $\ln(q/p)$ nats. Both rules use the same $p$.
+
+Any two unequal rules disagree on a source agreement pattern. Choose one source vector for the query and a second vector with that pattern of matches. Record three unit observations. Place the query vector at both target labels a and b. Place the second vector only at a. The rule that accepts the second vector gives target probabilities $(2/3,1/3)$. The rule that rejects it gives $(1/2,1/2)$. Subtracting the accepting rule's score from the rejecting rule's score gives $\ln(3/4)$ at a and $\ln(3/2)$ at b.
+
+Both full query keys are occupied. For a selected pair, three occupied keys and three observations are necessary and sufficient. A different construction covers all 153 unordered rule pairs in one table. It uses eight occupied keys and 65 observations. Eight keys are necessary for this full comparison under the specified common query. The minimum observation count across all such tables remains open. These scores are local cumulative shared-exclusions values before inversion into atoms. [Signed computations and positive-query conditions](audit/research/categorical-count-order/README.md) · [Illustrated study](output/pdf/categorical-count-order.pdf)
+
+---
+
+## How do exact products give the 108 categorical values?
+
+A count file lists the distinct combinations of three source labels and one target label. Each entry gives the number of observations with that combination. For an observation, a **source rule** selects the observations that match specified source labels. The informative factor is the total count divided by the matching count. The misinformative factor is the number in the observation's target class divided by the number in that class that also match the rule. All denominators are positive at an observed combination. [Source events and counts](audit/research/categorical-counted-events/README.md)
+
+![Two distinct source triples have counts two and one. The diagram compares two target assignments for the same three observations.](audit/research/categorical-decoded-inversion/figures/count-products.svg)
+
+Take two observations with source values $(0,0,0)$ and one with $(0,1,0)$. Require the first two sources to match. Multiplying the three informative factors gives $(3/2)^2(3/1)=27/4$. With a constant target the misinformative product is also $27/4$, so their quotient is one. When the target equals the second source the misinformative product is one. The signed average becomes $\ln(27/4)/3$ nats. [Illustrated proof](output/pdf/categorical-decoded-inversion.pdf)
+
+For every file the mathematical reader accepts, seven checked statements recover all 108 positive rational products. Each position specifies one of 18 rules, one of three information components, and either the cumulative value or the atom assigned to that rule alone. Multiply the atom product at each rule below the chosen rule, then multiply by the atom product at the chosen rule. This recovers its cumulative product with each rule counted once. In a separate comparison, two calculations agreed on 2,160 products across 20 files, including the 648 entries of six earlier certificates. One signed atom product was $9/16$, giving a negative average. The universal proof concerns rational arithmetic. Logarithm evaluation, certificate rounding and the numerical Rust functions have separate checks. [Original 54 cumulative products](audit/research/categorical-decoded-cumulative-products/stock/README.md) · [Joined result](audit/research/categorical-decoded-inversion/README.md) · [20 files and adverse tests](audit/research/categorical-decoded-product-checks/README.md) · [Four-page report](output/pdf/categorical-decoded-product-checks.pdf)
+
+---
+
+### Choosing a series order for a known amplitude range
+
+Keep the same three source angles, target angle, radian scales and population density. Only the joint term is truncated. Let $R_*$ be the first four-moment threshold in the section on four even moments. The error target is strictly below one part per million for the positive average top atom.
+
+| Total amplitude $r$ | Choice with a stated guarantee |
+|---|---|
+| $r=0$ | Return the exact atom zero. The absolute error is zero and the relative error is undefined. |
+| $0<r<R_*$ | Four even joint moments suffice in every direction. |
+| $R_*\le r\le1/2$ | Seven suffice in every direction. At $R_*$ four moments reach equality on the first harmonic axis. |
+| $1/2<r\le1$ | Use 7,278 for a guarantee that includes radius one. A specified smaller range can require fewer terms. |
+| $r>1$ | The assigned weight is negative on an open set. It cannot define this density. |
+
+For $0<r\le1/2$, the seven-moment error is at most $143/268435456$, below $10^{-6}$. On the second harmonic axis at $r=1/2$, the six-moment error is at least $297/278921216$, above $10^{-6}$. Thus seven is the least order for a guarantee over the whole half-amplitude range. An uncertain input needs a method valid throughout its interval. Use seven if that interval stays in $(0,1/2]$ but a comparison with $R_*$ remains unresolved. Rounding, parameter fitting and nearest-neighbour estimation require separate accuracy bounds. [Proof and rational endpoint calculations](audit/research/angular-ray-monotonicity/EXPOSITION.md) · [Range conditions and a mixture example](audit/research/angular-ray-monotonicity/MODEL-SELECTION.md)
+
+As an example of a different input assumption, take a fair bit $X$ and an independent fair operating condition $C$. Let $T=X$ when $C=0$ and $T=1-X$ when $C=1$. For each known condition, $X$ gives the target, so $I(X;T\mid C)=\ln2$ nats. In the pooled table all four pairs are equiprobable, so $I(X;T)=0$. This last calculation concerns a finite categorical law. The angular truncation guarantee still requires the four-angle population above. [Categorical definition](https://doi.org/10.1103/PhysRevE.103.032149)
+
+---
+
+## What does a zero at one sensor setting tell us?
+
+Fix a reference reading for each sensor. The **agreement pattern** lists the sensors that match their reference readings. A shared-exclusion rule accepts a pattern when it satisfies any of the rule's specified sets of matches. In the example, the reference is 000. The first sensor can read 0, 1 or 2. The other two always read 0.
+
+![Four observations before and after comparing the source labels with the reference 000.](audit/research/categorical-agreement-and-test-size/figures/query-agreement.svg)
+
+Readings 100 and 200 predict different target labels. They give the same agreement pattern, since both differ from 000 only at the first sensor. After grouping by pattern, each group gives each target with probability one half. All 18 rules have zero signed local shared information at both targets. The original readings still give $\ln(2)/2$ nats of mutual information about the target.
+
+At the fixed reference, compare the probability that a rule matches and the target has label $t$ with the product of the two separate probabilities. Equality for all rules and every target label with positive probability holds exactly when the **agreement pattern** and the target are independent. All the corresponding signed information values are finite exactly when the complete source reference occurs with each such label. When the pattern determines the original readings, independence also holds for those readings. Otherwise the original contingency table directly tests what grouping can hide.
+
+A separate result gives the smallest complete test of the rule-count ordering for three mutually independent, nonconstant binary sources when all three target labels occur at the same reference. One test table needs just **ten distinct joint keys and sixteen observations**. If all three source bits must be fair, it needs twenty-four observations. The target can depend on the sources. These are exact test-table sizes. A probability of seeing those keys in random data requires a sampling model. [Proofs and original cases](audit/research/categorical-agreement-and-test-size/README.md) · [Sampling checks](audit/research/categorical-agreement-and-test-size/EVIDENCE.md) · [Seven-page report](output/pdf/categorical-agreement-and-test-size.pdf)
+
+---
+
+## How a newly generated label changes shared information
+
+Suppose a forecaster knows a sensor reading $R$ and wants to predict a target $T$. Draw a label $C$ independently of the pair $(R,T)$. The label cannot improve the ideal forecast given $R$. It can still change the shared term of the categorical measure defined by Makkeh, Gutknecht and Wibral. That measure uses the event that a reading or a label matches the observed value. [Defining paper, Sections II–III](https://arxiv.org/pdf/2002.03356v5)
+
+![The difference between the mutual information and the signed shared mean for different independent-label probabilities. With one label held at probability one half, the gap stays above zero.](audit/research/independent-label-shared-exclusions/figures/label-gap.svg)
+
+Fix a finite distribution in which the reading and target are dependent. As the label design varies, the signed shared mean approaches the mutual information of $R$ and $T$ exactly when the **largest label probability approaches zero**. For example, let $R=T$ be a fair bit. Keep one label of probability one half and repeatedly split the other half. The limiting shared mean is $\ln 2-\tfrac12\ln(3/2)$, about 0.490415 nat. The original reading still carries $\ln 2$ nats. A constant label gives zero shared mean. When $R$ and $T$ are independent, the shared mean is zero for every independent label design.
+
+For $m$ equally likely labels, the gap has order $1/m$ if a target of positive probability is absent at some observed reading. With dependent variables and all those targets possible at every observed reading, the order is $1/m^2$. These are bounds for a fixed distribution. The program also checks 426 finite designs and five refinements. [Proof, assumptions and costs](audit/research/independent-label-shared-exclusions/README.md) · [Exact and numerical checks](audit/research/independent-label-shared-exclusions/EVIDENCE.md) · [Seven-page study](output/pdf/independent-label-shared-exclusions.pdf)
+
+---
+
+## Replacing a sensor label and selecting observations
+
+One observation records a retained reading $R$, a target $T$ and a label $C$. **Replacing** every label by one constant keeps every original observation. The frequency of each pair $(R,T)$ stays the same. **Selecting** observations with a particular label $c$ keeps only the original matches. When the label occurs, the resulting frequencies give the conditional distribution of $(R,T)$ given $C=c$. If the label never occurs, the selected sample is empty.
+
+Give each triple in this example one observation, in reading, target and label order. With $(0,0,0),(0,0,1),(1,1,0),(1,1,1)$, select label 0. Two observations remain. The pairs $(0,0)$ and $(1,1)$ still have probability one half each. With just $(0,0,0),(1,1,1)$, selecting label 0 leaves only $(0,0)$. Replacing both labels instead would keep both pairs equally frequent. Selecting label 2 in either example gives no conditional frequency.
+
+The October room-occupancy screen reports 8,204 observations with zero occupants among the 8,931 with motion label 00. Across all 10,129 observations, 8,228 have zero occupants. The fractions $8204/8931$ and $8228/10129$ differ. For this recording, selecting label 00 changes target frequencies, so it also changes the joint frequencies of any retained reading and the target. The archive calls the retained reading $X$. [Original screen, lines 71–72 and Section 2](audit/archive/retained-worktree-fragments-20261113/payload/shared-pending-v1/output/CONSTANT_CHANNEL_OCCUPANCY_SCREEN_2026_10_12.md.txt) · [Two examples, original digest and exact check](audit/research/independent-label-shared-exclusions/CONSTANT-RECODING.md)
+
+---
+
+## What can two sensors tell us about the change before we see a third?
+
+One observation in the UCI room recording gives two motion bits and a manually recorded number of people, from zero to three. Suppose we keep a third reading on each observation but replace both motion bits by zero. Define the *movement* as the sum of the absolute changes in all 18 mean signed contributions of the finite categorical shared-exclusions measure. Each contribution is measured in nats.
+
+The measured table alone gives a sharp minimum. Compute the four signed contributions for the two motion bits and add their absolute values. The result on the 10,129 observations is about **0.248003 nats**. A constant third reading attains this value. A hypothetical third reading equal to the recorded count gives **1.133266 nats** on the same observations. The two motion bits then add zero conditional mutual information given the third reading. The exact maximum over admissible third readings remains open.
+
+![Two motion bits and the occupant count fix four group sums. The right panel shows two attained totals and an upper bound for one retained reading.](audit/research/signed-motion-marginal-envelopes/figures/motion-groups.svg)
+
+Two of the 18 contributions share a total drop of about 0.107273 nats, measured before minus after replacement. At least one drops by more than 0.05363 nats, although either one can be the larger. Lyu, Clark and Raviv give the underlying two- and three-member sums in Corollary 1, Eqs. (8)–(9). The present calculation applies finite shared-exclusions events to a specified replacement and proves when the lower bound is attained. [Primary source](https://arxiv.org/pdf/2508.05530v2#page=9) · [Proof, assumptions and computational cost](audit/research/signed-motion-marginal-envelopes/README.md) · [Eight-page report](output/pdf/signed-motion-marginal-envelopes.pdf)
+
+---
+
+## What do the recorded light level and the later decisions add?
+
+For the same room observations, set the third reading to one when the recorded light exceeds zero lux and to zero otherwise. Replacing both motion bits by zero moves the 18 mean signed contributions by **0.486127 nats** on all 10,129 timestamps. The two shared contributions drop by about 0.034349 and 0.072923 nats.
+
+On the later 5,888 timestamps those drops are 0.041887 and 0.044941 nats. Both pass a tolerance of 0.05 nats in either direction. A separate check of the saved results found that the light-only contribution rises from about −0.013296 to +0.060268 nats. Its change exceeds the same tolerance. Checking just the two shared contributions would miss this change.
+
+![Changes in signed contributions on all and later observations, with decisions from probability tables fitted on the first two dates.](audit/research/recorded-light-and-motion/figures/measured-light-and-motion.svg)
+
+For the four-class task, fit counts on the first 4,241 timestamps, adding one half to each class count in each input group. On the later timestamps, light alone classifies 5,594 correctly. Light plus motion classifies 5,738 correctly, with 149 improvements and five newly incorrect decisions. Its mean log loss falls by **0.144921 nats per observation**. These decisions use readings taken at the time of each recorded count. The classification and log-loss scores answer the prediction question directly. The signed calculation identifies which information contributions cross a software tolerance. [Measurements, code and costs](audit/research/recorded-light-and-motion/README.md) · [Saved tolerance calculation](audit/research/recorded-light-and-motion/TOLERANCE-RETURN.json) · [Six-page report](output/pdf/recorded-light-and-motion.pdf)

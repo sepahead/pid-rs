@@ -1,7 +1,9 @@
 //! Python 0.9 review surface proposed for pid-rs 1.0, without a 1.x compatibility promise.
 //!
 //! The default wheel deliberately exposes only empirical categorical estimators, explicitly
-//! fitted quantization, conditional report-first Euclidean KSG, and diagnostics. Research and
+//! fitted quantization, pairwise mutual-information reports and diagnostics. The reports use
+//! the Kraskov–Stögbauer–Grassberger estimator with Chebyshev distance on real coordinates.
+//! The caller must declare the population support. Research and
 //! pre-1.0 compatibility functions are registered only under the default-off
 //! `python-experimental` feature.
 //!
@@ -2065,7 +2067,7 @@ fn compute_mi_report(
             py,
             "support_contract_required",
             format!(
-                "stable Euclidean KSG requires support_assertion='{REGULAR_CONTINUOUS_ASSERTION}'"
+                "stable KSG with Chebyshev distance requires support_assertion='{REGULAR_CONTINUOUS_ASSERTION}'"
             ),
             [(
                 "expected_support_assertion".to_owned(),

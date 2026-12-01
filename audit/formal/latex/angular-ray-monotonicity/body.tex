@@ -100,9 +100,55 @@ For a synthetic three-angle sensor system with the assigned fourth angle as targ
 
 \clearpage
 
+\section{How many moments does the stated range require?}\label{how-many-moments-does-the-stated-range-require}
+
+Use the density on page 2, its equal source scales and the population average in nats. Keep the three proper terms exact. For the relative error, the strict tolerance is \(\varepsilon=10^{-6}\). Let \(R_*\) denote the first four-moment threshold, which lies strictly between \(0.292038608776134\) and \(0.292038608776135\).
+
+\begin{itemize}
+\tightlist
+\item
+  At \(r=0\), return the exact atom zero. Its relative error is undefined.
+\item
+  For \(0<r<R_*\), four even joint moments suffice in every direction. At \(R_*\) the two first-axis directions reach equality, which fails the strict test.
+\item
+  For \(R_*\le r\le1/2\), seven even joint moments suffice in every direction. Seven is the smallest order that works over the entire interval \(0<r\le1/2\).
+\item
+  For \(1/2<r\le1\), 7,278 even joint moments suffice in every direction. At \(r=1\), 7,277 moments fail on the first axis. The population integral at zero density uses its continuous weighted limit.
+\item
+  For \(r>1\), the proposed weight is negative on an open set. It cannot define this population law.
+\end{itemize}
+
+Here is a proof for the half-amplitude interval. Write \(d_j=(2j-1)2j\), so the joint coefficient in the notation on page 3 is \(c_jB_j/d_j\). We have \(B_j\le B_1\), \(c_j\le c_8\) and \(d_j\ge d_8\) for \(j\ge8\). The bound \(A\ge a^2/8+b^2/4\) gives \(A\ge r^2B_1/8\). Sum the geometric series starting at the first omitted term. For \(0<r\le1/2\) this gives
+
+\[
+Q_7\le\frac{8c_8r^{14}}{d_8(1-r^2)}
+\le\frac{143}{268435456}<10^{-6}.
+\]
+
+For a counterexample to order six, take the second axis \(a=0\), \(b=1/2\). The proper terms vanish, so \(A=J\). Its first term is \(1/16\). For \(j\ge2\), use \(c_j\le1/2\) and \(d_j\ge12\). The remaining terms sum to at most \(1/288\), giving \(A\le19/288\). The first term omitted at order six is \(c_7/(2^{14}d_7)\). Therefore
+
+\[
+Q_6\ge\frac{c_7}{2^{14}d_7}\,\frac{288}{19}
+=\frac{297}{278921216}>10^{-6}.
+\]
+
+All omitted terms are positive. Each smaller order also fails for this input. These bounds concern the series. A returned floating-point value also depends on the accuracy of the proper terms and the finite arithmetic used to sum the joint term. \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/angular-unit-boundary/EXPOSITION.md}{Boundary and order 7,278} · \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/angular-truncation-extremum/EXPOSITION.md}{Earlier four-moment result}
+
+\clearpage
+
+\section{Which input bounds support the choice?}\label{which-input-bounds-support-the-choice}
+
+Suppose a simulation supplies an interval containing the true amplitude \(r\). To guarantee the stated truncation error throughout it, use an order proved for its largest possible amplitude. A positive interval with upper endpoint at most \(0.292038608776134\) permits four moments. If the interval meets the narrow bracket for \(R_*\) but stays in \((0,1/2]\), seven suffice. An interval extending to \(r=1\) permits 7,278. An interval containing zero requires a separate statement of the absolute error at zero. An interval extending above one gives no law over its whole range.
+
+This test starts from the assigned four-angle density. Fitted amplitudes need evidence that their range contains the true parameters. The fixed source scale, one population density and exact proper terms are premises. A sample of sensor angles, a fitted model and a nearest-neighbour estimate introduce additional errors. The two exact inequalities on the previous page bound only the truncation error of this population calculation. \href{https://doi.org/10.1103/PhysRevE.110.014115}{Population definition and source scales} · \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/angular-ray-monotonicity/MODEL-SELECTION.md}{Order selection and exact arithmetic}
+
+A separate elementary example shows why a recorded operating condition matters. Let \(X\) be a fair bit and let \(C\) be an independent fair bit indicating the condition. In condition \(C=0\), set \(T=X\). In condition \(C=1\), set \(T=1-X\). For either condition \(T\) is a fair bit and \(X\) determines it. Hence the conditional mutual information is \(I(X;T\mid C)=\ln2\) nats. Across both conditions, each of the four pairs \((X,T)\) has probability \(1/4\). Therefore \(I(X;T)=0\). The one-source finite categorical shared-exclusions value equals this mutual information. Conditioning and pooling answer different questions about the same four equally probable joint outcomes. The example uses a finite categorical definition. It supplies no correspondence theorem for the continuous angle model. \href{https://doi.org/10.1103/PhysRevE.103.032149}{Categorical definition and self-redundancy}
+
+\clearpage
+
 \section{Rust implementation and computational cost}\label{rust-implementation-and-computational-cost}
 
-The population calculation takes two real amplitude parameters in a fixed gauge. There are no data rows, finite alphabets, occupied sample cells, training steps, resampling or sensor measurements. The three exact checks use Python integers and rational numbers. Each interval in the two subdivision checks stores 49 coefficients. Splitting a degree-\(d\) Bernstein polynomial costs \(O(d^2)\) rational operations; the cost of each operation depends on integer bit length. The Taylor procedure also uses a quadratic number of coefficient operations per interval. The two actual calculations visited 17 and 44 terminal intervals, with maximum depths 16 and 19. Both stop on an unresolved interval if their depth or work cap is reached. The third check stores 37 polynomials. Its largest coefficient needs 53,842 bits. These checks have fixed inputs and run offline. No Rust function or execution time is reported for them. The experimental Rust function for the separately sampled continuous redundancy estimator uses the feature \texttt{experimental-continuous}. It estimates another object and never serves as a reference value here. \href{https://github.com/sepahead/pid-rs/blob/main/RUST_IMPLEMENTATION_AND_COST.md}{Rust implementation and cost}
+The population calculation takes two real amplitude parameters in a fixed gauge. There are no data rows, finite alphabets, occupied sample cells, training steps, resampling or sensor measurements. The three exact checks use Python integers and rational numbers. Each interval in the two subdivision checks stores 49 coefficients. Splitting a degree-\(d\) Bernstein polynomial costs \(O(d^2)\) rational operations; the cost of each operation depends on integer bit length. The Taylor procedure also uses a quadratic number of coefficient operations per interval. The two actual calculations visited 17 and 44 terminal intervals, with maximum depths 16 and 19. Both stop on an unresolved interval if their depth or work cap is reached. The third check stores 37 polynomials. Its largest coefficient needs 53,842 bits. These checks have fixed inputs and run offline. No Rust function or execution time is reported for them. The experimental Rust function for the separately sampled continuous redundancy estimator uses the feature \texttt{experimental-continuous}. It estimates another object and never serves as a reference value here. The order-selection check evaluates two rational bounds and enumerates four outcomes of a separate finite example. It uses fixed work on these inputs. Computing the order-\(M\) approximation also requires \(M\) joint moments and the proper terms. The selection check does not time those calculations. \href{https://github.com/sepahead/pid-rs/blob/main/RUST_IMPLEMENTATION_AND_COST.md}{Rust implementation and cost}
 
 The contribution is the all-order radial theorem and the exact direction-wide decision for this population and tolerance. Two model-assisted derivations used the same underlying population, coefficient identities and host. The selected numerical interval came from an exploratory floating-point calculation; three subsequent sign calculations use exact arithmetic. The root-count implementation was prepared separately with the two inputs and target signs known. No human scientific review, general estimator calibration, sharp growth constant, unique minimizing direction or priority ruling is claimed. Cite Sepehr Mahmoudian (2026), \emph{When four angular moments suffice}, with the exact repository commit or release. \href{https://github.com/sepahead/pid-rs/blob/main/CITATION.cff}{Software citation}
 

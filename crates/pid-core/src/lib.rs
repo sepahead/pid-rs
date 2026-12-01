@@ -188,7 +188,8 @@ pub mod stable {
         };
     }
 
-    /// Conditional, report-first Euclidean KSG mutual information.
+    /// Pairwise mutual-information reports using the Kraskov–Stögbauer–Grassberger estimator.
+    /// The report uses Chebyshev distance on real coordinates and requires a population-support declaration.
     pub mod continuous {
         pub use crate::ksg::{
             ksg_k_trajectory, ksg_mi_report, ksg_mi_report_with_budget,

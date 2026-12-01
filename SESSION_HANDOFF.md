@@ -1,4 +1,10 @@
-# Session handoff — updated 30 November 2026
+# Session handoff — updated 1 December 2026
+
+## Three-source categorical counts and real information
+
+Both Ubuntu processes and the arm64 macOS check returned the same six proof records. The two Linux runs rejected the reversed sign. [Recovered proofs, recorded sensor examples and original print editions](audit/evidence/categorical-proofs-and-print-editions-2026-12-01.md)
+
+The mathematical file reader, its 108 returned products and their exact real-valued means have joint Lean proofs. The earlier type-only run and its rejected import remain recorded. The six additional statements use the same integer inverse on both sides. A separate recursive inverse, independent solver derivation, all submitted intervals and compiled execution retain their own requirements. The ten restored categorical studies and nine reports have a common reading list. [Proof, assumptions and attempts](audit/formal/sxpid3-decoded-real-means/README.md) · [Studies](audit/research/categorical-studies-index.md)
 
 ## A real bound from two successive partial sums
 
@@ -33,6 +39,33 @@ The two probability forecasts use the same light and CO₂ bins fitted on the tr
 The current results guide compares the two categorical decompositions on the 651 simulation settings and five robot failure tasks. MGW’s published noisy-copy example already exhibits opposing unique and joint contributions. The September two-source formula gives the same law and factors each local synergy gap in Eq. (19). With a constant middle source this factor gives the five-position support test. The matched pair shows that all sixteen Shannon subset entropies together can still leave the sum of the five absolute signed means undetermined. [Earlier two-source factorization and example](audit/evidence/finite-target-copy-mgw-synergy.md) · [MGW §VI.C, Table III](https://arxiv.org/pdf/2002.03356v5#page=11) · [Finn–Lizier §5.4](https://doi.org/10.3390/e20040297) · [Existing Rust comparison](https://github.com/sepahead/pid-rs/blob/6a9f087be84bc21a89ff51e7da8e626e6883d73e/crates/pid-core/tests/sxpid_reference.rs#L231-L272) A separate software check copies the measured LP4 force sign as its target. Its 117 episodes give 0.488674 nats across the absolute signed means. The individual papers give the exact inputs, deterministic arithmetic and prediction procedures. [Source and count table](audit/research/robot-wrist-copied-target/README.md) [Worked comparisons](README.md#what-the-signed-categorical-results-add)
 
 
+## Categorical target replacement and independent test tables
+
+In the nine-record design, redrawing a target from its original marginal distribution first hides six false rule inclusions at replacement probability $3/5$ in the exact law. The separate fixed-record calculation enumerates all 19,683 assignments. In a second design, the three binary sources and target are mutually independent within each table. All 16 joint keys occur in each of the three 256-observation tables. Together their target-specific counts recover all 324 rule comparisons. Omitting any table hides 15 false inclusions. [Target replacement and sampling assumptions](audit/research/categorical-target-replacement/README.md) · [Independent test distributions and native counts](audit/research/independent-categorical-order/README.md)
+
+The direct categorical functions accept labels obtained from a stated coding, including one fixed before data collection. The fitted equal-width wrapper requires its own training artifact. [Eight-row native comparison](audit/evidence/fixed-categorical-coding/README.md) · [Foundational report and revised source digest](audit/evidence/foundational-sxpid-lcr-source-replay-2026-11-26.md)
+
+## PDF validation and Python array layouts
+
+The shared PDF checks pin pypdf 6.21.4. Both wheels read the 57 current reports. Four historical native publication producers still require the earlier 6.16.1 source. The Python binding guide also describes which calls copy strided read-only input and which require C-contiguous arrays. [Dependency evidence](audit/evidence/pdf-validation-dependency-2026-11-26.md) · [Python guide](crates/pid-python/README.md)
+
+## Comparing categorical source rules on counted observations
+
+The current illustrated study uses three target labels and nine occupied keys to recover the count order for all 18 source rules. Its separate construction on two targets identifies both signs of a selected pair’s signed score difference. Sixteen stock declarations cover the stated formal count model. The signed constructions and verified finite matrices have separate records. [Study](audit/research/categorical-count-order/README.md) · [Checked sources and resource outcomes](audit/research/categorical-count-order/EVIDENCE.md) · [Paper](output/pdf/categorical-count-order.pdf)
+
+## Counted events on the decoded categorical table
+
+The mathematical reader accepts a positive count table with three categorical source states and one target state per key. At each of 18 source rules, 21 checked statements connect its returned weights to source membership, target agreement and their intersection. A separate finite check compares 37,206 query and rule cases. Two wrong components can cancel in the signed number. The local logarithms can both be finite at an unoccupied key, which contributes no weight to the empirical mean. The all-input numerical output certificate, complete executable correspondence and original four-conjunct formal target retain their separate evidence. [Current study](audit/research/categorical-counted-events/README.md) · [Proof, failures and costs](audit/research/categorical-counted-events/EVIDENCE.md) · [PDF](output/pdf/categorical-counted-events.pdf)
+
+## Reading complete categorical count files
+
+Stock Lean 4.34.1 checked nine statements on state arrays and 28 separately named statements on complete positive count inputs. They establish exact recovery of the table, any following bytes and the count at every key. The 14 accepted and 43 rejected original executable inputs include the four-mebibyte limit. Earlier failed proof observers keep their own resource outcomes. The output certificate, all-input executable correspondence and the original order proof require separate evidence. Two recovered Python tests cover the experimental mutual-information binding at its memory-layout and neighbour-count limits. [State evidence](audit/research/categorical-state-arrays/README.md) · [Complete-input evidence](audit/research/categorical-whole-count-input/README.md) · [Migration tests](crates/pid-python/tests/test_experimental_migration.py)
+
+## Finite categorical gaps and angular order selection
+
+For three finite categorical sources, the upper bound on the absolute signed mass is reached exactly when the first two sources and the target jointly determine the third source. At fixed integer total and occupied third alphabet, every positive gap has an exact lower bound. An attaining table can choose the other alphabets. The two four-observation copy-target tables have equal prediction error and the same 16 Shannon entropies. Each has a different five-position mass. The separate angular result assumes the assigned four-angle density, equal radian scales and exact proper terms. Seven moments give the least uniform order through half amplitude. Four attempts at a stronger real logarithm certificate ended without a passing proof. [Counted report and source](audit/research/categorical-third-source-budget-sharpness/EXPOSITION.md) · [Angular order choice](audit/research/angular-ray-monotonicity/MODEL-SELECTION.md) · [Proof-attempt record](audit/formal/real-log-odd-tail/HOSTED-RESULTS.md)
+
+
 ## November 2026 comparison and logarithm records
 
 The November integer comparison checks 1,902,336 inequalities for local cumulative shared-exclusions values on 3,999 pairs of categorical laws. Each value belongs to one family of source groups, before subtraction of lower contributions gives the atoms. It records 39 informative and 51 misinformative equalities and identifies the signed maximum. The [September comparison](audit/evidence/cross-implementation-reverification-2026-09-26.md) reports two successful original numerical inputs, 17 diagnosed refusals and the former optimized-test failure. Reproduce it with the script in Section 13. The [stock logarithm record](audit/formal/real-log-library-read/HOSTED-RESULTS.md) gives the two exact library bounds, three original Linux results and the source and trust assumptions. Any stronger remainder theorem, estimator validation or certificate implementation needs its own evidence.
@@ -51,7 +84,7 @@ In the fixed-radian population law for three source angles and one target, keep 
 
 The count geometry study treats scalar KSG mutual information and the two-source continuous shared-exclusions estimator as separate constructions. It proves which pairs of strict counts are possible under a positive, untied joint radius. One five-row two-source example reaches the existing Rust report. The all-rank lower bound for the mean over a full sample remains open outside the solved cases. [Proofs, exact counts and worked sample](audit/research/strict-neighbour-count-geometry/README.md)
 
-The categorical field study proves both reading implications and uniqueness for one quoted state token. Its finite tests cover all 256 byte values and ten complete input and certificate pairs. A separate checker replays 65 original premise values and four further cases. Complete parser and certificate correctness, paper correspondence and the full three-source claim retain their separate obligations. [Field proofs](audit/research/categorical-state-token/README.md) · [Premise assignments](audit/formal/three-source-original-premises/README.md) · [Current claim decisions](claims/SX-CERTIFIED-AVERAGED-PID3-001/evidence-adjudication-index.md)
+The categorical field study proves both reading implications and uniqueness for one quoted state token. Its finite tests cover all 256 byte values and ten complete input and certificate pairs. A separate checker replays 65 original premise values and four further cases. That field received no complete-parser credit. The later mathematical input result appears above. The output certificate, executable correspondence and full three-source claim retain their separate obligations. [Field proofs](audit/research/categorical-state-token/README.md) · [Premise assignments](audit/formal/three-source-original-premises/README.md) · [Current claim decisions](claims/SX-CERTIFIED-AVERAGED-PID3-001/evidence-adjudication-index.md)
 
 The first native Linux qualification of the original W03 order field stopped at its environment check. The job ran no Lean command. Its separate receiver was skipped. [First terminal and source diagnosis](audit/evidence/w03-host-origin-2026-11-25/README.md)
 
@@ -623,8 +656,9 @@ integration stays `not_claimed` in the release scope.
   replay compares Git facts before and after and fails when they change.
 - Run a Lean project's build before its self-test; a self-test ordered first can fail only because
   the project's library is not built yet.
-- The exact formal-PDF set needs sealed external registration records for some papers; the
-  cross-toolchain mode needs a trusted `python3` with `pypdf==6.16.1` on the admitted path.
+- At this earlier checkpoint, some exact formal-PDF checks used sealed external registration
+  records and their cross-toolchain environment required `pypdf==6.16.1`. See the
+  [current publication requirements](audit/formal/requirements-pdf.txt) for the shared checks.
 - Service limits are low: run review lenses sequentially in the author session, save interim
   notes to disk after each package, and push finished work to main promptly.
 
@@ -856,6 +890,8 @@ counts nor an excuse to remove a test.
 | Ecosystem qualification | [Sensor/Galadriel guide](PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md) and [capabilities](ECOSYSTEM_CAPABILITIES.md) | Benchmark proposed uses against simpler baselines. Synthetic fixtures and recorded office and robot tables support their stated offline comparisons. Sensor placement, fusion, alerts and real-time performance still require direct evaluation for their intended use |
 | Release, documentation, and cleanup | AGENTS, scripts guide, release-scope/identity contracts, and durability records | Finish relevant Rust/Python/platform/package/formal/publication gates, coherent MD/PDF proofs, exact hosted/mainline checks, and individual branch dispositions |
 
+The next paragraph records the original A–E decision at its frozen claim revision.
+
 For SxPID3 specifically: A has owner-controlled paper correspondence and a finite three-source
 semantic reconstruction; B has generic algebra but no concrete Fin-3 formal closure; C has bounded
 sign/zero evidence; D has a lexical routing observation; E has local receipts and partial mutation
@@ -863,6 +899,8 @@ evidence. The 108 expressions are 18 three-source lattice positions times 3 comp
 2 kinds (cumulative and atom). They are not 108 independent parameters. The 166-position carrier
 belongs to four sources. The binary count-table corpus totals 1–5; it does not cover arbitrary
 alphabets, totals, populations, pointwise certification, or continuous estimators.
+
+**Later mathematical result, 26 November 2026.** A separate stock proof for the three named categorical sources now starts at the mathematical count-file reader. For every admitted input it recovers 54 cumulative and 54 atom products as positive rational numbers. Multiplying the atom products at all rules at or below the chosen rule, once each, gives its cumulative product. The claim's original A–E decision retains its recorded outcome. The proof of the mathematical products leaves the output-certificate format, signed logarithm intervals and general Rust correspondence to their own obligations. [Seven joined statements](audit/research/categorical-decoded-inversion/README.md) · [20 input files and altered outputs](audit/research/categorical-decoded-product-checks/EVIDENCE.md) · [Current evidence decisions](claims/SX-CERTIFIED-AVERAGED-PID3-001/evidence-adjudication-index.md)
 
 ## Finish branches and worktrees without losing or regressing work
 

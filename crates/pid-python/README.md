@@ -14,11 +14,15 @@ Python code, feature gate, external validation code, and unsupported cases.
 
 The default wheel intentionally exposes a narrow scientific contract:
 
-- shared-exclusions PID evaluated directly on an empirical categorical PMF (two to four sources);
+- categorical shared-exclusions partial information decomposition (SxPID) for two to four sources.
+  Its probability mass function (PMF) gives each complete state its observed frequency divided by
+  the number of rows. [Makkeh et al. (2021)](https://doi.org/10.1103/PhysRevE.103.032149)
 - a separately named empirical Williams--Beer `I_min` comparator;
 - reusable equal-width quantizers fitted on training rows and applied with fixed edges;
-- conditional, report-first Euclidean KSG mutual information under an explicit population-support
-  assertion;
+- a report of pairwise mutual information (MI) from the estimator of Kraskov, Stögbauer and
+  Grassberger (KSG). The distance is the largest absolute coordinate difference. The caller
+  must declare a regular, full-dimensional, absolutely continuous law with finite MI.
+  [Kraskov et al. (2004)](https://doi.org/10.1103/PhysRevE.69.066138)
 - finite-sample geometry and support diagnostics; and
 - the project-defined typed software-identity envelope (software infrastructure, not an estimator).
 

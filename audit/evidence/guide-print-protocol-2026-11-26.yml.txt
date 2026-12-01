@@ -1,0 +1,350 @@
+name: Native print of the November foundation guide
+on:
+  push:
+    branches:
+      - review/reader-terminology-and-application-comparisons-20261126
+    paths:
+      - .github/workflows/mathematical-results-guide-print.yml
+      - scripts/observe-mathematical-results-guide-print.py
+permissions:
+  contents: read
+jobs:
+  measure:
+    name: Read two native Ubuntu foundation guide builds
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+        with:
+          persist-credentials: false
+      - name: Normalize reviewed Git info/exclude checkout residue
+        run: python3 -I -S -B scripts/normalize-actions-checkout-git-info-exclude.py
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Install the hash-pinned PDF verifier dependency
+        run: |
+          python -m pip install \
+            --disable-pip-version-check \
+            --no-cache-dir \
+            --no-deps \
+            --require-hashes \
+            --requirement audit/formal/requirements-pdf.txt
+      - name: Install hash-pinned Pandoc for Markdown paper rebuilds
+        shell: bash
+        env:
+          PANDOC_ARCHIVE_SHA256: c7edd535941c48be6a362081a748272837de81ae11777202d9c341d3d8261c9a
+          PANDOC_BINARY_SHA256: 867c5fc83e6b18991d1880e040867d31d09a0d5e68b0bfae362d2fbc71cf25ce
+          PANDOC_ARCHIVE_URL: https://github.com/jgm/pandoc/releases/download/3.10.2/pandoc-3.10.2-linux-amd64.tar.gz
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/pandoc-3.10.2-linux-amd64.tar.gz"
+          install_root="$RUNNER_TEMP/pandoc-3.10.2"
+          if [[ -e "$archive" || -L "$archive" || -e "$install_root" || -L "$install_root" ]]; then
+            echo "refusing pre-existing Pandoc archive or install path" >&2
+            exit 1
+          fi
+          curl --fail --location --proto '=https' --retry 5 --show-error \
+            --tlsv1.2 --output "$archive" "$PANDOC_ARCHIVE_URL"
+          printf '%s  %s\n' "$PANDOC_ARCHIVE_SHA256" "$archive" \
+            | sha256sum --check --strict
+          mkdir -m 0700 -- "$install_root"
+          mkdir -m 0700 -- "$install_root/bin"
+          tar -xzf "$archive" -C "$install_root/bin" --strip-components=2 -- \
+            pandoc-3.10.2/bin/pandoc
+          pandoc_bin="$install_root/bin/pandoc"
+          if [[ ! -f "$pandoc_bin" || -L "$pandoc_bin" || ! -x "$pandoc_bin" ]]; then
+            echo "hash-pinned Pandoc archive lacks the expected direct executable" >&2
+            exit 1
+          fi
+          if [[ "$(stat -c '%h' "$pandoc_bin")" != "1" ]]; then
+            echo "hash-pinned Pandoc executable is multiply linked" >&2
+            exit 1
+          fi
+          printf '%s  %s\n' "$PANDOC_BINARY_SHA256" "$pandoc_bin" \
+            | sha256sum --check --strict
+          if [[ "$("$pandoc_bin" --version | sed -n '1p')" != "pandoc 3.10.2" ]]; then
+            echo "hash-pinned Pandoc executable reports an unexpected version" >&2
+            exit 1
+          fi
+          printf 'PID_RS_CI_PANDOC_BIN=%s\n' "$install_root/bin" >> "$GITHUB_ENV"
+      - name: Install the runner TeX toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends \
+            chktex \
+            fontconfig \
+            latexmk \
+            lacheck \
+            librsvg2-bin \
+            libxml2-utils \
+            lmodern \
+            poppler-utils \
+            ripgrep \
+            texlive-fonts-extra \
+            texlive-fonts-recommended \
+            texlive-latex-extra \
+            texlive-luatex \
+            texlive-plain-generic
+      - name: Bind the Ubuntu PDF compatibility toolchain
+        shell: bash
+        env:
+          TAGPDF_STY_SHA256: 298d6440fe967d7dec16da07706608bab17d7a0c7dfca35e4c5580721ecfba80
+          HGENERIC_TESTPHASE_SHA256: 71231fc80fb413725007c5fddfe80b423f3fbcda3deee2088cbe3a3366e6588f
+          PDFMANAGEMENT_TESTPHASE_SHA256: 3434029eb57d5a364358ea153dd4ba0eb8a31408585d5ea0e9d7cf9096c56e5b
+        run: |
+          set -euo pipefail
+          tagpdf_sty=/usr/share/texlive/texmf-dist/tex/latex/tagpdf/tagpdf.sty
+          hgeneric_testphase=/usr/share/texlive/texmf-dist/tex/latex/pdfmanagement-testphase/hgeneric-testphase.def
+          pdfmanagement_testphase=/usr/share/texlive/texmf-dist/tex/latex/pdfmanagement-testphase/pdfmanagement-testphase.ltx
+          if [[ "$(/usr/bin/kpsewhich tagpdf.sty)" != "$tagpdf_sty" ]]; then
+            echo "Ubuntu tagpdf does not resolve to the reviewed compatibility target" >&2
+            exit 1
+          fi
+          if [[ ! -f "$tagpdf_sty" || -L "$tagpdf_sty" ]]; then
+            echo "reviewed Ubuntu tagpdf source is absent, nonregular, or symbolic" >&2
+            exit 1
+          fi
+          if ! printf '%s  %s\n' "$TAGPDF_STY_SHA256" "$tagpdf_sty" \
+            | /usr/bin/sha256sum --check --strict >/dev/null
+          then
+            echo "reviewed Ubuntu tagpdf source digest changed" >&2
+            exit 1
+          fi
+          if [[ "$(/usr/bin/grep -Fxc '\ProvidesExplPackage {tagpdf} {2024-02-04} {0.98v}' \
+              "$tagpdf_sty")" != "1" ]]; then
+            echo "reviewed Ubuntu tagpdf declaration changed" >&2
+            exit 1
+          fi
+          if /usr/bin/grep -Fq '\__tag_tree_update_openaction:' "$tagpdf_sty"; then
+            echo "reviewed Ubuntu tagpdf unexpectedly has the native OpenAction update" >&2
+            exit 1
+          fi
+          if [[ "$(/usr/bin/kpsewhich hgeneric-testphase.def)" != "$hgeneric_testphase" ]]; then
+            echo "Ubuntu hgeneric does not resolve to the reviewed compatibility target" >&2
+            exit 1
+          fi
+          if [[ ! -f "$hgeneric_testphase" || -L "$hgeneric_testphase" ]]; then
+            echo "reviewed Ubuntu hgeneric source is absent, nonregular, or symbolic" >&2
+            exit 1
+          fi
+          if ! printf '%s  %s\n' "$HGENERIC_TESTPHASE_SHA256" "$hgeneric_testphase" \
+            | /usr/bin/sha256sum --check --strict >/dev/null
+          then
+            echo "reviewed Ubuntu hgeneric source digest changed" >&2
+            exit 1
+          fi
+          if ! /usr/bin/grep -Fq \
+              '\ProvidesFile{hgeneric-testphase.def}[2023-12-09 v0.96d %' \
+              "$hgeneric_testphase"; then
+            echo "reviewed Ubuntu hgeneric declaration changed" >&2
+            exit 1
+          fi
+          if /usr/bin/grep -Fq 'l__hyp_link_Contents_tl' "$hgeneric_testphase"; then
+            echo "reviewed Ubuntu hgeneric unexpectedly has native URI Contents state" >&2
+            exit 1
+          fi
+          if [[ "$(/usr/bin/kpsewhich pdfmanagement-testphase.ltx)" \
+              != "$pdfmanagement_testphase" ]]; then
+            echo "Ubuntu pdfmanagement does not resolve to the reviewed compatibility target" >&2
+            exit 1
+          fi
+          if [[ ! -f "$pdfmanagement_testphase" || -L "$pdfmanagement_testphase" ]]; then
+            echo "reviewed Ubuntu pdfmanagement source is absent, nonregular, or symbolic" >&2
+            exit 1
+          fi
+          if ! printf '%s  %s\n' "$PDFMANAGEMENT_TESTPHASE_SHA256" \
+              "$pdfmanagement_testphase" \
+            | /usr/bin/sha256sum --check --strict >/dev/null
+          then
+            echo "reviewed Ubuntu pdfmanagement source digest changed" >&2
+            exit 1
+          fi
+          if [[ "$(/usr/bin/grep -Fxc \
+              '\ProvidesExplFile{pdfmanagement-testphase.ltx}{2023-12-09}{0.96d}' \
+              "$pdfmanagement_testphase")" != "1" ]]; then
+            echo "reviewed Ubuntu pdfmanagement declaration changed" >&2
+            exit 1
+          fi
+          if /usr/bin/grep -Fq \
+              '\pdf_string_from_unicode:nnN {utf8/string}{#2}' \
+              "$pdfmanagement_testphase"; then
+            echo "reviewed Ubuntu pdfmanagement unexpectedly has native ASCII filespec F" >&2
+            exit 1
+          fi
+          printf 'PID_RS_CI_TAGPDF_STY=%s\n' "$tagpdf_sty" >> "$GITHUB_ENV"
+          printf 'PID_RS_CI_HGENERIC_TESTPHASE=%s\n' "$hgeneric_testphase" >> "$GITHUB_ENV"
+          printf 'PID_RS_CI_PDFMANAGEMENT_TESTPHASE=%s\n' \
+            "$pdfmanagement_testphase" >> "$GITHUB_ENV"
+      - name: Measure two original source builds of the foundation guide
+        env:
+          PANDOC_BINARY_SHA256: 867c5fc83e6b18991d1880e040867d31d09a0d5e68b0bfae362d2fbc71cf25ce
+          TAGPDF_STY_SHA256: 298d6440fe967d7dec16da07706608bab17d7a0c7dfca35e4c5580721ecfba80
+          HGENERIC_TESTPHASE_SHA256: 71231fc80fb413725007c5fddfe80b423f3fbcda3deee2088cbe3a3366e6588f
+          PDFMANAGEMENT_TESTPHASE_SHA256: 3434029eb57d5a364358ea153dd4ba0eb8a31408585d5ea0e9d7cf9096c56e5b
+        run: |
+          set -euo pipefail
+          /usr/bin/test -x /usr/bin/rg
+          test "$(command -v rg)" = "/usr/bin/rg"
+          /usr/bin/rg --version >/dev/null
+          expected_pandoc_bin="$RUNNER_TEMP/pandoc-3.10.2/bin"
+          if [[ "$PID_RS_CI_PANDOC_BIN" != "$expected_pandoc_bin" ]]; then
+            echo "Pandoc bin directory differs from the hash-pinned install path" >&2
+            exit 1
+          fi
+          pandoc_bin="$PID_RS_CI_PANDOC_BIN/pandoc"
+          verify_pandoc_binary() {
+            if [[ ! -f "$pandoc_bin" || -L "$pandoc_bin" || ! -x "$pandoc_bin" ]]; then
+              echo "hash-pinned Pandoc executable is absent or unsafe" >&2
+              exit 1
+            fi
+            if [[ "$(/usr/bin/stat -c '%h' "$pandoc_bin")" != "1" ]]; then
+              echo "hash-pinned Pandoc executable is multiply linked" >&2
+              exit 1
+            fi
+            if ! printf '%s  %s\n' "$PANDOC_BINARY_SHA256" "$pandoc_bin" \
+              | /usr/bin/sha256sum --check --strict >/dev/null
+            then
+              echo "hash-pinned Pandoc executable digest changed" >&2
+              exit 1
+            fi
+            if [[ "$("$pandoc_bin" --version | /usr/bin/sed -n '1p')" != "pandoc 3.10.2" ]]; then
+              echo "hash-pinned Pandoc executable reports an unexpected version" >&2
+              exit 1
+            fi
+          }
+          verify_pandoc_binary
+          tagpdf_sty=/usr/share/texlive/texmf-dist/tex/latex/tagpdf/tagpdf.sty
+          hgeneric_testphase=/usr/share/texlive/texmf-dist/tex/latex/pdfmanagement-testphase/hgeneric-testphase.def
+          pdfmanagement_testphase=/usr/share/texlive/texmf-dist/tex/latex/pdfmanagement-testphase/pdfmanagement-testphase.ltx
+          verify_tagpdf_compat_toolchain() {
+            if [[ "$PID_RS_CI_TAGPDF_STY" != "$tagpdf_sty" \
+                || "$(/usr/bin/kpsewhich tagpdf.sty)" != "$tagpdf_sty" ]]; then
+              echo "Ubuntu tagpdf compatibility path changed after preflight" >&2
+              exit 1
+            fi
+            if [[ ! -f "$tagpdf_sty" || -L "$tagpdf_sty" ]]; then
+              echo "reviewed Ubuntu tagpdf source became absent, nonregular, or symbolic" >&2
+              exit 1
+            fi
+            if ! printf '%s  %s\n' "$TAGPDF_STY_SHA256" "$tagpdf_sty" \
+              | /usr/bin/sha256sum --check --strict >/dev/null
+            then
+              echo "reviewed Ubuntu tagpdf source digest changed after preflight" >&2
+              exit 1
+            fi
+            if [[ "$(/usr/bin/grep -Fxc '\ProvidesExplPackage {tagpdf} {2024-02-04} {0.98v}' \
+                "$tagpdf_sty")" != "1" ]]; then
+              echo "reviewed Ubuntu tagpdf declaration changed after preflight" >&2
+              exit 1
+            fi
+            if /usr/bin/grep -Fq '\__tag_tree_update_openaction:' "$tagpdf_sty"; then
+              echo "reviewed Ubuntu tagpdf acquired the native OpenAction update" >&2
+              exit 1
+            fi
+          }
+          verify_pdfresources_compat_toolchain() {
+            if [[ "$PID_RS_CI_HGENERIC_TESTPHASE" != "$hgeneric_testphase" \
+                || "$(/usr/bin/kpsewhich hgeneric-testphase.def)" != "$hgeneric_testphase" ]]; then
+              echo "Ubuntu hgeneric compatibility path changed after preflight" >&2
+              exit 1
+            fi
+            if [[ ! -f "$hgeneric_testphase" || -L "$hgeneric_testphase" ]]; then
+              echo "reviewed Ubuntu hgeneric source became absent, nonregular, or symbolic" >&2
+              exit 1
+            fi
+            if ! printf '%s  %s\n' "$HGENERIC_TESTPHASE_SHA256" "$hgeneric_testphase" \
+              | /usr/bin/sha256sum --check --strict >/dev/null
+            then
+              echo "reviewed Ubuntu hgeneric source digest changed after preflight" >&2
+              exit 1
+            fi
+            if ! /usr/bin/grep -Fq \
+                '\ProvidesFile{hgeneric-testphase.def}[2023-12-09 v0.96d %' \
+                "$hgeneric_testphase"; then
+              echo "reviewed Ubuntu hgeneric declaration changed after preflight" >&2
+              exit 1
+            fi
+            if /usr/bin/grep -Fq 'l__hyp_link_Contents_tl' "$hgeneric_testphase"; then
+              echo "reviewed Ubuntu hgeneric acquired native URI Contents state" >&2
+              exit 1
+            fi
+            if [[ "$PID_RS_CI_PDFMANAGEMENT_TESTPHASE" != "$pdfmanagement_testphase" \
+                || "$(/usr/bin/kpsewhich pdfmanagement-testphase.ltx)" \
+                  != "$pdfmanagement_testphase" ]]; then
+              echo "Ubuntu pdfmanagement compatibility path changed after preflight" >&2
+              exit 1
+            fi
+            if [[ ! -f "$pdfmanagement_testphase" || -L "$pdfmanagement_testphase" ]]; then
+              echo "reviewed Ubuntu pdfmanagement source became absent, nonregular, or symbolic" >&2
+              exit 1
+            fi
+            if ! printf '%s  %s\n' "$PDFMANAGEMENT_TESTPHASE_SHA256" \
+                "$pdfmanagement_testphase" \
+              | /usr/bin/sha256sum --check --strict >/dev/null
+            then
+              echo "reviewed Ubuntu pdfmanagement source digest changed after preflight" >&2
+              exit 1
+            fi
+            if [[ "$(/usr/bin/grep -Fxc \
+                '\ProvidesExplFile{pdfmanagement-testphase.ltx}{2023-12-09}{0.96d}' \
+                "$pdfmanagement_testphase")" != "1" ]]; then
+              echo "reviewed Ubuntu pdfmanagement declaration changed after preflight" >&2
+              exit 1
+            fi
+            if /usr/bin/grep -Fq \
+                '\pdf_string_from_unicode:nnN {utf8/string}{#2}' \
+                "$pdfmanagement_testphase"; then
+              echo "reviewed Ubuntu pdfmanagement acquired native ASCII filespec F" >&2
+              exit 1
+            fi
+          }
+          verify_tagpdf_compat_toolchain
+          verify_pdfresources_compat_toolchain
+          formal_tool_path="$pythonLocation/bin/luaotfload-tool"
+          luaotfload_source="$(/usr/bin/readlink -f /usr/bin/luaotfload-tool)"
+          if [[ "$luaotfload_source" != "/usr/share/texlive/texmf-dist/scripts/luaotfload/luaotfload-tool.lua" ]]; then
+            echo "unexpected Ubuntu luaotfload-tool target: $luaotfload_source" >&2
+            exit 1
+          fi
+          if [[ -e "$formal_tool_path" || -L "$formal_tool_path" ]]; then
+            echo "refusing to replace a pre-existing setup-python luaotfload-tool path" >&2
+            exit 1
+          fi
+          formal_tool_stage="$(/usr/bin/mktemp "$pythonLocation/bin/.pid-rs-luaotfload-tool.XXXXXX")"
+          cleanup_formal_tool_stage() {
+            if [[ -n "$formal_tool_stage" ]]; then
+              /usr/bin/rm -f -- "$formal_tool_stage"
+            fi
+          }
+          trap cleanup_formal_tool_stage EXIT
+          /usr/bin/install -m 0755 "$luaotfload_source" "$formal_tool_stage"
+          /usr/bin/cmp -s "$luaotfload_source" "$formal_tool_stage"
+          if ! /usr/bin/ln -T -- "$formal_tool_stage" "$formal_tool_path"; then
+            echo "setup-python luaotfload-tool destination appeared before publication" >&2
+            exit 1
+          fi
+          /usr/bin/rm -- "$formal_tool_stage"
+          formal_tool_stage=""
+          trap - EXIT
+          /usr/bin/cmp -s "$luaotfload_source" "$formal_tool_path"
+          workflow_path="$PID_RS_CI_PANDOC_BIN:$pythonLocation/bin:/usr/local/bin:/usr/local/sbin:/usr/bin:/bin:/usr/sbin:/sbin"
+          measure_tmp="$RUNNER_TEMP/guide-print-work"
+          measure_out="$RUNNER_TEMP/guide-print-return"
+          /usr/bin/mkdir -m 0700 -- "$measure_tmp" "$measure_tmp/config" "$measure_tmp/cache"
+          verify_pandoc_binary
+          verify_tagpdf_compat_toolchain
+          verify_pdfresources_compat_toolchain
+          exec /usr/bin/env -i \
+            "PATH=$workflow_path" "TMPDIR=$measure_tmp" \
+            "XDG_CONFIG_HOME=$measure_tmp/config" "XDG_CACHE_HOME=$measure_tmp/cache" \
+            LC_ALL=C LANG=C TZ=UTC \
+            "$pythonLocation/bin/python" -I -B scripts/observe-mathematical-results-guide-print.py "$measure_out"
+      - name: Retain the actual print and build records
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: foundation-print-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/guide-print-return/
+          if-no-files-found: error
+          retention-days: 30

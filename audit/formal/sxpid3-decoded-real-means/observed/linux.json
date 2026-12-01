@@ -1,0 +1,101 @@
+{
+  "cache_files": 9715,
+  "candidate_sha256": "8cc3c3a0dc1d3e7a75f183d41824087ad25d512ad29a8b5838fa458329bc84f6",
+  "event_tree": "f469f3a7edd11f4b7320dc82f3c426813f6375c3",
+  "kernel_commit": "5045d0056413266e57c625dcd7c365b10e377c52",
+  "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "modes": {
+    "real-optimized": {
+      "commands": 15,
+      "native_result_sha256": "6c39cb8197db418602ad4ffc624a05a2fb936e2b5c94ae1ac67796dd289c4bb8",
+      "reversed_sign_exit": 1
+    },
+    "real-ordinary": {
+      "commands": 15,
+      "native_result_sha256": "970eee47259c6d1f6d7d9157ba131632d6ffee6da1b27d3a12081bcf2b41e561",
+      "reversed_sign_exit": 1
+    }
+  },
+  "run": {
+    "attempt": 1,
+    "conclusion": "success",
+    "headSha": "60288415577a4df3d2027f49b1bb56f8bf7a8e4d",
+    "status": "completed",
+    "url": "https://github.com/sepahead/pid-rs/actions/runs/46606711501"
+  },
+  "streams_sha256": "78cee9eab437485b04676d430c5ce33cb17c23c016ead35ff8d490d722c48902",
+  "terms": {
+    "A2.RealValues.exact_sign": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_count": 17758,
+      "full_record_sha256": "aef07e7e03e69b21a28d21dc5754fcc7b00b05a26b43d58952647d7323a4506c",
+      "nodes": 1128,
+      "proof_root": 1127,
+      "type_root": 103
+    },
+    "A2.RealValues.mean_from_counts": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_count": 17711,
+      "full_record_sha256": "15dd8bf60c68803f3069114c02afac0c4085ce4e631bb730b5376757d3c7f0f2",
+      "nodes": 840,
+      "proof_root": 839,
+      "type_root": 39
+    },
+    "A2.RealValues.point_positive": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_count": 4437,
+      "full_record_sha256": "cc183b1093b5a858daf6262140bc156dbf9ab95c4014f77bee0368e91e224cf4",
+      "nodes": 984,
+      "proof_root": 983,
+      "type_root": 54
+    },
+    "A2.RealValues.returned_mean": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_count": 17823,
+      "full_record_sha256": "345bcc2ddab1cf0173438cfb5c7195c244a15c1b18185218aa527bbc7b8736ff",
+      "nodes": 526,
+      "proof_root": 525,
+      "type_root": 161
+    },
+    "A2.RealValues.sample_positive": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_count": 3755,
+      "full_record_sha256": "cc7fa69afbeda5960fef3eae44f1cdce94c2c3499ff0cde4b047bebe7871a2af",
+      "nodes": 353,
+      "proof_root": 352,
+      "type_root": 33
+    },
+    "A2.RealValues.signed_atom": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_count": 17772,
+      "full_record_sha256": "4d752f9590fe3a2e595333a7fcfb9c3714d88677d075c3414a89580310102981",
+      "nodes": 694,
+      "proof_root": 693,
+      "type_root": 48
+    }
+  }
+}

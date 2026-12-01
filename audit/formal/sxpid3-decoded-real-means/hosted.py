@@ -41,7 +41,7 @@ def run(root):
     b=json.loads((root/"real-optimized/RESULT.json").read_bytes())
     require(a["status"]==b["status"]=="passed" and a["terms"]==b["terms"] and a["candidate_sha256"]==b["candidate_sha256"],"two native observations")
     save(evidence/"REAL-VALUES.json",{"status":"passed","names":list(a["terms"]),"candidate_sha256":a["candidate_sha256"],
-        "kernel":a["kernel_commit"],"mathlib":a["mathlib_commit"],"event":os.environ["GITHUB_SHA"]})
+        "kernel":a["kernel_commit"],"mathlib":a["mathlib_commit"],"event":os.environ.get("GITHUB_SHA")})
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)

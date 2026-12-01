@@ -65,7 +65,7 @@ LEGACY_TRAILER_RECEIPT_BASENAME = (
     "mathematical-results-guide-old-toolchain-trailer-id-observation-v1.json"
 )
 EXPECTED_WRAPPER_SHA256 = (
-    "9fb658e386d04734303f56a3b4e0915491ca57f1106180131f6080a5a86fa320"
+    "3629fd49934616bdfab002f329e8319daa55c33104a56dbc502c6da0a4869696"
 )
 EXPECTED_CAPTURE_FUNCTION_SHA256 = (
     "a9a7d694fd43cd9888605fc48db5e5dc67bccb59d1a1b9c328de25aff751a088"
@@ -88,8 +88,8 @@ LEGACY_SELF_TEST = ROOT / "scripts" / LEGACY_PORTABILITY_SELF_TEST_BASENAME
 LEGACY_TRAILER_CHECKER = ROOT / "scripts" / LEGACY_TRAILER_CHECK_BASENAME
 LEGACY_TRAILER_SELF_TEST = ROOT / "scripts" / LEGACY_TRAILER_SELF_TEST_BASENAME
 SELECTED_SOURCE_SHA256 = {
-    HOSTED_CHECKER: "dfc8bceee72df9c7fc6d5d14abd75b92e901fdeda8dc55cc9d7134c5436a7719",
-    HOSTED_SELF_TEST: "c5b92622967933c61e9d35dcd92ce9ecf9a905d91ea952c04feafbb24a3f86c7",
+    HOSTED_CHECKER: "da043e7bf8a9492ca03f249b905df9c3c290d835bce729c08072b0a3a71acad6",
+    HOSTED_SELF_TEST: "c683d61ebefc930ca0a442ca4ccfeb737116b631708c057561a19872365ec15e",
     LEGACY_ALPHA_CHECKER: "5a07012129960b8db96d77f292fa21a5ff67cdc79103bef23c0826bf00e2e997",
     LEGACY_ALPHA_SELF_TEST: "07f73bf9e2b027f5d50bcb3bd7c4ff5f8a7a4c1fb81f807af79387e3f962c5be",
     LEGACY_CHECKER: "5e59e9fb997098656039db1a60c1e8694a451432618ac2ecd192b402e7a8c319",
@@ -730,10 +730,10 @@ def audit_wrapper(
             "d8e87ecaf1d77ea4f4307fb8a397664c86dc059cf74840ca1583d69e16b5a6b7"
         ),
         "HOSTED_RAW_CHECK_SHA256": (
-            "dfc8bceee72df9c7fc6d5d14abd75b92e901fdeda8dc55cc9d7134c5436a7719"
+            "da043e7bf8a9492ca03f249b905df9c3c290d835bce729c08072b0a3a71acad6"
         ),
         "HOSTED_RAW_SELF_TEST_SHA256": (
-            "c5b92622967933c61e9d35dcd92ce9ecf9a905d91ea952c04feafbb24a3f86c7"
+            "c683d61ebefc930ca0a442ca4ccfeb737116b631708c057561a19872365ec15e"
         ),
         "HOSTED_RAW_PROFILE_RECEIPT_SHA256": (
             "88d4f0d7c3179d5d078045f08d06070713c667a956b68649116d7d7b854f9db9"
@@ -2831,12 +2831,12 @@ def run_mutation_suite(source: str) -> int:
             "trailer-ID checker digest zeroed",
         ),
         (
-            "HOSTED_RAW_CHECK_SHA256=dfc8bceee72df9c7fc6d5d14abd75b92e901fdeda8dc55cc9d7134c5436a7719",
+            "HOSTED_RAW_CHECK_SHA256=da043e7bf8a9492ca03f249b905df9c3c290d835bce729c08072b0a3a71acad6",
             "HOSTED_RAW_CHECK_SHA256=" + "0" * 64,
             "hosted checker digest zeroed",
         ),
         (
-            "HOSTED_RAW_SELF_TEST_SHA256=c5b92622967933c61e9d35dcd92ce9ecf9a905d91ea952c04feafbb24a3f86c7",
+            "HOSTED_RAW_SELF_TEST_SHA256=c683d61ebefc930ca0a442ca4ccfeb737116b631708c057561a19872365ec15e",
             "HOSTED_RAW_SELF_TEST_SHA256=" + "0" * 64,
             "hosted self-test digest zeroed",
         ),

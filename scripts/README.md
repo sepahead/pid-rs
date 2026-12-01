@@ -2488,7 +2488,7 @@ assume-unchanged, skip-worktree, or nonregular index states. The Markdown route 
 digest-pinned Pandoc 3.10.2 GFM parser;
 local targets, rendered heading anchors, and canonical `sepahead/pid-rs` `blob/main`, `tree/main`,
 and raw-main URLs resolve against that same staged inventory with exact case. In PDFs, strict
-pypdf 6.16.1 parsing validates the raw, ordered, unique destination name tree before it admits a
+pypdf 6.21.4 parsing validates the raw, ordered, unique destination name tree before it admits a
 name; explicit page destinations, structure destinations reachable below `StructTreeRoot /K`, URI
 actions, and acyclic `/Next` action graphs are typed. Relative/local PDF URIs, GoToR, active
 JavaScript and embedded-file name trees, malformed destination parameters, ambiguous Link/outline
@@ -2498,10 +2498,9 @@ root-PDF cases reject both omission from the index and relative/local URI action
 repository navigation must use canonical GitHub `blob/main` URLs while the Markdown source keeps
 portable repository-relative links.
 
-Current PDF parsing uses the exact pypdf 6.16.1 wheel pinned in
-`audit/formal/requirements-pdf.txt`. Historical parser observations remain unchanged. The
-[dependency correction](../audit/evidence/pdf-parser-dependency-update-2026-09-12.md) describes
-the retained original custody builder and its separate current binding.
+The shared PDF checks use the pypdf 6.21.4 wheel from the [requirements](../audit/formal/requirements-pdf.txt).
+The comparison covers 57 project reports and distinguishes the shared checks from four native
+producers that still require their original 6.16.1 source. [November dependency record](../audit/evidence/pdf-validation-dependency-2026-11-26.md) · [September custody record](../audit/evidence/pdf-parser-dependency-update-2026-09-12.md)
 The result proves deterministic repository-path resolution for the staged snapshot. It does not
 probe time-varying external reachability, and a `main` URL remains mutable navigation rather than
 commit- or digest-bound provenance. The current TeX producer puts an exact `/Limits` pair on each

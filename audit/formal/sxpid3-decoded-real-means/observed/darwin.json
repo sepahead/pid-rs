@@ -1,0 +1,174 @@
+{
+  "cache_files": 9715,
+  "candidate_sha256": "8cc3c3a0dc1d3e7a75f183d41824087ad25d512ad29a8b5838fa458329bc84f6",
+  "commands": {
+    "compile-CoordinateAudit": {
+      "code": 0,
+      "seconds": 1.2158211670030141,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "85cf886bd33851af14e53005f5dd6f69c8a78ef747ec0fc3ba059ee605ef2927"
+    },
+    "compile-CoordinateModel": {
+      "code": 0,
+      "seconds": 1.179181540996069,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile-CoordinateProof": {
+      "code": 0,
+      "seconds": 1.3960421660012798,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile-FixedSourceControls": {
+      "code": 0,
+      "seconds": 0.3183841249992838,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile-ReversedSign": {
+      "code": 1,
+      "seconds": 1.1832740840036422,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "9ab9d1c63246f0288800e827ee9a4ad6ca6377dc5d72a52487cfe10e7330b5a8"
+    },
+    "fresh-CoordinateAudit": {
+      "code": 0,
+      "seconds": 113.78151025000261,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fresh-CoordinateModel": {
+      "code": 0,
+      "seconds": 112.45617775000574,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fresh-CoordinateProof": {
+      "code": 0,
+      "seconds": 113.725880375001,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fresh-FixedSourceControls": {
+      "code": 0,
+      "seconds": 31.777997459008475,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "term-exact_sign": {
+      "code": 0,
+      "seconds": 1.5391925420117332,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "aef07e7e03e69b21a28d21dc5754fcc7b00b05a26b43d58952647d7323a4506c"
+    },
+    "term-mean_from_counts": {
+      "code": 0,
+      "seconds": 1.5960582080006134,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "15dd8bf60c68803f3069114c02afac0c4085ce4e631bb730b5376757d3c7f0f2"
+    },
+    "term-point_positive": {
+      "code": 0,
+      "seconds": 1.2865556250035297,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "cc183b1093b5a858daf6262140bc156dbf9ab95c4014f77bee0368e91e224cf4"
+    },
+    "term-returned_mean": {
+      "code": 0,
+      "seconds": 1.5574862920038868,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "345bcc2ddab1cf0173438cfb5c7195c244a15c1b18185218aa527bbc7b8736ff"
+    },
+    "term-sample_positive": {
+      "code": 0,
+      "seconds": 1.2963364579918562,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "cc7fa69afbeda5960fef3eae44f1cdce94c2c3499ff0cde4b047bebe7871a2af"
+    },
+    "term-signed_atom": {
+      "code": 0,
+      "seconds": 1.55898350001371,
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "4d752f9590fe3a2e595333a7fcfb9c3714d88677d075c3414a89580310102981"
+    }
+  },
+  "kernel_commit": "5045d0056413266e57c625dcd7c365b10e377c52",
+  "mathlib_commit": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "platform": "Darwin",
+  "status": "passed",
+  "terms": {
+    "A2.RealValues.exact_sign": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_count": 17758,
+      "full_record_sha256": "aef07e7e03e69b21a28d21dc5754fcc7b00b05a26b43d58952647d7323a4506c",
+      "nodes": 1128,
+      "proof_root": 1127,
+      "type_root": 103
+    },
+    "A2.RealValues.mean_from_counts": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_count": 17711,
+      "full_record_sha256": "15dd8bf60c68803f3069114c02afac0c4085ce4e631bb730b5376757d3c7f0f2",
+      "nodes": 840,
+      "proof_root": 839,
+      "type_root": 39
+    },
+    "A2.RealValues.point_positive": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_count": 4437,
+      "full_record_sha256": "cc183b1093b5a858daf6262140bc156dbf9ab95c4014f77bee0368e91e224cf4",
+      "nodes": 984,
+      "proof_root": 983,
+      "type_root": 54
+    },
+    "A2.RealValues.returned_mean": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_count": 17823,
+      "full_record_sha256": "345bcc2ddab1cf0173438cfb5c7195c244a15c1b18185218aa527bbc7b8736ff",
+      "nodes": 526,
+      "proof_root": 525,
+      "type_root": 161
+    },
+    "A2.RealValues.sample_positive": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_count": 3755,
+      "full_record_sha256": "cc7fa69afbeda5960fef3eae44f1cdce94c2c3499ff0cde4b047bebe7871a2af",
+      "nodes": 353,
+      "proof_root": 352,
+      "type_root": 33
+    },
+    "A2.RealValues.signed_atom": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "closure_count": 17772,
+      "full_record_sha256": "4d752f9590fe3a2e595333a7fcfb9c3714d88677d075c3414a89580310102981",
+      "nodes": 694,
+      "proof_root": 693,
+      "type_root": 48
+    }
+  }
+}

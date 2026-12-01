@@ -3,7 +3,7 @@ function Pandoc(doc)
   if doc.blocks[1].t ~= "Header" or pandoc.utils.stringify(doc.blocks[1]) ~= "Mathematical results guide for November 2026" then
     error("unexpected current guide title")
   end
-  if pandoc.utils.stringify(doc.blocks[2]) ~= "Sepehr Mahmoudian · 30 November 2026" then
+  if pandoc.utils.stringify(doc.blocks[2]) ~= "Sepehr Mahmoudian · 1 December 2026" then
     error("unexpected current guide byline")
   end
   doc.blocks:remove(1)
@@ -13,8 +13,18 @@ function Pandoc(doc)
     HorizontalRule = function() return pandoc.RawBlock("latex", "\\clearpage") end,
     Image = function(image)
       local figures = {
+        ["audit/research/independent-label-shared-exclusions/figures/label-gap.svg"] = "label-gap.pdf",
+        ["audit/research/signed-motion-marginal-envelopes/figures/motion-groups.svg"] = "motion-groups.pdf",
+        ["audit/research/recorded-light-and-motion/figures/measured-light-and-motion.svg"] = "measured-light-and-motion.pdf",
         ["audit/research/robot-wrist-copied-target/figures/force-copy-atoms.svg"] = "force-copy-atoms.pdf",
         ["audit/research/dendritic-stimulus-resolution/figures/five-contributions.svg"] = "five-contributions.pdf",
+        ["audit/research/categorical-agreement-and-test-size/figures/query-agreement.svg"] = "query-agreement.pdf",
+        ["audit/research/categorical-decoded-inversion/figures/count-products.svg"] = "count-products.pdf",
+        ["audit/research/categorical-count-order/figures/count-order-chains.svg"] = "count-order-chains.pdf",
+        ["audit/research/categorical-target-replacement/figures/replacement-thresholds.svg"] = "replacement-thresholds.pdf",
+        ["audit/research/independent-categorical-order/figures/product-source-counts.svg"] = "product-source-counts.pdf",
+        ["audit/research/categorical-counted-events/figures/counted-event-example.svg"] = "counted-event-example.pdf",
+        ["audit/research/categorical-whole-count-input/figures/count-input-boundaries.svg"] = "count-input-boundaries.pdf",
         ["audit/research/categorical-third-source-budget-sharpness/figures/copy-target-counts.svg"] = "copy-target-counts.pdf",
         ["audit/research/angular-ray-monotonicity/figures/angular-ray-thresholds.svg"] = "angular-ray-thresholds.pdf",
         ["audit/research/signed-log-certificate-enclosure/figures/intervals.svg"] = "intervals.pdf",
