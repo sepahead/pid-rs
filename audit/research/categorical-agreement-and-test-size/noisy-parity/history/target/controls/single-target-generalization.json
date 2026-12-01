@@ -1,0 +1,307 @@
+{
+  "all_four_independent": [
+    {
+      "N": 1024,
+      "all_signed_zero": true,
+      "all_zero_by_target": [
+        true,
+        true
+      ],
+      "cells": 16,
+      "factors_into_four": true,
+      "favored_pattern": 1,
+      "full_counts": [
+        7,
+        7
+      ],
+      "incomparabilities_lost": 47,
+      "separate_target_source_independences": [
+        true,
+        true,
+        true
+      ],
+      "singleton_counts": [
+        [
+          448,
+          448
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "source_target_factorizes": true,
+      "target_lowest_positive_event_weight": 7
+    },
+    {
+      "N": 1024,
+      "all_signed_zero": true,
+      "all_zero_by_target": [
+        true,
+        true
+      ],
+      "cells": 16,
+      "factors_into_four": true,
+      "favored_pattern": 2,
+      "full_counts": [
+        7,
+        7
+      ],
+      "incomparabilities_lost": 47,
+      "separate_target_source_independences": [
+        true,
+        true,
+        true
+      ],
+      "singleton_counts": [
+        [
+          64,
+          64
+        ],
+        [
+          448,
+          448
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "source_target_factorizes": true,
+      "target_lowest_positive_event_weight": 7
+    },
+    {
+      "N": 1024,
+      "all_signed_zero": true,
+      "all_zero_by_target": [
+        true,
+        true
+      ],
+      "cells": 16,
+      "factors_into_four": true,
+      "favored_pattern": 3,
+      "full_counts": [
+        49,
+        49
+      ],
+      "incomparabilities_lost": 47,
+      "separate_target_source_independences": [
+        true,
+        true,
+        true
+      ],
+      "singleton_counts": [
+        [
+          448,
+          448
+        ],
+        [
+          448,
+          448
+        ],
+        [
+          64,
+          64
+        ]
+      ],
+      "source_target_factorizes": true,
+      "target_lowest_positive_event_weight": 49
+    },
+    {
+      "N": 1024,
+      "all_signed_zero": true,
+      "all_zero_by_target": [
+        true,
+        true
+      ],
+      "cells": 16,
+      "factors_into_four": true,
+      "favored_pattern": 4,
+      "full_counts": [
+        7,
+        7
+      ],
+      "incomparabilities_lost": 47,
+      "separate_target_source_independences": [
+        true,
+        true,
+        true
+      ],
+      "singleton_counts": [
+        [
+          64,
+          64
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          448,
+          448
+        ]
+      ],
+      "source_target_factorizes": true,
+      "target_lowest_positive_event_weight": 7
+    },
+    {
+      "N": 1024,
+      "all_signed_zero": true,
+      "all_zero_by_target": [
+        true,
+        true
+      ],
+      "cells": 16,
+      "factors_into_four": true,
+      "favored_pattern": 5,
+      "full_counts": [
+        49,
+        49
+      ],
+      "incomparabilities_lost": 47,
+      "separate_target_source_independences": [
+        true,
+        true,
+        true
+      ],
+      "singleton_counts": [
+        [
+          448,
+          448
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          448,
+          448
+        ]
+      ],
+      "source_target_factorizes": true,
+      "target_lowest_positive_event_weight": 49
+    },
+    {
+      "N": 1024,
+      "all_signed_zero": true,
+      "all_zero_by_target": [
+        true,
+        true
+      ],
+      "cells": 16,
+      "factors_into_four": true,
+      "favored_pattern": 6,
+      "full_counts": [
+        49,
+        49
+      ],
+      "incomparabilities_lost": 47,
+      "separate_target_source_independences": [
+        true,
+        true,
+        true
+      ],
+      "singleton_counts": [
+        [
+          64,
+          64
+        ],
+        [
+          448,
+          448
+        ],
+        [
+          448,
+          448
+        ]
+      ],
+      "source_target_factorizes": true,
+      "target_lowest_positive_event_weight": 49
+    }
+  ],
+  "logical_false": 195,
+  "logical_true": 129,
+  "noisy_xor": {
+    "N": 32,
+    "all_signed_zero": false,
+    "all_zero_by_target": [
+      false,
+      false
+    ],
+    "cells": 16,
+    "factors_into_four": false,
+    "full_counts": [
+      3,
+      1
+    ],
+    "incomparabilities_lost": 42,
+    "separate_target_source_independences": [
+      true,
+      true,
+      true
+    ],
+    "singleton_counts": [
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        8
+      ]
+    ],
+    "source_target_factorizes": false,
+    "target_lowest_positive_event_weight": 1
+  },
+  "one_neutral_target": {
+    "N": 12,
+    "all_signed_zero": false,
+    "all_zero_by_target": [
+      true,
+      true,
+      true
+    ],
+    "cells": 6,
+    "factors_into_four": false,
+    "full_counts": [
+      2,
+      3,
+      1
+    ],
+    "incomparabilities_lost": 130,
+    "separate_target_source_independences": [
+      false,
+      true,
+      true
+    ],
+    "singleton_counts": [
+      [
+        2,
+        3,
+        1
+      ],
+      [
+        4,
+        4,
+        4
+      ],
+      [
+        4,
+        4,
+        4
+      ]
+    ],
+    "source_target_factorizes": false,
+    "target_lowest_positive_event_weight": 1
+  },
+  "rules": 18,
+  "simultaneous_wrong_pairs": 0
+}

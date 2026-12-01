@@ -1,6 +1,7 @@
 """Reproduce the chart on its selected word and test a different admissible count file."""
 
 import argparse
+from contextlib import nullcontext
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -78,6 +79,8 @@ def main():
     parser.add_argument("--study", type=Path, default=here.parent)
     parser.add_argument("--original-generator", type=Path, default=here / "history/generate-before-source-check.py.source")
     parser.add_argument("--baseline-only", action="store_true", help="exercise the earlier generator without a successor")
+    parser.add_argument("--collect-native-charts", type=Path,
+                        help="keep all observed SVGs and PDFs for the separate cross-toolchain comparison")
     args = parser.parse_args()
     study = args.study.resolve()
     wire_file = study / "finite/contract/source/wire.py"
@@ -100,11 +103,19 @@ def main():
     for case in (before, after):
         require(case["conjunction"] == [2, 1, 1] and case["source_one"] == [3, 1, 2], "the two plotted series")
     require(not before["wrong_ordered_pairs"] and bool(after["wrong_ordered_pairs"]), "selected succeeds and changed file loses an order decision")
-    with TemporaryDirectory(prefix="count-order-figure-source-") as directory:
+    if args.collect_native_charts is None:
+        directory_context = TemporaryDirectory(prefix="count-order-figure-source-")
+    else:
+        args.collect_native_charts.mkdir()
+        directory_context = nullcontext(args.collect_native_charts)
+    with directory_context as directory:
         work = Path(directory)
         true_plot = actual_chart(args.original_generator, original, work / "old-selected")
         false_plot = actual_chart(args.original_generator, altered, work / "old-altered")
-        require(false_plot != true_plot and all(true_plot[fmt] == hash_bytes((study / ("figures/count-order-chains." + fmt)).read_bytes()) for fmt in ("svg", "pdf")), "original correct chart and distinct, misleading altered chart")
+        formats = ("svg", "pdf") if args.collect_native_charts is None else ("svg",)
+        require(false_plot != true_plot and all(
+            true_plot[fmt] == hash_bytes((study / ("figures/count-order-chains." + fmt)).read_bytes())
+            for fmt in formats), "original correct chart and distinct, misleading altered chart")
         output = {"selected_word": hash_bytes(original), "altered_word": hash_bytes(altered), "observations_per_word": 9,
                   "bytes_per_word": 807, "comparisons_per_word": 324, "selected": before, "altered": after,
                   "original_chart_on_selected": true_plot, "original_chart_on_altered": false_plot}

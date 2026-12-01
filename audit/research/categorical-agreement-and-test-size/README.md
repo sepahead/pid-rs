@@ -4,6 +4,8 @@ Sepehr Mahmoudian, 2026.
 
 [Printable report](../../../output/pdf/categorical-agreement-and-test-size.pdf)
 
+A separate study counts every false implication on two positive count tables. [Worked counterexample](noisy-parity/README.md) · [PDF](../../../output/pdf/categorical-agreement-noisy-parity.pdf)
+
 <!-- body -->
 
 What does a zero shared-information value tell us about a sensor? A sensor with three possible readings may respond differently in two states that both fail to match a reference. This report determines exactly which part of the sensor data the local values can detect. It also gives the smallest complete test of a related event-count calculation when the source coordinates must be independent in the supplied table. These are project derivations for finite categorical shared exclusions. Makkeh, Gutknecht and Wibral defined the information measure. Gutknecht, Wibral and Makkeh gave the logic of the source propositions. Historical priority of the two project statements is open. [Defining paper, version 5](https://arxiv.org/abs/2002.03356v5) · [Parthood and formal logic](https://arxiv.org/abs/2008.09535v2)

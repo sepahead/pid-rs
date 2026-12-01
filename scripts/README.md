@@ -4231,3 +4231,5 @@ consumer checkout.
 ## License
 
 Licensed under either of [MIT](../LICENSE-MIT) or [Apache-2.0](../LICENSE-APACHE) at your option.
+
+The cross-toolchain figure check reads every recorded count, rejection and SVG digest for the categorical count-order charts. It renders each verified SVG again with the installed renderer and compares the two PDF files byte for byte. It checks the issued PDF by digest and compares its page size and searchable labels with the local render. The exact publication check also compares the native PDF bytes with the original print. [Figure comparison](check-categorical-figure-replay.py)

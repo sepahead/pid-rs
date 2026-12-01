@@ -1,0 +1,116 @@
+{
+  "as_of": "2026-11-26",
+  "earlier_adverse_records": {
+    "altered-41": "The new retrospective control changes only the historical noisy-parity tally from 42 to 41. The original greater-than-zero test passes, while the present exact tally and pair checks reject the corresponding alteration.",
+    "missing-factorized-table": "The array of six earlier distinct tables lost its last entry. Original judge refuses.",
+    "sign-erasure": "The original noisy parity full counts [3,1] were replaced by [2,2]. Original judge refuses.",
+    "single-target-generalization": "The original three per-target flags [true,false,false] were replaced by three true values. Original judge refuses."
+  },
+  "earlier_exact_public_sources": {
+    "history/five-tables/AGREEMENT-OPTIMIZED.json": "5364d1bd8ad79885a896bfe03440b7382e9e2858d44d296493408b63f51feaae",
+    "history/five-tables/AGREEMENT-ORDINARY.json": "5364d1bd8ad79885a896bfe03440b7382e9e2858d44d296493408b63f51feaae",
+    "history/five-tables/check_agreement_patterns.py": "dc4e346ee15a20c4ad4f308987bbb746e157b27fffd37d9b6a8e0b73d1360d76",
+    "history/target/controls/missing-factorized-table.json": "36813dff7f92ef43036c2a4523f100d69d76fc8287b257221760ed03bccded6a",
+    "history/target/controls/sign-erasure.json": "6203cc367168e4ee3932c8db4cecd366e220c27f3e3a963524799b6999d5e73d",
+    "history/target/controls/single-target-generalization.json": "f10e87949a5d95e753827c3b0705c1cbd2dc72c4db12057877815fd90869dffc",
+    "history/target/count_tables.py": "dfe296037cd616e573d17ab72d3ff66673961813033cee74f9d3a0406729ebc2",
+    "history/target/judge.py": "25d0bd20de04f99f892c7f9060ee8aaafe737fbf497c4cc966d959e23ecbbfa2",
+    "history/target/optimized.json": "955602b0571329ff03cc74cd729c86b6a48976fb8574bb22a9b554be4ac2ff4b",
+    "history/target/ordinary.json": "955602b0571329ff03cc74cd729c86b6a48976fb8574bb22a9b554be4ac2ff4b",
+    "history/wire.py": "de02bbc22fb26c7d94c3cd79af7f4dee075c5096ac3bceab571756a0bd2a0608"
+  },
+  "historical_identity": {
+    "distinct_criterion": "Historical target judge required a positive error count; the actual output reports 42. The separate later five-table print also reports 42. The complete pair-level checker here decides every named ordered comparison and records every distinguishing source for each false acceptance.",
+    "first_written_obstruction_and_true_table_sha256": "defdfd24ad29b0e476a789f5a84175fa28ea6b07bcd1c76acc2d7b22bd453d2c",
+    "original_finite_criteria_sha256": "89d1fccb87f06091640d9d9304a3d07eff67291b2b3f89207a7f809c9b1c1259",
+    "separate_agreement_first_derivation_sha256": "98a87eadf7f0f72d2a720e3ebe150834ccdc8699b2e745dff2124fdd7dce9300"
+  },
+  "new_input_and_judge": {
+    "fixed_field": "5265ac11b7c567f0545078eacebe6ec3db1731d496221816e484490d9ac26066",
+    "independent_324_case_checker": "ac93e7a78e7691a5180d8dae93a20746944729a3b97f2b8c4f2956e87662c7b1",
+    "new_earlier_41_control": "c250320ac3dfea9be8290408dab0c9b0025ffb50fa6024401e750a79aa470e8c",
+    "separate_three_target_criteria": "76684070710f8ea2cbd21664973afbe54233786435d1f1c2a433d7647bca41aa",
+    "three_target_bytes": 1872,
+    "three_target_word_sha256": "e493b4fbe1034a28f0c8ee49aab66124034cee0aa4f6493d97d9d9606a5ad66e",
+    "two_target_bytes": 1304,
+    "two_target_word_sha256": "fa9c1cf4417c8044d6407e4097318c159a017271da652ea522df43238d30c845"
+  },
+  "preceding_agreement_study": {
+    "markdown_sha256": "d6ea3851b1e8a4c43e68fbecb796a2cbbdd69c817f5d92102c2a6740058517b0",
+    "original_source_files": 21,
+    "pages": 7,
+    "pdf": "../../../../output/pdf/categorical-agreement-and-test-size.pdf",
+    "pdf_sha256": "43b4bd31523e729466dd198cc4cbcfa5dcfb5cea539f985c0be0680fe6d273ba",
+    "project_markdown": "../README.md",
+    "source_archive_sha256": "dcadf5f8fff45944376be0c2064674f38e7f4cffdcea080e350dc94289e1abe8",
+    "source_manifest_sha256": "bca2014d7e5116ceb715a9204140b4ffbab0f43e461fbe0b7733b8749dcbc768"
+  },
+  "question": "False acceptance of logical implication by an exact pointwise comparison of target-specific raw source-event counts in a single synthetic table.",
+  "replay_stdout_sha256": "ae66e8094f44541a2c5c89271861b4e8cedd546d8fb315d4ce29d3455b4da032",
+  "resources": {
+    "architecture": "arm64",
+    "complete_observed_seconds_including_guard_poll": {
+      "optimized": 1.0356414589332417,
+      "ordinary": 1.0366220000432804
+    },
+    "complete_process_group_ceiling_bytes": 1073741824,
+    "complete_wall_ceiling_seconds": 90,
+    "first_sequence_max_child_rss_bytes": 22577152,
+    "no_rust_timing": true,
+    "per_child_subprocess_timeout_seconds": 30,
+    "platform": "Darwin",
+    "python": "3.15.0",
+    "sampled_guard_step_seconds": 1,
+    "source_checks": [
+      {
+        "exit": 0,
+        "mode": "ordinary",
+        "task": "new-direct",
+        "wall_seconds": 0.035154499928466976
+      },
+      {
+        "exit": 0,
+        "mode": "ordinary",
+        "task": "prebound-structural-judge",
+        "wall_seconds": 0.02482595795299858
+      },
+      {
+        "exit": 0,
+        "mode": "ordinary",
+        "task": "historical-target",
+        "wall_seconds": 0.022284124977886677
+      },
+      {
+        "exit": 0,
+        "mode": "ordinary",
+        "task": "historical-five",
+        "wall_seconds": 0.025311999954283237
+      },
+      {
+        "exit": 0,
+        "mode": "optimized",
+        "task": "new-direct",
+        "wall_seconds": 0.03399000002536923
+      },
+      {
+        "exit": 0,
+        "mode": "optimized",
+        "task": "prebound-structural-judge",
+        "wall_seconds": 0.025956917088478804
+      },
+      {
+        "exit": 0,
+        "mode": "optimized",
+        "task": "historical-target",
+        "wall_seconds": 0.02243675000499934
+      },
+      {
+        "exit": 0,
+        "mode": "optimized",
+        "task": "historical-five",
+        "wall_seconds": 0.02410087501630187
+      }
+    ]
+  },
+  "scientific_scope": "Elementary conditional-probability argument and bounded exact arithmetic. The mathematical obstruction and 32-observation example were already known before the new full 324-entry check. The 64-observation mapping was recorded before its own calculation. These are separate from earlier input, representation and stock proof obligations. The involved reviewers were model-assisted and shared this defining source and table."
+}

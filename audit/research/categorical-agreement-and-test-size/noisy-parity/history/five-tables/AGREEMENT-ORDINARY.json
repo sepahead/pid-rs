@@ -1,0 +1,243 @@
+{
+  "noisy_XOR": {
+    "false_accepts": 42,
+    "false_refusals": 0,
+    "finite_log_factors": 36,
+    "full_match_factors": [
+      "3/2",
+      "1/2"
+    ],
+    "full_match_profile": [
+      3,
+      1
+    ],
+    "observations": 32,
+    "occupied_keys": 16,
+    "ones": 16,
+    "pattern_independent": false,
+    "singleton_profiles": [
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        8,
+        8
+      ]
+    ],
+    "source_counts": {
+      "000": 4,
+      "001": 4,
+      "010": 4,
+      "011": 4,
+      "100": 4,
+      "101": 4,
+      "110": 4,
+      "111": 4
+    },
+    "source_tuple_independent": false,
+    "target_counts": {
+      "0": 16,
+      "1": 16
+    }
+  },
+  "one_fixed_query_hidden_ternary_dependence": {
+    "false_accepts": 130,
+    "false_refusals": 0,
+    "finite_log_factors": 36,
+    "full_match_factors": [
+      "1",
+      "1"
+    ],
+    "full_match_profile": [
+      1,
+      1
+    ],
+    "observations": 4,
+    "occupied_keys": 4,
+    "ones": 36,
+    "pattern_independent": true,
+    "singleton_profiles": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "source_counts": {
+      "000": 2,
+      "100": 1,
+      "200": 1
+    },
+    "source_tuple_independent": false,
+    "target_counts": {
+      "a": 2,
+      "b": 2
+    }
+  },
+  "original_nine": {
+    "false_accepts": 0,
+    "false_refusals": 0,
+    "finite_log_factors": 54,
+    "full_match_factors": [
+      "1",
+      "1",
+      "1"
+    ],
+    "full_match_profile": [
+      1,
+      1,
+      1
+    ],
+    "observations": 9,
+    "occupied_keys": 9,
+    "ones": 12,
+    "pattern_independent": false,
+    "singleton_profiles": [
+      [
+        3,
+        1,
+        2
+      ],
+      [
+        2,
+        3,
+        1
+      ],
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "source_counts": {
+      "000": 3,
+      "001": 1,
+      "010": 1,
+      "011": 1,
+      "100": 1,
+      "101": 1,
+      "110": 1
+    },
+    "source_tuple_independent": false,
+    "target_counts": {
+      "1": 3,
+      "2": 3,
+      "3": 3
+    }
+  },
+  "positive_independent_binary_sources": {
+    "false_accepts": 0,
+    "false_refusals": 0,
+    "finite_log_factors": 54,
+    "full_match_factors": [
+      "4/5",
+      "8/7",
+      "8/7"
+    ],
+    "full_match_profile": [
+      1,
+      1,
+      1
+    ],
+    "observations": 24,
+    "occupied_keys": 10,
+    "ones": 0,
+    "pattern_independent": false,
+    "singleton_profiles": [
+      [
+        7,
+        1,
+        4
+      ],
+      [
+        4,
+        7,
+        1
+      ],
+      [
+        1,
+        4,
+        7
+      ]
+    ],
+    "source_counts": {
+      "000": 3,
+      "001": 3,
+      "010": 3,
+      "011": 3,
+      "100": 3,
+      "101": 3,
+      "110": 3,
+      "111": 3
+    },
+    "source_tuple_independent": false,
+    "target_counts": {
+      "1": 10,
+      "2": 7,
+      "3": 7
+    }
+  },
+  "same_marginals_independent_target": {
+    "false_accepts": 60,
+    "false_refusals": 0,
+    "finite_log_factors": 54,
+    "full_match_factors": [
+      "1",
+      "1",
+      "1"
+    ],
+    "full_match_profile": [
+      3,
+      3,
+      3
+    ],
+    "observations": 27,
+    "occupied_keys": 21,
+    "ones": 54,
+    "pattern_independent": true,
+    "singleton_profiles": [
+      [
+        6,
+        6,
+        6
+      ],
+      [
+        6,
+        6,
+        6
+      ],
+      [
+        6,
+        6,
+        6
+      ]
+    ],
+    "source_counts": {
+      "000": 9,
+      "001": 3,
+      "010": 3,
+      "011": 3,
+      "100": 3,
+      "101": 3,
+      "110": 3
+    },
+    "source_tuple_independent": true,
+    "target_counts": {
+      "1": 9,
+      "2": 9,
+      "3": 9
+    }
+  }
+}

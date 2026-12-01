@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="318" viewBox="0 0 760 318" role="img" aria-labelledby="title desc">
+<title id="title">Smaller target counts can suggest a false implication</title>
+<desc id="desc">At reference 000, rule F requires source 1 to match. Rule G requires source 2, or both 1 and 3. Their target counts on 32 observations are 8 versus 9 for zero and 8 versus 11 for one. Source 011 satisfies only F. Source 100 satisfies only G. Neither rule implies the other.</desc>
+<rect width="760" height="318" rx="2" fill="#FFFFFF"/>
+<text x="16" y="29" fill="#1F3F60" font-family="DejaVu Serif" font-size="25" font-weight="bold" text-anchor="start">Source matches to 000</text>
+<text x="17" y="54" fill="#2C3E50" font-family="DejaVu Sans" font-size="16" font-weight="normal" text-anchor="start">F   Match source 1.</text>
+<text x="17" y="77" fill="#2C3E50" font-family="DejaVu Sans" font-size="16" font-weight="normal" text-anchor="start">G   Match source 2, or match both sources 1 and 3.</text>
+<line x1="16" y1="91" x2="742" y2="91" stroke="#A1AEB9" stroke-width="1"/>
+<text x="17" y="118" fill="#1F6968" font-family="DejaVu Sans" font-size="19" font-weight="bold" text-anchor="start">Counts by target</text>
+<text x="463" y="118" fill="#1F6968" font-family="DejaVu Sans" font-size="18" font-weight="bold" text-anchor="start">Two observed source triples</text>
+<text x="17" y="143" fill="#2C3E50" font-family="DejaVu Sans" font-size="14" font-weight="normal" text-anchor="start">Target</text>
+<text x="112" y="143" fill="#2C3E50" font-family="DejaVu Sans" font-size="14" font-weight="normal" text-anchor="start">Rule</text>
+<text x="153" y="143" fill="#2C3E50" font-family="DejaVu Sans" font-size="14" font-weight="normal" text-anchor="start">Number of observations</text>
+<text x="462" y="150" fill="#2C3E50" font-family="DejaVu Sans" font-size="14" font-weight="normal" text-anchor="start">Triple</text>
+<text x="594" y="150" fill="#1F3F60" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="middle">F</text>
+<text x="698" y="150" fill="#1F6968" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="middle">G</text>
+<line x1="455" y1="159" x2="739" y2="159" stroke="#A1AEB9" stroke-width="1"/>
+<text x="40" y="190" fill="#1F3F60" font-family="DejaVu Sans" font-size="19" font-weight="bold" text-anchor="middle">0</text>
+<text x="123" y="179" fill="#1F3F60" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="middle">F</text>
+<rect x="153" y="168" width="152" height="10" fill="#1F3F60" stroke="#1F3F60" stroke-width="1.8"/>
+<text x="314" y="179" fill="#1F3F60" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="start">8</text>
+<text x="123" y="202" fill="#1F6968" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="middle">G</text>
+<rect x="153" y="191" width="171" height="10" fill="#FFFFFF" stroke="#1F6968" stroke-width="1.8"/>
+<text x="333" y="202" fill="#1F6968" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="start">9</text>
+<text x="40" y="252" fill="#1F3F60" font-family="DejaVu Sans" font-size="19" font-weight="bold" text-anchor="middle">1</text>
+<text x="123" y="241" fill="#1F3F60" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="middle">F</text>
+<rect x="153" y="230" width="152" height="10" fill="#1F3F60" stroke="#1F3F60" stroke-width="1.8"/>
+<text x="314" y="241" fill="#1F3F60" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="start">8</text>
+<text x="123" y="264" fill="#1F6968" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="middle">G</text>
+<rect x="153" y="253" width="209" height="10" fill="#FFFFFF" stroke="#1F6968" stroke-width="1.8"/>
+<text x="371" y="264" fill="#1F6968" font-family="DejaVu Sans" font-size="15" font-weight="bold" text-anchor="start">11</text>
+<line x1="153" y1="283" x2="381" y2="283" stroke="#2C3E50" stroke-width="1"/>
+<line x1="153" y1="280" x2="153" y2="287" stroke="#2C3E50" stroke-width="1"/>
+<text x="153" y="304" fill="#2C3E50" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle">0</text>
+<line x1="229" y1="280" x2="229" y2="287" stroke="#2C3E50" stroke-width="1"/>
+<text x="229" y="304" fill="#2C3E50" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle">4</text>
+<line x1="305" y1="280" x2="305" y2="287" stroke="#2C3E50" stroke-width="1"/>
+<text x="305" y="304" fill="#2C3E50" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle">8</text>
+<line x1="381" y1="280" x2="381" y2="287" stroke="#2C3E50" stroke-width="1"/>
+<text x="381" y="304" fill="#2C3E50" font-family="DejaVu Sans" font-size="13" font-weight="normal" text-anchor="middle">12</text>
+<text x="462" y="187" fill="#1F3F60" font-family="DejaVu Sans Mono" font-size="19" font-weight="bold" text-anchor="start">011</text>
+<text x="594" y="187" fill="#2C3E50" font-family="DejaVu Sans" font-size="17" font-weight="bold" text-anchor="middle">yes</text>
+<text x="698" y="187" fill="#2C3E50" font-family="DejaVu Sans" font-size="17" font-weight="normal" text-anchor="middle">no</text>
+<text x="462" y="245" fill="#1F3F60" font-family="DejaVu Sans Mono" font-size="19" font-weight="bold" text-anchor="start">100</text>
+<text x="594" y="245" fill="#2C3E50" font-family="DejaVu Sans" font-size="17" font-weight="normal" text-anchor="middle">no</text>
+<text x="698" y="245" fill="#2C3E50" font-family="DejaVu Sans" font-size="17" font-weight="bold" text-anchor="middle">yes</text>
+<line x1="455" y1="205" x2="739" y2="205" stroke="#A1AEB9" stroke-width="1"/>
+<line x1="455" y1="264" x2="739" y2="264" stroke="#A1AEB9" stroke-width="1"/>
+<text x="461" y="295" fill="#2C3E50" font-family="DejaVu Sans" font-size="14" font-weight="normal" text-anchor="start">Each triple occurs four times.</text>
+</svg>

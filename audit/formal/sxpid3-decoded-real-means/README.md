@@ -13,9 +13,11 @@ Fix a row $z$ with count $c_z$ and a rule $i$. Let $N=\sum_z c_z$ be the total c
 ## Exact statement and proof
 
 Choose any of the three components. For the cumulative value, form $Q_i=\prod_z q_i(z)^{c_z}$. Finite sums and products give
-$
+
+$$
   \ln(Q_i)/N=\sum_z (c_z/N)\ln q_i(z).
-$
+$$
+
 For an atom, write $\mu_{ij}$ for entry $(i,j)$ of the inverse of the 18-rule incidence matrix. The incidence entry is one if the lower rule $j$ accepts every agreement pattern accepted by $i$. The atom product is $P_i=\prod_j Q_j^{\mu_{ij}}$. Its normalized logarithm equals $\sum_z(c_z/N)\sum_j\mu_{ij}\ln q_j(z)$. The proof takes the logarithm of each positive factor, converts integer powers to multiplication, and interchanges two finite sums. The two sides use the same previously checked inverse. The source-event counts in the real expression are defined by summing row multiplicities over the matching events. The other expression uses the value at the specified output position of the original decoder. [Real-valued definitions](CoordinateModel.lean) · [Statements and axiom lists](observed/statements-and-axioms.txt)
 
 Each of the 18 rules has three components and two layers, cumulative and atom. This gives 108 values. Six named Lean declarations prove sample-size positivity, positivity on occupied rows, equality of the two means, the sign test, the signed atom difference, and the connection with each of the 108 returned positions. Since $N>0$, comparing a returned product with one gives the exact sign. In particular, a positive fraction below one gives a negative contribution. The signed atom in nats equals the informative atom minus the misinformative atom.

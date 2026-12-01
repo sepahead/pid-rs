@@ -1224,6 +1224,6 @@ notice, exact tag and commit locators, and transfer boundaries are in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The normalizer is repository tooling and is not
 part of a published Cargo package.
 
-The recovery record lists the 38 categorical checks and 20 application checks. [Recovered proofs, recorded sensor examples and original print editions](audit/evidence/categorical-proofs-and-print-editions-2026-12-01.md)
+The recovery record lists the 38 categorical checks and 20 application checks. A separate [count-table supplement](audit/research/categorical-agreement-and-test-size/noisy-parity/README.md) works through 42 false implications on each of two tables. [Recovered proofs, recorded sensor examples and original print editions](audit/evidence/categorical-proofs-and-print-editions-2026-12-01.md)
 
 The November foundation guide defines data rows, count-table rows, rule indices and inverse-matrix rows separately. It includes a revised diagram that connects each result to its evidence. The September edition keeps its original print and checks. [November foundation guide](MATHEMATICAL_FOUNDATIONS_2026_11.md) · [November PDF](output/pdf/mathematical-foundations-reader.pdf) · [Original November print inputs](https://github.com/sepahead/pid-rs/tree/7d129069df6e649a04a1c81770061526c01d0f40) · [September edition](MATHEMATICAL_RESULTS_GUIDE.md)

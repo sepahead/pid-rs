@@ -412,8 +412,8 @@
       {
         "git_mode": "100644",
         "path": "CHANGELOG.md",
-        "sha256": "20568ba4438f0867439585e7577da8e62bb0615d18d87d601a9cda7b00cbb1ea",
-        "size_bytes": 363976
+        "sha256": "039e41f0b58241d0590a8cfb6e5bc17dd2cd353ae8147ee8c0f26be16b06efa4",
+        "size_bytes": 364198
       },
       {
         "git_mode": "100644",
@@ -538,8 +538,8 @@
       {
         "git_mode": "100644",
         "path": "MATHEMATICAL_RESULTS_GUIDE_CURRENT.md",
-        "sha256": "5a96b3847205b7f99127b48eec6a1a0b740d9eb60c8a007a75cc05d75588d2ac",
-        "size_bytes": 96165
+        "sha256": "af20bfbcd941733b5a6e9fe83adf1f96e4f5e09938b89bf64c8d131cd495e7ea",
+        "size_bytes": 98142
       },
       {
         "git_mode": "100644",
@@ -604,8 +604,8 @@
       {
         "git_mode": "100644",
         "path": "README.md",
-        "sha256": "50659f159cc076075aaa4225a1798ad8f4cf12962e77e4518091a84822f054e4",
-        "size_bytes": 120462
+        "sha256": "73c9de6168fdda7ee4be6c0dbe9185f22205d952f00d31b907cf207e5da430cf",
+        "size_bytes": 120632
       },
       {
         "git_mode": "100644",
@@ -670,8 +670,8 @@
       {
         "git_mode": "100644",
         "path": "SESSION_HANDOFF.md",
-        "sha256": "b0398fa21304642220dfcbb2d4bb046725a6b5a419c9916d549be16298c367cf",
-        "size_bytes": 97194
+        "sha256": "fd4f6b6fb0018d9bed4fca16ca425aea4d8aeaa10bc217e0571e0d903fb0c3b8",
+        "size_bytes": 97497
       },
       {
         "git_mode": "100644",
@@ -3598,8 +3598,8 @@
       {
         "git_mode": "100644",
         "path": "audit/evidence/categorical-proofs-and-print-editions-2026-12-01.md",
-        "sha256": "37898af028b5f6ef5b62a454b668bc9bbc91814201fe49d4b806c4d1c35b9c68",
-        "size_bytes": 4612
+        "sha256": "22236079aee71aaf9afc4523f28b69d5a23e322109587820ab3cedd38296b01c",
+        "size_bytes": 5850
       },
       {
         "git_mode": "100644",
@@ -18453,6 +18453,18 @@
       },
       {
         "git_mode": "100644",
+        "path": "audit/formal/latex/categorical-agreement-noisy-parity/body.tex",
+        "sha256": "1ba374467000e21146469d715b975da1997fad59c3b885dfec0cd40cc6d12d68",
+        "size_bytes": 13171
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/latex/categorical-agreement-noisy-parity/publication.tex",
+        "sha256": "d769dceeff786106a3f3711d386a439d18e00547c17d8ea38e6517bf8277f2d4",
+        "size_bytes": 1718
+      },
+      {
+        "git_mode": "100644",
         "path": "audit/formal/latex/categorical-count-order/body.tex",
         "sha256": "38a0e4913e8676b4a4fb773e448b13f12a8414b842510c54c2f1ca2735a3b632",
         "size_bytes": 34491
@@ -19240,8 +19252,8 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/mathematical-results-guide-current/edition.json",
-        "sha256": "38bd7aaa69bc643d12da612c3a4399b0a0a6bd7053c3b8bb0c70cac8a8c94538",
-        "size_bytes": 298606
+        "sha256": "7977abd26eaaecd46bc8f6cdad4243adda0ff5ae385abe8892308ae93715dc78",
+        "size_bytes": 304833
       },
       {
         "git_mode": "100644",
@@ -19264,8 +19276,8 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/mathematical-results-guide-current/publication.lua",
-        "sha256": "c8de97154a11d6891396581d41d52f2cdedde73389fc70dece0d93f2f6267fcc",
-        "size_bytes": 3418
+        "sha256": "6d8b7f5db5db733fa5280a2e1dd6f57f0b8457109f1a4909f8162e117249beaa",
+        "size_bytes": 3563
       },
       {
         "git_mode": "100644",
@@ -31858,8 +31870,8 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/sxpid3-decoded-real-means/README.md",
-        "sha256": "cf6830baac5be5f1d5cdb458ef3c213aec71a04fc2b5647419b7ea2724c3b827",
-        "size_bytes": 9709
+        "sha256": "ccdd09e4936d6b3901ad491f6842e8acfc003a803555b9545bc34e1e47bf75cf",
+        "size_bytes": 9713
       },
       {
         "git_mode": "100644",
@@ -32488,8 +32500,8 @@
       {
         "git_mode": "100644",
         "path": "audit/research/categorical-agreement-and-test-size/README.md",
-        "sha256": "705b7f1a5df43f46a80aabc6cd83835f8d763e978cda4a0bcf47ff668faec1a0",
-        "size_bytes": 17908
+        "sha256": "4f71216f73da30b4eed3f252134fa3aa3fc3bc12c32485c6b8ca2bb0157bd594",
+        "size_bytes": 18104
       },
       {
         "git_mode": "100644",
@@ -32565,6 +32577,180 @@
       },
       {
         "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/README.md",
+        "sha256": "eaef0142c8a57bba7f4e1bfe4e26b3ae44d4d096b1bc39b327e84c61b21021f2",
+        "size_bytes": 11074
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/audit.py",
+        "sha256": "ac93e7a78e7691a5180d8dae93a20746944729a3b97f2b8c4f2956e87662c7b1",
+        "size_bytes": 4371
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/build.py",
+        "sha256": "d03236bb4e2226470518c9c89a50a76f657087d08c45dcd1c52ee215420c18e1",
+        "size_bytes": 5174
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/check.py",
+        "sha256": "6a5336130bb1c9746c991410e7ee5531781f742e1c0eccce36e900c756add622",
+        "size_bytes": 6307
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/expected.json",
+        "sha256": "5ddd50946db505c18050ac03b8eed06a5971f40dd3fa5657f5782386aa3174c4",
+        "size_bytes": 9985
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/figures/check.py",
+        "sha256": "98aff905a51d5b02d3f6eba5771fd1303a306142d0772453f281c1e67b8049e0",
+        "size_bytes": 3014
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/figures/counts-and-implications.pdf",
+        "sha256": "8313a39444f884170962c6d78308eb780c4aa9737f1b67feba48cb3949a0d6c6",
+        "size_bytes": 51955
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/figures/counts-and-implications.svg",
+        "sha256": "7ed36c455e6da08909ab184164a2d1028385735f1432acf26a2112358b4524d6",
+        "size_bytes": 5940
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/figures/draw.py",
+        "sha256": "d8c6bca30bea50d6a246b4bd669295e485f13ad946cfb2115df4860ec0ce857f",
+        "size_bytes": 4911
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/history/five-tables/AGREEMENT-OPTIMIZED.json",
+        "sha256": "5364d1bd8ad79885a896bfe03440b7382e9e2858d44d296493408b63f51feaae",
+        "size_bytes": 3727
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/history/five-tables/AGREEMENT-ORDINARY.json",
+        "sha256": "5364d1bd8ad79885a896bfe03440b7382e9e2858d44d296493408b63f51feaae",
+        "size_bytes": 3727
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/history/five-tables/check_agreement_patterns.py",
+        "sha256": "dc4e346ee15a20c4ad4f308987bbb746e157b27fffd37d9b6a8e0b73d1360d76",
+        "size_bytes": 4452
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/history/target/controls/altered-41.json",
+        "sha256": "c250320ac3dfea9be8290408dab0c9b0025ffb50fa6024401e750a79aa470e8c",
+        "size_bytes": 5329
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/history/target/controls/missing-factorized-table.json",
+        "sha256": "36813dff7f92ef43036c2a4523f100d69d76fc8287b257221760ed03bccded6a",
+        "size_bytes": 4661
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/history/target/controls/sign-erasure.json",
+        "sha256": "6203cc367168e4ee3932c8db4cecd366e220c27f3e3a963524799b6999d5e73d",
+        "size_bytes": 5329
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/history/target/controls/single-target-generalization.json",
+        "sha256": "f10e87949a5d95e753827c3b0705c1cbd2dc72c4db12057877815fd90869dffc",
+        "size_bytes": 5327
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/history/target/count_tables.py",
+        "sha256": "dfe296037cd616e573d17ab72d3ff66673961813033cee74f9d3a0406729ebc2",
+        "size_bytes": 3529
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/history/target/judge.py",
+        "sha256": "25d0bd20de04f99f892c7f9060ee8aaafe737fbf497c4cc966d959e23ecbbfa2",
+        "size_bytes": 1516
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/history/target/optimized.json",
+        "sha256": "955602b0571329ff03cc74cd729c86b6a48976fb8574bb22a9b554be4ac2ff4b",
+        "size_bytes": 5329
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/history/target/ordinary.json",
+        "sha256": "955602b0571329ff03cc74cd729c86b6a48976fb8574bb22a9b554be4ac2ff4b",
+        "size_bytes": 5329
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/history/wire.py",
+        "sha256": "de02bbc22fb26c7d94c3cd79af7f4dee075c5096ac3bceab571756a0bd2a0608",
+        "size_bytes": 5833
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/links.lua",
+        "sha256": "6ce92771f8d6989e93f3a6a53a716264edee9f7e4e11f982c6dfacdeb38afa8a",
+        "size_bytes": 799
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/parity-counts.json",
+        "sha256": "fa9c1cf4417c8044d6407e4097318c159a017271da652ea522df43238d30c845",
+        "size_bytes": 1304
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/provenance.json",
+        "sha256": "afeb0e87eb1d1a37ee9b4fb116038a51bc2a9a617af1fc7111aed196c5e3449f",
+        "size_bytes": 6331
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/refinement.py",
+        "sha256": "66219ea65d200927e8fb091d7dfa949c7b9dff1d8f0b5db0d341fed95d757f95",
+        "size_bytes": 3377
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/replay-expected.json",
+        "sha256": "ae66e8094f44541a2c5c89271861b4e8cedd546d8fb315d4ce29d3455b4da032",
+        "size_bytes": 1209
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/replay.py",
+        "sha256": "7b6843efd5491ac0bf9978555091622fc22ffa5ac71abb114942a2ff6d11bf64",
+        "size_bytes": 5579
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/three-target-counts.json",
+        "sha256": "e493b4fbe1034a28f0c8ee49aab66124034cee0aa4f6493d97d9d9606a5ad66e",
+        "size_bytes": 1872
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/research/categorical-agreement-and-test-size/noisy-parity/three-target-expected.json",
+        "sha256": "27c670e666a75a996fd2567d7a1c2bcaf43b0575708dda96707897eb68150914",
+        "size_bytes": 4520
+      },
+      {
+        "git_mode": "100644",
         "path": "audit/research/categorical-agreement-and-test-size/optimized.json",
         "sha256": "33433a632cb22a7091a891d10938bdaedc0811d79d752393f6c0d536859904d4",
         "size_bytes": 3262
@@ -32614,8 +32800,8 @@
       {
         "git_mode": "100644",
         "path": "audit/research/categorical-count-order/figures/check_source.py",
-        "sha256": "91f647813d7dea1714b44c332aa02cc3f8877337966eae825dcea8a7bf17237d",
-        "size_bytes": 6785
+        "sha256": "b0ccb48add984c1c7fc7e5ad8e8307f1d6e3c8292cad50a7d2447355d411309a",
+        "size_bytes": 7303
       },
       {
         "git_mode": "100644",
@@ -36496,8 +36682,8 @@
       {
         "git_mode": "100644",
         "path": "audit/research/categorical-studies-index.md",
-        "sha256": "8ea0e770d02ef31853305b0344618b7c59fd608c98a5a95df069c095ab7f18e8",
-        "size_bytes": 4446
+        "sha256": "9f1401621e7e85029eebbd51f06ae77f68a6d5b3bb826844e32510b9b3d0730b",
+        "size_bytes": 4691
       },
       {
         "git_mode": "100644",
@@ -45867,6 +46053,12 @@
       },
       {
         "git_mode": "100644",
+        "path": "output/pdf/categorical-agreement-noisy-parity.pdf",
+        "sha256": "38f1b93aba586af2f09fe0170ee01bc242a0224c2f30a11c24a583da6572612f",
+        "size_bytes": 99154
+      },
+      {
+        "git_mode": "100644",
         "path": "output/pdf/categorical-count-order.pdf",
         "sha256": "e70807814b87313eef717d30689d94df3e9fb9176e8316654f89531d535db8d2",
         "size_bytes": 155354
@@ -46090,8 +46282,8 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/mathematical-results-guide-current.pdf",
-        "sha256": "32fb11e713ae9017da20342373a39e1eb097d5d2ee9aacd01361b6146b43cd3d",
-        "size_bytes": 1000876
+        "sha256": "67e74be81c33a9c663a80f22f9a51ac2887f954cc5473a52374f16b50bdfd447",
+        "size_bytes": 1055388
       },
       {
         "git_mode": "100644",
@@ -46294,8 +46486,8 @@
       {
         "git_mode": "100644",
         "path": "scripts/README.md",
-        "sha256": "c7bddd54d658b553c65b00a20e3bf8cfe627a1258e2f924e4cb8220191154ec1",
-        "size_bytes": 323124
+        "sha256": "8ce19c2d091cd3cf34190d2602ab3c3c745f31707c9c25651389d64e095b8c6e",
+        "size_bytes": 323611
       },
       {
         "git_mode": "100755",
@@ -46306,8 +46498,8 @@
       {
         "git_mode": "100644",
         "path": "scripts/build-current-mathematical-results-guide.py",
-        "sha256": "036120212f5289a1dc113a2c4ebe9e6414fc1554dc4b75a80db29591e9c278bc",
-        "size_bytes": 8342
+        "sha256": "25c5332224d9fa441f3990cea75674f4fe064b048446160df8cc74f0de89d3e0",
+        "size_bytes": 8431
       },
       {
         "git_mode": "100755",
@@ -46520,6 +46712,12 @@
         "size_bytes": 90444
       },
       {
+        "git_mode": "100644",
+        "path": "scripts/categorical_figure_pdf.py",
+        "sha256": "b2b44e8a34dc429820b3f3b3af9765f5a161fef9de1f857bf1f3581acb9427db",
+        "size_bytes": 1914
+      },
+      {
         "git_mode": "100755",
         "path": "scripts/check-advisory-councils-archive-self-test.py",
         "sha256": "dea114a56d627c7d4021b35d070869bbfeede94fa2135e885ee51bc8c96cf238",
@@ -46580,6 +46778,12 @@
         "size_bytes": 2756
       },
       {
+        "git_mode": "100644",
+        "path": "scripts/check-categorical-figure-replay.py",
+        "sha256": "18f186dbfacbf3b41fdba742bcf844085ef654da233ec29485e7079d4cb2d59e",
+        "size_bytes": 3146
+      },
+      {
         "git_mode": "100755",
         "path": "scripts/check-certified-sxpid2-assurance-pdf.sh",
         "sha256": "b04db844f2e52baaba7250d209af69cb7eb2d26474f95b2bf896250061cf1392",
@@ -46594,7 +46798,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-certified-sxpid2-claim.py",
-        "sha256": "246feef05bf95814f0dba738d81c33495b15ad39a95175698e180e5c53ebc611",
+        "sha256": "178b8ab938c30bb9b557b67e98cec4a221ff2b46878ddc0609b04ebaf93a3637",
         "size_bytes": 90915
       },
       {
@@ -46732,14 +46936,14 @@
       {
         "git_mode": "100755",
         "path": "scripts/check-formal-pdf-set-self-test.sh",
-        "sha256": "aeaaca8e503a1aa626d85a5deb1d8ef1b5e8dc27c787caaef6b1adb80c9f847a",
-        "size_bytes": 86573
+        "sha256": "6420af4b582c2d1bb44c5d34670b022eca086ba03e9f12e63363ba660857e8ad",
+        "size_bytes": 86686
       },
       {
         "git_mode": "100755",
         "path": "scripts/check-formal-pdf-set.sh",
-        "sha256": "a598e45f88af4444c8d37ca37bbffdb62fb661180bc0368146b4c23191064caa",
-        "size_bytes": 54171
+        "sha256": "7f8dccbcd78c49973712268660fc6336c4ea236ad2f33976149dd275057d2f3b",
+        "size_bytes": 55679
       },
       {
         "git_mode": "100755",
@@ -47200,7 +47404,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-lean-toolchain-freeze.py",
-        "sha256": "a075fa728ac8adc279c17bd4e444f9a235542998e1705759c540e697f2365967",
+        "sha256": "5e847e14d3ffec43f99cfed7376a4fd9bcce7de1c7068df3ba4a10aa359ca875",
         "size_bytes": 140337
       },
       {
@@ -48206,8 +48410,8 @@
         "size_bytes": 8040
       }
     ],
-    "entries_sha256": "361d29f2a189f67945d7bd8f6c7cee82bdac473dc35086e4da3f8c1fc186671e",
-    "entry_count": 8010
+    "entries_sha256": "81ece2132909efb8cac43bb09add5bd835807450b54da32376793c45bb4394e9",
+    "entry_count": 8044
   },
   "subprojections": [
     {
@@ -48219,23 +48423,23 @@
       ]
     },
     {
-      "entries_sha256": "3aa27b00a56e686dbcbebbce6f4cd79ab50a2257fe53f2335682812baf52fa6d",
-      "entry_count": 2592,
+      "entries_sha256": "2c30eae15546cd52d596c370ae2fbc044df9acbcfdfee91cd7fb037c7f4c86fc",
+      "entry_count": 2594,
       "name": "formal_sources_and_receipts",
       "selectors": [
         "audit/formal/"
       ]
     },
     {
-      "entries_sha256": "2444257f3758feef89a0c1f60ed5520052af7d94c3ca9cb67916f6e243256b67",
-      "entry_count": 78,
+      "entries_sha256": "9d0c0b84a848633c87f1bcc812bd88c5705fb80de39b100d958510861d64f6b9",
+      "entry_count": 79,
       "name": "generated_pdf_set",
       "selectors": [
         "output/pdf/"
       ]
     },
     {
-      "entries_sha256": "7b3cf66cf257904bbdffbee500a9e1242ce6b57f976a1329ca1e8f04f33fc930",
+      "entries_sha256": "7ea16be13e28f239cc48f54a72024607f32642ecf643f0892493b5d9f5fd4d19",
       "entry_count": 3,
       "name": "release_documents",
       "selectors": [

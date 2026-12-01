@@ -92,6 +92,7 @@ def build_figures(work, env):
         ("robot-wrist-copied-target", "force-copy-atoms"),
         ("dendritic-stimulus-resolution", "five-contributions"),
         ("categorical-agreement-and-test-size", "query-agreement"),
+        ("categorical-agreement-and-test-size/noisy-parity", "counts-and-implications"),
         ("categorical-decoded-inversion", "count-products"),
         ("categorical-count-order", "count-order-chains"),
         ("categorical-target-replacement", "replacement-thresholds"),

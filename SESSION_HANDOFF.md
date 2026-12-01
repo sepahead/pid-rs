@@ -2,6 +2,8 @@
 
 ## Three-source categorical counts and real information
 
+The count-table supplement records 129 valid directions, 42 false acceptances and 153 correct rejections on each of two tables. Its figure, exact inputs and earlier rejected controls are available together. [Count comparisons](audit/research/categorical-agreement-and-test-size/noisy-parity/README.md)
+
 Both Ubuntu processes and the arm64 macOS check returned the same six proof records. The two Linux runs rejected the reversed sign. [Recovered proofs, recorded sensor examples and original print editions](audit/evidence/categorical-proofs-and-print-editions-2026-12-01.md)
 
 The mathematical file reader, its 108 returned products and their exact real-valued means have joint Lean proofs. The earlier type-only run and its rejected import remain recorded. The six additional statements use the same integer inverse on both sides. A separate recursive inverse, independent solver derivation, all submitted intervals and compiled execution retain their own requirements. The ten restored categorical studies and nine reports have a common reading list. [Proof, assumptions and attempts](audit/formal/sxpid3-decoded-real-means/README.md) · [Studies](audit/research/categorical-studies-index.md)

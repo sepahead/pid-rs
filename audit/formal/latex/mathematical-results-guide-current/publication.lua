@@ -13,6 +13,7 @@ function Pandoc(doc)
     HorizontalRule = function() return pandoc.RawBlock("latex", "\\clearpage") end,
     Image = function(image)
       local figures = {
+        ["audit/research/categorical-agreement-and-test-size/noisy-parity/figures/counts-and-implications.svg"] = "counts-and-implications.pdf",
         ["audit/research/independent-label-shared-exclusions/figures/label-gap.svg"] = "label-gap.pdf",
         ["audit/research/signed-motion-marginal-envelopes/figures/motion-groups.svg"] = "motion-groups.pdf",
         ["audit/research/recorded-light-and-motion/figures/measured-light-and-motion.svg"] = "measured-light-and-motion.pdf",

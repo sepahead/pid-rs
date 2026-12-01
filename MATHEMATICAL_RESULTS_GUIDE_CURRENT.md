@@ -561,3 +561,15 @@ On the later 5,888 timestamps those drops are 0.041887 and 0.044941 nats. Both p
 ![Changes in signed contributions on all and later observations, with decisions from probability tables fitted on the first two dates.](audit/research/recorded-light-and-motion/figures/measured-light-and-motion.svg)
 
 For the four-class task, fit counts on the first 4,241 timestamps, adding one half to each class count in each input group. On the later timestamps, light alone classifies 5,594 correctly. Light plus motion classifies 5,738 correctly, with 149 improvements and five newly incorrect decisions. Its mean log loss falls by **0.144921 nats per observation**. These decisions use readings taken at the time of each recorded count. The classification and log-loss scores answer the prediction question directly. The signed calculation identifies which information contributions cross a software tolerance. [Measurements, code and costs](audit/research/recorded-light-and-motion/README.md) · [Saved tolerance calculation](audit/research/recorded-light-and-motion/TOLERANCE-RETURN.json) · [Six-page report](output/pdf/recorded-light-and-motion.pdf)
+
+---
+
+## Why target counts can accept a false implication
+
+At a fixed source triple, a rule selects observations that match its specified coordinates. Rule $F$ implies rule $G$ when every source triple selected by $F$ is also selected by $G$. Within each target class, implication therefore makes the count for $F$ less than or equal to the count for $G$. The project checks whether the converse holds. The source events come from the categorical shared-exclusions measure of Makkeh, Gutknecht and Wibral. [Defining measure](https://doi.org/10.1103/PhysRevE.103.032149) · [Logical order](https://doi.org/10.1098/rspa.2021.0110)
+
+Use all eight binary source triples four times each. Set the target to the parity of the first two bits in three copies and the opposite value in the fourth. Parity is one when the bits differ. The third bit does not affect the target probabilities. All 16 possible source–target combinations occur. Compare each triple with 000.
+
+![The source triples 011 and 100 each satisfy only one of the two rules, although the first rule has smaller counts in both target classes.](audit/research/categorical-agreement-and-test-size/noisy-parity/figures/counts-and-implications.svg)
+
+Let $F$ require a match on source 1. Let $G$ require a match on source 2 or a joint match on sources 1 and 3. Their counts for targets 0 and 1 are $(8,8)$ and $(9,11)$. Triple 011 satisfies only $F$. Across the 18 rules, the count test accepts all 129 valid implications and **42 of the 195 false implications**. Doubling each observation and splitting the copies of target 1 between labels 1 and 2 sends every count pair $(a,b)$ to $(2a,b,b)$. The same 42 errors occur with three target labels. For these test inputs, use the actual accepted source sets to check an order implementation. [Original counts and comparisons](audit/research/categorical-agreement-and-test-size/noisy-parity/README.md) · [Four-page report](output/pdf/categorical-agreement-noisy-parity.pdf)

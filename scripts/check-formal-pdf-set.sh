@@ -62,6 +62,7 @@ STANDALONE_MARKDOWN_PAPERS=(
   "categorical-decoded-product-checks"
   "dendritic-stimulus-resolution"
   "categorical-agreement-and-test-size"
+  "categorical-agreement-noisy-parity"
   "strict-neighbour-count-geometry"
   "categorical-third-source-budget-sharpness"
   "nested-categorical-sources"
@@ -119,6 +120,7 @@ STANDALONE_MARKDOWN_SOURCES=(
   "audit/research/categorical-decoded-product-checks/README.md"
   "audit/research/dendritic-stimulus-resolution/README.md"
   "audit/research/categorical-agreement-and-test-size/README.md"
+  "audit/research/categorical-agreement-and-test-size/noisy-parity/README.md"
   "audit/research/strict-neighbour-count-geometry/README.md"
   "audit/research/categorical-third-source-budget-sharpness/EXPOSITION.md"
   "audit/research/nested-categorical-sources/EXPOSITION.md"
@@ -449,8 +451,23 @@ done
     cmp "$study/independent/TEN-KEYS-16-OBSERVATIONS.json" "$result_dir/word.json"
     "${reader[@]}" "$study/sampling.py" > "$result_dir/sampling.json"
     cmp "$study/sampling.json" "$result_dir/sampling.json"
+    "${reader[@]}" "$study/noisy-parity/replay.py" | cmp "$study/noisy-parity/replay-expected.json" -
+    if [[ "$MODE" == "--cross-toolchain" ]]; then
+      "${reader[@]}" "$study/noisy-parity/figures/check.py" --cross-toolchain
+    else
+      "${reader[@]}" "$study/noisy-parity/figures/check.py"
+    fi
   done
 )
+
+if [[ "$MODE" == "--exact" ]]; then
+  (
+    parity_print="$(mktemp -d "$FORMAL_TMP_ROOT/pid-rs-parity-print.XXXXXX")"
+    trap 'rm -f -- "$parity_print/report.pdf"; rmdir -- "$parity_print"' EXIT
+    python3 -I -S -B audit/research/categorical-agreement-and-test-size/noisy-parity/build.py --output "$parity_print/report.pdf"
+    cmp "$parity_print/report.pdf" output/pdf/categorical-agreement-noisy-parity.pdf
+  )
+fi
 
 # Read the finite count and score records against the selected source files.
 (
@@ -465,6 +482,21 @@ done
     cmp "$expected" "$order_work/observed.json"
   }
 
+  compare_chart_record() {
+    local kind="$1" expected="$2" work="$3"
+    shift 3
+    if [[ "$MODE" == "--exact" ]]; then
+      compare_order_record "$expected" "$@"
+      return
+    fi
+    if [[ "$kind" == source ]]; then
+      set -- "$@" --collect-native-charts "$work"
+    fi
+    "${reader[@]}" "$@" > "$order_work/observed.json"
+    "${reader[@]}" "$ROOT/scripts/check-categorical-figure-replay.py" "$kind" \
+      "$expected" "$order_work/observed.json" "$work" figures/count-order-chains.pdf
+  }
+
   for mode in ordinary optimized; do
     reader=(python3)
     if [[ "$mode" == optimized ]]; then reader+=(-O); fi
@@ -476,12 +508,12 @@ done
     compare_order_record signed/SIGNED.json signed/check.py --self-test
     compare_order_record signed/universal/RESULT.json signed/universal/replay.py --self-test
     compare_order_record signed/two-target/RESULT.json signed/two-target/check.py --self-test
-    compare_order_record figures/SOURCE-CHECK.json figures/check_source.py
-    compare_order_record figures/independent-source-check/original-result.json \
+    compare_chart_record source figures/SOURCE-CHECK.json "$order_work/source-$mode" figures/check_source.py
+    compare_chart_record independent figures/independent-source-check/original-result.json "$order_work/chart-earlier-$mode" \
       figures/independent-source-check/check.py --contract ../categorical-counted-events/stock/contract \
       --selected finite/words/combined.json --generator figures/history/generate-before-source-check.py.source \
       --work "$order_work/chart-earlier-$mode"
-    compare_order_record figures/independent-source-check/corrected-result.json \
+    compare_chart_record independent figures/independent-source-check/corrected-result.json "$order_work/chart-current-$mode" \
       figures/independent-source-check/check.py --contract ../categorical-counted-events/stock/contract \
       --selected finite/words/combined.json --generator figures/generate.py \
       --work "$order_work/chart-current-$mode" --fixed
@@ -572,7 +604,7 @@ python3 -O -I -S -B scripts/check-research-report-publication.py --self-test
 # These publications have their own original build or data checks. Validate the
 # shipped PDF identities, metadata and printed bylines in both Python modes.
 for study in independent-label-shared-exclusions signed-motion-marginal-envelopes \
-  recorded-light-and-motion mathematical-foundations-reader; do
+  recorded-light-and-motion mathematical-foundations-reader categorical-agreement-noisy-parity; do
   python3 -I -S -B scripts/check-research-report-publication.py --study "$study"
   python3 -O -I -S -B scripts/check-research-report-publication.py --study "$study"
 done

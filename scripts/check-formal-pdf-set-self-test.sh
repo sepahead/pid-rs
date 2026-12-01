@@ -119,6 +119,7 @@ MARKDOWN_SOURCES=(
   audit/research/categorical-decoded-inversion/README.md
   audit/research/categorical-decoded-product-checks/README.md
   audit/research/categorical-agreement-and-test-size/README.md
+  audit/research/categorical-agreement-and-test-size/noisy-parity/README.md
   audit/research/independent-label-shared-exclusions/README.md
   audit/research/signed-motion-marginal-envelopes/README.md
   audit/research/recorded-light-and-motion/README.md
@@ -190,6 +191,7 @@ STANDALONE=(
   categorical-decoded-inversion
   categorical-decoded-product-checks
   categorical-agreement-and-test-size
+  categorical-agreement-noisy-parity
   independent-label-shared-exclusions
   signed-motion-marginal-envelopes
   recorded-light-and-motion

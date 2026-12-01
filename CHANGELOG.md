@@ -7,6 +7,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- Restore the two tables, figure and report that show how observed counts accept 42 false implications. [Counterexample and original calculations](audit/research/categorical-agreement-and-test-size/noisy-parity/README.md)
 - Recover three reports on independent labels and measured room sensors. Repeat 20 scientific checks. Restore the revised foundation reader and preserve its earlier print editions. [Recovered proofs, recorded sensor examples and original print editions](audit/evidence/categorical-proofs-and-print-editions-2026-12-01.md)
 - Recover the source, counterexamples and checks for ten finite categorical studies and nine original print editions. Six new Lean declarations connect all 108 products from accepted three-source count files to their count-weighted real means and signs. Both calculations of an atom use the same verified inverse. The source-only recursive inverse, the separate solver, universal rounding and compiled-code correspondence remain open. [Proof and native checks](audit/formal/sxpid3-decoded-real-means/README.md) · [Study index](audit/research/categorical-studies-index.md)
 

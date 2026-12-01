@@ -1,0 +1,37 @@
+{
+  "earlier_five_complete": "5364d1bd8ad79885a896bfe03440b7382e9e2858d44d296493408b63f51feaae",
+  "earlier_judge_accepted_deliberately_altered_41": true,
+  "earlier_original_control_refusals": 3,
+  "earlier_target_complete": "955602b0571329ff03cc74cd729c86b6a48976fb8574bb22a9b554be4ac2ff4b",
+  "input_refusals": [
+    "empty",
+    "extra member",
+    "leading zero",
+    "legal different weight",
+    "legal missing last key",
+    "legal nonbinary label",
+    "legal unit weights",
+    "misordered rows",
+    "repeated member",
+    "second final newline"
+  ],
+  "tally_each": {
+    "accepted_false": 42,
+    "accepted_true": 129,
+    "refused_false": 153,
+    "refused_true": 0
+  },
+  "three_target_refusals": 3,
+  "three_target_result_sha256": "27c670e666a75a996fd2567d7a1c2bcaf43b0575708dda96707897eb68150914",
+  "two_target_result_refusals": [
+    "erased signed factors",
+    "false source witness",
+    "invented conditional equality",
+    "omitted failed direction",
+    "reversed direction",
+    "same number, substituted failed direction",
+    "wrong aggregate 41",
+    "wrong singleton counts"
+  ],
+  "two_target_result_sha256": "5ddd50946db505c18050ac03b8eed06a5971f40dd3fa5657f5782386aa3174c4"
+}
