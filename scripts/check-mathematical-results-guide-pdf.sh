@@ -37,8 +37,8 @@ HOSTED_RAW_PROFILE_RECEIPT="$ROOT/audit/evidence/mathematical-results-guide-pand
 RETAINED_FONT_ALPHA_FIXTURE="$ROOT/audit/evidence/mathematical-results-guide-pandoc-3.1.3-texlive-2023-font-alpha.pdf"
 STRUCTURE_CHECK_SHA256=9b0def2bc263aa5e406d432e9893a27f7f0d5098aaebae51d70a329830c4d21c
 STRUCTURE_SELF_TEST_SHA256=caac0dcfaf504e474100536ab661f49554a7cd9c49e30d8cb5ea65063e9f4c08
-HOSTED_RAW_CHECK_SHA256=dfc8bceee72df9c7fc6d5d14abd75b92e901fdeda8dc55cc9d7134c5436a7719
-HOSTED_RAW_SELF_TEST_SHA256=c5b92622967933c61e9d35dcd92ce9ecf9a905d91ea952c04feafbb24a3f86c7
+HOSTED_RAW_CHECK_SHA256=da043e7bf8a9492ca03f249b905df9c3c290d835bce729c08072b0a3a71acad6
+HOSTED_RAW_SELF_TEST_SHA256=c683d61ebefc930ca0a442ca4ccfeb737116b631708c057561a19872365ec15e
 HOSTED_RAW_PROFILE_RECEIPT_SHA256=88d4f0d7c3179d5d078045f08d06070713c667a956b68649116d7d7b854f9db9
 FONT_ALPHA_CHECK_SHA256=5a07012129960b8db96d77f292fa21a5ff67cdc79103bef23c0826bf00e2e997
 FONT_ALPHA_SELF_TEST_SHA256=07f73bf9e2b027f5d50bcb3bd7c4ff5f8a7a4c1fb81f807af79387e3f962c5be
@@ -118,8 +118,8 @@ for command_name in awk bash cat cmp diff env find grep mktemp pdffonts pdfinfo 
 done
 python3 -I -B -c \
   'import pypdf, sys; sys.exit(getattr(pypdf, "__version__", None) != sys.argv[1])' \
-  "6.16.1" >/dev/null 2>&1 || {
-  echo "$CHECK_NAME: exact Python package pypdf==6.16.1 is required" >&2
+  "6.21.4" >/dev/null 2>&1 || {
+  echo "$CHECK_NAME: exact Python package pypdf==6.21.4 is required" >&2
   exit 2
 }
 for path in \

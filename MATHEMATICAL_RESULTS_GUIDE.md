@@ -1,9 +1,10 @@
 # Mathematical results guide
 
-This guide maps nine foundational result families and six companion packages in pid-rs.
-Each result card identifies the mathematical object and its assumptions. Each card also gives
-the central formula, evidence, cost, use, strongest nonclaim, and complete proof or publication
-artifact. Section 2 separates the two inventories. Section 7 explains the companion results.
+**Sepehr Mahmoudian (2026), *Mathematical results in pid-rs*.**
+This guide covers nine families of results and six related studies.
+Each account gives the mathematical object, assumptions, formula, evidence, cost, intended use and limits.
+Section 2 lists the two groups and Section 7 explains the related studies.
+When citing this report, include the exact repository commit or release and the [software citation](CITATION.cff).
 
 > **Non-authoritative guide.** Scope-specific files govern each type of statement:
 >
@@ -17,17 +18,16 @@ artifact. Section 2 separates the two inventories. Section 7 explains the compan
 > If this guide conflicts with a scope-specific governing source, the governing source takes
 > precedence.
 
-The repository assigns authority by scope. The narrow SxPID3 factorization/bounded audit is an
-integrated stable validation entry. The separate full SxPID3 certificate specification remains
+The repository assigns authority by scope. The source-marginal factorization and bounded audit for three-source categorical shared exclusions (SxPID3) form a stable validation entry. The separate full SxPID3 certificate specification remains
 proposed and unsupported. Neither status changes the other.
 
 ## 1. Reading conventions and semantic firewall
 
-In this guide, “New in pid-rs” means repository implementation, rederivation, theorem composition,
-counterexample, diagnostic, or assurance work. The phrase is **not** a scientific-priority claim.
-All information quantities below use natural logarithms and are in **nats**. The MGW paper uses
-bits. Multiplication by the positive factor $\log 2$ converts its values to nats without changing
-signs or equalities.
+“New in pid-rs” describes repository implementation, rederivation, theorem composition, counterexamples or assurance work and makes no claim of scientific priority.
+A finite probability distribution assigns probabilities to a finite set of joint outcomes.
+In a count table, divide each outcome’s count by the total number of observations.
+This guide measures information in **nats** using natural logarithms.
+Convert bits in the paper by Makkeh, Gutknecht and Wibral (MGW) to nats by multiplying by $\ln 2$, preserving signs and equalities.
 
 ### Evidence labels
 
@@ -52,7 +52,7 @@ route counts do not imply independence.
 
 | Lane | Object in this repository | Do not conflate it with |
 |---|---|---|
-| **Categorical MGW shared exclusions** | Finite-law event-logical PID of [Makkeh, Gutknecht, and Wibral (2021)](https://doi.org/10.1103/PhysRevE.103.032149), implemented for two to four sources | Ehrlich continuous Sx, Williams–Beer $I_{\min}$, or BROJA |
+| **Categorical MGW shared exclusions** | PID from agreement events on a finite outcome set, defined by [Makkeh, Gutknecht, and Wibral (2021)](https://doi.org/10.1103/PhysRevE.103.032149), implemented for two to four sources | Ehrlich continuous Sx, Williams–Beer $I_{\min}$, or BROJA |
 | **Continuous Ehrlich shared exclusions** | Distinct continuous functional/kNN estimator of [Ehrlich et al. (2024)](https://doi.org/10.1103/PhysRevE.110.014115). Experimental here | A categorical theorem or transparent quantization of the categorical theorem |
 | **Williams–Beer $I_{\min}$** | Different categorical redundancy of [Williams and Beer (2010)](https://arxiv.org/abs/1004.2515) | Categorical Sx merely because both use an antichain carrier |
 | **BROJA** | Bivariate finite-alphabet optimization-based PID proposal of [Bertschinger et al. (2014)](https://doi.org/10.3390/e16042161). Comparison boundary only here | Any accepted mapping from Sx or $I_{\min}$. The repository asserts no mapping |
@@ -66,9 +66,9 @@ for either of these ideas:
 
 ### Lattice positions versus audit coordinates
 
-Categorical Sx has 4, 18, and 166 lattice positions for two, three, and four sources. Audit
-registries expand each lattice by two stages (cumulative/atom) and three components
-(informative/misinformative/net):
+Categorical shared exclusions has 4, 18 and 166 rules for two, three and four sources, each with a cumulative value and an atom.
+At an observed outcome, the informative component is the surprise of a source match, the negative natural logarithm of its probability.
+Subtract the misinformative component, the surprise of that match given the observed target, from the informative component to obtain the signed, or net, value.
 
 $$
 24=4\times2\times3,
@@ -76,8 +76,7 @@ $$
 108=18\times2\times3.
 $$
 
-Thus, SxPID3 has 18 net atoms. The count 108 is an audit-registry coordinate count. The count 166
-belongs to SxPID4.
+Thus, SxPID3 has 18 net atoms. Three sources give 108 audit coordinates, while four sources have 166 rules.
 
 ![The 108 audit expressions expand, rather than replace, the 18-position SxPID3 lattice.](audit/formal/latex/figures/sxpid3-source-marginal-and-bounded-audit/audit-coordinate-crosswalk.svg)
 
@@ -488,11 +487,10 @@ $$
 d_{\mathrm{TV}}(P_S,Q_S)\le d_{\mathrm{TV}}(P_{S,T},Q_{S,T}).
 $$
 
-Therefore, a continuity bound for the informative block may use the complete-source-marginal
-radius instead of the joint-law radius. This is a semantic sharpening because the smaller object
-is sufficient. The inequality need not be strict for a particular pair of laws. It does not
-sharpen the misinformative or signed-net blocks, and it is deterministic rather than a permutation
-calibration. **[P,R,X]**
+The continuity bound for the informative values at all nodes can use the distance between the two joint source distributions.
+This distance can equal the distance between the full source–target distributions.
+The argument gives no smaller bound for the misinformative or signed values.
+A permutation test needs its own calibration. **[P,R,X]**
 
 **Bounded audit.** The exact domain has:
 
@@ -540,8 +538,8 @@ and concrete formal correspondence remain open. These additional obligations als
 - Population validity.
 - External review.
 
-The result adds no estimator. Cached source-event masses let target-only reallocations reuse the
-informative block. A surrogate test still needs exchangeability. The exact audit is expensive.
+The result adds no estimator. If target labels change while the joint source probabilities stay fixed,
+the source-event probabilities and informative values at every node stay fixed. A surrogate test still needs exchangeability. The exact audit is expensive.
 Big-integer size depends on the input.
 
 **Read next.** [`SXPID3_SOURCE_MARGINAL_AND_BOUNDED_AUDIT.md`](SXPID3_SOURCE_MARGINAL_AND_BOUNDED_AUDIT.md)
@@ -698,7 +696,7 @@ record](audit/evidence/ksg-rev4-m1a-composite-v12-boundary-2026-08-23.md). The e
 | Supplied finite PMF/counts | Direct categorical functional. Exact assurance within its scope | Correct method/event encoding |
 | I.i.d. categorical sample | Empirical plug-in plus finite-alphabet result | Fixed law, support/sample-size and UQ arguments |
 | Explicit dependence coloring | Dependency-color bound | Predeclared valid within-color mutual independence |
-| Nearby finite laws with support changes | Averaged-Sx modulus | Same alphabet/event/lattice and a justified law-distance radius |
+| Nearby distributions on a finite alphabet with different occupied outcomes | Averaged-Sx modulus | Same alphabet/event/lattice and a justified law-distance radius |
 | Continuous sample | Report-first KSG or experimental Ehrlich surface | Support, geometry, bias/calibration, dependence, and UQ |
 | Near-zero empirical SxPID2 value | Bounded exact-product escalation | Two-source supplied-count scope and conditional statuses |
 
@@ -1221,8 +1219,8 @@ and [theorem map](audit/formal/lean-prefix-mgw-bias/THEOREM_MAP.md).
 
 ### 7.3 Prefix derivatives and the score of every row
 
-Let $p_t$ be normalized finite laws on fixed alphabets with common positive support on an open
-neighborhood of $t_0$. Each cell has tangent $d_z$ at $t_0$. Write $p=p_{t_0}$ and $p_z=p(z)$. Require
+Let $p_t$ be probability distributions on fixed finite alphabets with the same positive-probability outcomes throughout an open neighborhood of $t_0$.
+Each cell has tangent $d_z$ at $t_0$. Write $p=p_{t_0}$ and $p_z=p(z)$. Require
 $|d_z|\le Lp_z$ for $L\ge0$. Set $s(z)=d_z/p_z$ on positive support and zero elsewhere.
 The derivative statistic includes the score of the random anchor:
 
@@ -1309,7 +1307,7 @@ $$
 The entropy symbols denote the explicit finite positive-support sums in nats. This package does
 not identify them with a separate entropy library. Fixing only source marginals is insufficient.
 
-**Use and boundary.** The identity provides a finite-law diagnostic and a reference for a
+**Use and boundary.** The identity provides a diagnostic for finite probability distributions and a reference for a
 separately mapped implementation. Evaluating it uses the declared source joint law. It does not
 infer target copying from observed samples or turn synergy into added information or task value.
 The source-copy condition must hold at every supported joint key, not only at one anchor.

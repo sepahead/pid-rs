@@ -36,14 +36,14 @@ OPERATIONAL_CHECKER = CHECKER
 STRUCTURE_CHECK = ROOT / "scripts/check-mathematical-results-guide-pdf-structure-v4.py"
 ID_VARIANCE_CHECK = ROOT / "scripts/check-mathematical-results-guide-pdf-id-variance.py"
 
-EXPECTED_CHECKER_SHA256 = '7791914449814bf203635ff8734055df19301c72ffcf283a14ce4adc991d80bd'
+EXPECTED_CHECKER_SHA256 = '93bc81434016064086295a920c8e3eb30edf0f0f5dc95de1da822d8cd9c2b64c'
 EXPECTED_HOSTED_FIXTURE_BYTES = 818_418
 EXPECTED_HOSTED_FIXTURE_SHA256 = '1b1ec340538111b479bbff4bc6f9c686e92ff14a8624a39b4e9e02b0d46a06ce'
 EXPECTED_STRUCTURE_CHECK_SHA256 = '0d350c9d76733e287e3efa6e104a9c96446e5304707c73fd0b9ed67f61a87b47'
 EXPECTED_ID_VARIANCE_CHECK_SHA256 = (
     "d8e87ecaf1d77ea4f4307fb8a397664c86dc059cf74840ca1583d69e16b5a6b7"
 )
-EXPECTED_PYPDF_VERSION = "6.16.1"
+EXPECTED_PYPDF_VERSION = "6.21.4"
 # Independent canonical navigation observations; the target payload was extracted
 # with a separate pypdf census, and the navigation/structure digests are the
 # measured v4 contract bindings. These are not candidate-derived pins.

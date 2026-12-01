@@ -8,10 +8,10 @@ HGENERIC_URI_CONTENTS_COMPAT="$ROOT/audit/formal/latex/mathematical-results-guid
 L3PDFFILE_FILESPEC_COMPAT="$ROOT/audit/formal/latex/mathematical-results-guide/l3pdffile-filespec-f-compat.tex"
 PANDOC_TEX_NORMALIZER="$ROOT/scripts/normalize-mathematical-results-guide-pandoc-tex-v4.py"
 DIAGNOSTIC_CHECK="$ROOT/scripts/check-mathematical-results-guide-diagnostics.py"
-CANONICAL_DIAGNOSTICS="$ROOT/audit/formal/latex/mathematical-results-guide/canonical-diagnostics-v4.json"
-LINUX_DIAGNOSTICS="$ROOT/audit/formal/latex/mathematical-results-guide/linux-diagnostics-v4.json"
-RAW_TEX_FIXTURE="$ROOT/audit/evidence/mathematical-results-guide-pandoc-3.10.2-v4-normalizer-input-authorship-2026-09-23.tex"
-RAW_TEX_FIXTURE_SHA256=1927bb26900eb31f448a41579f11d0779de5acf6d75f059379faf0fedbb3a320
+CANONICAL_DIAGNOSTICS="$ROOT/audit/formal/latex/mathematical-results-guide/canonical-diagnostics-terminology-v6.json"
+LINUX_DIAGNOSTICS="$ROOT/audit/formal/latex/mathematical-results-guide/linux-diagnostics-terminology-v6.json"
+RAW_TEX_FIXTURE="$ROOT/audit/evidence/mathematical-results-guide-pandoc-3.10.2-v6-normalizer-input-2026-11-26.tex"
+RAW_TEX_FIXTURE_SHA256=1cc03e8c27523da391099d0e856cb95d6da42c3788c7f43798af980fce5f40a4
 PANDOC_TEMPLATE_LICENSE="$ROOT/audit/formal/latex/mathematical-results-guide/pandoc-templates-bsd-3-clause-3.1.3-and-3.10.2.txt"
 FIGURE_ASSET_MANIFEST="$ROOT/audit/formal/latex/mathematical-results-guide/canonical-figure-pdfs.json"
 FIGURE_ASSET_CHECK="$ROOT/scripts/check-mathematical-results-guide-figure-assets.py"
@@ -112,8 +112,8 @@ cp "$L3PDFFILE_FILESPEC_COMPAT" \
 cp "$PANDOC_TEX_NORMALIZER" \
   "$FIXTURE_REPO/scripts/normalize-mathematical-results-guide-pandoc-tex-v4.py"
 cp "$DIAGNOSTIC_CHECK" "$FIXTURE_REPO/scripts/check-mathematical-results-guide-diagnostics.py"
-cp "$CANONICAL_DIAGNOSTICS" "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/canonical-diagnostics-v4.json"
-cp "$LINUX_DIAGNOSTICS" "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/linux-diagnostics-v4.json"
+cp "$CANONICAL_DIAGNOSTICS" "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/canonical-diagnostics-terminology-v6.json"
+cp "$LINUX_DIAGNOSTICS" "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/linux-diagnostics-terminology-v6.json"
 cp "$PANDOC_TEMPLATE_LICENSE" \
   "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/pandoc-templates-bsd-3-clause-3.1.3-and-3.10.2.txt"
 cp "$FIGURE_ASSET_MANIFEST" \
@@ -185,8 +185,8 @@ required_sources=(
   "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/l3pdffile-filespec-f-compat.tex"
   "$FIXTURE_REPO/scripts/normalize-mathematical-results-guide-pandoc-tex-v4.py"
   "$FIXTURE_REPO/scripts/check-mathematical-results-guide-diagnostics.py"
-  "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/canonical-diagnostics-v4.json"
-  "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/linux-diagnostics-v4.json"
+  "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/canonical-diagnostics-terminology-v6.json"
+  "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/linux-diagnostics-terminology-v6.json"
   "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/pandoc-templates-bsd-3-clause-3.1.3-and-3.10.2.txt"
   "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/canonical-figure-pdfs.json"
   "$FIXTURE_REPO/scripts/check-mathematical-results-guide-figure-assets.py"
@@ -737,8 +737,8 @@ write_preflight_pandoc
 
 for diagnostic_source in \
     "$FIXTURE_REPO/scripts/check-mathematical-results-guide-diagnostics.py" \
-    "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/canonical-diagnostics-v4.json" \
-    "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/linux-diagnostics-v4.json"; do
+    "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/canonical-diagnostics-terminology-v6.json" \
+    "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/linux-diagnostics-terminology-v6.json"; do
   cp "$diagnostic_source" "$TEST_ROOT/diagnostic-source-before"
   printf '\n' >>"$diagnostic_source"
   expect_mutated_source_failure "diagnostic policy digest drift" "diagnostic policy digest changed"
@@ -787,7 +787,7 @@ PAIR_RAW_TEX="$TEST_ROOT/pair-canonical-pandoc.raw.tex"
 cp "$CANONICAL_GUIDE" "$PAIR_CONTROL"
 cp "$CANONICAL_GUIDE" "$PAIR_SHARED"
 printf '%s\n' 'fixture font bytes' >"$PAIR_FONT"
-# The full observed v4 TeX is required: diagnostics bind its normalized bytes.
+# The diagnostic profile binds the complete normalized TeX for this edition.
 if ! printf '%s  %s\n' "$RAW_TEX_FIXTURE_SHA256" "$RAW_TEX_FIXTURE" | shasum -a 256 --check --status; then
   echo "Mathematical results guide builder self-test failed: raw TeX fixture digest changed" >&2
   exit 1
@@ -802,7 +802,7 @@ from pathlib import Path
 import sys
 manifest, output = map(Path, sys.argv[1:])
 raw = manifest.read_bytes()
-if hashlib.sha256(raw).hexdigest() != "a9589302cad3c5dc69b25aceccd0dee5aaec36cbc9744396d41274aaf6b2eba9":
+if hashlib.sha256(raw).hexdigest() != "1e4064cbc6bfb315c2f826b313b193e867dd28deb7594cf82be55622e9a399e8":
     raise SystemExit("canonical diagnostic fixture digest changed")
 messages = [item["message"] for item in json.loads(raw)["diagnostics"]]
 if len(messages) != 48:

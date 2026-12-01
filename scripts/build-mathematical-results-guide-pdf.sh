@@ -15,10 +15,10 @@ PANDOC_TEX_NORMALIZER="$ROOT/scripts/normalize-mathematical-results-guide-pandoc
 PANDOC_TEX_NORMALIZER_SHA256=73f61bc865cafecb45faecbe8a87b9332923a4bed984ae22f65e1fa2affe7ac6
 DIAGNOSTIC_CHECK="$ROOT/scripts/check-mathematical-results-guide-diagnostics.py"
 DIAGNOSTIC_CHECK_SHA256=b383e58845ac8655fbc3a6d11cffc133deee7815f134b4f26120dd7c8ac6dea6
-CANONICAL_DIAGNOSTICS="$ROOT/audit/formal/latex/mathematical-results-guide/canonical-diagnostics-v4.json"
-CANONICAL_DIAGNOSTICS_SHA256=a9589302cad3c5dc69b25aceccd0dee5aaec36cbc9744396d41274aaf6b2eba9
-LINUX_DIAGNOSTICS="$ROOT/audit/formal/latex/mathematical-results-guide/linux-diagnostics-v4.json"
-LINUX_DIAGNOSTICS_SHA256=04a9c13c5ce37f017f6eb0862727c03f0de79de47a35512cff939f9a7d279df5
+CANONICAL_DIAGNOSTICS="$ROOT/audit/formal/latex/mathematical-results-guide/canonical-diagnostics-terminology-v6.json"
+CANONICAL_DIAGNOSTICS_SHA256=1e4064cbc6bfb315c2f826b313b193e867dd28deb7594cf82be55622e9a399e8
+LINUX_DIAGNOSTICS="$ROOT/audit/formal/latex/mathematical-results-guide/linux-diagnostics-terminology-v6.json"
+LINUX_DIAGNOSTICS_SHA256=b85c4e94e1fbe99dbfc53596b3a3b06d1da774c778dc830d6ecb01fdf136ab0b
 PANDOC_TEMPLATE_LICENSE="$ROOT/audit/formal/latex/mathematical-results-guide/pandoc-templates-bsd-3-clause-3.1.3-and-3.10.2.txt"
 PANDOC_TEMPLATE_LICENSE_SHA256=cf5b70694cf50403b51f3315f98d010de6435022ff984911819219034a088180
 CANONICAL_PANDOC_VERSION="pandoc 3.10.2"
@@ -45,7 +45,7 @@ FONT_ROSTER_CHECK_SHA256=39e53d5c731a8c232f41691eb5378fb02df94b9a62819bcc6bcc3c8
 GUIDE_FIGURE_DIRECTORY="$ROOT/audit/formal/latex/figures/mathematical-results-guide"
 CROSSWALK_DIRECTORY="$ROOT/audit/formal/latex/figures/sxpid3-source-marginal-and-bounded-audit"
 DEFAULT_OUTPUT="$ROOT/output/pdf/mathematical-results-guide.pdf"
-SOURCE_DATE_EPOCH_VALUE=1789776000
+SOURCE_DATE_EPOCH_VALUE=1795651200
 JOB_NAME="mathematical-results-guide"
 MODE="--exact"
 
@@ -396,8 +396,8 @@ build_once() {
   local staged_checker="$staged_root/scripts/check-mathematical-results-guide-figure-assets.py"
   local staged_normalizer="$staged_root/scripts/normalize-mathematical-results-guide-pandoc-tex-v4.py"
   local staged_diagnostic_check="$staged_root/scripts/check-mathematical-results-guide-diagnostics.py"
-  local staged_canonical_diagnostics="$staged_contract_directory/canonical-diagnostics-v4.json"
-  local staged_linux_diagnostics="$staged_contract_directory/linux-diagnostics-v4.json"
+  local staged_canonical_diagnostics="$staged_contract_directory/canonical-diagnostics-terminology-v6.json"
+  local staged_linux_diagnostics="$staged_contract_directory/linux-diagnostics-terminology-v6.json"
   local staged_pandoc_template_license="$staged_contract_directory/pandoc-templates-bsd-3-clause-3.1.3-and-3.10.2.txt"
   local staged_regeneration="$staged_contract_directory/open-font-figure-regeneration-v1.json"
   local staged_regenerator="$staged_root/scripts/regenerate-mathematical-results-guide-open-font-figures.py"
@@ -527,7 +527,7 @@ build_once() {
         --include-in-header=mathematical-results-guide-header.tex \
         --metadata=title:'Mathematical results in pid-rs' \
         --metadata=author:'Sepehr Mahmoudian' \
-        --metadata=date:'19 September 2026' \
+        --metadata=date:'Revised 26 November 2026' \
         --variable=colorlinks=true --variable=linkcolor:PidTeal \
         --variable=toccolor:PidTeal \
         --variable=urlcolor:PidBronze --variable=citecolor:PidTeal \
@@ -636,6 +636,8 @@ build_once() {
     | awk 'BEGIN { print "\\DocumentMetadata{testphase=phase-II,lang=en-US}" } { print }' \
     >"$normalized_tex"
 
+  # Run the Lua collector more often to bound the memory used by tagged pages.
+  # The fixed input name is relative to the staged directory used for each pass.
   local pass extension
   for pass in 1 2 3 4; do
     if ! (
@@ -649,7 +651,7 @@ build_once() {
         FORCE_SOURCE_DATE=1 \
         lualatex --interaction=nonstopmode --halt-on-error --file-line-error \
           --jobname="$JOB_NAME" --output-directory="$build_directory" \
-          "$normalized_tex" >"$build_directory/pass-$pass.stdout" 2>&1
+          '\directlua{collectgarbage("setpause",100);collectgarbage("setstepmul",400)}\input{mathematical-results-guide.tex}' >"$build_directory/pass-$pass.stdout" 2>&1
     ); then
       cat "$build_directory/pass-$pass.stdout" >&2
       echo "Mathematical results guide PDF build failed: LuaLaTeX pass $pass failed" >&2
@@ -689,12 +691,12 @@ build_once() {
     'This is LuaHBTeX, Version 1.18.0 (TeX Live 2024)  '*)
       diagnostic_manifest="$staged_canonical_diagnostics"
       diagnostic_sha256="$CANONICAL_DIAGNOSTICS_SHA256"
-      diagnostic_profile=canonical-pandoc-3.10.2-texlive-2024-guide-v4
+      diagnostic_profile=canonical-pandoc-3.10.2-texlive-2024-guide-terminology-v6
       ;;
     'This is LuaHBTeX, Version 1.17.0 (TeX Live 2023/Debian)  '*)
       diagnostic_manifest="$staged_linux_diagnostics"
       diagnostic_sha256="$LINUX_DIAGNOSTICS_SHA256"
-      diagnostic_profile=linux-pandoc-3.10.2-texlive-2023-debian-guide-v4
+      diagnostic_profile=linux-pandoc-3.10.2-texlive-2023-debian-guide-terminology-v6
       ;;
     *)
       echo "Mathematical results guide PDF build failed: unreviewed diagnostic producer" >&2
