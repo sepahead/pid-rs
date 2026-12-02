@@ -2,6 +2,10 @@
 
 The current results guide explains the eight existing finite-order statements used in the categorical prefix calculation. It gives the positive positions, the exact total truncation error and a four-position example. Read the [worked calculation](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#which-positions-get-positive-weight-after-taking-a-logarithm) with the [local acceptance record](audit/evidence/prefix-mgw-mean-formal-verification-2026-09-08/dependencies/generic-acceptance.json). The five three-source certificate programmes retain their recorded open status.
 
+The revised November foundation guide has two byte-identical local prints. Its strict native Linux reproduction check remains open. The September guide has its own Ubuntu check. [Sources and evidence for each edition](audit/evidence/categorical-proofs-and-print-editions-2026-12-01.md#two-editions-of-the-foundation-guide)
+
+The first review run of the 41-page guide finished its PDF comparisons. GitHub cancelled the job during cleanup at the 90-minute limit. [Original run and job log](https://github.com/sepahead/pid-rs/actions/runs/46835267630/job/143302038822)
+
 ## Three-source categorical counts and real information
 
 The count-table supplement records 129 valid directions, 42 false acceptances and 153 correct rejections on each of two tables. Its figure, exact inputs and earlier rejected controls are available together. [Count comparisons](audit/research/categorical-agreement-and-test-size/noisy-parity/README.md)
@@ -734,7 +738,7 @@ Use the current [AGENTS.md](AGENTS.md) in full. In particular:
 | Order | Read | Purpose |
 |---|---|---|
 | 1 | [README.md](README.md), [AGENTS.md](AGENTS.md) | Scientific overview, operating rules, feature/API boundaries, and required gates |
-| 2 | [November guide](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md), [foundation guide](MATHEMATICAL_RESULTS_GUIDE.md) | Current finite findings and the earlier nine result families, with assumptions and detailed proofs |
+| 2 | [November guide](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md), [November foundation guide](MATHEMATICAL_FOUNDATIONS_2026_11.md), [September edition](MATHEMATICAL_RESULTS_GUIDE.md) | Current finite findings and the earlier nine result families, with assumptions and detailed proofs |
 | 3 | [method-catalog.json](method-catalog.json), [METHODS.md](METHODS.md), [assurance registry](audit/evidence/assurance-registry.json) | Method identity/provenance/availability and separately scoped assurance |
 | 4 | Current claim decision and evidence indexes in the lane table below | Exact acceptance status, open obligations, and immutable historical boundaries |
 | 5 | [MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md](MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md) | Mathematical workflow, attempt protocol, formal verification, counterexamples, durability, and continuity |
@@ -792,6 +796,8 @@ completion denominator. Report completed obligations and exact remaining gates; 
 that estimate as measured progress.
 
 ## First milestone: close the interrupted documentation and verifier repair
+
+**Historical record, September 2026.** The following instructions record the interruption as it stood. On 5 September the project replaced the 30-page visual record. The replacement covers all 31 pages, including 19 checked at high resolution. [Completed review and earlier failure](audit/evidence/documentation-verifier-milestone-2026-09-05.md)
 
 Keep this milestone together where its files form a consistency set. Do not restart the science
 from an older worktree. The inherited working changes contain:

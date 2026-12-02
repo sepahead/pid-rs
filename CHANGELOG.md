@@ -7,6 +7,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- Correct the verification record for the November foundation guide. Two local builds reproduced the PDF. Its strict native Linux build remains open. The Ubuntu v5 check applies to the September edition. [Edition evidence](audit/evidence/categorical-proofs-and-print-editions-2026-12-01.md#two-editions-of-the-foundation-guide)
 - Explain the eight previously checked finite-order statements behind the categorical prefix result. The example computes a positive output at a position with zero input weight and gives the exact error from retaining two degrees. [Results guide](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#which-positions-get-positive-weight-after-taking-a-logarithm)
 
 - Correct the file reference used to check the publication blueprint. The current [three-source claim index](claims/SX-CERTIFIED-AVERAGED-PID3-001/evidence-adjudication-index.md) includes the six proofs about empirical means. All five certificate programs remain open.

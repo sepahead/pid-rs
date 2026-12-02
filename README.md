@@ -181,10 +181,7 @@ companion packages to their exact objects, assumptions, formulas, evidence, cost
 and governing sources. The guide
 keeps categorical MGW shared exclusions, continuous Ehrlich shared exclusions, Williams–Beer
 $I_{\min}$, BROJA, and KSG in separate semantic lanes. It is a navigation layer, not a replacement
-for the method catalog, claim packets, or detailed proofs. The current 28-page guide uses the v4
-structure profile. Its exact-mode check requires a rebuild to match the committed PDF byte for byte.
-The selected Ubuntu 24.04/x86 cross-toolchain route checks a fresh build against the reviewed
-v4 raw profile. Strict structure and navigation checks still apply.
+for the method catalog, claim packets, or detailed proofs. Two local builds of the November source reproduced its 28-page PDF byte for byte. The current check reads the committed PDF, its metadata and the byline on page one. A strict check of a fresh November build on Ubuntu remains open. The September edition has its own v5 checks for PDF structure and navigation. [Edition evidence](audit/evidence/categorical-proofs-and-print-editions-2026-12-01.md#two-editions-of-the-foundation-guide) · [September PDF check](scripts/check-mathematical-results-guide-pdf.sh)
 
 The separate [categorical MGW mean bridge](audit/formal/lean-prefix-mgw-mean/PUBLICATION.md) and
 [nine-page PDF](output/pdf/prefix-mgw-mean.pdf) give exact mean identities for a finite categorical distribution and
