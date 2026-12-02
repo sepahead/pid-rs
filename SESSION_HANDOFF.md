@@ -1,4 +1,6 @@
-# Session handoff — updated 1 December 2026
+# Session handoff — updated 2 December 2026
+
+The current results guide explains the eight existing finite-order statements used in the categorical prefix calculation. It gives the positive positions, the exact total truncation error and a four-position example. Read the [worked calculation](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#which-positions-get-positive-weight-after-taking-a-logarithm) with the [local acceptance record](audit/evidence/prefix-mgw-mean-formal-verification-2026-09-08/dependencies/generic-acceptance.json). The five three-source certificate programmes retain their recorded open status.
 
 ## Three-source categorical counts and real information
 

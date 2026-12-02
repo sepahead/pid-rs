@@ -1,8 +1,8 @@
 # Mathematical results guide for November 2026
 
-**Sepehr Mahmoudian · 1 December 2026**
+**Sepehr Mahmoudian · 2 December 2026**
 
-Which claims about information measures can the project check? Pages 2–5 compare neuron stimuli, robot failure labels, matched count tables and a target copied from measured force. Later sections cover counts, logarithms, nested sources and strict neighbour counts. The angular example gives two sharp thresholds and the fewest moments for the full range. LP2 and LP3 assign different class labels to the same 47 recorded cases. The [foundation guide](MATHEMATICAL_RESULTS_GUIDE.md) and its [28-page PDF](output/pdf/mathematical-results-guide.pdf) cover nine result families.
+Which claims about information measures can the project check? Pages 2–5 compare neuron stimuli, robot failure labels, matched count tables and a target copied from measured force. Later sections cover counts, logarithms, nested sources and strict neighbour counts. The angular example gives two sharp thresholds and the fewest moments for the full range. LP2 and LP3 assign different class labels to the same 47 recorded cases. The [revised foundation guide](MATHEMATICAL_FOUNDATIONS_2026_11.md) and its [28-page PDF](output/pdf/mathematical-foundations-reader.pdf) define the types of rows used in these calculations.
 
 ## Reading the results
 
@@ -573,3 +573,24 @@ Use all eight binary source triples four times each. Set the target to the parit
 ![The source triples 011 and 100 each satisfy only one of the two rules, although the first rule has smaller counts in both target classes.](audit/research/categorical-agreement-and-test-size/noisy-parity/figures/counts-and-implications.svg)
 
 Let $F$ require a match on source 1. Let $G$ require a match on source 2 or a joint match on sources 1 and 3. Their counts for targets 0 and 1 are $(8,8)$ and $(9,11)$. Triple 011 satisfies only $F$. Across the 18 rules, the count test accepts all 129 valid implications and **42 of the 195 false implications**. Doubling each observation and splitting the copies of target 1 between labels 1 and 2 sends every count pair $(a,b)$ to $(2a,b,b)$. The same 42 errors occur with three target labels. For these test inputs, use the actual accepted source sets to check an order implementation. [Original counts and comparisons](audit/research/categorical-agreement-and-test-size/noisy-parity/README.md) · [Four-page report](output/pdf/categorical-agreement-noisy-parity.pdf)
+
+---
+
+## Which positions get positive weight after taking a logarithm?
+
+A finite ordered set has a *join* if each pair of positions has a least common upper position. For positions $x,y$ write this join as $x\vee y$. Give each position $x$ a nonnegative real weight $w(x)$. Their total $\rho$ must be strictly less than one. The lower cumulative sum $Cw(a)$ adds the weights at and below $a$. We seek weights $g$ whose lower sums are $Cg(a)=-\ln(1-Cw(a))$. The logarithm is natural. This is a question about exact weights. No observations or sampling assumptions are required.
+
+For integer $j\geq1$, let $P_j(a)$ be the sum of products $w(x_1)\cdots w(x_j)$ over ordered lists with join $a$. Then $P_1=w$. A join lies below or at $a$ precisely when every member does. Thus $CP_j(a)=(Cw(a))^j$ and $\sum_aP_j(a)=\rho^j$. The classical logarithm series now gives $g(a)=\sum_{j\geq1}P_j(a)/j$. Its lower sums determine $g$ uniquely by subtraction from the lowest positions upwards. All terms are nonnegative. Hence $g(a)>0$ exactly when some **nonempty** set of positive input positions has join $a$. [Logarithm series](https://dlmf.nist.gov/4.6.E1) · [Eight formal statements](audit/formal/lean-prefix-mgw-mean/sources/MgwBridgeDepsV1/JoinLog/Contract.lean) · [Proofs](audit/formal/lean-prefix-mgw-mean/sources/MgwBridgeDepsV1/JoinLog/Proofs.lean)
+
+Keep the first $K$ degrees, where $K\geq0$ is an integer, and write $g_K(a)$ for their sum. Each omitted term is nonnegative. Summing by degree gives the exact total error. Replacing each omitted divisor by $K+1$ bounds it by a geometric series:
+
+$$
+\sum_a |g(a)-g_K(a)|=-\ln(1-\rho)-\sum_{j=1}^{K}\frac{\rho^j}{j}
+\ \leq\ \frac{\rho^{K+1}}{(K+1)(1-\rho)}.
+$$
+
+Put weight $1/4$ at each of two incomparable positions and zero at their common bottom and top. Their join is the top. Each middle position gets $\ln(4/3)$ and the bottom gets zero. The top gets $\ln 2-2\ln(4/3)=\ln(9/8)>0$. At degree two the two possible orders of the middle positions each supply $1/16$ to $P_2$ at the top. The sum over all positions through degree two is $5/8$. The total error is $\ln 2-5/8\leq1/12$. At total mass one a single positive position gives the divergent harmonic series.
+
+The project formalised these eight statements. Four local checks succeeded. One full attempt failed. For categorical shared exclusions, possible source tuples supply weights at positions determined by the source indices that differ from a supported reference. Tuples that match every source are omitted. Use unconditional probabilities for the informative part and probabilities given the reference target for the misinformative part. Both omitted masses are positive. Subtracting the parts can give a negative signed value. [Original verification](audit/evidence/prefix-mgw-mean-formal-verification-2026-09-08/dependencies/generic-acceptance.json) · [Categorical correspondence](audit/formal/lean-prefix-mgw-mean/SOURCE_CORRESPONDENCE.md) · [Defining categorical paper](https://doi.org/10.1103/PhysRevE.103.032149)
+
+**Rust implementation and computational cost.** The eight statements have no general Rust API. With $m$ positions and a stored $m$-by-$m$ table of joins, direct summation to degree $K$ uses $O(Km^2)$ arithmetic operations and $O(m)$ further storage. This counts exact-real operations. No timing or floating-point error bound is reported.

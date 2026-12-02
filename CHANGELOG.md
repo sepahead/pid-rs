@@ -7,6 +7,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- Explain the eight previously checked finite-order statements behind the categorical prefix result. The example computes a positive output at a position with zero input weight and gives the exact error from retaining two degrees. [Results guide](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#which-positions-get-positive-weight-after-taking-a-logarithm)
+
 - Correct the file reference used to check the publication blueprint. The current [three-source claim index](claims/SX-CERTIFIED-AVERAGED-PID3-001/evidence-adjudication-index.md) includes the six proofs about empirical means. All five certificate programs remain open.
 - Restore the two tables, figure and report that show how observed counts accept 42 false implications. [Counterexample and original calculations](audit/research/categorical-agreement-and-test-size/noisy-parity/README.md)
 - Recover three reports on independent labels and measured room sensors. Repeat 20 scientific checks. Restore the revised foundation reader and preserve its earlier print editions. [Recovered proofs, recorded sensor examples and original print editions](audit/evidence/categorical-proofs-and-print-editions-2026-12-01.md)

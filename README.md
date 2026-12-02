@@ -187,11 +187,11 @@ The selected Ubuntu 24.04/x86 cross-toolchain route checks a fresh build against
 v4 raw profile. Strict structure and navigation checks still apply.
 
 The separate [categorical MGW mean bridge](audit/formal/lean-prefix-mgw-mean/PUBLICATION.md) and
-[nine-page PDF](output/pdf/prefix-mgw-mean.pdf) give actual finite-law mean identities and
+[nine-page PDF](output/pdf/prefix-mgw-mean.pdf) give exact mean identities for a finite categorical distribution and
 convergence for a specified prefix statistic. A worked independent-binary example shows why a
 positive short-prefix mean need not indicate dependence. Its three locally accepted exports use a
 separate replay package; they add no Rust/Python estimator or confidence guarantee and do not
-change the frozen aggregate Lean baseline. The guide indexes it as a companion package.
+change the frozen aggregate Lean baseline. The [worked finite-order example](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#which-positions-get-positive-weight-after-taking-a-logarithm) explains which positions can acquire positive weight and gives the exact error after a finite number of terms.
 
 The prefix score and the mutual information of the observed frequency table can have different means on the same data. Take two independent observations of an independent fair binary source and target. If both coordinates change between the rows, the horizon-one prefix score is one nat and empirical mutual information is $\ln 2$ nats. Otherwise both values are zero. The event has probability $1/4$, so the means are $1/4$ and $(\ln 2)/4$ nats. The population mutual information is zero. [Finite-prefix definition and example](audit/formal/lean-prefix-mgw-mean/EXPOSITION.current.md) · [Empirical mutual information example](audit/research/source-coupling-compression/EXPOSITION.md)
 
