@@ -92,6 +92,28 @@ impl CenteredMoments {
         self.scale * self.std_scaled
     }
 
+    /// Return the centered displacement as a signed factor times a positive scale.
+    /// The two factors can describe a displacement outside the binary64 exponent range.
+    pub(crate) fn centered_factors(self, value: f64) -> Option<(f64, f64)> {
+        let difference = value - self.origin;
+        if self.mean_offset == 0.0 && difference.is_finite() {
+            return (difference != 0.0).then_some((difference, 1.0));
+        }
+        let (offset, scale) = if difference.is_finite() {
+            let scale = difference.abs().max(self.scale);
+            if scale == 0.0 {
+                return None;
+            }
+            (difference / scale, scale)
+        } else {
+            // Held-out data can be across zero from a large one-sided training range.
+            let scale = value.abs().max(self.origin.abs()).max(self.scale);
+            (value / scale - self.origin / scale, scale)
+        };
+        let centered = offset - self.mean_offset * (self.scale / scale);
+        (centered != 0.0).then_some((centered, scale))
+    }
+
     /// Standardize a value using the fitted center, which may fall between two binary64 values.
     pub(crate) fn standardize(self, value: f64) -> f64 {
         let difference = value - self.origin;

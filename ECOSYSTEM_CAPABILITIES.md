@@ -17,7 +17,7 @@ The checker separately binds the inventory boundary plus all consumer records to
 | Authority | Path | SHA-256 | Role |
 |---|---|---|---|
 | `assurance-registry` | `audit/evidence/assurance-registry.json` | `355fb84902fb344657e04f36767ac3a0865f24539496b28e174f03eaf3789e51` | Release-family assurance layers and explicit gaps. |
-| `method-catalog` | `method-catalog.json` | `755af2a2d1b2924ab65dc8685b849906b7c2dd3ec5daa4efb7108e5d967cf0e4` | Method origin, implementation status, constraints, and evidence. |
+| `method-catalog` | `method-catalog.json` | `b7257101682350519191658ba10f0bcaea6d06e95f451d083c786f27ff254360` | Method origin, implementation status, constraints, and evidence. |
 | `release-scope` | `release-scope-1.0.json` | `98473c97b3f49877e6231350c6a798c1a8745fa2c78eff9abf624b9a88f60ecf` | Proposed 1.0 family boundary and integration claim status. |
 | `repository-snapshot` | `audit/evidence/repository-snapshot.json` | `b57e506bbf30183c29bea4ff062a3711a3e471400dd91ebbdd8f787152af4b56` | Historical repository identity evidence only. |
 

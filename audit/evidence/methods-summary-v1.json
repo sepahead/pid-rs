@@ -391,7 +391,7 @@
       "summary": "Training-fitted principal-component projection with reusable transform state.",
       "title": "Principal-component projection",
       "validation": {
-        "evidence_path_count": 1,
+        "evidence_path_count": 2,
         "level": "analytic-oracle"
       }
     },
@@ -1473,7 +1473,7 @@
       "summary": "NIPALS-PLS2 supervised projection used by experimental pipelines.",
       "title": "PLS projection",
       "validation": {
-        "evidence_path_count": 1,
+        "evidence_path_count": 2,
         "level": "unit-and-integration"
       }
     },
@@ -2273,6 +2273,6 @@
     "path": "method-catalog.json",
     "schema": "pid-rs/method-catalog",
     "schema_revision": 1,
-    "sha256": "755af2a2d1b2924ab65dc8685b849906b7c2dd3ec5daa4efb7108e5d967cf0e4"
+    "sha256": "b7257101682350519191658ba10f0bcaea6d06e95f451d083c786f27ff254360"
   }
 }

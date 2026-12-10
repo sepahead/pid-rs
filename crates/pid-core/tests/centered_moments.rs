@@ -65,3 +65,57 @@ fn scalar_bootstrap_spread_tracks_the_multiplicities_of_adjacent_values() {
     let spread = result.summary.unwrap().resample_standard_deviation;
     assert!((spread - expected).abs() <= f64::EPSILON * expected);
 }
+
+#[test]
+fn pca_projects_adjacent_values_about_the_fitted_midpoint() {
+    use pid_core::stable::preprocessing::PcaProjector;
+
+    for high in [1.0_f64, 2_f64.powi(53)] {
+        let low = f64::from_bits(high.to_bits() - 1);
+        let step = high - low;
+        for sign in [1.0, -1.0] {
+            let training = [sign * low, sign * high];
+            let fit = PcaProjector::fit(MatRef::new(&training, 2, 1).unwrap(), 1).unwrap();
+            let held = [training[0], training[1], sign * (high + 2.0 * step)];
+            let actual = fit.transform(MatRef::new(&held, 3, 1).unwrap()).unwrap();
+            let direction = fit.components()[0];
+            assert!((direction.abs() - 1.0).abs() <= 8.0 * f64::EPSILON);
+            for (&score, offset) in actual.as_ref().as_slice().iter().zip([-0.5, 0.5, 2.5]) {
+                let expected = sign * step * offset * direction;
+                assert!((score - expected).abs() <= 64.0 * f64::EPSILON * expected.abs());
+            }
+        }
+    }
+}
+
+#[cfg(feature = "experimental-pipelines")]
+#[test]
+fn pls_preserves_adjacent_predictors_and_targets_in_affine_predictions() {
+    use pid_core::experimental::pipelines::PlsProjector;
+    let labels = [-1.0, 1.0];
+    let labels = MatRef::new(&labels, 2, 1).unwrap();
+    for high in [1.0_f64, 2_f64.powi(53)] {
+        let low = f64::from_bits(high.to_bits() - 1);
+        for sign in [1.0, -1.0] {
+            let inputs = [sign * low, sign * high];
+            let rows = MatRef::new(&inputs, 2, 1).unwrap();
+            let fit = PlsProjector::fit(rows, labels, 1).unwrap();
+            let held = [inputs[0], inputs[1], sign * (high + 2.0 * (high - low))];
+            let held_rows = MatRef::new(&held, 3, 1).unwrap();
+            let predicted = fit.predict(held_rows).unwrap();
+            for (&actual, expected) in predicted.as_ref().as_slice().iter().zip([-1.0, 1.0, 5.0]) {
+                assert!((actual - expected).abs() <= 32.0 * f64::EPSILON * expected.abs());
+            }
+            let coefficient = fit.coefficients().unwrap().as_ref().row(0)[0];
+            let expected = 2.0 / (inputs[1] - inputs[0]);
+            assert!((coefficient - expected).abs() <= 16.0 * f64::EPSILON * expected.abs());
+            // The input and fitted means also cancel exactly far outside the training range.
+            let identity = PlsProjector::fit(rows, rows, 1).unwrap();
+            let distant = [-2.0, -1.0, 0.0, 1.0, 2.0];
+            let eval = MatRef::new(&distant, distant.len(), 1).unwrap();
+            assert_eq!(identity.predict(eval).unwrap().as_ref().as_slice(), distant);
+            let inverse = PlsProjector::fit(labels, rows, 1).unwrap();
+            assert_eq!(inverse.predict(labels).unwrap().as_ref().as_slice(), inputs);
+        }
+    }
+}

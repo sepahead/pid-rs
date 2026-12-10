@@ -45,7 +45,7 @@
   "authority_schema_sha256": "afc9bb89a704dce43a53f01117e068dde9984177446c9e6d2ff049e120a27f20",
   "catalog_schema": "pid-rs/method-catalog",
   "catalog_schema_revision": 1,
-  "catalog_sha256": "755af2a2d1b2924ab65dc8685b849906b7c2dd3ec5daa4efb7108e5d967cf0e4",
+  "catalog_sha256": "b7257101682350519191658ba10f0bcaea6d06e95f451d083c786f27ff254360",
   "fact_semantics": {
     "conditioning": "External analysis-design, fitted-artifact, observation-model, or composition conditioning attached to the implemented row; this field does not inventory every conditional probability inside a defining formula.",
     "data_domain": "Scientific input-variable or record kind addressed by the row; a storage dtype or successful parse does not establish this domain.",
@@ -492,7 +492,7 @@
       },
       "method_id": "preprocessing.pca",
       "observed_alias_families": [],
-      "payload_sha256": "85befd7012ee3ea7eca3181e9939334ca9a435bbff977c855f4dab600477e687"
+      "payload_sha256": "29f2fafd2e14076a7a75b49d09f52df5b065213a7718def48ac9153d96130c67"
     },
     {
       "facts": {
@@ -503,7 +503,7 @@
       },
       "method_id": "preprocessing.pls",
       "observed_alias_families": [],
-      "payload_sha256": "490da4f739137a26703759a41239465a081304e4c2bcc7811147ca3ee0d9d24d"
+      "payload_sha256": "f4e60cbe9cc9033d92b38beb727b0a34782c8d6ac50d694c6b1f2a629577edb9"
     },
     {
       "facts": {
@@ -999,7 +999,7 @@
       "payload_sha256": "aaaf6de34d392efa41c82a7980cc5f2e2bb6e218fa4ace016274dc5d907f02a5"
     }
   ],
-  "ordered_root_sha256": "951db5b07089f4af94005a2451069cef2d6132e910b92d2e8c7db47efaa17569",
+  "ordered_root_sha256": "c5316cafcfc92368022480aa5e6826aa5ca703c5b22041b9a5f70c618ba1c628",
   "reference_registry_sha256": "3d473e6e9b55df619f742c13caa3b18e7247f5d7bb92cc8743044d3829686779",
   "schema": "pid-rs/method-catalog-semantic-authority",
   "schema_revision": 1

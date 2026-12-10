@@ -48,7 +48,9 @@
 use crate::bootstrap::CancellationToken;
 use crate::error::{PidError, PidResult};
 use crate::matrix::{MatOwned, MatRef};
+use crate::preprocess::hash_projection_centers;
 use crate::resource::{try_vec_filled, try_vec_with_capacity, ResourceBudget, ResourceEstimate};
+use crate::stats::CenteredMoments;
 use nalgebra as na;
 use sha2::{Digest, Sha256};
 
@@ -99,8 +101,8 @@ pub struct PlsProjector {
     // Fitting uses one common centered-data scale, computed through per-column coordinates. Keep
     // that representation so transforms never need an overflowing `x - x_mean` subtraction.
     x_scale: f64,
-    x_column_scales: Vec<f64>,
-    x_mean_scaled: Vec<f64>,
+    x_centers: Vec<CenteredMoments>,
+    y_centers: Vec<CenteredMoments>,
     y_mean: Vec<f64>,
     y_scale: f64,
     /// Row-major (out_dim × in_dim): each row is a weight vector `w`.
@@ -142,8 +144,8 @@ struct PlsParameterHashInput<'a> {
     target_dim: usize,
     x_mean: &'a [f64],
     x_scale: f64,
-    x_column_scales: &'a [f64],
-    x_mean_scaled: &'a [f64],
+    x_centers: &'a [CenteredMoments],
+    y_centers: &'a [CenteredMoments],
     y_mean: &'a [f64],
     y_scale: f64,
     x_weights: &'a [f64],
@@ -153,14 +155,14 @@ struct PlsParameterHashInput<'a> {
 
 fn pls_parameter_hash(input: PlsParameterHashInput<'_>) -> [u8; 32] {
     let mut digest = Sha256::new();
-    digest.update(b"pid-rs-nipals-pls2-parameters-sha256-v1");
+    digest.update(b"pid-rs-nipals-pls2-parameters-sha256-v2");
     digest.update((input.in_dim as u128).to_le_bytes());
     digest.update((input.out_dim as u128).to_le_bytes());
     digest.update((input.target_dim as u128).to_le_bytes());
     pls_hash_f64_slice(&mut digest, input.x_mean);
     digest.update(input.x_scale.to_bits().to_le_bytes());
-    pls_hash_f64_slice(&mut digest, input.x_column_scales);
-    pls_hash_f64_slice(&mut digest, input.x_mean_scaled);
+    hash_projection_centers(&mut digest, input.x_centers);
+    hash_projection_centers(&mut digest, input.y_centers);
     pls_hash_f64_slice(&mut digest, input.y_mean);
     digest.update(input.y_scale.to_bits().to_le_bytes());
     pls_hash_f64_slice(&mut digest, input.x_weights);
@@ -207,7 +209,7 @@ fn pls_fit_resource_estimate(
         checked_mul(OPERATION, n, d_x)?,
         checked_mul(OPERATION, n, d_y)?,
     )?;
-    let centering_metadata = checked_mul(OPERATION, 3, checked_add(OPERATION, d_x, d_y)?)?;
+    let centering_metadata = checked_mul(OPERATION, 5, checked_add(OPERATION, d_x, d_y)?)?;
     let fitted = checked_add(
         OPERATION,
         checked_mul(OPERATION, 2, checked_mul(OPERATION, components, d_x)?)?,
@@ -246,7 +248,11 @@ fn pls_fit_resource_estimate(
     Ok(ResourceEstimate {
         estimated_bytes,
         pairwise_distances: 0,
-        operations_hint: checked_add(OPERATION, iteration_work, deflation_work)?,
+        operations_hint: checked_add(
+            OPERATION,
+            checked_add(OPERATION, iteration_work, deflation_work)?,
+            checked_mul(OPERATION, 6, centered)?,
+        )?,
     })
 }
 
@@ -375,16 +381,15 @@ impl PlsProjector {
         // signed values away from overflow. Means remain available in the caller's original units.
         let CenteredMatrix {
             mean: x_mean,
-            mean_scaled: x_mean_scaled,
-            column_scales: x_column_scales,
+            centers: x_centers,
             values: mut xc,
             scale: x_scale,
         } = center_scaled_matrix(x, "PlsProjector::fit: X centering failed", budget)?;
         let CenteredMatrix {
             mean: y_mean,
+            centers: y_centers,
             values: mut yc,
             scale: y_scale,
-            ..
         } = center_scaled_matrix(y, "PlsProjector::fit: Y centering failed", budget)?;
 
         // Frobenius scale of the centered X. The degeneracy guards below are made relative to it
@@ -613,8 +618,8 @@ impl PlsProjector {
             target_dim: d_y,
             x_mean: &x_mean,
             x_scale,
-            x_column_scales: &x_column_scales,
-            x_mean_scaled: &x_mean_scaled,
+            x_centers: &x_centers,
+            y_centers: &y_centers,
             y_mean: &y_mean,
             y_scale,
             x_weights: &x_weights,
@@ -628,8 +633,8 @@ impl PlsProjector {
             target_dim: d_y,
             x_mean,
             x_scale,
-            x_column_scales,
-            x_mean_scaled,
+            x_centers,
+            y_centers,
             y_mean,
             y_scale,
             x_weights,
@@ -724,9 +729,7 @@ impl PlsProjector {
         let output = ResourceEstimate::contiguous::<f64>(OPERATION, output_len)?;
         let terms = ResourceEstimate::contiguous::<BinaryScaled>(
             OPERATION,
-            self.in_dim.checked_add(1).ok_or(PidError::SizeOverflow {
-                operation: OPERATION,
-            })?,
+            affine_term_capacity(self.in_dim, false, OPERATION)?,
         )?;
         let mut estimate = add_estimates(
             OPERATION,
@@ -774,13 +777,12 @@ impl PlsProjector {
             for (comp, outv) in out[i * k..(i + 1) * k].iter_mut().enumerate() {
                 *outv = stable_centered_weighted_sum(
                     xi,
-                    &self.x_column_scales,
-                    &self.x_mean_scaled,
+                    &self.x_centers,
                     (0..d).map(|feat| r[feat * k + comp]),
                     AffineRestore {
                         numerator_scale: 1.0,
                         denominator_scale: 1.0,
-                        offset: 0.0,
+                        offset: None,
                         context: "PlsProjector::transform: projected score is not representable",
                     },
                     budget,
@@ -1023,9 +1025,7 @@ impl PlsProjector {
         )?;
         let terms = ResourceEstimate::contiguous::<BinaryScaled>(
             OPERATION,
-            self.in_dim.checked_add(1).ok_or(PidError::SizeOverflow {
-                operation: OPERATION,
-            })?,
+            affine_term_capacity(self.in_dim, true, OPERATION)?,
         )?;
         let mut estimate = add_estimates(
             OPERATION,
@@ -1099,13 +1099,12 @@ impl PlsProjector {
             for (target, slot) in out_row.iter_mut().enumerate() {
                 *slot = stable_centered_weighted_sum(
                     xi,
-                    &self.x_column_scales,
-                    &self.x_mean_scaled,
+                    &self.x_centers,
                     (0..d_x).map(|feature| b_scaled[feature * d_y + target]),
                     AffineRestore {
                         numerator_scale: self.y_scale,
                         denominator_scale: self.x_scale,
-                        offset: self.y_mean[target],
+                        offset: Some(self.y_centers[target]),
                         context: "PlsProjector::predict: affine prediction is not representable",
                     },
                     budget,
@@ -1120,8 +1119,7 @@ impl PlsProjector {
 
 struct CenteredMatrix {
     mean: Vec<f64>,
-    mean_scaled: Vec<f64>,
-    column_scales: Vec<f64>,
+    centers: Vec<CenteredMoments>,
     values: Vec<f64>,
     scale: f64,
 }
@@ -1139,41 +1137,18 @@ fn center_scaled_matrix(
     debug_assert!(x.nrows() > 0);
     let n = x.nrows();
     let d = x.ncols();
-    let mut column_scales = try_vec_filled(context, d, 0.0, budget)?;
-    let mut mean_scaled = try_vec_filled(context, d, 0.0, budget)?;
-    for (column, mean) in mean_scaled.iter_mut().enumerate() {
-        let column_scale = (0..n)
-            .map(|row| x.row(row)[column].abs())
-            .fold(0.0_f64, f64::max);
-        column_scales[column] = column_scale;
-        if column_scale == 0.0 {
-            continue;
-        }
-        *mean = compensated_sum((0..n).map(|row| x.row(row)[column] / column_scale)) / n as f64;
-        let tolerance = 64.0 * f64::EPSILON;
-        if !mean.is_finite() || mean.abs() > 1.0 + tolerance {
-            return Err(PidError::NumericalInstability { context });
-        }
-        *mean = mean.clamp(-1.0, 1.0);
-    }
-
-    let mut mean_original = try_vec_with_capacity(context, d, budget)?;
-    for (&mean, &column_scale) in mean_scaled.iter().zip(&column_scales) {
-        let original = mean * column_scale;
-        if !original.is_finite() {
-            return Err(PidError::NumericalInstability { context });
-        }
-        mean_original.push(original);
+    let mut centers = try_vec_with_capacity(context, d, budget)?;
+    let mut mean = try_vec_with_capacity(context, d, budget)?;
+    for column in 0..d {
+        let center = CenteredMoments::fit((0..n).map(|row| x.row(row)[column]), 0, context)?;
+        mean.push(center.mean());
+        centers.push(center);
     }
 
     let mut max_centered: Option<BinaryScaled> = None;
     for row in 0..n {
-        for column in 0..d {
-            let Some((delta_local, local_scale)) = centered_factor_parts(
-                x.row(row)[column],
-                column_scales[column],
-                mean_scaled[column],
-            ) else {
+        for (&value, center) in x.row(row).iter().zip(&centers) {
+            let Some((delta_local, local_scale)) = center.centered_factors(value) else {
                 continue;
             };
             let centered = BinaryScaled::from_finite_nonzero(delta_local)
@@ -1205,63 +1180,24 @@ fn center_scaled_matrix(
     let centered_len = checked_len(context, n, d)?;
     let mut centered = try_vec_with_capacity(context, centered_len, budget)?;
     for row in 0..n {
-        for column in 0..d {
-            let has_nonzero_center = centered_log_parts(
-                x.row(row)[column],
-                column_scales[column],
-                mean_scaled[column],
-            )
-            .is_some();
-            let value = centered_in_units(
-                x.row(row)[column],
-                column_scales[column],
-                mean_scaled[column],
-                scale,
-            );
-            if !value.is_finite() || (has_nonzero_center && value == 0.0) {
-                return Err(PidError::NumericalInstability { context });
-            }
-            centered.push(value);
+        for (&value, center) in x.row(row).iter().zip(&centers) {
+            let normalized = if let Some((delta, local_scale)) = center.centered_factors(value) {
+                BinaryScaled::from_finite_nonzero(delta)
+                    .multiply(BinaryScaled::from_finite_nonzero(local_scale))
+                    .divide(BinaryScaled::from_finite_nonzero(scale))
+                    .restore(context)?
+            } else {
+                0.0
+            };
+            centered.push(normalized);
         }
     }
     Ok(CenteredMatrix {
-        mean: mean_original,
-        mean_scaled,
-        column_scales,
+        mean,
+        centers,
         values: centered,
         scale,
     })
-}
-
-/// Return `(value - training_mean) / common_scale` without overflowing the subtraction or
-/// erasing a large dynamic range between training columns and held-out values.
-fn centered_in_units(value: f64, column_scale: f64, mean_scaled: f64, common_scale: f64) -> f64 {
-    let Some((sign, log_magnitude)) = centered_log_parts(value, column_scale, mean_scaled) else {
-        return 0.0;
-    };
-    sign * (log_magnitude - common_scale.ln()).exp()
-}
-
-fn centered_log_parts(value: f64, column_scale: f64, mean_scaled: f64) -> Option<(f64, f64)> {
-    let (delta_local, local_scale) = centered_factor_parts(value, column_scale, mean_scaled)?;
-    Some((
-        delta_local.signum(),
-        delta_local.abs().ln() + local_scale.ln(),
-    ))
-}
-
-/// Return finite factors whose product is `value - training_mean`, without materializing an
-/// overflowing subtraction.
-fn centered_factor_parts(value: f64, column_scale: f64, mean_scaled: f64) -> Option<(f64, f64)> {
-    let local_scale = value.abs().max(column_scale);
-    if local_scale == 0.0 {
-        return None;
-    }
-    let delta_local = value / local_scale - mean_scaled * (column_scale / local_scale);
-    if delta_local == 0.0 {
-        return None;
-    }
-    Some((delta_local, local_scale))
 }
 
 /// Evaluate a centered affine form while keeping source and output scales separate. The offset is
@@ -1272,7 +1208,7 @@ fn centered_factor_parts(value: f64, column_scale: f64, mean_scaled: f64) -> Opt
 struct AffineRestore {
     numerator_scale: f64,
     denominator_scale: f64,
-    offset: f64,
+    offset: Option<CenteredMoments>,
     context: &'static str,
 }
 
@@ -1335,6 +1271,16 @@ impl BinaryScaled {
             self.mantissa * other.mantissa,
             self.exponent + other.exponent,
         )
+    }
+
+    /// The two normalized mantissas stay in the normal range. The fused operation
+    /// recovers the rounding residual of their product, even at extreme input exponents.
+    fn product_parts(self, other: Self) -> impl Iterator<Item = Self> {
+        let exponent = self.exponent + other.exponent;
+        let product = self.mantissa * other.mantissa;
+        let remainder = self.mantissa.mul_add(other.mantissa, -product);
+        std::iter::once(Self::normalize(product, exponent))
+            .chain((remainder != 0.0).then(|| Self::normalize(remainder, exponent)))
     }
 
     fn divide(self, other: Self) -> Self {
@@ -1617,10 +1563,30 @@ fn round_exact_binary_sum(
     Ok(f64::from_bits(sign | (exponent_bits << 52) | fraction_bits))
 }
 
+fn fitted_mean_terms(center: CenteredMoments) -> impl Iterator<Item = BinaryScaled> {
+    let origin = (center.origin != 0.0).then(|| BinaryScaled::from_finite_nonzero(center.origin));
+    let offset = (center.mean_offset != 0.0)
+        .then(|| BinaryScaled::from_finite_nonzero(center.mean_offset))
+        .into_iter()
+        .flat_map(move |mean| mean.product_parts(BinaryScaled::from_finite_nonzero(center.scale)));
+    origin.into_iter().chain(offset)
+}
+
+fn affine_term_capacity(
+    features: usize,
+    intercept: bool,
+    context: &'static str,
+) -> PidResult<usize> {
+    // Each input and the three parts of its fitted mean can each produce two terms.
+    features
+        .checked_mul(8)
+        .and_then(|n| n.checked_add(if intercept { 3 } else { 0 }))
+        .ok_or(PidError::SizeOverflow { operation: context })
+}
+
 fn stable_centered_weighted_sum(
     values: &[f64],
-    column_scales: &[f64],
-    means_scaled: &[f64],
+    centers: &[CenteredMoments],
     weights: impl IntoIterator<Item = f64>,
     restore: AffineRestore,
     budget: ResourceBudget,
@@ -1631,52 +1597,42 @@ fn stable_centered_weighted_sum(
         offset,
         context,
     } = restore;
-    debug_assert_eq!(values.len(), column_scales.len());
-    debug_assert_eq!(values.len(), means_scaled.len());
+    debug_assert_eq!(values.len(), centers.len());
     debug_assert!(numerator_scale.is_finite() && numerator_scale > 0.0);
     debug_assert!(denominator_scale.is_finite() && denominator_scale > 0.0);
 
-    if !offset.is_finite() {
-        return Err(PidError::NumericalInstability { context });
-    }
-    let terms_len = values
-        .len()
-        .checked_add(1)
-        .ok_or(PidError::SizeOverflow { operation: context })?;
-    let mut terms = try_vec_with_capacity(context, terms_len, budget)?;
-    if offset != 0.0 {
-        terms.push(BinaryScaled::from_finite_nonzero(offset));
+    let capacity = affine_term_capacity(values.len(), offset.is_some(), context)?;
+    let mut terms = try_vec_with_capacity(context, capacity, budget)?;
+    if let Some(center) = offset {
+        terms.extend(fitted_mean_terms(center));
     }
     let mut has_linear_term = false;
-    for (((&value, &column_scale), &mean_scaled), weight) in values
-        .iter()
-        .zip(column_scales)
-        .zip(means_scaled)
-        .zip(weights)
-    {
-        if weight == 0.0 {
+    for ((&value, &center), weight) in values.iter().zip(centers).zip(weights) {
+        if weight == 0.0 || (value == center.origin && center.mean_offset == 0.0) {
             continue;
         }
         if !weight.is_finite() {
             return Err(PidError::NumericalInstability { context });
         }
-        let Some((delta_local, local_scale)) =
-            centered_factor_parts(value, column_scale, mean_scaled)
-        else {
-            continue;
-        };
-        let term = BinaryScaled::from_finite_nonzero(delta_local)
-            .multiply(BinaryScaled::from_finite_nonzero(local_scale))
-            .multiply(BinaryScaled::from_finite_nonzero(weight))
-            .multiply(BinaryScaled::from_finite_nonzero(numerator_scale))
-            .divide(BinaryScaled::from_finite_nonzero(denominator_scale));
-        terms.push(term);
+        let mut coefficient = BinaryScaled::from_finite_nonzero(weight);
+        if numerator_scale != denominator_scale {
+            coefficient = coefficient
+                .multiply(BinaryScaled::from_finite_nonzero(numerator_scale))
+                .divide(BinaryScaled::from_finite_nonzero(denominator_scale));
+        }
+        // Form w*x and -w*mean with the same represented coefficient. Rounding
+        // x-mean first can erase an entire held-out prediction when the intercept cancels it.
+        if value != 0.0 {
+            terms.extend(BinaryScaled::from_finite_nonzero(value).product_parts(coefficient));
+        }
+        coefficient.mantissa = -coefficient.mantissa;
+        for part in fitted_mean_terms(center) {
+            terms.extend(part.product_parts(coefficient));
+        }
         has_linear_term = true;
     }
-    // At the fitted X mean the centered linear form is exactly zero. Preserve the stored
-    // intercept bit-for-bit instead of needlessly round-tripping it through `ln` and `exp`.
     if !has_linear_term {
-        return Ok(offset);
+        return Ok(offset.map_or(0.0, CenteredMoments::mean));
     }
     exact_binary_scaled_sum(&terms, context, budget)
 }

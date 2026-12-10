@@ -1833,7 +1833,7 @@
       "id": "method-catalog",
       "path": "method-catalog.json",
       "role": "Method origin, implementation status, constraints, and evidence.",
-      "sha256": "755af2a2d1b2924ab65dc8685b849906b7c2dd3ec5daa4efb7108e5d967cf0e4"
+      "sha256": "b7257101682350519191658ba10f0bcaea6d06e95f451d083c786f27ff254360"
     },
     {
       "id": "release-scope",

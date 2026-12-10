@@ -2256,11 +2256,12 @@
       "title": "Principal-component projection",
       "validation": {
         "evidence_paths": [
-          "crates/pid-core/tests/preprocess.rs"
+          "crates/pid-core/tests/preprocess.rs",
+          "crates/pid-core/tests/centered_moments.rs"
         ],
         "level": "analytic-oracle",
         "limitations": "Matrix reconstruction fixtures do not establish downstream estimator validity after projection.",
-        "scope": "Known covariance systems, determinism, fit/transform separation, and errors."
+        "scope": "Known covariance systems, determinism, training and held-out projection about a between-float mean, and errors."
       }
     },
     {
@@ -2307,11 +2308,12 @@
       "title": "PLS projection",
       "validation": {
         "evidence_paths": [
-          "crates/pid-core/src/pls.rs"
+          "crates/pid-core/src/pls.rs",
+          "crates/pid-core/tests/centered_moments.rs"
         ],
         "level": "unit-and-integration",
         "limitations": "Synthetic projection tests do not justify a component count or target-reuse design.",
-        "scope": "Orthogonality, reconstruction, convergence, determinism, and malformed inputs."
+        "scope": "Orthogonality, reconstruction, convergence, determinism, malformed inputs, and affine predictions with adjacent binary64 predictors and targets."
       }
     },
     {

@@ -34,7 +34,7 @@ use crate::matrix::{MatOwned, MatRef};
 #[cfg(feature = "experimental-pipelines")]
 use crate::resource::CancellationToken;
 use crate::resource::{try_vec_filled, try_vec_with_capacity, ResourceBudget, ResourceEstimate};
-use crate::stats::{finite_mean, CenteredMoments};
+use crate::stats::CenteredMoments;
 
 fn zeroed_f64(len: usize, context: &'static str) -> PidResult<Vec<f64>> {
     try_vec_filled(context, len, 0.0, ResourceBudget::default())
@@ -152,40 +152,25 @@ fn symmetric_eigen_jacobi(
 
 fn stable_centered_dot(
     row: &[f64],
-    column_scales: &[f64],
-    mean_scaled: &[f64],
+    centers: &[CenteredMoments],
     weights: &[f64],
     context: &'static str,
 ) -> PidResult<f64> {
-    debug_assert_eq!(row.len(), column_scales.len());
-    debug_assert_eq!(row.len(), mean_scaled.len());
+    debug_assert_eq!(row.len(), centers.len());
     debug_assert_eq!(row.len(), weights.len());
-
     let term = |feature: usize| -> PidResult<Option<(f64, f64)>> {
         let weight = weights[feature];
         if weight == 0.0 {
             return Ok(None);
         }
-        let reference_scale = row[feature].abs().max(column_scales[feature]);
-        if reference_scale == 0.0 {
+        let Some((difference, scale)) = centers[feature].centered_factors(row[feature]) else {
             return Ok(None);
-        }
-        let centered_unit = row[feature] / reference_scale
-            - mean_scaled[feature] * (column_scales[feature] / reference_scale);
-        if !centered_unit.is_finite() || !weight.is_finite() {
-            return Err(PidError::NumericalInstability { context });
-        }
-        if centered_unit == 0.0 {
-            return Ok(None);
-        }
-        let log_magnitude = centered_unit.abs().ln() + reference_scale.ln() + weight.abs().ln();
+        };
+        let log_magnitude = difference.abs().ln() + scale.ln() + weight.abs().ln();
         if !log_magnitude.is_finite() {
             return Err(PidError::NumericalInstability { context });
         }
-        Ok(Some((
-            centered_unit.signum() * weight.signum(),
-            log_magnitude,
-        )))
+        Ok(Some((difference.signum() * weight.signum(), log_magnitude)))
     };
 
     let mut max_log_magnitude = f64::NEG_INFINITY;
@@ -356,21 +341,28 @@ fn hash_projector_parameter_hash(
     digest.finalize().into()
 }
 
+pub(crate) fn hash_projection_centers(digest: &mut Sha256, centers: &[CenteredMoments]) {
+    digest.update((centers.len() as u128).to_le_bytes());
+    for center in centers {
+        for value in [center.origin, center.scale, center.mean_offset] {
+            digest.update(value.to_bits().to_le_bytes());
+        }
+    }
+}
+
 fn pca_parameter_hash(
     in_dim: usize,
     out_dim: usize,
     mean: &[f64],
-    column_scales: &[f64],
-    mean_scaled: &[f64],
+    centers: &[CenteredMoments],
     components: &[f64],
 ) -> [u8; 32] {
     let mut digest = Sha256::new();
-    digest.update(b"pid-rs-pca-projector-parameters-sha256-v1");
+    digest.update(b"pid-rs-pca-projector-parameters-sha256-v2");
     digest.update((in_dim as u128).to_le_bytes());
     digest.update((out_dim as u128).to_le_bytes());
     update_f64_slice_hash(&mut digest, mean);
-    update_f64_slice_hash(&mut digest, column_scales);
-    update_f64_slice_hash(&mut digest, mean_scaled);
+    hash_projection_centers(&mut digest, centers);
     update_f64_slice_hash(&mut digest, components);
     digest.finalize().into()
 }
@@ -982,8 +974,7 @@ pub struct PcaProjector {
     in_dim: usize,
     out_dim: usize,
     mean: Vec<f64>,
-    column_scales: Vec<f64>,
-    mean_scaled: Vec<f64>,
+    centers: Vec<CenteredMoments>,
     // Row-major (out_dim × in_dim): each component is a length-in_dim vector.
     components: Vec<f64>,
     training_data_hash_sha256: [u8; 32],
@@ -1022,7 +1013,7 @@ impl PcaProjector {
                 operation: "PcaProjector::fit_resource_estimate",
             })?)
             .and_then(|value| value.checked_add(components))
-            .and_then(|value| value.checked_add(d128.checked_mul(3)?))
+            .and_then(|value| value.checked_add(d128.checked_mul(5)?))
             .and_then(|value| value.checked_add(n128.checked_mul(3)?))
             .ok_or(PidError::SizeOverflow {
                 operation: "PcaProjector::fit_resource_estimate",
@@ -1045,6 +1036,7 @@ impl PcaProjector {
             })?;
         let operations_hint = gram_entries
             .checked_mul(d128)
+            .and_then(|value| value.checked_add(centered.checked_mul(6)?))
             .and_then(|value| value.checked_add(n128.checked_mul(square)?.checked_mul(64)?))
             .and_then(|value| value.checked_add(out128.checked_mul(n128)?.checked_mul(d128)?))
             .ok_or(PidError::SizeOverflow {
@@ -1098,37 +1090,20 @@ impl PcaProjector {
         // erase a tiny varying feature merely because another feature has a huge constant offset.
         // Per-column scaling removes offsets safely; a later global log scale restores the correct
         // relative centered magnitudes for PCA.
-        let mut mean = zeroed_f64_with_budget(d, "PcaProjector::fit mean", resource_budget)?;
-        let mut mean_scaled =
-            zeroed_f64_with_budget(d, "PcaProjector::fit scaled mean", resource_budget)?;
-        let mut column_scales =
-            zeroed_f64_with_budget(d, "PcaProjector::fit column scales", resource_budget)?;
-        let mut column =
-            zeroed_f64_with_budget(n, "PcaProjector::fit column scratch", resource_budget)?;
+        let mut mean = try_vec_with_capacity("PcaProjector::fit mean", d, resource_budget)?;
+        let mut centers = try_vec_with_capacity("PcaProjector::fit centers", d, resource_budget)?;
         for j in 0..d {
-            let column_scale = (0..n).map(|i| x.row(i)[j].abs()).fold(0.0_f64, f64::max);
-            column_scales[j] = column_scale;
-            if column_scale == 0.0 {
-                continue;
-            }
-            for (i, value) in column.iter_mut().enumerate() {
-                *value = x.row(i)[j] / column_scale;
-            }
-            mean_scaled[j] =
-                finite_mean(&column, "PcaProjector::fit: scaled column mean overflow")?;
-            mean[j] = mean_scaled[j] * column_scale;
+            let center =
+                CenteredMoments::fit((0..n).map(|i| x.row(i)[j]), 0, "PcaProjector::fit center")?;
+            mean.push(center.mean());
+            centers.push(center);
         }
 
         let mut max_centered_log = f64::NEG_INFINITY;
         for i in 0..n {
-            for (j, value) in x.row(i).iter().enumerate() {
-                if column_scales[j] == 0.0 {
-                    continue;
-                }
-                let centered_scaled = value / column_scales[j] - mean_scaled[j];
-                if centered_scaled != 0.0 {
-                    max_centered_log =
-                        max_centered_log.max(centered_scaled.abs().ln() + column_scales[j].ln());
+            for (&value, center) in x.row(i).iter().zip(&centers) {
+                if let Some((delta, scale)) = center.centered_factors(value) {
+                    max_centered_log = max_centered_log.max(delta.abs().ln() + scale.ln());
                 }
             }
         }
@@ -1146,12 +1121,7 @@ impl PcaProjector {
             zeroed_f64_with_budget(centered_len, "PcaProjector::fit", resource_budget)?;
         for i in 0..n {
             for j in 0..d {
-                let scale = column_scales[j];
-                if scale == 0.0 {
-                    continue;
-                }
-                let centered_scaled = x.row(i)[j] / scale - mean_scaled[j];
-                if centered_scaled != 0.0 {
+                if let Some((centered_scaled, scale)) = centers[j].centered_factors(x.row(i)[j]) {
                     let normalized_magnitude =
                         (centered_scaled.abs().ln() + scale.ln() - max_centered_log).exp();
                     if normalized_magnitude == 0.0 || !normalized_magnitude.is_finite() {
@@ -1253,14 +1223,12 @@ impl PcaProjector {
         }
 
         let training_data_hash_sha256 = preprocessing_matrix_hash(x);
-        let parameter_hash_sha256 =
-            pca_parameter_hash(d, out_dim, &mean, &column_scales, &mean_scaled, &components);
+        let parameter_hash_sha256 = pca_parameter_hash(d, out_dim, &mean, &centers, &components);
         Ok(Self {
             in_dim: d,
             out_dim,
             mean,
-            column_scales,
-            mean_scaled,
+            centers,
             components,
             training_data_hash_sha256,
             parameter_hash_sha256,
@@ -1315,8 +1283,7 @@ impl PcaProjector {
                 let w = &self.components[comp * d..(comp + 1) * d];
                 *outv = stable_centered_dot(
                     xi,
-                    &self.column_scales,
-                    &self.mean_scaled,
+                    &self.centers,
                     w,
                     "PcaProjector::transform: centered component dynamic range exceeds finite f64 representation",
                 )?;

@@ -24,8 +24,8 @@
     {
       "path": "method-catalog.json",
       "role": "method_catalog",
-      "sha256": "755af2a2d1b2924ab65dc8685b849906b7c2dd3ec5daa4efb7108e5d967cf0e4",
-      "size_bytes": 474339
+      "sha256": "b7257101682350519191658ba10f0bcaea6d06e95f451d083c786f27ff254360",
+      "size_bytes": 474550
     },
     {
       "path": "release-scope-1.0.json",
@@ -412,8 +412,8 @@
       {
         "git_mode": "100644",
         "path": "CHANGELOG.md",
-        "sha256": "951f373e378603bba19cd6794a161fef82bf8513e4ea3ad302cf2df39cdfe6af",
-        "size_bytes": 365143
+        "sha256": "e8a06f253619a030f6ecfcb1b713fda071241bd95fdc972b3325ddd0632d0f7c",
+        "size_bytes": 365395
       },
       {
         "git_mode": "100644",
@@ -460,7 +460,7 @@
       {
         "git_mode": "100644",
         "path": "ECOSYSTEM_CAPABILITIES.md",
-        "sha256": "0426375d9b57909079d5a481a75a44a2e1e844523101f4be275ca51272c35745",
+        "sha256": "442091c0a55f1f2e3c08f85bc3186b0f59656d19e4a1bbc6048025c09886ad72",
         "size_bytes": 65091
       },
       {
@@ -544,13 +544,13 @@
       {
         "git_mode": "100644",
         "path": "METHODS.md",
-        "sha256": "5d6a411a6f1f5dd9d3fbb660c7b158642b27392c4b24e6f68a9d7e1180fe5753",
-        "size_bytes": 574248
+        "sha256": "15a53c6981ef5adbd02c5aeda3493dcca05c6079a61c53885d1de17222a983be",
+        "size_bytes": 574529
       },
       {
         "git_mode": "100644",
         "path": "METHODS_SUMMARY.md",
-        "sha256": "df5a29bf65181a28c8ea409b053341d6e3c8ffd864dc1478f96d0097c1badc02",
+        "sha256": "1c0ac9f61a216461f5a25874f0455cac3a0b623d4e7a7d4f3be73bda066b12dc",
         "size_bytes": 44276
       },
       {
@@ -592,7 +592,7 @@
       {
         "git_mode": "100644",
         "path": "PID_MATHEMATICAL_AUDIT_PROTOCOL.md",
-        "sha256": "22070eb3edaa4395b12cefb1e0c9d6f109790d90a82b67babed8d1a4df128c93",
+        "sha256": "16d69aeaf66f84e4ebe122dd8ca5dc78358ad450dd04ffc456c19f053312fb0c",
         "size_bytes": 31466
       },
       {
@@ -658,8 +658,8 @@
       {
         "git_mode": "100644",
         "path": "RUST_IMPLEMENTATION_AND_COST.md",
-        "sha256": "f9cf01402ae8e1c276499f95e311817186fb7f0b03b47f3acb23ee6634359954",
-        "size_bytes": 37738
+        "sha256": "b765b88337bd73a35f124eca645129d1dbd2f93fd69f3a0edd84991c157821ed",
+        "size_bytes": 38894
       },
       {
         "git_mode": "100644",
@@ -670,8 +670,8 @@
       {
         "git_mode": "100644",
         "path": "SESSION_HANDOFF.md",
-        "sha256": "0e8da89c83c310c931469eb06419e4e6ed05cb397ea3ba3a9a299dee9109757f",
-        "size_bytes": 99041
+        "sha256": "9a8fb0a083e36665acdfd20f2916d9c393dc60465f0e6733bfa577b969ce95eb",
+        "size_bytes": 99872
       },
       {
         "git_mode": "100644",
@@ -6448,13 +6448,13 @@
       {
         "git_mode": "100644",
         "path": "audit/evidence/method-catalog-semantic-authority-v1.json",
-        "sha256": "e9b13b2ec86d7343ffa5d02f7d81adf61288c9ba5e6faa8a923fee1e2031b92c",
+        "sha256": "dba75785189ffece92b70021a68ee8c0aea65dab86c5be55807e55f67bea75be",
         "size_bytes": 39594
       },
       {
         "git_mode": "100644",
         "path": "audit/evidence/methods-summary-v1.json",
-        "sha256": "83041138400afb2a63fa0e4fa084846e5d4db871295a5d4119cf49ac9b682428",
+        "sha256": "cc4f392fbba91332129c8e3b26a884d8a89e386e368e1eca94c045ab0d56341c",
         "size_bytes": 79309
       },
       {
@@ -6658,7 +6658,7 @@
       {
         "git_mode": "100644",
         "path": "audit/evidence/pid-mathematical-audit-protocol-v1.json",
-        "sha256": "d309c08a8263155d9600a6268915c9df94c57fe7d127da70134786292831fb82",
+        "sha256": "f12281a74bf4e3d4243d9cd2ddbb0b65b107fcf74b4e4a835967a4891cd2d978",
         "size_bytes": 58046
       },
       {
@@ -45106,7 +45106,7 @@
       {
         "git_mode": "100644",
         "path": "crates/pid-core/identity/software-identity-reference-v1.json",
-        "sha256": "9c9060a9303aa77361fc1172d88e436456100c1f616796cb5b7455b05115c1d2",
+        "sha256": "dae5df0d8eaf39bdb647209992f5d266323da494a269ce8941dc26cd81515743",
         "size_bytes": 1453
       },
       {
@@ -45262,14 +45262,14 @@
       {
         "git_mode": "100644",
         "path": "crates/pid-core/src/pls.rs",
-        "sha256": "763929c9a0cf291925ec2ff28e0be47ff3e7a2bff446e009bc361d3f52fc7f09",
-        "size_bytes": 94273
+        "sha256": "54d629d5da385128fa72eef23b746e8d5e94e821f9df2de099a7a60c8c6e783d",
+        "size_bytes": 93208
       },
       {
         "git_mode": "100644",
         "path": "crates/pid-core/src/preprocess.rs",
-        "sha256": "6aeb2fbd64d75172ba90f7bd78bade41b8d4648073ea1e08d49ca8a4a527b7e0",
-        "size_bytes": 57898
+        "sha256": "8595b0c46b4de209bb7b56acfb1d954f33c35d861996bc7ffa40acf0ecc08dc4",
+        "size_bytes": 56673
       },
       {
         "git_mode": "100644",
@@ -45298,8 +45298,8 @@
       {
         "git_mode": "100644",
         "path": "crates/pid-core/src/stats.rs",
-        "sha256": "4b8b2ff7be4fd55fd4cc810f12735deaefe3bdd0b7c3260b2c6f73aa91e34d8a",
-        "size_bytes": 32881
+        "sha256": "b7b27d493a897f8abd6b3c77fd04222b719c4860b54fefc4b5abd7681529c823",
+        "size_bytes": 33931
       },
       {
         "git_mode": "100644",
@@ -45316,8 +45316,8 @@
       {
         "git_mode": "100644",
         "path": "crates/pid-core/tests/centered_moments.rs",
-        "sha256": "ade49b8a3cc0a44fd5390c7d1c5a363e4e7dc3a70ed89a3d5bd8f07666a2a669",
-        "size_bytes": 2535
+        "sha256": "7475def197c23dacbd06c9378118e8fb6146f17d409a208cb8fe8c4597255160",
+        "size_bytes": 5313
       },
       {
         "git_mode": "100644",
@@ -45856,7 +45856,7 @@
       {
         "git_mode": "100644",
         "path": "ecosystem-capabilities.json",
-        "sha256": "6b222e3a3005760b17d1199066b848e40d137d90e53f551fa07d8e65dbb629be",
+        "sha256": "a60d36cce4ade1bf295e96e96f1a6da325d96fc5ed65bf56c09edb447233ab9e",
         "size_bytes": 71752
       },
       {
@@ -45982,8 +45982,8 @@
       {
         "git_mode": "100644",
         "path": "method-catalog.json",
-        "sha256": "755af2a2d1b2924ab65dc8685b849906b7c2dd3ec5daa4efb7108e5d967cf0e4",
-        "size_bytes": 474339
+        "sha256": "b7257101682350519191658ba10f0bcaea6d06e95f451d083c786f27ff254360",
+        "size_bytes": 474550
       },
       {
         "git_mode": "100644",
@@ -46870,7 +46870,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-ecosystem-capabilities.py",
-        "sha256": "9c44a56d7c8354bc1510f728ef0fa8e01d63a4b3d9b637064f5e767277c24b2d",
+        "sha256": "bd6e5ec1f1612201e19b81a35a93366a995811580049ef6b3f642991a783aa67",
         "size_bytes": 72358
       },
       {
@@ -47716,7 +47716,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-method-catalog.py",
-        "sha256": "e99755dd62619b4b4c1e44dad514d5dde5156850cbf18b21ae093ccec1a85e85",
+        "sha256": "5a7a879851a37af205c8b2137c459f8ceeea3bc5ffb2f7b421032f6fbc8f2d6c",
         "size_bytes": 73167
       },
       {
@@ -48416,7 +48416,7 @@
         "size_bytes": 8040
       }
     ],
-    "entries_sha256": "28f9f5508a82781a49f4fcfabb04e52872d281df68dda087e62eb923ef4dffa1",
+    "entries_sha256": "ecec584d6fd2e8a028991e73b97ad88860612839262bd65d495579b738fb8010",
     "entry_count": 8045
   },
   "subprojections": [
@@ -48445,7 +48445,7 @@
       ]
     },
     {
-      "entries_sha256": "d662a9bc5c4c08eaa5c9b1f993487d3c4fec331017d89dce2fd209d69d3fd8b7",
+      "entries_sha256": "dff661221b3c06bbf49d9653a2d047d8a23563e454a8e2d7b55a58edbb298d65",
       "entry_count": 3,
       "name": "release_documents",
       "selectors": [

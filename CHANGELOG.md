@@ -7,6 +7,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- Preserve the midpoint between adjacent binary64 values in principal component scores and partial least squares predictions. Fitted parameter hashes now use version 2 for both projectors. [Regression cases](crates/pid-core/tests/centered_moments.rs)
+
 - Correct the verification record for the November foundation guide. Two local builds reproduced the PDF. Its strict native Linux build remains open. The Ubuntu v5 check applies to the September edition. [Edition evidence](audit/evidence/categorical-proofs-and-print-editions-2026-12-01.md#two-editions-of-the-foundation-guide)
 - Explain the eight previously checked finite-order statements behind the categorical prefix result. The example computes a positive output at a position with zero input weight and gives the exact error from retaining two degrees. [Results guide](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#which-positions-get-positive-weight-after-taking-a-logarithm)
 

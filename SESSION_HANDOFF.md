@@ -1,4 +1,9 @@
-# Session handoff — updated 2 December 2026
+# Session handoff — updated 10 December 2026
+
+## Centering in fitted projections
+
+The November standardizer fix left separate centering code in the PCA and PLS projectors. On the represented inputs 2⁵³ − 1 and 2⁵³, the earlier one-component PLS fit predicted −1 and 0 for training responses −1 and 1. The slope of the line through those points is 2. Both projectors now keep the fitted center in translated coordinates. An intermediate repair still gave 0.5 at input zero when both columns followed the identity line on the same large adjacent inputs. PLS now accumulates the separate input and mean products with the same represented coefficient. The final regression evaluates that line on five distant rows as well as the training pair. The parameter hash revisions distinguish earlier fits. [Rust regression cases](crates/pid-core/tests/centered_moments.rs)
+
 
 The current results guide explains the eight existing finite-order statements used in the categorical prefix calculation. It gives the positive positions, the exact total truncation error and a four-position example. Read the [worked calculation](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#which-positions-get-positive-weight-after-taking-a-logarithm) with the [local acceptance record](audit/evidence/prefix-mgw-mean-formal-verification-2026-09-08/dependencies/generic-acceptance.json). The five three-source certificate programmes retain their recorded open status.
 
