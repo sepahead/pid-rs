@@ -7,6 +7,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- Require serde_json 1.0.157 or later in the workspace. The separate exact-count certifier uses 1.0.157 and checks the published July result against its original dependency record.
+
 - Preserve the midpoint between adjacent binary64 values in principal component scores and partial least squares predictions. Fitted parameter hashes now use version 2 for both projectors. [Regression cases](crates/pid-core/tests/centered_moments.rs)
 
 - Correct the verification record for the November foundation guide. Two local builds reproduced the PDF. Its strict native Linux build remains open. The Ubuntu v5 check applies to the September edition. [Edition evidence](audit/evidence/categorical-proofs-and-print-editions-2026-12-01.md#two-editions-of-the-foundation-guide)

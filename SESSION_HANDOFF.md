@@ -1,4 +1,6 @@
-# Session handoff — updated 10 December 2026
+# Session handoff — updated 11 December 2026
+
+The current builds use serde_json 1.0.157. The strict-neighbour example reproduced its published JSON byte for byte with this version. The finite bootstrap study records its original source and dependency versions. [Strict-neighbour evidence](audit/research/strict-neighbour-count-geometry/EVIDENCE.md) · [Bootstrap replay](audit/evidence/finite-copy-bootstrap-coverage/README.md)
 
 ## Centering in fitted projections
 

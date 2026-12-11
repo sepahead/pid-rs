@@ -55,8 +55,8 @@ REQUIRED_RECORDED_LOCAL = frozenset({
     "publication.tex", "body.tex", "pid-rs-report-tables.sty",
     "pid-rs-workflow-publication.sty", *(name + ".pdf" for name in FIGURE_NAMES),
 })
-MANIFEST = ASSETS + "publication-inputs-v17.json"
-MANIFEST_SHA = "5ffdaa305fbf3244874809caf14b8bea9054b482e81cf08facbc9b6897c39486"
+MANIFEST = ASSETS + "publication-inputs-v18.json"
+MANIFEST_SHA = "e8681f9bccbb9611af8d9c64347a5b3bdad59e3d2f2ae25cb235e86088ea81fd"
 RUNTIME = "audit/formal/lean-prefix-mgw-mean/replay-support/runtime.py"
 RUNTIME_SHA = "bd8a9f2272a20422863c9902ce2148d2957471bb958d13949fece923cb6a7f5d"
 EXPECTED_PDF_SHA = "6fc4cfbe5bb71037515c4ebdd3119b20e6e970ce6f117e1b9659b44a728b565a"

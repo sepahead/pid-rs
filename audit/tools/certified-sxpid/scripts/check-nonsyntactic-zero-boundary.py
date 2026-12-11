@@ -25,6 +25,13 @@ EVIDENCE = (
     REPOSITORY_ROOT
     / "audit/evidence/sxpid2-exact-product-nonsyntactic-zero-boundary.json"
 )
+HISTORICAL_CHECKER = (
+    REPOSITORY_ROOT
+    / "audit/evidence/certified-sxpid2-boundary-replay-20260728"
+    / "check-nonsyntactic-zero-boundary.py.txt"
+)
+HISTORICAL_LOCK_SHA256 = "130555748aff0a0bf78a1421b0163922d2315fbb3f27c20eedd245ede4d250e6"
+CURRENT_LOCK_SHA256 = "2dc1ed959c10018f15923bcf4fca11fc735068c3dafc7fe33b5080060aa6b6d7"
 WITNESS = (0, 0, 1, 1, 1, 4, 1, 0)
 WITNESS_IDENTITY = ("atom", "unique_one", "net")
 SHA256_PATTERN = re.compile(r"[0-9a-f]{64}")
@@ -92,8 +99,8 @@ def _arguments(argv: Sequence[str] | None = None) -> argparse.Namespace:
         "--update-evidence",
         action="store_true",
         help=(
-            "replace the committed historical execution receipt; ordinary qualification "
-            "is read-only and compares its declared stable projection"
+            "reserved for the original July edition; save standard output "
+            "to retain a receipt for the current lockfile"
         ),
     )
     return parser.parse_args(argv)
@@ -314,8 +321,53 @@ def _reseal(certificate: dict[str, Any]) -> bytes:
     return exact.canonical_json_bytes(certificate)
 
 
+def _compare_with_historical_receipt(
+    live: dict[str, Any], certificate: dict[str, Any], historical: dict[str, Any]
+) -> None:
+    current = _evidence_projection(live)
+    previous = _evidence_projection(historical)
+    current_bindings = current["bindings"]
+    previous_bindings = previous["bindings"]
+    current_script = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    previous_script = hashlib.sha256(HISTORICAL_CHECKER.read_bytes()).hexdigest()
+    exact.require(
+        current_bindings.pop("boundary_script_sha256") == current_script
+        and previous_bindings.pop("boundary_script_sha256") == previous_script,
+        "boundary checker does not match its edition",
+    )
+    exact.require(
+        current_bindings.pop("live_certificate_replay_projection_sha256")
+        == _certificate_replay_projection_digest(certificate),
+        "current boundary certificate projection disagrees with its receipt",
+    )
+    live_lock = hashlib.sha256((SCRIPT_DIR.parent / "Cargo.lock").read_bytes()).hexdigest()
+    exact.require(
+        certificate["payload"]["tool_binding"]["cargo_lock_sha256"] == CURRENT_LOCK_SHA256
+        and live_lock == CURRENT_LOCK_SHA256,
+        "boundary certificate requires the reviewed current lockfile",
+    )
+    # The July receipt binds the previous lockfile inside the full projection.
+    # Substitute that single leaf in a comparison copy after checking the live certificate.
+    comparison = copy.deepcopy(certificate)
+    comparison["payload"]["tool_binding"]["cargo_lock_sha256"] = HISTORICAL_LOCK_SHA256
+    _reseal(comparison)
+    exact.require(
+        previous_bindings.pop("live_certificate_replay_projection_sha256")
+        == _certificate_replay_projection_digest(comparison),
+        "current boundary certificate differs from July beyond the reviewed lockfile",
+    )
+    exact.require(
+        current == previous,
+        "live boundary result changed the committed declared stable evidence projection",
+    )
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     arguments = _arguments(argv)
+    exact.require(
+        not arguments.update_evidence,
+        "the July execution receipt is immutable; save standard output to retain the current receipt",
+    )
     cases: list[dict[str, Any]] = []
     tables_checked = 0
     coordinates_checked = 0
@@ -452,15 +504,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             "higher-source, continuous-PID, or downstream-validity claim follows."
         ),
     }
-    if arguments.update_evidence:
-        EVIDENCE.parent.mkdir(parents=True, exist_ok=True)
-        EVIDENCE.write_bytes(exact.canonical_json_bytes(payload) + b"\n")
-    else:
-        committed = _load_committed_evidence()
-        exact.require(
-            _evidence_projection(payload) == _evidence_projection(committed),
-            "live boundary result changed the committed declared stable evidence projection",
-        )
+    _compare_with_historical_receipt(payload, certificate, _load_committed_evidence())
     print(json.dumps(payload, sort_keys=True, separators=(",", ":")))
     return 0
 

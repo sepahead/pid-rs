@@ -168,10 +168,10 @@ EXPECTED_RETAINED_HISTORICAL_PACKET_SHA256 = {
 }
 EXPECTED_REVIEWED_DOCUMENTATION_SHA256 = {
     "audit/tools/certified-sxpid/README.md": (
-        "61171ae73138570ecede4b1607b04f576807b6e92af1538539b38a0fca21f063"
+        "e4a4db2ed9d7066258fd30ad1bb7bbe1b2d36280ba0c626c257aa2f82ec26c25"
     ),
     "scripts/README.md": (
-        '8ce19c2d091cd3cf34190d2602ab3c3c745f31707c9c25651389d64e095b8c6e'
+        '7e1ab2bb137a066745b337a82da3b5177c164731016f2890a30b609bb184adc8'
     ),
 }
 EXPECTED_CATALOG_METHOD_PROJECTION_SHA256 = (
@@ -213,7 +213,15 @@ EXPECTED_SUPPORT_GATE_SHA256 = {
         "7f8dccbcd78c49973712268660fc6336c4ea236ad2f33976149dd275057d2f3b"
     ),
 }
+HISTORICAL_BOUNDARY_CHECKER = (
+    "audit/evidence/certified-sxpid2-boundary-replay-20260728/"
+    "check-nonsyntactic-zero-boundary.py.txt"
+)
 EXPECTED_REVIEWED_EXECUTABLE_EVIDENCE_SHA256 = {
+    HISTORICAL_BOUNDARY_CHECKER: "04dc49e0ad42cd7b931aa51a3602f58dc789483c23d4aff4de5de8d25716efbf",
+    "audit/tools/certified-sxpid/scripts/check-nonsyntactic-zero-boundary.py": (
+        "1027a4e655a9fe770af6034e43382e544cd8961cd1457c3d1a79d0537bd4cd00"
+    ),
     "audit/evidence/sxpid2-exact-log-product-hostile-4.33.0.json": (
         "01e6e00f72a1ae75aa9f31e148b5685d38b2d82b2477aa8bc55ccfa333ebf84c"
     ),
@@ -1406,9 +1414,7 @@ def validate(snapshot: Snapshot) -> None:
     )
     require(
         boundary_bindings.get("boundary_script_sha256")
-        == snapshot.sha256[
-            "audit/tools/certified-sxpid/scripts/check-nonsyntactic-zero-boundary.py"
-        ],
+        == snapshot.sha256[HISTORICAL_BOUNDARY_CHECKER],
         "boundary evidence script binding drifted",
     )
     require(
@@ -1459,10 +1465,7 @@ def validate(snapshot: Snapshot) -> None:
             "boundary_evidence_sha256",
             "audit/evidence/sxpid2-exact-product-nonsyntactic-zero-boundary.json",
         ),
-        (
-            "boundary_script_sha256",
-            "audit/tools/certified-sxpid/scripts/check-nonsyntactic-zero-boundary.py",
-        ),
+        ("boundary_script_sha256", HISTORICAL_BOUNDARY_CHECKER),
         (
             "exact_product_self_test_sha256",
             "audit/tools/certified-sxpid/scripts/check-exact-products-self-test.py",

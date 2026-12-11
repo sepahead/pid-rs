@@ -669,7 +669,7 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
         "c4b658a58f5afa93a25d918183de2f4e53559050c64f0bd723b5ed8f39a5e318"
     ),
     "AGENTS.md": "cfdfe3c80f94fe35db0a1cab2c1bfd003ec06a64966efeb9100c4a58b7971b22",
-    "CHANGELOG.md": "951f373e378603bba19cd6794a161fef82bf8513e4ea3ad302cf2df39cdfe6af",
+    "CHANGELOG.md": "6f33649191145df997215fe17e25b0f6b6a671e82763f3972f16010ead81ec5a",
     "MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md": (
         "6ef6a9d1c81468db3c3698ccb5f65f1879d22c97db65ec5dd74b799a6ab62be7"
     ),
@@ -702,12 +702,12 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
     "output/pdf/mathematical-problem-solving-workflow.rendering-receipt.tsv": (
         "094c0ca99b86c473c4531be2216850c5f6499db9b3d5025e14658e70271402fe"
     ),
-    "scripts/README.md": '8ce19c2d091cd3cf34190d2602ab3c3c745f31707c9c25651389d64e095b8c6e',
+    "scripts/README.md": '7e1ab2bb137a066745b337a82da3b5177c164731016f2890a30b609bb184adc8',
     "scripts/check-certified-sxpid2-claim-self-test.py": (
-        "7a8127d281108149fba5d81176f0d1c0b54c7cd79aab27b2f3a71282b66b631b"
+        "d148606d7e2772e204cd5f686672d2fd981ed49b05d84e7796622675245ab6ab"
     ),
     "scripts/check-certified-sxpid2-claim.py": (
-        '178b8ab938c30bb9b557b67e98cec4a221ff2b46878ddc0609b04ebaf93a3637'
+        'bf5bb2b668306a81a00a6585163bc42b669971ce8770f3344cb5023f4c44420d'
     ),
     "scripts/check-cargo-deny-toolchain-self-test.sh": (
         "f1cf41670f187b622b1da2d5ca03faebad4cdc8111dfe6de6ac53e769f8c15cf"

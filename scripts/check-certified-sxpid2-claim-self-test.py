@@ -238,6 +238,7 @@ EXPECTED_CURRENT_CLOSURE_BINDING_DIFFERENCES = frozenset(
         "execution-container-added:scripts/check-cargo-deny-toolchain-self-test.sh",
         "execution-container-added:scripts/check-cargo-deny-toolchain.sh",
         "release-audit-line:justfile",
+        "reviewed-documentation:audit/tools/certified-sxpid/README.md",
         "reviewed-documentation:scripts/README.md",
         "support-gate:scripts/check-formal-pdf-set.sh",
     }
@@ -527,6 +528,43 @@ def validate_digest_mapping(
     )
 
 
+def reconstruct_before_boundary_lock_update(source: bytes) -> bytes:
+    """Check and reverse the three exact edits to the July receipt's source bindings."""
+    text = source.decode("utf-8")
+    assignments = '''HISTORICAL_BOUNDARY_CHECKER = (
+    "audit/evidence/certified-sxpid2-boundary-replay-20260728/"
+    "check-nonsyntactic-zero-boundary.py.txt"
+)
+EXPECTED_REVIEWED_EXECUTABLE_EVIDENCE_SHA256 = {
+    HISTORICAL_BOUNDARY_CHECKER: "04dc49e0ad42cd7b931aa51a3602f58dc789483c23d4aff4de5de8d25716efbf",
+    "audit/tools/certified-sxpid/scripts/check-nonsyntactic-zero-boundary.py": (
+        "1027a4e655a9fe770af6034e43382e544cd8961cd1457c3d1a79d0537bd4cd00"
+    ),
+'''
+    text = replace_once(
+        text, assignments, "EXPECTED_REVIEWED_EXECUTABLE_EVIDENCE_SHA256 = {\n",
+        "boundary checker editions and digests",
+    )
+    text = replace_once(
+        text,
+        "        == snapshot.sha256[HISTORICAL_BOUNDARY_CHECKER],",
+        '''        == snapshot.sha256[
+            "audit/tools/certified-sxpid/scripts/check-nonsyntactic-zero-boundary.py"
+        ],''',
+        "July boundary receipt source",
+    )
+    text = replace_once(
+        text,
+        '        ("boundary_script_sha256", HISTORICAL_BOUNDARY_CHECKER),',
+        '''        (
+            "boundary_script_sha256",
+            "audit/tools/certified-sxpid/scripts/check-nonsyntactic-zero-boundary.py",
+        ),''',
+        "July boundary portability source",
+    )
+    return text.encode("utf-8")
+
+
 def validate_checker_source_reconstruction(
     anchor_raw: bytes, candidate_raw: bytes
 ) -> ast.Module:
@@ -614,7 +652,8 @@ def validate_checker_source_reconstruction(
         anchor_raw, "<cb3f-certified-checker>"
     )
     candidate_source, candidate_tree = parse_python_source(
-        reconstructed_raw, "<reconstructed-certified-checker>"
+        reconstruct_before_boundary_lock_update(reconstructed_raw),
+        "<reconstructed-certified-checker>",
     )
 
     anchor_execution_segment, anchor_execution = top_level_assignment(
@@ -812,8 +851,10 @@ def validate_checker_source_reconstruction(
         candidate_support, SUPPORT_GATE_PATHS, "candidate support-gate rebind"
     )
     require(
-        candidate_documentation[AUDIT_TOOL_README]
-        == anchor_documentation[AUDIT_TOOL_README],
+        anchor_documentation[AUDIT_TOOL_README]
+        == "61171ae73138570ecede4b1607b04f576807b6e92af1538539b38a0fca21f063"
+        and candidate_documentation[AUDIT_TOOL_README]
+        == "e4a4db2ed9d7066258fd30ad1bb7bbe1b2d36280ba0c626c257aa2f82ec26c25",
         "audit-tool README digest changed",
     )
     binding_differences = {

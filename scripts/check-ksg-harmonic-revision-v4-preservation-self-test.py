@@ -27,7 +27,7 @@ CURRENT_CATALOG_SCHEMA_HELPER_RELATIVE = "scripts/json_schema_subset.py"
 SOURCE_MATERIALIZER_RELATIVE = "scripts/materialize-public-api-source.sh"
 COMPONENT_SHA256 = {
     "scripts/check-method-catalog.py": (
-        "e99755dd62619b4b4c1e44dad514d5dde5156850cbf18b21ae093ccec1a85e85"
+        "5a7a879851a37af205c8b2137c459f8ceeea3bc5ffb2f7b421032f6fbc8f2d6c"
     ),
     "scripts/check-method-catalog-self-test.py": (
         "6614f0424747d959a4ec1326f4bcacccd88569543a47e7b2ed06969ca4798aac"
@@ -46,7 +46,7 @@ COMPONENT_SHA256 = {
     ),
 }
 COMPONENT_ROSTER_SHA256 = (
-    "4d8aa453baf67bec80b0f6fc9921d662adc6e067dab9e28ee8ed387eeeabf6e9"
+    "970c9f7276684664bca4d3d84e85fa20be6ea6361e3a8561539832b59e75f68f"
 )
 SUCCESS_LINE = (
     "KSG revision-4 preservation check passed: 6 pinned components; "

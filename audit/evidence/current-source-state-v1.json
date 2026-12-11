@@ -412,8 +412,8 @@
       {
         "git_mode": "100644",
         "path": "CHANGELOG.md",
-        "sha256": "e8a06f253619a030f6ecfcb1b713fda071241bd95fdc972b3325ddd0632d0f7c",
-        "size_bytes": 365395
+        "sha256": "6f33649191145df997215fe17e25b0f6b6a671e82763f3972f16010ead81ec5a",
+        "size_bytes": 365577
       },
       {
         "git_mode": "100644",
@@ -442,14 +442,14 @@
       {
         "git_mode": "100644",
         "path": "Cargo.lock",
-        "sha256": "2a390c1a3f468ed938e8c2e6597e78b26b933761c6200b0bf5e01d4b75f3c81d",
+        "sha256": "ff973ec4209d35419b6d65de20b78c8c5ca01c5ef9954300d4dbfa9c186562d4",
         "size_bytes": 22302
       },
       {
         "git_mode": "100644",
         "path": "Cargo.toml",
-        "sha256": "e4011f053cb49a0378b2118bce9c50cd440eb603ac7efe8011a6f16dc344eea4",
-        "size_bytes": 1574
+        "sha256": "63509ddaeb2f657c88a8d37f026146731725eddebc24b817827e89dfd7a9191e",
+        "size_bytes": 1578
       },
       {
         "git_mode": "100644",
@@ -670,8 +670,8 @@
       {
         "git_mode": "100644",
         "path": "SESSION_HANDOFF.md",
-        "sha256": "9a8fb0a083e36665acdfd20f2916d9c393dc60465f0e6733bfa577b969ce95eb",
-        "size_bytes": 99872
+        "sha256": "501f28c7089d6e78ecfd710c5ea1443173e1c79d08fca0664ce27092523316cd",
+        "size_bytes": 100255
       },
       {
         "git_mode": "100644",
@@ -3606,6 +3606,12 @@
         "path": "audit/evidence/centered-binary64-moments-2026-11-18.md",
         "sha256": "1afd8d0412e3726c6630c36dd4ebb539128f63dea0b2218e0c61c3e69b51be27",
         "size_bytes": 4991
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/evidence/certified-sxpid2-boundary-replay-20260728/check-nonsyntactic-zero-boundary.py.txt",
+        "sha256": "04dc49e0ad42cd7b931aa51a3602f58dc789483c23d4aff4de5de8d25716efbf",
+        "size_bytes": 17131
       },
       {
         "git_mode": "100644",
@@ -19258,7 +19264,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/mathematical-results-guide-current/edition.json",
-        "sha256": "a3a77ae35185adec4aad2f433724deb48ab596e434ce82b258df715b5a6bf620",
+        "sha256": "4e12fb08663a4e9172f835b2788dd045e2f60a1450795a7a98a9c065fe349d92",
         "size_bytes": 306420
       },
       {
@@ -19632,6 +19638,12 @@
         "path": "audit/formal/latex/mgw-fixed-world/publication-inputs-v17.json",
         "sha256": "5ffdaa305fbf3244874809caf14b8bea9054b482e81cf08facbc9b6897c39486",
         "size_bytes": 77431
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/latex/mgw-fixed-world/publication-inputs-v18.json",
+        "sha256": "e8681f9bccbb9611af8d9c64347a5b3bdad59e3d2f2ae25cb235e86088ea81fd",
+        "size_bytes": 77347
       },
       {
         "git_mode": "100644",
@@ -20184,6 +20196,12 @@
         "path": "audit/formal/latex/real-occupancy-sensors/publication-inputs-v14.json",
         "sha256": "63ef7d403e2be37feb0731ece93a44bdc9dcd4c6b7489771dcbf41be5873037e",
         "size_bytes": 58013
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/latex/real-occupancy-sensors/publication-inputs-v15.json",
+        "sha256": "5bfce5409552611e3e2378a0f76857daf78ee2a04d358a52c6ad091c7c5f8f8f",
+        "size_bytes": 57929
       },
       {
         "git_mode": "100644",
@@ -42094,7 +42112,7 @@
       {
         "git_mode": "100644",
         "path": "audit/research/strict-neighbour-count-geometry/native/Cargo.lock",
-        "sha256": "e687bff075c9a471efd4b5384440b978b6a7d2afedf522a9fc67b42bf43b3a35",
+        "sha256": "ba41e727568d713dd0f664b6a6bbdc83e3a5cd13a87ff6c35c78cb2fc75bff41",
         "size_bytes": 9557
       },
       {
@@ -43996,20 +44014,20 @@
       {
         "git_mode": "100644",
         "path": "audit/tools/certified-sxpid/Cargo.lock",
-        "sha256": "130555748aff0a0bf78a1421b0163922d2315fbb3f27c20eedd245ede4d250e6",
+        "sha256": "2dc1ed959c10018f15923bcf4fca11fc735068c3dafc7fe33b5080060aa6b6d7",
         "size_bytes": 6175
       },
       {
         "git_mode": "100644",
         "path": "audit/tools/certified-sxpid/Cargo.toml",
-        "sha256": "430688e7fde7feee36134e5bf385b39dc7b120efcbdaae3b0551ca6e5fb1adce",
+        "sha256": "5eef0890f527f39c935c3f37e8060ba9785238eabdbfff11cfcb6829cc0d496b",
         "size_bytes": 865
       },
       {
         "git_mode": "100644",
         "path": "audit/tools/certified-sxpid/README.md",
-        "sha256": "61171ae73138570ecede4b1607b04f576807b6e92af1538539b38a0fca21f063",
-        "size_bytes": 27249
+        "sha256": "e4a4db2ed9d7066258fd30ad1bb7bbe1b2d36280ba0c626c257aa2f82ec26c25",
+        "size_bytes": 26793
       },
       {
         "git_mode": "100644",
@@ -44056,8 +44074,8 @@
       {
         "git_mode": "100644",
         "path": "audit/tools/certified-sxpid/scripts/check-nonsyntactic-zero-boundary.py",
-        "sha256": "04dc49e0ad42cd7b931aa51a3602f58dc789483c23d4aff4de5de8d25716efbf",
-        "size_bytes": 17131
+        "sha256": "1027a4e655a9fe770af6034e43382e544cd8961cd1457c3d1a79d0537bd4cd00",
+        "size_bytes": 19256
       },
       {
         "git_mode": "100644",
@@ -45862,8 +45880,8 @@
       {
         "git_mode": "100644",
         "path": "fuzz/Cargo.lock",
-        "sha256": "9de72cc525f6b084bf1e54cdafe30b94daf13eece7deae4e1b81a8eb8b311703",
-        "size_bytes": 11449
+        "sha256": "8668eee9850cf6235c37950f59580dd4dfa35a509c55c43b157237063e3bf933",
+        "size_bytes": 12364
       },
       {
         "git_mode": "100644",
@@ -46492,8 +46510,8 @@
       {
         "git_mode": "100644",
         "path": "scripts/README.md",
-        "sha256": "8ce19c2d091cd3cf34190d2602ab3c3c745f31707c9c25651389d64e095b8c6e",
-        "size_bytes": 323611
+        "sha256": "7e1ab2bb137a066745b337a82da3b5177c164731016f2890a30b609bb184adc8",
+        "size_bytes": 323552
       },
       {
         "git_mode": "100755",
@@ -46546,7 +46564,7 @@
       {
         "git_mode": "100755",
         "path": "scripts/build-mgw-fixed-world-pdf.py",
-        "sha256": "d413bb1f0f0797be85839ad741edfcac30c2b7e9d16d5143acccded97392c359",
+        "sha256": "2ce00e02271b37fc8c0424348a50931fef3bda54c94e6bf161cea71da0605564",
         "size_bytes": 44038
       },
       {
@@ -46594,7 +46612,7 @@
       {
         "git_mode": "100755",
         "path": "scripts/build-recorded-office-sensors-pdf.py",
-        "sha256": "393f77daecd1aef0d46ba0ab4c1c6e667c8db2cf28db55de2007d212ee223a8b",
+        "sha256": "950fab52edb957043db4aece2933d3a21abd6c19c0af0a5511620b344a381360",
         "size_bytes": 23403
       },
       {
@@ -46798,14 +46816,14 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-certified-sxpid2-claim-self-test.py",
-        "sha256": "7a8127d281108149fba5d81176f0d1c0b54c7cd79aab27b2f3a71282b66b631b",
-        "size_bytes": 131909
+        "sha256": "d148606d7e2772e204cd5f686672d2fd981ed49b05d84e7796622675245ab6ab",
+        "size_bytes": 133676
       },
       {
         "git_mode": "100644",
         "path": "scripts/check-certified-sxpid2-claim.py",
-        "sha256": "178b8ab938c30bb9b557b67e98cec4a221ff2b46878ddc0609b04ebaf93a3637",
-        "size_bytes": 90915
+        "sha256": "bf5bb2b668306a81a00a6585163bc42b669971ce8770f3344cb5023f4c44420d",
+        "size_bytes": 91174
       },
       {
         "git_mode": "100755",
@@ -47056,13 +47074,13 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-ksg-harmonic-revision-v4-preservation-self-test.py",
-        "sha256": "a16dabfe96db72e031b035655a172bcb3eb30b68778473b4281c5f0a135e0754",
+        "sha256": "a223395af994ee83661dea69d374e18e7320e932ed30c11308dda638f639738c",
         "size_bytes": 21369
       },
       {
         "git_mode": "100644",
         "path": "scripts/check-ksg-harmonic-revision-v4-preservation.py",
-        "sha256": "7a969abcd31fb339fc702e32bebd35911b60a6d6910c4724d5301ae421dabd19",
+        "sha256": "88cdbfeb9c9daf133f956792e82faa7607d3450fe1268c5d3fabf4648aea3229",
         "size_bytes": 25209
       },
       {
@@ -47410,7 +47428,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-lean-toolchain-freeze.py",
-        "sha256": "39aa7599402c93ed346cc30644df9534cfa71c6ea0094ecaf130126e8ce16091",
+        "sha256": "db8d272d96da92830013bfb601a813d44fb96a9110563349dc13ec95dea14fc2",
         "size_bytes": 140337
       },
       {
@@ -48416,8 +48434,8 @@
         "size_bytes": 8040
       }
     ],
-    "entries_sha256": "ecec584d6fd2e8a028991e73b97ad88860612839262bd65d495579b738fb8010",
-    "entry_count": 8045
+    "entries_sha256": "6b6271468735830f6faac23f67162b7110a02cf0594286b5be55a6d42eb0c7f7",
+    "entry_count": 8048
   },
   "subprojections": [
     {
@@ -48429,8 +48447,8 @@
       ]
     },
     {
-      "entries_sha256": "3e3c02b2c1e18dc6646fe7de3ecec17cbcb7238e13c775d6ddbbff3eb7c895eb",
-      "entry_count": 2595,
+      "entries_sha256": "994a61eac50d6d4bfb0661ef0d297b00901b5a08af5c8c5914d57466c5124a3a",
+      "entry_count": 2597,
       "name": "formal_sources_and_receipts",
       "selectors": [
         "audit/formal/"
@@ -48445,7 +48463,7 @@
       ]
     },
     {
-      "entries_sha256": "dff661221b3c06bbf49d9653a2d047d8a23563e454a8e2d7b55a58edbb298d65",
+      "entries_sha256": "dbd9f30090754d627946be9f4959b6f1c8fbdde8f7ee64754f499483872d72c0",
       "entry_count": 3,
       "name": "release_documents",
       "selectors": [

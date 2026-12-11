@@ -2695,19 +2695,21 @@ boundary are in `audit/formal/EXACT_LOG_PRODUCT_SXPID2_ASSURANCE.md` and the ren
 `output/pdf/exact-log-product-sxpid2-assurance.pdf`; code is not used as a substitute for that
 explanation.
 
-The non-syntactic-boundary command is read-only by default. It verifies a fresh certificate,
-compares all bounded findings and stable bindings with the historical receipt, and writes the
-complete live receipt only to standard output. Exactly two outer execution bindings may differ:
-the executable digest and the full certificate digest. A replacement stable binding covers the
-certificate payload after its full envelope digest and exact inventories are checked and only one
-source-manifest leaf plus three build-environment leaves are removed: runtime source-manifest
-digest, Rust version, build host, and build target. Fifty-one hostile controls bind the exclusion
-and retention sets and malformed cases. A complete recorded-schema scalar-leaf sweep additionally
-mutates 276 outer and 960 certificate leaves, recovering exactly the declared 274+2 and 956+4
-changed/invariant partitions. Use `--update-evidence` only for an intentional reviewed custody
-transition. The recorded
-same-host replay is not cross-platform validation and the projection is not executable, source,
-dependency, or portable-semantic identity.
+The non-syntactic-boundary command verifies the current certificate and prints the full
+receipt. Redirect standard output to a new file to keep it. The July receipt stays at its
+original path. The current command rejects the July `--update-evidence` option.
+
+The December comparison checks the patched Cargo.lock digest in the live certificate and
+on disk. In a separate copy of the certificate it substitutes the July lockfile digest. The
+result must give the complete July certificate projection. Each receipt must identify its
+own checker. All cases, findings and other stable receipt fields must match. The printed
+receipt retains the actual current identities.
+
+The July comparison excluded the executable and full certificate digests from the outer
+receipt. Its certificate projection excluded the runtime source manifest, Rust version,
+build host and build target. Fifty-one controls checked these rules. Single-field changes
+to 276 receipt values and 960 certificate values changed 274 and 956 projections,
+respectively. The July replay used one host.
 
 `check-mathematical-workflow-pdf.sh` rebuilds the self-contained mathematical problem-solving
 workflow from `audit/formal/latex/mathematical-problem-solving-workflow.tex` and compares it with

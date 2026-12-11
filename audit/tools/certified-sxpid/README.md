@@ -373,32 +373,28 @@ product is one and is therefore `certified_exact_zero`. This is the negative cou
 invalidated the former empty-term-only completeness assumption; the old behavior is retained as a
 failed result, not erased.
 
-The tracked boundary JSON is a historical execution receipt. Ordinary invocation is now
-read-only: it recomputes the full result, verifies the live certificate, compares a declared
-stable projection, and emits the complete live receipt to standard output without changing the
-tracked file. The outer projection excludes exactly the executable and full-certificate digests.
-It instead equality-binds a narrower certificate replay digest: after validating the complete
-payload digest and exact tool/build inventories, that digest removes only the runtime source
-manifest plus the Rust-version, build-host, and build-target leaves. Profile, cache, encoding,
-lockfile, distribution-status, report, coordinate, and claim-boundary fields remain bound.
-Fifty-one independent controls fix both inventories, challenge every excluded and retained
-class, and reject malformed envelopes and dynamic metadata. `--update-evidence` is an explicit
-custody transition for a reviewed reseal; it is never the ordinary CI mode.
-A separate exhaustive scalar-leaf mutation pass mutates all 276 outer-receipt leaves and all 960
-certificate-payload leaves one at a time. It recovers exactly the declared partitions:
-274 changed plus two invariant outer leaves, and 956 changed plus four invariant certificate
-leaves. These 1,236 mutations establish complete scalar-leaf sensitivity for the recorded schemas;
-they do not cover structural rewrites, future schemas, parser faults, or hash collisions.
+The tracked boundary JSON records the July execution. The current checker recomputes all
+cases, verifies the complete live certificate, and checks its Cargo.lock digest against the
+reviewed December lockfile on disk. A separate copy of the certificate receives the July
+lockfile digest. Its complete replay projection must equal the recorded July digest.
+Each receipt must identify its own checker. All cases, findings and other stable receipt
+fields must agree. The current checker writes the full live receipt, with its actual identities,
+to standard output. Redirect this output to a new file to keep it. The current checker rejects
+the July `--update-evidence` option.
 
-The retained negative result was an execution-receipt overwrite across rebuilt artifacts, not a
-mathematical mismatch: the old
-and current same-host certificates differed only in the runtime source-manifest binding and
-therefore their outer payload digests, while their narrowed replay projection agreed. No second
-operating system or architecture was exercised by that corrective replay, so the contract uses
-a declared variable-field projection and is not cross-build or cross-platform validated. The
-machine record is
-`audit/evidence/certified-sxpid2-boundary-replay-portability-20260728.json`. None of these
-projections replaces full source, dependency, executable, claim-packet, or release custody.
+The July comparison excluded two outer fields, the executable digest and the full certificate
+digest. Its certificate projection excluded the runtime source manifest, Rust version, build
+host and build target after checking the payload digest and field inventories. The projection
+retained the profile, cache, encoding, lockfile, distribution status, report, coordinates and
+claim boundary. Fifty-one controls checked the exclusions, retained fields and invalid inputs.
+Changing each of 276 outer fields and 960 certificate fields changed the projection in 274 and
+956 cases, respectively.
+
+The July failure occurred when a replay with a rebuilt executable overwrote the recorded
+receipt. The two certificate payloads then differed only in their runtime source-manifest
+field. Their full digests differed and their replay projections agreed. That replay used one
+host and one operating system. The July record gives the original evidence and its scope.
+[July replay record](../../evidence/certified-sxpid2-boundary-replay-portability-20260728.json)
 
 The self-contained proof and retained failure analysis are available as
 [`EXACT_LOG_PRODUCT_SXPID2_ASSURANCE.md`](../../formal/EXACT_LOG_PRODUCT_SXPID2_ASSURANCE.md),
