@@ -55,3 +55,82 @@ assumptions, negative results and sources.
 
 Cite Sepehr Mahmoudian (2026), *Can another reading make a decision safer?*,
 with the exact revision and [software citation](../../../CITATION.cff).
+
+## Can 30,000 observations settle the sign?
+
+Suppose a recording has two binary inputs and a binary response.
+Can we conclude that the population synergy is positive? This is a
+worked calculation with hypothetical counts. The sampling design
+changes the answer that one sufficient bound gives.
+
+**Published definition.** [Makkeh, Gutknecht and Wibral](https://arxiv.org/pdf/2002.03356v5)
+define the categorical shared-exclusion measure. The signed value of
+a match is the natural logarithm of the probability of the observed
+response given that match, divided inside the logarithm by its
+unconditional probability. A nat is the unit for this logarithm.
+Use the match on either input to compute redundancy.
+
+**Observed table.** Read the first two bits as the ordered inputs and
+the third as the response. Suppose each of 000, 011, 101 and 110 occurs
+7,500 times. The other four triples are absent. A match on either
+input includes three of the four observed triples. Only one gives the
+observed response. Its frequency rises from one third among matches to
+one half if we instead use the entire table. The signed redundancy is
+therefore $\ln[(1/3)/(1/2)]=\ln(2/3)$. Either input alone leaves both
+responses equally likely. The pair determines the response on the table.
+Synergy equals the information of the pair minus both individual
+informations plus redundancy. The result is
+$\ln 2-0-0+\ln(2/3)=\ln(4/3)$, about 0.287682 nats.
+The counting argument is exact. The population may also generate the
+four unobserved triples.
+
+**What pid-rs contributes.** [Janson](https://doi.org/10.1002/rsa.20008)
+gives the probability argument for dependent sums. The project applies
+it to [cell frequencies](../../../DEPENDENCY_COLORED_SXPID_CONCENTRATION.md)
+and bounds how the [averaged atoms change](../../../SUPPORT_CHANGE_TOLERANT_AVERAGED_SXPID_CONTINUITY.md)
+even when some cells become empty. Equations 36–38 and the following
+table in the latter source give the ingredients below.
+
+Fix the number of rows $n=30000$, the coding and the groups before
+data collection. Each row has the same unknown distribution. Use $g$
+equal groups. Require mutual independence within each group. Dependence
+between groups is allowed. The sum of the square roots of the group
+sizes, squared, is $(g\sqrt{n/g})^2=gn$.
+Total variation distance is half the sum of absolute cell errors.
+Let $d$ be a candidate distance. There are $2^8-2=254$ nonempty proper
+subsets of eight cells. Substituting $2d$ for the sum of absolute errors
+in the frequency bound gives a tail bound of
+$254\exp[-n^2(2d)^2/(2gn)]$. Set it equal to 0.05. Taking logs gives
+$d=\sqrt{g\ln(254/0.05)/(2n)}$. At a fixed sample size this procedure
+covers the true distribution with probability at least 0.95.
+
+For synergy the four coefficients above have absolute value one.
+The three single-group rules and one two-group rule contribute
+$1+1+1+2=5$ groups, and the coefficients sum to zero. The radius
+for the population synergy in nats is therefore
+
+$$
+b=d[2+\ln(16/d^2)]+(2\cdot5+0)d=d[12+\ln(16/d^2)].
+$$
+
+Here $16$ is the greatest product of two nonnegative integer sizes
+with sum at most eight, attained at four and four. Subtract and add
+$b$ to the observed synergy. The displayed intervals round outwards.
+
+| Sampling design | Distance $d$ to six decimals | Radius $b$ in nats to six decimals | Interval in nats |
+|---|---:|---:|---:|
+| 30,000 independent trials | 0.011926 | 0.281809 | [0.0058, 0.5695] |
+| 10,000 independent trials each stored three times | 0.020656 | 0.465414 | [−0.1778, 0.7531] |
+
+In the second design put one copy of each trial in each group.
+The same empirical sign now has an interval that includes zero.
+This bound alone leaves the sign unresolved. More copies cannot
+supply new independent trials. Neither interval allows stopping when
+a sign first appears or choosing a coding after seeing the results.
+For actual time bins, independent trials or such groups need evidence.
+This example makes no claim that the bound is the smallest possible.
+
+The [calculation](check.py) uses rational arithmetic for the event
+probabilities and rounded logarithms for the displayed intervals.
+It is an offline illustration of the two published project bounds.
+No new estimator, public Rust interface or calibration experiment is involved.

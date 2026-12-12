@@ -221,3 +221,34 @@ PDF object check found an unapproved version of the PDF reader. The
 repeat used the prescribed version 6.21.4. No change was made to the
 reader policy. Reproduction of the printed pages and arithmetic is
 separate from fresh recording, fault injection and training.
+
+## Follow-up checks on 12 December
+
+The hosted 4.34.1 [proof check](https://github.com/sepahead/pid-rs/actions/runs/48976935581)
+on 7e520d1 passed. A separate [4.33 custody check](https://github.com/sepahead/pid-rs/actions/runs/48976888057)
+on the same revision rejected the changelog digest. The local check
+reproduced the exact mismatch. The previous current value matched
+90e2514. The only required change there is the digest of the updated
+current changelog. No change to a historical hash, Lean source, axiom
+list, proof receipt or pass condition follows from this mismatch.
+
+The additional sampling example is a substitution in existing results.
+For the binary table the observed response occurs once in each union
+of three supported triples. In row order the counts of ones in those
+unions are 2, 1, 1 and 2. A draft control mistakenly expected 1, 2, 2
+and 1, the counts of zeros. The event check rejected that draft.
+Counting the full joint triples also gives a signed ratio of two thirds
+at each observation. The groups of exact copies give the radius of
+10,000 independent observations by direct substitution. Reversing the
+copy assumption changes the lower endpoint's sign. No sampling run or
+new coverage theorem is claimed.
+
+The stock source separates the trust level observed during term collection
+from fresh kernel replay. A first experiment tried to prove acceptance of
+four bad items by direct reduction. Two reductions stalled. A stalled
+reduction cannot establish rejection. The retained controls prove rejection
+first and then require precisely the error from using that proof to claim
+acceptance. The original 41 types, proof records, 24 source hashes,
+positive table examples and false remainder control stay fixed.
+These extra implementation checks were added after the independent
+reviews above. They do not constitute a further independent review.

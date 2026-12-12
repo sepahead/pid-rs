@@ -7,6 +7,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- Explain what the project adds to categorical shared exclusions. Compare [two sampling designs](audit/research/sensor-decisions/README.md#can-30000-observations-settle-the-sign) for the same positive synergy. Check the four [false report claims](audit/formal/sxpid3-count-intervals/Rejected.lean.txt) and compare the reviewed proof records during each replay. Refresh the current changelog digest after the earlier check rejected the changed file. The historical digests and proof requirements stay fixed.
+
 - Link the [mathematical and application maps](audit/research/result-map/README.md). Their register groups 86 selected statements once by topic, including prior work. The separate dependency graph follows proof terms.
 
 - Check the sharper odd-power remainder and all 108 categorical products against a seven-pass calculation. Prove containment, signs and existence for the typed report. Keep the four failed attempts and the separate parser, solver and execution obligations. [Proof and dependency map](audit/formal/sxpid3-count-intervals/README.md)

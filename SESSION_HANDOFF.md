@@ -1,5 +1,7 @@
 # Session handoff — updated 12 December 2026
 
+The new [sampling example](audit/research/sensor-decisions/README.md#can-30000-observations-settle-the-sign) illustrates the existing Janson-based frequency bound and the project transfer to signed atoms. Four further report controls require rejection. The earlier hosted proof run 48976935581 at 7e520d1 passed. Run 48976888057 stopped on an outdated current changelog digest. Keep that failure separate from the proof results. See the [review record](audit/research/sensor-decisions/REVIEW.md).
+
 The [reading maps](audit/research/result-map/README.md) group selected results by question. Use the proof graph for dependencies and the individual reports for assumptions and evidence.
 
 The [count proof](audit/formal/sxpid3-count-intervals/README.md) covers a separate recursive formula, a sharp real tail bound and an exact typed report. Both local proof replays produced identical records. Use the workflow at the published commit to check Linux status. No certificate decision changes. Read the [sensor decisions](audit/research/sensor-decisions/README.md) before applying a clean prediction result to identification after a fault.

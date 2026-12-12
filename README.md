@@ -13,6 +13,19 @@ Author: **Sepehr Mahmoudian**. See [authorship and citation](AUTHORSHIP.md).
   <strong>Shared-exclusions partial information decomposition and mutual-information estimators in Rust.</strong>
 </p>
 
+## What pid-rs adds to shared exclusions
+
+A **source** is an input. A **target** is the quantity to explain. Given two sensor readings, select every observation that matches either one. Does the target become more or less likely? [Makkeh, Gutknecht and Wibral (MGW)](https://arxiv.org/pdf/2002.03356v5) define the signed information of this event. They also show how to subtract shared parts to obtain separate contributions, called atoms. This repository builds on that definition. [Schick-Poland and colleagues](https://arxiv.org/abs/2106.12393) give a measure-theoretic extension. [Ehrlich and colleagues](https://doi.org/10.1103/PhysRevE.110.014115) give a distinct continuous quantity and an estimator. The categorical guarantees below apply to labels.
+
+| Question | What the project adds | Why it matters |
+|---|---|---|
+| Can a controller pool trials matching either input? | [Two exact populations and a proof of the minimum of five occupied input pairs](audit/research/sensor-decisions/README.md) | The Williams–Beer minimum and the optimization of Bertschinger, Rauh, Olbrich, Jost and Ay agree across populations. Signed MGW redundancy shows that pooling reduces mean logarithmic loss in one and increases it in the other. Direct scoring also decides this question. |
+| Is the sign reliable beyond the observed table? | [A worked finite-sample bound](audit/research/sensor-decisions/README.md#can-30000-observations-settle-the-sign) that allows empty cells and specified dependence | A positive MGW synergy passes the fixed 95% sign check for 30,000 independent binary trials. Storing 10,000 trials three times gives the same table and leaves the sign unresolved under this bound. |
+| Can a rare event or rounding hide a contribution? | [Exact products and a proof for every entry of a three-source report](audit/formal/sxpid3-count-intervals/README.md) | Check the sign on the supplied counts, even when terms nearly cancel. The proof does not certify the compiled program or settle sampling error. |
+| Where should another sensor go? | [A recovery test using intersections of surviving sensor groups](audit/research/sensor-decisions/README.md) | A third copy can correct a hidden error while adding zero clean information. The conclusion needs a justified set of possible readings and faults. |
+
+These are project derivations, implementations and examples. Scientific priority and performance on a new task require separate evidence. Use the [research guide](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) for the assumptions, computations, earlier sources and negative results.
+
 Stable categorical calculations accept instrument states or a fixed physical coding. The experimental logistic fit reports a numerical stopping result. The experimental neighbour-count heuristic can grow with sample size even when its inputs are independent. [Fixed categorical coding](audit/evidence/fixed-categorical-coding/README.md) · [Logistic solver](crates/pid-core/src/logistic.rs) · [Heuristic bounds](audit/evidence/heuristic-sketch-sample-size.md)
 
 The geometry diagnostic now retains the spread of adjacent binary64 distances. Three specified points have pairwise standard deviation about $5.234\times10^{-17}$. The original result depended on their row order. [Worked example and original Rust output](audit/evidence/geometry-distance-spread/README.md)

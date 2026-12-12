@@ -1,8 +1,8 @@
-"""Exact finite comparisons for categorical shared exclusions. No random draws."""
+"""Exact event comparisons and a numerical sampling bound. No random draws."""
 from collections import Counter
 from fractions import Fraction as F
 from itertools import combinations, product
-from math import log, prod
+from math import log, prod, sqrt
 
 
 def require(value):
@@ -111,6 +111,24 @@ def fault_checks():
             Counter((t,t,u,1-u) for t,u in product(range(2),repeat=2)))
 
 
+def sampling():
+    """Compute signed synergy and the two fixed-size confidence intervals."""
+    _, ratio, _, matches = measures((1,1,1,1), (0,1,1,0))
+    require(ratio == F(2,3)**4 and matches == [(2,3),(1,3),(1,3),(2,3)])
+    synergy = log(2) + log(ratio)/4
+    for g, expected, left, right in (
+        (1, ("0.011926","0.281809"), 0.0058, 0.5695),
+        (3, ("0.020656","0.465414"), -0.1778, 0.7531),
+    ):
+        d = sqrt(g*log(254/0.05)/60000)
+        radius = d*(12+log(16/d**2))
+        require((f"{d:.6f}", f"{radius:.6f}") == expected)
+        require(left < synergy-radius < left+0.0001)
+        require(right-0.0001 < synergy+radius < right)
+        print("groups", g, "interval in nats", synergy-radius, synergy+radius)
+
+
 if __name__ == "__main__":
     gains()
     fault_checks()
+    sampling()

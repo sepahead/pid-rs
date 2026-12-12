@@ -134,14 +134,25 @@ The [input list](INPUTS.sha256) binds the resulting 24 sources of the
 reviewed proposal. The checker compares all 41 printed types and axiom
 lists. It rejects the reversed half-argument control. It sends the
 combined imports of `Controls` through `leanchecker --fresh`.
-The checker replays eligible declarations in an empty environment,
+The [four false report claims](Rejected.lean.txt) must each fail with
+the specified type mismatch. The test first proves that the item
+with a wrong sign, displaced interval, excessive width or wrong product
+is rejected. It then tries to use that rejection as a proof of acceptance.
+An import error, timeout or failure to compute is insufficient.
+The replay also compares the proof records with their reviewed hashes.
+
+There are two distinct trust settings in this check. The
+[stock checker](https://github.com/leanprover/lean4/blob/v4.34.1/src/lean/LeanChecker.lean)
+calls the [empty environment constructor](https://github.com/leanprover/lean4/blob/v4.34.1/src/lean/Lean/Environment.lean)
+with its default trust level zero for fresh kernel replay.
+The checker replays eligible declarations in this empty environment,
 admits axioms and skips unsafe and partial declarations.
 [Terms](Terms.lean) rejects either kind of declaration in the inspected
 dependencies. It compares two axiom scans and records the complete
 type and proof expressions in the output directory. [Term records](terms.json)
 give their hashes, node counts and dependencies among the 41 statements.
 All 41 use propositional extensionality, classical choice and quotient
-soundness. Reading compiled imports uses trust level 1,025. The stock
+soundness. The separate term reader observes import trust level 1,025. That number is not a proof check. The stock
 kernel, imports, dependency loader, operating system and hardware are
 trusted. Matching hashes check byte identity, subject to collision
 resistance. This isolated study leaves the 4.33 project baseline unchanged.

@@ -141,8 +141,19 @@ def run(binary, lib, out):
     bad = command("OddFalse", [*lean, "OddFalse.lean"], 1).decode()
     require(bad.count("error:") == 1 and "error: Type mismatch" in bad and "tooSmallAtHalf" in bad
             and "¬" in bad.split("but is expected to have type", 1)[-1], "reversed tail")
+    # Reject the opposite conclusion for each of four distinct report defects.
+    # An import failure or a timeout is not evidence that the proposition is false.
+    shutil.copyfile(HERE / "Rejected.lean.txt", src / "Rejected.lean")
+    rejected = command("Rejected", [*lean, "Rejected.lean"], 1).decode()
+    parts = rejected.split("Rejected.lean:")
+    require(len(parts) == 5 and not parts[0] and rejected.count("error:") == 4, "negative controls")
+    for line, part in zip((6, 9, 12, 15), parts[1:], strict=True):
+        require(part.startswith(f"{line}:2: error: Type mismatch\n  rejection\nhas type\n")
+                and " = false\nbut is expected to have type\n" in part
+                and part.rstrip().endswith(" = true"), f"false report at line {line}")
     print("Replay all imports of Controls", flush=True)
     require(not command("fresh", [binary / "leanchecker", "--fresh", "Controls"]).strip(), "fresh output")
+    require(terms == load((HERE / "terms.json").read_bytes()), "proof terms changed")
     probe.save(out / "terms.json", terms)
     print("passed", len(terms), "typed statements")
 

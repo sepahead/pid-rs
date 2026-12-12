@@ -1,0 +1,15 @@
+import Complete
+open CountEnclosure
+set_option autoImplicit false
+example : checkItem 1 1 ⟨1,.lt,0,0⟩ = true := by
+  have rejection : checkItem 1 1 ⟨1,.lt,0,0⟩ = false := by decide +kernel
+  exact rejection
+example : checkItem 1 1 ⟨1,.eq,1,1⟩ = true := by
+  have rejection : checkItem 1 1 ⟨1,.eq,1,1⟩ = false := by decide +kernel
+  exact rejection
+example : checkItem 1 1 ⟨1,.eq,0,1⟩ = true := by
+  have rejection : checkItem 1 1 ⟨1,.eq,0,1⟩ = false := by decide +kernel
+  exact rejection
+example : checkItem 1 1 ⟨2,.eq,0,0⟩ = true := by
+  have rejection : checkItem 1 1 ⟨2,.eq,0,0⟩ = false := by decide +kernel
+  exact rejection
