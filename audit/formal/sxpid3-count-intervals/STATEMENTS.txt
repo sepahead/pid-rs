@@ -1,0 +1,237 @@
+@PIDRealTail.sharp : ∀ {x : ℝ} (n : ℕ),
+  0 ≤ x →
+    x < 1 →
+      0 ≤ PIDRealTail.halfTail n x ∧
+        PIDRealTail.halfTail n x ≤ PIDRealTail.upper n x ∧
+          (0 < x → 0 < PIDRealTail.halfTail n x ∧ PIDRealTail.halfTail n x < PIDRealTail.upper n x)
+'PIDRealTail.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.first_omitted : ∀ (n : ℕ) {x : ℝ},
+  0 < x → x < 1 → x ^ (2 * n + 1) / (2 * ↑n + 1) < PIDRealTail.halfTail n x
+'CountEnclosure.first_omitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.scheduled_power : ∀ (b : ℕ) {x : ℝ}, 0 ≤ x → x ≤ 1 / 3 → 2 ^ b * x ^ (2 * N2.count b + 1) ≤ 1 / 27
+'CountEnclosure.scheduled_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.scaled_tail : ∀ (b : ℕ) {x : ℝ},
+  0 ≤ x →
+    x ≤ 1 / 3 →
+      0 ≤ 2 ^ b * (2 * PIDRealTail.halfTail (N2.count b) x) ∧ 2 ^ b * (2 * PIDRealTail.halfTail (N2.count b) x) < 1 / 36
+'CountEnclosure.scaled_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.partial_value : ∀ (n d j : ℕ),
+  0 < d →
+    ↑(N2.partialSum n d j).1 / ↑(N2.partialSum n d j).2 =
+      2 * ∑ i ∈ Finset.range j, (↑n / ↑d) ^ (2 * i + 1) / (2 * ↑i + 1)
+'CountEnclosure.partial_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.inner : ∀ (n d b : ℕ),
+  0 < d →
+    3 * n ≤ d →
+      have x := ↑n / ↑d;
+      have out := N2.returned n d b;
+      ↑out.1 ≤ 2 ^ b * Real.log ((1 + x) / (1 - x)) ∧ 2 ^ b * Real.log ((1 + x) / (1 - x)) ≤ ↑out.2
+'CountEnclosure.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.peak : ∀ (b : ℕ) {x : ℝ},
+  0 ≤ x →
+    x ≤ 1 / 3 →
+      have a := 2 ^ b * (2 * PIDRealTail.halfTail (N2.count b) x);
+      a ≤ Real.log 2 - 2 / 3 ∧ (a = Real.log 2 - 2 / 3 ↔ b = 0 ∧ x = 1 / 3)
+'CountEnclosure.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.shift : ∀ (a b : ℕ) (e : ℤ), ↑(CountEnclosure.top a e) / ↑(CountEnclosure.bot b e) = ↑a / ↑b / 2 ^ e
+'CountEnclosure.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.reduced : ∀ (a b : ℕ),
+  0 < a →
+    0 < b →
+      have e := CountEnclosure.exponent a b;
+      0 < CountEnclosure.bot b e ∧
+        CountEnclosure.bot b e ≤ CountEnclosure.top a e ∧ CountEnclosure.top a e < 2 * CountEnclosure.bot b e
+'CountEnclosure.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.mantissa : ∀ (a b p : ℕ),
+  0 < b →
+    b ≤ a →
+      a ≤ 2 * b →
+        have out := N2.returned (a - b) (a + b) p;
+        ↑out.1 ≤ 2 ^ p * Real.log (↑a / ↑b) ∧ 2 ^ p * Real.log (↑a / ↑b) ≤ ↑out.2
+'CountEnclosure.mantissa' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.signed_sum : ∀ (e : ℤ) (m two : ℕ × ℕ) (x y : ℝ),
+  ↑m.1 ≤ x ∧ x ≤ ↑m.2 →
+    ↑two.1 ≤ y ∧ y ≤ ↑two.2 →
+      ↑(CountEnclosure.combine e m two).1 ≤ x + ↑e * y ∧ x + ↑e * y ≤ ↑(CountEnclosure.combine e m two).2
+'CountEnclosure.signed_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.raw_correct : ∀ (a b p : ℕ),
+  0 < a →
+    0 < b →
+      ↑(CountEnclosure.raw a b p).1 ≤ 2 ^ p * Real.log (↑a / ↑b) ∧
+        2 ^ p * Real.log (↑a / ↑b) ≤ ↑(CountEnclosure.raw a b p).2
+'CountEnclosure.raw_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.round_out : ∀ (l u : ℤ) (n p : ℕ) (x : ℝ),
+  0 < n →
+    ↑l ≤ 2 ^ N2.internalBits p * x →
+      2 ^ N2.internalBits p * x ≤ ↑u →
+        ↑(CountEnclosure.endpoint (l / SignedGrid.bitDivisor ↑n) p) ≤ x / ↑n ∧
+          x / ↑n ≤ ↑(CountEnclosure.endpoint (SignedGrid.up u (SignedGrid.bitDivisor ↑n)) p)
+'CountEnclosure.round_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.contained : ∀ (q : ℚ) (n p : ℕ),
+  0 < q →
+    0 < n →
+      have r := CountEnclosure.indices q n p;
+      ↑(CountEnclosure.endpoint r.1 p) ≤ Real.log ↑q / ↑n ∧ Real.log ↑q / ↑n ≤ ↑(CountEnclosure.endpoint r.2 p)
+'CountEnclosure.contained' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.power_gap : ∀ (n d b i : ℕ),
+  0 < d →
+    3 * n ≤ d →
+      256 ≤ N2.scale b →
+        have a := N2.loopState n d b i;
+        3 * a.lo ≤ N2.scale b ∧ a.hi ≤ a.lo + 2
+'CountEnclosure.power_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.inner_width : ∀ (n d b : ℕ),
+  0 < d → 3 * n ≤ d → 256 ≤ N2.scale b → (N2.returned n d b).2 ≤ (N2.returned n d b).1 + (2 * N2.count b + 1)
+'CountEnclosure.inner_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrderOnly.limits : ∀ (i : CountOrder.Node), 1 ≤ OrderOnly.height i ∧ OrderOnly.height i ≤ 7
+'OrderOnly.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrderOnly.lower : ∀ (i j : CountOrder.Node), j ∈ OrderOnly.predSet i → OrderOnly.height j < OrderOnly.height i
+'OrderOnly.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrderOnly.positive : ∀ (q : CountOrder.Node → ℚ),
+  (∀ (j : CountOrder.Node), 0 < q j) → ∀ (k : ℕ) (i : CountOrder.Node), 0 < OrderOnly.solve q k i
+'OrderOnly.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrderOnly.unique : ∀ (q a : CountOrder.Node → ℚ),
+  (∀ (j : CountOrder.Node), 0 < a j) →
+    (∀ (i : CountOrder.Node), ∏ j ∈ OrderOnly.down i, a j = q i) →
+      ∀ (k : ℕ) (i : CountOrder.Node), OrderOnly.height i ≤ k → OrderOnly.solve q k i = a i
+'OrderOnly.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrderOnly.mask_product : ∀ (q : A2.Vec) (i : A2.Node), ∏ j ∈ OrderOnly.down i, q j = A2.act A2.zeta q i
+'OrderOnly.mask_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrderOnly.seven : ∀ (q : A2.Vec),
+  (∀ (j : A2.Node), 0 < q j) → ∀ (i : A2.Node), OrderOnly.solve q 7 i = A2.act A2.mobius q i
+'OrderOnly.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+OrderOnly.log_solve : ∀ (q : A2.Vec),
+  (∀ (i : A2.Node), 0 < q i) →
+    ∀ (n k : ℕ) (i : A2.Node),
+      Real.log ↑(OrderOnly.solve q k i) / ↑n = OrderOnly.splitMean (fun j => Real.log ↑(q j) / ↑n) k i
+'OrderOnly.log_solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.independent_formula : ∀ (w : D1Whole.Bytes) (rs : D1Whole.Table),
+  D1Whole.readFile w = some rs →
+    ∀ (l : A2.Layer) (c : A1.Part) (i : A2.Node), A2.RealValues.logValue rs l c i = CountEnclosure.byOrder rs l c i
+'CountEnclosure.independent_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.two_means : ∀ (w : D1Whole.Bytes) (rs : D1Whole.Table),
+  D1Whole.readFile w = some rs →
+    ∀ (l : A2.Layer) (c : A1.Part) (i : A2.Node), A2.RealValues.countMean rs l c i = CountEnclosure.byOrder rs l c i
+'CountEnclosure.two_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.all_coordinates : ∀ (w : D1Whole.Bytes) (rs : D1Whole.Table),
+  D1Whole.readFile w = some rs →
+    ∀ (j : Fin 108) (p : ℕ),
+      have n := D1Whole.total rs;
+      have x := A2.coord rs ↑j;
+      have q := x.2.2.2;
+      have id := A2.locate ↑j;
+      have y := CountEnclosure.byOrder rs id.1 id.2.1 id.2.2;
+      have r := CountEnclosure.indices q n p;
+      ∃ xs,
+        A2.read108 w = some xs ∧
+          xs.length = 108 ∧
+            xs[↑j]? = some x ∧
+              0 < n ∧
+                0 < q ∧
+                  Real.log ↑q / ↑n = y ∧
+                    A2.RealValues.countMean rs id.1 id.2.1 id.2.2 = y ∧
+                      ↑(CountEnclosure.endpoint r.1 p) ≤ y ∧ y ≤ ↑(CountEnclosure.endpoint r.2 p)
+'CountEnclosure.all_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.event_bound : ∀ (w : D1Whole.Bytes) (rs : D1Whole.Table),
+  D1Whole.readFile w = some rs →
+    ∀ r ∈ rs,
+      ∀ (c : A1.Part) (i : A2.Node),
+        |Real.log ↑(A2.RealValues.pointRatio rs r c i)| ≤ Real.log (↑(D1Whole.total rs) / ↑r.1)
+'CountEnclosure.event_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.point_bound : ∀ (w : D1Whole.Bytes) (rs : D1Whole.Table),
+  D1Whole.readFile w = some rs →
+    ∀ r ∈ rs,
+      ∀ (l : A2.Layer) (c : A1.Part) (i : A2.Node),
+        |A2.RealValues.localInformation rs r l c i| ≤ 8 * Real.log (↑(D1Whole.total rs) / ↑r.1)
+'CountEnclosure.point_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.magnitude : ∀ (w : D1Whole.Bytes) (rs : D1Whole.Table),
+  D1Whole.readFile w = some rs →
+    ∀ (l : A2.Layer) (c : A1.Part) (i : A2.Node),
+      |Real.log ↑(A2.make rs l c i).2.2.2| ≤ 80 * ↑(D1Whole.total rs) * Real.log 2
+'CountEnclosure.magnitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.exp_bound : ∀ (q : ℚ) (n : ℕ),
+  0 < q →
+    |Real.log ↑q| ≤ 80 * ↑n * Real.log 2 →
+      have e := CountEnclosure.exponent q.num.toNat q.den;
+      -(80 * ↑n) ≤ e ∧ e ≤ 80 * ↑n
+'CountEnclosure.exp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.raw_gap : ∀ (q : ℚ) (n p : ℕ),
+  0 < q →
+    p ≤ 2048 →
+      |Real.log ↑q| ≤ 80 * ↑n * Real.log 2 →
+        have r := CountEnclosure.raw q.num.toNat q.den (N2.internalBits p);
+        r.1 ≤ r.2 ∧ r.2 - r.1 ≤ 1385 * (1 + 80 * ↑n)
+'CountEnclosure.raw_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.grid_width : ∀ (q : ℚ) (n p : ℕ),
+  0 < q →
+    0 < n →
+      p ≤ 2048 →
+        |Real.log ↑q| ≤ 80 * ↑n * Real.log 2 →
+          have r := CountEnclosure.indices q n p;
+          0 ≤ r.2 - r.1 ∧ r.2 - r.1 ≤ 2
+'CountEnclosure.grid_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.decoded_width : ∀ (w : D1Whole.Bytes) (rs : D1Whole.Table),
+  D1Whole.readFile w = some rs →
+    ∀ (j : Fin 108),
+      ∀ p ≤ 2048,
+        have r := CountEnclosure.indices (A2.coord rs ↑j).2.2.2 (D1Whole.total rs) p;
+        0 ≤ r.2 - r.1 ∧ r.2 - r.1 ≤ 2
+'CountEnclosure.decoded_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.scaled_bounds : ∀ (n p : ℕ) (b : ℤ) (x : ℝ),
+  0 < n →
+    (↑(CountEnclosure.endpoint b p) ≤ x / ↑n ↔ ↑b * ↑(SignedGrid.bitDivisor ↑n) ≤ 2 ^ N2.internalBits p * x) ∧
+      (x / ↑n ≤ ↑(CountEnclosure.endpoint b p) ↔ 2 ^ N2.internalBits p * x ≤ ↑b * ↑(SignedGrid.bitDivisor ↑n))
+'CountEnclosure.scaled_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.padded : ∀ (q : ℚ) (n p : ℕ) (a b : ℤ),
+  0 < q →
+    0 < n →
+      p ≤ 2048 →
+        |Real.log ↑q| ≤ 80 * ↑n * Real.log 2 →
+          ↑(CountEnclosure.endpoint a p) ≤ Real.log ↑q / ↑n →
+            Real.log ↑q / ↑n ≤ ↑(CountEnclosure.endpoint b p) →
+              have r := CountEnclosure.indices q n p;
+              a - 1 ≤ r.1 ∧ r.2 ≤ b + 1
+'CountEnclosure.padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.decoded_padding : ∀ (w : D1Whole.Bytes) (rs : D1Whole.Table),
+  D1Whole.readFile w = some rs →
+    ∀ (j : Fin 108),
+      ∀ p ≤ 2048,
+        ∀ (a b : ℤ),
+          have id := A2.locate ↑j;
+          have x := CountEnclosure.byOrder rs id.1 id.2.1 id.2.2;
+          have r := CountEnclosure.indices (A2.coord rs ↑j).2.2.2 (D1Whole.total rs) p;
+          ↑(CountEnclosure.endpoint a p) ≤ x → x ≤ ↑(CountEnclosure.endpoint b p) → a - 1 ≤ r.1 ∧ r.2 ≤ b + 1
+'CountEnclosure.decoded_padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.signs : ∀ (q : ℚ),
+  (CountEnclosure.decision q = Ordering.lt ↔ q < 1) ∧
+    (CountEnclosure.decision q = Ordering.eq ↔ q = 1) ∧ (CountEnclosure.decision q = Ordering.gt ↔ 1 < q)
+'CountEnclosure.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.report_sound : ∀ (w : D1Whole.Bytes) (report : Fin 108 → CountEnclosure.Item),
+  CountEnclosure.check w report = true →
+    ∃ rs,
+      D1Whole.readFile w = some rs ∧
+        ∀ (j : Fin 108),
+          have q := (A2.coord rs ↑j).2.2.2;
+          have id := A2.locate ↑j;
+          have x := CountEnclosure.byOrder rs id.1 id.2.1 id.2.2;
+          have y := report j;
+          y.product = q ∧
+            y.hi - y.lo ≤ 1 / 2 ^ 160 ∧
+              ↑y.lo ≤ x ∧
+                x ≤ ↑y.hi ∧
+                  (y.sign = Ordering.lt ↔ x < 0) ∧
+                    (y.sign = Ordering.eq ↔ x = 0) ∧
+                      (y.sign = Ordering.gt ↔ 0 < x) ∧
+                        ∃ p ∈ CountEnclosure.schedule, CountEnclosure.fits q (D1Whole.total rs) y p
+'CountEnclosure.report_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.example_report : ∀ (w : D1Whole.Bytes) (rs : D1Whole.Table),
+  D1Whole.readFile w = some rs → CountEnclosure.check w (CountEnclosure.generated rs) = true
+'CountEnclosure.example_report' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.bad_input : ∀ (w : D1Whole.Bytes) (report : Fin 108 → CountEnclosure.Item),
+  D1Whole.readFile w = none → CountEnclosure.check w report = false
+'CountEnclosure.bad_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+CountEnclosure.wrong_product : ∀ (w : D1Whole.Bytes) (rs : D1Whole.Table),
+  D1Whole.readFile w = some rs →
+    ∀ (report : Fin 108 → CountEnclosure.Item) (j : Fin 108),
+      (report j).product ≠ (A2.coord rs ↑j).2.2.2 → CountEnclosure.check w report = false
+'CountEnclosure.wrong_product' depends on axioms: [propext, Classical.choice, Quot.sound]

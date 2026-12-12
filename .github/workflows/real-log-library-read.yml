@@ -6,6 +6,8 @@ on:
     paths:
       - .github/workflows/real-log-library-read.yml
       - audit/formal/real-log-library-read/**
+      - audit/formal/sxpid3-count-intervals/**
+      - audit/research/sensor-decisions/**
 
 permissions:
   contents: read
@@ -83,6 +85,28 @@ jobs:
             --lean-bin "$RUNNER_TEMP/lean-4.34.1-linux/bin" \
             --mathlib "$RUNNER_TEMP/real-log-mathlib" --archive "$RUNNER_TEMP/stock-lean.tar.zst" \
             --out "$RUNNER_TEMP/real-log-results/native"
+
+      - name: Check count reports, order recursion and finite sensor decisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          field=audit/formal/sxpid3-count-intervals
+          for mode in normal optimized; do
+            flags=(-I -S -B)
+            if [[ "$mode" == optimized ]]; then flags+=(-O); fi
+            python3 "${flags[@]}" audit/research/sensor-decisions/check.py
+            python3 "${flags[@]}" audit/research/sensor-decisions/recordings.py
+            python3 "${flags[@]}" "$field/map.py" | cmp - "$field/DEPENDENCIES.md"
+            out="$RUNNER_TEMP/count-$mode"
+            python3 "${flags[@]}" "$field/replay.py" \
+              --bin "$RUNNER_TEMP/lean-4.34.1-linux/bin" \
+              --library "$RUNNER_TEMP/real-log-mathlib" --out "$out"
+            python3 "${flags[@]}" "$field/basis.py" "$out/source"
+            dst="$RUNNER_TEMP/real-log-results/count-$mode"
+            mkdir "$dst"
+            cp "$out"/{commands,terms}.json "$dst/"
+            cmp "$field/terms.json" "$out/terms.json"
+          done
 
       - name: Retain available native observations and failures
         if: ${{ !cancelled() }}

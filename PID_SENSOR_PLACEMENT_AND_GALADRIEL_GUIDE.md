@@ -1051,11 +1051,11 @@ $$
 \qquad E\ge1,\ n_e\ge1.
 $$
 
-This episode-weighted law is a mathematical alternative, not an input mode of the current stable
-row API, which gives every supplied row equal weight. It can be represented without approximation
-only by selecting the same number of windows per episode, by an exact and explicitly documented
-integer-multiplicity expansion when tractable, or by a future weighted/count API validated against
-the defining law. Repeating rows to encode weights does not create independent observations.
+The stable interface gives each row equal weight. For exact episode weights, repeat each
+window of episode $e$ exactly $L/n_e$ times, where $L$ is a common multiple of the episode
+lengths. This can cost too much memory. One window per episode can change the result.
+For episodes $(0)$ and $(0,1)$, the frequency of one changes from $1/4$ to zero or $1/2$.
+Copies add no independent observations.
 
 This formula assumes that equal episode weighting matches the target population; elapsed-time,
 mission-risk, site, or survey weights answer other questions. Class balancing, case-control sampling,

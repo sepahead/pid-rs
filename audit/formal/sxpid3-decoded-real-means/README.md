@@ -2,6 +2,8 @@
 
 **Sepehr Mahmoudian · 1 December 2026**
 
+This record describes the six original statements. The [12 December extension](../sxpid3-count-intervals/README.md) adds an order-only recursion and interval checks for typed reports. Its evidence is separate.
+
 What does a signed contribution mean when the program represents it by a fraction? For three categorical sources and a categorical target, the theorem gives an exact answer for every file accepted by the mathematical reader. The logarithm of each returned fraction, divided by the observation count, equals the average of the local information values computed from the occupied outcomes. The result uses the categorical shared-exclusions measure of Makkeh, Gutknecht and Wibral. The project contribution is the proof for this count representation, its 108 labelled outputs and their exact signs. [Defining paper, equations (5)–(8) and (15)](https://doi.org/10.1103/PhysRevE.103.032149) · [Frozen full statements](CoordinateProof.template) · [Checked proof](CoordinateProof.lean)
 
 ## Inputs and meanings

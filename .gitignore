@@ -143,6 +143,7 @@ $RECYCLE.BIN/
 .claude/settings.local.json
 .claude/scheduled_tasks.lock
 .playwright-mcp/
+/.freebuff/project-id
 
 # Intentionally tracked reproducibility inputs ------------------------------
 # Do not add blanket rules for *.lock, *.json, corpus/, audit/, or fixtures/.

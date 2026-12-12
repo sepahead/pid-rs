@@ -1,0 +1,475 @@
+{
+  "CountEnclosure.all_coordinates": {
+    "dependencies": [
+      "CountEnclosure.contained",
+      "CountEnclosure.independent_formula",
+      "CountEnclosure.inner",
+      "CountEnclosure.mantissa",
+      "CountEnclosure.partial_value",
+      "CountEnclosure.raw_correct",
+      "CountEnclosure.reduced",
+      "CountEnclosure.round_out",
+      "CountEnclosure.scaled_tail",
+      "CountEnclosure.scheduled_power",
+      "CountEnclosure.shift",
+      "CountEnclosure.signed_sum",
+      "CountEnclosure.two_means",
+      "OrderOnly.limits",
+      "OrderOnly.log_solve",
+      "OrderOnly.lower",
+      "OrderOnly.mask_product",
+      "OrderOnly.positive",
+      "OrderOnly.seven",
+      "OrderOnly.unique",
+      "PIDRealTail.sharp"
+    ],
+    "nodes": 852,
+    "sha256": "b92c4ed519112623edebb3074fac04df887722ca9ddf190a532dd50a37fa1b49"
+  },
+  "CountEnclosure.bad_input": {
+    "dependencies": [],
+    "nodes": 141,
+    "sha256": "2768c4486133dba73888e96885fa90c3bec753a5f986e46018893efb9c664c8a"
+  },
+  "CountEnclosure.contained": {
+    "dependencies": [
+      "CountEnclosure.inner",
+      "CountEnclosure.mantissa",
+      "CountEnclosure.partial_value",
+      "CountEnclosure.raw_correct",
+      "CountEnclosure.reduced",
+      "CountEnclosure.round_out",
+      "CountEnclosure.scaled_tail",
+      "CountEnclosure.scheduled_power",
+      "CountEnclosure.shift",
+      "CountEnclosure.signed_sum",
+      "PIDRealTail.sharp"
+    ],
+    "nodes": 1119,
+    "sha256": "5d7ba533f9dc52e303e3dd787dfa9e3ce9f0e8ebc05419c33563c5075f34fcd3"
+  },
+  "CountEnclosure.decoded_padding": {
+    "dependencies": [
+      "CountEnclosure.all_coordinates",
+      "CountEnclosure.contained",
+      "CountEnclosure.event_bound",
+      "CountEnclosure.exp_bound",
+      "CountEnclosure.independent_formula",
+      "CountEnclosure.inner",
+      "CountEnclosure.inner_width",
+      "CountEnclosure.magnitude",
+      "CountEnclosure.mantissa",
+      "CountEnclosure.padded",
+      "CountEnclosure.partial_value",
+      "CountEnclosure.point_bound",
+      "CountEnclosure.power_gap",
+      "CountEnclosure.raw_correct",
+      "CountEnclosure.raw_gap",
+      "CountEnclosure.reduced",
+      "CountEnclosure.round_out",
+      "CountEnclosure.scaled_bounds",
+      "CountEnclosure.scaled_tail",
+      "CountEnclosure.scheduled_power",
+      "CountEnclosure.shift",
+      "CountEnclosure.signed_sum",
+      "CountEnclosure.two_means",
+      "OrderOnly.limits",
+      "OrderOnly.log_solve",
+      "OrderOnly.lower",
+      "OrderOnly.mask_product",
+      "OrderOnly.positive",
+      "OrderOnly.seven",
+      "OrderOnly.unique",
+      "PIDRealTail.sharp"
+    ],
+    "nodes": 1343,
+    "sha256": "8138d57194f8c6d61553e45751edb3bb711593d381dc37d722e32a45fdf5946a"
+  },
+  "CountEnclosure.decoded_width": {
+    "dependencies": [
+      "CountEnclosure.event_bound",
+      "CountEnclosure.exp_bound",
+      "CountEnclosure.grid_width",
+      "CountEnclosure.inner",
+      "CountEnclosure.inner_width",
+      "CountEnclosure.magnitude",
+      "CountEnclosure.mantissa",
+      "CountEnclosure.partial_value",
+      "CountEnclosure.point_bound",
+      "CountEnclosure.power_gap",
+      "CountEnclosure.raw_correct",
+      "CountEnclosure.raw_gap",
+      "CountEnclosure.reduced",
+      "CountEnclosure.scaled_tail",
+      "CountEnclosure.scheduled_power",
+      "CountEnclosure.shift",
+      "CountEnclosure.signed_sum",
+      "PIDRealTail.sharp"
+    ],
+    "nodes": 397,
+    "sha256": "e2491ae3f7749c87889019b1fb0b687a2bee0560506fea1cb1d12571eb9ffb64"
+  },
+  "CountEnclosure.event_bound": {
+    "dependencies": [],
+    "nodes": 1070,
+    "sha256": "207f7bbedaa1113f4c6355a4068b74facdde74b598a04914d43480fe1b245926"
+  },
+  "CountEnclosure.example_report": {
+    "dependencies": [
+      "CountEnclosure.decoded_width",
+      "CountEnclosure.event_bound",
+      "CountEnclosure.exp_bound",
+      "CountEnclosure.grid_width",
+      "CountEnclosure.inner",
+      "CountEnclosure.inner_width",
+      "CountEnclosure.magnitude",
+      "CountEnclosure.mantissa",
+      "CountEnclosure.partial_value",
+      "CountEnclosure.point_bound",
+      "CountEnclosure.power_gap",
+      "CountEnclosure.raw_correct",
+      "CountEnclosure.raw_gap",
+      "CountEnclosure.reduced",
+      "CountEnclosure.scaled_tail",
+      "CountEnclosure.scheduled_power",
+      "CountEnclosure.shift",
+      "CountEnclosure.signed_sum",
+      "PIDRealTail.sharp"
+    ],
+    "nodes": 913,
+    "sha256": "4d8a80528520117dff62e457163f806ba066fbdf91a7b1779099eaffe79bebc8"
+  },
+  "CountEnclosure.exp_bound": {
+    "dependencies": [
+      "CountEnclosure.reduced",
+      "CountEnclosure.shift"
+    ],
+    "nodes": 3607,
+    "sha256": "78ead9ce20b70f691c16a59ff7803d3bff143016a3be06db9e89f4104831677d"
+  },
+  "CountEnclosure.first_omitted": {
+    "dependencies": [
+      "PIDRealTail.sharp"
+    ],
+    "nodes": 2622,
+    "sha256": "2fb0c3a4a75e60fdd963002b42f6718013cb090506b86a41f7e6a69cab284bc1"
+  },
+  "CountEnclosure.grid_width": {
+    "dependencies": [
+      "CountEnclosure.exp_bound",
+      "CountEnclosure.inner",
+      "CountEnclosure.inner_width",
+      "CountEnclosure.mantissa",
+      "CountEnclosure.partial_value",
+      "CountEnclosure.power_gap",
+      "CountEnclosure.raw_correct",
+      "CountEnclosure.raw_gap",
+      "CountEnclosure.reduced",
+      "CountEnclosure.scaled_tail",
+      "CountEnclosure.scheduled_power",
+      "CountEnclosure.shift",
+      "CountEnclosure.signed_sum",
+      "PIDRealTail.sharp"
+    ],
+    "nodes": 737,
+    "sha256": "77609e9f132112584f27cfb07ba18e55d19c233ccf1060a4a7e666448f8f5810"
+  },
+  "CountEnclosure.independent_formula": {
+    "dependencies": [
+      "OrderOnly.limits",
+      "OrderOnly.log_solve",
+      "OrderOnly.lower",
+      "OrderOnly.mask_product",
+      "OrderOnly.positive",
+      "OrderOnly.seven",
+      "OrderOnly.unique"
+    ],
+    "nodes": 373,
+    "sha256": "ca56c5273def00bf2717ec402c20c6c97891c5f1f307bc10eb0f97388a884e71"
+  },
+  "CountEnclosure.inner": {
+    "dependencies": [
+      "CountEnclosure.partial_value",
+      "CountEnclosure.scaled_tail",
+      "CountEnclosure.scheduled_power",
+      "PIDRealTail.sharp"
+    ],
+    "nodes": 6205,
+    "sha256": "8ba226d6767f69f9678b2856067fc2ac34f539302a1ca32dcedbc864cb1e5f23"
+  },
+  "CountEnclosure.inner_width": {
+    "dependencies": [
+      "CountEnclosure.power_gap"
+    ],
+    "nodes": 782,
+    "sha256": "a1157e2b6ea18828c62dd5aa26a309ef950a5cd75eecf7ed480809d9ec54aeae"
+  },
+  "CountEnclosure.magnitude": {
+    "dependencies": [
+      "CountEnclosure.event_bound",
+      "CountEnclosure.point_bound"
+    ],
+    "nodes": 3050,
+    "sha256": "80b225fdf38848a71186fc4b7a2c23107a5dca7d33450371216fc123323db284"
+  },
+  "CountEnclosure.mantissa": {
+    "dependencies": [
+      "CountEnclosure.inner",
+      "CountEnclosure.partial_value",
+      "CountEnclosure.scaled_tail",
+      "CountEnclosure.scheduled_power",
+      "PIDRealTail.sharp"
+    ],
+    "nodes": 2874,
+    "sha256": "37b8be7650a4cbee72ea6c1e5892e8adcc3c2cf8640b086fe2286eca45e4734d"
+  },
+  "CountEnclosure.padded": {
+    "dependencies": [
+      "CountEnclosure.exp_bound",
+      "CountEnclosure.inner",
+      "CountEnclosure.inner_width",
+      "CountEnclosure.mantissa",
+      "CountEnclosure.partial_value",
+      "CountEnclosure.power_gap",
+      "CountEnclosure.raw_correct",
+      "CountEnclosure.raw_gap",
+      "CountEnclosure.reduced",
+      "CountEnclosure.scaled_bounds",
+      "CountEnclosure.scaled_tail",
+      "CountEnclosure.scheduled_power",
+      "CountEnclosure.shift",
+      "CountEnclosure.signed_sum",
+      "PIDRealTail.sharp"
+    ],
+    "nodes": 2123,
+    "sha256": "27648bcbe9fb7b18523db081cc238d5ca88751c3a66743fc37258611dc7aa465"
+  },
+  "CountEnclosure.partial_value": {
+    "dependencies": [],
+    "nodes": 2542,
+    "sha256": "ca0713ad99feadedb49a9857252d55e79c0d4397687a6a1d51912376d7514535"
+  },
+  "CountEnclosure.peak": {
+    "dependencies": [
+      "CountEnclosure.first_omitted",
+      "CountEnclosure.scheduled_power",
+      "PIDRealTail.sharp"
+    ],
+    "nodes": 14451,
+    "sha256": "04728ac865888a0e62f15f9cebc6beecee2a25707303df9886fdbfa80d319991"
+  },
+  "CountEnclosure.point_bound": {
+    "dependencies": [
+      "CountEnclosure.event_bound"
+    ],
+    "nodes": 1513,
+    "sha256": "91361d43f85298a21ffa4604a31aae8681892ff9af489740d7bb3e9158ec0424"
+  },
+  "CountEnclosure.power_gap": {
+    "dependencies": [],
+    "nodes": 359,
+    "sha256": "05957c5e0d2412b6d97a833907615f82994dc07b074b586abb5b629f7a4cf515"
+  },
+  "CountEnclosure.raw_correct": {
+    "dependencies": [
+      "CountEnclosure.inner",
+      "CountEnclosure.mantissa",
+      "CountEnclosure.partial_value",
+      "CountEnclosure.reduced",
+      "CountEnclosure.scaled_tail",
+      "CountEnclosure.scheduled_power",
+      "CountEnclosure.shift",
+      "CountEnclosure.signed_sum",
+      "PIDRealTail.sharp"
+    ],
+    "nodes": 2076,
+    "sha256": "3e58ce5f1843ab2d9da8b92f637be9dd248bf6562237048c99987a0e9961e177"
+  },
+  "CountEnclosure.raw_gap": {
+    "dependencies": [
+      "CountEnclosure.exp_bound",
+      "CountEnclosure.inner",
+      "CountEnclosure.inner_width",
+      "CountEnclosure.mantissa",
+      "CountEnclosure.partial_value",
+      "CountEnclosure.power_gap",
+      "CountEnclosure.raw_correct",
+      "CountEnclosure.reduced",
+      "CountEnclosure.scaled_tail",
+      "CountEnclosure.scheduled_power",
+      "CountEnclosure.shift",
+      "CountEnclosure.signed_sum",
+      "PIDRealTail.sharp"
+    ],
+    "nodes": 994,
+    "sha256": "8358ae99ce5cb894ada14260a386ab9a9152bfeaec0f902c454cf9915b5c2a2d"
+  },
+  "CountEnclosure.reduced": {
+    "dependencies": [
+      "CountEnclosure.shift"
+    ],
+    "nodes": 3479,
+    "sha256": "428636bf4cc3f0c5b72ce4aaf8ac85c8caf825b1f8406066adbbf368c524f917"
+  },
+  "CountEnclosure.report_sound": {
+    "dependencies": [
+      "CountEnclosure.all_coordinates",
+      "CountEnclosure.contained",
+      "CountEnclosure.independent_formula",
+      "CountEnclosure.inner",
+      "CountEnclosure.mantissa",
+      "CountEnclosure.partial_value",
+      "CountEnclosure.raw_correct",
+      "CountEnclosure.reduced",
+      "CountEnclosure.round_out",
+      "CountEnclosure.scaled_tail",
+      "CountEnclosure.scheduled_power",
+      "CountEnclosure.shift",
+      "CountEnclosure.signed_sum",
+      "CountEnclosure.signs",
+      "CountEnclosure.two_means",
+      "OrderOnly.limits",
+      "OrderOnly.log_solve",
+      "OrderOnly.lower",
+      "OrderOnly.mask_product",
+      "OrderOnly.positive",
+      "OrderOnly.seven",
+      "OrderOnly.unique",
+      "PIDRealTail.sharp"
+    ],
+    "nodes": 3476,
+    "sha256": "bdc43dbbdccb28c082f574262091ae251c27926f494a1abcd4d939d18f3c6bd7"
+  },
+  "CountEnclosure.round_out": {
+    "dependencies": [],
+    "nodes": 3495,
+    "sha256": "b192d8227f84ae97e7d44fb54965c821796b2b43a3164345898a9d9fb216d8e7"
+  },
+  "CountEnclosure.scaled_bounds": {
+    "dependencies": [],
+    "nodes": 2970,
+    "sha256": "ce8488876410468733823313666b4cf4af3185dc12c93619ffac31827635e32c"
+  },
+  "CountEnclosure.scaled_tail": {
+    "dependencies": [
+      "CountEnclosure.scheduled_power",
+      "PIDRealTail.sharp"
+    ],
+    "nodes": 8876,
+    "sha256": "b01fd27ac242fb23a1bf6ceaa6628195effe06cf9bca72b098ea0f66eb7228d2"
+  },
+  "CountEnclosure.scheduled_power": {
+    "dependencies": [],
+    "nodes": 3945,
+    "sha256": "34cd8c2571c98cefa46f6948c65abf87fcc7c5e9d89d5e3fdd3648f1d7f97959"
+  },
+  "CountEnclosure.shift": {
+    "dependencies": [],
+    "nodes": 1738,
+    "sha256": "b6cfa1b8c869b6cb24706ae5403e9dc51a9baa8665a55d28c7aa2269fa2b5b53"
+  },
+  "CountEnclosure.signed_sum": {
+    "dependencies": [],
+    "nodes": 1153,
+    "sha256": "4e7ba4e7e0494cb181d14912ad55d0b490a8f91e7ce768cff2907d2e203ca39e"
+  },
+  "CountEnclosure.signs": {
+    "dependencies": [],
+    "nodes": 686,
+    "sha256": "0705173a12337d29bb1d733e0edbdddc1140c99aedb196829b4ec1a5aa3d2f12"
+  },
+  "CountEnclosure.two_means": {
+    "dependencies": [
+      "CountEnclosure.independent_formula",
+      "OrderOnly.limits",
+      "OrderOnly.log_solve",
+      "OrderOnly.lower",
+      "OrderOnly.mask_product",
+      "OrderOnly.positive",
+      "OrderOnly.seven",
+      "OrderOnly.unique"
+    ],
+    "nodes": 79,
+    "sha256": "2cf28fcf69427d37aa4a124e2719353d13c6da30bea1e79f544b584cf6378fae"
+  },
+  "CountEnclosure.wrong_product": {
+    "dependencies": [
+      "CountEnclosure.all_coordinates",
+      "CountEnclosure.contained",
+      "CountEnclosure.independent_formula",
+      "CountEnclosure.inner",
+      "CountEnclosure.mantissa",
+      "CountEnclosure.partial_value",
+      "CountEnclosure.raw_correct",
+      "CountEnclosure.reduced",
+      "CountEnclosure.report_sound",
+      "CountEnclosure.round_out",
+      "CountEnclosure.scaled_tail",
+      "CountEnclosure.scheduled_power",
+      "CountEnclosure.shift",
+      "CountEnclosure.signed_sum",
+      "CountEnclosure.signs",
+      "CountEnclosure.two_means",
+      "OrderOnly.limits",
+      "OrderOnly.log_solve",
+      "OrderOnly.lower",
+      "OrderOnly.mask_product",
+      "OrderOnly.positive",
+      "OrderOnly.seven",
+      "OrderOnly.unique",
+      "PIDRealTail.sharp"
+    ],
+    "nodes": 564,
+    "sha256": "bba60decbef26584b341415028f7c7cae94f054d254d2e597d88aecb792640a9"
+  },
+  "OrderOnly.limits": {
+    "dependencies": [],
+    "nodes": 498,
+    "sha256": "5a27dc651a2fa7e9133a9612d3fc6f99469a9212a699c3124c41187381c6f12e"
+  },
+  "OrderOnly.log_solve": {
+    "dependencies": [
+      "OrderOnly.positive"
+    ],
+    "nodes": 1196,
+    "sha256": "4b442d81d06745ad8b02b7a2727c6d2361791b10ea4fbeb84fc5c7daef0e6d12"
+  },
+  "OrderOnly.lower": {
+    "dependencies": [],
+    "nodes": 578,
+    "sha256": "a68ace361cdb5d52d93d393f1f36e7f81dbb8b4b96d1df078249752ae9f0d110"
+  },
+  "OrderOnly.mask_product": {
+    "dependencies": [],
+    "nodes": 505,
+    "sha256": "fa00216ad23cdce8952683c7a0ba9b72827914ad852b8c5b1d471baa2d7d0b29"
+  },
+  "OrderOnly.positive": {
+    "dependencies": [],
+    "nodes": 272,
+    "sha256": "171347c5e1cd602bcc82e85d7d4d2731bb4d164ed0af92d7e3c6f22eba99493b"
+  },
+  "OrderOnly.seven": {
+    "dependencies": [
+      "OrderOnly.limits",
+      "OrderOnly.lower",
+      "OrderOnly.mask_product",
+      "OrderOnly.unique"
+    ],
+    "nodes": 117,
+    "sha256": "b674fd36859eb2b2310f98512c0c6734645afc142cddb787d825f17b75801b9f"
+  },
+  "OrderOnly.unique": {
+    "dependencies": [
+      "OrderOnly.limits",
+      "OrderOnly.lower"
+    ],
+    "nodes": 567,
+    "sha256": "df836f25d42715e69089bd164f23a93e42a114caeabecba3147f26cf43b39424"
+  },
+  "PIDRealTail.sharp": {
+    "dependencies": [],
+    "nodes": 7871,
+    "sha256": "03c2c2e9faa6e1fb7f14c91c9f5c4720bfc330efe41871fb55bd0987175a90f4"
+  }
+}

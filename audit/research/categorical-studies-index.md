@@ -18,7 +18,7 @@ Each study below concerns labels and exact integer counts. Some results use only
 | How do the products and real means occupy all 108 positions? | [Rational products](categorical-decoded-inversion/README.md) · [Six real-valued statements](../formal/sxpid3-decoded-real-means/README.md) · [PDF](../../output/pdf/categorical-decoded-inversion.pdf) |
 | What do separate finite calculations reproduce? | [Twenty input files, 2,160 products and eight rejected files](categorical-decoded-product-checks/README.md) · [PDF](../../output/pdf/categorical-decoded-product-checks.pdf) |
 
-The two real expressions for an atom share the same verified inverse matrix. An independent recursive inverse, the separate solver, all reported rounding intervals, and agreement with compiled Rust retain distinct proof obligations. This index concerns the finite categorical model. The continuous and mixed-variable research uses different definitions and assumptions. [Method definitions](../../METHODS.md)
+The original two real expressions for an atom share the same verified inverse matrix. A [later proof](../formal/sxpid3-count-intervals/README.md) uses the rule order and bounds rounding for a typed report. A separate solver, report parsing and compiled Rust agreement remain open. See also [decision and recovery examples](sensor-decisions/README.md). This index concerns the finite categorical model. The continuous and mixed-variable research uses different definitions and assumptions. [Method definitions](../../METHODS.md)
 
 ## What the recording can identify
 

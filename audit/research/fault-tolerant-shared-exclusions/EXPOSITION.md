@@ -38,7 +38,7 @@ The results are of four kinds.
    levels, and one or two of them were faulted in every row. When the forecast was told the correct
    number of faults, its point estimates beat five fault-free forecasts in 39 of 40 random and
    stuck comparisons; with 12-hour bootstrap blocks, 8 of the 40 intervals include zero, all under
-   random faults. It stayed within 0.08 nats of a Bayes forecast that knows the fault model. Told
+   random faults. It stayed within 0.081 nats per row of the fitted channel forecast. Told
    too few faults, it lost to the constant prior on one recording. Under worst-case faults chosen
    for each row, it was worse than the constant prior in every condition. The last two are negative
    results.
@@ -199,7 +199,7 @@ of $\alpha_f$ is $\mathrm{FT}_f$. Subtract. $\square$
 
 For two sources and $f=1$, $\alpha_1=\{\{1\},\{2\}\}$ is the redundancy node. Then
 $\mathrm{FT}_1$ is the MGW redundancy, and the cost is the sum of the two unique atoms and the
-synergy atom. Tolerating one faulty sensor out of two keeps exactly the redundant part.
+synergy atom. This equality applies to the clean distribution. A false report can still hide the target.
 
 **The informative part is monotone; the net value is not.** The informative component
 $\mathbb E_p[-\log p(\mathfrak a_{\alpha_f}(S))]$ never increases with $f$, because the balls are
@@ -336,7 +336,7 @@ after selecting its rows. The forecasts for a report $r$ and an assumed fault bu
 Faults are injected into the evaluation recordings only, on $k$ sensors of every row:
 
 - **random:** each chosen sensor reports a different level, chosen uniformly;
-- **stuck:** each chosen sensor reports the top level;
+- **stuck:** the selected fields report the top level. Selection repeats on each row. This does not model a persistent failure of the same fields.
 - **worst case:** for each row and each forecast separately, the report among all reports that
   differ from the truth on at most $k$ sensors that maximizes that forecast's loss.
 
@@ -350,8 +350,7 @@ bootstrap of Künsch uses contiguous blocks for stationary observations.
 [Künsch (1989)](https://doi.org/10.1214/aos/1176347265), [Politis and Romano (1991 technical report, published 1992)](https://purl.stanford.edu/xh812zd4638). The tables show
 blocks of 720 rows (about 12 hours); blocks of 60 and 360 rows are in the results file. The rows
 form a time series with daily cycles, and the earlier recording spans less than two days, so even
-long blocks describe only variation within these recordings. They are not population confidence
-intervals.
+long blocks describe variation within these recordings. The intervals are individual. They give no joint or population coverage guarantee.
 
 ### 7.2 Results with the four physical sensors and the correct budget
 
@@ -420,8 +419,7 @@ Against the oracle, with its two smoothings:
    of 60 rows and in 8 with blocks of 360 or 720 rows. Every crossing is under random faults: seven
    involve the subset ensemble, the single average or the prior, and one involves the plain
    oblivious forecast. Stuck faults give no crossing.
-2. **The oracle.** The consistency forecast was within $0.08$ nats of both oracle versions in all
-   8 conditions, sometimes better. The oracle is a smoothed training-law Bayes forecast, not the
+2. **The oracle.** The largest absolute difference of mean losses in the 16 comparisons was about $0.080424$ nats per row. The oracle is a smoothed training-law Bayes forecast, not the
    true Bayes risk, and its result depends on the smoothing; it is not a ceiling.
 3. **No faults.** On the earlier recording, the differences from the oblivious forecasts and the
    subset ensemble have intervals that include zero; the single average and the prior are worse.

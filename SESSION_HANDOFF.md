@@ -1,4 +1,6 @@
-# Session handoff — updated 11 December 2026
+# Session handoff — updated 12 December 2026
+
+The [count proof](audit/formal/sxpid3-count-intervals/README.md) covers a separate recursive formula, a sharp real tail bound and an exact typed report. Both local proof replays produced identical records. Use the workflow at the published commit to check Linux status. No certificate decision changes. Read the [sensor decisions](audit/research/sensor-decisions/README.md) before applying a clean prediction result to identification after a fault.
 
 The current builds use serde_json 1.0.157. The strict-neighbour example reproduced its published JSON byte for byte with this version. The finite bootstrap study records its original source and dependency versions. [Strict-neighbour evidence](audit/research/strict-neighbour-count-geometry/EVIDENCE.md) · [Bootstrap replay](audit/evidence/finite-copy-bootstrap-coverage/README.md)
 
@@ -19,7 +21,7 @@ The count-table supplement records 129 valid directions, 42 false acceptances an
 
 Both Ubuntu processes and the arm64 macOS check returned the same six proof records. The two Linux runs rejected the reversed sign. [Recovered proofs, recorded sensor examples and original print editions](audit/evidence/categorical-proofs-and-print-editions-2026-12-01.md)
 
-The mathematical file reader, its 108 returned products and their exact real-valued means have joint Lean proofs. The earlier type-only run and its rejected import remain recorded. The six additional statements use the same integer inverse on both sides. A separate recursive inverse, independent solver derivation, all submitted intervals and compiled execution retain their own requirements. The ten restored categorical studies and nine reports have a common reading list. [Proof, assumptions and attempts](audit/formal/sxpid3-decoded-real-means/README.md) · [Studies](audit/research/categorical-studies-index.md)
+The mathematical file reader, its 108 returned products and their exact real-valued means have joint Lean proofs. The earlier type-only run and its rejected import remain recorded. The six additional statements use the same integer inverse on both sides. The 12 December proof adds the order recursion and checks intervals for typed reports. A distinct solver, file acceptance and compiled execution remain open. The ten restored categorical studies and nine reports have a common reading list. [Proof, assumptions and attempts](audit/formal/sxpid3-decoded-real-means/README.md) · [Studies](audit/research/categorical-studies-index.md)
 
 ## A real bound from two successive partial sums
 

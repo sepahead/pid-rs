@@ -1,0 +1,48 @@
+  rcases lt_or_eq_of_le h₀ with h_pos | h_zero
+  · have h_lower : 0 < halfTail n x := by
+      have h_next := Real.sum_range_le_log_div h₀ h₁ (n + 1)
+      rw [Finset.sum_range_succ] at h_next
+      have h_term : 0 < x ^ (2 * n + 1) / (2 * (n : ℝ) + 1) := by positivity
+      dsimp [halfTail]
+      linarith
+    have h_square : 0 < 1 - x ^ 2 := by
+      nlinarith [mul_pos (show 0 < 1 - x by linarith) (show 0 < 1 + x by linarith)]
+    have h_coeff : 0 < 2 * (n : ℝ) + 1 := by positivity
+    let g (t : ℝ) :=
+      t ^ (2 * n + 1) / ((2 * (n : ℝ) + 1) * (1 - x ^ 2)) - halfTail n t
+    let f (y : ℝ) := y ^ (2 * n) / (1 - x ^ 2) - y ^ (2 * n) / (1 - y ^ 2)
+    have h_deriv (y : ℝ) (h_y : y ∈ Icc 0 x) : HasDerivAt g (f y) y := by
+      have h_left : -1 < y := by linarith [h_y.left]
+      have h_right : y < 1 := lt_of_le_of_lt h_y.right h₁
+      have h_tail : HasDerivAt (halfTail n) (y ^ (2 * n) / (1 - y ^ 2)) y := by
+        rw [pow_mul]
+        exact Real.hasDerivAt_half_log_one_add_div_one_sub_sub_sum_range n h_left h_right
+      have h_power : HasDerivAt
+          (fun t : ℝ => t ^ (2 * n + 1) / ((2 * (n : ℝ) + 1) * (1 - x ^ 2)))
+          (y ^ (2 * n) / (1 - x ^ 2)) y := by
+        apply ((hasDerivAt_pow (2 * n + 1) y).div_const
+          ((2 * (n : ℝ) + 1) * (1 - x ^ 2))).congr_deriv
+        push_cast
+        rw [Nat.succ_sub_one]
+        field_simp
+      exact h_power.sub h_tail
+    have h_strict : StrictMonoOn g (Icc 0 x) := by
+      apply strictMonoOn_of_hasDerivWithinAt_pos (convex_Icc 0 x)
+        (fun y h_y => (h_deriv y h_y).continuousAt.continuousWithinAt)
+        (fun y h_y => (h_deriv y (interior_subset h_y)).hasDerivWithinAt)
+      intro y h_y
+      simp only [interior_Icc, Set.mem_Ioo] at h_y
+      have h_gap : 1 - x ^ 2 < 1 - y ^ 2 := by nlinarith [h_y.left, h_y.right]
+      have h_den : 0 < 1 - y ^ 2 := lt_trans h_square h_gap
+      have h_power : 0 < y ^ (2 * n) := pow_pos h_y.left (2 * n)
+      dsimp [f]
+      apply sub_pos_of_lt
+      rw [div_lt_iff₀ h_den, div_mul_eq_mul_div, lt_div_iff₀ h_square]
+      exact mul_lt_mul_of_pos_left h_gap h_power
+    have h_cmp : g 0 < g x := h_strict ⟨le_rfl, h₀⟩ ⟨h₀, le_rfl⟩ h_pos
+    have h_atzero : g 0 = 0 := by simp [g, halfTail]
+    rw [h_atzero] at h_cmp
+    have h_upper : halfTail n x < upper n x := lt_of_sub_pos h_cmp
+    exact ⟨h_lower.le, h_upper.le, fun h_input => ⟨h_lower, h_upper⟩⟩
+  · rw [← h_zero]
+    simp [halfTail, upper]

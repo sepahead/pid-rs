@@ -7,6 +7,9 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- Check the sharper odd-power remainder and all 108 categorical products against a seven-pass calculation. Prove containment, signs and existence for the typed report. Keep the four failed attempts and the separate parser, solver and execution obligations. [Proof and dependency map](audit/formal/sxpid3-count-intervals/README.md)
+- Add [worked sensor decisions](audit/research/sensor-decisions/README.md) on equal optimal risks, opposite pooling gains, consistency and recovery. Correct LP4 rounding, the equal-window calculation and the precision of the prior comparison. Retain the adverse examples. [Review and checks](audit/research/sensor-decisions/REVIEW.md)
+
 - Require serde_json 1.0.157 or later in the workspace. The separate exact-count certifier uses 1.0.157 and checks the published July result against its original dependency record.
 
 - Preserve the midpoint between adjacent binary64 values in principal component scores and partial least squares predictions. Fitted parameter hashes now use version 2 for both projectors. [Regression cases](crates/pid-core/tests/centered_moments.rs)
