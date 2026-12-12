@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="431pt" height="502pt" viewBox="0 0 431 502" role="img" aria-labelledby="figure-title figure-description">
+  <title id="figure-title">SHARED EXCLUSIONS    /    APPLICATIONS AND CHECKS</title>
+  <desc id="figure-description">Start from the same labelled measurements. Follow routes to neural, robot and sensor questions. The right column states what remains to be checked.</desc>
+  <!-- Text source for the public reading map. -->
+  <g font-family="Source Sans Pro, Latin Modern Math" fill="#2C3E50">
+    <rect x="14" y="11.2" width="2.4" height="9" rx="1.2" fill="#B28218"/>
+    <text x="21.5" y="18.6" font-size="7.2" font-weight="700" letter-spacing="0.6" fill="#916400">SHARED EXCLUSIONS    /    APPLICATIONS AND CHECKS</text>
+    <text x="14.00" y="44.00" font-size="16" xml:space="preserve" fill="#1F3F60" font-weight="700">What would change the decision?</text>
+    <text x="14.00" y="62.00" font-size="8.7" xml:space="preserve">Read across a row. The letters refer to the mathematical topics on the first map.</text>
+    <rect x="14.00" y="77.00" width="122.00" height="19.00" fill="#E6ECF2"/>
+    <text x="20.00" y="89.60" font-size="8.5" xml:space="preserve" fill="#1F3F60" font-weight="700">Observation</text>
+    <rect x="144.00" y="77.00" width="134.00" height="19.00" fill="#E3EEEC"/>
+    <text x="150.00" y="89.60" font-size="8.5" xml:space="preserve" fill="#1F6968" font-weight="700">Use the result</text>
+    <rect x="286.00" y="77.00" width="131.00" height="19.00" fill="#F5EBD3"/>
+    <text x="292.00" y="89.60" font-size="8.5" xml:space="preserve" fill="#916400" font-weight="700">Check before use</text>
+    <text x="14.00" y="113.00" font-size="8.9" xml:space="preserve" fill="#1F3F60" font-weight="700">Neuron model</text>
+    <text x="149.00" y="113.00" font-size="8.1" xml:space="preserve" fill="#1F6968" font-weight="700">D   G   H</text>
+    <text x="14.00" y="124.00" font-size="7.75" xml:space="preserve">Record stimulus, context</text>
+    <text x="14.00" y="133.20" font-size="7.75" xml:space="preserve">and spike or silence.</text>
+    <text x="149.00" y="124.00" font-size="7.75" xml:space="preserve">Score the extra input under</text>
+    <text x="149.00" y="133.20" font-size="7.75" xml:space="preserve">log loss. Check the bias of</text>
+    <text x="149.00" y="142.40" font-size="7.75" xml:space="preserve">a finite training objective.</text>
+    <text x="291.00" y="124.00" font-size="7.75" xml:space="preserve">Keep trials intact. Check</text>
+    <text x="291.00" y="133.20" font-size="7.75" xml:space="preserve">the input distribution. Test</text>
+    <text x="291.00" y="142.40" font-size="7.75" xml:space="preserve">a new stimulus separately.</text>
+    <line x1="130.00" y1="126.00" x2="141.00" y2="126.00" stroke="#1F6968" stroke-width="0.75"/>
+    <polygon points="141.00,126.00 138.26,127.22 138.26,124.78" fill="#1F6968"/>
+    <line x1="273.00" y1="126.00" x2="284.00" y2="126.00" stroke="#916400" stroke-width="0.75"/>
+    <polygon points="284.00,126.00 281.26,127.22 281.26,124.78" fill="#916400"/>
+    <line x1="14.00" y1="150.00" x2="417.00" y2="150.00" stroke="#D2E0E2" stroke-width="0.62"/>
+    <text x="14.00" y="161.00" font-size="8.9" xml:space="preserve" fill="#1F3F60" font-weight="700">Robot wrist</text>
+    <text x="149.00" y="161.00" font-size="8.1" xml:space="preserve" fill="#1F6968" font-weight="700">A   C   E   G</text>
+    <text x="14.00" y="172.00" font-size="7.75" xml:space="preserve">Compare force and torque</text>
+    <text x="14.00" y="181.20" font-size="7.75" xml:space="preserve">with a failure label.</text>
+    <text x="149.00" y="172.00" font-size="7.75" xml:space="preserve">Copy a label as a control.</text>
+    <text x="149.00" y="181.20" font-size="7.75" xml:space="preserve">Opposite signed parts can</text>
+    <text x="149.00" y="190.40" font-size="7.75" xml:space="preserve">sum to zero.</text>
+    <text x="291.00" y="172.00" font-size="7.75" xml:space="preserve">An unchanged class can</text>
+    <text x="291.00" y="181.20" font-size="7.75" xml:space="preserve">hide a probability change.</text>
+    <text x="291.00" y="190.40" font-size="7.75" xml:space="preserve">Score held-out episodes.</text>
+    <line x1="130.00" y1="174.00" x2="141.00" y2="174.00" stroke="#1F6968" stroke-width="0.75"/>
+    <polygon points="141.00,174.00 138.26,175.22 138.26,172.78" fill="#1F6968"/>
+    <line x1="273.00" y1="174.00" x2="284.00" y2="174.00" stroke="#916400" stroke-width="0.75"/>
+    <polygon points="284.00,174.00 281.26,175.22 281.26,172.78" fill="#916400"/>
+    <line x1="14.00" y1="198.00" x2="417.00" y2="198.00" stroke="#D2E0E2" stroke-width="0.62"/>
+    <text x="14.00" y="209.00" font-size="8.9" xml:space="preserve" fill="#1F3F60" font-weight="700">Room occupancy</text>
+    <text x="149.00" y="209.00" font-size="8.1" xml:space="preserve" fill="#1F6968" font-weight="700">D   F   G</text>
+    <text x="14.00" y="220.00" font-size="7.75" xml:space="preserve">Record light and motion.</text>
+    <text x="14.00" y="229.20" font-size="7.75" xml:space="preserve">Then fix the motion bits.</text>
+    <text x="149.00" y="220.00" font-size="7.75" xml:space="preserve">Measure signed changes.</text>
+    <text x="149.00" y="229.20" font-size="7.75" xml:space="preserve">Count correct predictions</text>
+    <text x="149.00" y="238.40" font-size="7.75" xml:space="preserve">in a separate test.</text>
+    <text x="291.00" y="220.00" font-size="7.75" xml:space="preserve">Compare the same minutes.</text>
+    <text x="291.00" y="229.20" font-size="7.75" xml:space="preserve">Keep fitting dates separate.</text>
+    <text x="291.00" y="238.40" font-size="7.75" xml:space="preserve">Check occupied days.</text>
+    <line x1="130.00" y1="222.00" x2="141.00" y2="222.00" stroke="#1F6968" stroke-width="0.75"/>
+    <polygon points="141.00,222.00 138.26,223.22 138.26,220.78" fill="#1F6968"/>
+    <line x1="273.00" y1="222.00" x2="284.00" y2="222.00" stroke="#916400" stroke-width="0.75"/>
+    <polygon points="284.00,222.00 281.26,223.22 281.26,220.78" fill="#916400"/>
+    <line x1="14.00" y1="246.00" x2="417.00" y2="246.00" stroke="#D2E0E2" stroke-width="0.62"/>
+    <text x="14.00" y="257.00" font-size="8.9" xml:space="preserve" fill="#1F3F60" font-weight="700">Sensor placement</text>
+    <text x="149.00" y="257.00" font-size="8.1" xml:space="preserve" fill="#1F6968" font-weight="700">B   E   J</text>
+    <text x="14.00" y="268.00" font-size="7.75" xml:space="preserve">A reading can be lost</text>
+    <text x="14.00" y="277.20" font-size="7.75" xml:space="preserve">or silently changed.</text>
+    <text x="149.00" y="268.00" font-size="7.75" xml:space="preserve">Check group intersections.</text>
+    <text x="149.00" y="277.20" font-size="7.75" xml:space="preserve">Two possible true states can</text>
+    <text x="149.00" y="286.40" font-size="7.75" xml:space="preserve">give the same report.</text>
+    <text x="291.00" y="268.00" font-size="7.75" xml:space="preserve">List feasible states and</text>
+    <text x="291.00" y="277.20" font-size="7.75" xml:space="preserve">shared failures. A conflict</text>
+    <text x="291.00" y="286.40" font-size="7.75" xml:space="preserve">cannot establish intent.</text>
+    <line x1="130.00" y1="270.00" x2="141.00" y2="270.00" stroke="#1F6968" stroke-width="0.75"/>
+    <polygon points="141.00,270.00 138.26,271.22 138.26,268.78" fill="#1F6968"/>
+    <line x1="273.00" y1="270.00" x2="284.00" y2="270.00" stroke="#916400" stroke-width="0.75"/>
+    <polygon points="284.00,270.00 281.26,271.22 281.26,268.78" fill="#916400"/>
+    <line x1="14.00" y1="294.00" x2="417.00" y2="294.00" stroke="#D2E0E2" stroke-width="0.62"/>
+    <text x="14.00" y="305.00" font-size="8.9" xml:space="preserve" fill="#1F3F60" font-weight="700">Closed-loop control</text>
+    <text x="149.00" y="305.00" font-size="8.1" xml:space="preserve" fill="#1F6968" font-weight="700">D   E   G   J</text>
+    <text x="14.00" y="316.00" font-size="7.75" xml:space="preserve">Changing an input can</text>
+    <text x="14.00" y="325.20" font-size="7.75" xml:space="preserve">change the next action.</text>
+    <text x="149.00" y="316.00" font-size="7.75" xml:space="preserve">First compare fixed episodes.</text>
+    <text x="149.00" y="325.20" font-size="7.75" xml:space="preserve">Then compare policies with</text>
+    <text x="149.00" y="334.40" font-size="7.75" xml:space="preserve">the changed sensor.</text>
+    <text x="291.00" y="316.00" font-size="7.75" xml:space="preserve">Log the state and action.</text>
+    <text x="291.00" y="325.20" font-size="7.75" xml:space="preserve">Resolve lost replies before</text>
+    <text x="291.00" y="334.40" font-size="7.75" xml:space="preserve">counting completed trials.</text>
+    <line x1="130.00" y1="318.00" x2="141.00" y2="318.00" stroke="#1F6968" stroke-width="0.75"/>
+    <polygon points="141.00,318.00 138.26,319.22 138.26,316.78" fill="#1F6968"/>
+    <line x1="273.00" y1="318.00" x2="284.00" y2="318.00" stroke="#916400" stroke-width="0.75"/>
+    <polygon points="284.00,318.00 281.26,319.22 281.26,316.78" fill="#916400"/>
+    <line x1="14.00" y1="342.00" x2="417.00" y2="342.00" stroke="#D2E0E2" stroke-width="0.62"/>
+    <text x="14.00" y="353.00" font-size="8.9" xml:space="preserve" fill="#1F3F60" font-weight="700">Continuous signals</text>
+    <text x="149.00" y="353.00" font-size="8.1" xml:space="preserve" fill="#1F6968" font-weight="700">I</text>
+    <text x="14.00" y="364.00" font-size="7.75" xml:space="preserve">Choose units and a</text>
+    <text x="14.00" y="373.20" font-size="7.75" xml:space="preserve">population model.</text>
+    <text x="149.00" y="364.00" font-size="7.75" xml:space="preserve">Bound angular approximation</text>
+    <text x="149.00" y="373.20" font-size="7.75" xml:space="preserve">error. Compare estimates with</text>
+    <text x="149.00" y="382.40" font-size="7.75" xml:space="preserve">a numerical reference.</text>
+    <text x="291.00" y="364.00" font-size="7.75" xml:space="preserve">Check ties and the metric.</text>
+    <text x="291.00" y="373.20" font-size="7.75" xml:space="preserve">Paired sample sizes share</text>
+    <text x="291.00" y="382.40" font-size="7.75" xml:space="preserve">the same simulated path.</text>
+    <line x1="130.00" y1="366.00" x2="141.00" y2="366.00" stroke="#1F6968" stroke-width="0.75"/>
+    <polygon points="141.00,366.00 138.26,367.22 138.26,364.78" fill="#1F6968"/>
+    <line x1="273.00" y1="366.00" x2="284.00" y2="366.00" stroke="#916400" stroke-width="0.75"/>
+    <polygon points="284.00,366.00 281.26,367.22 281.26,364.78" fill="#916400"/>
+    <line x1="14.00" y1="396.00" x2="417.00" y2="396.00" stroke="#1F3F60" stroke-width="0.9"/>
+    <text x="14.00" y="414.00" font-size="10.4" xml:space="preserve" fill="#1F3F60" font-weight="700">Which step does a proof cover?</text>
+    <text x="14.00" y="433.00" font-size="8.4" xml:space="preserve" fill="#1F6968" font-weight="700">Source definition</text>
+    <text x="14.00" y="445.00" font-size="7.65" xml:space="preserve">Check the interpretation.</text>
+    <line x1="131.00" y1="430.00" x2="147.00" y2="430.00" stroke="#1F6968" stroke-width="0.8"/>
+    <polygon points="147.00,430.00 144.26,431.22 144.26,428.78" fill="#1F6968"/>
+    <text x="154.00" y="433.00" font-size="8.4" xml:space="preserve" fill="#1F6968" font-weight="700">Mathematical result</text>
+    <text x="154.00" y="445.00" font-size="7.65" xml:space="preserve">Test the stated assumptions.</text>
+    <line x1="271.00" y1="430.00" x2="287.00" y2="430.00" stroke="#1F6968" stroke-width="0.8"/>
+    <polygon points="287.00,430.00 284.26,431.22 284.26,428.78" fill="#1F6968"/>
+    <text x="294.00" y="433.00" font-size="8.4" xml:space="preserve" fill="#1F6968" font-weight="700">Software and trials</text>
+    <text x="294.00" y="445.00" font-size="7.65" xml:space="preserve">Check execution and loss.</text>
+    <text x="14.00" y="465.00" font-size="8.2" xml:space="preserve" fill="#743E37" font-weight="700">A proof about exact counts cannot establish a benefit on a new recording.</text>
+    <line x1="14.00" y1="486.00" x2="417.00" y2="486.00" stroke="#D2E0E2" stroke-width="0.7"/>
+    <text x="14.00" y="496.00" font-size="5.6" xml:space="preserve" fill="#596A73">Source   Worked examples and proposed validation tests. Arrows indicate the order of the questions.</text>
+  </g>
+</svg>

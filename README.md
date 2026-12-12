@@ -17,6 +17,14 @@ Stable categorical calculations accept instrument states or a fixed physical cod
 
 The geometry diagnostic now retains the spread of adjacent binary64 distances. Three specified points have pairwise standard deviation about $5.234\times10^{-17}$. The original result depended on their row order. [Worked example and original Rust output](audit/evidence/geometry-distance-spread/README.md)
 
+## How the mathematical results fit together
+
+Start with the quantity to explain, the observations and the decision. The first map groups 86 selected mathematical statements, including prior results. The letters carry over to the applications. Each arrow gives a reading direction. The [topic register and sources](audit/research/result-map/README.md) explain the scope. The [formal dependency graph](audit/formal/sxpid3-count-intervals/DEPENDENCIES.md) gives proof dependencies for the count and interval work.
+
+![From categorical matches or continuous reference measures to ten groups of mathematical results](audit/research/result-map/research-routes.svg)
+
+![How neural trials, robot measurements, sensor placement, control and continuous signals use the results](audit/research/result-map/research-decisions.svg)
+
 ## What the signed categorical results add
 
 Can two sensor systems give the same best possible prediction loss for every finite decision problem, yet give opposite gains when the controller pools rows matching either sensor? Yes. [Two count tables and the minimum support](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#when-optimal-prediction-cannot-rank-two-pooling-rules) show why. For a different question, recovery after a hidden replacement, [compare the possible reports](audit/research/sensor-decisions/README.md). An extra copy can make recovery possible even when it adds zero clean information.

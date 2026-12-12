@@ -1,0 +1,482 @@
+{
+  "A": {
+    "topic": "Events and contributions",
+    "statements": [
+      [
+        "lemma",
+        "Gibbs inequality",
+        "P"
+      ],
+      [
+        "proposition",
+        "What holds for every finite distribution",
+        "P,R"
+      ],
+      [
+        "proposition",
+        "Target chain rule",
+        "P"
+      ],
+      [
+        "theorem",
+        "Order reverses implication",
+        "P,R"
+      ],
+      [
+        "lemma",
+        "Antisymmetry on antichains",
+        "R"
+      ],
+      [
+        "proposition",
+        "Events shrink up the lattice",
+        "R"
+      ],
+      [
+        "theorem",
+        "Recovering the order from events",
+        "R"
+      ],
+      [
+        "proposition",
+        "Source-marginal factorisation",
+        "P,R"
+      ],
+      [
+        "theorem",
+        "Localised inverse and box integral",
+        "P,R,E"
+      ],
+      [
+        "corollary",
+        "Positive misinformative atoms require positive informative atoms",
+        "R"
+      ],
+      [
+        "corollary",
+        "Elementary bounds",
+        "R"
+      ]
+    ]
+  },
+  "B": {
+    "topic": "Tests of the rules",
+    "statements": [
+      [
+        "proposition",
+        "Testing all three-source rule comparisons on one table",
+        "R,L,E"
+      ],
+      [
+        "theorem",
+        "Least size of a joint-count test for source rules",
+        "R,E"
+      ],
+      [
+        "corollary",
+        "Signed information compared at every target",
+        "R,E"
+      ],
+      [
+        "proposition",
+        "Replacing target labels in the nine-row distribution",
+        "R,E"
+      ],
+      [
+        "proposition",
+        "Two sampling designs for the nine-row rule test",
+        "R,E"
+      ],
+      [
+        "proposition",
+        "Least number of independent product distributions for comparing source rules",
+        "R,E"
+      ],
+      [
+        "proposition",
+        "Independence detected at one source query",
+        "R,E"
+      ],
+      [
+        "proposition",
+        "Least number of observations with independent source coordinates",
+        "R,E"
+      ]
+    ]
+  },
+  "C": {
+    "topic": "Exact arithmetic",
+    "statements": [
+      [
+        "proposition",
+        "A state reader preserves the remaining bytes",
+        "R,L,E"
+      ],
+      [
+        "proposition",
+        "A count table and its exact bytes",
+        "R,L,E"
+      ],
+      [
+        "proposition",
+        "Sharp byte limits for a fixed number of occupied rows",
+        "R,E"
+      ],
+      [
+        "proposition",
+        "Exact event counts on the decoded table",
+        "R,L,E"
+      ],
+      [
+        "theorem",
+        "Exact products and real information means from a decoded count table",
+        "R,L,E"
+      ],
+      [
+        "proposition",
+        "Largest scaled logarithm remainder",
+        "R,L"
+      ],
+      [
+        "proposition",
+        "Width on the admitted product range",
+        "R"
+      ],
+      [
+        "proposition",
+        "Exact width for independent scalar inputs",
+        "R"
+      ],
+      [
+        "theorem",
+        "Sharp interval width for finite count tables",
+        "R"
+      ],
+      [
+        "corollary",
+        "One grid unit suffices on each side",
+        "R"
+      ],
+      [
+        "theorem",
+        "Exact sign reduction",
+        "R,L"
+      ],
+      [
+        "theorem",
+        "A cancellation-free relative enclosure",
+        "R"
+      ]
+    ]
+  },
+  "D": {
+    "topic": "Sampling error",
+    "statements": [
+      [
+        "theorem",
+        "Deterministic plug-in convergence",
+        "P,R"
+      ],
+      [
+        "corollary",
+        "Which sampling models deliver the premises",
+        "P,R,X"
+      ],
+      [
+        "theorem",
+        "Local moduli on a common support",
+        "R"
+      ],
+      [
+        "theorem",
+        "Residual-plus-load bound",
+        "R"
+      ],
+      [
+        "corollary",
+        "Unions of equivalence classes",
+        "R"
+      ],
+      [
+        "theorem",
+        "Averaged atom bounds",
+        "R"
+      ],
+      [
+        "theorem",
+        "DC-1: concentration under an independence grouping",
+        "P,R"
+      ],
+      [
+        "proposition",
+        "Overlapping windows invalidate the independent-row bound",
+        "X,B"
+      ]
+    ]
+  },
+  "E": {
+    "topic": "A third source",
+    "statements": [
+      [
+        "proposition",
+        "Five positions",
+        "R,E"
+      ],
+      [
+        "theorem",
+        "The budget of a third source",
+        "R,E"
+      ],
+      [
+        "corollary",
+        "A determined source has zero atoms outside the pair downset",
+        "R,E"
+      ],
+      [
+        "theorem",
+        "Equality and the smallest positive gap",
+        "R,E"
+      ],
+      [
+        "proposition",
+        "Cancellation when the target copies a source",
+        "R,E"
+      ],
+      [
+        "proposition",
+        "The upper bound is sharp across alphabets",
+        "R,E"
+      ],
+      [
+        "corollary",
+        "Near redundancy",
+        "R,E"
+      ],
+      [
+        "theorem",
+        "Atoms for three nested categorical readings",
+        "R"
+      ],
+      [
+        "proposition",
+        "Least positive informative difference on a count table",
+        "R"
+      ],
+      [
+        "proposition",
+        "Sharp limits for a specified number of fine categories",
+        "R"
+      ]
+    ]
+  },
+  "F": {
+    "topic": "Changes of labels",
+    "statements": [
+      [
+        "lemma",
+        "After replacement at most one atom can be nonzero",
+        "R"
+      ],
+      [
+        "theorem",
+        "The largest change is the entropy of the replaced inputs",
+        "P,R,E"
+      ],
+      [
+        "theorem",
+        "Total change of the signed atoms",
+        "P,R,E"
+      ],
+      [
+        "lemma",
+        "An OR bound for two bits",
+        "R"
+      ],
+      [
+        "proposition",
+        "Two binary sources",
+        "P,R"
+      ],
+      [
+        "lemma",
+        "What the information changes fix",
+        "R"
+      ],
+      [
+        "proposition",
+        "The best lower bound from the information changes",
+        "R,E"
+      ],
+      [
+        "proposition",
+        "A bound from the recoding alone",
+        "R"
+      ],
+      [
+        "proposition",
+        "Least signed atom change for a fixed measured marginal",
+        "R,E"
+      ]
+    ]
+  },
+  "G": {
+    "topic": "Prediction",
+    "statements": [
+      [
+        "theorem",
+        "Log-score decomposition",
+        "P,R"
+      ],
+      [
+        "theorem",
+        "Information equals Bayes-risk reduction",
+        "P,R"
+      ],
+      [
+        "proposition",
+        "Same synergy, different conditional information",
+        "R"
+      ],
+      [
+        "theorem",
+        "An independent label",
+        "R,E"
+      ],
+      [
+        "corollary",
+        "Bounds for an independent label of any size",
+        "R,E"
+      ],
+      [
+        "theorem",
+        "Target-copy identity and bounds",
+        "R"
+      ],
+      [
+        "proposition",
+        "Ideal gain is conditional information",
+        "P"
+      ]
+    ]
+  },
+  "H": {
+    "topic": "Finite sequences",
+    "statements": [
+      [
+        "theorem",
+        "Join-coefficient identity",
+        "R"
+      ],
+      [
+        "theorem",
+        "Exact expectations",
+        "R"
+      ],
+      [
+        "theorem",
+        "The mean converges to the atom",
+        "R"
+      ],
+      [
+        "theorem",
+        "Finite-horizon bias bounds",
+        "R"
+      ],
+      [
+        "theorem",
+        "Derivative bias, score identity and second moment",
+        "R"
+      ],
+      [
+        "proposition",
+        "Complete-key cancellation",
+        "R"
+      ],
+      [
+        "proposition",
+        "Finite first-hit distribution",
+        "R"
+      ]
+    ]
+  },
+  "I": {
+    "topic": "Continuous measurements",
+    "statements": [
+      [
+        "proposition",
+        "A small-ball limit on hyperbolic space",
+        "R"
+      ],
+      [
+        "proposition",
+        "An angular three-source top atom",
+        "R"
+      ],
+      [
+        "proposition",
+        "Two bounds on the range of the four-moment calculation",
+        "R"
+      ],
+      [
+        "proposition",
+        "Worst direction at every order",
+        "R"
+      ],
+      [
+        "proposition",
+        "Sharp four-moment limit",
+        "R"
+      ],
+      [
+        "proposition",
+        "Population error up to unit amplitude",
+        "R"
+      ],
+      [
+        "proposition",
+        "Least order for one part per million",
+        "R"
+      ],
+      [
+        "proposition",
+        "Strict increase along each direction",
+        "R"
+      ],
+      [
+        "theorem",
+        "Attainable neighbour counts",
+        "R"
+      ]
+    ]
+  },
+  "J": {
+    "topic": "Sensor faults and availability",
+    "statements": [
+      [
+        "theorem",
+        "MGW events are fault-consistency sets",
+        "R"
+      ],
+      [
+        "corollary",
+        "Threshold antichains give Hamming balls",
+        "R"
+      ],
+      [
+        "proposition",
+        "Information value and its cost",
+        "R"
+      ],
+      [
+        "theorem",
+        "Validity under tolerated faults",
+        "R"
+      ],
+      [
+        "proposition",
+        "Availability-weighted gain",
+        "R"
+      ]
+    ]
+  }
+}
