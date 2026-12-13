@@ -7,6 +7,10 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- Organize the [reader guide](README.md) by decision, input type and evidence. Replace the running [handoff](SESSION_HANDOFF.md) with current replay steps, open questions and a link to the complete earlier history. Preserve the release and proof requirements.
+
+- Explain [why a worse probability forecast can retain more information](audit/research/sensor-decisions/README.md#which-number-should-the-controller-keep). Compare exact report counts, a free choice of action and all increasing thresholds. The two rankings disagree on an open interval of cost ratios. The [guide](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#a-worse-forecast-can-retain-more-information) separates the earlier definitions and comparison theorems from the project example. The example changes no Rust interface or release claim.
+
 - Explain what the project adds to categorical shared exclusions. Compare [two sampling designs](audit/research/sensor-decisions/README.md#can-30000-observations-settle-the-sign) for the same positive synergy. Check the four [false report claims](audit/formal/sxpid3-count-intervals/Rejected.lean.txt) and compare the reviewed proof records during each replay. Refresh the current changelog digest after the earlier check rejected the changed file. The historical digests and proof requirements stay fixed.
 
 - Link the [mathematical and application maps](audit/research/result-map/README.md). Their register groups 86 selected statements once by topic, including prior work. The separate dependency graph follows proof terms.

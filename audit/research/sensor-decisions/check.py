@@ -3,6 +3,8 @@ from collections import Counter
 from fractions import Fraction as F
 from itertools import combinations, product
 from math import log, prod, sqrt
+from pathlib import Path
+import runpy
 
 
 def require(value):
@@ -130,5 +132,6 @@ def sampling():
 
 if __name__ == "__main__":
     gains()
+    runpy.run_path(str(Path(__file__).with_name("decoding.py")))["check"]()
     fault_checks()
     sampling()

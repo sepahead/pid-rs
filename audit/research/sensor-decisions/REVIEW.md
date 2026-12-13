@@ -252,3 +252,30 @@ acceptance. The original 41 types, proof records, 24 source hashes,
 positive table examples and false remainder control stay fixed.
 These extra implementation checks were added after the independent
 reviews above. They do not constitute a further independent review.
+
+## Decision rules on 13 December
+
+**Question and exposure.** The [frozen questions](decoding-question.txt) have SHA-256 digest `d39e44b80eab85b62824596bb3e8611401f20de8e97487dcd55e7b3baf42a0f0`. Both count tables and their prior comparisons at `6544393c3704a4c83462ec9051c5d1aadcbac659` were known. This is an exploratory extension. The phrase “alarms at two” means **false** alarms only. Correct decisions cost zero. Costs are examples, without a claim about a real gripper.
+
+**First pass.** Apply [MGW equations 6 and 13–15](https://arxiv.org/abs/2002.03356v5) to the inclusive union. Check the match predicate, the target restriction, both negative logarithms and their order of subtraction in [the Rust implementation](../../../crates/pid-core/src/sxpid.rs). With two singleton groups the averaged redundancy is the mean log saving from the reported fraction. [Blackwell's order](https://arxiv.org/abs/1701.07602) and the [decomposition of forecast scores](https://arxiv.org/abs/0806.0813) supply the two classical arguments. The conversion and cost intervals for this pair of tables are the project result. No new measure or priority claim follows.
+
+**Second pass.** Two advisory reviewers received the questions separately before comparing results. Both recovered the report counts, the map, the strict lookup interval and the ordered costs. The decision review derived the switch points and identified the condition for strict improvement. With finite actions, the two combined reports must have no common best action. Without attained minima the equality test would need revision. The score review separated false alarms from all alarms and highlighted the two uncalibrated forecasts. These are distinct calculations with common input, model dependencies and possible prior exposure. They supply no external human review or independent replication.
+
+**Third pass.** Compare the [guide](../../../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#a-worse-forecast-can-retain-more-information), the [summary](README.md), the [reader guide](../../../README.md) and the printed guide on pages 52–55. Run `decoding.py`, `check.py`, `compiled.py` and `recordings.py` as specified in the summary, in ordinary and optimized Python. The Rust sources, workspace manifest and lock matched the earlier compiled comparison at `90e25145a09c570e85f72cd138bd8bb8fe074010`. The calculations agreed in both modes. The guide keeps the November series title and gives the revision date on page 1. The two maps and the report diagram have unchanged content.
+
+### What corroborates each step?
+
+The method comparison and review questions above apply to this extension. Retain the same alternatives and limits on source custody, mathematical scope, rendering and novelty. The following checks concern the new decision rules.
+
+| Check | Result and limit |
+|---|---|
+| Event and attribution | Summing an entire row and column and subtracting the overlap gives the same reports as testing every case for either match. The alphabet is two by three, the target is binary and the prior is 45/102. This is categorical MGW only. |
+| Proof and attempted refutation | Combining reports 19 and 28 gives 19 contacts and 32 noncontacts. The remaining three groups match separately. Swapping the outputs of 34 and 35 passes the report frequency test but fails the target counts. Only the joint check suffices. |
+| Information and calibration | Exponentiating 102 times the log saving gives exact rational products between 0.935 and 0.936 for P and between 1.071 and 1.072 for Q. After replacing the forecasts by actual contact rates, the product order reverses. A separate Rust call with the report as a source gives 0.171332 and 0.166253 nats to six places. The extra losses are 0.171982 and 0.165573. |
+| Other scores | The mean squared probability error ties at 3415/13872. Williams–Beer and BROJA tie between populations for their own reasons. Direct scoring suffices when only the cost is needed. Changing the score changes the question. |
+| Permitted rules | Enumerate 32 and 16 lookups and six and five increasing cuts. The minima are 72, 78 and 89, 85. Literal probabilities cost 120 and 131, both worse than always reporting contact at 114. The pair costs 56 in either population. |
+| Boundaries | Check all pairwise intersections of cost lines inside the unit interval, the named endpoints and the intervening midpoints. There are 48 distinct test endpoints for free rules and 22 for thresholds. The two rankings oppose each other strictly between 11/34 and 7/17. Endpoints exclude one strict inequality. |
+| Precision | Distinct perturbations of the six weights split the original ties. Exact reports then recover the pair. Rounding restores the groups but changes neither the new weights nor the need to recompute costs. |
+| Sampling and multiplicity | These are full distributions. No independent sampling, exchangeability, stratification, confidence level or stopping rule is used. Trying all rules is a calculation of the population minimum. Choosing the best fitted rule on its test set would answer a different question. |
+| Physical interpretation | A real controller needs its own resolution, decision constraints and held-out episodes. The office calculation is separate evidence that the extra information and the fitted loss can move in opposite directions. It does not corroborate a specific physical effect, cost ratio or fault cause. |
+| Verification and failures | The project supplies a written argument and finite checks. No Lean theorem, release decision, benchmark advantage or continuous-estimator result is added. The reverse conversion is impossible at these costs. The successful conversion fails to preserve order. |

@@ -1,8 +1,8 @@
 # Mathematical results guide for November 2026
 
-**Sepehr Mahmoudian · 12 December 2026**
+**Sepehr Mahmoudian · 13 December 2026**
 
-Which claims about information measures can the project check? Pages 2–5 compare neuron stimuli, robot failure labels, matched count tables and a target copied from measured force. Later sections cover counts, logarithms, nested sources and strict neighbour counts. The angular example gives two sharp thresholds and the fewest moments for the full range. LP2 and LP3 assign different class labels to the same 47 recorded cases. The [revised foundation guide](MATHEMATICAL_FOUNDATIONS_2026_11.md) and its [28-page PDF](output/pdf/mathematical-foundations-reader.pdf) define the types of rows used in these calculations.
+When is a worse forecast more useful? Pages 52–55 compare a lookup with a single threshold. Pages 2–5 compare neuron stimuli, robot failure labels, matched count tables and a target copied from measured force. Later sections cover counts, logarithms, nested sources and strict neighbour counts. The angular example gives two sharp thresholds and the fewest moments for the full range. LP2 and LP3 assign different class labels to the same 47 recorded cases. The [revised foundation guide](MATHEMATICAL_FOUNDATIONS_2026_11.md) and its [28-page PDF](output/pdf/mathematical-foundations-reader.pdf) define the types of rows used in these calculations.
 
 ## Reading the results
 
@@ -786,3 +786,92 @@ Each logarithm needs at most two series evaluations, each with $\lceil(p+24)/3\r
 For recovery with $m$ fields and $g$ allowed survivor groups, comparing every ordered pair of supported outcomes on every group intersection takes at most $r^2g^2m$ label comparisons. A direct scan needs no stored graph. For a threshold fault count, counting different fields takes at most $r^2m$ comparisons. Report the first conflicting pair with its two groups. If there is no conflict, record the support assumption. No fit or resampling enters this test.
 
 **Evidence.** Artificial intelligence assisted the search, derivations and checks. The searches reused observed results. They establish examples and supply no unbiased performance comparison. The four registered attempts at the sharper bound remain unsuccessful. A separate proof uses a fixed endpoint in the derivative comparison. Lean checked formal statements. The numerical and scientific assumptions require their own review. [Selection, checks and unsuccessful routes](audit/research/sensor-decisions/REVIEW.md) · [Software citation](CITATION.cff)
+
+---
+
+## A worse forecast can retain more information
+
+A gripper stores one number from its touch and current readings. Should it use that number as a probability or learn what each value means? The distinction changes a decision even with known probabilities.
+
+**Terms and assumptions.** Use the two populations on page 42. Each of six input pairs occurs 17 times. The 102 cases have equal probability in each population. The target is contact. Call the two populations $P$ and $Q$ and the binary target $T$. A **report** is the number $U$ of contacts in the 68 cases that match either input. The [categorical definition of Makkeh, Gutknecht and Wibral](https://arxiv.org/abs/2002.03356v5) uses the probability $U/68$. A **decoder** sees only $U$ and knows which population it serves. It can use a separate action for each value. The report is exact.
+
+In row order the reports are $(34,19,28,36,35,28)$ and $(27,26,28,43,28,28)$. Group actual cases by their report. A cell with $s$ contacts adds $s$ contacts and $17-s$ noncontacts. For instance, report 28 in $P$ has $1+10=11$ contacts and $16+7=23$ noncontacts.
+
+| Report in P | Contacts | Noncontacts | Report to send in Q |
+|---:|---:|---:|---:|
+| 19 | 8 | 9 | 28 |
+| 28 | 11 | 23 | 28 |
+| 34 | 9 | 8 | 43 |
+| 35 | 1 | 16 | 26 |
+| 36 | 16 | 1 | 27 |
+
+**Use the last column without seeing the target.** The first two rows combine to give $(19,32)$ at 28. The other three give $(9,8)$ at 43, $(1,16)$ at 26 and $(16,1)$ at 27. In $Q$, report 28 combines $1+8+10=19$ contacts and $16+9+7=32$ noncontacts. Its other counts agree row by row. Hence the conversion reproduces the joint distribution of the report and contact in $Q$.
+
+Apply any rule for $Q$ after conversion. The probabilities of action and target agree exactly. With a common finite action set and finite costs depending only on action and target, the best decoder in $P$ therefore costs at most as much as the best in $Q$. This is an application of [Blackwell's comparison of experiments](https://arxiv.org/abs/1701.07602). The project contribution is the conversion for these pooled forecasts and the reversal below. It does not reconstruct the original pair or the outcome of an individual trial.
+
+---
+
+## A controller with only one threshold can choose differently
+
+A **miss** fails to report contact when it occurs. A **false alarm** reports contact when there is none. Charge three units per miss and two per false alarm. Correct reports cost zero. For contact probability $p$, reporting contact costs $2(1-p)$ in expectation. Reporting no contact costs $3p$. Choose contact for $p\ge 2/5$. Use the same convention at a tie. Divide all totals below by 102 for mean cost.
+
+**Free choice at each report.** With $h$ contacts and $z$ noncontacts, take the smaller of $3h$ and $2z$. In the order of the preceding table the five costs in $P$ are $18,33,16,3,2$. They sum to 72. In $Q$ the first two become one cost, $\min(57,64)=57$, giving $57+16+3+2=78$. This strict difference rules out a conversion back. With the original pairs the minimum in both systems is $16+18+3+2+3+14=56$.
+
+**One increasing threshold.** Report contact if the number reaches the threshold. Start with contact everywhere, costing $2\cdot57=114$. Raise the threshold past each distinct number in turn. Each step adds $3h-2z$. Equal numbers must move together. For example, passing 19 in $P$ gives $114+24-18=120$. Then passing 28 gives $120+33-46=107$.
+
+| Population | Reports passed in order | Total costs including the start |
+|---|---|---|
+| P | 19, 28, 34, 35, 36 | 114, 120, 107, 118, 89, 135 |
+| Q | 26, 27, 28, 43 | 114, 85, 131, 124, 135 |
+
+The best threshold now favours $Q$, 85 against 89. The conversion on page 52 changes the order. In $P$, 19 has a higher contact rate than 35. A lookup can act on 19 and ignore 35. An increasing threshold cannot. Using $U/68$ directly at $2/5$ instead gives 120 and 131. Both lose to always reporting contact.
+
+**Equal error costs.** At a fixed threshold of one half, $P$ reports contact at 34, 35 and 36. It misses $8+11=19$ contacts and makes $8+16+1=25$ false alarms. In $Q$ only 43 passes, giving 36 misses and eight false alarms. Both totals are 44. Rejecting a tie changes only 34 in $P$, replacing eight false alarms by nine misses. The total becomes 45.
+
+---
+
+## Check the range of costs and the forecast itself
+
+Let $t$ be the false alarm cost divided by the sum of the two error costs. Both costs are nonnegative and their sum is positive. Divide costs by this sum. A rule with $m$ misses and $f$ false alarms costs $m(1-t)+ft$. A free decoder prefers contact above contact rate $t$. Only the merged rows can affect its advantage. Their rates are $11/34$ and $8/17$. The advantage for $P$ is strict exactly between those rates. Outside this interval, including its endpoints, the two rows share a best action.
+
+**Thresholds.** The cost lines follow by adding $h(1-t)-zt$ at each step on page 53. Here are all lines in step order.
+
+$$
+\begin{aligned}
+ P:\quad &57t,\ 8+40t,\ 19+6t,\ 28-11t,\ 29-28t,\ 45-45t,\\
+ Q:\quad &57t,\ 1+40t,\ 17+23t,\ 36-28t,\ 45-45t .
+\end{aligned}
+$$
+
+Number each list from zero. The minimum in $P$ uses lines 0, 4, 5 in turn, changing at $29/85,16/17$. In $Q$ it uses 0, 1, 3, 4 at $1/17,35/68,9/17$. Equate consecutive selected lines for the cuts. Checking every line at both ends of each interval suffices because the differences are linear. For example, $29-28t=1+40t$ gives $t=7/17$. Comparing the two minima gives a strict advantage for $Q$ on $(1/17,7/17)$ and for $P$ on $(7/17,16/17)$. Elsewhere they tie. Thus **the rankings are opposite for every cost share strictly between 11/34 and 7/17**.
+
+**What if the device rounds the number?** The comparison assumes the stated groups of equal reports. If every pair gives a different number, a lookup can recover the pair. For example, add $2^i/1000$ to the contact weight of pair $i$ and remove it from its noncontact weight. Number pairs from zero through five. All weights stay positive. Each match adds less than one to an integer numerator. The six sets of matching pairs differ, so their sums of powers of two differ. Each exact report now identifies its pair. Rounding the numerator to the nearest integer restores the old groups, since the total increment is $63/1000$. The probabilities have changed. Recompute the risks. This example tests precision and makes no claim of equal margins after the change.
+
+---
+
+## A report is also an observation
+
+Write $q=U/68$ for the forecast used directly. At one report with $h$ contacts and $z$ noncontacts the true contact rate is $p=h/(h+z)$. The forecast is **calibrated** if these numbers agree at every occupied report. In $P$, a report of 35 means $q=35/68$ but $p=1/17$. A lookup can replace $q$ by $p$ when the population is known.
+
+**Which loss is being compared?** Let $R$ be the signed shared information in nats for the categorical measure. It is the mean log loss saved over the prior, using $q$. The mutual information $I(T;U)$ is the same saving using $p$. Their difference $D$ is the mean extra loss of $q$ over $p$. Each contact contributes $\ln(p/q)$ and each noncontact contributes $\ln[(1-p)/(1-q)]$. Thus, summing over the distinct reports,
+
+$$
+ I(T;U)-R=D=\frac{1}{102}\sum_U
+ \left[h\ln\frac{p}{q}+z\ln\frac{1-p}{1-q}\right]\ge 0 .
+$$
+
+Indeed $-\ln x\ge 1-x$ bounds the bracket below by $(h+z)[p-q+(1-p)-(1-q)]=0$. It is strictly positive when the rates differ. All probabilities in this example are interior. This uses the [classical decomposition of forecast scores](https://arxiv.org/abs/0806.0813).
+
+| Nats per case, rounded | P | Q |
+|---|---:|---:|
+| Saving with the reported probability | −0.000650 | +0.000680 |
+| Saving with the actual rate at each report | 0.171332 | 0.166253 |
+| Extra loss from using the reported probability | 0.171982 | 0.165573 |
+
+The first system retains more information and loses more to incorrect probabilities. The signed value alone cannot rank devices. The [exact check](audit/research/sensor-decisions/decoding.py) compares products before rounding. Direct cost evaluation also finds the reversal. It requires the complete report counts. The two separate sensor–target tables cannot supply them.
+
+**Related evidence.** On [9,752 later office minutes](audit/evidence/occupancy-fixed-predictor-loss-decomposition-2026-09-10.md), carbon dioxide supplied 0.001558 nats per minute beyond light. The fitted forecast lost 0.003319 nats per minute because its extra error was larger. This is a separate observation about forecast error. It does not test the conversion.
+
+### Rust implementation and computational cost
+
+The stable two-source call on page 51 gives $R$. The lookup and threshold tests are offline Python calculations. Grouping 102 cases gives five or four reports. Sorting $k$ distinct reports costs $O(k\log k)$ comparisons and the sweep uses $k$ updates and $O(k)$ storage. The check also tries all $2^k$ binary rules. No fitting, timing or physical gain is claimed. On measurements fit and test the rule on separate recordings.

@@ -23,8 +23,25 @@ def check(totals, pair):
         if not isclose(expected, actual, rel_tol=0, abs_tol=1e-14):
             raise ValueError(hits)
         values.append(other)
+        if totals == (17,)*6:
+            check_reports(x, y, target, actual)
     if not isclose(*values, rel_tol=0, abs_tol=1e-14):
         raise ValueError("different Williams–Beer results")
+
+
+def check_reports(x, y, target, signed):
+    """Recode the retained number as a categorical source, then check its MI."""
+    numerators = np.array([target[(x == row) | (y == column)].sum()
+                           for row, column in zip(x, y)], dtype=np.int64)
+    if len(set(numerators)) not in (4, 5):
+        raise ValueError("unexpected number of reports")
+    report = numerators.reshape(-1, 1)
+    data = pid.compute_categorical_sxpid2(report, x, target)
+    actual = data.mi_s1_t_nats
+    expected = {4: 0.16625281341025044, 5: 0.17133224072298592}[len(set(numerators))]
+    if not isclose(actual, expected, rel_tol=0, abs_tol=1e-14):
+        raise ValueError("information in the retained report")
+    print("report MI", actual, "excess loss", actual - signed)
 
 
 if __name__ == "__main__":
