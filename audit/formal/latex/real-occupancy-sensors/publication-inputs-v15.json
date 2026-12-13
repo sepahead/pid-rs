@@ -162,9 +162,9 @@
       "sha256": "90da44cc2cecf922bc755a5337fa1cd4fbc9681b558d6d33620837de807550a6"
     },
     "audit/formal/latex/pid-rs-workflow-publication.sty": {
-      "bytes": 8607,
+      "bytes": 26558,
       "mode": "0o644",
-      "sha256": "1e472a06a3c9ee7952e6485b42afd1ccbc65e98d2f7d947dfa5b6a8c4f7fd4c9"
+      "sha256": "48f7ec712a39d13272dcc43a8786384712aa8a9458635539d16cf53e2700ca15"
     },
     "audit/formal/latex/real-occupancy-sensors/body.expected.tex": {
       "bytes": 51950,
@@ -224,7 +224,7 @@
   },
   "profile": "darwin-arm64-texlive-2024-pandoc-3.10.2",
   "reference": {
-    "sha256": "d5442e89a9bdfbc312880c24797c2c89a16eccb0392e391233e164462481bc62",
+    "sha256": "4c9a4ee33f9407b411f08a818356394f14325cdd79d9f749e90c9eb730dfeb93",
     "status": "admitted"
   },
   "schema": "pid-rs/recorded-office-sensors-publication-v1",
@@ -1414,9 +1414,9 @@
       "sha256": "472992c470606d28f577590decfecd7f4a20f832fd92c671bebc6d44790b5d02"
     },
     "python": {
-      "bytes": 52448,
+      "bytes": 34640,
       "mode": "0o755",
-      "sha256": "b502cb4c5b46b8d4192ec6bcb600ce8922f1afc396fcf646e8765c6eba74a0bf"
+      "sha256": "9520366c4a127326582aa17cbdcd95fe615ba8d2e6fc350af8dac328f204af2a"
     }
   }
 }

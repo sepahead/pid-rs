@@ -18,11 +18,11 @@ import subprocess
 import sys
 
 MANIFEST = "audit/formal/latex/prefix-mgw-mean/publication-inputs-v2.json"
-MANIFEST_SHA = 'e04063ac8561a0109ba543805ff2ee8b06893cbc1507113fd12ca9fbdfa9f0eb'
+MANIFEST_SHA = "1539b69c9d9518b59e6973c638776cf859fb7d66b94682445171e53f1ebf622c"
 UNIT = "audit/formal/lean-prefix-mgw-mean/"
 ASSETS = "audit/formal/latex/prefix-mgw-mean/"
 TITLE = "# From categorical exclusion events to MGW atom expectations\n\n"
-PDF_SHA = '3cb3f18b13dc71ba70529fba4c1d10c22aafc6e7b6454bce56fa10be7b74e2f3'
+PDF_SHA = "332cae368a55fc550f36de91c509fae4136690ed71c81fc2d5dc583f0182505d"
 
 
 def require(ok: bool, message: str) -> None:

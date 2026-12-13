@@ -43,7 +43,7 @@ MAX_FILES = 1024
 MAX_CHILD_SECONDS = 45.0
 MAX_CAMPAIGN_SECONDS = 600.0
 PAGES = 17
-PDF_PIN = {"bytes": 209894, "sha256": "e19cd850bdb39beffca53dd1281612edf632236cb057617c40245d2379b6964e"}
+PDF_PIN = {"bytes": 245904, "sha256": "793737d233414f4d0374feae599c74bf2b15a792ed84a6394ba0176ba2056c94"}
 # Populated only from the reviewed public input packet before execution admission.
 INPUTS: dict[str, dict] = {
     "audit/formal/latex/source-coupling-compression/fonts/LICENSE-latin-modern-math.txt": {
@@ -127,8 +127,8 @@ INPUTS: dict[str, dict] = {
         "sha256": "90da44cc2cecf922bc755a5337fa1cd4fbc9681b558d6d33620837de807550a6"
     },
     "audit/formal/latex/source-coupling-compression/pid-rs-workflow-publication.sty": {
-        "bytes": 8607,
-        "sha256": "1e472a06a3c9ee7952e6485b42afd1ccbc65e98d2f7d947dfa5b6a8c4f7fd4c9"
+        "bytes": 26558,
+        "sha256": "48f7ec712a39d13272dcc43a8786384712aa8a9458635539d16cf53e2700ca15"
     },
     "audit/formal/latex/source-coupling-compression/publication.tex": {
         "bytes": 1888,

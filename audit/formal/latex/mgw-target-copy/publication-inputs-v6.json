@@ -1,7 +1,7 @@
 {
   "expected_pdf": {
-    "bytes": 184545,
-    "sha256": "46fc258d58ada67e896f4cf5cedda543832ae52b568ca997edcd6f2e8971c586"
+    "bytes": 219670,
+    "sha256": "c8b8696f0ad67408dd08b17f1ee90c7fed896cddecc944d1ab8cde2dbae68274"
   },
   "files": {
     "audit/evidence/finite-target-copy-mgw-synergy.md": {
@@ -25,8 +25,8 @@
       "sha256": "90da44cc2cecf922bc755a5337fa1cd4fbc9681b558d6d33620837de807550a6"
     },
     "audit/formal/latex/pid-rs-workflow-publication.sty": {
-      "bytes": 8607,
-      "sha256": "1e472a06a3c9ee7952e6485b42afd1ccbc65e98d2f7d947dfa5b6a8c4f7fd4c9"
+      "bytes": 26558,
+      "sha256": "48f7ec712a39d13272dcc43a8786384712aa8a9458635539d16cf53e2700ca15"
     }
   },
   "fonts": {

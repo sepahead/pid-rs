@@ -1972,9 +1972,9 @@ copy_manifest_fixture() {
     "scripts/compare-formal-pdf-renders-self-test.py"
     "audit/evidence/x-thread-citation-edge-application.json"
     "audit/evidence/x-thread-citation-source-manifest.json"
-    "audit/evidence/mathematical-workflow-visual-receipt-2026-11-20.md"
+    "audit/evidence/mathematical-workflow-visual-receipt-2026-12-13.md"
+    "audit/evidence/mathematical-workflow-visual-review-2026-12-13/actual-views.json"
     "audit/evidence/mathematical-workflow-visual-review-2026-11-20/actual-views.json"
-    "audit/evidence/mathematical-workflow-visual-review-2026-10-28/actual-views.json"
 
     "audit/formal/latex/mathematical-problem-solving-workflow.tex"
     "audit/formal/latex/pid-rs-report-tables.sty"
@@ -2017,9 +2017,9 @@ copy_manifest_fixture "$BASE_REPOSITORY"
 CHECKER="$BASE_REPOSITORY/scripts/check-mathematical-workflow-pdf.sh"
 BASE_PDF="$BASE_REPOSITORY/output/pdf/mathematical-problem-solving-workflow.pdf"
 BASE_RENDERING_RECEIPT="$BASE_REPOSITORY/output/pdf/mathematical-problem-solving-workflow.rendering-receipt.tsv"
-BASE_VISUAL_RECEIPT="$BASE_REPOSITORY/audit/evidence/mathematical-workflow-visual-receipt-2026-11-20.md"
-BASE_VISUAL_RECORDS="$BASE_REPOSITORY/audit/evidence/mathematical-workflow-visual-review-2026-11-20/actual-views.json"
-PRIOR_VISUAL_RECORDS="$BASE_REPOSITORY/audit/evidence/mathematical-workflow-visual-review-2026-10-28/actual-views.json"
+BASE_VISUAL_RECEIPT="$BASE_REPOSITORY/audit/evidence/mathematical-workflow-visual-receipt-2026-12-13.md"
+BASE_VISUAL_RECORDS="$BASE_REPOSITORY/audit/evidence/mathematical-workflow-visual-review-2026-12-13/actual-views.json"
+PRIOR_VISUAL_RECORDS="$BASE_REPOSITORY/audit/evidence/mathematical-workflow-visual-review-2026-11-20/actual-views.json"
 BASE_MARKDOWN="$BASE_REPOSITORY/MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md"
 BASE_FIGURE_DIR="$BASE_REPOSITORY/audit/formal/latex/figures/mathematical-workflow"
 
@@ -6231,7 +6231,7 @@ case_file="$TEST_ROOT/visual-pdf-digest.md"
 cp "$VISUAL_CONTROL" "$case_file"
 replace_once \
   "$case_file" \
-  'pdf_sha256: `b4f1a9e19a93c9aea5458509c42a9a807f0c74e071a6be59e253879ff5910560`' \
+  'pdf_sha256: `c261085f911fd581fb9b74fe25695edba3c777ce84cfa2173acb9e22d87b34f6`' \
   'pdf_sha256: `0000000000000000000000000000000000000000000000000000000000000000`'
 expect_visual_reject \
   "visual receipt rejects a stale PDF digest binding" \
@@ -6242,7 +6242,7 @@ case_file="$TEST_ROOT/visual-rendering-receipt-digest.md"
 cp "$VISUAL_CONTROL" "$case_file"
 replace_once \
   "$case_file" \
-  'rendering_receipt_sha256: `094c0ca99b86c473c4531be2216850c5f6499db9b3d5025e14658e70271402fe`' \
+  'rendering_receipt_sha256: `d3bf7ed0f31ff15701b86f7e83ce591f92a13dbe7a9c2bdd7b23666a9109a2c0`' \
   'rendering_receipt_sha256: `0000000000000000000000000000000000000000000000000000000000000000`'
 expect_visual_reject \
   "visual receipt rejects a stale rendering-receipt digest binding" \
@@ -6546,7 +6546,7 @@ elif variant == "time-outside-sitting":
     page["recorded_after_view_utc"] = (datetime.fromisoformat(sitting["start_utc"]) - timedelta(seconds=1)).isoformat()
     expected = "actual-view time is outside its sitting"
 elif variant == "overlapping-sittings":
-    records["sittings"].append(dict(sitting, id="E"))
+    records["sittings"].append(dict(sitting, id="G"))
     expected = "actual-view sittings overlap or are out of order"
 elif variant == "decreasing-times":
     # Several records share one second; swap the first view with the first strictly later one.
@@ -6587,7 +6587,7 @@ elif variant.startswith(("bool-", "float-")):
     else:
         raise SystemExit("unknown typed v5 mutation")
 elif variant == "url-not-host-path":
-    next(v for v in views if v["sitting"] == "C")["finding"] = "This finding cites https://example.org/path and stays otherwise valid."
+    next(v for v in views if v["sitting"] == "E")["finding"] = "This finding cites https://example.org/path and stays otherwise valid."
     expected = "actual-view frozen record digest differs"
 elif variant == "drive-letter-path":
     page["finding"] = "A Windows path C:\\reviewer\\image.png must not be published here."
@@ -6645,7 +6645,7 @@ elif variant == "sitting-empty-interval":
     expected = "actual-view sitting start must precede end"
 elif variant == "sitting-count":
     end = datetime.fromisoformat(records["sittings"][-1]["end_utc"])
-    records["sittings"].append({"id": "E", "start_utc": (end + timedelta(seconds=1)).isoformat(), "end_utc": (end + timedelta(seconds=2)).isoformat()})
+    records["sittings"].append({"id": "G", "start_utc": (end + timedelta(seconds=1)).isoformat(), "end_utc": (end + timedelta(seconds=2)).isoformat()})
     expected = "actual-view sitting count differs from receipt"
 elif variant == "undeclared-sitting":
     page["sitting"] = "Z"
@@ -6669,24 +6669,25 @@ elif variant == "nonfinite-json":
     page["dpi"] = float("nan")
     expected = "actual-view non-finite JSON number: NaN"
 elif variant == "changed-historical-finding":
-    page["finding"] = "A different retrospective finding claims the same earlier view."
-    expected = "October carried page differs from its original observation"
+    page["sitting"] = "A"
+    page["recorded_after_view_utc"] = sitting["start_utc"]
+    expected = "December changed page lacks a direct observation"
 elif variant in ("changed-page-sitting", "detail-sitting"):
-    old_sitting, new_sitting = ("C", "D") if variant == "changed-page-sitting" else ("D", "C")
+    old_sitting, new_sitting = ("E", "F") if variant == "changed-page-sitting" else ("F", "E")
     subject = next(v for v in views if v["sitting"] == old_sitting)
     subject["sitting"] = new_sitting
     subject["recorded_after_view_utc"] = next(s["end_utc"] for s in records["sittings"] if s["id"] == new_sitting)
     views.sort(key=lambda v: v["recorded_after_view_utc"])
-    expected = ("November changed page lacks a direct observation" if variant == "changed-page-sitting"
-                else "November detail is outside its declared sitting")
+    expected = ("December changed page lacks a direct observation" if variant == "changed-page-sitting"
+                else "December detail is outside its declared sitting")
 elif variant == "changed-historical-sitting":
     sitting["start_utc"] = (datetime.fromisoformat(sitting["start_utc"]) - timedelta(seconds=1)).isoformat()
-    expected = "October sitting or superseded-view provenance differs"
+    expected = "prior sitting or superseded-view provenance differs"
 elif variant == "changed-historical-superseded":
     superseded["finding"] = "This rewritten superseded page observation is historically unsupported."
-    expected = "October sitting or superseded-view provenance differs"
+    expected = "prior sitting or superseded-view provenance differs"
 elif variant == "record-digest-last":
-    next(v for v in views if v["sitting"] == "C")["finding"] = "This changed finding remains structurally valid but was never frozen."
+    next(v for v in views if v["sitting"] == "E")["finding"] = "This changed finding remains structurally valid but was never frozen."
     expected = "actual-view frozen record digest differs"
 else:
     raise SystemExit(f"unknown v5 mutation: {variant}")
@@ -6736,7 +6737,7 @@ chmod u+w "$case_file"
 printf '\n' >> "$case_file"
 for python_mode in normal optimized; do
   expect_v5_reject "v5 rejects an altered historical source ($python_mode)" \
-    "visual receipt October actual-view source digest differs" \
+    "visual receipt November actual-view source digest differs" \
     run_visual_validator "$VISUAL_CONTROL" "$BASE_VISUAL_RECORDS" --cross-toolchain "$python_mode" "$case_file"
 done
 

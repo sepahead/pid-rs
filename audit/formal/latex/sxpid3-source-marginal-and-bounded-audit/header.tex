@@ -22,16 +22,259 @@
 \usepackage{needspace}
 \usepackage{seqsplit}
 \usepackage{xurl}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\selectcolormodel{rgb}
+\definecolor{PidBannerDeep}{HTML}{0D1826}
+\definecolor{PidBannerMid}{HTML}{1B2E43}
+\definecolor{PidBannerIvory}{HTML}{FAF8F2}
+\definecolor{PidBannerChampagne}{HTML}{EADBB9}
+\definecolor{PidBannerGold}{HTML}{C2A874}
+\definecolor{PidBannerBronze}{HTML}{947642}
+\definecolor{PidHeaderGold}{HTML}{DCA520}
+\definecolor{PidLapisAccent}{HTML}{1F3F60}
+\definecolor{PidTealAccent}{HTML}{1F6968}
+\definecolor{PidBronzeAccent}{HTML}{916400}
+
+\edef\PidSrgbOiNum{\directlua{
+  local pid_srgb_hex = [[
+    00000CC46172676C022000006D6E74725247422058595A2007E00009000900070011001B
+    616373704D5346540000000049454320735247420000000000000000000000000000F6D6
+    000100000000D32D6172676C000000000000000000000000000000000000000000000000
+    000000000000000000000000000000000000000000000012646573630000015C00000099
+    63707274000001F800000067646D6E640000026000000070646D6464000002D000000088
+    74656368000003580000000C76756564000003640000006776696577000003CC00000024
+    6C756D69000003F0000000146D6561730000040400000024777470740000042800000014
+    626B70740000043C000000147258595A00000450000000146758595A0000046400000014
+    6258595A0000047800000014725452430000048C0000080C675452430000048C0000080C
+    625452430000048C0000080C6172747300000C980000002C64657363000000000000003F
+    735247422049454336313936362D322E3120284571756976616C656E7420746F20777777
+    2E737267622E636F6D20313939382048502070726F66696C652900000000000000000000
+    003F735247422049454336313936362D322E3120284571756976616C656E7420746F2077
+    77772E737267622E636F6D20313939382048502070726F66696C65290000000000000000
+    74657874000000004372656174656420627920477261656D6520572E2047696C6C2E2052
+    656C656173656420696E746F20746865207075626C696320646F6D61696E2E204E6F2057
+    617272616E74792C2055736520617420796F7572206F776E207269736B2E000064657363
+    000000000000001649454320687474703A2F2F7777772E6965632E636800000000000000
+    000000001649454320687474703A2F2F7777772E6965632E636800000000000000000000
+    000000000000000000000000000000000000000000000000000000000000000000000000
+    64657363000000000000002E4945432036313936362D322E312044656661756C74205247
+    4220636F6C6F7572207370616365202D207352474200000000000000000000002E494543
+    2036313936362D322E312044656661756C742052474220636F6C6F757220737061636520
+    2D2073524742000000000000000000000000000000000000000000007369672000000000
+    4352542064657363000000000000000D49454336313936362D322E310000000000000000
+    0000000D49454336313936362D322E310000000000000000000000000000000000000000
+    000000000000000000000000000000000000000000000000000000000000000000000000
+    76696577000000000013A48000145F300010CE0A0003EDB30004130A00035C6800000001
+    58595A2000000000004C0A400050000000571ED06D656173000000000000000100000000
+    0000000000000000000000000000028F0000000258595A20000000000000F35100010000
+    000116CC58595A200000000000000000000000000000000058595A200000000000006FA0
+    000038F50000039058595A2000000000000062970000B787000018D958595A2000000000
+    0000249F00000F840000B6C463757276000000000000040000000005000A000F00140019
+    001E00230028002D00320037003B00400045004A004F00540059005E00630068006D0072
+    0077007C00810086008B00900095009A009F00A400A900AE00B200B700BC00C100C600CB
+    00D000D500DB00E000E500EB00F000F600FB01010107010D01130119011F0125012B0132
+    0138013E0145014C0152015901600167016E0175017C0183018B0192019A01A101A901B1
+    01B901C101C901D101D901E101E901F201FA0203020C0214021D0226022F02380241024B
+    0254025D02670271027A0284028E029802A202AC02B602C102CB02D502E002EB02F50300
+    030B03160321032D03380343034F035A03660372037E038A039603A203AE03BA03C703D3
+    03E003EC03F9040604130420042D043B0448045504630471047E048C049A04A804B604C4
+    04D304E104F004FE050D051C052B053A05490558056705770586059605A605B505C505D5
+    05E505F6060606160627063706480659066A067B068C069D06AF06C006D106E306F50707
+    0719072B073D074F076107740786079907AC07BF07D207E507F8080B081F08320846085A
+    086E0882089608AA08BE08D208E708FB09100925093A094F09640979098F09A409BA09CF
+    09E509FB0A110A270A3D0A540A6A0A810A980AAE0AC50ADC0AF30B0B0B220B390B510B69
+    0B800B980BB00BC80BE10BF90C120C2A0C430C5C0C750C8E0CA70CC00CD90CF30D0D0D26
+    0D400D5A0D740D8E0DA90DC30DDE0DF80E130E2E0E490E640E7F0E9B0EB60ED20EEE0F09
+    0F250F410F5E0F7A0F960FB30FCF0FEC1009102610431061107E109B10B910D710F51113
+    1131114F116D118C11AA11C911E81207122612451264128412A312C312E3130313231343
+    1363138313A413C513E5140614271449146A148B14AD14CE14F01512153415561578159B
+    15BD15E0160316261649166C168F16B216D616FA171D17411765178917AE17D217F7181B
+    18401865188A18AF18D518FA19201945196B199119B719DD1A041A2A1A511A771A9E1AC5
+    1AEC1B141B3B1B631B8A1BB21BDA1C021C2A1C521C7B1CA31CCC1CF51D1E1D471D701D99
+    1DC31DEC1E161E401E6A1E941EBE1EE91F131F3E1F691F941FBF1FEA20152041206C2098
+    20C420F0211C2148217521A121CE21FB22272255228222AF22DD230A23382366239423C2
+    23F0241F244D247C24AB24DA250925382568259725C725F726272657268726B726E82718
+    2749277A27AB27DC280D283F287128A228D429062938296B299D29D02A022A352A682A9B
+    2ACF2B022B362B692B9D2BD12C052C392C6E2CA22CD72D0C2D412D762DAB2DE12E162E4C
+    2E822EB72EEE2F242F5A2F912FC72FFE3035306C30A430DB3112314A318231BA31F2322A
+    3263329B32D4330D3346337F33B833F1342B3465349E34D83513354D358735C235FD3637
+    367236AE36E937243760379C37D738143850388C38C839053942397F39BC39F93A363A74
+    3AB23AEF3B2D3B6B3BAA3BE83C273C653CA43CE33D223D613DA13DE03E203E603EA03EE0
+    3F213F613FA23FE24023406440A640E74129416A41AC41EE4230427242B542F7433A437D
+    43C044034447448A44CE45124555459A45DE4622466746AB46F04735477B47C04805484B
+    489148D7491D496349A949F04A374A7D4AC44B0C4B534B9A4BE24C2A4C724CBA4D024D4A
+    4D934DDC4E254E6E4EB74F004F494F934FDD5027507150BB51065150519B51E65231527C
+    52C75313535F53AA53F65442548F54DB5528557555C2560F565C56A956F75744579257E0
+    582F587D58CB591A596959B85A075A565AA65AF55B455B955BE55C355C865CD65D275D78
+    5DC95E1A5E6C5EBD5F0F5F615FB36005605760AA60FC614F61A261F56249629C62F06343
+    639763EB6440649464E9653D659265E7663D669266E8673D679367E9683F689668EC6943
+    699A69F16A486A9F6AF76B4F6BA76BFF6C576CAF6D086D606DB96E126E6B6EC46F1E6F78
+    6FD1702B708670E0713A719571F0724B72A67301735D73B87414747074CC7528758575E1
+    763E769B76F8775677B37811786E78CC792A798979E77A467AA57B047B637BC27C217C81
+    7CE17D417DA17E017E627EC27F237F847FE5804780A8810A816B81CD8230829282F48357
+    83BA841D848084E3854785AB860E867286D7873B879F8804886988CE8933899989FE8A64
+    8ACA8B308B968BFC8C638CCA8D318D988DFF8E668ECE8F368F9E9006906E90D6913F91A8
+    9211927A92E3934D93B69420948A94F4955F95C99634969F970A977597E0984C98B89924
+    999099FC9A689AD59B429BAF9C1C9C899CF79D649DD29E409EAE9F1D9F8B9FFAA069A0D8
+    A147A1B6A226A296A306A376A3E6A456A4C7A538A5A9A61AA68BA6FDA76EA7E0A852A8C4
+    A937A9A9AA1CAA8FAB02AB75ABE9AC5CACD0AD44ADB8AE2DAEA1AF16AF8BB000B075B0EA
+    B160B1D6B24BB2C2B338B3AEB425B49CB513B58AB601B679B6F0B768B7E0B859B8D1B94A
+    B9C2BA3BBAB5BB2EBBA7BC21BC9BBD15BD8FBE0ABE84BEFFBF7ABFF5C070C0ECC167C1E3
+    C25FC2DBC358C3D4C451C4CEC54BC5C8C646C6C3C741C7BFC83DC8BCC93AC9B9CA38CAB7
+    CB36CBB6CC35CCB5CD35CDB5CE36CEB6CF37CFB8D039D0BAD13CD1BED23FD2C1D344D3C6
+    D449D4CBD54ED5D1D655D6D8D75CD7E0D864D8E8D96CD9F1DA76DAFBDB80DC05DC8ADD10
+    DD96DE1CDEA2DF29DFAFE036E0BDE144E1CCE253E2DBE363E3EBE473E4FCE584E60DE696
+    E71FE7A9E832E8BCE946E9D0EA5BEAE5EB70EBFBEC86ED11ED9CEE28EEB4EF40EFCCF058
+    F0E5F172F1FFF28CF319F3A7F434F4C2F550F5DEF66DF6FBF78AF819F8A8F938F9C7FA57
+    FAE7FB77FC07FC98FD29FDBAFE4BFEDCFF6DFFFF73663332000000000000E52500004433
+    FFFFD6AFFFFF3FF40001B6A800000965000009F5FFFFEE7800010794
+  ]]
+  local pid_srgb_bytes = (pid_srgb_hex:gsub("[^0-9A-Fa-f]", ""):gsub("..", function(cc)
+    return string.char(tonumber(cc, 16))
+  end))
+  local pid_icc_id = pdf.obj({type="stream", attr="/N 3", string=pid_srgb_bytes, immediate=true})
+  local pid_oi_id = pdf.obj({
+    type="raw",
+    string="<< /Type /OutputIntent /S /GTS_PDFA1 /OutputConditionIdentifier (sRGB IEC61966-2.1) /RegistryName (http://www.color.org) /Info (sRGB IEC61966-2.1) /DestOutputProfile " .. pid_icc_id .. " 0 R >>",
+    immediate=true,
+  })
+  tex.write(tostring(pid_oi_id))
+}}
+\newif\ifPidUsePdfMgmt
+\ExplSyntaxOn
+\cs_if_exist:NT \pdfmanagement_add:nnx { \PidUsePdfMgmttrue }
+\ExplSyntaxOff
+\ifPidUsePdfMgmt
+  \ExplSyntaxOn
+  \pdfmanagement_add:nnx { Catalog } { OutputIntents } { [~\PidSrgbOiNum\c_space_tl 0\c_space_tl R~] }
+  \pdfmanagement_add:nnn { Page } { Group } { <<~/Type~/Group~/S~/Transparency~/CS~/DeviceRGB~/I~true~>> }
+  \ExplSyntaxOff
+\else
+  \directlua{
+    local oi = "\PidSrgbOiNum"
+    local cur_cat = pdf.getcatalog() or ""
+    if not cur_cat:find("/OutputIntents", 1, true) then
+      pdf.setcatalog(cur_cat .. " /OutputIntents [ " .. oi .. " 0 R ]")
+    end
+    local cur_pattr = pdf.getpageattributes() or ""
+    if not cur_pattr:find("/Group", 1, true) then
+      pdf.setpageattributes(cur_pattr .. " /Group << /Type /Group /S /Transparency /CS /DeviceRGB /I true >>")
+    end
+  }
+\fi
+
+\newcommand{\PidHeaderTripleBlade}[1][\linewidth]{%
+  \begin{tikzpicture}[baseline=-0.044cm,x=1cm,y=1cm,sharp corners]
+    \pgfmathsetmacro{\rw}{#1/1cm}%
+    \def\py{0.044}%
+    \useasboundingbox (0,-0.052) rectangle (\rw,0.052);
+    \begin{scope}
+      \clip (\rw,{\py cm - 0.28pt}) -- (0.10cm,{\py cm - 0.28pt}) --
+            (0.148cm,{\py cm + 0.28pt}) -- (\rw,{\py cm + 0.28pt}) -- cycle;
+      \fill[PidBronzeAccent] (0.10cm,{\py cm - 0.40pt}) rectangle ({0.44*\rw},{\py cm + 0.40pt});
+      \foreach \s in {0,...,19}{%
+        \pgfmathsetmacro{\xa}{0.435*\rw + \s*(0.565*\rw/20.0)}%
+        \pgfmathsetmacro{\xb}{0.435*\rw + (\s+1.06)*(0.565*\rw/20.0)}%
+        \pgfmathsetmacro{\u}{(\s+0.5)/20.0}%
+        \pgfmathsetmacro{\pct}{max(0,min(100,int(round(100*(1 - 3*\u*\u + 2*\u*\u*\u)))))}%
+        \fill[PidBronzeAccent!\pct!PidPaper] (\xa,{\py cm - 0.40pt}) rectangle (\xb,{\py cm + 0.40pt});
+      }
+    \end{scope}
+    \begin{scope}
+      \clip (\rw,-0.22pt) -- (0.045cm,-0.22pt) --
+            (0.089cm,0.22pt) -- (\rw,0.22pt) -- cycle;
+      \fill[PidTealAccent!70!PidLapisAccent] (0.045cm,-0.34pt) rectangle ({0.44*\rw},0.34pt);
+      \foreach \s in {0,...,19}{%
+        \pgfmathsetmacro{\xa}{0.435*\rw + \s*(0.565*\rw/20.0)}%
+        \pgfmathsetmacro{\xb}{0.435*\rw + (\s+1.06)*(0.565*\rw/20.0)}%
+        \pgfmathsetmacro{\u}{(\s+0.5)/20.0}%
+        \pgfmathsetmacro{\pct}{max(0,min(100,int(round(100*(1 - 3*\u*\u + 2*\u*\u*\u)))))}%
+        \fill[PidTealAccent!70!PidLapisAccent!\pct!PidPaper] (\xa,-0.34pt) rectangle (\xb,0.34pt);
+      }
+    \end{scope}
+    \begin{scope}
+      \clip (\rw,{-\py cm - 0.30pt}) -- (0,{-\py cm - 0.30pt}) --
+            (0.052cm,{-\py cm + 0.30pt}) -- (\rw,{-\py cm + 0.30pt}) -- cycle;
+      \fill[PidHeaderGold] (0,{-\py cm - 0.42pt}) rectangle ({0.44*\rw},{-\py cm + 0.42pt});
+      \foreach \s in {0,...,19}{%
+        \pgfmathsetmacro{\xa}{0.435*\rw + \s*(0.565*\rw/20.0)}%
+        \pgfmathsetmacro{\xb}{0.435*\rw + (\s+1.06)*(0.565*\rw/20.0)}%
+        \pgfmathsetmacro{\u}{(\s+0.5)/20.0}%
+        \pgfmathsetmacro{\pct}{max(0,min(100,int(round(100*(1 - 3*\u*\u + 2*\u*\u*\u)))))}%
+        \fill[PidHeaderGold!\pct!PidPaper] (\xa,{-\py cm - 0.42pt}) rectangle (\xb,{-\py cm + 0.42pt});
+      }
+    \end{scope}
+  \end{tikzpicture}%
+}
+
+\newcommand{\PidHeaderStripedFooter}[2][3.20]{%
+  \begin{tikzpicture}[baseline=-0.04cm,x=1cm,y=1cm,sharp corners]
+    \pgfmathsetmacro{\fw}{#2/1cm}%
+    \pgfmathsetmacro{\sw}{#1}%
+    \pgfmathsetmacro{\sone}{\sw/3.0}%
+    \pgfmathsetmacro{\stwo}{2.0*\sw/3.0}%
+    \useasboundingbox (0,-0.025) rectangle (\fw,0.025);
+    \draw[PidTealAccent!82!black!40,line width=0.40pt] (\sw,0) -- (\fw,0);
+    \begin{scope}
+      \clip (0,-0.55pt) -- (\sw,-0.55pt) -- ({\sw-0.07},0.55pt) -- (0,0.55pt) -- cycle;
+      \fill[PidBannerChampagne!74!PidHeaderGold] (0,-0.66pt) rectangle ({\sone*0.55},0.66pt);
+      \fill[PidBannerGold!90!PidHeaderGold] ({\sone*0.50},-0.66pt) rectangle ({\sone+0.06},0.66pt);
+      \fill[PidTealAccent!66!PidLapisAccent,opacity=0.92]
+        ({\sone+0.03},-0.68pt) -- ({\stwo+0.03},-0.68pt) -- ({\stwo-0.04},0.68pt) -- ({\sone-0.04},0.68pt) -- cycle;
+      \fill[PidBannerBronze!88!PidBannerGold]
+        ({\stwo+0.03},-0.68pt) -- ({(\stwo+\sw)*0.52},-0.68pt) -- ({(\stwo+\sw)*0.52-0.04},0.68pt) -- ({\stwo-0.04},0.68pt) -- cycle;
+      \fill[PidBannerBronze!94!PidBronzeAccent]
+        ({(\stwo+\sw)*0.48},-0.68pt) -- ({\sw+0.04},-0.68pt) -- ({\sw-0.03},0.68pt) -- ({(\stwo+\sw)*0.48-0.04},0.68pt) -- cycle;
+    \end{scope}
+  \end{tikzpicture}%
+}
+
+\newcommand{\PidHeaderTriStripeBar}[2]{%
+  \coordinate (pidhbar@sw) at #1;
+  \coordinate (pidhbar@nw) at #2;
+  \path let \p1=(pidhbar@sw), \p2=(pidhbar@nw), \n1={\y2-\y1} in
+    \pgfextra{\pgfmathsetmacro{\pidhbarN}{int(ceil(\n1/8.5pt)+2)}\xdef\PidHBarMax{\pidhbarN}};
+  \fill[PidBannerDeep!55!black,opacity=0.11]
+    ([xshift=0.22mm,yshift=-0.65mm]pidhbar@nw) -- ([xshift=0.54mm,yshift=0.05mm]pidhbar@nw) --
+    ([xshift=0.86mm,yshift=-0.65mm]pidhbar@nw) -- ([xshift=0.86mm,yshift=0.65mm]pidhbar@sw) --
+    ([xshift=0.54mm,yshift=-0.05mm]pidhbar@sw) -- ([xshift=0.22mm,yshift=0.65mm]pidhbar@sw) -- cycle;
+  \begin{scope}
+    \clip
+      ([xshift=0.06mm,yshift=-0.62mm]pidhbar@nw) -- ([xshift=0.38mm,yshift=0.20mm]pidhbar@nw) --
+      ([xshift=0.70mm,yshift=-0.62mm]pidhbar@nw) -- ([xshift=0.70mm,yshift=0.62mm]pidhbar@sw) --
+      ([xshift=0.38mm,yshift=-0.20mm]pidhbar@sw) -- ([xshift=0.06mm,yshift=0.62mm]pidhbar@sw) -- cycle;
+    \fill[PidBannerGold!95!PidHeaderGold] ([xshift=0.00mm,yshift=0.30mm]pidhbar@nw) rectangle ([xshift=0.76mm,yshift=-0.30mm]pidhbar@sw);
+    \foreach \k in {0,...,\PidHBarMax}{%
+      \fill[PidBannerBronze!90!PidBronzeAccent,opacity=0.86]
+        ([xshift=-0.04mm,yshift=\k*3.0mm-1.0mm]pidhbar@sw) -- ([xshift=0.80mm,yshift=\k*3.0mm-0.22mm]pidhbar@sw) --
+        ([xshift=0.80mm,yshift=\k*3.0mm+0.78mm]pidhbar@sw) -- ([xshift=-0.04mm,yshift=\k*3.0mm]pidhbar@sw) -- cycle;
+      \fill[PidTealAccent!62!PidLapisAccent,opacity=0.90]
+        ([xshift=-0.04mm,yshift=\k*3.0mm]pidhbar@sw) -- ([xshift=0.80mm,yshift=\k*3.0mm+0.78mm]pidhbar@sw) --
+        ([xshift=0.80mm,yshift=\k*3.0mm+1.78mm]pidhbar@sw) -- ([xshift=-0.04mm,yshift=\k*3.0mm+1.0mm]pidhbar@sw) -- cycle;
+      \draw[PidBannerChampagne!95!white,opacity=0.55,line width=0.22pt]
+        ([xshift=-0.04mm,yshift=\k*3.0mm+1.0mm]pidhbar@sw) -- ([xshift=0.80mm,yshift=\k*3.0mm+1.78mm]pidhbar@sw);
+    }
+  \end{scope}%
+}
+
 
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\footnotesize\color{PidNavy}Categorical SxPID3 mathematical audit}
 \fancyhead[R]{\footnotesize\color{PidTeal}18 positions · 108 audit expressions · bounded exact evidence}
-\fancyfoot[L]{\footnotesize\color{PidSlate}Sepehr Mahmoudian · 3 September 2026}
-\fancyfoot[R]{\footnotesize\color{PidNavy}\thepage}
+\fancyfoot[L]{\makebox[0pt][l]{\raisebox{9.5pt}[0pt][0pt]{\PidHeaderStripedFooter{\textwidth}}}\footnotesize\color{PidSlate}Sepehr Mahmoudian · 3 September 2026}
+\fancyfoot[R]{\footnotesize\bfseries\color{PidBronze}\thepage}
 \setlength{\headheight}{15pt}
 
-\titleformat{\section}{\Large\bfseries\color{PidNavy}}{\thesection}{0.7em}{}[\vspace{.12em}\color{PidBronze}\titlerule]
+\newcommand{\PidRuleOverlay}{%
+  \edef\PidSavedPrevDepth{\the\prevdepth}%
+  \nointerlineskip
+  \vbox to 0.4pt{\vss\hbox{\raisebox{-1.4pt}[0pt][0pt]{\PidHeaderTripleBlade}}}%
+  \prevdepth=\PidSavedPrevDepth
+  \nobreak
+}
+\titleformat{\section}{\Large\bfseries\color{PidNavy}}{\thesection}{0.7em}{}[\vspace{.12em}\PidRuleOverlay]
 \titleformat{\subsection}{\large\bfseries\color{PidTeal}}{\thesubsection}{0.7em}{}
 \titleformat{\subsubsection}{\normalsize\bfseries\color{PidTeal}}{\thesubsubsection}{0.7em}{}
 \titlespacing*{\section}{0pt}{2.1ex plus .5ex}{1.0ex}
@@ -75,7 +318,7 @@
     \vspace*{.8cm}
     {\Large\bfseries\color{PidGold}PID-RS MATHEMATICAL AUDIT\par}
     \vspace{.22cm}
-    {\color{PidBronze}\rule{0.24\textwidth}{1.2pt}\par}
+    \begin{tikzpicture}[remember picture,overlay]\draw[PidBannerDeep!55!black,opacity=0.35,line width=1.65pt,rounded corners=3pt] ([xshift=11mm,yshift=-11mm]current page.north west) rectangle ([xshift=-11mm,yshift=11mm]current page.south east);\draw[PidBannerGold!82!PidBannerBronze,opacity=0.50,line width=0.36pt,rounded corners=3.6pt] ([xshift=10.1mm,yshift=-10.1mm]current page.north west) rectangle ([xshift=-10.1mm,yshift=10.1mm]current page.south east);\draw[PidBannerGold!74!PidBannerBronze,opacity=0.38,line width=0.30pt,rounded corners=2.4pt] ([xshift=11.9mm,yshift=-11.9mm]current page.north west) rectangle ([xshift=-11.9mm,yshift=11.9mm]current page.south east);\draw[PidBannerGold!80!PidBannerMid,opacity=0.55,line width=0.28pt,line cap=round,dash pattern=on 1.7pt off 1.6pt,rounded corners=3pt] ([xshift=11mm,yshift=-11mm]current page.north west) rectangle ([xshift=-11mm,yshift=11mm]current page.south east);\PidHeaderTriStripeBar{([xshift=15.5mm,yshift=158mm]current page.south west)}{([xshift=15.5mm,yshift=209mm]current page.south west)}\end{tikzpicture}\noindent\vbox{\hbox{\color{PidHeaderGold}\rule{0.28\textwidth}{1.0pt}}\vskip 1.8pt\hbox{\color{PidTeal}\rule{0.22\textwidth}{0.75pt}}\vskip 1.8pt\hbox{\color{PidBronze}\rule{0.16\textwidth}{0.95pt}}}\par
     \vspace{1.8cm}
     {\fontsize{31}{37}\selectfont\bfseries\@title\par}
     \vfill

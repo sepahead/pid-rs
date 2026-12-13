@@ -697,10 +697,10 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
     ),
     "justfile": "5eef6bbb7d4f0d4ecb42af5f302da20b6943b6db2ced093c07db290708d02032",
     "output/pdf/mathematical-problem-solving-workflow.pdf": (
-        "b4f1a9e19a93c9aea5458509c42a9a807f0c74e071a6be59e253879ff5910560"
+        "c261085f911fd581fb9b74fe25695edba3c777ce84cfa2173acb9e22d87b34f6"
     ),
     "output/pdf/mathematical-problem-solving-workflow.rendering-receipt.tsv": (
-        "094c0ca99b86c473c4531be2216850c5f6499db9b3d5025e14658e70271402fe"
+        "d3bf7ed0f31ff15701b86f7e83ce591f92a13dbe7a9c2bdd7b23666a9109a2c0"
     ),
     "scripts/README.md": '7e1ab2bb137a066745b337a82da3b5177c164731016f2890a30b609bb184adc8',
     "scripts/check-certified-sxpid2-claim-self-test.py": (
@@ -719,7 +719,7 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
         "7f8dccbcd78c49973712268660fc6336c4ea236ad2f33976149dd275057d2f3b"
     ),
     "scripts/build-finite-target-copy-mgw-pdf.py": (
-        "fc30e56a969b91cbbff5510fb77f63192c8d5bd22fcbc15ee9696e7f31b6e2a5"
+        "cd5957abd2514b64f5a2524675eedc7b1c2929b18e898737627c4b55bc0b5ddb"
     ),
     "scripts/check-formal-pdf-style.py": (
         "76edf2da60c67f543f7cf2e94816024571e0156677c20b897ea2577fac17ffe0"
@@ -743,10 +743,10 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
         "c9a54df51b2d3f28ed07bc2c47c606b0016f7f82158fccf2db1b2839fb592d7b"
     ),
     "scripts/check-mathematical-workflow-pdf-self-test.sh": (
-        "49293633db5e61bb55dc628d0d1fef0c42ffc517c255536adf57dd2d48512043"
+        "e9a7034a3f886d19b0a8ee9e44a0a534e8daca9a6653d2c75e0006ad564a98d2"
     ),
     "scripts/check-mathematical-workflow-pdf.sh": (
-        "fd4c698dff9a180120c75f15137fe1490a96c0871efd5365c2fa78b08d95703b"
+        "8f9a2bc638c9cb9f15ac6e07170fe6731cb9d36039fa425cc5d48ba9db0db48f"
     ),
     "audit/evidence/mathematical-workflow-visual-receipt-2026-09-05.md": "4454d1975ff69a55944258f469e0603ce4cd9065b384218da013436cdfcef602",
     "audit/evidence/mathematical-workflow-visual-review-2026-09-05/actual-views.json": "7ebed4e3dd202180d5acc3fbcd5c985c15ff41c6a075e3894123f0fd608f9dae",
@@ -755,14 +755,16 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
     "audit/evidence/mathematical-workflow-correction-2026-11-20.md": "710e56599a578e358df4033792336e76688eb1fc7a8819fb0b60c1110a290658",
     "audit/evidence/mathematical-workflow-visual-receipt-2026-11-20.md": "256b3a6f4b46825fb4ad4f165b777b61b39af9a80a7751c568ca5dc18cfd84ef",
     "audit/evidence/mathematical-workflow-visual-review-2026-11-20/actual-views.json": "79a0af9166144fed4789e6c49fbfdb5f321b4042b10c6e7ad9382c1a8a9c88d7",
+    "audit/evidence/mathematical-workflow-visual-receipt-2026-12-13.md": "5b0420536d9282998d694c317f82c5e4fe24887c44d31ab4d96d4cc5b7c864a2",
+    "audit/evidence/mathematical-workflow-visual-review-2026-12-13/actual-views.json": "5d5334741dcf66e16773f899216bde43874df05816b29d3e46227873efe0812f",
     "audit/formal/latex/figures/mathematical-workflow/four-object-assurance-chain.svg": "9cd110dcecdd839ea37046cccc8a3a387557ca710c2589faacc367bdb1f7e324",
     "audit/formal/latex/figures/mathematical-workflow/obligation-dag-minimal-cuts.svg": "127942939fa8fabcabb541fa31401ad8afc46215542130a0940104731f9ad999",
     "audit/formal/latex/figures/mathematical-workflow/shared-oracle-correlated-routes.svg": "81d75b0deb6623d9230cabba297ed8855cc0421d2ae7949164d551bd2e89eb1f",
     "audit/formal/latex/figures/mathematical-workflow/invalidation-publication-state-machine.svg": "ff3b8f2e6df87ecec544d5a11c11329464621e7134f7ba6ec51cfc70f2f88c6e",
-    "audit/formal/latex/figures/mathematical-workflow/four-object-assurance-chain.pdf": "73ce525ef4cb730d69090088bc10da496df38b9bb0a5d840e0d221938dcc0a29",
-    "audit/formal/latex/figures/mathematical-workflow/obligation-dag-minimal-cuts.pdf": "67dee90529aeb6e7e4c51c895d647da80bde5e24a7a1bfb03eac1f8e72bbe942",
-    "audit/formal/latex/figures/mathematical-workflow/shared-oracle-correlated-routes.pdf": "e1dc5486b39e7559e812715304ada92ac10641c20b30800c86213348cfff022a",
-    "audit/formal/latex/figures/mathematical-workflow/invalidation-publication-state-machine.pdf": "f9dd317f1d4d90b997b6abd6b9c6e93c43a113eb5fad70efe02ecb3997dd9e2f",
+    "audit/formal/latex/figures/mathematical-workflow/four-object-assurance-chain.pdf": "f794cb966c4e2e9029d093a3e572f86068a428f70a9b67ff484c821f32b20f24",
+    "audit/formal/latex/figures/mathematical-workflow/obligation-dag-minimal-cuts.pdf": "9e003510ccd712b64b04a59cbb8ab2cbc0df52ea8c911659d7cc3469307cde59",
+    "audit/formal/latex/figures/mathematical-workflow/shared-oracle-correlated-routes.pdf": "dab9010266897c497227a74d8f13abb4e707ffec1b5afa67138ba4a85cabebe6",
+    "audit/formal/latex/figures/mathematical-workflow/invalidation-publication-state-machine.pdf": "3a7ca079704d5f20f7f157a2a1f4b8f268ebc1ec50fd2efc90dd15d4bd962be7",
     "audit/formal/requirements-pdf.txt": "6c3793776e6b3c3d9a955e11b1eb2de1f192aa0990305fef4bb065f70b402261",
     "scripts/check-ksg-m1a-composite-v4-process-pdf.sh": "b652b470219e6a960171a165e3b39eb4d4d3f604b9baaa1ec766a798dfa4e0da",
     "scripts/check-ksg-m1a-composite-v5-boundary-pdf.sh": "e2cd72ec64e949c3b4d3db74149f039a5014bdc80a3270bb4f6f5a0ac18d6f37",
@@ -814,6 +816,8 @@ EXPECTED_WORKFLOW_VISUAL_RECEIPT_OPERATIONAL_PATHS = frozenset(
         "audit/evidence/mathematical-workflow-correction-2026-11-20.md",
         "audit/evidence/mathematical-workflow-visual-receipt-2026-11-20.md",
         "audit/evidence/mathematical-workflow-visual-review-2026-11-20/actual-views.json",
+        "audit/evidence/mathematical-workflow-visual-receipt-2026-12-13.md",
+        "audit/evidence/mathematical-workflow-visual-review-2026-12-13/actual-views.json",
     }
 )
 EXPECTED_CURRENT_OPERATIONAL_ADDED_PATHS = (

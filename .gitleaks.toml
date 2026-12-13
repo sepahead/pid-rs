@@ -191,6 +191,17 @@ id = "generic-api-key"
   ]
 
   [[rules.allowlists]]
+  description = "Verified public categorical-state-token PDF digest in current edition.json"
+  condition = "AND"
+  regexTarget = "line"
+  regexes = [
+    '''(?m)^[ \t]*"output/pdf/categorical\-state\-token\.pdf":[ \t]*"39f0bc5d5f74e2779c5d428163ebe9f9b35e03fd95992dcbd6ed39aa16e84131",?[ \t]*$''',
+  ]
+  paths = [
+    '''^audit/formal/latex/mathematical\-results\-guide\-current/edition\.json$''',
+  ]
+
+  [[rules.allowlists]]
   description = "Verified file digests in 2026-11-26-categorical-target-replacement-and-product-designs/edition.json"
   condition = "AND"
   regexTarget = "line"

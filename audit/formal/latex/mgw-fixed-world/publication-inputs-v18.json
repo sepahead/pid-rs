@@ -1,10 +1,10 @@
 {
   "body_expectation": "Both actual figure-corrected discovery builds reproduced the unchanged 29,078-byte body.expected.tex, SHA-256 2b62fd6dfca9ac3f3e4a3272f86258e782e42aa6aba60c8dc867b446f62a75b7. The earlier prose-corrected discovery produced this same body but was not selected because the embedded figure retained VI.3. The corrected vector and new containing paper both use VI.C. Profiles v1, v2 and v3 preserve the earlier observations and pending states. No body source or mathematical value changed during the figure correction.",
   "expected_document": {
-    "bytes": 231810,
+    "bytes": 259008,
     "path": "output/pdf/mgw-fixed-world-added-information.pdf",
     "reported_pages": 9,
-    "sha256": "6fc4cfbe5bb71037515c4ebdd3119b20e6e970ce6f117e1b9659b44a728b565a"
+    "sha256": "497491a011c40e70ac07f869f8633d6d7cfdafa92630142fb6230b26fa14d803"
   },
   "files": {
     "METHODS.md": {
@@ -103,9 +103,9 @@
       "sha256": "90da44cc2cecf922bc755a5337fa1cd4fbc9681b558d6d33620837de807550a6"
     },
     "audit/formal/latex/pid-rs-workflow-publication.sty": {
-      "bytes": 8607,
+      "bytes": 26558,
       "mode": "0o644",
-      "sha256": "1e472a06a3c9ee7952e6485b42afd1ccbc65e98d2f7d947dfa5b6a8c4f7fd4c9"
+      "sha256": "48f7ec712a39d13272dcc43a8786384712aa8a9458635539d16cf53e2700ca15"
     },
     "audit/formal/lean-mgw-fixed-world/EVIDENCE.md": {
       "bytes": 9987,
@@ -700,7 +700,7 @@
   "input_observation_scope": "Historical v4 native observations are recorded in publication-inputs-v5.json. They precede the v18 linked-source binding. The tool, TeX and font pins identify the registered native inputs. Fresh executions have separate records and bounded native-input coverage.",
   "profile": "darwin-arm64-texlive-2024-pandoc-3.10.2",
   "reference": {
-    "sha256": "6fc4cfbe5bb71037515c4ebdd3119b20e6e970ce6f117e1b9659b44a728b565a",
+    "sha256": "497491a011c40e70ac07f869f8633d6d7cfdafa92630142fb6230b26fa14d803",
     "status": "admitted"
   },
   "schema": "pid-rs/mgw-fixed-world-publication-v1",
@@ -1890,9 +1890,9 @@
       "sha256": "472992c470606d28f577590decfecd7f4a20f832fd92c671bebc6d44790b5d02"
     },
     "python": {
-      "bytes": 52448,
+      "bytes": 34640,
       "mode": "0o755",
-      "sha256": "b502cb4c5b46b8d4192ec6bcb600ce8922f1afc396fcf646e8765c6eba74a0bf"
+      "sha256": "9520366c4a127326582aa17cbdcd95fe615ba8d2e6fc350af8dac328f204af2a"
     }
   }
 }

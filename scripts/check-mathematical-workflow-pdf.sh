@@ -27,9 +27,9 @@ SOURCE="audit/formal/latex/mathematical-problem-solving-workflow.tex"
 MARKDOWN="MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md"
 COMMITTED="output/pdf/mathematical-problem-solving-workflow.pdf"
 RENDERING_RECEIPT="output/pdf/mathematical-problem-solving-workflow.rendering-receipt.tsv"
-VISUAL_RECEIPT="audit/evidence/mathematical-workflow-visual-receipt-2026-11-20.md"
-VISUAL_RECORDS="audit/evidence/mathematical-workflow-visual-review-2026-11-20/actual-views.json"
-PRIOR_VISUAL_RECORDS="audit/evidence/mathematical-workflow-visual-review-2026-10-28/actual-views.json"
+VISUAL_RECEIPT="audit/evidence/mathematical-workflow-visual-receipt-2026-12-13.md"
+VISUAL_RECORDS="audit/evidence/mathematical-workflow-visual-review-2026-12-13/actual-views.json"
+PRIOR_VISUAL_RECORDS="audit/evidence/mathematical-workflow-visual-review-2026-11-20/actual-views.json"
 SHARED_STYLE="audit/formal/latex/pid-rs-report-tables.sty"
 PUBLICATION_STYLE="audit/formal/latex/pid-rs-workflow-publication.sty"
 FIGURE_DIR="audit/formal/latex/figures/mathematical-workflow"
@@ -1385,7 +1385,7 @@ primer_digest = hashlib.sha256(primer.encode("utf-8")).hexdigest()
 if primer_digest != "e4c8a2915681444417418da67603685f2185ca5bb73067764b9f75e87a40f620":
     fail(f"typeset-only primer exact-byte custody drifted: {primer_digest}")
 style_digest = hashlib.sha256(style_bytes).hexdigest()
-if style_digest != "1e472a06a3c9ee7952e6485b42afd1ccbc65e98d2f7d947dfa5b6a8c4f7fd4c9":
+if style_digest != "48f7ec712a39d13272dcc43a8786384712aa8a9458635539d16cf53e2700ca15":
     fail(f"workflow publication style exact-byte custody drifted: {style_digest}")
 PY
 
@@ -1536,16 +1536,16 @@ expected_fields = {
     "grayscale_pages_reviewed": "1-87",
     "detail_targets": "10",
     "figure_pages_reviewed": "5-6,10,12",
-    "changed_pages": "6,10,12,73",
-    "previous_publication_pdf_sha256": "446832ea439c838c6037ba7ad495294f8f07c7916162ff4ac0785bf3f50bed52",
+    "changed_pages": "1-87",
+    "previous_publication_pdf_sha256": "b4f1a9e19a93c9aea5458509c42a9a807f0c74e071a6be59e253879ff5910560",
     "lens_count": "20",
     "status": "passed",
-    "review_date_utc": "2026-11-20",
+    "review_date_utc": "2026-12-13",
     "reviewer_kind": "dated-model-visual-inspections",
-    "sittings": "4",
-    "actual_view_records": "audit/evidence/mathematical-workflow-visual-review-2026-11-20/actual-views.json",
-    "actual_view_records_sha256": "79a0af9166144fed4789e6c49fbfdb5f321b4042b10c6e7ad9382c1a8a9c88d7",
-    "timing_scope": "October-records-retained-for-identical-images;November-observations-after-view;times-self-reported",
+    "sittings": "6",
+    "actual_view_records": "audit/evidence/mathematical-workflow-visual-review-2026-12-13/actual-views.json",
+    "actual_view_records_sha256": "5d5334741dcf66e16773f899216bde43874df05816b29d3e46227873efe0812f",
+    "timing_scope": "December-observations-after-view-for-all-174-redesigned-pages-and-ten-details;times-self-reported",
 }
 for name, expected in expected_fields.items():
     observed = field(name)
@@ -1791,8 +1791,8 @@ exact_keys(records, {
 }, "actual-view top-level")
 for name, expected in (
     ("schema", "pid-rs/workflow-actual-views/v3"),
-    ("scope", "October model-inspection records for byte-identical pages and November model inspections of the changed pages and selected details. No human or institutional review is claimed."),
-    ("reviewer", "dated October and November model-review records"),
+    ("scope", "December model-inspection records covering all 87 redesigned color and grayscale pages and ten 300-dpi detail targets. No human or institutional review is claimed."),
+    ("reviewer", "dated October, November, and December model-review records"),
     ("pdf_sha256", field_values["pdf_sha256"]),
     ("rendering_receipt_sha256", field_values["rendering_receipt_sha256"]),
 ):
@@ -1987,9 +1987,9 @@ def compact_pages(pages):
 
 # The reviewed prose is literal; a new review re-pins it with the fields above.
 required_statements = (
-    "The 174 normal-size page records cover pages 1–87 in color and grayscale at 120 dpi. The 166 October records carried forward identify byte-identical page images. The eight November records cover changed pages 6, 10, 12 and 73 in both modes. Separate November records bind ten 300-dpi full-page images. Magnified figure regions on pages 5, 6, 10 and 12 and the corrected paragraph on page 73 were inspected in both modes.",
+    "The 174 normal-size page records cover pages 1–87 in color and grayscale at 120 dpi after the publication-style and sRGB color-profile update. All 174 page images changed visually and were freshly inspected in Sitting E. Separate December records in Sitting F bind ten 300-dpi full-page images covering every figure on pages 5, 6, 10 and 12 and the corrected paragraph on page 73 in both modes.",
     "No blank, clipped, overlapping, misordered, or visibly corrupt page was observed.",
-    "October sittings A and B and November sittings C and D record model inspection. The retained October entries preserve their original findings and times. The November reviewer wrote the new entries after inspecting each image. Times are self-reported. Human review, independent institutional review and mathematical correctness fall outside this visual receipt.",
+    "Prior sittings A–D remain preserved in sitting provenance while December sittings E and F record fresh model inspection of every changed page and detail image. Times are self-reported. Human review, independent institutional review and mathematical correctness fall outside this visual receipt.",
     "The two earlier views of page 59 remain in the superseded October record. They contribute no current page coverage. The current cover dates the October protocol edition. Its November corrected printing and the two systems mentioned on page 73 are identified in the dated correction notice.",
 )
 tail_text = "\n".join(lines[table_cursor + 1 :])
@@ -2027,28 +2027,28 @@ if raw != canonical_receipt.encode("utf-8"):
 # Derive eligible carry-forwards from its actual page digests and this rendering
 # receipt. New observations are required for every changed image.
 prior_bytes = Path(sys.argv[10]).read_bytes()
-if hashlib.sha256(prior_bytes).hexdigest() != "d3d1e9e364c0daa89e95ba5b5d07ba8fe35f552052c80e268f25b4d551581a53":
-    fail("October actual-view source digest differs")
+if hashlib.sha256(prior_bytes).hexdigest() != "79a0af9166144fed4789e6c49fbfdb5f321b4042b10c6e7ad9382c1a8a9c88d7":
+    fail("November actual-view source digest differs")
 prior = json.loads(prior_bytes)
-if (sittings[:2] != prior["sittings"] or superseded != prior["superseded_views"]
-        or [s["id"] for s in sittings] != ["A", "B", "C", "D"]):
-    fail("October sitting or superseded-view provenance differs")
+if (sittings[:4] != prior["sittings"] or superseded != prior["superseded_views"]
+        or [s["id"] for s in sittings] != ["A", "B", "C", "D", "E", "F"]):
+    fail("prior sitting or superseded-view provenance differs")
 prior_pages = {(row["mode"], row["pages"][0]): row for row in prior["views"] if row["kind"] == "page"}
 if set(prior_pages) != set(render_rows):
-    fail("October page inventory differs")
+    fail("November page inventory differs")
 changed = {key for key, old_row in prior_pages.items() if old_row["sha256"] != render_rows[key]}
-if changed != {(m, p) for m in ("color", "gray") for p in (6, 10, 12, 73)}:
-    fail("October to November changed page inventory differs")
+if changed != set(render_rows):
+    fail("November to December changed page inventory differs")
 for view in views:
     key = (view["mode"], view["pages"][0])
     if view["kind"] == "crop":
-        if view["sitting"] != "D":
-            fail("November detail is outside its declared sitting")
+        if view["sitting"] != "F":
+            fail("December detail is outside its declared sitting")
     elif key in changed:
-        if view["sitting"] != "C":
-            fail("November changed page lacks a direct observation")
+        if view["sitting"] != "E":
+            fail("December changed page lacks a direct observation")
     elif view != prior_pages[key]:
-        fail("October carried page differs from its original observation")
+        fail("prior carried page differs from its original observation")
 
 # The shell launches this block with render_pdf_page_set's clean environment, using only
 # captured tools and snapshot inputs. Each fixed target is rendered afresh in a private
@@ -5115,7 +5115,7 @@ if validation_mode in {"--exact", "--refresh"}:
     named_destination_digest = hashlib.sha256(
         "".join(named_destination_rows).encode("utf-8")
     ).hexdigest()
-    if named_destination_digest != "35d781b913e584236197721b92ab5cbc6632caf47b2d6e9d1aafa83c940f3b50":
+    if named_destination_digest != "312b87a543421b313a18dcf4d6d63aee18c21a8591b5e53fb1a542e93e993edd":
         fail(f"exact named-destination manifest drifted: {named_destination_digest}")
 outline_pages = {
     normalized_heading(re.sub(r"^\s*\d+(?:\.\d+)*\s+", "", title)): page_index

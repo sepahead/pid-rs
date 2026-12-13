@@ -13,8 +13,8 @@
       "sha256": "90da44cc2cecf922bc755a5337fa1cd4fbc9681b558d6d33620837de807550a6"
     },
     "audit/formal/latex/pid-rs-workflow-publication.sty": {
-      "bytes": 8607,
-      "sha256": "1e472a06a3c9ee7952e6485b42afd1ccbc65e98d2f7d947dfa5b6a8c4f7fd4c9"
+      "bytes": 26558,
+      "sha256": "48f7ec712a39d13272dcc43a8786384712aa8a9458635539d16cf53e2700ca15"
     },
     "audit/formal/latex/prefix-mgw-bias/native-tools-v2.json": {
       "bytes": 5013,
@@ -207,6 +207,7 @@
           "/Names",
           "/OpenAction",
           "/Outlines",
+          "/OutputIntents",
           "/PageMode",
           "/Pages",
           "/Type",
@@ -214,8 +215,8 @@
         ]
       },
       "pdf": {
-        "bytes": 67794,
-        "sha256": "8d6870fac3f1e070b6b10bd2f975ba318203cc0209b6b35edf5471c40226079a"
+        "bytes": 87139,
+        "sha256": "a96ded7ecea1245feaf8b55396b69d5bc52147211e6453aec007b37ff0db04f6"
       },
       "status": "reviewed-reference",
       "tex": {
@@ -589,6 +590,7 @@
           "/Names",
           "/OpenAction",
           "/Outlines",
+          "/OutputIntents",
           "/PageMode",
           "/Pages",
           "/Type",
@@ -596,8 +598,8 @@
         ]
       },
       "pdf": {
-        "bytes": 212517,
-        "sha256": "7211b2420d245f16d189ccc203561f12ca146b03e3ccf13585960760e0e69d99"
+        "bytes": 248159,
+        "sha256": "108eb3b562e780e42f113983593d4243b041da46e21288f66d2dab03a179afb1"
       },
       "status": "reviewed-reference",
       "tex": {

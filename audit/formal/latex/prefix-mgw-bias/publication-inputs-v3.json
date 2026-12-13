@@ -20,8 +20,8 @@
       "sha256": "90da44cc2cecf922bc755a5337fa1cd4fbc9681b558d6d33620837de807550a6"
     },
     "audit/formal/latex/pid-rs-workflow-publication.sty": {
-      "bytes": 8607,
-      "sha256": "1e472a06a3c9ee7952e6485b42afd1ccbc65e98d2f7d947dfa5b6a8c4f7fd4c9"
+      "bytes": 26558,
+      "sha256": "48f7ec712a39d13272dcc43a8786384712aa8a9458635539d16cf53e2700ca15"
     },
     "audit/formal/latex/prefix-mgw-bias/controls/blocked-full-04.pdf": {
       "bytes": 370299,
@@ -112,12 +112,12 @@
       "sha256": "bd8a9f2272a20422863c9902ce2148d2957471bb958d13949fece923cb6a7f5d"
     },
     "output/pdf/prefix-mgw-bias-summary.pdf": {
-      "bytes": 35689,
-      "sha256": "1f02e2e459e842ae9798ee69655c84b884474077d1cf8ca1b046e045d440efb7"
+      "bytes": 42551,
+      "sha256": "880eb5763bb2318b8b4ebaeb31173a210c1bb495bd436f0ff0c25a05d80c11b8"
     },
     "output/pdf/prefix-mgw-bias.pdf": {
-      "bytes": 373340,
-      "sha256": "f717285c666c86f8c937cb55eff90b4b3688c5b6713112578dee7743b4a1b67b"
+      "bytes": 340836,
+      "sha256": "d54d283506d4b6bc23fc0346a355602f8d9ed183bc5b60d8cf4182e0b405cf27"
     },
     "scripts/check-formal-pdf-log.sh": {
       "bytes": 2417,
@@ -129,7 +129,7 @@
   "historical_predecessor_package_manifest_sha256": "0a26c5ef0ea190ca03f680c493b6ef70d09240b8195bc1beda3e187f7abc5af4",
   "outputs": {
     "full": {
-      "bytes": 373340,
+      "bytes": 340836,
       "https_uris": [
         "https://arxiv.org/abs/2002.03356v5",
         "https://doi.org/10.1103/PhysRevE.103.032149",
@@ -151,11 +151,11 @@
       ],
       "pages": 14,
       "path": "output/pdf/prefix-mgw-bias.pdf",
-      "sha256": "f717285c666c86f8c937cb55eff90b4b3688c5b6713112578dee7743b4a1b67b",
+      "sha256": "d54d283506d4b6bc23fc0346a355602f8d9ed183bc5b60d8cf4182e0b405cf27",
       "status": "Authorship-only successor; focused publication checks completed; historical all-page visual review is not transferred."
     },
     "summary": {
-      "bytes": 35689,
+      "bytes": 42551,
       "https_uris": [
         "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
         "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
@@ -164,7 +164,7 @@
       ],
       "pages": 1,
       "path": "output/pdf/prefix-mgw-bias-summary.pdf",
-      "sha256": "1f02e2e459e842ae9798ee69655c84b884474077d1cf8ca1b046e045d440efb7",
+      "sha256": "880eb5763bb2318b8b4ebaeb31173a210c1bb495bd436f0ff0c25a05d80c11b8",
       "status": "Authorship-only successor; focused publication checks completed; historical all-page visual review is not transferred."
     }
   },
