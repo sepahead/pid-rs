@@ -1,36 +1,39 @@
-# AGENTS.md
+# Working on pid-rs
 
-Operational instructions for **pid-rs**. `CLAUDE.md` imports this file. Start with the session
-handoff, then read this guide in full before you change the designated integration checkout.
+Use this guide for research, software, publications and releases. Read it in full.
+[CLAUDE.md](CLAUDE.md) imports it. Start with the decision that a reader needs to
+make. State what the reader can observe, what they must predict or explain and
+what would count as an error.
 
 ## Start or resume a session
 
-1. Read [SESSION_HANDOFF.md](SESSION_HANDOFF.md) and the ignored `.local/SESSION_HANDOFF.md`, when
-   present. Find the current integration checkout, recovery copies, and unfinished work. Verify
-   those locations before use. Machine-specific paths locate evidence; they do not establish it.
-2. Observe the actual root, branch, HEAD, index, staged and unstaged changes, untracked files,
-   worktrees, remote refs, and active writers. Preserve existing bytes before writing. A branch
-   name, dated ledger, old plan, or previous percentage does not establish current progress.
-3. Read the integration checkout in this order: README; mathematical results guide; method catalog
-   and current claim decisions; mathematical workflow; discovery and durability blueprint; formal
-   baseline and scripts guide; then the exact unfinished-work queue. Use the entry points below.
-   Read the definitions, assumptions, proofs, and failure records for the work you select.
-4. Before each important decision, compare at least ten materially distinct routes. Include no
-   action and the simplest applicable non-PID route. State each route's assumptions, failure
-   conditions, and required evidence. Record why you select or reject it and what could change
-   that decision. Cosmetic variants do not count as separate routes.
-5. Obtain independent-first written council critiques before members see each other's conclusions.
-   Apply the required scientific and publication lenses below. Inspect the exact evidence yourself;
-   record shared dependencies and retain dissent. Agreement is not proof or independent review.
-6. Define one coherent milestone with a bounded write scope and explicit completion evidence.
-   Freeze any required claim and judge packet before candidate work. Use gate modes that match the
-   current release and claim state. Historical commands do not create current work items.
-7. Complete the milestone, run its applicable checks, and reconcile code, proofs, claims, and
-   publications. Make a small professional unsigned commit and push under the established
-   authorization. Verify the remote object and required hosted checks at that exact commit. Move
-   accepted work to main only through the preservation and integration procedure below.
-8. Update the handoff with completed obligations, exact evidence, remaining work, and storage
-   locations before a context reset. Do not mark the whole program complete when one milestone ends.
+1. Read [SESSION_HANDOFF.md](SESSION_HANDOFF.md) and the local handoff in
+   `.local/SESSION_HANDOFF.md` if present. Check the dates and the named commits.
+   Instructions about old checkouts, unfinished jobs and branch names can expire.
+2. Identify the integration checkout. Fetch the remote and inspect the repository
+   root, current branch, HEAD, index, working files, untracked files, worktrees,
+   remote refs and active processes. Preserve existing work. Record exact inputs
+   and recovery locations before making changes.
+3. Use the reading list below in order. Check the current decision for each claim.
+   Read the defining paper, the proof or estimator, its failures and its tests.
+   State which sources you inspected and which computations you repeated.
+4. Choose one question and a bounded change. Write the expected result, its
+   assumptions, the checks and the condition for rejection. Freeze the required
+   claim and judge records before an attempt. Label a study of known outputs
+   as retrospective. Keep prospective evaluations separate.
+5. For each important decision compare at least ten materially different routes.
+   Include leaving the system unchanged and the simplest relevant non-PID method.
+   For each, record assumptions, cost, failure conditions, evidence and what
+   could change the choice. Cosmetic changes do not create new routes.
+6. Obtain separate written council critiques before reviewers see each other's
+   conclusions. Use all required scientific and publication checks below.
+   Inspect the evidence, record common dependencies and preserve disagreement.
+7. Make one focused unsigned commit after the relevant checks pass. Use the
+   publication procedure below. Verify the remote object, the applicable checks
+   before integration and the hosted results on the exact main commit.
+8. Update the handoff before a context reset. Record the question, current revision,
+   results, commands, failed checks, remaining work and locations of evidence.
+   Separate completed work from plans. Do not copy old queues as current status.
 
 ### Where to read next
 
@@ -80,54 +83,112 @@ relevant byte has a verified successor. The detailed rules below define the comp
 
 ## Commit & attribution policy (READ FIRST)
 
-- **Do not add AI/agent attribution to commits or pull requests.** Never append a
-  `Co-Authored-By:` trailer that names Claude, an AI, or an agent, and never add
-  "Generated with Claude Code" / "Co-authored with …" / any agent advertising to commit messages
-  or PR descriptions. Commits are authored **solely by the human contributor**.
-- **Do not sign commits or tags.** This repository sets `commit.gpgsign=false` and
-  `tag.gpgsign=false` locally; leave them unsigned.
-- This is enforced by `.claude/settings.json` (`attribution.commit` and `attribution.pr` are empty
-  strings). Do not re-introduce attribution there or in any commit you author.
-- **Authorship and citation for publications:** new or materially revised first-party reports must
-  visibly name **Sepehr Mahmoudian** in their source and rendered byline and in PDF author metadata.
-  Give a short citation with the report title and year, and instruct readers to include the exact
-  repository commit or release. Link [CITATION.cff](CITATION.cff) for the software and cite defining
-  method papers separately. Keep source, templates, PDF, metadata checks and citation text consistent.
-  Migrate existing current publications in bounded scopes; preserve historical receipts, observed metadata, third-party authorship and license notices.
-  Authorship records responsibility and does not establish scientific priority or completed review.
+Use the human contributor's Git identity. Leave commits and tags unsigned.
+Keep `commit.gpgsign=false` and `tag.gpgsign=false`. Keep both attribution
+strings empty in `.claude/settings.json`. Do not add a co-author trailer,
+generation credit, model name or agent marker to a commit or pull request.
+
+Name **Sepehr Mahmoudian** on new or materially revised first-party reports.
+Check the source, template, visible byline and PDF author metadata. Give the
+title, year and instructions to cite an exact commit or release. Link
+[CITATION.cff](CITATION.cff) for the software. Cite the original methods
+separately. Preserve third-party attribution, licences and historical receipts.
+Authorship records responsibility. A priority claim needs a literature review.
 
 ## What this project is
 
-A safe-Rust workspace for **partial information decomposition** (the shared-exclusions `I^sx_∩`
-measure) and the continuous **k-nearest-neighbour** estimators it builds on (KSG mutual
-information), plus discrete `I_min` PID, Shannon invariants, geometry diagnostics, preprocessing/PLS,
-dependence-aware uncertainty quantification (block bootstrap, permutation nulls, and
-Benjamini–Hochberg/Yekutieli FDR adjustment), reproducible run-logs, typed package-safe software
-identity, and Python bindings.
-
-Use Rust by default for production runtime algorithms, numerical kernels, validation, and
-diagnostics. Prioritize numerical stability and edge cases before adding bindings. Python remains
-appropriate for verification, reference calculations, proof orchestration, and publication tooling.
-Retain existing Python tooling unless a specific measured performance gain, concrete safety
-improvement, or demonstrated runtime-reuse benefit justifies a Rust implementation. Record that
-benefit and preserve the tool's scientific, failure, resource, and provenance contracts through
-the change.
+The Rust workspace computes partial information decomposition (PID), mutual
+information, diagnostics and uncertainty summaries. It includes preprocessing,
+Python bindings and reproducible run logs. Start with the [examples](README.md).
+Keep production algorithms, numerical kernels, validation and diagnostics in
+safe Rust. Resolve numerical stability and endpoint behavior before adding
+bindings. Use Python for independent calculations, proof orchestration and
+publication tools. Retain the existing tools unless a measured speed benefit,
+specific safety improvement or demonstrated runtime reuse justifies a port.
+Preserve failure modes, resource limits, provenance and scientific meaning.
 
 ## Method provenance and novelty claims
 
-**“New in pid-rs” means implementation, API, composition, diagnostic, or engineering work new to
-this repository; it is not a claim of scientific novelty.** [`method-catalog.json`](method-catalog.json)
-is the machine-readable authority and [`METHODS.md`](METHODS.md) is its exhaustive human rendering.
-At first use of a substantive result, identify its defining source and say what this
-project added. Name the added theorem, bound, counterexample, proof, implementation
-or measurement, with its assumptions and the evidence for it. A paper can supply the
-functional while this project supplies a bound for one distribution. State both in
-the prose. Repeat the distinction in each standalone report, figure that introduces
-the result, and rendered companion. When a source or conclusion changes, update the
-current result guide and downstream uses. Reserve claims of priority for a documented
-comparison with the closest published work.
+At the first result, answer four questions in order.
 
-Use the catalog's distinctions consistently:
+1. **What did the published method define?** Name the quantity, the original
+   authors and the exact equation or theorem. State its domain and hypotheses.
+2. **What did pid-rs add?** Identify a particular proof, bound, counterexample,
+   algorithm, implementation, experiment or analysis. Quote the revision that
+   contains it. “New in pid-rs” describes the contribution here. Claim priority
+   only after comparing the closest published work.
+3. **Which decision changes?** Show a calculation from inputs to outcome. Include
+   a simpler alternative on the same inputs. If both methods answer the question,
+   say so. If one fails, exhibit what its inputs conceal or where a premise fails.
+4. **What remains unknown?** Separate the written argument, formal statement,
+   finite calculation, compiled behavior, statistical evidence and physical
+   interpretation. Give at least one adverse case and its disposition.
+
+### Write so that a reader can repeat the work
+
+Use simplified technical English. Keep one point per paragraph. Prefer short
+sentences and established terms. Expand abbreviations on first use in each
+standalone document. Define every variable before it enters a formula. Specify
+its meaning, type, range, units, indexing and dimensions as needed. A finite
+set of possible values is an alphabet. Its support comprises the values with
+positive probability. Distinguish the two. A symbolic name never substitutes
+for a definition.
+
+State the question and assumptions before the result. Prove each implication
+in its stated direction. Show substitutions, units, limiting cases and the
+effect of ties. Include one fully worked example small enough to check by
+hand. Repeat the required definitions in standalone captions. Recompute
+figure values from the same declared inputs. Compare numerical labels with
+unrounded results. Inspect the rendered figure and its surrounding argument.
+
+### Choose the scientific object first
+
+- **Categorical readings.** Makkeh, Gutknecht and Wibral define shared
+  exclusions for categorical outcomes. Name the source groups. Count a row
+  once if it matches all inputs in at least one group. Distinguish the pooled
+  event from the actual observation at which the forecast is scored. Keep
+  informative and misinformative contributions separate. Preserve signed atoms.
+- **Continuous readings.** Identify the reference measures, dimensions, scales,
+  support and regularity. Distinguish the general measure-theoretic construction
+  of Schick-Poland and colleagues from the continuous functional and estimator
+  of Ehrlich and colleagues. No categorical bound transfers by analogy.
+- **Comparisons.** Williams–Beer, BROJA and other decompositions use different
+  definitions. For each number name the quantity and unit. Compare the same
+  target, data, coding, loss and admissible actions. Distinguish a published
+  learning objective from an experiment that actually trained a network.
+
+### Test the proposed use
+
+For a sensor study, identify the available measurements, the target and how
+the target was verified. Distinguish the exact input pair, a stored report,
+a probability forecast and a decision. A lookup can change the order of
+reports. An increasing threshold cannot. Check both kinds of error, constant
+rules, precision and the treatment of equal values. To show that one report
+can simulate another without the target, match the joint counts with every
+target value. Equal report frequencies alone are insufficient.
+
+For placement or fault tolerance, specify possible states, failed fields and
+surviving readings. Test a shared failure as well as a single replacement.
+A set of possible explanations does not assign fault probabilities or
+establish intent. For neural studies, specify the stimulus, context, response,
+recording resolution and independent unit. Test a changed coding, a simple
+predictor and the task outcome separately.
+
+For a proposed advantage, identify exactly what competing methods can see.
+Two distributions that agree on all retained summaries and give different
+answers prove that those summaries cannot decide the question. Compare
+direct scoring on the full table too. A mathematical separation alone
+establishes no improvement on future recordings. Keep training, calibration,
+selection and evaluation separate. Show the sample unit, dependence assumptions,
+error allocation, stopping rule, failures and negative results.
+
+### Keep the catalog and publications consistent
+
+[method-catalog.json](method-catalog.json) is the machine-readable authority.
+[METHODS.md](METHODS.md) gives the human version. Keep the defining source and
+the project contribution explicit in the guide, report, figures, examples,
+code documentation and rendered publication. Update downstream uses when
+a result or limitation changes. Use these catalog terms consistently.
 
 - **paper-defined** for a quantity or estimator defined by a cited publication;
 - **paper-derived** for a repository composition of published quantities or algorithms;

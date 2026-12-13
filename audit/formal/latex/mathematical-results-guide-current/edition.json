@@ -4,7 +4,7 @@
   "inputs": {
     ".github/workflows/ci.yml": "ca29faa53519c9d22766f4e8757cbb2efecca718db75a1f7172fc39328331746",
     ".github/workflows/real-log-library-read.yml": "4ed1e9606ec7a2b7075e1625608f5f7717706da048dc0d5509ff9e60fb405172",
-    "CHANGELOG.md": "7b7b299855e767879a4f3d231a09cb9aeb97bc42d1cf7ff0efa06b25af3e526f",
+    "CHANGELOG.md": "9de2f71549f5ac52d32b06da27634fa80d21c1ac9b1879d759c71d321f5edb43",
     "CITATION.cff": "068494ce8fd32bc5e86a714d0f6d0ed04338206aacf667237e72da3a2bb79a98",
     "DEPENDENCY_COLORED_SXPID_CONCENTRATION.md": "2e61ef1950885d271d65dbe48c188083b8d7f1fde4f94de8d79e097cbb0743db",
     "FINITE_ALPHABET_PLUGIN_CONVERGENCE.md": "adf79581bfd2008dd021e365bff7499aca7e09c045ddb3105b9857f1278afbab",
@@ -1829,7 +1829,7 @@
     "scripts/check-categorical-figure-replay.py": "18f186dbfacbf3b41fdba742bcf844085ef654da233ec29485e7079d4cb2d59e",
     "scripts/check-certified-sxpid2-claim.py": "bf5bb2b668306a81a00a6585163bc42b669971ce8770f3344cb5023f4c44420d",
     "scripts/check-cross-implementation-reverification-pdf.sh": "56e1b825562ccbe40003eedcd700e267259c539784f5588af5f6d5550914ba2d",
-    "scripts/check-lean-toolchain-freeze.py": "0bf92ce064b32575a83b5d3c33d6c7506382bb827ea1e2a09b752e60b98faa26",
+    "scripts/check-lean-toolchain-freeze.py": "ad432db584dc0098280be72e134b8f4963c87eab6748190fd72fc9b7519d605d",
     "scripts/check-report-source-links.py": "2f42745e92ff662eef03cd6c9b39d380e7e5c890e6395044c2b768e44f699816",
     "scripts/check-research-report-publication.py": "7ec39c0ed6baf78ee6f107c951db9241829b1f0967c2ba1ffa92700893f2c965"
   },

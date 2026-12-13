@@ -1,24 +1,32 @@
-# CLAUDE.md
+# Working on pid-rs with Claude Code
 
-Entry point for Claude Code in **pid-rs**.
+Read [the handoff](SESSION_HANDOFF.md) and the local handoff if present.
+Use [AGENTS.md](AGENTS.md) in full. Check the actual branch, commit and files
+before relying on a dated note.
 
-Read [SESSION_HANDOFF.md](SESSION_HANDOFF.md), then follow [AGENTS.md](AGENTS.md) in full in the
-designated integration checkout. Read the ignored local handoff when present. Verify the current
-Git state and preserve existing bytes before changing files.
+## Before changing a result
 
-Use AGENTS.md for the reading order, ten-route comparison, independent-first councils, formal and
-scientific checks, publication rules, and branch/worktree procedure. Work in small verified
-milestones. Keep each PID definition, estimand, support, sample role, and evidence class explicit.
-Inspect the evidence behind agent or model reports before relying on them.
+- Write down the decision, data, source order, target, units and assumptions.
+  Identify the published definition and the exact addition made in pid-rs.
+- Read the method catalog, the current claim decision and the primary sources.
+  Keep categorical and continuous shared exclusions separate. Compare other
+  measures on their own terms.
+- Apply the route comparison, separate first critiques and proof checks in
+  the operating guide. Preserve the original failures and counterexamples.
+  Report possible common sources of error in corroborating calculations.
 
-Follow the current [research reader and verification contract](RESEARCH_READER_AND_VERIFICATION_CONTRACT.md)
-named by AGENTS.md. It is a bounded process extension, not new scientific/formal acceptance; the
-workflow republication of 28 October 2026 applied its two corrections. Adopt external methods only
-after the context-matched transfer review required by AGENTS.md.
+## Before publication
 
-Keep commits and tags unsigned and human-authored only. Add no AI/agent attribution. Preserve the
-empty attribution settings in [`.claude/settings.json`](.claude/settings.json).
+Write in simplified technical English. Define terms and symbols before use.
+Show the calculation and a counterexample to any tempting stronger conclusion.
+Explain which decisions the result can change and how a simpler test performs.
+Distinguish a proof from a numerical check, and a fitted result from an outcome
+on new observations.
 
-The import below is the complete operational authority. This entry point does not replace it.
+Update the guide, examples, reports, evidence records, changelog and handoff
+where affected. Follow the exact replay and publication instructions. Report
+outstanding obligations. Preserve the empty attribution settings in
+[the local configuration](.claude/settings.json). Use unsigned commits and
+tags with the human contributor as sole author.
 
 @AGENTS.md

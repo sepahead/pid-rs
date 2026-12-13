@@ -7,6 +7,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- Rewrite the [operating guide](AGENTS.md) and [Claude instructions](CLAUDE.md). Give reproducible steps for matching a method to a decision, recording failures and comparing other methods. Refresh the two current document digests. The historical pins and required verification checks stay unchanged.
+
 - Organize the [reader guide](README.md) by decision, input type and evidence. Replace the running [handoff](SESSION_HANDOFF.md) with current replay steps, open questions and a link to the complete earlier history. Preserve the release and proof requirements.
 
 - Explain [why a worse probability forecast can retain more information](audit/research/sensor-decisions/README.md#which-number-should-the-controller-keep). Compare exact report counts, a free choice of action and all increasing thresholds. The two rankings disagree on an open interval of cost ratios. The [guide](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#a-worse-forecast-can-retain-more-information) separates the earlier definitions and comparison theorems from the project example. The example changes no Rust interface or release claim.

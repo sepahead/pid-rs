@@ -668,8 +668,8 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
     ".github/workflows/ksg-m1a-composite-v12.yml": (
         "c4b658a58f5afa93a25d918183de2f4e53559050c64f0bd723b5ed8f39a5e318"
     ),
-    "AGENTS.md": "cfdfe3c80f94fe35db0a1cab2c1bfd003ec06a64966efeb9100c4a58b7971b22",
-    "CHANGELOG.md": "7b7b299855e767879a4f3d231a09cb9aeb97bc42d1cf7ff0efa06b25af3e526f",
+    "AGENTS.md": "f9fb6970047954bd5f73c4b5edacf9103dcd1e346e3cbc888ce40d68557ff768",
+    "CHANGELOG.md": "9de2f71549f5ac52d32b06da27634fa80d21c1ac9b1879d759c71d321f5edb43",
     "MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md": (
         "6ef6a9d1c81468db3c3698ccb5f65f1879d22c97db65ec5dd74b799a6ab62be7"
     ),

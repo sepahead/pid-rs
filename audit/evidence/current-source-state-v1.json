@@ -400,8 +400,8 @@
       {
         "git_mode": "100644",
         "path": "AGENTS.md",
-        "sha256": "cfdfe3c80f94fe35db0a1cab2c1bfd003ec06a64966efeb9100c4a58b7971b22",
-        "size_bytes": 102808
+        "sha256": "f9fb6970047954bd5f73c4b5edacf9103dcd1e346e3cbc888ce40d68557ff768",
+        "size_bytes": 105384
       },
       {
         "git_mode": "100644",
@@ -412,8 +412,8 @@
       {
         "git_mode": "100644",
         "path": "CHANGELOG.md",
-        "sha256": "7b7b299855e767879a4f3d231a09cb9aeb97bc42d1cf7ff0efa06b25af3e526f",
-        "size_bytes": 367772
+        "sha256": "9de2f71549f5ac52d32b06da27634fa80d21c1ac9b1879d759c71d321f5edb43",
+        "size_bytes": 368074
       },
       {
         "git_mode": "100644",
@@ -424,8 +424,8 @@
       {
         "git_mode": "100644",
         "path": "CLAUDE.md",
-        "sha256": "6331d4438e7ad8dd59b60189b6ff20894c35b7c808f3a98e9486d2e7ad395536",
-        "size_bytes": 1334
+        "sha256": "8139209d4604aaa2537420f7eefb0f21c65eecbd8a929f5bdf154d32778b5810",
+        "size_bytes": 1530
       },
       {
         "git_mode": "100644",
@@ -19270,7 +19270,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/mathematical-results-guide-current/edition.json",
-        "sha256": "2d9d4ca65e05bd15b7e308d2e2748cf9b95b2861032dc47a2022a82c7de79694",
+        "sha256": "84328c6a40a2041e2dc9083b50171f8b4c662c5a75128c19dcdb7980530ab65f",
         "size_bytes": 314704
       },
       {
@@ -47740,7 +47740,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-lean-toolchain-freeze.py",
-        "sha256": "0bf92ce064b32575a83b5d3c33d6c7506382bb827ea1e2a09b752e60b98faa26",
+        "sha256": "ad432db584dc0098280be72e134b8f4963c87eab6748190fd72fc9b7519d605d",
         "size_bytes": 140337
       },
       {
@@ -48746,7 +48746,7 @@
         "size_bytes": 8040
       }
     ],
-    "entries_sha256": "ac6da4c42f53a6d8c2ceafc2cca3d3b4511692e9a15e9c2defe336105fdf1929",
+    "entries_sha256": "9459eaf94a8768d3d4ce6b696090904a89c82c763ce6b083bef3d0042e794f09",
     "entry_count": 8100
   },
   "subprojections": [
@@ -48759,7 +48759,7 @@
       ]
     },
     {
-      "entries_sha256": "e5af60c3e018e096b8eb0c4876a2678b67dadf2d7f152f440949d622b5eeddef",
+      "entries_sha256": "9004775efc495776daf28c3311efa1aea782d3738695acab49e62656202f53d6",
       "entry_count": 2631,
       "name": "formal_sources_and_receipts",
       "selectors": [
@@ -48775,7 +48775,7 @@
       ]
     },
     {
-      "entries_sha256": "06b9fb43f9287dd5b9c9f5a84cf8646d802d933f684a480eb41139cdc0ed660b",
+      "entries_sha256": "8ef11b0d89e6fdfbb3e25048cb938ddda768ab74c52410ea6609722552882072",
       "entry_count": 3,
       "name": "release_documents",
       "selectors": [
