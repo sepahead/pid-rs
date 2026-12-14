@@ -112,6 +112,11 @@ def check():
         (second, b, 78, [114, 85, 131, 124, 135], 131, (36, 8)),
     ):
         require(sum(min(3*s, 2*(17-s)) for s in counts) == 56, "full cost")
+        require(len(set(counts)) == 5, "distinct pair probabilities")
+        for groups, size, costs in (([counts[:3], counts[3:]], 51, [54, 48]),
+                                    ([counts[i::3] for i in range(3)], 34, [18, 27, 33])):
+            require([min(3*sum(g), 2*(size-sum(g))) for g in groups] == costs,
+                    "single-sensor costs")
         # Thousandths of the original units. The added mass comes from zeros.
         changed = tuple(1000*s + 2**i for i, s in enumerate(counts))
         require(all(0 < s < 17000 for s in changed), "interior weights")

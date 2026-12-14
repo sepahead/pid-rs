@@ -28,10 +28,14 @@ The project constructed two populations, P and Q. In each, 102 cases have equal 
 | Information available | Rule | P | Q |
 |---|---|---:|---:|
 | No reading | Always report contact | 114 | 114 |
+| Touch alone | Best action for each touch value | 102 | 102 |
+| Motor current alone | Best action at each current level | 78 | 78 |
 | Both readings | Best action for each pair | 56 | 56 |
 | Stored number | Act as if it were the true probability. Report contact at or above 2/5 | 120 | 131 |
 | Stored number | Choose the best single increasing threshold | 89 | **85** |
 | Stored number | Choose the best action for each distinct number | **72** | 78 |
+
+A simple comparison matters here. Current alone costs 78. That beats both increasing thresholds and ties the lookup for Q. If the interface permits any number, the full probability of contact has only five possible values in either model and attains 56. The cost of the restriction comes from **which** number is stored.
 
 Why does the ranking change? In P, the smaller report 19/68 has contact rate 8/17. The larger report 35/68 has contact rate only 1/17. A lookup can report contact for the smaller number alone. An increasing threshold cannot. The cutoff 2/5 follows by comparing the cost of a false alarm with the cost of a miss, weighted by their probabilities.
 
@@ -48,6 +52,20 @@ P gives a worse probability forecast but retains more information. In fact, a co
 [Blackwell's comparison of experiments](https://arxiv.org/abs/1701.07602) and the [decomposition of forecast scores](https://arxiv.org/abs/0806.0813) supply the general principles. **The project adds the conversion, the exact cost ranges and a test of rounding** for these pooled forecasts. The [calculation](audit/research/sensor-decisions/decoding.py) tries all 32 and 16 lookup rules and all six and five increasing thresholds. The [Rust comparison](audit/research/sensor-decisions/compiled.py) checks the information values. Direct scoring also answers the cost question. These are models. Test a fitted controller on new episodes at the precision of the device.
 
 [Counts and derivation](audit/research/sensor-decisions/README.md#which-number-should-the-controller-keep) · [Illustrated guide, pages 42–48 and 52–55](output/pdf/mathematical-results-guide-current.pdf) · [Checks and adverse examples](audit/research/sensor-decisions/REVIEW.md#decision-rules-on-13-december)
+
+### Why the new mathematics and statistics matter
+
+A labelled table tells us which actions cost least **on that table**. It leaves three questions open. Can we tell which details of a table matter? Does a rule work for an entire class of systems? Does an observed difference hold for the population?
+
+**Which details matter?** The two models above have the same entropies for every subset of variables and the same two-source results under both Williams–Beer and the optimization of Bertschinger and colleagues. The project examples prove that these summaries cannot determine the sign of the log saving for this particular matching rule. The MGW definition gives that saving directly. A second pair of [24-case models](audit/research/sensor-decisions/README.md#which-decision-survives-storage) shows the limit. Even all four mean MGW atoms agree. After storage one model loses two cost units and the other loses none. Check how often contact occurs at each stored value.
+
+**When does matching help?** The [project proof](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#how-many-readings-must-match) connects a known count of ways to cover the inputs to the sign of the MGW score. It requires the target to be independent of each vector obtained by deleting one input. An increasing switch on a match to either of two inputs then cannot beat the best constant. In four-bit parity, requiring one, two, three or four matches makes majority prediction wrong, right, wrong and right. The proof also explains how a better logarithmic score can increase decision cost.
+
+**Can a smaller decomposition bound a larger one?** [Ehrlich and colleagues (2023)](https://arxiv.org/abs/2209.10438v2) weight each atom by the smallest number of inputs in one of its groups. This gives a measure called representational complexity after division by the total information. In the [new examples and proof](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#how-many-neural-readings-must-be-kept-together), both published comparisons for grouping sources fail with signed categorical MGW atoms. Four equiprobable cases give 0.939614 against a proposed lower bound of 1. Fourteen give 2.155317 against an upper bound of 2. The replacement uses the informative and misinformative parts separately. It can settle a question or leave it open. These are mathematical checks of the formula. They make no claim about the paper's network measurements.
+
+**What can a sample establish?** The [statistical argument](#categorical-sxpid-under-a-dependency-coloring-new-project-analysis) combines a frequency bound for dependent observations with the project's estimate of how the atoms change when probabilities move. In the same 30,000-row example it distinguishes independent trials from repeated copies. The sign guarantee depends on the sampling plan. The exact table alone cannot supply it.
+
+The proofs and [replay](audit/research/sensor-decisions/EXTENSION.md) use the stable two- through four-source Rust calculation as a check. The new rules and bounds are offline derivations. They add no estimator or public interface. [What pid-rs enabled and what still needs measurement](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#what-did-the-additional-mathematics-change)
 
 ### Other decisions that need different tests
 
@@ -121,8 +139,8 @@ The two grippers have equal source–target tables for each sensor. Williams–B
 
 The [recorded office-sensor example](audit/evidence/real-occupancy-sensors-example-2026-09-08.md)
 ([standalone PDF](output/pdf/recorded-office-sensors.pdf))
-uses 20,560 UCI measurements. It fits light and CO₂ bins on training data, calculates categorical
-MGW atoms, and compares MI, CMI and fixed prediction scores. Its worked count calculation shows
+uses 20,560 measurements from the University of California, Irvine repository. It fits light and CO₂ bins on training data, calculates categorical
+MGW atoms, and compares MI, conditional mutual information (CMI) and fixed prediction scores. Its worked count calculation shows
 why signed contributions matter and why positive synergy alone cannot justify another sensor.
 The binary occupancy target produces an explicit refusal from the continuous estimator. On the later 9,752 minutes, adding CO₂ to light increased mean log loss. The gain rounded from the counts is **−0.003318968 nats per minute**. Adding the three rounded terms printed in the original display gives −0.003318969. A different calculation sets every carbon dioxide label to a constant. The sum of the four absolute changes in the signed contributions rounds to 0.911417033 nats from the counts and 0.911417034 from the previously printed contributions. [Count calculation and prediction rules](audit/evidence/occupancy-fixed-predictor-loss-decomposition-2026-09-10.md)
 A reproduced follow-up uses MGW's source-matching union as a forecast. It has worse log loss
@@ -147,10 +165,10 @@ cargo run --locked --release -p pid-core --features experimental-continuous \
 | Explicit quantization | Reusable fitted equal-width quantization followed by categorical SxPID or $I_{\min}$ for a declared quantized estimand. |
 | Alternative discrete PID | Williams–Beer $I_{\min}$ via explicit empirical-PMF APIs. This is a different measure; do not pool its atoms with $I_\cap^{\mathrm{sx}}$. |
 | Screening and diagnostics | Shannon invariants with typed defined/undefined normalized-ratio states, intrinsic dimension, distance concentration, sampled four-point delta summaries, and the `exp0` diagnostic program. |
-| Preprocessing | Explicit constant-column policies, fitted-state/training hashes, standardization, PCA, CountSketch projection, seeded observation-noise sensitivity, and supervised PLS. |
+| Preprocessing | Explicit constant-column policies, fitted-state/training hashes, standardization, principal component analysis (PCA), CountSketch projection, seeded observation-noise sensitivity, and supervised partial least squares (PLS). |
 | Observation-noise provenance | Experimental typed Rust declarations and application reports for added Gaussian noise. No Python or run-log schema 2 exposure exists. |
-| Resampling/inference | Declared moving-block resampling distributions, random-origin kNN subsample diagnostics, typed permutation/surrogate nulls, complete failure outcomes, and BH/BY adjustment provenance. |
-| Reproducibility | Seeded RNG, serial/parallel identity tests, structured estimator reports, typed package-safe software identity, and bounded `pid-runlog` replay/consistency checks. |
+| Resampling/inference | Declared moving-block resampling distributions, random-origin nearest-neighbour (kNN) subsample diagnostics, typed permutation/surrogate nulls, complete failure outcomes, and records of the Benjamini–Hochberg and Benjamini–Yekutieli adjustments. |
+| Reproducibility | Seeded random number generation, serial/parallel identity tests, structured estimator reports, typed package-safe software identity, and bounded `pid-runlog` replay/consistency checks. |
 | Python | A maturin/PyO3 module with a stable default namespace and an explicit experimental build feature. |
 
 ## Categorical data is not numeric data
@@ -224,11 +242,17 @@ positive probability, or evidence that the bin count is scientifically adequate.
 are overflow-safe, finite, in range, and nondecreasing, but adjacent representable endpoints can
 still collapse nominal bins.
 
-Categorical SxPID final empirical-PMF component averaging and selected two-source PID synergy
-formulas now sum their already represented binary64 operands exactly and round once, ties-to-even;
-pointwise SxPID Möbius inversion remains compensated. This removes incidental operand-order
-effects only for those named final multisets, not estimator, logarithm, probability, or sampling
-error. The complete bit-width and rounding derivations, scoped counterexamples, rejected
+For categorical shared exclusions the program rounds each weighted product.
+It adds the represented products exactly within each component. It rounds
+each sum to binary64, nearest with ties to even. It then subtracts the two
+rounded sums. Pointwise Möbius inversion still uses compensated summation.
+The separate two-source Williams–Beer and continuous PID2 synergy calculations
+each reduce four represented operands in one sum. The order guarantee
+requires the same operands. The [three-row test](audit/research/sensor-decisions/EXTENSION.md#what-does-exact-mean-for-a-signed-average)
+gives zero synergy in the empirical law and a small negative software result.
+Use an exact sign calculation before interpreting such a residual.
+
+The complete bit-width and rounding derivations, scoped counterexamples, rejected
 pointwise/$I_{\min}$ PID3 transfers, cost model, oracle boundary, practical examples, and migration
 guidance are documented in the [numerical-assurance note](NUMERICAL_ASSURANCE.md) and its checked
 [PDF projection](output/pdf/numerical-assurance.pdf).
@@ -271,7 +295,12 @@ fn main() -> Result<(), pid_core::PidError> {
 }
 ```
 
-Runnable examples provide better-sized synthetic systems:
+The [continuous example](crates/pid-core/examples/ksg_and_pid.rs) uses 500
+synthetic rows. It prints the estimated joint information and the sum of
+the four atom estimates separately. Both can display as 1.8695 nats even
+when they differ in binary64. Adding the four displayed decimals gives
+1.8696 nats. The [categorical example](crates/pid-core/examples/discrete_sxpid.rs)
+does the same comparison on three finite laws. See the [rounding analysis](audit/research/sensor-decisions/EXTENSION.md#what-do-the-examples-print).
 
 ```bash
 cargo run --release -p pid-core --features experimental-continuous --example ksg_and_pid
@@ -335,7 +364,7 @@ For probability tables $p,q$, let $\eta$ be half the sum of the absolute cell di
 
 ### Categorical SxPID under a dependency coloring (new project analysis)
 
-Can 30,000 observations settle the sign of a synergy? In the [binary example](audit/research/sensor-decisions/README.md#can-30000-observations-settle-the-sign) the answer depends on how the rows were acquired. Both tables give the same MGW value. Under the specified fixed-sample bound at 95% confidence, the interval is approximately 0.0059 to 0.5695 nats for 30,000 independent trials. With 10,000 independent trials each stored three times it is −0.1777 to 0.7531 nats. The second interval includes zero.
+Can 30,000 observations settle the sign of a synergy? In the [binary example](audit/research/sensor-decisions/README.md#can-30000-observations-settle-the-sign) the answer depends on how the rows were acquired. Both tables give the same MGW value. Under the specified fixed-sample bound at 95% confidence, the interval rounded outwards is 0.0058 to 0.5695 nats for 30,000 independent trials. With 10,000 independent trials each stored three times it is −0.1778 to 0.7531 nats. The second interval includes zero.
 
 The [sampling proof](DEPENDENCY_COLORED_SXPID_CONCENTRATION.md) groups complete observations in advance. Each row has the same distribution. Inside each group the rows are mutually independent. Across groups they can depend on one another. Put one copy of each trial in each of three groups. Let $n$ be the row count and $n_j$ the number of rows in group $j$. The quantity used in the bound is $V_n=(\sum_j\sqrt{n_j})^2$. One independent group gives 30,000. Three equal groups give 90,000. This explains the wider interval.
 
@@ -345,7 +374,7 @@ Use the averaged bound above if cells can disappear. The local bound needs a kno
 
 The [two-source proof](audit/formal/TWO_SOURCE_SXPID_COUNT_ATOM_BRIDGE.md) starts with exact counts of positive total. It checks all 24 cumulative and atom coordinates. For three sources the [product proof](audit/formal/sxpid3-decoded-real-means/README.md) connects exact products to mean information. A product of $9/16$ from three observations gives $\ln(9/16)/3<0$ nats. Comparing the product with one fixes the sign before numerical rounding.
 
-The [interval proof](audit/formal/sxpid3-count-intervals/README.md) covers 18 positions, three components and two forms. This gives 108 entries in a typed report. See the [dependencies of the 41 statements](audit/formal/sxpid3-count-intervals/DEPENDENCIES.md) and [critical assumptions of the two-source numerical reference](audit/tools/certified-sxpid/README.md). The proofs do not establish that the parser, Rust program or sampling model is correct. The sensor decision comparison has a written proof and exact tests only.
+The [interval proof](audit/formal/sxpid3-count-intervals/README.md) covers 18 positions, three components and two forms. This gives 108 entries in a typed report. See the [dependencies of the 41 statements](audit/formal/sxpid3-count-intervals/DEPENDENCIES.md) and [critical assumptions of the two-source numerical reference](audit/tools/certified-sxpid/README.md). The mathematical input reader decodes the count bytes. The proof assumes that the 108 report items already have their declared types. Parsing submitted report files, agreement with Rust and statistical validity need separate checks. The [corrected evidence readers](audit/formal/sxpid3-count-intervals/README.md#checking-the-evidence-readers) test the stored proof records. The sensor decision comparison has a written proof and finite tests.
 
 ## Scientific cautions
 
@@ -458,9 +487,10 @@ These estimators are not interchangeable with ground truth.
 - `sampled_four_point_delta_summary` reports a distribution over sampled quadruples. Its mean and
   quantiles are descriptive, and even its sampled maximum is only a lower bound on the
   sup-over-all-quadruples Gromov constant.
-- `pid2_isx` combines KSG MI terms with an independently estimated $I_\cap^{\mathrm{sx}}$
-  redundancy term. Their
-  finite-sample biases differ, so a small near-zero atom may be estimator error.
+- `pid2_isx` combines three KSG estimates with an estimate of the continuous
+  redundancy $I_\cap^{\mathrm{sx}}$. These estimates use the same rows.
+  Their errors can be dependent and their biases can differ. A small
+  near-zero atom may be estimator error.
 - The default-off `pls_project_then_*` research wrappers fit supervised PLS and evaluate PID on the
   same rows, so they are exploratory and require an explicit acknowledgement. For inference, fit the
   variable-specific projectors and select every hyperparameter on training data, then keep each
@@ -480,7 +510,7 @@ These estimators are not interchangeable with ground truth.
   coordinate; it is not an intent, causal, fault, or responsibility finding.
 - A row or fixed-block permutation moves only the selected matrix. The null must preserve the
   joint distribution of the transformed statistics under every allowed rearrangement, while the other
-  matrices stay fixed. IID aligned observations alone do not ensure this property. Fixed blocks
+  matrices stay fixed. Independent and identically distributed aligned observations alone do not ensure this property. Fixed blocks
   preserve internal order and must divide the row count exactly. The reference Monte Carlo test
   includes the identity and draws independent uniform group elements independently of the data.
   SplitMix64 produces a reproducible schedule for the recorded seed.

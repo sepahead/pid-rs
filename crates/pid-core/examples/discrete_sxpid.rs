@@ -1,21 +1,15 @@
 //! Discrete shared-exclusions PID (`i^sx_∩`, Makkeh–Gutknecht–Wibral 2021) on canonical logic
-//! gates. Each gate is an exactly-enumerated distribution, so the output is deterministic and
-//! matches the Abzinger/SxPID + IDTxl reference values within `1e-12`. Run with:
+//! gates. See tests/sxpid_reference.rs for the stored two-source pointwise
+//! vectors from Abzinger/SxPID and the separate mean for AND from IDTxl.
+//! The program calculates each table locally in nats. Run with
 //!
 //! ```text
 //! cargo run --release --example discrete_sxpid
 //! ```
 //!
-//! Expected output (nats; identities hold to ~1e-12):
-//!
-//! ```text
-//! XOR  (negative shared redundancy — the shared-exclusions signature)
-//!   Red = -0.4055   Unq1 = 0.4055   Unq2 = 0.4055   Syn = 0.2877   | Σ = 0.6931 = I(S1,S2;T)
-//! AND  (I_min would give Red = 0.2158; i^sx attributes less)
-//!   Red =  0.0849   Unq1 = 0.1308   Unq2 = 0.1308   Syn = 0.2158   | Σ = 0.5623 = I(S1,S2;T)
-//! COPY (T = (S1,S2), independent sources)
-//!   Red =  0.2877   Unq1 = 0.4055   Unq2 = 0.4055   Syn = 0.2877   | Σ = 1.3863 = I(S1,S2;T)
-//! ```
+//! Each table uses four equally likely input pairs. The signed atoms sum to
+//! the joint mutual information in exact arithmetic. Compare the stored sum
+//! and the returned joint value before rounding either to four decimals.
 use pid_core::stable::categorical::{discrete_sxpid2, DiscreteSxPid2Result};
 use pid_core::DiscreteMatRef;
 
@@ -38,12 +32,16 @@ fn show(name: &str, note: &str, r: &DiscreteSxPid2Result) {
     let sum = r.unq1.net_nats() + r.unq2.net_nats() + r.syn.net_nats() + r.red.net_nats();
     println!("{name}  ({note})");
     println!(
-        "  Red = {:>7.4}   Unq1 = {:.4}   Unq2 = {:.4}   Syn = {:.4}   | Σ = {:.4} = I(S1,S2;T)",
+        "  Red = {:>7.4}   Unq1 = {:.4}   Unq2 = {:.4}   Syn = {:.4}",
         r.red.net_nats(),
         r.unq1.net_nats(),
         r.unq2.net_nats(),
         r.syn.net_nats(),
-        sum
+    );
+    println!(
+        "  Sum = {sum:.4}   Joint information = {:.4}   Difference = {:+.6e}",
+        r.mi_s1s2_t,
+        sum - r.mi_s1s2_t
     );
 }
 
@@ -51,23 +49,23 @@ fn main() {
     // XOR: T = S1 ⊕ S2.
     show(
         "XOR ",
-        "negative shared redundancy — the shared-exclusions signature",
+        "negative signed shared information for this gate",
         &gate(&[(0, 0, 0), (0, 1, 1), (1, 0, 1), (1, 1, 0)]),
     );
     // AND: T = S1 ∧ S2.
     show(
         "AND ",
-        "I_min would give Red = 0.2158; i^sx attributes less",
+        "I_min would give Red = 0.2158, i^sx attributes less",
         &gate(&[(0, 0, 0), (0, 1, 0), (1, 0, 0), (1, 1, 1)]),
     );
     // COPY: T = (S1, S2) encoded as 2*s1 + s2; independent sources.
     show(
         "COPY",
-        "T = (S1,S2), independent sources",
+        "T = (S1,S2), independent sources, two-bit copy",
         &gate(&[(0, 0, 0), (0, 1, 1), (1, 0, 2), (1, 1, 3)]),
     );
 
-    // The pointwise output is SxPID's signature: per-realization signed atoms.
+    // Compare the two components at each occupied row.
     let xor = gate(&[(0, 0, 0), (0, 1, 1), (1, 0, 1), (1, 1, 0)]);
     println!("\nXOR pointwise redundancy (each realization, nats):");
     for p in &xor.pointwise {

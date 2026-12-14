@@ -3337,11 +3337,19 @@ sensor experiment; PDF checks add no Lean theorem, estimator calibration or cons
 
 Exact mode requires reviewed PDF, generated TeX, vector-figure bytes and typed PDF observations.
 Each kind makes two fresh builds and compares them with the reviewed references. Discovery records
-candidates without adopting them. The profile has 22 closed source inputs; reference outputs belong
-in `outputs`, not in the source `files` map. The external caller separately binds the producer and
+candidates without adopting them. The profile has 23 source inputs. This includes the publication
+note. The builder checks it even though it typesets the exposition or overview. The `outputs` map
+gives the references for both reports. The external caller separately binds the producer and
 its controls. It must retain actual outer exits, logs, results and cleanup observations. The declared
 native route does not provide complete TeX dependency closure, an operating-system hard resource
 cap or general cross-toolchain reproduction.
+
+Run `python3 -I -S -B scripts/check-native-report-inputs.py` and repeat with `-O` before
+registration. This also checks the two bias and two derivative reports. The three current
+lists have 27, 11 and 23 entries. They share inputs. The bias list includes its two PDFs.
+The [Linux workflow](../.github/workflows/real-log-library-read.yml) checks file identity,
+including a rejection test for the obsolete publication note. Reproduction requires the
+separate registered native builds and controls.
 
 Exact aggregate runs require 16 nonempty `PID_RS_EMBODIED_SENSOR_*` values:
 

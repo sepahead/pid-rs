@@ -8,6 +8,24 @@ on:
       - audit/formal/real-log-library-read/**
       - audit/formal/sxpid3-count-intervals/**
       - audit/research/sensor-decisions/**
+      - NUMERICAL_ASSURANCE.md
+      - scripts/check-native-report-inputs.py
+      - scripts/check-formal-pdf-log.sh
+      - audit/formal/latex/prefix-mgw-bias/**
+      - audit/formal/latex/mgw-derivative-notes/**
+      - audit/formal/latex/embodied-sensor-utility/**
+      - audit/formal/latex/pid-rs-*.sty
+      - audit/formal/latex/mathematical-results-guide/font-licenses/**
+      - audit/formal/latex/mgw-fixed-world/font-licenses/**
+      - audit/formal/lean-prefix-mgw-bias/**
+      - audit/formal/lean-prefix-mgw-mean/replay-support/runtime.py
+      - audit/research/embodied-sensor-utility/**
+      - audit/research/finite-prefix-mgw-gradient/**
+      - audit/research/support-change-mi-cusp/**
+      - output/pdf/embodied-sensor-*.pdf
+      - output/pdf/finite-prefix-mgw-gradient.pdf
+      - output/pdf/support-change-mi-cusp.pdf
+      - output/pdf/prefix-mgw-bias*.pdf
 
 permissions:
   contents: read
@@ -27,6 +45,13 @@ jobs:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
         with:
           persist-credentials: false
+
+      - name: Check the six native reports before downloading the proof tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -S -B scripts/check-native-report-inputs.py
+          python3 -O -I -S -B scripts/check-native-report-inputs.py
 
       - name: Record the host and verify the original stock archive
         shell: bash
@@ -94,8 +119,10 @@ jobs:
           for mode in normal optimized; do
             flags=(-I -S -B)
             if [[ "$mode" == optimized ]]; then flags+=(-O); fi
-            python3 "${flags[@]}" audit/research/sensor-decisions/check.py
-            python3 "${flags[@]}" audit/research/sensor-decisions/recordings.py
+            for study in check recordings decoding pooling matched groups complexity challenge exchange; do
+              python3 "${flags[@]}" "audit/research/sensor-decisions/$study.py"
+            done
+            python3 "${flags[@]}" "$field/self_test.py"
             python3 "${flags[@]}" "$field/map.py" | cmp - "$field/DEPENDENCIES.md"
             out="$RUNNER_TEMP/count-$mode"
             python3 "${flags[@]}" "$field/replay.py" \

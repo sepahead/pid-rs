@@ -1,10 +1,24 @@
 # Session handoff for pid-rs
 
-Updated 13 December 2026 by project date. Start with the [reader guide](README.md), the [current results](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) and [instructions for contributors](AGENTS.md). Use the [method catalog](METHODS.md) for definitions and the [assurance registry](audit/evidence/assurance-registry.json) for decisions about specific claims.
+Updated 14 December 2026 by project date. Start with the [reader guide](README.md), the [current results](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) and [instructions for contributors](AGENTS.md). Use the [method catalog](METHODS.md) for definitions and the [assurance registry](audit/evidence/assurance-registry.json) for decisions about specific claims.
 
 ## Start here
 
-Two sensors report touch and motor current. A controller needs to decide whether a gripper has made contact. The answer to “Which system is better?” depends on what the controller can retain and how it can act. This is the reason for the latest comparison.
+Read [pages 56–74](output/pdf/mathematical-results-guide-current.pdf) together with the [evidence and failure record](audit/research/sensor-decisions/EXTENSION.md). The project now connects three questions.
+
+1. For a known categorical matching rule, a probability identity explains which sign and cost conclusions hold under independence of every proper input vector from the target. A comparison of 24-case models separates signed information from losses after storage.
+2. For a decomposition of grouped recordings, use both nonnegative components. The two signed-weight counterexamples concern the 2023 definition of representational complexity. They have no bearing on the separate continuous estimator.
+3. For an empirical probability table, justify the sampling plan before using the bounds in the [30,000-row example](audit/research/sensor-decisions/README.md#can-30000-observations-settle-the-sign). A sign of an atom cannot certify a controller.
+
+The new derivations are written proofs and exact finite checks. The compiled checks compare the stable implementation at selected inputs. No formal statement, estimator, release or physical qualification has changed. For the next application, test a fixed observation policy against a single input and the complete tuple using new episodes. Seek tighter bounds when the grouped interval cannot decide the question.
+
+Also repeat the [count report checks](audit/formal/sxpid3-count-intervals/README.md#checking-the-evidence-readers). The older standalone checks could accept an extra column, a duplicate field or a floating node count. The new checks require the original bytes and types, each original diagnostic and all 97 commands. Compare the original 41 records and 43 graph arrows. Recheck the proof itself separately. The [Linux job](.github/workflows/real-log-library-read.yml) runs both modes and includes the new finite comparisons.
+
+For a new report build, first check [the three native input lists](scripts/check-native-report-inputs.py) in ordinary and optimized Python. The two sensor reports shared an outdated reference to their publication note. The revised list changes its size and digest only. The six installed PDF comparisons establish byte identity. Exact reproduction still requires separate registrations and the [native checks](scripts/README.md).
+
+## Earlier comparison on 102 cases
+
+Two sensors report touch and motor current. A controller needs to decide whether a gripper has made contact. The answer to “Which system is better?” depends on what the controller can retain and how it can act. Check the following comparison before extending the model.
 
 - With both readings, **every** decision problem with the same finite actions and target-dependent costs has the same optimal expected cost in the two models.
 - With only the fraction of contacts among cases that match either reading, the first model gives a worse probability forecast. Yet a controller can convert its report into a report with the second model's joint distribution with contact. The conversion never sees the target.
@@ -17,20 +31,29 @@ Makkeh, Gutknecht and Wibral define categorical shared exclusions. Blackwell's c
 
 ## Repeat the comparison
 
-Run these commands at the repository root. First record the full commit and check for local changes. Use an export of that commit for a clean reproduction. The first three scripts use the Python standard library. The fourth needs the local [Python extension](README.md#python) built from the same Rust sources.
+Run these commands at the repository root. First record the full commit and check for local changes. Use an export of that commit for a clean reproduction. The first loop uses the Python standard library. The remaining comparisons need the local [Python extension](README.md#python) built from the same Rust sources.
 
 ```sh
 git status --short --branch
 git log -1 --format='%H %s'
 git worktree list
 for mode in '' -O; do
-  for study in decoding check recordings compiled; do
-    python3 $mode -I -B "audit/research/sensor-decisions/$study.py" || exit 1
+  folder=audit/research/sensor-decisions
+  for study in decoding check recordings pooling matched groups complexity challenge exchange; do
+    python3 $mode -I -S -B "$folder/$study.py" || exit 1
+  done
+  python3 $mode -I -B "$folder/compiled.py" || exit 1
+  for study in pooling matched groups complexity exchange; do
+    python3 $mode -I -B "$folder/$study.py" --compiled || exit 1
   done
 done
 ```
 
 Compare both target columns after conversion. Check all 32 and 16 lookup rules, all six and five increasing thresholds and both endpoints of each interval of costs. Retain the failed conversion with exchanged outputs. The compiled calculation checks signed information and information retained in the report. The decision calculation is separate. Neither check supplies a theorem about a fitted controller.
+
+To compare numerical results, [rebuild the 257 categorical cases](audit/research/sensor-decisions/README.md#which-rounding-should-the-report-use). Each mean component rounds only once after the weighted products have rounded. The program then subtracts the two results. The historical twelve rows cannot distinguish this last step from one rounding of the exact difference. The constant-target example can. Compare against the exact empirical law separately.
+
+Use [the two Rust examples](audit/research/sensor-decisions/EXTENSION.md#what-do-the-examples-print) to compare the joint estimate with the sum before rounding for display. Recheck the generator and the treatment of zero before reusing an example as a reference. The examples, benchmarks and test generators do not all use the same stream.
 
 ## What to check next
 

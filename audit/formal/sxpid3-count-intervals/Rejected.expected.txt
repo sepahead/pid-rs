@@ -1,0 +1,24 @@
+Rejected.lean:6:2: error: Type mismatch
+  rejection
+has type
+  checkItem 1 1 { product := 1, sign := Ordering.lt, lo := 0, hi := 0 } = false
+but is expected to have type
+  checkItem 1 1 { product := 1, sign := Ordering.lt, lo := 0, hi := 0 } = true
+Rejected.lean:9:2: error: Type mismatch
+  rejection
+has type
+  checkItem 1 1 { product := 1, sign := Ordering.eq, lo := 1, hi := 1 } = false
+but is expected to have type
+  checkItem 1 1 { product := 1, sign := Ordering.eq, lo := 1, hi := 1 } = true
+Rejected.lean:12:2: error: Type mismatch
+  rejection
+has type
+  checkItem 1 1 { product := 1, sign := Ordering.eq, lo := 0, hi := 1 } = false
+but is expected to have type
+  checkItem 1 1 { product := 1, sign := Ordering.eq, lo := 0, hi := 1 } = true
+Rejected.lean:15:2: error: Type mismatch
+  rejection
+has type
+  checkItem 1 1 { product := 2, sign := Ordering.eq, lo := 0, hi := 0 } = false
+but is expected to have type
+  checkItem 1 1 { product := 2, sign := Ordering.eq, lo := 0, hi := 0 } = true

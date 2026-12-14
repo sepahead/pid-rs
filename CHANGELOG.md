@@ -7,6 +7,18 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- [Print the joint estimate and the sum of the atoms separately](audit/research/sensor-decisions/EXTENSION.md#what-do-the-examples-print) in both Rust examples. The earlier label implied exact equality. On the continuous fixture the sum is one binary64 step higher. Report the difference. Keep the same signed estimates and draws. Correct three generator descriptions and test the numerical singular-value gap in the principal component comparison.
+
+- Correct the [categorical arithmetic description](NUMERICAL_ASSURANCE.md) and its [PDF](output/pdf/numerical-assurance.pdf). Each mean component rounds separately before subtraction. [A constant target](audit/research/sensor-decisions/EXTENSION.md#what-does-exact-mean-for-a-signed-average) distinguishes two calculations that agree on the historical case. Check 257 records, the exact empirical result and the printed inputs. The estimator and all published output bits stay unchanged.
+
+- Correct the size and digest of the publication note used by both [sensor reports](audit/research/embodied-sensor-utility/PUBLICATION.md). Check [three current input lists and six installed PDFs](scripts/check-native-report-inputs.py) on Linux before the proof replay. Keep the original output requirements, v1 inputs and past results.
+
+- Strengthen the [three-source proof readers](audit/formal/sxpid3-count-intervals/README.md#checking-the-evidence-readers). Test exact signed rows, declaration order, JSON types, all 97 commands and the complete messages for five false conclusions. Keep the existing kernel check and comparison of the proof records. The old standalone acceptance errors concern the readers. The selected theorems, proof terms and published diagram stay unchanged. Run the new finite comparisons and rejection cases in both Linux modes.
+
+- [Explain when shared exclusions help a decision](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#how-many-readings-must-match). Connect a known Boolean coefficient to a conditional probability and prove the different limits for logarithmic gain and action costs. Two 24-case models agree on every mean signed atom yet lose different amounts after report storage. Include direct single-input controls for the earlier 102-case models.
+- [Check the published comparisons for representational complexity](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#how-many-neural-readings-must-be-kept-together). Four and fourteen cases disprove the proposed lower and upper comparisons for signed categorical atoms. Derive grouped bounds from both nonnegative components. This [version-specific assessment](audit/research/sensor-decisions/EXTENSION.md) carries no author confirmation or reanalysis of trained networks.
+- Refresh the reader and operating guides, round the illustrative uncertainty intervals outwards, and include the missing report-decoding replay. Update the current publication and operational hashes. No Rust interface, historical proof receipt, release or continuous estimator changed.
+
 - Rewrite the [operating guide](AGENTS.md) and [Claude instructions](CLAUDE.md). Give reproducible steps for matching a method to a decision, recording failures and comparing other methods. Refresh the two current document digests. The historical pins and required verification checks stay unchanged.
 
 - Organize the [reader guide](README.md) by decision, input type and evidence. Replace the running [handoff](SESSION_HANDOFF.md) with current replay steps, open questions and a link to the complete earlier history. Preserve the release and proof requirements.

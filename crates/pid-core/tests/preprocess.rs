@@ -193,12 +193,12 @@ fn pca_matches_svd_subspace_on_fixed_data() {
 
     // Deterministic pseudo-random data (no RNG deps).
     //
-    // Important: avoid low-rank constructions here; we want k < rank(Xc) so the PCA subspace is
-    // well-defined (otherwise the "top-k" subspace can drift arbitrarily in the nullspace).
+    // A strict gap after the kth singular value selects a unique leading
+    // subspace in exact arithmetic. Rank above k alone does not ensure a gap.
     let mut data = Vec::with_capacity(n * d);
     let mut state = 0xA5A5_5A5A_DEAD_BEEFu64;
     for _ in 0..(n * d) {
-        // xorshift64*
+        // Feed the multiplied word back as the next state.
         state ^= state >> 12;
         state ^= state << 25;
         state ^= state >> 27;
@@ -232,11 +232,13 @@ fn pca_matches_svd_subspace_on_fixed_data() {
     let svd = na::linalg::SVD::new(xc, false, true);
     let vt = svd.v_t.expect("requested V^T");
 
-    // nalgebra does not guarantee singular values are already sorted. Build PCA components by
-    // selecting the top-k singular vectors explicitly.
+    // Select the leading k singular vectors explicitly. Check the numerical
+    // gap on this fixture before comparing the two computed subspaces.
     let svals: Vec<f64> = svd.singular_values.iter().copied().collect();
     let mut order: Vec<usize> = (0..d).collect();
     order.sort_by(|&a, &b| svals[b].partial_cmp(&svals[a]).unwrap());
+
+    assert!(svals[order[k - 1]] > svals[order[k]]);
 
     let mut w2_data = Vec::with_capacity(k * d);
     for &idx in order.iter().take(k) {

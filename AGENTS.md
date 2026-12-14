@@ -7,6 +7,10 @@ what would count as an error.
 
 ## Start or resume a session
 
+After a context reset, read this guide in full. Recheck the live branch, jobs and evidence.
+Recover the exact stage of work from the handoff. Distinguish a result you verified this
+session from a result reported by a prior reviewer.
+
 1. Read [SESSION_HANDOFF.md](SESSION_HANDOFF.md) and the local handoff in
    `.local/SESSION_HANDOFF.md` if present. Check the dates and the named commits.
    Instructions about old checkouts, unfinished jobs and branch names can expire.
@@ -181,6 +185,24 @@ direct scoring on the full table too. A mathematical separation alone
 establishes no improvement on future recordings. Keep training, calibration,
 selection and evaluation separate. Show the sample unit, dependence assumptions,
 error allocation, stopping rule, failures and negative results.
+
+### State why a new result was needed
+
+Say explicitly which question the previous definition, theorem or estimator left open.
+Give the smallest observation that distinguishes the alternatives. State separately what
+the mathematical proof adds, what the statistical design warrants and what the program
+actually checked. If direct counting with the full table also works, say so. If a
+claim concerns a restricted report, give the simplest alternative with the same storage
+budget. Do not equate equal log scores with equal decisions or equal numbers of symbols
+with equal information.
+
+For a signed mean, check the sign of each multiplier before using an inequality. A
+nonnegative informative atom minus a nonnegative misinformative atom can be negative.
+For grouped sources, distinguish a lossless partition into tuple-valued blocks from
+quantization, omission or repeated trials. Check the original definition and its
+grouping identity. Compare both components and the signed result. Review a proposed
+upper bound separately from a lower bound. Keep any source critique version-specific
+and label the confirmation status. See the [worked audit](audit/research/sensor-decisions/EXTENSION.md).
 
 ### Keep the catalog and publications consistent
 
@@ -892,6 +914,8 @@ python3 -I -B scripts/check-publication-links.py          # staged Markdown/PDF 
 python3 -O -I -B scripts/check-publication-links.py
 python3 -I -B scripts/check-publication-links-self-test.py  # 4 controls + 111 hostile staged/link/PDF mutations
 python3 -O -I -B scripts/check-publication-links-self-test.py
+python3 -I -S -B scripts/check-native-report-inputs.py   # three active profiles, six installed reports
+python3 -O -I -S -B scripts/check-native-report-inputs.py
 scripts/check-formal-pdf-set.sh                          # all declared formal papers and render contracts
 python3 -I -S -B scripts/check-post-publication-custody.py  # dated mainline/cleanup record
 python3 -O -I -S -B scripts/check-post-publication-custody.py
@@ -1100,20 +1124,27 @@ covers the practical local subset. Use the broader `just release-audit` only for
 current lifecycle that requires it, after checking its modes and prerequisites. Use the
 release-state check's `candidate` mode only for a tree whose metadata declares that state.
 
-The example is the quickest "is the core working" check. Expected output (deterministic — the example
-seeds its own RNG):
+Run the [continuous example](crates/pid-core/examples/ksg_and_pid.rs) with the
+experimental continuous feature. The ideal law uses independent standard
+normal inputs and independent Gaussian target noise. The example uses
+500 deterministic rows. The [worked comparison](audit/research/sensor-decisions/EXTENSION.md#what-do-the-examples-print)
+explains why the four displayed decimals sum to 1.8696 nats. Compare the
+joint estimate with the sum of the stored atoms before display rounding.
+The last digits below describe the reviewed build.
 
 ```text
-Mutual information (nats):
+KSG estimates on the same 500 rows (nats):
   I(S1; T)     = 0.4209
   I(S2; T)     = 0.3798
+  I(S1,S2; T)  = 1.8695
 
-2-source PID atoms (I^sx_∩), nats:
+Experimental continuous PID2 estimates (nats):
   Redundancy   = 0.1662
   Unique(S1)   = 0.2547
   Unique(S2)   = 0.2137
   Synergy      = 1.2350
-  (sum of atoms = 1.8695 = I(S1,S2; T))
+  Sum before display rounding = 1.8695
+  Sum minus joint estimate = +2.220446e-16
 ```
 
 `pid-python` is a PyO3 extension module, so exclude it from the plain workspace `cargo test`: that
@@ -1125,6 +1156,15 @@ pip install maturin numpy pytest
 maturin develop --release --locked -m crates/pid-python/Cargo.toml
 pytest crates/pid-python/tests -q
 ```
+
+For the experimental Python surface use a separate environment. Build its own wheel
+with the experimental features used by the workflow. Set
+`PID_CORE_RS_EXPECT_EXPERIMENTAL=1` for that test invocation. A mismatch between the
+installed wheel and the expected surface is a failed check. Exercise the stable
+surface without this variable. For changes to the decision studies, also run the
+[ordinary and optimized finite and compiled checks](audit/research/sensor-decisions/README.md#repeat-the-comparisons).
+The general categorical call covers two through four sources. A proof for arbitrary
+finite source counts gives no additional software coverage.
 
 ## Conventions to preserve
 
@@ -1154,6 +1194,15 @@ pytest crates/pid-python/tests -q
   preserve the pre-correction bytes and minimal witnesses as named negative evidence. Such a repair
   strengthens the verification chain; it does not upgrade the mathematical result, Program status,
   source correspondence, or checker independence.
+- **Trace the effects of an error.** Record the first wrong step and every result
+  that used it. Review dependent statements, evidence readers, code, tests,
+  diagrams, calculations, publications and working instructions. Recheck each
+  affected conclusion with corrected inputs. Preserve the earlier outcome,
+  explain the change and list what remains open. Test the complete positive
+  case and make each negative case fail for its stated reason. For the
+  [108-position count report](audit/formal/sxpid3-count-intervals/README.md),
+  run the reader tests, matrix comparison, graph comparison and both complete
+  Lean replays. A reader test cannot discharge a proof obligation.
 - **Continuous support is declared, never inferred:** bare default continuous configs are
   intentionally non-runnable. Use the explicit absolute-continuity constructor only when every
   marginal and joint law required by that call has the stated full-dimensional population model.

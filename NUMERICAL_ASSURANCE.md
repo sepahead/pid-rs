@@ -20,7 +20,7 @@ sum on an incidental order of the same represented operands.
 The work has four outcomes:
 
 1. A private, order-independent binary64 reduction primitive.
-2. Witnessed repairs to categorical SxPID final empirical-PMF averaging, categorical $I_{\min}$
+2. Witnessed repairs to categorical SxPID final component averaging, categorical $I_{\min}$
    PID2 synergy, and continuous shared-exclusions PID2 synergy.
 3. Overflow-safe fitted equal-width edges and diagnostics that distinguish nominal, reachable, and
    observed labels.
@@ -196,8 +196,8 @@ input bit patterns exist.](audit/formal/latex/figures/numerical-assurance/repres
 
 *Figure 1 — Scope of the exact-reduction result. Statistical estimation and earlier floating-point
 evaluation occur before the boundary on the left. The accumulator then sums the supplied finite
-binary64 operands exactly and rounds once, ties to even. The output is reproducible for those
-represented operands; it is not thereby an exact value of the underlying PID functional.*
+binary64 operands exactly and rounds once, ties to even. This is one component sum in categorical SxPID. The signed value also
+requires subtraction. Earlier errors can remain.*
 
 ### 2.3 Bounded conformance oracle
 
@@ -253,20 +253,19 @@ $$
 -\sum_{\beta \prec \alpha}\pi_x^{\pm}(\beta).
 $$
 
-The pointwise Möbius inversion retains its established compensated reduction. pid-rs now averages
-each already represented pointwise component over the supported events of one fixed empirical law
-through
+The pointwise inversion still uses compensated summation. For the empirical law,
+the mathematical average of each component is
 
 $$
 \bar\pi^{\pm}(\alpha)
 = \sum_x \widehat p(x)\,\pi^{\pm}_x(\alpha)
 $$
 
-using the exact represented-binary64 reducer. Each product
-$\widehat p(x)\pi^{\pm}_x(\alpha)$ is already rounded before it enters the accumulator. Thus this
-change makes the final sum of a fixed product multiset order independent. It does not change the
-pointwise atom bits. The signed net remains informative minus misinformative and may be negative.
-It is never clamped.
+Let $A$ and $B$ be the exact sums of the **represented products** for the informative and
+misinformative components. Each product has already been rounded. Write $R$ for rounding to
+binary64, nearest with ties to even. The signed result is $R(R(A)-R(B))$. Each component sum
+is independent of the order of its fixed operands. A signed result can be negative. No
+clamping is applied.
 
 This is a project-defined arithmetic policy in pid-rs's evaluator of the paper-defined categorical
 shared-exclusions functional. It does not change the paper's functional. It transfers no theorem,
@@ -279,7 +278,7 @@ An earlier candidate also applied the exact reducer inside pointwise Möbius inv
 pinned SxPID witnesses did not support that broader change. In each exact table, committed tests
 map lattice keys under the named source exchange. They require mapped pointwise informative,
 misinformative, and net payloads to be raw-bit identical. They exact-reduce only the historical
-weighted pointwise terms, and that route reproduces each repaired averaged payload.
+weighted component terms and subtract the rounded sums. This reproduces the repaired results.
 
 This is a three-table statement, not a general raw-bit theorem. The bounded general suites
 deliberately use a floating tolerance and contain a signed-zero bit counterexample.
@@ -470,8 +469,8 @@ signed-net synergy atom in nats. It is not a class prediction or a probability.
 
 Before the repair, source exchange changed the **averaged** synergy net from hexadecimal payload
 `0x3fb41d4d04f468e3` to `0x3fb41d4d04f468e4`. The repaired specialized and general paths, with and
-without pointwise retention, all select `0x3fb41d4d04f468e3` for the exact sum of the represented
-weighted pointwise terms. The mapped pointwise atoms were already bit-identical for this table.
+without pointwise retention, all give `0x3fb41d4d04f468e3` after rounding each component sum
+and subtracting. The mapped pointwise atoms were already bit-identical for this table.
 
 The seven weighted informative operands, in the original event order, are
 
@@ -509,9 +508,15 @@ For the original misinformative order, historical Neumaier accumulation ends wit
 `0x3fbdc0ceb963b913`. In the exchanged order, its final running sum is also
 `0x3fbdc0ceb963b913`, but correction `0xbc60000000000000` rounds the historical result down to
 `0x3fbdc0ceb963b912`. Exact reduction of either misinformative multiset gives
-`0x3fbdc0ceb963b913`. Both informative orders give exact result `0x3fc8ef0ddf2c10fb`.
-Subtracting exact informative minus exact misinformative produces the repaired net
-`0x3fb41d4d04f468e3`.
+`0x3fbdc0ceb963b913`. Both informative sums round to `0x3fc8ef0ddf2c10fb`. Subtraction gives
+`0x3fb41d4d04f468e3`. Here $R(A-B)$ happens to agree.
+
+**A test that distinguishes the operations.** Use rows 000, 010 and 100 once each.
+The target is constant. Every matching event has the same probability with and without
+conditioning on it. Thus the mathematical signed synergy is zero. In a local release build
+the reported bits were `bc98000000000000`. Rounding the exact difference once instead gives
+`bc96aaaaaaaaaaaa`. Both values are small and negative. These residuals have no information
+interpretation. See `exchange.py` in `audit/research/sensor-decisions`. Cite the exact commit.
 
 The executable fixture uses this test identifier, shown with one typographic line break:
 
@@ -1045,7 +1050,7 @@ evidence status. Reviewer preference does not change that status.
 | 12. Optional order-dependent fast mode | Preserves old cost for latency-sensitive users. | Rejected because scientific output would depend on a mode with different scalar semantics. Optimize only under exact-output parity. |
 
 The August selection used route 8 at the final averages and two-source residuals described above.
-On 27 November four production modules use the reducer. They are `sxpid`, `discrete_pid`,
+On 27 November four production modules used the reducer. They are `sxpid`, `discrete_pid`,
 `pid2` and `invariants`. In the fourth, `normalized_invariant_report` rounds the sum and its
 ratio to the positive joint mutual information directly from the represented operands.
 It uses route 1 where no retained defect justifies scalar churn. Quantizer reachability uses
@@ -1110,7 +1115,7 @@ boundary. It is internal, correlated project review rather than external replica
 | 49 | Documentation reproducibility | Canonical Markdown, rendered PDF, equations, examples, source routes, and nonclaims must stay synchronized. |
 | 50 | Reconsideration trigger | Profiled cost, a retained counterexample, a new proof, or a changed public requirement can reopen a rejected route. |
 
-The outcome was to keep only witnessed scalar changes: exact SxPID final averaging and the
+The project kept exact accumulation for each SxPID mean component and the separate
 two-source synergy repairs. It kept the quantizer diagnostics, rejected unwitnessed exact SxPID
 pointwise-Möbius and $I_{\min}$ PID3 transfers, and required publication of both positive and
 negative results. Shared agreement across the lenses is not counted as additional theorem evidence.
@@ -1273,7 +1278,7 @@ repair does not need them.
 | Fixed-limb decode, exact accumulation, subtraction, and rounding | `crates/pid-core/src/exact_binary64.rs` |
 | Separate exact-rational/common-grid corpus generator | `scripts/generate-exact-binary64-sum-oracle.py` |
 | Frozen generator, 561-case corpus, and digest | `crates/pid-core/tests/fixtures/generate-exact-binary64-sum-oracle.py.snapshot`, `exact_binary64_sum_oracle.json`, and its `.sha256` sidecar |
-| Categorical SxPID final averaging | `crates/pid-core/src/sxpid.rs` and exact witnesses in `crates/pid-core/tests/sxpid_nsource.rs` |
+| Categorical SxPID component averaging | `crates/pid-core/src/sxpid.rs` and exact witnesses in `crates/pid-core/tests/sxpid_nsource.rs` |
 | Williams--Beer PID2 synergy | `crates/pid-core/src/discrete_pid.rs`, the source-exchange witness in `crates/pid-core/tests/imin.rs`, and the boundary/census evidence in `crates/pid-core/tests/imin_numerical_boundary.rs` |
 | Continuous shared-exclusions PID2 construction and guard | `crates/pid-core/src/pid2.rs` and `crates/pid-core/tests/pid2.rs` |
 | Fitted equal-width edges and reachability diagnostics | `crates/pid-core/src/quantizer.rs`, including its in-module boundary tests, plus `crates/pid-core/tests/fitted_quantized_sxpid.rs` and discrete resource-contract tests |

@@ -15,7 +15,8 @@ OLD = HERE.parent / "decoded-real-log-import"
 MEANS = HERE.parent / "sxpid3-decoded-real-means"
 ODD = HERE.parent / "real-log-odd-tail"
 GRID = HERE.parents[1] / "research/signed-log-certificate-enclosure"
-sys.path[:0] = [str(OLD), str(ODD)]
+sys.path[:0] = [str(HERE), str(OLD), str(ODD)]
+from receipt import load, pinned, reference, validate
 import probe
 import judge
 
@@ -27,19 +28,13 @@ def hash_bytes(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def unique(entries):
-    data = dict(entries)
-    require(len(data) == len(entries), "duplicate field")
-    return data
-
-
-def load(raw):
-    return json.loads(raw, object_pairs_hook=unique, parse_constant=lambda x: sys.exit(x))
+def read_source(folder, name):
+    return pinned(name, (folder / name).read_bytes())
 
 
 def prepare(src):
-    pins = load((OLD / "origins.json").read_bytes())
-    frozen = load((MEANS / "FROZEN.json").read_bytes())
+    pins = load(read_source(OLD, "origins.json"))
+    frozen = load(read_source(MEANS, "FROZEN.json"))
     require(sha(OLD / "origins.json") == frozen["origins_sha256"], "origin")
     probe.unpack_stock(OLD / "stock-sources.tar.gz", src, pins)
     for name in ("CoordinateModel", "CoordinateProof"):
@@ -62,6 +57,9 @@ def prepare(src):
     for line in (HERE / "INPUTS.sha256").read_text().splitlines():
         digest, name = line.split()
         require(sha(src / name) == digest, name)
+    for name in ("OddCheck", "OddFalse", "Terms", "CandidateAudit", "Controls"):
+        read_source(src, name + ".lean")
+    require(len(list(src.glob("*.lean"))) == 57, "source roster")
     return pins, frozen
 
 
@@ -83,11 +81,44 @@ def library_paths(lib, pins):
     return [str(path) for path in roots.values() if path.is_dir()]
 
 
+def proof_record(raw, name, roster):
+    row = load(raw)
+    require(type(row) is dict and set(row) == {"name", "owner", "trust", "axioms", "closure", "frame"}
+            and row["name"] == name and row["owner"] == roster[name]
+            and type(row["trust"]) is int and row["trust"] == 1025
+            and row["axioms"] == sorted(judge.AXIOMS), "term " + name)
+    used, frame = row["closure"], row["frame"]
+    require(type(used) is list and all(type(x) is str and x for x in used)
+            and name in used and used == sorted(set(used)), "closure " + name)
+    require(type(frame) is dict and set(frame) == {"nodes", "typeRoot", "proofRoot"}
+            and type(frame["nodes"]) is list and all(type(n) is list and n for n in frame["nodes"])
+            and all(type(frame[k]) is int and 0 <= frame[k] < len(frame["nodes"])
+                    for k in ("typeRoot", "proofRoot")), "frame " + name)
+    return dict(sha256=hash_bytes(raw), nodes=len(frame["nodes"]),
+                dependencies=sorted((set(used) & set(roster)) - {name}))
+
+
+def diagnostic(label, raw):
+    # Both original Linux runs and the local replay gave the same complete messages.
+    require(raw == read_source(HERE, label + ".expected.txt"), "diagnostic " + label)
+
+
+def check_commands(records, modules, roster):
+    labels = ["version", *modules, *roster, "OddFalse", "Rejected", "fresh"]
+    require(len(labels) == 97 and list(records) == labels, "command roster")
+    for label, (status, digest, _) in records.items():
+        expected = 1 if label in ("OddFalse", "Rejected") else 0
+        require(type(status) is int and status == expected, "exit status " + label)
+        if label == "fresh":
+            require(digest == hash_bytes(b""), "kernel output")
+
+
 def run(binary, lib, out):
     out.mkdir(mode=0o700)
     src, obj = out / "source", out / "objects"
     src.mkdir()
     obj.mkdir()
+    roster, expected_terms = reference()
     pins, frozen = prepare(src)
     bins = pins["linux_bins"] if platform.system() == "Linux" else frozen["darwin_bins"]
     for name, digest in bins.items():
@@ -98,6 +129,7 @@ def run(binary, lib, out):
     terms = {}
 
     def command(label, args, expected=0, **extra):
+        require(label not in records, "duplicate command")
         start = time.monotonic()
         result = subprocess.run(args, cwd=src, env={**env, **extra}, capture_output=True,
                                 timeout=1800, stdin=subprocess.DEVNULL)
@@ -110,51 +142,36 @@ def run(binary, lib, out):
 
     lean = [binary / "lean", "-j", "2", "-DwarningAsError=true", "-R", src]
     require(command("version", [binary / "lean", "--githash"]).decode().strip() == pins["stock_commit"], "Lean")
-    roster = load((HERE / "statements.json").read_bytes())
-    require(len(roster) == 41, "theorem inventory")
     modules = """CoordinateModel CoordinateProof OddModel OddProof OddCheck FiniteModel FiniteProof
         SignedModel SignedProof Inner Peak Reduction Raw Intervals PowerGap Layers Word Additive
         Decoded EventBound Magnitude Width Padding Report Complete CandidateAudit Controls""".split()
-    for name in pins["stock_compile_order"] + modules:
+    modules = pins["stock_compile_order"] + modules
+    for name in modules:
         print(name, flush=True)
         dst = obj / (name + ".olean")
         raw = command(name, [*lean, "-o", dst, name + ".lean"])
         require(dst.is_file(), name)
         if name == "CandidateAudit":
-            require(raw == (HERE / "STATEMENTS.txt").read_bytes(), "statement or axiom drift")
+            require(raw == read_source(HERE, "STATEMENTS.txt"), "statement or axiom drift")
         elif name == "OddCheck":
             judge.axioms(raw.decode(), judge.THEOREMS)
         elif name == "OddProof":
             judge.axioms(raw.decode(), ["sharp"])
         elif name != "EventAudit":
             require(not raw.strip(), "unexpected output " + name)
-    for name, owner in roster.items():
+    for name in roster:
         raw = command(name, [*lean, "Terms.lean"], A2_DECLARATION=name)
-        row = load(raw)
-        node = row["frame"]
-        require(row["name"] == name and row["owner"] == owner and row["trust"] == 1025
-                and row["axioms"] == sorted(judge.AXIOMS) and name in row["closure"]
-                and all(type(node[k]) is int and 0 <= node[k] < len(node["nodes"])
-                        for k in ("typeRoot", "proofRoot")), "term " + name)
-        terms[name] = dict(sha256=hash_bytes(raw), nodes=len(node["nodes"]),
-                           dependencies=sorted((set(row["closure"]) & set(roster)) - {name}))
-    bad = command("OddFalse", [*lean, "OddFalse.lean"], 1).decode()
-    require(bad.count("error:") == 1 and "error: Type mismatch" in bad and "tooSmallAtHalf" in bad
-            and "¬" in bad.split("but is expected to have type", 1)[-1], "reversed tail")
-    # Reject the opposite conclusion for each of four distinct report defects.
-    # An import failure or a timeout is not evidence that the proposition is false.
-    shutil.copyfile(HERE / "Rejected.lean.txt", src / "Rejected.lean")
-    rejected = command("Rejected", [*lean, "Rejected.lean"], 1).decode()
-    parts = rejected.split("Rejected.lean:")
-    require(len(parts) == 5 and not parts[0] and rejected.count("error:") == 4, "negative controls")
-    for line, part in zip((6, 9, 12, 15), parts[1:], strict=True):
-        require(part.startswith(f"{line}:2: error: Type mismatch\n  rejection\nhas type\n")
-                and " = false\nbut is expected to have type\n" in part
-                and part.rstrip().endswith(" = true"), f"false report at line {line}")
+        terms[name] = proof_record(raw, name, roster)
+    diagnostic("OddFalse", command("OddFalse", [*lean, "OddFalse.lean"], 1))
+    (src / "Rejected.lean").write_bytes(read_source(HERE, "Rejected.lean.txt"))
+    diagnostic("Rejected", command("Rejected", [*lean, "Rejected.lean"], 1))
     print("Replay all imports of Controls", flush=True)
     require(not command("fresh", [binary / "leanchecker", "--fresh", "Controls"]).strip(), "fresh output")
-    require(terms == load((HERE / "terms.json").read_bytes()), "proof terms changed")
+    check_commands(records, modules, roster)
+    validate(roster, terms)
+    require(terms == expected_terms, "proof terms changed")
     probe.save(out / "terms.json", terms)
+    read_source(out, "terms.json")
     print("passed", len(terms), "typed statements")
 
 

@@ -1,18 +1,24 @@
-//! Estimate mutual information and 2-source PID atoms on a synthetic system.
+//! What changes when we estimate information from both sources together?
 //!
-//! The target `T = S1 + S2 + noise` depends on both sources, so we expect non-trivial
-//! redundancy/unique/synergy structure. Run with:
+//! Use the original scales. In the ideal model two independent standard normal
+//! sources and independent standard normal noise give `T = S1 + S2 + 0.2 * noise`.
+//! The positive noise gives the three variables a joint density. This motivates
+//! the support declaration. The 500 deterministic rows cannot verify it.
+//! The model does not prescribe the signs of estimated atoms.
+//!
+//! The experimental two-source partial information decomposition (PID2) uses
+//! Ehrlich and colleagues' continuous redundancy estimate and three mutual
+//! information estimates of Kraskov, Stögbauer and Grassberger (KSG). All four
+//! estimates use the same rows and the third neighbour. Run with
 //!
 //! ```text
-//! cargo run --release --example ksg_and_pid --features experimental-continuous
+//! cargo run --locked --release -p pid-core --example ksg_and_pid --features experimental-continuous
 //! ```
-use pid_core::experimental::continuous::raw_scalars::ksg_mi;
-use pid_core::experimental::continuous::{pid2_isx, Pid2Config};
-use pid_core::stable::continuous::{KsgConfig, NegativeHandling};
+use pid_core::experimental::continuous::{pid2_isx_estimate, Pid2Config, Pid2Result};
 use pid_core::MatRef;
 
-/// Tiny self-contained deterministic RNG (xorshift64* + Box–Muller) so the example
-/// needs no extra dependencies and is reproducible.
+/// Plain xorshift64 (left 13, right 7, left 17) and Box–Muller.
+/// Retry a zero first draw before taking the logarithm.
 struct Rng(u64);
 impl Rng {
     fn unit(&mut self) -> f64 {
@@ -49,25 +55,28 @@ fn main() -> Result<(), pid_core::PidError> {
     let s2 = MatRef::new(&s2, n, 1)?;
     let t = MatRef::new(&t, n, 1)?;
 
-    // Use `Allow` so atoms cancel exactly in the PID identities (clamping is a reporting choice).
-    let ksg = KsgConfig::assume_regular_full_dimensional()
-        .with_negative_handling(NegativeHandling::Allow);
-
-    println!("Mutual information (nats):");
-    println!("  I(S1; T)     = {:.4}", ksg_mi(s1, t, &ksg)?);
-    println!("  I(S2; T)     = {:.4}", ksg_mi(s2, t, &ksg)?);
-
+    // Keep the three signed KSG estimates used to construct the atoms.
     let cfg = Pid2Config::assume_regular_full_dimensional();
-    let pid = pid2_isx(s1, s2, t, &cfg)?;
+    let terms = pid2_isx_estimate(s1, s2, t, &cfg)?;
+    let pid = Pid2Result::from_estimate(terms)?;
+    let sum = pid.redundancy + pid.unique_s1 + pid.unique_s2 + pid.synergy;
 
-    println!("\n2-source PID atoms (I^sx_∩), nats:");
+    println!("KSG estimates on the same 500 rows (nats):");
+    println!("  I(S1; T)     = {:.4}", terms.mi_s1_t);
+    println!("  I(S2; T)     = {:.4}", terms.mi_s2_t);
+    println!("  I(S1,S2; T)  = {:.4}", terms.mi_s1s2_t);
+    println!("\nExperimental continuous PID2 estimates (nats):");
     println!("  Redundancy   = {:.4}", pid.redundancy);
     println!("  Unique(S1)   = {:.4}", pid.unique_s1);
     println!("  Unique(S2)   = {:.4}", pid.unique_s2);
     println!("  Synergy      = {:.4}", pid.synergy);
+
+    // This ordinary sum is a diagnostic. The constructor uses a separate
+    // reconstruction check on the represented estimates.
+    println!("  Sum before display rounding = {sum:.4}");
     println!(
-        "  (sum of atoms = {:.4} = I(S1,S2; T))",
-        pid.redundancy + pid.unique_s1 + pid.unique_s2 + pid.synergy
+        "  Sum minus joint estimate = {:+.6e}",
+        sum - terms.mi_s1s2_t
     );
     Ok(())
 }

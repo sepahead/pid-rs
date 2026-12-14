@@ -22,7 +22,8 @@ use pid_core::stable::quantized::{EqualWidthQuantizer, QuantizerConfig};
 use pid_core::{DiscreteMatRef, MatRef};
 use std::hint::black_box;
 
-/// xorshift64* + Box–Muller — deterministic, dependency-free.
+/// Plain xorshift64 with shifts left 13, right 7, left 17.
+/// For Box–Muller the first uniform draw has a floor of 1e-12.
 struct Rng(u64);
 impl Rng {
     fn next_u64(&mut self) -> u64 {

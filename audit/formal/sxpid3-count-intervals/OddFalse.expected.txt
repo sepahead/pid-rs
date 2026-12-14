@@ -1,0 +1,9 @@
+OddFalse.lean:10:2: error: Type mismatch
+  PIDRealTail.tooSmallAtHalf
+has type
+  (1 / 2) ^ 3 / (4 * (1 - (1 / 2) ^ 2)) < PIDRealTail.halfTail 1 (1 / 2)
+but is expected to have type
+  ¬(1 / 2) ^ 3 / (4 * (1 - (1 / 2) ^ 2)) < PIDRealTail.halfTail 1 (1 / 2)
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instLT ↦ 2

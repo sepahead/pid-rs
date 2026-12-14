@@ -33,6 +33,12 @@ particular:
 | Added Gaussian-noise provenance | Project-defined experimental Rust software with no defining method paper. Python and run-log schema 2 do not expose it. Gao et al. (2018) supplies KSG-assumption background only. |
 | Typed software identity | Project-defined infrastructure implemented locally in Rust and exposed to Python; no estimator, defining paper, or scientific-novelty claim. |
 
+This fragment needs the `experimental-continuous` feature. Supply three
+aligned columns of `n` observations. Use the full-dimensional model only
+if the joint law and the required marginals have the declared densities.
+A successful call cannot verify this assumption. For a complete calculation,
+run `cargo run --locked --release -p pid-core --features experimental-continuous --example ksg_and_pid`.
+
 ```rust,ignore
 use pid_core::experimental::continuous::{pid2_isx, Pid2Config};
 use pid_core::MatRef;
@@ -133,7 +139,9 @@ endpoints can still collapse nominal intervals.
 
 Categorical SxPID final empirical-PMF component averaging, categorical `I_min` PID2 synergy, and
 continuous PID2 synergy use exact reduction of their already represented finite binary64 operands
-followed by one round-to-nearest, ties-to-even. Pointwise SxPID Möbius inversion remains
+followed by one round-to-nearest, ties-to-even. For categorical SxPID the weighted products
+have already rounded. Each component sum rounds separately. Then `net_nats()` subtracts the two
+rounded components in binary64. Pointwise SxPID Möbius inversion remains
 compensated. This removes reduction-order dependence only for the named final operand multisets.
 It does not make upstream probabilities, products, logarithms, MI/redundancy estimates, or PID
 exact and supplies no estimator error or calibration theorem. See the workspace

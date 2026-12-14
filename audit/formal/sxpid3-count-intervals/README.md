@@ -1,6 +1,6 @@
 # Can an interval certify a three-source information value?
 
-Sepehr Mahmoudian · 12 December 2026
+Sepehr Mahmoudian · 12 December 2026 · Evidence checks revised 14 December 2026
 
 Use the [printed derivation](../../../output/pdf/mathematical-results-guide-current.pdf),
 [dependency diagram](DEPENDENCIES.md) and [exact statements](STATEMENTS.txt)
@@ -117,12 +117,16 @@ Set `OUT` to a path that does not exist. Use the repository root.
 export PATH="$BIN:$PATH"
 (cd "$LIB" && lake exe cache get --cache-from=master Mathlib.Analysis.SpecialFunctions.Log.Deriv)
 field=audit/formal/sxpid3-count-intervals
+python3 -I -S -B "$field/self_test.py"
+python3 -O -I -S -B "$field/self_test.py"
 python3 -I -S -B "$field/replay.py" --bin "$BIN" --library "$LIB" --out "$OUT"
 cmp "$field/terms.json" "$OUT/terms.json"
 python3 -I -S -B "$field/basis.py" "$OUT/source"
 python3 -O -I -S -B "$field/replay.py" --bin "$BIN" --library "$LIB" --out "$OUT.opt"
 cmp "$OUT/terms.json" "$OUT.opt/terms.json"
+python3 -O -I -S -B "$field/basis.py" "$OUT.opt/source"
 python3 -I -S -B "$field/map.py" | cmp - "$field/DEPENDENCIES.md"
+python3 -O -I -S -B "$field/map.py" | cmp - "$field/DEPENDENCIES.md"
 ```
 
 The replay checks the original 10,823 compiled input files for the
@@ -156,6 +160,40 @@ soundness. The separate term reader observes import trust level 1,025. That numb
 kernel, imports, dependency loader, operating system and hardware are
 trusted. Matching hashes check byte identity, subject to collision
 resistance. This isolated study leaves the 4.33 project baseline unchanged.
+
+## Checking the evidence readers
+
+How can a check pass for the wrong reason? At revision
+`0bac3cd9defb22b41a77a8042d791a23f8fcbdc0` the standalone matrix
+calculation ignored an entry in column 18. Valid columns run from 0 to 17.
+It also accepted the number 1 for a Boolean sign and a pair of canceling terms.
+The dependency diagram survived a duplicate field. The last Python comparison
+in the replay treated the number 852.0 as the integer 852. These were errors
+in the readers. The complete workflow also checked source hashes and
+compared the regenerated proof file byte for byte. The altered node count
+fails that comparison. No altered proof was found in the published files.
+
+The [revised basis calculation](basis.py) enumerates all 18 families,
+checks the ordered signs and columns, and still compares all 324 entries
+of each matrix. At six rounds the only difference from seven is −48 at
+row 6, column 16. The [record reader](receipt.py) rejects duplicate fields,
+wrong types, changed bytes, missing ancestors and changes of declaration
+order. The 43 displayed arrows recover all 242 recorded prerequisite pairs
+among the 41 selected statements. The graph omits other declarations.
+The 92,208 nodes sum the separate encodings of the types and proofs.
+A shared expression can occur in more than one encoding.
+
+The [replay](replay.py) requires exactly 97 commands. It checks the version,
+builds 52 modules, reads 41 proofs, runs two rejection files and calls the
+fresh kernel checker. The [reversed inequality](OddFalse.expected.txt)
+and [four false report claims](Rejected.expected.txt) must give the complete
+recorded diagnostics. Both sets of bytes match the original Linux command
+digests in [run 49070749256](https://github.com/sepahead/pid-rs/actions/runs/49070749256).
+The [Python tests](self_test.py) check 14 matrix, 21 graph and 32 replay
+rejections, including wrong diagnostic text and a missing kernel call.
+They test the readers. Only the complete replay runs Lean. The
+[review record](../../research/sensor-decisions/EXTENSION.md) gives
+the earlier errors and what was checked again.
 
 ## Development record
 

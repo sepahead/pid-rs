@@ -1,12 +1,12 @@
 # Mathematical results guide for November 2026
 
-**Sepehr Mahmoudian · 13 December 2026**
+**Sepehr Mahmoudian · 14 December 2026**
 
-When is a worse forecast more useful? Pages 52–55 compare a lookup with a single threshold. Pages 2–5 compare neuron stimuli, robot failure labels, matched count tables and a target copied from measured force. Later sections cover counts, logarithms, nested sources and strict neighbour counts. The angular example gives two sharp thresholds and the fewest moments for the full range. LP2 and LP3 assign different class labels to the same 47 recorded cases. The [revised foundation guide](MATHEMATICAL_FOUNDATIONS_2026_11.md) and its [28-page PDF](output/pdf/mathematical-foundations-reader.pdf) define the types of rows used in these calculations.
+Which readings must a controller keep? Pages 42–66 explain why a matching rule can help or hurt. Pages 67–73 test two bounds on neural representations. Page 74 explains the role of the new proofs and statistics. Pages 2–5 compare neural responses and robot records. LP2 and LP3 assign different class labels to the same 47 recorded cases. Later sections cover counts, logarithms, nested sources and strict neighbour counts. The angular example gives two sharp thresholds and the fewest moments for the full range. The [revised foundation guide](MATHEMATICAL_FOUNDATIONS_2026_11.md) and its [28-page PDF](output/pdf/mathematical-foundations-reader.pdf) define the types of rows used in these calculations.
 
 ## Reading the results
 
-A **law** gives outcome probabilities. An **empirical law** uses relative counts. **Coverage** is the probability, over repeated original samples, that an interval contains the population value. Partial information decomposition (PID) assigns information from **sources** about a **target**. In the finite shared-exclusions method of Makkeh, Gutknecht and Wibral, each node lists one or more nonempty source sets, none containing another. The **matching event** matches all labels in at least one set. At each outcome with target value $t$ and matching event $A$, the pointwise value is $\ln[P(T=t\mid A)/P(T=t)]$. Redundancy is its probability-weighted average. Natural logarithms give **nats**. [Defining categorical paper](https://doi.org/10.1103/PhysRevE.103.032149) · [Method catalog](METHODS.md)
+A **law** gives outcome probabilities. An **empirical law** uses relative counts. **Coverage** is the probability, over repeated original samples, that an interval contains the population value. Partial information decomposition (PID) assigns information from **sources** about a **target**. In the finite shared-exclusions method of Makkeh, Gutknecht and Wibral, each node lists one or more nonempty source sets, none containing another. The **matching event** matches all labels in at least one set. For target $T$ with observed label $t$ and matching event $A$, the pointwise value is $\ln[P(T=t\mid A)/P(T=t)]$. Redundancy is its probability-weighted average. Natural logarithms give **nats**. [Defining categorical paper](https://doi.org/10.1103/PhysRevE.103.032149) · [Method catalog](METHODS.md)
 
 ## Why the nominal 95% range has coverage 64/81
 
@@ -875,3 +875,407 @@ The first system retains more information and loses more to incorrect probabilit
 ### Rust implementation and computational cost
 
 The stable two-source call on page 51 gives $R$. The lookup and threshold tests are offline Python calculations. Grouping 102 cases gives five or four reports. Sorting $k$ distinct reports costs $O(k\log k)$ comparisons and the sweep uses $k$ updates and $O(k)$ storage. The check also tries all $2^k$ binary rules. No fitting, timing or physical gain is claimed. On measurements fit and test the rule on separate recordings.
+
+---
+
+## How many readings must match?
+
+A controller checks the readings of four binary sensors. A check bit is one for an even number of ones and zero otherwise. The controller has the complete input. To test its table, ask it to estimate the check bit from stored cases. It accepts a case if at least a specified number of readings match the input. It predicts the more frequent label among the accepted cases. Does a stricter rule always help?
+
+Use each of the 16 inputs once, with its correct label. The four input bits are independent and fair. At any query the numbers of cases that differ in zero through four places are $1,4,6,4,1$. An even number of differences preserves the label. For at least two matches, take distances zero through two. Seven of the eleven accepted cases give the correct label.
+
+| Minimum matches | Accepted | Correct label in pool | Majority decision |
+|---:|---:|---:|:---|
+| 1 | 15 | 7/15 | Wrong |
+| 2 | 11 | 7/11 | Right |
+| 3 | 5 | 1/5 | Wrong |
+| 4 | 1 | 1 | Right |
+
+The match rule uses frequencies from the same table, including the query. This is a calculation on a known distribution. The check bit itself is a simple calculation. Counting ones solves the task perfectly. The table tests what a matching rule will do. Three matches can be worse than two. Every set of three inputs leaves an unknown fair bit. No such subset alone predicts the label.
+
+**Source.** [Makkeh, Gutknecht and Wibral](https://arxiv.org/abs/2002.03356v5) (MGW) give the event, local score and averaging in equations (4), (6)–(8) and (17). Their Figure 3 and Table IV already give two-bit and three-bit parity examples. Their Figure 4 uses two specified pairs. Here each minimum uses **all** groups of that size.
+
+**Contribution in pid-rs.** The next pages derive a rule for the sign of the mean score for every grouping under one explicit independence assumption. They also show when that sign fails to predict decision cost. These results concern categorical shared exclusions. No continuous density estimate or physical error rate enters the calculation.
+
+---
+
+## Which part of the match rule sets the direction?
+
+Let $n\ge2$ count ordered categorical inputs. Write $N=\{1,\ldots,n\}$ for their indices, $S$ for the random input vector and $T$ for the target. All alphabets are finite. Use $P$ for their joint probability law and its marginals. For each proper subset of $N$, its **whole input vector** must be independent of $T$. It suffices to check each deletion of one coordinate. Summation gives all smaller cases. The inputs can depend on each other.
+
+Fix a possible observation $x$ of positive probability $w$. A rule $\mathcal A$ is a nonempty family of nonempty subsets of $N$, none containing another. Call these subsets groups. Event $A$ occurs if a case agrees with $x$ on every coordinate of at least one group. Count each case once. Put $u=P(A)\ge w$. For each target label $t$ with prior probability $\pi_t=P(T=t)>0$, write $p_t=P(T=t\mid S=x)$ and $q_t=P(T=t\mid A)$.
+
+A cover is a selection of groups whose union is $N$. Let $K$ be the number of covers with an odd number of groups minus the number with an even number. Write $p,q,\pi$ for the vectors of probabilities defined above. Put $c=Kw/u$. Then
+
+$$
+q_t-\pi_t=c(p_t-\pi_t).
+$$
+
+**Proof.** Expand $P(A,T=t)-\pi_t P(A)$ by inclusion and exclusion. Each nonempty subfamily of $j$ groups gives sign $(-1)^{j+1}$. Its intersection requires agreement on the union of the groups. For a proper union the two terms cancel by independence. For a cover their difference is $w(p_t-\pi_t)$. Sum and divide by $u$.
+
+**Earlier mathematics.** This integer is the coefficient of the product of all input indicators in the Boolean rule. [Marichal, Theorem 1](https://arxiv.org/abs/1401.0803v2) gives the expansion. It is also called signed domination in reliability theory. Each indicator is one when a coordinate matches and zero otherwise. The project relates this known coefficient to the MGW conditional probabilities. At this node the mean log gain is a **cumulative** value. Subtract the atoms of the strictly lower nodes to obtain the atom.
+
+---
+
+## From the coefficient to the log score
+
+For any set $B$ of matching positions let $h(B)$ equal one if $B$ contains a group, zero otherwise. Then
+
+$$
+K=\sum_{B\subseteq N}(-1)^{n-|B|}h(B).
+$$
+
+Expand $h$ by inclusion and exclusion. For a proper union choose an index outside it. Adding or removing that index pairs terms of opposite sign. Each cover contributes only at $B=N$. This gives the same integer. With all $n$ singleton groups, just one subfamily covers all inputs, so $K=(-1)^{n+1}$. If at least $k$ of $n$ positions must match, with $1\le k\le n$, then
+
+$$
+K=\sum_{j=k}^n(-1)^{n-j}\binom nj=(-1)^{n-k}\binom{n-1}{k-1}.
+$$
+
+Substitute $\binom nj=\binom{n-1}{j-1}+\binom{n-1}j$ and cancel adjacent terms. Treat an out-of-range binomial coefficient as zero. The first term with lower index $k-1$ remains. See [Pascual-Ortigosa and Sáenz-de-Cabezón, Proposition 7.3](https://arxiv.org/abs/2611.35845v1). For four inputs the integers are $-1,3,-3,1$. For the three groups $12,23,34$ (digits give indices), only the two outer groups together and the triple cover all four. Thus $K=0$ despite coverage. That rule always reports the prior.
+
+Define the **conditional mean gain** at the full input by $g=\sum_{p_t>0} p_t\ln(q_t/\pi_t)$ nats. Sum $wg$ over occupied inputs for the MGW mean. If the sole group is $N$, then $q=p$. Otherwise a proper match has positive probability and is independent of $T$, so every retained $q_t$ is positive.
+
+For distributions $v,z$ define relative entropy $D(v\Vert z)=\sum_{v_t>0}v_t\ln(v_t/z_t)$ where $z_t>0$ on this support. The inequality $-\ln y\ge1-y$ for $y>0$ gives $D(v\Vert z)\ge1-\sum_{v_t>0}z_t\ge0$, with equality only at $v=z$. Thus the full group gives $g=D(p\Vert\pi)$ even when some $p_t$ vanish.
+
+---
+
+## The exact sign rule
+
+For any other family, multiply $cp=q+(c-1)\pi$ by the vector of log ratios $\ln(q_t/\pi_t)$ and sum over labels. This gives
+
+$$
+c g=D(q\Vert\pi)+(1-c)D(\pi\Vert q).
+$$
+
+If $K<0$, the gain is negative wherever $p\ne\pi$. If $K=0$, it is zero everywhere. If $K=1$, then $0<c\le1$ and the gain is positive wherever $p\ne\pi$. The same positive conclusion holds for $K=2$. For $K\ge3$ either sign of the average is possible.
+
+**Why two is special.** For $K=2$ only $c>1$ needs work. Put $d=c-1$, so $0<d\le1$. The pool contains the full cell. Thus $q_t\ge (w/u)p_t=cp_t/2=(q_t+d\pi_t)/2$. The ratio $z=q_t/\pi_t$ is at least $d$. Define
+
+$$
+F(z)=(z+d)\ln z-(1+d)(z-1).
+$$
+
+We have $F(1)=0$ and $F'(z)=\ln z+d/z-d$, so $F'(1)=0$. Twice differentiating gives $F''(z)=(z-d)/z^2$. It is positive above $d$. Thus $F(z)\ge0$ on the allowed interval, with equality only at one. Summing with weights $\pi_t$ cancels the linear term because both probability vectors sum to one. The result is $cg\ge0$, strict if $q\ne\pi$.
+
+For $K<0$ and $K=1,2$ the corresponding mean sign is strict unless the entire input vector is independent of the target. Indeed positive weights multiply conditional means of one sign. In particular with one-match pooling the sign alternates with the number of inputs. At two, three and four fair independent bits with the parity target, the realized label gets probabilities $1/3,4/7,7/15$.
+
+**A local exception.** Take two of these bits. Independently reverse their parity label with probability $1/3$. For a reversed label, the full input gives probability $1/3$. Each of the two other matching inputs gives $2/3$. The pool gives $(1+2+2)/9=5/9$. This exceeds the prior $1/2$. Such a case gives a positive log ratio even though the conditional mean is negative.
+
+**Why the premise matters.** With three fair independent input bits, take the parity of the first two as target. Every single bit is uninformative. The only input omitted by the one-match rule is the complement of the query. It has the same target. Only three of seven matches give the true label despite $K=1$. The first two inputs together violate the required independence.
+
+---
+
+## When is it safe to act on the pooled probability?
+
+Consider a common nonempty finite set of actions. Costs are finite real numbers depending only on action and target. Minimize expected cost separately at each observation. Fix an optimal action for the prior and one optimal for the forecast $q$. For any target distribution $v$, let $L(v)$ be the mean cost of the first action minus that of the second. Positive values favour acting on the forecast.
+
+We have $L(\pi)\le0$ and $L(q)\ge0$. Use the same two actions throughout. Linearity gives
+
+$$
+cL(p)=L(q)-(1-c)L(\pi).
+$$
+
+For $c<0$ the forecast action cannot reduce cost at this input. For $0<c\le1$ it cannot increase cost. This holds for every choice among optimal actions at a tie. For $c=0$ the same fixed tie rule gives identical actions. Two distinct actions tied at the prior can differ at a particular input. No strict conclusion holds for all costs.
+
+**A positive log gain with a cost increase.** Use four bits. Match the first bit or at least two of the other three. The three pairs among the last three require at least two pairs to cover those indices. Include the first bit as well. This gives $K=3-1=2$. Take the 16 parity cases. Add six pairs of cases at $0000$, each pair having one of each target. Add seven such pairs at each input outside the pool for $0000$. Four inputs lie outside it. The new total is $16+12+56=84$. Proper marginal target proportions stay at one half.
+
+A miss costs 23, a false alarm 27, a correct action zero. A reported probability $r$ favours action one when $27(1-r)\le23r$. Predict one at probabilities at least $27/50$. At $0000$ the true rate is $7/13$, below this threshold. The pool gives $13/24$, above it. Every other pool contains at least one of the enlarged outside cells, as proved next. Each pool originally had 12 cases. With at least 14 more, its forecast is at most $1/2+1/26<27/50$. Only $0000$ switches. The prior costs $42\cdot23=966$. The forecast costs $35\cdot23+6\cdot27=967$ despite the positive mean log gain.
+
+---
+
+## Why the two limits differ
+
+Fix **any** family with $K\ge2$. Use one case at each binary input. Give it target one for even parity, zero otherwise. Call the number of cases in the pool at the all-zero input $B$. Flipping the query bits permutes the cube, so every pool has size $B$. The identity gives probability $(B+K)/(2B)>1/2$ for the true label. The mean log gain is positive and the rule beats a constant under equal costs.
+
+Now increase the weight of the all-zero input to an odd integer $W$ by adding equal numbers of both targets. Also add $H$ such pairs at each input outside its pool. Every proper subset still gives prior one half. The pool at zero has size $U=W+B-1$. At zero the target counts differ by one. The identity multiplies this count difference by $K$ in the pool. The true and reported probabilities of one are $1/2+1/(2W)$ and $1/2+K/(2U)$.
+
+Every other query has an enlarged outside input among its matches. Choose a position where the query is one. Some group contains that position because $K\ne0$. Copy the query on that group and put ones elsewhere. The zero positions are a proper subset of the chosen group. They cannot contain another group. This case matches the query and lies outside the pool at zero.
+
+**Decision limit.** Choose $W$ large enough that $KW>U$. Place the action threshold strictly between the two rates at zero. Use it as the cost of a false alarm and its complement as the cost of a miss. For every other input the report differs from one half by at most $K/(4H)$, since its pool has at least $2H$ cases. Increase $H$ until every other report stays below the threshold. Only the zero input changes action. Acting costs more there. This proves that $K\ge2$ permits either ranking for a suitable distribution and loss.
+
+**Scope.** The proof varies the distribution while keeping the groups fixed. A particular table can still have $0<c\le1$ at every input. An action chosen after recalibrating the report uses a different rule.
+
+---
+
+## When can the mean gain change sign?
+
+Continue with $K\ge3$. At the zero input there is one more positive case than negative cases. Write $a=K/U$, where $U$ is its pool size. Increase $W$ so that $0<a<1$. Before division by the total case count, the contribution at zero is
+
+$$
+\ln(1+a)+\frac{W-1}{2}\ln(1-a^2)
+\le a-\frac{W-1}{2}a^2.
+$$
+
+One case gives the first term. Each balanced pair gives the logarithm of $(1+a)(1-a)$. Use $\ln z\le z-1$ for $z>0$. Denote the upper bound by $b$. It is negative if $(K-2)(W-1)>2B$, since $U=W-1+B$. An odd $W=2B+3$ suffices.
+
+Each other input has one extra case with its parity label. For pool size $m$ this extra case contributes $\ln(1+K/m)\le K/m$. Balanced pairs can only decrease this sum. As $m\ge 2H$, choose the integer $H$ larger than $(2^n-1)K/(-2b)$. The total is then negative. This completes the proof for every fixed family with $K\ge3$.
+
+**Check by hand.** Require two matches out of four. Then $B=11$, $K=3$. Take $W=51$ and $H=2500$. There are five outside inputs and $16+50+5\cdot5000=25066$ cases. The upper bound at zero is $3/61-25(3/61)^2=-42/3721$. The sum of the other contributions is at most $45/5000$. Their total is strictly negative. Equal input weights on the original cube gave a positive gain.
+
+Each table has a finite alphabet. Empty input and target combinations are allowed. The sign of this cumulative value does not determine the sign of its atom after subtraction of lower terms. [Exact count checks](audit/research/sensor-decisions/groups.py)
+
+---
+
+## Can the controller undo a poor forecast?
+
+Take a binary target. Write $p,q,\pi$ here for the probabilities of label one given the full input, given its pool and before either observation. For nonnegative miss and false-alarm costs of positive sum, divide both by that sum. Call the resulting false-alarm cost $t$. At probability $p$, action one costs $t(1-p)$, action zero costs $(1-t)p$. Their difference is $t-p$. Choose one on equality.
+
+**An increasing switch.** Let $f(q)$ be the chance of action one. Use only the number $q$ and fresh randomness independent of the case. Assume $f$ is nondecreasing. Let $E$ denote expectation over the input. When $K<0$, the pooled and full probabilities are on opposite sides of the prior. Hence
+
+$$
+(f(q)-f(\pi))(p-\pi)\le0,\qquad
+E[f(q)(p-\pi)]\le0.
+$$
+
+The second inequality uses $E[p]=\pi$. The mean cost is $(1-t)\pi+E[f(q)(t-p)]$. A rule with constant probability $E[f(q)]$ of action one costs no more. The mixture cost is a weighted mean of the two constant costs, hence at least their minimum. At $t=\pi$ the reverse rule, act for $q\le\pi$, achieves the full optimum. For $K>0$ the usual rule at $\pi$ achieves it instead.
+
+**A free lookup.** A constant nonzero $c$ allows exact recovery by $p=\pi+(q-\pi)/c$. In general, all finite target-based decisions survive precisely when all inputs with the same report have the same posterior. Sufficiency follows by minimizing at that posterior. For necessity choose a label on which two posteriors differ. A threshold strictly between the two probabilities requires opposite actions. Both inputs have positive mass. No single action or random mixture can achieve both optima. This is the finite decision principle behind [Blackwell comparison](https://arxiv.org/abs/1701.07602).
+
+**Limit.** With $c\ne0$ and the prior known exactly, an absolute report error $e$ gives inversion error $e/|c|$. Knowing the prior alone need not suffice.
+
+**If a single reading is informative.** For two inputs match either reading. Allow any law. For each row and column subtract $\pi$ times its probability from its joint probability with label one. Let $D$ at a pair be the sum of its row and column differences. Over the whole rectangle $\sum D=0$. At an occupied pair, counting the common cell once gives $w(p-\pi)=D-u(q-\pi)$.
+
+Let $r$ be the stored probability, with $|r-q|\le e$. Put $a=f(r)-f(\pi)$. The saving over the best constant is at most the saving over the constant mixture above, now using $E[f(r)]$. Subtract the costs. The mixture saving is $E[f(r)(p-\pi)]=E[a(p-\pi)]$ since $E[p]=\pi$. Thus
+
+$$
+\sum_{w>0}aw(p-\pi)\ \le\ \sum_{\text{all pairs}}\max(D,0)+e\sum_{w>0}u.
+$$
+
+Indeed $a(r-\pi)\ge0$ and $|a|\le1$. Hence $-au(q-\pi)\le au(r-q)\le ue$. Extend $a$ by zero at empty pairs. Then $\sum aD=\sum (a+f(\pi))D$, with multipliers in $[0,1]$. This proves the bound. Empty pairs matter. In the [thirty-case example](audit/research/sensor-decisions/EXTENSION.md) every occupied pair has $D\le0$, yet an increasing rule saves one error. Act at reports of $29/70$ or higher. At equal costs it gives three misses and eleven false alarms. Either constant makes fifteen errors. The sum of the positive differences on the whole rectangle is $4/30$.
+
+---
+
+## Two controllers with identical signed information
+
+Take two new populations A and B. These are separate from the 102-case comparison. Let $X$ be binary touch, $Y$ a four-level current reading and $T$ verified contact. Each population contains 24 equally probable cases. At the eight input pairs below, $m$ is the total count and $s$ the contact count. The first four entries use $X=0$, the next four use $X=1$. Within each row $Y$ runs from one to four.
+
+$$
+\begin{array}{c|rrrr|rrrr}
+ &1&2&3&4&1&2&3&4\\ \hline
+ m&2&2&2&4&2&2&6&4\\
+ s_{\mathrm A}&2&0&0&3&0&2&4&1\\
+ s_{\mathrm B}&2&2&0&1&0&0&4&3
+\end{array}
+$$
+
+There are twelve contacts. In each row and each column exactly half the cases have contact. The two-input rule accepts either match. If the pool has size $d$, the report is $q=1/2-(s-m/2)/d$ because $K=-1$. Add the row and column sizes and subtract $m$ once. This gives
+
+$$
+\begin{array}{c|rrrr|rrrr}
+d&12&12&16&14&16&16&16&18\\
+q_{\mathrm A}&5/12&7/12&9/16&3/7&9/16&7/16&7/16&5/9\\
+q_{\mathrm B}&5/12&5/12&9/16&4/7&9/16&9/16&7/16&4/9
+\end{array}
+$$
+
+For instance in A at $(1,2)$ the pool contains $14+4-2=16$ cases and $7+2-2=7$ contacts. At $(1,3)$ it contains $14+8-6=16$ cases and $7+4-4=7$ contacts. The full probabilities are $1$ and $2/3$.
+
+In both models the full probabilities $0,1/4,2/3,3/4,1$ occur on $6,4,6,4,4$ cases respectively. Thus every full-input optimum for a finite decision based on the target has the same mean cost. Neither input alone improves on the prior. All entropies of subsets of $X,Y,T$ agree across models. The proper margins coincide. For all three variables, add the same input entropy to the same average conditional target entropy.
+
+---
+
+## What is missing when we keep all four atoms?
+
+In columns two and four switch the target label on each case in A. This pairs cases with B at the same input. It preserves the probability of each relevant event, namely the row, column, cell and union. It also preserves each event probability **given the paired realized label**. Rows and columns remain balanced. Cell counts at the corresponding labels agree. The union follows by inclusion and exclusion. Each label occurs twelve times.
+
+For each event the two local MGW components are minus the natural logarithms of the event probability and its probability given the realized label. All eight numbers agree case by case. At each node subtracting lower components gives its atoms. Thus the whole vector of local components and signed values has the same distribution even together with the input, **if the target name is omitted**. Keeping the label changes this conclusion. A local score uses the probability of the label that occurs. A controller needs the probability of one specified label. At $(0,2)$ the forecast of contact is $7/12$ in A and $5/12$ in B. At decision time the eventual target is unknown.
+
+Write $R$ for signed redundancy and $J$ for full mutual information in nats. At each cell use its own $q,m,s$ from the preceding table. Multiply these factors across cells to obtain
+
+$$
+e^{24R}=\prod(2q)^s[2(1-q)]^{m-s}=\frac{367653125}{4076863488}.
+$$
+
+Replacing $q$ by $s/m$ gives $e^{24J}=2^{12}$. Use a factor of one at exponent zero. Both models give $R\simeq-0.100248$ nats. Each unique atom is $-R$ because the corresponding single input carries zero information. Synergy is $J+R$.
+
+The [Williams–Beer minimum](https://arxiv.org/abs/1004.2515v1) gives zero redundancy. Each individual input distribution stays unchanged at each target. For the [Bertschinger and colleagues optimization](https://arxiv.org/abs/1311.2852v2), making the inputs jointly independent of the target preserves both required margins and gives zero conditional information. The minimum cannot be smaller. Both unique values and redundancy are zero. Neither calculation contains the contact counts within each stored report.
+
+---
+
+## Six report values can preserve less than five
+
+Charge one unit per miss and four per false alarm. Correct actions cost zero. Predict contact from probability $4/5$ upwards. Compute the cost for each group of cases sharing one stored value. If it contains $a$ contacts and $b$ other cases, the best cost is $\min(a,4b)$. The full rule calls only at probability one. It gets four contacts right and misses eight in both populations.
+
+In A, the report $7/16$ combines two contacts in two cases with four contacts in six. The separate cost is $0+4=4$. Together it is $\min(6,8)=6$. All other ties join equal posteriors. In B each report gives one posterior. For one increasing threshold, silence attains the prior minimum. The inequality for $K<0$ precludes a better result. Each minimum shown can be attained with only misses.
+
+| Allowed observation and rule | A | B |
+|:---|---:|---:|
+| Full pair | 8 | 8 |
+| Separate action for each exact report | 10 | 8 |
+| One increasing threshold, including constant actions | 12 | 12 |
+| Best constant | 12 | 12 |
+
+For normalized false-alarm cost $t$, the extra total in A is $\min(6(1-t),2t)-\min(4(1-t),2t)$. This equals $\max(0,\min(6t-4,2-2t))$. Thus the loss is strict exactly for $2/3<t<1$. Divide by 24 for the mean. At equal costs both lookups make four errors. Directly using the report at one half gives eleven misses and nine false alarms in each model.
+
+**What to store.** A has six different reports and B has five. In A even storing both pool counts leaves the harmful tie. One flag identifying which of the two inputs produced $7/16$ repairs it. If the interface can change, send the full posterior. Five symbols suffice and are necessary for all costs in either model. If costs are fixed and the action can be chosen before storage, one bit suffices. Rounding the reports to hundredths preserves the displayed lookup optima. At tenths both costs rise to twelve. Use nearest with ties to even. [Case and precision checks](audit/research/sensor-decisions/matched.py)
+
+The project adds the paired cases and their proof. A full labelled table decides all these comparisons directly.
+
+---
+
+## How many neural readings must be kept together?
+
+An investigator records several neural responses to a task label. Computing a complete decomposition becomes expensive as the number of sources grows. Can the investigator join responses into blocks, calculate fewer numbers and bound the original result? Here a block stores **all** its readings in order. No value is rounded or dropped.
+
+[Ehrlich, Schneider, Priesemann, Wibral and Makkeh](https://arxiv.org/abs/2209.10438v2) (2023, Sections 3.1–3.2) use categorical shared exclusions. Let $S$ contain $n$ finite inputs and let $T$ be a finite target. Assume the mutual information $J=I(T;S)$ is positive. Each node $a$ is a family of groups as defined above. Its degree $m(a)$ is the smallest number of inputs in any of its groups. Write $\Pi_a$ for its mean signed atom in nats. Equations (4) and (5) define the dimensionless **representational complexity**
+
+$$
+C=\frac{\sum_a m(a)\Pi_a}{J},\qquad J=\sum_a\Pi_a.
+$$
+
+For equal blocks of size $d$ the paper gives $C_{\rm block}\le C\le d C_{\rm block}$ in equation (6) and Theorems A.2 and A.3. We find that **both comparisons can fail with signed atoms**. The project examples below test each direction separately. Grouping and inversion use the same event definition throughout. This comparison needs no independence assumption. It makes no claim about the trained networks in the paper.
+
+**Four equally likely observations.** The first two bits are inputs and the last is the label. Use $011,101,110,111$. The label is one in three cases. Its probability at the three occupied inputs $01,10,11$ is $1,1,1/2$. For the rule matching either input the probabilities are $2/3,2/3,3/4$. The last pool is the full table. Both individual inputs have the same relation to the label. Grouping the two inputs as one vector preserves $J$ and gives $C_{\rm block}=1$.
+
+The following calculation uses the paper's stated measure. It is a project assessment of the published formula, with no author or publisher confirmation claimed.
+
+---
+
+## The lower bound fails with four cases
+
+Use $I_1,I_2$ for the individual mutual informations and $R$ for the mean signed MGW redundancy. For each of the four observed rows, divide the probability of its label after the specified observation by the prior probability of that label. Take the product. Natural logarithms and division by four give the corresponding means.
+
+$$
+\begin{aligned}
+ e^{4J}&=(4/3)^2\,(2/3)\,2=64/27,\\
+ e^{4I_1}=e^{4I_2}&=(4/3)^2\,(8/9)^2=1024/729,\\
+ e^{4R}&=(8/9)^2=64/81.
+\end{aligned}
+$$
+
+For either input, the zero category contains one positive case. The one category contains two positive cases and one negative case. They give ratios $4/3$, $8/9$, $8/9$ and $4/3$ respectively. For the pooled rule the two cases at $11$ each give ratio one.
+
+The joint-only atom is the signed synergy $Y=J-I_1-I_2+R$. Thus
+
+$$
+ e^{4Y}=\frac{(64/27)(64/81)}{(1024/729)^2}=\frac{243}{256}<1.
+$$
+
+Only this atom has degree two. All others have degree one. Consequently
+$$
+ C=1+\frac{Y}{J}=1+\frac{\ln(243/256)}{\ln(64/27)}
+ \simeq0.939614<1=C_{\rm block}.
+$$
+
+With four inputs and two blocks of two the lower bound also fails. Use five equally likely cases, $00001$, $10100$, $10101$, $10111$ and $11001$, with the target last. The [same finite calculation](audit/research/sensor-decisions/complexity.py) gives $e^{5J}=3125/1024$ and $e^{5JC}=375/128$. Their ratio in the order second over first is $24/25$. Thus $C$ is about $0.963412$ before grouping and one afterwards.
+
+**Decision.** In the four-case table a constant and the best full rule both achieve three correct labels at equal costs. To preserve all the information, however, neither individual reading suffices since $1024/729<64/27$. The signed value below one is no count of readings to buy.
+
+---
+
+## The upper bound fails with fourteen cases
+
+Use four binary inputs. Group the first two as $A$ and the last two as $B$. Each entry gives the counts of labels zero and one, in that order. The unlisted column $B=10$ is empty. Each of the fourteen cases has probability $1/14$. Treat the response patterns as inputs and the task label as target.
+
+$$
+\begin{array}{c|ccc}
+ A\backslash B&00&01&11\\ \hline
+ 00&(1,0)&(0,0)&(0,0)\\
+ 01&(1,1)&(1,1)&(1,1)\\
+ 10&(1,1)&(1,1)&(1,1)\\
+ 11&(0,1)&(0,0)&(0,0)
+\end{array}
+$$
+
+The prior is one half. Only the two single-case inputs change the label probability. The first pair identifies both. Thus $J=2\ln(2)/14$. Every column is balanced. At each occupied input its row-or-column pool is also balanced. For a single-case input the row adds nothing to column $00$. In the middle rows the row, column and intersection are all balanced.
+
+For the grouped inputs the information of $A$ is $J$, that of $B$ is zero and their signed MGW redundancy is zero. Only the atom unique to $A$ remains, with degree one. Therefore $C_{\rm block}=1$. The upper comparison would require $C\le2$. The full signed calculation gives instead
+
+$$
+ \exp\{14J(C-2)\}=\left(\frac{434109375}{389801984}\right)^2>1,
+ \qquad C\simeq 2.155317.
+$$
+
+The next two pages derive the product without listing 166 atoms. These examples also allow all joint cells to have positive mass. Mix in a sufficiently small positive proportion of the uniform law. Each strict inequality persists by continuity. Indeed the event contains the occupied row. Both the unconditional event probability and its probability given the label are at least the row mass. Thus each component’s weighted logarithm at a vanishing row of mass $r$ lies between zero and $-r\ln r$, which tends to zero. At a positive row the logarithms are continuous. Inversion uses finite sums and $J$ stays positive.
+
+---
+
+## A shorter calculation for the weighted sum
+
+For each family $a$, let $R_a$ be the cumulative signed mean at its matching event. By the redundancy order, $R_a$ adds exactly the atoms whose family has some group contained in each member of $a$. The contained group can differ from member to member. In particular a node lies below the one-group node for $G$ precisely if it has a group inside $G$.
+
+Fix a size $k$ from one to $n-1$. Write $\mathcal G_k$ for all groups of exactly $k$ inputs. An atom has degree at most $k$ exactly when it lies below **at least one** of those one-group nodes. Expand the union of their sets of lower nodes by inclusion and exclusion. The intersection for a subfamily $a$ contributes $R_a$. The sum $D_k$ of all atoms of degree at most $k$ therefore satisfies
+
+$$
+D_k=\sum_{\varnothing\ne a\subseteq\mathcal G_k}(-1)^{|a|+1}R_a,
+\qquad JC=nJ-\sum_{k=1}^{n-1}D_k .
+$$
+
+Indeed an atom of degree $m$ is subtracted at $k=m,\ldots,n-1$, exactly $n-m$ times. The result holds with signed weights. Using just the one family of **all** groups of size $k$ would take an intersection where a union is needed.
+
+In the fourteen-case table there are $4,6,4$ groups at sizes $1,2,3$ respectively. Their nonempty subfamilies number $15,63,15$. For each subfamily and each distinct query input, include a case once if it matches all positions in some selected group. Count the two labels. A balanced pool gives a factor one. Otherwise the pool contains exactly one single-case input and some number $b$ of the balanced input pairs. Its label counts are $b$ and $b+1$.
+
+**Check on one query.** At $0000$ and $k=1$ the first coordinate alone matches the query and three balanced pairs. So does the second alone. Selecting both gives six balanced pairs. Including either of the last two coordinates also includes the other single case and balances the pool.
+
+---
+
+## Reconstruct the upper comparison
+
+At a single-case query the probability ratio for the observed label is $U_b=2(b+1)/(2b+1)$. At a balanced input the two cases together give $V_b=4b(b+1)/(2b+1)^2$. The second formula multiplies the ratios for both labels. Each exponent below is the number of even-sized subfamilies minus the number of odd-sized ones, summed over distinct query inputs at this size and factor. This sign comes from subtracting $D_k$. Skip balanced pools.
+
+| Size of a group | Single-case factors | Balanced-input factors |
+|---:|:---|:---|
+| 1 | $U_3^{-4}U_6^2$ | $V_3^{-12}V_4^4V_5^4$ |
+| 2 | $U_0^{-2}$ | $V_1^{-4}V_2^{-4}V_3^{12}V_4^{-4}$ |
+| 3 | $U_0^{-2}$ | $1$ |
+
+For example, the preceding query gives $U_3^{-2}U_6$. The query $1100$ doubles its exponents. At size three the two single-case queries contribute $U_0^{-2}$ in total. Each has four possible triples. Two triples match only the query. If one of the other triples also matches, the choice of adding or removing a query-only triple cancels that contribution. The nonempty subsets of the two query-only triples have signs $-1,-1,+1$.
+
+For an exact enumeration, [the short check](audit/research/sensor-decisions/complexity.py) uses the following three operations. Choose each nonempty subfamily once. At each query count both labels as above. If counts differ, add $(-1)^{|a|}$ to the entry for that query type and the smaller count $b$. It also computes all atoms separately.
+
+Since $e^{14J}=4$, start with $4^2$ for the term $4J-2J$. The factor $U_0^{-4}$ cancels it. All that remains is
+
+$$
+ U_6^2\left(\frac{V_5}{U_3 V_1 V_2}\right)^4
+ =\left(\frac{14}{13}\right)^2
+ \left(\frac{120}{121}\cdot\frac78\cdot\frac98\cdot\frac{25}{24}\right)^4.
+$$
+
+This yields the stated fraction. The first two inputs retain all target information. With equal penalties even the first bit alone ties the full decision at eight correct labels in fourteen.
+
+---
+
+## A replacement using the two components
+
+The degree comparison in Lemma A.2 of the 2023 paper is valid. In the proofs of Theorems A.2 and A.3 the next step weights such inequalities by atoms. A negative multiplier reverses the inequality. A decomposition with nonnegative atoms and the required aggregation property does permit that step.
+
+**Project result.** Partition the original inputs into disjoint nonempty blocks. For each grouped node $b$ let $\ell_b$ be its smallest group size in blocks. Let $h_b$ be the smallest total number of original inputs in any of its groups. Write $P_b,M_b$ for the grouped mean informative and misinformative MGW atoms, both nonnegative. Then
+
+$$
+\frac{\sum_b(\ell_bP_b-h_bM_b)}{J}\ \le\ C\ \le\
+\frac{\sum_b(h_bP_b-\ell_bM_b)}{J}.
+$$
+
+**Proof.** Map each original group to the set of blocks it touches. In a family, discard repetitions and strict supersets. Call this the image of the family. To expand a grouped family, replace each of its groups by all the original indices in those blocks. An original family lies below the expansion precisely when its image lies below the grouped family. Indeed each expanded member contains some original group exactly when the corresponding block set contains its image. Removing supersets does not change this test.
+
+Each grouped match is exactly the match on its expansion. Both unconditional and target-conditioned probabilities agree. Thus both cumulative components agree. Sum original atoms with the same image, separately for each component. Summing these over lower grouped nodes reproduces the grouped cumulatives by the order equivalence. Subtraction from lower to higher nodes gives a unique inverse. Hence the grouped sums equal $P_b$ and $M_b$ after averaging.
+
+Each original degree in this sum is at least $\ell_b$. A member realizing $h_b$ comes from an original group inside those blocks, so the degree is at most $h_b$. Apply these inequalities to each nonnegative component separately, reversing the bounds on the subtracted component. Divide by the unchanged positive information $J$. This proves the claim.
+
+---
+
+## What can the grouped result decide?
+
+The two components come from MGW equations (15a,b) and Theorem IV.3. When each block has $d$ inputs, $h_b=d \ell_b$. If the target determines all inputs, the conditional match probability at every realized label is one. All misinformative terms vanish. The original comparison then follows. The reverse assumption, that the inputs determine the target, need not make those terms vanish.
+
+**A decisive case.** Take a fair binary target and three inputs. The first copies the target, the other two always give zero. Group the constants together. The only positive component belongs to the first block alone. It equals $J=\ln 2$ and has $\ell_b=h_b=1$. Both limits give one. In contrast, the four-case interval extends approximately from $-2.819$ to $5.819$. In the fourteen-case example it runs from about $-22.687$ to $25.687$. Both are too wide to settle the disputed comparisons. Use the original readings when a bound cannot answer the question.
+
+### Rust implementation and computational cost
+
+The [stable Rust route](crates/pid-core/src/sxpid.rs) is `pid_core::stable::categorical::discrete_sxpid_n_averaged`. It accepts two through four aligned categorical sources and a target. No optional feature is needed. The examples use one integer label per variable and case. A grouped tuple receives one distinct code per value. The fourteen rows have eight input patterns and fourteen complete states. The [engineering analysis](RUST_IMPLEMENTATION_AND_COST.md) gives validation, sorting, quadratic work in occupied support, lattice costs and memory limits. Budget rejection or cancellation gives no complete result.
+
+The new proofs, decision rules and bounds are separate offline calculations. Given grouped components, the bounds scan each listed group and sum its block sizes. The reference checks try all four nodes for two sources, 18 for three and 166 for four. They use rational products of increasing bit length. At four sources a direct scan can compare each of 166 rules on each ordered pair of occupied states. Each rule has at most six groups of at most four indices. The reference stores counts, products per node and component, and the order relation among nodes. No fitting, timing or resampling is reported. [Selection, sources and limitations](audit/research/sensor-decisions/EXTENSION.md) · [Software citation](CITATION.cff)
+
+---
+
+## What did the additional mathematics change?
+
+**A fixed rule.** On a labelled table, direct counting decides what the controller should do. The extra question is what one can know **without** such a table for every possible system. The two 102-case populations agree on subset entropies, optimal input decisions and two other decompositions. Yet using the MGW probability saves log loss in only one. The definition specifies which observations to pool. The paired construction in pid-rs proves why the listed summaries cannot replace that calculation.
+
+**All systems under a stated condition.** Earlier work gives the Boolean coefficient and particular parity examples. The new probability identity converts that integer into a sign test. The sharp distinctions at one and two separate what is safe for actions from what is safe for logarithms. A test of a few truth tables could not establish either universal limit. The two 24-case populations also show where even complete signed summaries stop helping. The controller needs the target frequencies at each retained value.
+
+**A large recording array.** The 2023 definition and the separate MGW components already existed. Their combination raises a mathematical question. Does joining channels preserve the claimed bounds? The new counterexamples answer no for signed weights. The new component proof gives limits from the smaller grouped calculation alone. It can save the full calculation when the limits settle a decision. A wide interval leaves the question open.
+
+**A finite recording.** These proofs concern exact laws. An observed table does not establish exact independence. The project's [finite-sample argument](DEPENDENCY_COLORED_SXPID_CONCENTRATION.md) and [continuity estimate](SUPPORT_CHANGE_TOLERANT_AVERAGED_SXPID_CONTINUITY.md) serve a different purpose. A justified dependence model and an error allowance can turn observed counts into a statement about a population atom. The [worked comparison](audit/research/sensor-decisions/README.md) shows why repeating each of 10,000 trials three times can remove a sign guarantee obtained with 30,000 independent trials. That bound supplies no general guarantee for a fitted decision or a normalized ratio.
+
+**What to test next.** Fix the measurement scale, recording unit, action costs and precision before collecting new data. Compare a constant, each single input, the full input, the literal report and a fitted decoder on the same held-out episodes. Report both error types. No software check can replace these observations.

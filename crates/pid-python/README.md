@@ -230,8 +230,10 @@ adequate. Adjacent representable endpoints can collapse nominal labels, and reac
 not be contiguous. The implementation reports that structure without compacting labels.
 
 Categorical SxPID final empirical-PMF component averages and selected two-source PID synergy
-formulas use one correctly rounded reduction of already represented finite binary64 operands;
-pointwise SxPID Möbius inversion remains compensated. This can change persisted averaged-atom or
+formulas use one correctly rounded reduction of already represented finite binary64 operands.
+For categorical SxPID the weighted products have already rounded. Each component sum
+rounds separately. Then `net_nats` gives the binary64 difference of the rounded components.
+Pointwise SxPID Möbius inversion remains compensated. This can change persisted averaged-atom or
 synergy last bits and removes operand-order effects only for those named final multisets. It does
 not make the estimator, probabilities, products, or logarithms exact. Python binding parity does
 not widen that arithmetic or scientific claim.

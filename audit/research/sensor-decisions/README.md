@@ -1,6 +1,6 @@
 # Can another reading make a decision safer?
 
-Sepehr Mahmoudian · 13 December 2026
+Sepehr Mahmoudian · 14 December 2026
 
 ## Which number should the controller keep?
 
@@ -65,6 +65,22 @@ Changing resolution can split equal reports. Repeat the test at the
 precision of the actual device. The [review](REVIEW.md#decision-rules-on-13-december)
 gives the limitations. No experiment on a physical gripper is claimed.
 
+## Which decision survives storage?
+
+The preceding example imposes a particular report. A limit of one field alone would not force that choice. With three units per miss and two per false alarm, current alone gives costs $18+27+33=78$ in each model. Touch alone gives $54+48=102$. Sending the true full-pair probability uses five different values in each model. It attains 56. At a fixed cost one can also send the chosen action.
+
+**What the project proved.** Keep the matching rule fixed and specify the distribution class. If each vector obtained by deleting one input is independent of the target, a [known count of covers](https://arxiv.org/abs/1401.0803v2) determines how the matching probability moves relative to the prior. The new [identity, sign limits and adverse cases](../../../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#how-many-readings-must-match) cover all finite alphabets and every categorical shared-exclusions grouping. Those assumptions do not hold for the two 102-case populations.
+
+**Why even signed values can miss a loss.** In two further populations of 24 cases, all four mean signed atoms agree. The probability assigned to the label that occurs also agrees after pairing the observations. At decision time the label is unknown. A controller needs probabilities for a fixed label. In one population two inputs have six contacts among eight cases together, but individually they give two of two and four of six. Both produce the same report, seven of sixteen. A miss costs one, a false alarm four. Silence on the combined cases costs six. Using the full inputs separately costs zero plus four. The other population has no such loss. [Exact inputs and proof](../../../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#two-controllers-with-identical-signed-information)
+
+## Can grouped readings justify a claim about individual neurons?
+
+Grouping stores complete tuples of responses as one variable. It reduces the number of sources and can make a calculation feasible. [Ehrlich and colleagues (2023)](https://arxiv.org/abs/2209.10438v2) define representational complexity as a degree-weighted sum of atoms divided by positive mutual information. The degree is the smallest number of sources in a group at that node.
+
+**Why this required a new argument.** A smaller degree need not give a smaller contribution when the atom is negative. The [worked project examples](../../../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#how-many-neural-readings-must-be-kept-together) disprove both proposed comparisons for signed categorical atoms. The replacement bounds use two existing nonnegative components. They allow unequal blocks. A copy example gives exactly one, while a noisy example gives an interval too wide to guide measurement. Count readings directly if the question is what to record. The [evidence review](EXTENSION.md) gives the checked version and limitations. No experiment on a trained network was repeated.
+
+The printed [results guide](../../../output/pdf/mathematical-results-guide-current.pdf) gives the probability and decision proofs on pages 56–66, the neural application on pages 67–73 and the role of the statistical results on page 74.
+
 ## Which third sensor can resolve an error?
 
 A device has two sensors that copy the binary state of a contact.
@@ -95,17 +111,22 @@ answer three separate questions.
 
 ## Repeat the comparisons
 
-Use Python 3.11 or later at the repository root. The first two checks need
-only the standard library. The third uses NumPy and the installed Rust
-extension. Build the stable extension with the locked dependencies before
-that comparison. Run each check again with `-O` after `python3`.
+Use Python 3.11 or later at the repository root. The first loop needs only the standard library. The second uses NumPy and the installed stable Rust extension. Build it from the same commit using the locked dependencies. Compare both ordinary and optimized output.
 
 ```sh
 study=audit/research/sensor-decisions
-python3 -I -S -B "$study/check.py"
-python3 -I -S -B "$study/recordings.py"
-python3 -I -B "$study/compiled.py"
+for mode in '' -O; do
+  for test in check recordings decoding pooling matched groups complexity challenge exchange; do
+    python3 $mode -I -S -B "$study/$test.py" || exit 1
+  done
+  python3 $mode -I -B "$study/compiled.py" || exit 1
+  for test in pooling matched groups complexity exchange; do
+    python3 $mode -I -B "$study/$test.py" --compiled || exit 1
+  done
+done
 ```
+
+[pooling.py](pooling.py) checks the deletion premise, cutoffs and finite action costs. [groups.py](groups.py) evaluates every grouping of two through four inputs on the stated fixtures. [matched.py](matched.py) checks the pair of 24-case distributions. [complexity.py](complexity.py) checks the component bounds and reconstructs the degree-weighted sum by two routes. These checks are finite. The proofs carry the universal claims. [challenge.py](challenge.py) tests that twelve specific errors in the checks are detected. These include omitting empty cells from a bound and counting the wrong numbers of misses and false alarms at the same total cost.
 
 [check.py](check.py) uses fractions for the products and tests the displayed
 bounds before taking any floating-point logarithm. It enumerates report
@@ -199,3 +220,53 @@ The [calculation](check.py) uses rational arithmetic for the event
 probabilities and rounded logarithms for the displayed intervals.
 It is an offline illustration of the two published project bounds.
 No new estimator, public Rust interface or calibration experiment is involved.
+
+## Which rounding should the report use?
+
+If every row has the same target, its signed categorical information must
+be zero in exact arithmetic. A negative last digit in a program is then
+evidence of numerical error. [The calculation](EXTENSION.md#what-does-exact-mean-for-a-signed-average)
+explains why this test detects an ambiguity in the original twelve-row
+example. The two mean components round separately. Subtract the rounded
+values in binary64.
+
+The standard-library run of [exchange.py](exchange.py) checks the
+[retained products](exchange-records.txt) against the four blocks of
+operands printed in the [numerical report](../../../NUMERICAL_ASSURANCE.md).
+The run with `--compiled` also compares each of 257 results with the
+installed stable extension. These are bit comparisons on a specified
+build. Different upstream logarithms can change the products. Investigate
+a difference before using an output from another build.
+
+To reproduce the records with the same compiler, run the following from the
+repository root. Give Cargo a fresh target directory outside the checkout.
+The example uses a directory from `mktemp`. Keep the outputs for comparison.
+
+```sh
+(
+  set -eu
+  folder=audit/research/sensor-decisions
+  CARGO_TARGET_DIR="$(mktemp -d)"
+  export CARGO_TARGET_DIR
+  printf '%s\n' "$CARGO_TARGET_DIR"
+  cargo build --locked -p pid-core --lib
+  cargo build --locked --release -p pid-core --lib
+  for profile in debug release; do
+    target="$CARGO_TARGET_DIR/$profile"
+    set --
+    if [ "$profile" = release ]; then set -- -O -C lto=thin; fi
+    rustc -D warnings --edition=2021 "$@" \
+      --extern "pid_core=$target/libpid_core.rlib" \
+      -L "dependency=$target/deps" "$folder/exchange.rs" -o "$target/emit"
+    "$target/emit" > "$target/records.txt"
+    cmp "$target/records.txt" "$folder/exchange-records.txt"
+  done
+)
+```
+
+Each line gives the case number, informative mean, misinformative mean and
+signed mean of the synergy in nats. Then each occupied state gives its
+integer index and its two weighted products. The numbers for products and
+means give the 64 bits as sixteen hexadecimal digits. The service routines
+are unchanged. [exchange.rs](exchange.rs) is a stand-alone measurement of
+the existing public Rust interface.

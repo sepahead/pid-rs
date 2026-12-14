@@ -1,14 +1,35 @@
 """Print the transitive reduction of the 41 selected dependency sets."""
-import json
 from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from receipt import reference, require
+
+
+def reduce_edges(records):
+    # The reader has already checked that each list contains all ancestors.
+    graph = {}
+    for name, row in records.items():
+        direct = set(row["dependencies"])
+        for parent in row["dependencies"]:
+            direct.difference_update(records[parent]["dependencies"])
+        graph[name] = direct
+    require(sum(map(len, graph.values())) == 43, "edge count")
+    for name, parents in graph.items():
+        seen = set()
+        todo = list(parents)
+        while todo:
+            parent = todo.pop()
+            if parent not in seen:
+                seen.add(parent)
+                todo.extend(graph[parent])
+        require(sorted(seen) == records[name]["dependencies"], "expanded graph")
+    return graph
 
 
 def main():
-    root = Path(__file__).resolve().parent
-    records = json.loads((root / "terms.json").read_text())
-    names = json.loads((root / "statements.json").read_text())
-    if records.keys() != names.keys() or len(records) != 41:
-        raise ValueError("roster")
+    names, records = reference()
+    graph = reduce_edges(records)
     print("# How the 41 checked statements depend on one another\n")
     print("An arrow points from a prerequisite to a result that uses it. "
           "The graph omits paths through earlier projects and hides an arrow "
@@ -19,13 +40,7 @@ def main():
         key = name.split(".")[-1]
         print(f'  n_{key}["{key}"]')
     for name in names:
-        direct = set(records[name]["dependencies"])
-        for parent in records[name]["dependencies"]:
-            ancestors = records[parent]["dependencies"]
-            if not set(ancestors).issubset(records[name]["dependencies"]) or name in ancestors:
-                raise ValueError("not a strict dependency order")
-            direct.difference_update(ancestors)
-        for parent in sorted(direct):
+        for parent in sorted(graph[name]):
             print(f'  n_{parent.split(".")[-1]} --> n_{name.split(".")[-1]}')
     print("```\n")
     print("**Reading key.** The node names omit the namespace. "
