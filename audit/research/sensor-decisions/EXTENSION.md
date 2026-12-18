@@ -340,10 +340,14 @@ distinguished the current selection and earlier evidence. The revised note
 has 13,843 bytes. We compared the two paragraphs, kept the source texts
 and output requirements intact and changed only this size and digest in
 the [active input list](../../formal/latex/embodied-sensor-utility/publication-inputs-v2.json).
-The [new check](../../../scripts/check-native-report-inputs.py) verifies
+The [input check](../../../scripts/check-native-report-inputs.py) at `14df0c4` verified
 61 entries in three lists and all six installed PDFs. Its four rejection
 cases cover the earlier record, a one-bit change, a floating-point length
 and a duplicate key. This check is separate from fresh registered builds.
+
+On 18 December the [successor check](../../evidence/verification-readers-2026-12-18.md)
+added a separate PDF reader record to the bias inputs. The lists now contain
+62 entries. The original sensor decision tables and comparisons are unchanged.
 
 The [November guide](../../../output/pdf/mathematical-results-guide-current.pdf)
 retains its series title. The 14 December revision adds pages 56–74 and

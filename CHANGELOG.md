@@ -7,6 +7,17 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- [Require complete records for six real-valued means](audit/formal/sxpid3-decoded-real-means/README.md#which-evidence-establishes-a-replay).
+  The previous comparison could accept two empty summaries. Both archived platforms
+  and two fresh local Lean runs contain all six proofs. Check the original inputs,
+  statements, expressions, command outputs and rejected controls. Retain the old observer.
+  Save partial Linux count-report outputs if a later check fails.
+- [Correct native publication checks](audit/evidence/verification-readers-2026-12-18.md).
+  Require the real commands, both builds and all registered control outcomes.
+  Correct the bias fonts and navigation, derivative and sensor observations,
+  source-coupling color profile check and office TeX input records. Align the
+  current report listings with installed files. Preserve the earlier failures.
+
 - [Print the joint estimate and the sum of the atoms separately](audit/research/sensor-decisions/EXTENSION.md#what-do-the-examples-print) in both Rust examples. The earlier label implied exact equality. On the continuous fixture the sum is one binary64 step higher. Report the difference. Keep the same signed estimates and draws. Correct three generator descriptions and test the numerical singular-value gap in the principal component comparison.
 
 - Correct the [categorical arithmetic description](NUMERICAL_ASSURANCE.md) and its [PDF](output/pdf/numerical-assurance.pdf). Each mean component rounds separately before subtraction. [A constant target](audit/research/sensor-decisions/EXTENSION.md#what-does-exact-mean-for-a-signed-average) distinguishes two calculations that agree on the historical case. Check 257 records, the exact empirical result and the printed inputs. The estimator and all published output bits stay unchanged.

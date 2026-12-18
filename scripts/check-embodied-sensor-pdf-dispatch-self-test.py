@@ -2,7 +2,7 @@
 """Exercise the aggregate's bias/derivative/sensor prefix with inert call-recording substitutes.
 
 No publication builder, PDF parser, renderer, or prover runs.
-All registration guards, the inventory return, and all twelve early calls run as one
+All registration guards, the inventory return, and two checks and all twelve early calls run as one
 source slice. Controls check preflight before any call, argument and original endpoint
 forwarding, mode separation, and failure propagation.
 """
@@ -196,8 +196,10 @@ raise SystemExit(codes[len(previous)] if len(previous) < len(codes) else 97)
                 need(diagnostic.encode() in result.stderr, label + ': noncausal rejection')
             passed.append(label)
 
-        all_expected = bias_expected + derivative_expected + expected
-        run('exact twelve-call order and bindings', prefix, '--exact', [0] * 12, all_expected, 0)
+        checks = [['-I', '-S', '-B', 'scripts/check-native-report-inputs.py'],
+                  ['-I', '-S', '-B', 'scripts/check-native-report-results.py', 'before']]
+        all_expected = checks + bias_expected + derivative_expected + expected
+        run('two checks and twelve exact calls in order', prefix, '--exact', [0] * 14, all_expected, 0)
         run('inventory returns before all calls', prefix, '--inventory-only', [], [], 0,
             omit=environment_values,
             stdout=b'OK: standalone-paper, renderer-fragment, and PDF inventories are exact and direct-regular\n')
@@ -208,7 +210,7 @@ raise SystemExit(codes[len(previous)] if len(previous) < len(codes) else 97)
                 omit=(field,), diagnostic=diagnostic)
             run('empty ' + field + ' starts zero calls', prefix, '--exact', [], [], 1,
                 empty=(field,), diagnostic=diagnostic)
-        for failing in range(12):
+        for failing in range(14):
             run('stop after failed exact call ' + str(failing), prefix, '--exact',
                 [0] * failing + [7], all_expected[:failing + 1], 7)
 
@@ -217,8 +219,8 @@ raise SystemExit(codes[len(previous)] if len(previous) < len(codes) else 97)
         # while the actual prefix above requires zero calls for that field.
         late = prefix.replace(preflight, '', 1).replace(exact, preflight + '\n' + exact, 1)
         field = 'PID_RS_EMBODIED_SENSOR_OVERVIEW_WORK_DIR'
-        run('late sensor preflight consumes eight existing calls', late, '--exact', [0] * 8,
-            bias_expected + derivative_expected, 1, omit=(field,), diagnostic=diagnostics[field])
+        run('two checks before late sensor preflight consumes eight existing calls', late, '--exact', [0] * 10,
+            checks + bias_expected + derivative_expected, 1, omit=(field,), diagnostic=diagnostics[field])
 
         cross_calls = [['-I', '-S', '-B', 'scripts/build-embodied-sensor-pdfs.py',
                         '--kind', kind, '--cross-toolchain'] for kind in ('full', 'overview')]

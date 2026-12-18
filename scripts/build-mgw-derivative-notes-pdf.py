@@ -368,12 +368,12 @@ def observe_pdf(module: ModuleType, raw: bytes, layout: bytes, bbox: bytes, font
         opener = catalog.get("/OpenAction")
         opener = opener.get_object() if opener is not None else None
         first = reader.pages[0].indirect_reference
-        require(isinstance(opener, dict) and set(opener) == {"/S", "/D"}
-                and str(opener["/S"]) == "/GoTo" and len(opener["/D"]) == 2
-                and str(opener["/D"][1]) == "/Fit"
-                and opener["/D"][0].idnum == first.idnum
-                and opener["/D"][0].generation == first.generation,
-                "opener must target its own first page")
+        first_page_fit = (isinstance(opener, dict) and set(opener) == {"/S", "/D"}
+                          and str(opener["/S"]) == "/GoTo" and len(opener["/D"]) == 2
+                          and str(opener["/D"][1]) == "/Fit"
+                          and opener["/D"][0].idnum == first.idnum
+                          and opener["/D"][0].generation == first.generation)
+        require(first_page_fit, "opener must target its own first page")
         uris, gotos, seen = [], [], set()
         forbidden = {"/JS", "/JavaScript", "/AA", "/Launch", "/EmbeddedFiles", "/EF",
                      "/RichMedia", "/SubmitForm", "/ImportData", "/GoToR", "/XFA"}
@@ -455,7 +455,7 @@ def observe_pdf(module: ModuleType, raw: bytes, layout: bytes, bbox: bytes, font
             "root_keys": sorted(map(str, catalog)),
             "pypdf_text_sha256": [sha(text.encode()) for text in texts],
             "poppler_layout_sha256": sha(layout), "poppler_bbox_sha256": sha(bbox),
-            "font_rows": rows, "first_page_fit": True}
+            "font_rows": rows, "first_page_fit": first_page_fit}
 
 
 def work_bytes(root: Path, reserve: int = 0) -> int:

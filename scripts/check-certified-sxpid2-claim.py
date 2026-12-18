@@ -56,7 +56,7 @@ EXPECTED_JUST_RELEASE_AUDIT_LINE_SHA256 = (
 )
 EXPECTED_EXECUTION_CONTAINER_SHA256 = {
     ".github/workflows/ci.yml": (
-        "ca29faa53519c9d22766f4e8757cbb2efecca718db75a1f7172fc39328331746"
+        "9a1b7863dba8553c431e426cec7e2220134982e5f0ecf17834ce972822eb2ebc"
     ),
     "justfile": ("5eef6bbb7d4f0d4ecb42af5f302da20b6943b6db2ced093c07db290708d02032"),
     "scripts/check-cargo-deny-toolchain-self-test.sh": (
@@ -171,7 +171,7 @@ EXPECTED_REVIEWED_DOCUMENTATION_SHA256 = {
         "e4a4db2ed9d7066258fd30ad1bb7bbe1b2d36280ba0c626c257aa2f82ec26c25"
     ),
     "scripts/README.md": (
-        '7e1ab2bb137a066745b337a82da3b5177c164731016f2890a30b609bb184adc8'
+        'c4a7ec648793a53b623b742428207a67a4f18fa7cbb9ba6f8b4be4b2fccbb54e'
     ),
 }
 EXPECTED_CATALOG_METHOD_PROJECTION_SHA256 = (
@@ -210,7 +210,7 @@ EXPECTED_LEAN_EVIDENCE_RAW_SHA256 = {
 }
 EXPECTED_SUPPORT_GATE_SHA256 = {
     "scripts/check-formal-pdf-set.sh": (
-        "7f8dccbcd78c49973712268660fc6336c4ea236ad2f33976149dd275057d2f3b"
+        "d1d5abebb81578bd8aba90415951c38b6d272664f776e8e46414c3a150297421"
     ),
 }
 HISTORICAL_BOUNDARY_CHECKER = (

@@ -304,15 +304,27 @@ def pdf_controls(c: Controls) -> None:
     baseline = m["validate_pdf"](raw)
     c.record("real selected PDF semantics", "positive", baseline)
 
-    def mutate(name: str, change, expected: str):
+    def round_trip(change):
         writer = PdfWriter(clone_from=io.BytesIO(raw))
         writer.pdf_header = "%PDF-1.7"
         change(writer)
         target = io.BytesIO()
         writer.write(target)
-        payload = target.getvalue()
-        c.file("pdf-" + name + ".pdf", payload)
-        c.reject("real PDF " + name, lambda: m["validate_pdf"](payload), expected)
+        return target.getvalue()
+
+    # Check the writer without changing any input before using it for negative cases.
+    clean = m["validate_pdf"](round_trip(lambda w: None))
+    require(all(baseline[key] == clean[key] for key in
+                ("pages", "fonts", "actions", "text_sha256", "icc_sha256")),
+            "clean writer round trip differs")
+    c.record("clean writer round trip", "positive", clean)
+
+    def mutate(name: str, change, expected: str):
+        payload = round_trip(change)
+        path = c.file("pdf-" + name + ".pdf.gz", gzip.compress(payload, mtime=0))
+        recovered = gzip.decompress(path.read_bytes())
+        require(recovered == payload, name + ": retained PDF differs")
+        c.reject("real PDF " + name, lambda: m["validate_pdf"](recovered), expected)
 
     for field, expected in (("Author", "author"), ("Title", "title"), ("Subject", "subject"),
                             ("Creator", "creator")):
@@ -358,6 +370,38 @@ def pdf_controls(c: Controls) -> None:
                     obj[NameObject("/A")] = action
                     return
         raise RuntimeError("no action available for mutation")
+
+    def intent(writer):
+        return writer._root_object["/OutputIntents"][0].get_object()
+
+    def alter_profile(writer):
+        stream = intent(writer)["/DestOutputProfile"]
+        content = stream.get_data()
+        stream.set_data(content[:-1] + bytes([content[-1] ^ 1]))
+
+    def duplicate(writer):
+        entries = writer._root_object["/OutputIntents"]
+        entries.append(entries[0])
+
+    # The selected PDF and this list of single changes reproduce each input.
+    # Record the observed rejection without writing extra full PDF copies.
+    changes = (
+        ("absent", lambda w: w._root_object.__delitem__("/OutputIntents"), "catalog output intent"),
+        ("second", duplicate, "catalog output intent"),
+        ("label", lambda w: intent(w).__setitem__(NameObject("/Info"), TextStringObject("sRGB")),
+         "output intent fields"),
+        ("channels", lambda w: intent(w)["/DestOutputProfile"].__setitem__(
+            NameObject("/N"), FloatObject(3.5)), "RGB stream fields"),
+        ("payload", alter_profile, "decoded RGB profile"),
+        ("action", lambda w: replace_action(w, w._root_object["/OutputIntents"][0]),
+         "misplaced output intent"),
+        ("imitation", lambda w: replace_action(w, DictionaryObject(
+            {NameObject("/S"): NameObject("/GTS_PDFA1")})), "misplaced output intent"),
+    )
+    require(len(changes) == 7, "color controls missing")
+    for label, change, expected in changes:
+        payload = round_trip(change)
+        c.reject("output intent " + label, lambda: m["validate_pdf"](payload), expected)
 
     mutate("launch", lambda w: replace_action(w, DictionaryObject({NameObject("/S"): NameObject("/Launch")})),
            "unadmitted PDF action")
@@ -409,6 +453,10 @@ def main() -> int:
             module["parser_identity"]()
             controller_controls(controls)
             pdf_controls(controls)
+            outcomes = [case["kind"] for case in controls.cases]
+            require(len(controls.cases) == len({case["name"] for case in controls.cases}) == 86
+                    and outcomes.count("positive") == 6 and outcomes.count("rejected") == 80,
+                    "incomplete control inventory")
         require(before == (BUILDER.read_bytes(), GATE.read_bytes(), Path(__file__).read_bytes()),
                 "controller source changed during controls")
         result.update(accepted=True, cases=controls.cases,

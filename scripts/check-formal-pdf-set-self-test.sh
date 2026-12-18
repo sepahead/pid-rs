@@ -384,7 +384,10 @@ for literal in required:
     if lines.count(literal) != 1:
         raise SystemExit(f"publication-link gate invocation drifted: {literal!r}")
 early_bias_end = '  "$PID_RS_BIAS_PYTHON" -I -S -B scripts/build-prefix-mgw-bias-pdf.py --root "$ROOT" --kind summary --exact --check --registration "$PID_RS_BIAS_SUMMARY_REGISTRATION" --registration-sha256 "$PID_RS_BIAS_SUMMARY_REGISTRATION_SHA256" --work-dir "$PID_RS_BIAS_SUMMARY_WORK_DIR"\nfi\n\n'
-required_block = "# END SOURCE COUPLING EXACT DISPATCH\n\n" + "\n".join(required) + "\n"
+preflight = 'if [[ "$MODE" == "--exact" ]]; then\n  python3 -I -S -B scripts/check-native-report-inputs.py\n  python3 -I -S -B scripts/check-native-report-results.py before\nfi\n\n'
+if text.count(preflight) != 1 or text.index(preflight) > text.index("# Keep the finite registration clocks"):
+    raise SystemExit("native preflight must precede all registered calls")
+required_block = "# END SOURCE COUPLING EXACT DISPATCH\n\n" + 'if [[ "$MODE" == "--exact" ]]; then\n  python3 -I -S -B scripts/check-native-report-results.py after\n  python3 -O -I -S -B scripts/check-native-report-results.py after\nfi\n\npython3 -I -S -B scripts/check-native-report-results.py self-test\npython3 -O -I -S -B scripts/check-native-report-results.py self-test\n\n' + "\n".join(required) + "\n"
 if text.count(required_block) != 1:
     raise SystemExit(
         "publication-link gates are not one exact contiguous post-inventory block"
@@ -584,7 +587,8 @@ positions = [text.index(bindings), text.index(inventory), text.index(early),
              text.index(cross)]
 if positions != sorted(positions):
     raise SystemExit("bias exact/registration/refusal wiring drifted: order")
-if text.count(inventory + "\n" + early) != 1:
+preflight = 'if [[ "$MODE" == "--exact" ]]; then\n  python3 -I -S -B scripts/check-native-report-inputs.py\n  python3 -I -S -B scripts/check-native-report-results.py before\nfi\n\n'
+if text.count(inventory + "\n" + preflight + early) != 1:
     raise SystemExit("bias exact/registration/refusal wiring drifted: early boundary")
 PY
 }

@@ -2,7 +2,7 @@
 """Exercise the aggregate's bias/derivative prefix with inert call-recording substitutes.
 
 No publication builder, PDF parser, renderer, or prover runs.
-All registration guards, the inventory return, and all eight early calls run as one
+All registration guards, the inventory return, and two checks and all eight early calls run as one
 source slice. Controls check preflight before any call, argument and original endpoint
 forwarding, mode separation, and failure propagation.
 """
@@ -165,8 +165,10 @@ raise SystemExit(codes[len(previous)] if len(previous) < len(codes) else 97)
                 need(diagnostic.encode() in result.stderr, label + ': noncausal rejection')
             passed.append(label)
 
-        all_expected = bias_expected + expected
-        run('exact eight-call order and bindings', prefix, '--exact', [0] * 8, all_expected, 0)
+        checks = [['-I', '-S', '-B', 'scripts/check-native-report-inputs.py'],
+                  ['-I', '-S', '-B', 'scripts/check-native-report-results.py', 'before']]
+        all_expected = checks + bias_expected + expected
+        run('two checks and eight exact calls in order', prefix, '--exact', [0] * 10, all_expected, 0)
         run('inventory returns before all calls', prefix, '--inventory-only', [], [], 0,
             omit=environment_values,
             stdout=b'OK: standalone-paper, renderer-fragment, and PDF inventories are exact and direct-regular\n')
@@ -177,7 +179,7 @@ raise SystemExit(codes[len(previous)] if len(previous) < len(codes) else 97)
                 omit=(field,), diagnostic=diagnostic)
             run('empty ' + field + ' starts zero calls', prefix, '--exact', [], [], 1,
                 empty=(field,), diagnostic=diagnostic)
-        for failing in range(8):
+        for failing in range(10):
             run('stop after failed exact call ' + str(failing), prefix, '--exact',
                 [0] * failing + [7], all_expected[:failing + 1], 7)
 
@@ -186,8 +188,8 @@ raise SystemExit(codes[len(previous)] if len(previous) < len(codes) else 97)
         # while the actual prefix above requires zero calls for that field.
         late = prefix.replace(preflight, '', 1).replace(exact, preflight + '\n' + exact, 1)
         field = 'PID_RS_DERIVATIVE_CUSP_WORK_DIR'
-        run('late derivative preflight consumes four bias calls', late, '--exact', [0] * 4,
-            bias_expected, 1, omit=(field,), diagnostic=diagnostics[field])
+        run('two checks before late derivative preflight consumes four bias calls', late, '--exact', [0] * 6,
+            checks + bias_expected, 1, omit=(field,), diagnostic=diagnostics[field])
 
         cross_calls = [['-I', '-S', '-B', 'scripts/build-mgw-derivative-notes-pdf.py',
                         '--kind', kind, '--cross-toolchain'] for kind in ('gradient', 'cusp')]

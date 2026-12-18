@@ -51,15 +51,15 @@
       "observation": {
         "first_page_fit": true,
         "font_rows": [
-          "XBNNGL+SourceSansPro-Semibold        CID Type 0C       Identity-H       yes yes yes     16  0",
-          "QGPLBV+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes     17  0",
-          "DRSCCK+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     18  0",
-          "JZWWPC+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     19  0",
-          "NTVPXS+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     21  0",
-          "LRAETU+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     22  0",
-          "VKGSRQ+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     30  0",
-          "GBBUVM+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     33  0",
-          "CURESZ+LMRoman10-Italic              CID Type 0C       Identity-H       yes yes yes     63  0"
+          "XBNNGL+SourceSansPro-Semibold        CID Type 0C       Identity-H       yes yes yes     18  0",
+          "MPMXSW+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes     19  0",
+          "DRSCCK+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     20  0",
+          "JZWWPC+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     21  0",
+          "NTVPXS+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     23  0",
+          "LRAETU+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     24  0",
+          "VKGSRQ+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     32  0",
+          "GBBUVM+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     35  0",
+          "CURESZ+LMRoman10-Italic              CID Type 0C       Identity-H       yes yes yes     65  0"
         ],
         "geometry": [
           [
@@ -100,7 +100,7 @@
             "page": 1,
             "title": "1. The stronger inference being tested",
             "x": 70.866,
-            "y": 411.683
+            "y": 418.665
           },
           {
             "level": 0,
@@ -116,7 +116,7 @@
             "page": 2,
             "title": "3. Compute the information objective from the finite PMF",
             "x": 70.866,
-            "y": 354.787
+            "y": 369.434
           },
           {
             "level": 0,
@@ -124,7 +124,7 @@
             "page": 3,
             "title": "4. Show the cusp, with both one-sided derivatives",
             "x": 70.866,
-            "y": 727.49
+            "y": 771.024
           },
           {
             "level": 0,
@@ -132,7 +132,7 @@
             "page": 3,
             "title": "5. Retain the failed quadratic attempt",
             "x": 70.866,
-            "y": 263.352
+            "y": 322.561
           },
           {
             "level": 0,
@@ -140,7 +140,7 @@
             "page": 4,
             "title": "6. Consequences for the finite-prefix derivative",
             "x": 70.866,
-            "y": 642.178
+            "y": 713.941
           },
           {
             "level": 0,
@@ -148,7 +148,7 @@
             "page": 4,
             "title": "7. Boundary and next justified action",
             "x": 70.866,
-            "y": 247.538
+            "y": 326.477
           },
           {
             "level": 0,
@@ -156,7 +156,7 @@
             "page": 5,
             "title": "References",
             "x": 70.866,
-            "y": 713.821
+            "y": 771.024
           }
         ],
         "https_uris": [
@@ -193,14 +193,14 @@
           "section*.6"
         ],
         "pages": 5,
-        "poppler_bbox_sha256": "cf1bc6a920e761466de654dc95bac32efb653804c1a2af8c9fd12bbbe5491d38",
-        "poppler_layout_sha256": "588d626c53842e57445818b7f49f6cd7eb8360cae1a2aad1bc7aa44a797abc03",
+        "poppler_bbox_sha256": "fc8e0c5961340686a367f25fafca365f40e9a8724beeadecbaed4f143948a29e",
+        "poppler_layout_sha256": "1674e3341087b74e0ee0e98fd7636da8a52a9984eb878825228e07f29f6eeb9e",
         "pypdf_text_sha256": [
           "9b5ac3994f56f3f034e5aaa1fe2d06575ce474b6ce48b4fd6e797b8bac3e4dca",
-          "283e0bafa3b702bba978199c3e339accd523c5836ead36ff07b841a2d10a84f7",
-          "e4592bdf306a2089848b5cd7cfd7e473317605887604905864644e46aac87157",
-          "b5ea6e235fe6acbab3a8779b5b5270a249f9c3361bf5f99f01722fb7aae04b16",
-          "6750025d187f9ec418e6f2210b393b90ae43d56974aae00e8d437c6c2799efa1"
+          "8c574458d68da27c5eb8cf3da1ac19a213d8de0c775a38fdbb806155357d429a",
+          "7a647d785e5377699efce6981fa31549715760c067529dcc1046c5b6a7aaf64a",
+          "2ccecd01660512124a95c14c7304b0d498d9bf2f360e3ba978d3163724dcc6b4",
+          "b2075a9cd8d7df245cb862faaea1c0f393624ba45c74a77fa93a7de1d3e62ae5"
         ],
         "root_keys": [
           "/Lang",
@@ -232,20 +232,20 @@
       "observation": {
         "first_page_fit": true,
         "font_rows": [
-          "OFURXT+SourceSansPro-Semibold        CID Type 0C       Identity-H       yes yes yes     21  0",
-          "QARRPH+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes     22  0",
-          "QWERRC+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     23  0",
-          "VNGUOM+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     24  0",
-          "PIZTFK+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     36  0",
-          "XOVSCV+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     37  0",
-          "FXAFAS+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     38  0",
-          "VDMVCL+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     49  0",
-          "VPMJCR+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     57  0",
-          "UDNOUO+SourceSansPro-Bold            Type 1C           WinAnsi          yes yes yes    103  0",
-          "AQGYCO+SourceSansPro-Regular         Type 1C           WinAnsi          yes yes yes    104  0",
-          "COQGDB+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes    105  0",
-          "MPEXYL+SourceSansPro-Semibold        Type 1C           WinAnsi          yes yes yes    106  0",
-          "CURESZ+LMRoman10-Italic              CID Type 0C       Identity-H       yes yes yes    173  0"
+          "OFURXT+SourceSansPro-Semibold        CID Type 0C       Identity-H       yes yes yes     23  0",
+          "WRKKXX+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes     24  0",
+          "QWERRC+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     25  0",
+          "VNGUOM+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     26  0",
+          "PIZTFK+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     38  0",
+          "XOVSCV+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     39  0",
+          "FXAFAS+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     40  0",
+          "VDMVCL+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     51  0",
+          "VPMJCR+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     59  0",
+          "UDNOUO+SourceSansPro-Bold            Type 1C           WinAnsi          yes yes yes    105  0",
+          "AQGYCO+SourceSansPro-Regular         Type 1C           WinAnsi          yes yes yes    106  0",
+          "COQGDB+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes    107  0",
+          "MPEXYL+SourceSansPro-Semibold        Type 1C           WinAnsi          yes yes yes    108  0",
+          "CURESZ+LMRoman10-Italic              CID Type 0C       Identity-H       yes yes yes    175  0"
         ],
         "geometry": [
           [
@@ -337,7 +337,7 @@
             "page": 2,
             "title": "1. Fixed objects and local assumptions",
             "x": 70.866,
-            "y": 434.91
+            "y": 442.086
           },
           {
             "level": 1,
@@ -369,7 +369,7 @@
             "page": 5,
             "title": "4. From native increments to the exact cumulative remainder",
             "x": 70.866,
-            "y": 285.445
+            "y": 292.621
           },
           {
             "level": 0,
@@ -401,7 +401,7 @@
             "page": 8,
             "title": "8. Second moment under IID complete rows",
             "x": 70.866,
-            "y": 289.049
+            "y": 290.031
           },
           {
             "level": 0,
@@ -409,7 +409,7 @@
             "page": 10,
             "title": "9. Finite latent laws and encoders",
             "x": 70.866,
-            "y": 640.839
+            "y": 640.922
           },
           {
             "level": 0,
@@ -417,7 +417,7 @@
             "page": 11,
             "title": "10. Worked checks and retained unsuccessful attacks",
             "x": 70.866,
-            "y": 667.926
+            "y": 681.475
           },
           {
             "level": 1,
@@ -425,7 +425,7 @@
             "page": 11,
             "title": "The anchor score cannot be omitted",
             "x": 70.866,
-            "y": 608.38
+            "y": 629.105
           },
           {
             "level": 1,
@@ -433,7 +433,7 @@
             "page": 11,
             "title": "Equal row marginals do not supply the IID second moment",
             "x": 70.866,
-            "y": 402.733
+            "y": 423.458
           },
           {
             "level": 1,
@@ -441,15 +441,15 @@
             "page": 11,
             "title": "Support changes require a separate argument",
             "x": 70.866,
-            "y": 259.85
+            "y": 280.575
           },
           {
             "level": 1,
             "name": "subsection*.39",
-            "page": 12,
+            "page": 11,
             "title": "Target-term cancellation and invalid normalization",
             "x": 70.866,
-            "y": 771.024
+            "y": 155.987
           },
           {
             "level": 0,
@@ -457,15 +457,15 @@
             "page": 12,
             "title": "11. Bias, second moment and computational cost",
             "x": 70.866,
-            "y": 630.486
+            "y": 713.941
           },
           {
             "level": 0,
             "name": "section*.42",
-            "page": 13,
+            "page": 12,
             "title": "12. Formal scope and next evaluation",
             "x": 70.866,
-            "y": 771.024
+            "y": 257.519
           },
           {
             "level": 0,
@@ -473,7 +473,7 @@
             "page": 13,
             "title": "References and provenance",
             "x": 70.866,
-            "y": 448.603
+            "y": 629.406
           }
         ],
         "https_uris": [
@@ -568,8 +568,8 @@
           "subsection*.6"
         ],
         "pages": 13,
-        "poppler_bbox_sha256": "8cb492c02ceb124d46a2b06a4879a0b67717624d1bf50b4e7c5c689454dbf771",
-        "poppler_layout_sha256": "d8620fc749f0daa6c0d47fa70fbde0caf3e51371a8477544ac10b47417022bd1",
+        "poppler_bbox_sha256": "0d7dfe4856c59369f121563588e1f575a1591e1b58d813be9c2accd537506744",
+        "poppler_layout_sha256": "e5d8d9834ec58c0e4a9954e6ae8ff4c9a11f00c5cac4b430e52bd4a158baabd1",
         "pypdf_text_sha256": [
           "914a756d417621f85bb6ee04830eca60fd9d496a778f543c149ce044b9869ced",
           "cb10dd63b9ac7edd97a779eda4b0a228921896a8c81eeed051fc4c1aa8f503b5",
@@ -580,10 +580,10 @@
           "94fd5fc111946106e0f668e8cc9846a5bc4047239a0e7e1675e14df6a0cda866",
           "13587a80b49583d7a398115edd98beb5e7cc4747a8ab906c31f22b0591bf27d7",
           "f6071bae44d0f416cdfa3aca2fe4296fb948ea251d273f5a67c4c0587ab378b8",
-          "84e12b9551772aa40b731eec6b3d103ffa376d6af6fcf7808f34c8f0a49bb841",
-          "9bfaeff49784e2b3126f8e318783dede4bbcad80c6d93e5886e107ad448a9c77",
-          "6f7ff5e3c40843b29c2272a1002398743c05c71e9fb8c8759f61dab3dc338d78",
-          "7410856ad233ab31c79c3c6521551df94e09bd350ebd8025b6cd2770e07a1ec4"
+          "2852ba2844c3815d9a6784202fd776842cefa663dd35ca0ed625a3581c03abe8",
+          "e72f23232a2dba665bc04bd17a3b13990042f49b57677fcedb42fa62909a618b",
+          "7b14fe68b8d40bf79dc2f7764cc5ee3146362dff09514f4cbe432c12e29bd35f",
+          "2c58f79ca45aba4358645dd54a0e1636c475914d33e815c7e3549f12724cf7e4"
         ],
         "root_keys": [
           "/Lang",

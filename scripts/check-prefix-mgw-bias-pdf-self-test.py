@@ -21,10 +21,10 @@ from types import ModuleType, SimpleNamespace
 import warnings
 
 BUILDER = "scripts/build-prefix-mgw-bias-pdf.py"
-BUILDER_SHA256 = "fea1d9e1b252dd5c0cb8be3182f201491d9b71c701ce71c0e8f621d10767f789"
+BUILDER_SHA256 = "327b682a7b8934b1135af5b7b60c460bd05bc86b912bbe85aecf5b28eb2dd457"
 ASSETS = "audit/formal/latex/prefix-mgw-bias/"
-CASE_ROSTER = ASSETS + "controls/roster-v5.json"
-CASE_ROSTER_SHA256 = "b48adf01fe1274d7d698ed287983687381ae53f7e7160b227eb7ef528e7def97"
+CASE_ROSTER = ASSETS + "controls/roster-v6.json"
+CASE_ROSTER_SHA256 = "ebfdda4f9af219604e2090ca7a2638f24e6f41c96b6686c61eb330a6ecb15e4d"
 PREDECESSOR_READER_MANIFEST = ASSETS + "reader-source-v1.json"
 PREDECESSOR_READER_MANIFEST_SHA256 = "a336da17771c47c3ad1c47169abae8da0bae630427368de19fa1a51974b413db"
 PREDECESSOR_NATIVE_PROFILE = ASSETS + "native-tools-v1.json"
@@ -109,9 +109,6 @@ def main():
     def add(name, function, rejection=None):
         cases.append((name, function, rejection))
 
-    def unchanged(function):
-        function()
-
     try:
         manifest_raw = b.read_direct(root / b.MANIFEST)
         require(sha(manifest_raw) == b.MANIFEST_SHA256, "control publication manifest changed")
@@ -143,17 +140,24 @@ def main():
         require(sha(predecessor_profile_raw) == PREDECESSOR_NATIVE_PROFILE_SHA256,
                 "predecessor native profile changed")
         predecessor_profile = runtime.strict_json(predecessor_profile_raw)
-        nav = runtime.strict_json(inputs[ASSETS + "navigation-v1.json"])
-        bbox = inputs[ASSETS + "controls/full.words.xhtml.txt"]
-        layout = inputs[ASSETS + "controls/full.layout.txt"].decode().split("\f")
+        nav = runtime.strict_json(inputs[ASSETS + "navigation-v2.json"])
+        bbox = inputs[ASSETS + "controls/full-v2.words.xhtml.txt"]
+        layout = inputs[ASSETS + "controls/full-v2.layout.txt"].decode().split("\f")
         if layout and not layout[-1].strip():
             layout.pop()
-        # The control uses the retained Poppler text for both data inputs. Actual
-        # production must obtain its separate pinned pypdf and Poppler observations.
-        rows = [{key: value for key, value in row.items()
-                 if key in {"title", "level", "destination_name", "destination_page",
-                            "destination_x", "destination_y_from_top"}} for row in nav["headings"]]
-        baseline = lambda: b.check_navigation(rows, nav, bbox, layout, layout)
+        # Retained pypdf outline and text were read separately from Poppler.
+        # The production build must still parse its own PDF with both readers.
+        actual = runtime.strict_json(inputs[ASSETS + "controls/full-reader-v2.json"])
+        require(actual["pdf_sha256"] == nav["pdf_sha256"] == manifest["outputs"]["full"]["sha256"]
+                and actual["reader"] == "pypdf 6.16.1", "reader input identity differs")
+        pages = actual["pages"]
+        rows = [{"title": item["title"], "level": item["level"],
+                 "destination_name": item["name"], "destination_page": item["page"],
+                 "destination_x": item["x"], "destination_y_from_top": item["top"]}
+                for item in actual["outline"]]
+        def baseline():
+            require(b.check_navigation(rows, nav, bbox, pages, layout) == 8,
+                    "incomplete navigation and identifier comparison")
         add("bytes-positive", lambda: b.check_entry(b"abc", {"bytes": 3, "sha256": sha(b"abc")}, "fixture"))
         add("bytes-content-negative", lambda: b.check_entry(b"abd", {"bytes": 3, "sha256": sha(b"abc")}, "fixture"), "pinned bytes changed")
         add("bytes-size-negative", lambda: b.check_entry(b"abc", {"bytes": 4, "sha256": sha(b"abc")}, "fixture"), "pinned bytes changed")
@@ -205,29 +209,30 @@ def main():
             changed = copy.deepcopy(rows)
             changed[index]["destination_page"] = changed[index]["destination_page"] % 14 + 1
             add("navigation-page-" + str(index).zfill(2),
-                lambda changed=changed: b.check_navigation(changed, nav, bbox, layout, layout),
+                lambda changed=changed: b.check_navigation(changed, nav, bbox, pages, layout),
                 "heading identity/page changed")
             changed = copy.deepcopy(rows)
             changed[index]["destination_y_from_top"] += 24
             add("navigation-coordinate-" + str(index).zfill(2),
-                lambda changed=changed: b.check_navigation(changed, nav, bbox, layout, layout),
+                lambda changed=changed: b.check_navigation(changed, nav, bbox, pages, layout),
                 "heading destination coordinate changed")
         changed = copy.deepcopy(rows)
         changed[1]["destination_name"] = changed[0]["destination_name"]
-        add("navigation-duplicate", lambda: b.check_navigation(changed, nav, bbox, layout, layout), "heading destinations are not distinct")
-        add("navigation-missing", lambda: b.check_navigation(rows[:-1], nav, bbox, layout, layout), "outline count changed")
+        add("navigation-duplicate", lambda: b.check_navigation(changed, nav, bbox, pages, layout), "heading destinations are not distinct")
+        add("navigation-missing", lambda: b.check_navigation(rows[:-1], nav, bbox, pages, layout), "outline count changed")
         nonfinite = copy.deepcopy(rows)
         nonfinite[0]["destination_x"] = float("nan")
-        add("navigation-nonfinite", lambda: b.check_navigation(nonfinite, nav, bbox, layout, layout), "heading destination coordinate changed")
+        add("navigation-nonfinite", lambda: b.check_navigation(nonfinite, nav, bbox, pages, layout), "heading destination coordinate changed")
         bad_bbox = bbox.replace(b'xMin="70.866000"', b'xMin="72.866000"')
-        add("navigation-visible-coordinate", lambda: b.check_navigation(rows, nav, bad_bbox, layout, layout), "visible heading coordinate changed")
+        add("navigation-visible-coordinate", lambda: b.check_navigation(rows, nav, bad_bbox, pages, layout), "visible heading coordinate changed")
         for index, identifier in enumerate(nav["identifiers"]):
-            split = [page.replace(identifier["token"], "BROKEN_IDENTIFIER") for page in layout]
+            split = [page.replace(identifier["token"], "BROKEN_IDENTIFIER") for page in pages]
             add("identifier-pypdf-" + str(index),
                 lambda split=split: b.check_navigation(rows, nav, bbox, split, layout),
                 "protected identifier is split, missing or duplicated")
+            split = [page.replace(identifier["token"], "BROKEN_IDENTIFIER") for page in layout]
             add("identifier-poppler-" + str(index),
-                lambda split=split: b.check_navigation(rows, nav, bbox, layout, split),
+                lambda split=split: b.check_navigation(rows, nav, bbox, pages, split),
                 "protected identifier is split, missing or duplicated")
         fixed_now = dt.datetime(2026, 9, 8, 12, tzinfo=dt.timezone.utc)
         b.now = lambda: fixed_now
@@ -525,12 +530,54 @@ def main():
         add("reader-preloaded-top-level-guard",
             reader_preloaded_top_level,
             "ambient PDF reader was already loaded")
+        for name, key, value in (("navigation-boolean-page", "destination_page", True),
+                                 ("navigation-floating-level", "level", 0.0)):
+            variant = copy.deepcopy(rows)
+            variant[0][key] = value
+            add(name, lambda view=variant: b.check_navigation(view, nav, bbox, pages, layout),
+                "heading identity/page changed: " + key)
+        for name in ("missing-identifiers", "identifier-float-count",
+                     "identifier-boolean-page", "identifier-duplicate"):
+            variant = copy.deepcopy(nav)
+            items = variant["identifiers"]
+            reason = "protected identifier inventory changed"
+            if name == "missing-identifiers":
+                items.clear()
+            elif name == "identifier-float-count":
+                items[0]["expected_count"] = 2.0
+                reason = "protected identifier count changed"
+            elif name == "identifier-boolean-page":
+                items[0]["poppler_pages"][0] = True
+                reason = "invalid identifier page index"
+            else:
+                items[-1] = items[0]
+            add(name, lambda view=variant: b.check_navigation(rows, view, bbox, pages, layout), reason)
+        add("navigation-truncated-reader",
+            lambda: b.check_navigation(rows, nav, bbox, pages[:-1], layout), "incomplete text extraction")
+        add("navigation-empty-poppler",
+            lambda: b.check_navigation(rows, nav, bbox, pages, []), "incomplete text extraction")
+        add("navigation-empty-bbox",
+            lambda: b.check_navigation(rows, nav, b"", pages, layout), "empty word inventory")
+
+        def change_copy():
+            directory = out / "canonical-control"
+            directory.mkdir()
+            for local, path in manifest["canonical"].items():
+                destination = directory / local
+                destination.parent.mkdir(exist_ok=True, parents=True)
+                destination.write_bytes(inputs[path])
+            require(b.check_copies(directory, manifest["canonical"], inputs) == 10,
+                    "wrong number of canonical copies")
+            (directory / "SUMMARY.md").write_bytes(b"changed")
+            b.check_copies(directory, manifest["canonical"], inputs)
+
+        add("copied-input-drift", change_copy, "staged input changed: SUMMARY.md")
         require([name for name, _, _ in cases] == roster, "actual case roster differs")
         for name, function, rejection in cases:
             require(dt.datetime.now(dt.timezone.utc) < deadline, "control deadline exhausted")
             observed = None
             try:
-                unchanged(function)
+                function()
             except (RuntimeError, ValueError, KeyError, TypeError) as error:
                 observed = str(error)
             matched = observed is None if rejection is None else observed is not None and rejection in observed

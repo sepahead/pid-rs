@@ -663,13 +663,13 @@ PRESERVED_R14_OPERATIONAL_WIRING_HASHES = {
 }
 EXPECTED_OPERATIONAL_WIRING_HASHES = {
     **PRESERVED_R14_OPERATIONAL_WIRING_HASHES,
-    ".github/workflows/ci.yml": "ca29faa53519c9d22766f4e8757cbb2efecca718db75a1f7172fc39328331746",
+    ".github/workflows/ci.yml": "9a1b7863dba8553c431e426cec7e2220134982e5f0ecf17834ce972822eb2ebc",
     ".github/workflows/ksg-m1a-composite-v9.yml": "77c39e60cb965ee97abdc8e755b6e9c8f3c65c4db8e9568f0bc9e692d10195da",
     ".github/workflows/ksg-m1a-composite-v12.yml": (
         "c4b658a58f5afa93a25d918183de2f4e53559050c64f0bd723b5ed8f39a5e318"
     ),
-    "AGENTS.md": "a342cecc028c087af621c588ed432b60852c01c57a6474d787bc4a960caffd6c",
-    "CHANGELOG.md": "daf56d0aef06aa8e6534f8ce5d8aedadedb4f46ed57a4a1c70c04d231d8079f1",
+    "AGENTS.md": "2fc3f89df4a3afb12c31d88f96d0b57c654946bee0e8986d54fdd91caeb1b77c",
+    "CHANGELOG.md": "ef65730918a63020a74361b589c261e6f59508f1c851804c7c5db6f90b58b955",
     "MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md": (
         "6ef6a9d1c81468db3c3698ccb5f65f1879d22c97db65ec5dd74b799a6ab62be7"
     ),
@@ -702,12 +702,12 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
     "output/pdf/mathematical-problem-solving-workflow.rendering-receipt.tsv": (
         "d3bf7ed0f31ff15701b86f7e83ce591f92a13dbe7a9c2bdd7b23666a9109a2c0"
     ),
-    "scripts/README.md": '82bcbc4482658231ce5e3a56a2a5e301c323b1dbea42e42dfbf7b77425439eb0',
+    "scripts/README.md": 'c4a7ec648793a53b623b742428207a67a4f18fa7cbb9ba6f8b4be4b2fccbb54e',
     "scripts/check-certified-sxpid2-claim-self-test.py": (
         "d148606d7e2772e204cd5f686672d2fd981ed49b05d84e7796622675245ab6ab"
     ),
     "scripts/check-certified-sxpid2-claim.py": (
-        'bf5bb2b668306a81a00a6585163bc42b669971ce8770f3344cb5023f4c44420d'
+        '12596826c73f3cdca6b96ba0124421658bf89da9fcc662e3efb84cb47d64b50e'
     ),
     "scripts/check-cargo-deny-toolchain-self-test.sh": (
         "f1cf41670f187b622b1da2d5ca03faebad4cdc8111dfe6de6ac53e769f8c15cf"
@@ -716,7 +716,7 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
         "709b6ae98f0e88390260dcebfed8b3b87263ae8c578bd7cc2f45220678f5516e"
     ),
     "scripts/check-formal-pdf-set.sh": (
-        "7f8dccbcd78c49973712268660fc6336c4ea236ad2f33976149dd275057d2f3b"
+        "d1d5abebb81578bd8aba90415951c38b6d272664f776e8e46414c3a150297421"
     ),
     "scripts/build-finite-target-copy-mgw-pdf.py": (
         "cd5957abd2514b64f5a2524675eedc7b1c2929b18e898737627c4b55bc0b5ddb"

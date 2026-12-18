@@ -1,6 +1,6 @@
 # Session handoff for pid-rs
 
-Updated 14 December 2026 by project date. Start with the [reader guide](README.md), the [current results](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) and [instructions for contributors](AGENTS.md). Use the [method catalog](METHODS.md) for definitions and the [assurance registry](audit/evidence/assurance-registry.json) for decisions about specific claims.
+Updated 18 December 2026 by project date. Start with the [reader guide](README.md), the [current results](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) and [instructions for contributors](AGENTS.md). Use the [method catalog](METHODS.md) for definitions and the [assurance registry](audit/evidence/assurance-registry.json) for decisions about specific claims.
 
 ## Start here
 
@@ -13,6 +13,13 @@ Read [pages 56–74](output/pdf/mathematical-results-guide-current.pdf) together
 The new derivations are written proofs and exact finite checks. The compiled checks compare the stable implementation at selected inputs. No formal statement, estimator, release or physical qualification has changed. For the next application, test a fixed observation policy against a single input and the complete tuple using new episodes. Seek tighter bounds when the grouped interval cannot decide the question.
 
 Also repeat the [count report checks](audit/formal/sxpid3-count-intervals/README.md#checking-the-evidence-readers). The older standalone checks could accept an extra column, a duplicate field or a floating node count. The new checks require the original bytes and types, each original diagnostic and all 97 commands. Compare the original 41 records and 43 graph arrows. Recheck the proof itself separately. The [Linux job](.github/workflows/real-log-library-read.yml) runs both modes and includes the new finite comparisons.
+
+Repeat the [six declaration checks](audit/formal/sxpid3-decoded-real-means/README.md#which-evidence-establishes-a-replay)
+and the [native report checks](audit/evidence/verification-readers-2026-12-18.md).
+The original reader admitted mutually empty summaries. Both 18 December macOS runs
+returned the complete streams. New hosted results must be checked on the actual commit.
+The source checks cover 62 input entries. The production comparison reads every
+registered result and the actual PDF and command files.
 
 For a new report build, first check [the three native input lists](scripts/check-native-report-inputs.py) in ordinary and optimized Python. The two sensor reports shared an outdated reference to their publication note. The revised list changes its size and digest only. The six installed PDF comparisons establish byte identity. Exact reproduction still requires separate registrations and the [native checks](scripts/README.md).
 

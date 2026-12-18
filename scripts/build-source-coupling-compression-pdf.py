@@ -867,7 +867,8 @@ def validate_uri(value: str) -> None:
 
 def validate_reader(reader) -> dict:
     """Semantic predicates run before the separate final committed-byte predicate."""
-    from pypdf.generic import ArrayObject, DictionaryObject, IndirectObject
+    from pypdf.generic import (ArrayObject, DictionaryObject, EncodedStreamObject,
+                               IndirectObject, NameObject, NumberObject, TextStringObject)
 
     require(not reader.is_encrypted, "encrypted PDF")
     require(reader.pdf_header == "%PDF-1.7", "PDF version differs")
@@ -893,7 +894,36 @@ def validate_reader(reader) -> dict:
         require(getattr(marked, "value", marked) is False, "PDF tagging profile differs")
     forbidden = {"/JavaScript", "/JS", "/Launch", "/AA", "/AcroForm", "/EmbeddedFiles", "/EF", "/XFA",
                  "/RichMediaContent", "/RichMediaSettings", "/Collection", "/3D", "/Sound", "/Movie"}
-    page_ids = {page.indirect_reference.idnum for page in reader.pages}
+    # The catalog has one color profile. Its /S names a color standard.
+    # No other parent may use this dictionary as an action or a destination.
+    intents = catalog.get("/OutputIntents")
+    require(isinstance(intents, ArrayObject) and len(intents) == 1
+            and isinstance(intents[0], IndirectObject), "catalog output intent differs")
+    intent = intents[0].get_object()
+    require(type(intent) is DictionaryObject
+            and set(intent) == {"/Type", "/S", "/OutputConditionIdentifier",
+                                "/RegistryName", "/Info", "/DestOutputProfile"}
+            and isinstance(intent["/Type"], NameObject) and intent["/Type"] == "/OutputIntent"
+            and isinstance(intent["/S"], NameObject) and intent["/S"] == "/GTS_PDFA1"
+            and all(isinstance(intent[key], TextStringObject)
+                    and intent[key] == "sRGB IEC61966-2.1"
+                    for key in ("/Info", "/OutputConditionIdentifier"))
+            and isinstance(intent["/RegistryName"], TextStringObject)
+            and intent["/RegistryName"] == "http://www.color.org"
+            and isinstance(intent.get("/DestOutputProfile"), IndirectObject),
+            "output intent fields differ")
+    profile = intent["/DestOutputProfile"]
+    require(isinstance(profile, EncodedStreamObject) and set(profile) == {"/N", "/Filter"}
+            and isinstance(profile["/Filter"], NameObject) and profile["/Filter"] == "/FlateDecode"
+            and type(profile["/N"]) is NumberObject and profile["/N"] == 3,
+            "RGB stream fields differ")
+    icc = profile.get_data()
+    profile_digest = sha256(icc)
+    require(len(icc) == 3268 and profile_digest ==
+            "049e05b4b9f85e2b65d43e1bed89e301d157f14ba8dadefe3a92e12814d763da",
+            "decoded RGB profile differs")
+    page_ids = {(page.indirect_reference.idnum, page.indirect_reference.generation)
+                for page in reader.pages}
     named = reader.named_destinations
     for destination in named.values():
         require(reader.get_destination_page_number(destination) in range(PAGES), "broken named destination")
@@ -906,15 +936,21 @@ def validate_reader(reader) -> dict:
             require(isinstance(value, (list, ArrayObject)) and len(value) >= 2,
                     "invalid destination array")
             page = value[0]
-            require(isinstance(page, IndirectObject) and page.idnum in page_ids, "destination page is absent")
+            require(isinstance(page, IndirectObject) and (page.idnum, page.generation) in page_ids, "destination page is absent")
             require(str(value[1]) in ("/Fit", "/FitH", "/FitV", "/XYZ", "/FitR", "/FitB", "/FitBH", "/FitBV"),
                     "unknown destination operation")
 
     visited = set()
     nodes = actions = fonts = 0
 
-    def visit(value) -> None:
+    def visit(value, parent=None, key=None) -> None:
         nonlocal nodes, actions, fonts
+        if value is intents:
+            require(parent is catalog and key == "/OutputIntents", "misplaced output intent array")
+        if value is intent or (isinstance(value, IndirectObject)
+                               and (value.idnum, value.generation) ==
+                               (intents[0].idnum, intents[0].generation)):
+            require(parent is intents and key == 0, "misplaced output intent")
         if isinstance(value, IndirectObject):
             ident = (value.idnum, value.generation)
             if ident in visited:
@@ -928,7 +964,9 @@ def validate_reader(reader) -> dict:
             if "/S" in value:
                 operation = str(value["/S"])
                 # /S also identifies transparency groups; these are passive content.
-                if operation == "/Transparency":
+                if operation == "/GTS_PDFA1":
+                    require(value is intent and parent is intents and key == 0, "misplaced output intent")
+                elif operation == "/Transparency":
                     require(value.get("/Type") == "/Group", "invalid transparency group")
                 elif operation in ("/D", "/R", "/r", "/A", "/a"):
                     require(set(value).issubset({"/S", "/P", "/St"}), "invalid page-label style")
@@ -965,11 +1003,11 @@ def validate_reader(reader) -> dict:
                             for key in ("/FontFile", "/FontFile2", "/FontFile3")), "font is not embedded")
             elif value.get("/Type") == "/Font":
                 require(value.get("/Subtype") in ("/CIDFontType0", "/CIDFontType2"), "unadmitted font subtype")
-            for member in value.values():
-                visit(member)
+            for name, member in value.items():
+                visit(member, value, name)
         elif isinstance(value, (list, ArrayObject)):
-            for member in value:
-                visit(member)
+            for index, member in enumerate(value):
+                visit(member, value, index)
 
     visit(reader.trailer)
     texts = []
@@ -992,8 +1030,9 @@ def validate_reader(reader) -> dict:
             "PDF report sentinel is absent")
     require(not any(token in text for token in ("\ufffd", "/Users/", ".local/", "\\begin{", "\\frac{")),
             "PDF text has private paths, replacement glyphs or raw TeX")
-    return {"pages": PAGES, "fonts": fonts, "actions": actions, "nodes": nodes,
-            "text_sha256": sha256(text.encode()), "tagged": False}
+    return {"pages": len(texts), "fonts": fonts, "actions": actions, "nodes": nodes,
+            "text_sha256": sha256(text.encode()), "icc_sha256": profile_digest,
+            "marked_field_present": mark_info is not None and "/Marked" in mark_info}
 
 
 def validate_pdf(raw: bytes) -> dict:

@@ -1,5 +1,5 @@
 {
-  "boundary": "Exactly ten canonical and twenty-seven total current inputs. The pypdf 6.15.0 reader profile and accepted 43-member bias and 48-member mean proof replay manifests remain immutable historical objects. This v2 profile selects separately inventoried pypdf 6.16.1 source. Current reader compatibility, successor controls, exact reproduction, public integration and hosted evidence remain separate and unperformed. Authorship-only successor, 23 September 2026: Sepehr Mahmoudian appears in source, first-page byline and PDF Author metadata. Existing dates and mathematical body are unchanged. Focused source/TeX correspondence, final TeX log, PDF metadata and first-page rendering were inspected; this does not transfer a historical all-page visual review to the new bytes.",
+  "boundary": "Ten canonical files and 28 inputs in all. This selection updates the navigation and reader data after the December design change. Check the publication record before attributing a particular build. The 43 bias and 48 mean proof inputs are unchanged.",
   "canonical": {
     "EXPOSITION.md": "audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
     "SUMMARY.md": "audit/formal/lean-prefix-mgw-bias/SUMMARY.md",
@@ -27,17 +27,21 @@
       "bytes": 370299,
       "sha256": "7c7ba1579f74b19f79250e1cc7b02fdf5afd69d8a343cd2591f1e54eae153bd9"
     },
-    "audit/formal/latex/prefix-mgw-bias/controls/full.layout.txt": {
-      "bytes": 45717,
-      "sha256": "0379e887ac233fabfbbdcd7039370028fba75cd081faa0053709a8855b4e5228"
+    "audit/formal/latex/prefix-mgw-bias/controls/full-reader-v2.json": {
+      "bytes": 38443,
+      "sha256": "8dbc4eed11f64d75a8fa3f73110ef277ca12d36598fc870f037f62819bd173bb"
     },
-    "audit/formal/latex/prefix-mgw-bias/controls/full.words.xhtml.txt": {
-      "bytes": 519943,
-      "sha256": "803f6188daa5842a6c9e797e8b261731aedcbf6314fd80ed4a3f7adaea7e9382"
+    "audit/formal/latex/prefix-mgw-bias/controls/full-v2.layout.txt": {
+      "bytes": 45719,
+      "sha256": "88fdc2fb0cb29fc14f2a0013222e2d26e1f17f38076499a786a4db33b217f898"
     },
-    "audit/formal/latex/prefix-mgw-bias/controls/roster-v4.json": {
-      "bytes": 5367,
-      "sha256": "f410d7a591f6c04e2fa7f0ebb5aafc02b4e462d0252142c03a1866be4828b3ac"
+    "audit/formal/latex/prefix-mgw-bias/controls/full-v2.words.xhtml.txt": {
+      "bytes": 519941,
+      "sha256": "11365b9186442696f98007c19efdbd888d03a5519836e99b649a2e0f18e9b921"
+    },
+    "audit/formal/latex/prefix-mgw-bias/controls/roster-v6.json": {
+      "bytes": 5769,
+      "sha256": "ebfdda4f9af219604e2090ca7a2638f24e6f41c96b6686c61eb330a6ecb15e4d"
     },
     "audit/formal/latex/prefix-mgw-bias/full.expected.tex": {
       "bytes": 36155,
@@ -59,9 +63,9 @@
       "bytes": 5013,
       "sha256": "7295bafe18f6f6b275f27b8de3b4e30b44c5a81974d5b2326f0ea49a9fed1aa4"
     },
-    "audit/formal/latex/prefix-mgw-bias/navigation-v1.json": {
-      "bytes": 19753,
-      "sha256": "a750b7ddb93f0d3dfb6df46e358a87d15c83d6325645686f3af074707474136b"
+    "audit/formal/latex/prefix-mgw-bias/navigation-v2.json": {
+      "bytes": 19606,
+      "sha256": "0a1916112ceaae6c96b4c6aff7ebe53051352d20e6003463e93e269215924550"
     },
     "audit/formal/latex/prefix-mgw-bias/reader-source-v2.json": {
       "bytes": 8668,
@@ -116,8 +120,8 @@
       "sha256": "880eb5763bb2318b8b4ebaeb31173a210c1bb495bd436f0ff0c25a05d80c11b8"
     },
     "output/pdf/prefix-mgw-bias.pdf": {
-      "bytes": 340836,
-      "sha256": "d54d283506d4b6bc23fc0346a355602f8d9ed183bc5b60d8cf4182e0b405cf27"
+      "bytes": 405421,
+      "sha256": "bd422ffdd00f9f3c859a322e498cc3bedca1d8c7bb1941b2b42143e5920c8db5"
     },
     "scripts/check-formal-pdf-log.sh": {
       "bytes": 2417,
@@ -129,7 +133,7 @@
   "historical_predecessor_package_manifest_sha256": "0a26c5ef0ea190ca03f680c493b6ef70d09240b8195bc1beda3e187f7abc5af4",
   "outputs": {
     "full": {
-      "bytes": 340836,
+      "bytes": 405421,
       "https_uris": [
         "https://arxiv.org/abs/2002.03356v5",
         "https://doi.org/10.1103/PhysRevE.103.032149",
@@ -151,8 +155,8 @@
       ],
       "pages": 14,
       "path": "output/pdf/prefix-mgw-bias.pdf",
-      "sha256": "d54d283506d4b6bc23fc0346a355602f8d9ed183bc5b60d8cf4182e0b405cf27",
-      "status": "Authorship-only successor; focused publication checks completed; historical all-page visual review is not transferred."
+      "sha256": "bd422ffdd00f9f3c859a322e498cc3bedca1d8c7bb1941b2b42143e5920c8db5",
+      "status": "December design reference. Requires separate exact reproduction."
     },
     "summary": {
       "bytes": 42551,
@@ -165,10 +169,10 @@
       "pages": 1,
       "path": "output/pdf/prefix-mgw-bias-summary.pdf",
       "sha256": "880eb5763bb2318b8b4ebaeb31173a210c1bb495bd436f0ff0c25a05d80c11b8",
-      "status": "Authorship-only successor; focused publication checks completed; historical all-page visual review is not transferred."
+      "status": "December design reference. Requires separate exact reproduction."
     }
   },
-  "predecessor_publication_manifest_sha256": "dd04a548aa0a067b88ee0f79529e1b77e8f004a92be65f1bbb1901956779f96d",
+  "predecessor_publication_manifest_sha256": "540a1410b3cb92104fe732bc8316bd671c0638ff60ebe4d8d38a9c79596e791c",
   "schema": "pid-rs/prefix-mgw-bias-publication-inputs-v2",
-  "status": "source_proposal_current_reader_controls_and_actual_repetition_pending"
+  "status": "reference_inputs_only"
 }

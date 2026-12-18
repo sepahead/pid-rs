@@ -374,6 +374,12 @@ Use the averaged bound above if cells can disappear. The local bound needs a kno
 
 The [two-source proof](audit/formal/TWO_SOURCE_SXPID_COUNT_ATOM_BRIDGE.md) starts with exact counts of positive total. It checks all 24 cumulative and atom coordinates. For three sources the [product proof](audit/formal/sxpid3-decoded-real-means/README.md) connects exact products to mean information. A product of $9/16$ from three observations gives $\ln(9/16)/3<0$ nats. Comparing the product with one fixes the sign before numerical rounding.
 
+[Checking the proof evidence](audit/formal/sxpid3-decoded-real-means/README.md#which-evidence-establishes-a-replay)
+requires all six declarations and the complete failed sign comparison. Two empty summaries
+could satisfy the earlier comparison. Both original archives contain the six proofs.
+The [December verification record](audit/evidence/verification-readers-2026-12-18.md)
+also describes how to distinguish an actual report build from a simulated check.
+
 The [interval proof](audit/formal/sxpid3-count-intervals/README.md) covers 18 positions, three components and two forms. This gives 108 entries in a typed report. See the [dependencies of the 41 statements](audit/formal/sxpid3-count-intervals/DEPENDENCIES.md) and [critical assumptions of the two-source numerical reference](audit/tools/certified-sxpid/README.md). The mathematical input reader decodes the count bytes. The proof assumes that the 108 report items already have their declared types. Parsing submitted report files, agreement with Rust and statistical validity need separate checks. The [corrected evidence readers](audit/formal/sxpid3-count-intervals/README.md#checking-the-evidence-readers) test the stored proof records. The sensor decision comparison has a written proof and finite tests.
 
 ## Scientific cautions

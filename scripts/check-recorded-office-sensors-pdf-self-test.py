@@ -74,6 +74,10 @@ def main() -> int:
     (work / "execution").mkdir()
     cutoff = time.monotonic_ns() + 600 * 10**9
     rows = []
+    local_inputs = ("publication.tex", "body.tex", "recording-roles.pdf",
+                    "signed-cancellation.pdf", "or-event-pooling.pdf",
+                    "pid-rs-report-tables.sty", "pid-rs-workflow-publication.sty")
+    require(frozenset(local_inputs) == module.REQUIRED_LOCAL, "expected office inputs differ")
     cases = (
         ("discovery-positive", "discover", "normal", 0, "discovery_requires_artifact_review", 10),
         ("exact-inert-positive", "exact", "normal", 0, "exact_reference_reproduced", 10),
@@ -98,7 +102,16 @@ def main() -> int:
         ("unsafe-output-byte-drift", "exact", "unsafe-output-byte-drift", 1, "differs from the admitted reference", 5),
         ("repeat-drift", "discover", "repeat-drift", 1, "fresh repeated PDFs differ", 10),
         ("reference-drift", "exact", "reference-drift", 1, "admitted reference changed", 0),
+        ("empty-recorder", "exact", "empty-recorder", 1, "missing or wrong recorder", 2),
+        ("second-recorder", "exact", "second-recorder", 1, "new TeX recorder absent", 4),
+        ("wrong-root", "exact", "wrong-root", 1, "missing or wrong recorder", 2),
+        ("no-format", "exact", "no-format", 1, "missing recorded LuaLaTeX format", 2),
+        ("no-output", "exact", "no-output", 1, "missing recorded PDF output", 2),
+        ("only-body", "exact", "only-body", 1, "missing recorder inputs:", 2),
+        *(("missing-" + entry, "exact", "omit-" + entry, 1, "missing recorder inputs: " + entry, 2)
+          for entry in local_inputs),
     )
+    require(len(cases) == len({row[0] for row in cases}) == 36, "incomplete office cases")
     result = {"status": "failed", "scope": "synthetic command/input controls; no actual PDF or theorem credit",
               "unsafe_link_scope": "byte drift here; semantic action mutations are in the existing publication-link suite",
               "cases": rows}
@@ -122,6 +135,10 @@ def main() -> int:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(b"inert font fixture\n")
                 profile["tex_files"][relative] = pin(path)
+            fmt = tex / "texmf-var/web2c/luahbtex/lualatex.fmt"
+            fmt.parent.mkdir(parents=True, exist_ok=True)
+            fmt.write_bytes(b"inert format fixture")
+            profile["tex_files"][str(fmt.relative_to(tex))] = pin(fmt)
             binary = fixture / "bin"
             binary.mkdir()
             expected_body = repr(captured[module.ASSETS + "body.expected.tex"])
@@ -130,6 +147,8 @@ def main() -> int:
                 "from pathlib import Path\nimport sys\n"
                 + "behavior = " + repr(behavior) + "\n"
                 + "body = " + expected_body + "\n"
+                + "local = " + repr(local_inputs) + "\n"
+                + "fmt = " + repr(str(fmt)) + "\n"
                 + "pdf = " + repr(FAKE_PDF) + "\n"
                 + "md = Path(" + repr(str(fixture / module.MARKDOWN)) + ")\n"
                 + "if Path(sys.argv[0]).name == 'pandoc':\n"
@@ -141,7 +160,13 @@ def main() -> int:
                   "    if behavior == 'producer-stderr': print('deliberate stderr', file=sys.stderr)\n"
                   "    if behavior == 'post-capture-drift': md.write_bytes(md.read_bytes() + b'drift')\n"
                   "    Path('recorded-office-sensors.log').write_text('inert log\\n')\n"
-                  "    Path('recorded-office-sensors.fls').write_text('INPUT ./body.tex\\n')\n"
+                  "    rows = ['PWD ' + ('/wrong' if behavior == 'wrong-root' else str(Path.cwd()))]\n"
+                  "    rows += ['INPUT ./' + name for name in local if 'omit-' + name != behavior]\n"
+                  "    if behavior == 'only-body': rows = rows[:1] + ['INPUT ./body.tex']\n"
+                  "    if behavior != 'no-format': rows.append('INPUT ' + fmt)\n"
+                  "    if behavior != 'no-output': rows.append('OUTPUT recorded-office-sensors.pdf')\n"
+                  "    if behavior != 'second-recorder' or not Path('pass-1.fls').exists():\n"
+                  "        Path('recorded-office-sensors.fls').write_text('' if behavior == 'empty-recorder' else '\\n'.join(rows))\n"
                   "    if behavior == 'unsafe-output-byte-drift': pdf += b'/AA /Launch\\n%%EOF\\n'\n"
                   "    if behavior == 'repeat-drift': pdf += str(Path.cwd()).encode() + b'\\n%%EOF\\n'\n"
                   "    if behavior != 'absent-output': Path('recorded-office-sensors.pdf').write_bytes(pdf)\n"
@@ -218,6 +243,8 @@ def main() -> int:
             rows.append({"case": label, "actual_outer_exit": observed["returncode"],
                          "primary_child_records": len(child_records), "expected": message,
                          "status": "expected_control_outcome"})
+        require([row["case"] for row in rows] == [case[0] for case in cases],
+                "control results incomplete")
         result["status"] = "finite_synthetic_controls_completed"
         print("OK: " + str(len(rows)) + " recorded-sensor publication controls; no native document reproduction")
         return 0

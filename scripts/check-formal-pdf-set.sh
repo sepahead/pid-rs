@@ -303,6 +303,11 @@ if [[ "$MODE" == "--inventory-only" ]]; then
   exit 0
 fi
 
+if [[ "$MODE" == "--exact" ]]; then
+  python3 -I -S -B scripts/check-native-report-inputs.py
+  python3 -I -S -B scripts/check-native-report-results.py before
+fi
+
 # Keep the finite registration clocks causal: run fresh inert bias controls and both exact bias
 # reproductions before the older, longer aggregate gates.  These controls start no PDF/parser/proof
 # child; the following builder calls retain their separate production meaning.
@@ -340,6 +345,14 @@ if [[ "$MODE" == "--exact" ]]; then
   "$PID_RS_SOURCE_COUPLING_PYTHON" -I -B scripts/build-source-coupling-compression-pdf.py --check --tex-root "$PID_RS_SOURCE_COUPLING_TEX_ROOT" --work-dir "$PID_RS_SOURCE_COUPLING_WORK_DIR" --deadline "$PID_RS_SOURCE_COUPLING_DEADLINE"
 fi
 # END SOURCE COUPLING EXACT DISPATCH
+
+if [[ "$MODE" == "--exact" ]]; then
+  python3 -I -S -B scripts/check-native-report-results.py after
+  python3 -O -I -S -B scripts/check-native-report-results.py after
+fi
+
+python3 -I -S -B scripts/check-native-report-results.py self-test
+python3 -O -I -S -B scripts/check-native-report-results.py self-test
 
 python3 -I -B scripts/check-publication-links.py
 python3 -O -I -B scripts/check-publication-links.py

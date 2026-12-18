@@ -1245,6 +1245,10 @@ jobs:
           python3 -I -S -B -O audit/formal/decoded-real-log-import/history/two-linux-runs/verify.py
           python3 -I -S -B audit/formal/decoded-real-log-import/self_test.py
           python3 -I -S -B -O audit/formal/decoded-real-log-import/self_test.py
+          python3 -I -S -B audit/formal/sxpid3-decoded-real-means/evidence.py
+          python3 -I -S -B -O audit/formal/sxpid3-decoded-real-means/evidence.py
+          python3 -I -S -B audit/formal/sxpid3-decoded-real-means/self_test.py
+          python3 -I -S -B -O audit/formal/sxpid3-decoded-real-means/self_test.py
 
       - name: Check the finite distance spread on represented coordinates
         shell: bash

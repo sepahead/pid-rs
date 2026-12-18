@@ -27,7 +27,7 @@ from xml.sax.saxutils import escape
 
 ASSETS = "audit/formal/latex/prefix-mgw-bias/"
 MANIFEST = ASSETS + "publication-inputs-v3.json"
-MANIFEST_SHA256 = "540a1410b3cb92104fe732bc8316bd671c0638ff60ebe4d8d38a9c79596e791c"
+MANIFEST_SHA256 = "d128a51389dc090e7742b8af47406c9c25009593245603c8e1b85c3238a44865"
 NATIVE_PROFILE = ASSETS + "native-tools-v2.json"
 READER_MANIFEST = ASSETS + "reader-source-v2.json"
 EXPECTED_READER_VERSION = "6.16.1"
@@ -389,15 +389,32 @@ def reader_diagnostics():
         handler.close()
 
 
+def check_copies(build: Path, canonical: dict, inputs: dict) -> int:
+    require(set(canonical) == CANONICAL_NAMES, "canonical inventory differs")
+    checked = 0
+    for local, source in canonical.items():
+        require(read_direct(build / local) == inputs[source], "staged input changed: " + local)
+        checked += 1
+    return checked
+
+
 def check_navigation(rows: list[dict], expected: dict, bbox: bytes,
-                     pdf_text: list[str], poppler_text: list[str]) -> None:
+                     pdf_text: list[str], poppler_text: list[str]) -> int:
     wanted = expected["headings"]
+    require(type(expected["numeric_tolerance_pt"]) is float
+            and expected["numeric_tolerance_pt"] == 0.00001, "navigation tolerance changed")
+    for pages in (pdf_text, poppler_text):
+        require(type(pages) is list and len(pages) == 14
+                and all(type(text) is str and text.strip() for text in pages),
+                "incomplete text extraction")
+    require(bbox.strip(), "empty word inventory")
     require(len(rows) == len(wanted) == 30, "outline count changed")
     names = [row["destination_name"] for row in rows]
     require(len(set(names)) == 30, "heading destinations are not distinct")
     for actual, reference in zip(rows, wanted, strict=True):
         for key in ("title", "level", "destination_name", "destination_page"):
-            require(actual[key] == reference[key], "heading identity/page changed: " + key)
+            require(type(actual[key]) is type(reference[key]) and actual[key] == reference[key],
+                    "heading identity/page changed: " + key)
         prefix = "section*." if actual["level"] == 0 else "subsection*."
         require(actual["destination_name"].startswith(prefix), "heading destination level changed")
         for key in ("destination_x", "destination_y_from_top"):
@@ -412,13 +429,29 @@ def check_navigation(rows: list[dict], expected: dict, bbox: bytes,
         for key in ("x_min", "y_min", "y_max"):
             require(near(match[key], old[key], expected["numeric_tolerance_pt"]),
                     "visible heading coordinate changed: " + key)
-    for identifier in expected["identifiers"]:
+    required = {"actual_finite_bias": 2, "fiber_inverse_moment": 1,
+                "support_moment_bounds": 1, "projected_support_bias": 1, "mass_floor_bias": 1,
+                "Classical.choice": 1, "Quot.sound": 1, "propext": 1}
+    identifiers = expected["identifiers"]
+    require(type(identifiers) is list and len(identifiers) == len(required)
+            and {item["token"] for item in identifiers} == set(required),
+            "protected identifier inventory changed")
+    checked = 0
+    for identifier in identifiers:
         token = identifier["token"]
+        require(type(identifier["expected_count"]) is int
+                and identifier["expected_count"] == required[token],
+                "protected identifier count changed")
         for pages, key in ((pdf_text, "pypdf_pages"), (poppler_text, "poppler_pages")):
+            require(type(identifier[key]) is list
+                    and all(type(page) is int for page in identifier[key]),
+                    "invalid identifier page index")
             require([index for index, text in enumerate(pages, 1) if token in text]
                     == identifier[key]
                     and sum(text.count(token) for text in pages) == identifier["expected_count"],
                     "protected identifier is split, missing or duplicated: " + token)
+        checked += 1
+    return checked
 
 
 def read_https_uri_action(value: dict) -> str:
@@ -450,10 +483,10 @@ def pdf_observation(reader_module: ModuleType, raw: bytes, kind: str,
         require(opener is not None and set(opener) == {"/S", "/D"}
                 and str(opener["/S"]) == "/GoTo", "PDF opener changed")
         dest = opener["/D"]
-        require(len(dest) == 2 and str(dest[1]) == "/Fit"
-                and dest[0].idnum == first_ref.idnum
-                and dest[0].generation == first_ref.generation,
-                "PDF opener does not target its own first-page Fit")
+        first_page_fit = (len(dest) == 2 and str(dest[1]) == "/Fit"
+                          and dest[0].idnum == first_ref.idnum
+                          and dest[0].generation == first_ref.generation)
+        require(first_page_fit, "PDF opener does not target its own first-page Fit")
         uris, gotos, seen, objects = [], [], set(), 0
         forbidden = {"/JS", "/JavaScript", "/AA", "/Launch", "/EmbeddedFiles", "/EF",
                      "/RichMedia", "/SubmitForm", "/ImportData", "/GoToR", "/XFA"}
@@ -531,15 +564,17 @@ def pdf_observation(reader_module: ModuleType, raw: bytes, kind: str,
         if poppler and not poppler[-1].strip():
             poppler.pop()
         require(len(poppler) == len(texts), "Poppler page extraction changed")
+        checked = 0
         if kind == "full":
-            check_navigation(rows, navigation, bbox, texts, poppler)
+            require(navigation["pdf_sha256"] == digest(raw), "navigation names a different PDF")
+            checked = check_navigation(rows, navigation, bbox, texts, poppler)
             require(Counter(gotos) == Counter(row["destination_name"] for row in rows),
                     "internal GoTo inventory changed")
         else:
             require(not rows and not gotos, "summary outline inventory changed")
     return {"pages": len(texts), "headings": rows, "https_uris": uris,
-            "identifiers_checked": 8 if kind == "full" else 0,
-            "first_page_fit": True, "objects_observed": objects,
+            "identifiers_checked": checked,
+            "first_page_fit": first_page_fit, "objects_observed": objects,
             "scope": "Exact reviewed-artifact structural checks; no generic viewer safety or accessibility claim."}
 
 
@@ -616,7 +651,7 @@ def main() -> int:
         reader_copy = args.work_dir / "reader" / "pypdf"
         stage_reader_source(reader_copy, reader_bytes, snapshot)
         reader_module = import_pinned_reader(reader_copy)
-        navigation = runtime.strict_json(inputs[ASSETS + "navigation-v1.json"])
+        navigation = runtime.strict_json(inputs[ASSETS + "navigation-v2.json"])
         expected = manifest["outputs"][args.kind]
         produced = []
         for index in (1, 2):
@@ -712,9 +747,10 @@ def main() -> int:
             require(derived == inputs[ASSETS + args.kind + ".expected.tex"],
                     "corrected derived TeX correspondence differs")
             (build / "report.tex").write_bytes(derived)
+            copied = check_copies(build, manifest["canonical"], inputs)
             record(build / "TEX_LAYOUT_DERIVATION.json",
                    {"pandoc_sha256": digest(raw_tex), "derived_sha256": digest(derived),
-                    "kind": args.kind, "canonical_inputs_changed": False})
+                    "kind": args.kind, "canonical_copies_compared": copied})
             for number in (1, 2):
                 run("lualatex", ["-no-shell-escape", "-interaction=nonstopmode",
                     "-halt-on-error", "-file-line-error", "report.tex"], "lualatex-" + str(number))
@@ -743,7 +779,9 @@ def main() -> int:
             require(all(Path(selectors[name]).resolve(strict=True) == targets[name] for name in TOOLS),
                     "tool selectors changed during build")
             require(now() < deadline, "build finished after deadline")
-            row.update(status="exact_reviewed_pdf_reproduced", bytes=len(pdf), sha256=digest(pdf))
+            final_copies = check_copies(build, manifest["canonical"], inputs)
+            row.update(status="exact_reviewed_pdf_reproduced", bytes=len(pdf), sha256=digest(pdf),
+                       final_copies_compared=final_copies)
             produced.append(pdf)
         require(len(produced) == 2 and produced[0] == produced[1], "fresh PDF repetition differs")
         require(len(result["commands"]) == reg["maximum_commands"], "actual command roster differs")
@@ -752,8 +790,9 @@ def main() -> int:
                 stream.write(produced[0])
                 stream.flush()
                 os.fsync(stream.fileno())
-        result.update(status="two_fresh_exact_reviewed_pdfs_reproduced", build_count=2,
-                      pdf_sha256=digest(produced[0]), inputs_and_tools_unchanged=True)
+        snapshot.verify()
+        result.update(status="two_fresh_exact_reviewed_pdfs_reproduced", build_count=len(produced),
+                      pdf_sha256=digest(produced[0]))
     except BaseException as error:
         result["failure"] = repr(error)
         raise

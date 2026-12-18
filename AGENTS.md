@@ -916,6 +916,12 @@ python3 -I -B scripts/check-publication-links-self-test.py  # 4 controls + 111 h
 python3 -O -I -B scripts/check-publication-links-self-test.py
 python3 -I -S -B scripts/check-native-report-inputs.py   # three active profiles, six installed reports
 python3 -O -I -S -B scripts/check-native-report-inputs.py
+python3 -I -S -B scripts/check-native-report-results.py self-test
+python3 -O -I -S -B scripts/check-native-report-results.py self-test
+python3 -I -S -B audit/formal/sxpid3-decoded-real-means/evidence.py
+python3 -O -I -S -B audit/formal/sxpid3-decoded-real-means/evidence.py
+python3 -I -S -B audit/formal/sxpid3-decoded-real-means/self_test.py
+python3 -O -I -S -B audit/formal/sxpid3-decoded-real-means/self_test.py
 scripts/check-formal-pdf-set.sh                          # all declared formal papers and render contracts
 python3 -I -S -B scripts/check-post-publication-custody.py  # dated mainline/cleanup record
 python3 -O -I -S -B scripts/check-post-publication-custody.py
@@ -1202,7 +1208,12 @@ finite source counts gives no additional software coverage.
   case and make each negative case fail for its stated reason. For the
   [108-position count report](audit/formal/sxpid3-count-intervals/README.md),
   run the reader tests, matrix comparison, graph comparison and both complete
-  Lean replays. A reader test cannot discharge a proof obligation.
+  Lean replays. For the [six declarations on exact means](audit/formal/sxpid3-decoded-real-means/README.md),
+  require each named type, term and negative diagnostic in both modes. Keep the
+  original observer as historical source. A reader test cannot discharge a proof
+  obligation. For report builds, check the selected executables and registrations
+  before launch. Inspect the new records, streams and files after execution.
+  An inert control, a count or a zero exit alone gives no execution credit.
 - **Continuous support is declared, never inferred:** bare default continuous configs are
   intentionally non-runnable. Use the explicit absolute-continuity constructor only when every
   marginal and joint law required by that call has the stated full-dimensional population model.

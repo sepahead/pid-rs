@@ -34,9 +34,55 @@ An unequal-weight example has two copies of $0000$ and one copy of $0101$. Requi
 
 The November run joined the two import families and checked the type of the logarithm. A separate proposal specified weighted log products, two unequal-weight examples, cumulative means and an 18-step inverse defined directly from the rule order. Its type-only preparation has no recorded hosted result. On 1 December the six proofs compiled on the first submitted source. The first observer required full declaration names. Lean printed their short names, so that observer returned an incomplete result. A second observer printed full names and checked the identical proof. It used the original Lean 4.34.1 distribution, the fixed Mathlib revision and 9,715 identified dependency files. Stock fresh checking and two dependency scans covered the named claims. The allowed axioms were propositional extensionality, classical choice and quotient soundness. The expression reader loaded imports at trust level 1,025. The fresh checker rebuilt the eligible declarations in a fresh environment. The compiler, stock kernel, compiled imports, operating system and hardware are trust assumptions. No independent human review was available. [First observer](history/first-observer/original-result.json) · [Native checks and proof identities](observed/darwin.json) · [Review questions](REVIEW.md)
 
-The independent order-only real inverse, a separately encoded solver derivation, a universal check on submitted rounding intervals, and correspondence with the production program remain open. The five complete certificate programs retain their open decisions. The theorem concerns exact empirical information on three categorical sources. Continuous or mixed variables, population inference, and predictive or causal gains require other assumptions and evidence.
+A later study derives the inverse from the order and checks intervals on typed reports. Its scope excludes the report file reader and the production program. A separately encoded solver derivation also remains open. The five complete certificate programs retain their open decisions. The theorem concerns exact empirical information on three categorical sources. Continuous or mixed variables, population inference, and predictive or causal gains require other assumptions and evidence.
 
 The Ubuntu x86-64 run rebuilt the original inputs and checked all six proofs twice. Both runs reported the same complete type and proof records as the arm64 macOS check. Each run rejected the reversed sign. Both platforms used the same compiler, mathematics library and formal statements. This is cross-platform replay with shared mathematical assumptions. [Hosted run](https://github.com/sepahead/pid-rs/actions/runs/46606711501) · [Proof identities and kernel assumptions](observed/linux.json) · [Native outputs](observed/linux-native-streams.tar.gz)
+
+## Which evidence establishes a replay?
+
+**Reader correction, 18 December 2026.** A pair of incomplete summaries can agree.
+The previous final comparison accepted two empty lists of declarations represented
+as empty objects and the same invented proof digest. The earlier observer also
+accepted a Boolean expression index and a truncated negative diagnostic in isolated
+reader tests. These are errors in the acceptance checks. The archived runs contain
+all six declarations and the complete failed comparison.
+
+The [current reader](evidence.py) checks the selected proof, original input
+manifests and full native streams. A declaration has a name, a defining module,
+a type expression and a proof expression. The two expressions have distinct roots
+in one list of nodes. The six records contain 4,525 nodes in total. The reader
+also checks the dependency lists, the printed propositions and the three allowed
+axioms. It requires the complete type mismatch for the reversed sign. That error
+is expected only in the rejected file. The original acquisition also rejects a
+real logarithm in a position for a natural number. Its error message contains a
+compiler recovery term. No compiled module from that failure is accepted.
+
+Run these commands from the repository root to inspect the two archives and
+to test the reader against 65 changes. The commands do not execute Lean.
+
+```sh
+python3 -I -S -B audit/formal/sxpid3-decoded-real-means/evidence.py
+python3 -I -S -B -O audit/formal/sxpid3-decoded-real-means/evidence.py
+python3 -I -S -B audit/formal/sxpid3-decoded-real-means/self_test.py
+python3 -I -S -B -O audit/formal/sxpid3-decoded-real-means/self_test.py
+```
+
+For a new run the [driver](hosted.py) checks the original acquisition, its
+53 commands and 15 stages. It runs the protected observer once per Python mode.
+Each mode must have four successful compilations, four fresh checks, one rejected
+sign and six complete declaration records. The driver checks the source copies,
+the compiled files, the command lines and the actual streams before it writes a
+successful conclusion. The [original observer](verify.py) alone does not establish
+this stronger comparison. An archive comparison cannot establish that a fresh
+process ran. The live check assumes a trusted runner, comparison code and inputs.
+No check here establishes correspondence to a compiled Rust routine.
+
+The 18 December macOS runs used the 25 rebuilt original modules. Their
+[ordinary](replay-20261218/darwin-ordinary.json) and
+[optimized](replay-20261218/darwin-optimized.json) receipts each contain
+15 command results. The native streams matched the original macOS archive
+byte for byte. The reader reuses that one copy for both receipts. This is
+a repeat with shared sources, kernel and library.
 
 ## Reproduce the formal check
 

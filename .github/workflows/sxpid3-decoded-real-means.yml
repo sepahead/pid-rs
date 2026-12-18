@@ -28,7 +28,10 @@ jobs:
           root="$RUNNER_TEMP/three-source-real"
           mkdir -p "$root/evidence"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          git rev-parse HEAD 'HEAD^{tree}' > "$root/evidence/event.txt"
+          python3 -I -S -B audit/formal/sxpid3-decoded-real-means/evidence.py
+          python3 -I -S -B -O audit/formal/sxpid3-decoded-real-means/evidence.py
+          python3 -I -S -B audit/formal/sxpid3-decoded-real-means/self_test.py
+          python3 -I -S -B -O audit/formal/sxpid3-decoded-real-means/self_test.py
           python3 -I -S -B audit/formal/sxpid3-decoded-real-means/hosted.py --root "$root"
       - name: Retain the native streams from all completed steps
         if: ${{ always() }}

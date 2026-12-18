@@ -155,13 +155,28 @@ def read_pinned(snapshot: object, path: Path, pin: object, label: str) -> bytes:
     return raw
 
 
-def verify_recorder(build: Path, tex_root: Path, profile: dict, snapshot: object) -> None:
-    """Reject undeclared external recorder inputs; owned cache is generated state."""
-    allowed_local = {"publication.tex", "body.tex", "recording-roles.pdf",
-                     "signed-cancellation.pdf", "or-event-pooling.pdf", "pid-rs-report-tables.sty",
-                     "pid-rs-workflow-publication.sty", "recorded-office-sensors.aux",
-                     "recorded-office-sensors.out", "recorded-office-sensors.toc"}
-    for line in (build / "recorded-office-sensors.fls").read_text().splitlines():
+REQUIRED_LOCAL = frozenset({
+    "publication.tex", "body.tex", "recording-roles.pdf", "signed-cancellation.pdf",
+    "or-event-pooling.pdf", "pid-rs-report-tables.sty", "pid-rs-workflow-publication.sty",
+})
+FORMAT_FILE = "texmf-var/web2c/luahbtex/lualatex.fmt"
+
+
+def verify_recorder(build: Path, tex_root: Path, profile: dict, snapshot: object,
+                    recorder: Path) -> dict:
+    """Check one pass. A TeX log describes reported reads, not all operating-system reads."""
+    allowed_local = REQUIRED_LOCAL | {"recorded-office-sensors.aux",
+                                      "recorded-office-sensors.out", "recorded-office-sensors.toc"}
+    captured, external, outputs = set(), set(), set()
+    raw = snapshot.read(recorder)
+    lines = raw.decode("utf-8").splitlines()
+    require([line for line in lines if line.startswith("PWD ")] == ["PWD " + str(build)],
+            "missing or wrong recorder working directory")
+    for line in lines:
+        if line.startswith("OUTPUT "):
+            path = Path(line[7:])
+            outputs.add((path if path.is_absolute() else build / path).resolve())
+            continue
         if not line.startswith("INPUT "):
             continue
         path = Path(line[6:])
@@ -171,13 +186,21 @@ def verify_recorder(build: Path, tex_root: Path, profile: dict, snapshot: object
             relative = str(path.relative_to(tex_root))
             require(relative in profile["tex_files"], "undeclared TeX input: " + relative)
             read_pinned(snapshot, path, profile["tex_files"][relative], relative)
+            external.add(relative)
         elif path.is_relative_to(build):
             relative = path.relative_to(build)
+            captured.add(str(relative))
             require(str(relative) in allowed_local
                     or relative.parts[0] in {"cache", "fonts", "texmf-var"},
                     "undeclared local TeX input: " + str(relative))
         else:
             raise RuntimeError("TeX recorder input outside captured roots: " + str(path))
+    require(REQUIRED_LOCAL <= captured, "missing recorder inputs: "
+            + ", ".join(sorted(REQUIRED_LOCAL - captured)))
+    require(FORMAT_FILE in external, "missing recorded LuaLaTeX format")
+    require(build / "recorded-office-sensors.pdf" in outputs, "missing recorded PDF output")
+    return {"recorder_sha256": sha(raw), "local_inputs": sorted(captured),
+            "tex_inputs": sorted(external), "output": "recorded-office-sensors.pdf"}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -382,11 +405,18 @@ def main(argv: list[str] | None = None) -> int:
             record(build / "BODY_INPUT.json", {"body.tex": {
                 "sha256": sha(sources[ASSETS + "body.expected.tex"]),
                 "bytes": len(sources[ASSETS + "body.expected.tex"])}})
+            active = build / "recorded-office-sensors.fls"
             for number in (1, 2):
+                require(not active.exists() and not active.is_symlink(), "stale TeX recorder")
                 run([selectors["lualatex"], "-no-shell-escape", "-interaction=nonstopmode",
                      "-halt-on-error", "-file-line-error", "-recorder",
                      "-jobname=recorded-office-sensors", "publication.tex"], "lualatex-" + str(number))
-                verify_recorder(build, tex_root, profile, snapshot)
+                require(active.is_file() and not active.is_symlink(), "new TeX recorder absent")
+                retained = build / f"pass-{number}.fls"
+                require(not retained.exists() and not retained.is_symlink(), "recorder slot taken")
+                active.rename(retained)
+                observed = verify_recorder(build, tex_root, profile, snapshot, retained)
+                record(build / f"pass-{number}.json", observed)
                 log_command = [selectors["bash"], str(root / "scripts/check-formal-pdf-log.sh")]
                 if number == 1:
                     log_command.append("--intermediate")
@@ -396,8 +426,10 @@ def main(argv: list[str] | None = None) -> int:
             if reference_bytes is not None:
                 require(pdf == reference_bytes, "rebuilt PDF differs from the admitted reference")
             produced.append(pdf)
+            for name in ("pass-1.fls", "pass-2.fls", "recorded-office-sensors.pdf"):
+                snapshot.read(build / name)
         guard()
-        require(all(pdf == produced[0] for pdf in produced), "fresh repeated PDFs differ")
+        require(len(produced) == 2 and produced[0] == produced[1], "fresh repeated PDFs differ")
         if output is not None:
             direct_directory(output.parent)
             with output.open("xb") as stream:
@@ -407,7 +439,8 @@ def main(argv: list[str] | None = None) -> int:
         guard()
         result.update(status="exact_reference_reproduced" if args.exact else "discovery_requires_artifact_review",
                       builds=len(produced), pdf_sha256=sha(produced[0]), pdf_bytes=len(produced[0]),
-                      sources_and_tools_unchanged=True,
+                      recorders=[sha(snapshot.read(work / f"build-{build_number}" / f"pass-{pass_number}.fls"))
+                                 for build_number in (1, 2) for pass_number in (1, 2)],
                       link_review="existing staged publication-link gate required; no new reader executed",
                       visual_review="separate actual page/font/navigation review required")
         print("OK: recorded sensors " + result["status"] + "; builds=" + str(len(produced)))

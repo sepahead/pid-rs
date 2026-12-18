@@ -116,34 +116,34 @@
       "observation": {
         "first_page_fit": true,
         "font_rows": [
-          "NEERHR+SourceSansPro-Semibold        CID Type 0C       Identity-H       yes yes yes     18  0",
-          "LHINJS+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes     19  0",
-          "UFOQVA+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     20  0",
-          "KATMDG+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     21  0",
-          "VYBYQL+LMRoman10-Italic              CID Type 0C       Identity-H       yes yes yes     26  0",
-          "PAMASM+LMMono10-Regular              CID Type 0C       Identity-H       yes yes yes     29  0",
-          "GXXUZH+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     37  0",
-          "BZPFCH+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     38  0",
-          "RKSFIJ+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     40  0",
-          "VPMJCR+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     64  0",
-          "KDNMOI+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     77  0",
-          "MXTYOV+SourceSansPro-Bold            Type 1C           WinAnsi          yes yes yes     87  0",
-          "NUAKXB+SourceSansPro-Regular         Type 1C           WinAnsi          yes yes yes     88  0",
-          "HZOILC+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes     89  0",
-          "KXXNTT+SourceSansPro-Bold            CID Type 0C       Identity-H       yes yes yes     90  0",
-          "IVSZPL+SourceSansPro-Bold            Type 1C           WinAnsi          yes yes yes    126  0",
-          "STVLCY+SourceSansPro-Regular         Type 1C           WinAnsi          yes yes yes    127  0",
-          "GIOCCD+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes    128  0",
-          "MOAWQH+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes    129  0",
-          "NHJZOU+SourceSansPro-Bold            CID Type 0C       Identity-H       yes yes yes    130  0",
-          "VQHAYL+SourceSansPro-Bold            Type 1C           WinAnsi          yes yes yes    170  0",
-          "RKKAEK+SourceSansPro-Regular         Type 1C           WinAnsi          yes yes yes    171  0",
-          "BMZABT+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes    172  0",
-          "WFGEGQ+SourceSansPro-Bold            CID Type 0C       Identity-H       yes yes yes    173  0",
-          "UOTARH+SourceSansPro-Bold            Type 1C           WinAnsi          yes yes yes    224  0",
-          "NEJSRB+SourceSansPro-Regular         Type 1C           WinAnsi          yes yes yes    225  0",
-          "MPMCTI+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes    226  0",
-          "LMFKZZ+SourceSansPro-Bold            CID Type 0C       Identity-H       yes yes yes    227  0"
+          "NEERHR+SourceSansPro-Semibold        CID Type 0C       Identity-H       yes yes yes     20  0",
+          "CSQZRL+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes     21  0",
+          "UFOQVA+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     22  0",
+          "KATMDG+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     23  0",
+          "VYBYQL+LMRoman10-Italic              CID Type 0C       Identity-H       yes yes yes     28  0",
+          "PAMASM+LMMono10-Regular              CID Type 0C       Identity-H       yes yes yes     31  0",
+          "GXXUZH+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     39  0",
+          "BZPFCH+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     40  0",
+          "RKSFIJ+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     42  0",
+          "VPMJCR+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     60  0",
+          "KDNMOI+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     74  0",
+          "MXTYOV+SourceSansPro-Bold            Type 1C           WinAnsi          yes yes yes     83  0",
+          "NUAKXB+SourceSansPro-Regular         Type 1C           WinAnsi          yes yes yes     84  0",
+          "HZOILC+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes     85  0",
+          "KXXNTT+SourceSansPro-Bold            CID Type 0C       Identity-H       yes yes yes     86  0",
+          "IVSZPL+SourceSansPro-Bold            Type 1C           WinAnsi          yes yes yes    122  0",
+          "STVLCY+SourceSansPro-Regular         Type 1C           WinAnsi          yes yes yes    123  0",
+          "GIOCCD+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes    124  0",
+          "MOAWQH+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes    125  0",
+          "NHJZOU+SourceSansPro-Bold            CID Type 0C       Identity-H       yes yes yes    126  0",
+          "VQHAYL+SourceSansPro-Bold            Type 1C           WinAnsi          yes yes yes    166  0",
+          "RKKAEK+SourceSansPro-Regular         Type 1C           WinAnsi          yes yes yes    167  0",
+          "BMZABT+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes    168  0",
+          "WFGEGQ+SourceSansPro-Bold            CID Type 0C       Identity-H       yes yes yes    169  0",
+          "UOTARH+SourceSansPro-Bold            Type 1C           WinAnsi          yes yes yes    220  0",
+          "NEJSRB+SourceSansPro-Regular         Type 1C           WinAnsi          yes yes yes    221  0",
+          "MPMCTI+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes    222  0",
+          "LMFKZZ+SourceSansPro-Bold            CID Type 0C       Identity-H       yes yes yes    223  0"
         ],
         "geometry": [
           [
@@ -306,7 +306,7 @@
             "page": 1,
             "title": "1. The question and the named PID",
             "x": 62.362,
-            "y": 335.329
+            "y": 345.898
           },
           {
             "level": 1,
@@ -314,7 +314,7 @@
             "page": 2,
             "title": "Complete-data law and row meaning",
             "x": 62.362,
-            "y": 739.136
+            "y": 779.528
           },
           {
             "level": 0,
@@ -322,7 +322,7 @@
             "page": 2,
             "title": "2. Shared exclusions and signed atoms, from definitions",
             "x": 62.362,
-            "y": 520.593
+            "y": 565.877
           },
           {
             "level": 1,
@@ -330,7 +330,7 @@
             "page": 3,
             "title": "Entropy and the reconstruction link",
             "x": 62.362,
-            "y": 739.267
+            "y": 779.528
           },
           {
             "level": 1,
@@ -338,7 +338,7 @@
             "page": 3,
             "title": "Two sources",
             "x": 62.362,
-            "y": 510.249
+            "y": 560.584
           },
           {
             "level": 0,
@@ -346,7 +346,7 @@
             "page": 3,
             "title": "3. Why predictive log loss gives an information objective",
             "x": 62.362,
-            "y": 267.661
+            "y": 320.126
           },
           {
             "level": 1,
@@ -354,7 +354,7 @@
             "page": 3,
             "title": "The locally checked finite-law foundation",
             "x": 62.362,
-            "y": 208.115
+            "y": 267.859
           },
           {
             "level": 1,
@@ -362,7 +362,7 @@
             "page": 5,
             "title": "Conditional prediction and sensor information",
             "x": 62.362,
-            "y": 231.658
+            "y": 304.939
           },
           {
             "level": 0,
@@ -370,7 +370,7 @@
             "page": 8,
             "title": "4. Exactly which atoms matter when sensors are unavailable?",
             "x": 62.362,
-            "y": 662.892
+            "y": 735.874
           },
           {
             "level": 0,
@@ -394,7 +394,7 @@
             "page": 11,
             "title": "Why separate independence checks are insufficient",
             "x": 62.362,
-            "y": 417.818
+            "y": 424.994
           },
           {
             "level": 0,
@@ -410,7 +410,7 @@
             "page": 12,
             "title": "Why pursue a three-source MGW decomposition?",
             "x": 62.362,
-            "y": 216.538
+            "y": 220.23
           },
           {
             "level": 0,
@@ -506,7 +506,7 @@
             "page": 22,
             "title": "One conservative finite-sample rule",
             "x": 62.362,
-            "y": 497.187
+            "y": 502.479
           },
           {
             "level": 0,
@@ -538,7 +538,7 @@
             "page": 25,
             "title": "12. Current project functions and the missing connections",
             "x": 62.362,
-            "y": 344.461
+            "y": 351.637
           },
           {
             "level": 0,
@@ -546,7 +546,7 @@
             "page": 26,
             "title": "13. Rust implementation and computational cost",
             "x": 62.362,
-            "y": 459.61
+            "y": 492.934
           },
           {
             "level": 1,
@@ -554,7 +554,7 @@
             "page": 28,
             "title": "Approximation and formal evidence",
             "x": 62.362,
-            "y": 612.088
+            "y": 666.284
           },
           {
             "level": 1,
@@ -562,7 +562,7 @@
             "page": 28,
             "title": "How verification supports the study",
             "x": 62.362,
-            "y": 204.518
+            "y": 258.715
           },
           {
             "level": 0,
@@ -603,12 +603,6 @@
           "https://github.com/sepahead/pid-rs/blob/main/audit/evidence/occupancy-fixed-predictor-loss-decomposition-2026-09-10.md",
           "https://github.com/sepahead/pid-rs/blob/main/audit/evidence/real-occupancy-sensors-example-2026-09-08.md",
           "https://github.com/sepahead/pid-rs/blob/main/audit/formal/LEAN_4_33_FREEZE_AND_REPLAY.md",
-          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-finite-logscore/PUBLICATION.md",
-          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-finite-logscore/PUBLICATION.md",
-          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-finite-logscore/PUBLICATION.md",
-          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-finite-logscore/PUBLICATION.md",
-          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-finite-logscore/PUBLICATION.md",
-          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-finite-logscore/PUBLICATION.md",
           "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-finite-logscore/PUBLICATION.md",
           "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-finite-logscore/PUBLICATION.md",
           "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-finite-logscore/PUBLICATION.md",
@@ -717,17 +711,17 @@
           "subsection*.8"
         ],
         "pages": 29,
-        "poppler_bbox_sha256": "6da1c4dc66795c1bfc15bb296bdf6a8a3b7e86546b3458ec571023ded8e6419d",
-        "poppler_layout_sha256": "2be86211b2fa76b1e883f2b748a01588e251fd997d067451ff9e101a6edc348a",
+        "poppler_bbox_sha256": "3f189c2537933b89af978051ca1d4c825eebd7fba0760f41a25571d546f33e27",
+        "poppler_layout_sha256": "023d342e6d938300032f27286c10f96c3581f902e51b596bc83e18d9b33ccc14",
         "pypdf_text_sha256": [
-          "a7cedae5a2084ee9656142a6e26ad4922bed101d8e997a7375d12751deb8d343",
-          "1f0ae220ad292e4c81ba40edc9e258c5295bd81efcc731077762d77140e4d46e",
-          "2a6195a3d3afea97260bd7eedb9042f95579a41f076abf0459676780047349a9",
-          "257f83eb9a13bb0fdbe89784e68ced15ef2922cadbcac9b92be86090d6f14cbf",
-          "2111b14b28a831db0767ec029eb8ea6b9921a150bd6413defcbf6f88d48622a4",
-          "0a90418354d3b4ac471596df425b1d08524d88fd0dddc03245b6a8f0874c1c31",
-          "63c4e360cd2ba3ec8a04c0d5f9c9972537b0acc0b080b0db65ba56f3c74fb6e7",
-          "ff3f324ad157af1d9dd7af20afe17e7ca00db46c81be0914f0c8b892f29f9285",
+          "b68006972f26812badcdc1db37f395e3543d8379aa9dc645b43e25838dc9f405",
+          "b6d9d2c5f6db32f08abcaf6a280b71d22574655177d9f99b47aa501c023434e2",
+          "4f9b503b9e50c7af311cc60ec89b97905754c7b40b91b9782dea823e01d32d6a",
+          "17922578dfc0760bc7baa173e296a00788e5ab07433d778a2b8f3980def1038e",
+          "5e1641b6a8cc813cebd6b1ad6bcae8de877b969b049af50ce0581c944cf136c1",
+          "67ddc90512e5280830d703af9364cf5020bb39f523ed96c2fae88fb93b656f32",
+          "be8719342bc087ce5c34fab0162ad87daf4ffe61f8696494e445ab9c2debc457",
+          "a850b00040bfaf96b7534602128b37ec5d0f37fd9ca1f3ded0991cbfe1b66fa3",
           "114bb48398b3740deb304fbb093dc575d34cd85396b47c219dcc0e9cfe8d876c",
           "3886246ca6aa2367a3c069dcf176719cd479ec5b0992643c3d1eaa2525d61a4c",
           "654b8eca494ab43282752da02272d3c1f9805653d85d26f18e4952205687bdc1",
@@ -744,10 +738,10 @@
           "89cba93aad7ae904b94dc7bb5a898d60bde2a47139a2c1cec303b161fb188c8b",
           "a9e428469e1a8bdf9e550871777c29f8ba96ecc48a6d19aca0c3c81b7eb8a401",
           "d3714774da1ab9a091b20a6632fd62d746858e4506259566209a364ca2fb5f9b",
-          "23560687830792d58e8f5bab171649ba696807e09b2dbe5571d6606b8f278c06",
-          "62f254dffa527d21c5d6058e0bc033810a041f98c841c8983dfe53c795500b8a",
-          "98d5dbb1e90f535a8f65653bad08aad23ac42bc585fdeebba4b4591fd7127290",
-          "edfce3d28a0d8ad6c434240aeb5e47222ff74e6a54a6d550088958bbb0cfcd4b",
+          "8ed363fb9711c265d80a0b8192b24baa76d2c863b997f4dffcdf7888f0179872",
+          "4d39bbf1620d8bbd1a7d6a9d75d9ca53bd6f67e02ff0b9a753f25b938f13cf27",
+          "0293c7320f463cd8802802b10a8b164a6047c96bed1a9456ae1629ac4f4e2e0e",
+          "42ed6f7b1969f6f601b92f8d0d0cad467f00474501343887589a37a60d3636ee",
           "0ccdea0e9ba82063a7840b4da779ea7c7c0985343308b9fab215899629e2bff9"
         ],
         "root_keys": [
@@ -782,18 +776,18 @@
       "observation": {
         "first_page_fit": true,
         "font_rows": [
-          "LEARLL+SourceSansPro-Semibold        CID Type 0C       Identity-H       yes yes yes     18  0",
-          "TBMNKA+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes     19  0",
-          "EYODLN+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     20  0",
-          "GFGMOK+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     21  0",
-          "UMEWHN+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     23  0",
-          "EJTVBC+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     24  0",
-          "MSBLHP+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     25  0",
-          "VQHAYL+SourceSansPro-Bold            Type 1C           WinAnsi          yes yes yes     34  0",
-          "RKKAEK+SourceSansPro-Regular         Type 1C           WinAnsi          yes yes yes     35  0",
-          "BMZABT+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes     36  0",
-          "WFGEGQ+SourceSansPro-Bold            CID Type 0C       Identity-H       yes yes yes     37  0",
-          "OPYHFL+LMRoman10-Italic              CID Type 0C       Identity-H       yes yes yes     88  0"
+          "QTAJFZ+SourceSansPro-Semibold        CID Type 0C       Identity-H       yes yes yes     20  0",
+          "KFAHXD+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes     21  0",
+          "EYODLN+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     22  0",
+          "GFGMOK+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     23  0",
+          "UMEWHN+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     25  0",
+          "EJTVBC+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     26  0",
+          "MSBLHP+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     27  0",
+          "VQHAYL+SourceSansPro-Bold            Type 1C           WinAnsi          yes yes yes     36  0",
+          "RKKAEK+SourceSansPro-Regular         Type 1C           WinAnsi          yes yes yes     37  0",
+          "BMZABT+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes     38  0",
+          "WFGEGQ+SourceSansPro-Bold            CID Type 0C       Identity-H       yes yes yes     39  0",
+          "OPYHFL+LMRoman10-Italic              CID Type 0C       Identity-H       yes yes yes     90  0"
         ],
         "geometry": [
           [
@@ -833,7 +827,7 @@
             "page": 1,
             "title": "The practical finding",
             "x": 62.362,
-            "y": 489.607
+            "y": 496.588
           },
           {
             "level": 1,
@@ -857,7 +851,7 @@
             "page": 3,
             "title": "Rust implementation and computational cost",
             "x": 62.362,
-            "y": 480.198
+            "y": 487.374
           },
           {
             "level": 0,
@@ -865,7 +859,7 @@
             "page": 3,
             "title": "The ecosystem connection",
             "x": 62.362,
-            "y": 287.998
+            "y": 302.35
           },
           {
             "level": 0,
@@ -915,8 +909,8 @@
           "subsection*.3"
         ],
         "pages": 5,
-        "poppler_bbox_sha256": "950a3d706b3f02226d2759a03b6a2ec5d398254e2e597c065a623b4ead0e664f",
-        "poppler_layout_sha256": "81bd0c916dcddd7d7213e0f6d18b935b998caa9d4d0193411dce7fb9b2b4eaee",
+        "poppler_bbox_sha256": "2e50b752979fdeacf48eba134c3c9f3c7ec54a9fa3ed5242975dffc71f2794ff",
+        "poppler_layout_sha256": "1ee8b6d1ceb26f836f6c6ced59b26376f236f1920e26f8492cd7a1c0c3cd9458",
         "pypdf_text_sha256": [
           "8fed687ce75f09fe3cc4a9120459b9b0cc7d4642f90efd947347577072175f92",
           "61f690b3fa775a65ae42cb087b4111fef40286d71c4359be6113c33e49a2015b",

@@ -3271,9 +3271,10 @@ requests with status 2 before reading an execution registration or launching a p
 The 95 inert builder controls run in normal and optimized Python. They include an in-memory
 reader substitute that exercises the actual observer and its conversion to JSON text. The aggregate
 also exercises, in both Python modes,
-79 inert dispatch cases: all 29 required fields are checked before registered work; missing and
-empty values must start zero calls. The suite checks original deadline forwarding, all eight
-failure positions, and status 2 for each cross refusal. Its retained old-position control exposes
+81 inert dispatch cases. All 29 required fields are checked before registered work.
+Missing and empty values must start zero calls. The suite checks original deadline
+forwarding, failure at either initial check or any of the eight registered calls
+and status 2 for each cross refusal. Its late guard exposes the two checks and
 four consumed bias calls. The control substitutes execute no PDF builder, parser, renderer
 or prover. Exact aggregate runs require the `PID_RS_DERIVATIVE_*` inputs listed in the publication
 contract; inventory-only and cross mode require none of them. All new registration-bound work
@@ -3320,6 +3321,18 @@ historical execution results. These local artifact results add no theorem, hoste
 confidence guarantee or Rust refinement. Original proof manifests,
 failed attempts and superseded publication inputs remain preserved.
 
+The [18 December record](../audit/evidence/verification-readers-2026-12-18.md)
+covers the corrected reports, the 168 bias cases and the earlier failures.
+The aggregate runs `check-native-report-results.py before` after the variable
+guards. It checks all four Python selectors, the twelve registrations and all
+fifteen fresh output locations. The `after` phase binds each case outcome,
+the command records, the streams and the fourteen PDF copies. Its inputs
+are the original environment and the files produced by those commands.
+Run `python3 -I -S -B scripts/check-native-report-results.py self-test`
+and repeat with `-O` to test the reader without launching a producer.
+See the [expected cases and command arguments](../audit/evidence/native-report-checks-v1.json).
+A substituted command that exits zero supplies no evidence.
+
 The exact aggregate requires thirteen externally supplied bias values, listed in the publication
 contract: one Python selector, three values per control mode, and three per producer kind. After
 inventory it runs normal and optimized inert controls, then full and summary production, before
@@ -3346,7 +3359,7 @@ cap or general cross-toolchain reproduction.
 
 Run `python3 -I -S -B scripts/check-native-report-inputs.py` and repeat with `-O` before
 registration. This also checks the two bias and two derivative reports. The three current
-lists have 27, 11 and 23 entries. They share inputs. The bias list includes its two PDFs.
+lists have 28, 11 and 23 entries. They share inputs. The bias list includes its two PDFs.
 The [Linux workflow](../.github/workflows/real-log-library-read.yml) checks file identity,
 including a rejection test for the obsolete publication note. Reproduction requires the
 separate registered native builds and controls.
@@ -3369,21 +3382,21 @@ fresh paths and original deadlines. A copied-root registration cannot be reused 
 The two controls and two `--exact --check` producer calls follow the existing registered
 bias/derivative calls and precede the longer PDF gates. Budget all twelve early calls within their
 original windows. The aggregate forwards the original endpoints and creates no new clock.
-The sensor controls declare 109 cases per Python mode; full and overview production declare 66
+The sensor controls declare 109 cases per Python mode. Full and overview production declare 68
 and 62 primary native commands respectively, including two builds per kind. These are inventories,
 not observed pass counts or proofs.
 
 Inventory-only and cross-toolchain modes require none of those sensor registration values. Both
 sensor kinds must refuse `--cross-toolchain` with status 2 before a registration read or native
 launch. A zero status or any other refusal status fails the aggregate. The sensor dispatch
-self-test runs in normal and optimized Python with inert call-recording substitutes. It covers
+self-test runs 85 cases per mode with inert substitutes that record the calls. It covers
 missing/empty bindings, argument and deadline forwarding, failure propagation and both refusal
 branches; it launches no publication producer, parser, renderer or prover. Aggregate dispatch
 checks do not replace the external caller's custody or rendered-page review.
 
 The [recorded office-sensor document](../audit/evidence/real-occupancy-sensors-example-2026-09-08.md)
 uses `build-recorded-office-sensors-pdf.py` and the fixed input profile in
-`audit/formal/latex/real-occupancy-sensors/publication-inputs-v14.json`. The v14 profile binds the method catalog after the logistic, experimental count-score and distance-spread corrections. The v13 profile records the office report’s recording order, door conditions and occupancy tie rule, along with the finite-source theorem premises in `METHODS.md`. The v12 profile records the structural-paper citation and descriptor-transfer condition in `METHODS.md`. The v11 profile records the distinction between FA-2 ergodic convergence and finite-sample dependence bounds. The v10 profile bound the clarification of ergodic sampling, tuple-copy targets and the binary64 denominator threshold for Shannon ratios. The v9 profile bound the target-based Shannon degree arithmetic. The v8 profile bound the source and typeset definition of the two forecast scores. Profiles v1–v7 retain the prior bindings.
+`audit/formal/latex/real-occupancy-sensors/publication-inputs-v15.json`. The current reader checks the seven named local inputs and the LuaLaTeX format in a new recorder file on each pass. The 36 synthetic controls include missing and empty records. The v14 profile bound the method catalog after the logistic, experimental count-score and distance-spread corrections. The v13 profile records the office report’s recording order, door conditions and occupancy tie rule, along with the finite-source theorem premises in `METHODS.md`. The v12 profile records the structural-paper citation and descriptor-transfer condition in `METHODS.md`. The v11 profile records the distinction between FA-2 ergodic convergence and finite-sample dependence bounds. The v10 profile bound the clarification of ergodic sampling, tuple-copy targets and the binary64 denominator threshold for Shannon ratios. The v9 profile bound the target-based Shannon degree arithmetic. The v8 profile bound the source and typeset definition of the two forecast scores. Profiles v1–v7 retain the prior bindings.
 The v5 successor added the negative OR-forecast comparison, its portable reproduction
 evidence and the third figure. The v6 successor only pins the regenerated `METHODS.md` after the
 intrinsic-dimension provenance correction. The v7 successor pins the November revision of
@@ -3434,7 +3447,7 @@ bind the citation corrections and Sepehr Mahmoudian author header and byline. Se
 hashes bind each figure PDF. Citation controls retain the author header and change only the label
 or URL; separate Markdown controls reject a missing or changed author and unrelated source changes.
 The current input profile is
-`audit/formal/latex/mgw-fixed-world/publication-inputs-v17.json`. The v17 profile binds the method catalog after the logistic, experimental count-score and distance-spread corrections. The v16 profile records the finite-source theorem premises in `METHODS.md` and the revised account of the recordings and occupancy tie rule in the linked office report. The v15 profile records the structural-paper citation and descriptor-transfer condition in `METHODS.md`. The v14 profile records the distinction between FA-2 ergodic convergence and finite-sample dependence bounds. The v13 profile bound the clarification of ergodic sampling, tuple-copy targets and the binary64 denominator threshold for Shannon ratios. The v12 profile bound the target-based Shannon degree arithmetic. The v11 profile bound the cited office report's scoring-rule revision. Profiles v1–v10 retain the earlier source identities.
+`audit/formal/latex/mgw-fixed-world/publication-inputs-v18.json`. The v17 profile bound the method catalog after the logistic, experimental count-score and distance-spread corrections. The v16 profile records the finite-source theorem premises in `METHODS.md` and the revised account of the recordings and occupancy tie rule in the linked office report. The v15 profile records the structural-paper citation and descriptor-transfer condition in `METHODS.md`. The v14 profile records the distinction between FA-2 ergodic convergence and finite-sample dependence bounds. The v13 profile bound the clarification of ergodic sampling, tuple-copy targets and the binary64 denominator threshold for Shannon ratios. The v12 profile bound the target-based Shannon degree arithmetic. The v11 profile bound the cited office report's scoring-rule revision. Profiles v1–v10 retain the earlier source identities.
 The v8 profile was a dependency-only successor of v7. It pinned the revised recorded-office
 Markdown, which this paper's source map binds, and kept the v7 authored-paper references. The v9
 profile pinned the September revision of `METHODS.md`. The v10 profile pinned its November revision.
@@ -3529,7 +3542,11 @@ python3 -O -I -S -B scripts/check-source-coupling-compression-pdf-self-test.py -
 python3 -I -S -B scripts/build-source-coupling-compression-pdf.py --cross-toolchain
 ```
 
-The full controls retain actual mutated source/PDF fixtures and exercise metadata, fonts,
+The full set has six positive cases and 80 intended rejections. A single
+reviewed sRGB output intent identifies the print color profile. The reader
+rejects its use as an action, another reference or a changed profile.
+The controls retain the changed PDFs in gzip files and verify their decoded
+bytes against the intended changes. They exercise metadata, fonts,
 actions, process errors, limits and real shell dispatch. The nine wiring controls retain each
 complete mutated shell gate in a gzip file. They read it back, check the decoded bytes against
 the intended mutation and test those bytes. The controls require fresh output and deadline

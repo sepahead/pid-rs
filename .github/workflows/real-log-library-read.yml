@@ -124,14 +124,13 @@ jobs:
             done
             python3 "${flags[@]}" "$field/self_test.py"
             python3 "${flags[@]}" "$field/map.py" | cmp - "$field/DEPENDENCIES.md"
-            out="$RUNNER_TEMP/count-$mode"
+            # Write directly to the retained tree. Keep partial output when
+            # compilation or a later comparison rejects a record.
+            out="$RUNNER_TEMP/real-log-results/count-$mode"
             python3 "${flags[@]}" "$field/replay.py" \
               --bin "$RUNNER_TEMP/lean-4.34.1-linux/bin" \
               --library "$RUNNER_TEMP/real-log-mathlib" --out "$out"
             python3 "${flags[@]}" "$field/basis.py" "$out/source"
-            dst="$RUNNER_TEMP/real-log-results/count-$mode"
-            mkdir "$dst"
-            cp "$out"/{commands,terms}.json "$dst/"
             cmp "$field/terms.json" "$out/terms.json"
           done
 
