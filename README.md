@@ -13,6 +13,12 @@ Author: **Sepehr Mahmoudian**. See [authorship and citation](AUTHORSHIP.md).
   <strong>Shared-exclusions partial information decomposition and mutual-information estimators in Rust.</strong>
 </p>
 
+**[Mathematical results and proof records](#what-the-counts-mean)**
+
+- **93 selected statements** include 33 theorems, 45 propositions, 5 lemmas and 10 corollaries.
+- **77 have a project derivation without a prior-result label**. They include 25 theorems, 39 propositions, 4 lemmas and 9 corollaries. This count does not establish priority.
+- **8 have a formal part checked, 28 have an execution record and 6 have both**. The finite-alphabet Lean project separately contains 246 named theorems among 339 declarations, including intermediate steps.
+
 **What information does a sensor add, and when does it change a decision?**
 pid-rs is a safe Rust library with Python bindings for partial information decomposition (PID) and mutual information. A **source** is an input, such as a touch reading. A **target** is the quantity to explain, such as contact with an object. Mutual information measures how much the observations tell us about the target on average. For two sources, PID separates what the sources share, what each contributes alone and what they contribute together.
 
@@ -20,7 +26,7 @@ The [Mathematical Results Guide](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) ([PDF](o
 
 In two [gripper models](#why-the-new-mathematics-and-statistics-matter) built in pid-rs, all four average contributions under the definition of [Makkeh, Gutknecht and Wibral](https://doi.org/10.1103/PhysRevE.103.032149) agree. Suppose the controller stores only the contact rate among cases that match either sensor reading. At the stated costs, only one model still permits the best decision for every input pair.
 
-[Mathematical results and checks](#what-the-counts-mean) · [Limits of the evidence](KNOWN_LIMITATIONS.md)
+[Proof register](audit/research/result-map/LEAN.md) · [Limits of the evidence](KNOWN_LIMITATIONS.md)
 
 [Start from source](#run-the-examples-from-this-revision) · [Run the categorical example](#categorical-data-is-not-numeric-data) · [Use Python](#python) · [Choose an estimator](#capabilities) · [Check assumptions](#scientific-cautions) · [Find a proof or data set](#read-use-or-continue-the-project) · [All reports by question](READING_INDEX.md) · [Resume work](SESSION_HANDOFF.md)
 

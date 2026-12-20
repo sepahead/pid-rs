@@ -10,8 +10,9 @@ The revised controls check byte/type/path admission, both exact TeX derivatives,
 
 The [blocked full04 PDF](blocked-full-04.pdf) is retained negative evidence. Full04 and full05 matched each other but had fourteen wrong-page bookmarks and additional same-page anchor defects. The control requires the current artifact-byte gate to reject that earlier PDF. It is not an accepted current paper.
 
-The navigation control reads the selected [Poppler boxes](full-v3.words.xhtml.txt),
-[layout](full-v3.layout.txt) and a [separate pypdf record](full-reader-v3.json).
+The navigation control reads the selected [Poppler boxes](full-v4.words.xhtml.txt),
+[layout](full-v4.layout.txt) and a [separate pypdf record](full-reader-v4.json).
+The [intermediate extraction](full-reader-v3.json) and [intermediate navigation](../navigation-v3.json) describe a file with the wrong figure fonts.
 Keep the [previous pypdf record](full-reader-v2.json) and [previous navigation](../navigation-v2.json) together. The [20 December correction](../../../../evidence/reader-guide-2026-12-20.md#which-pdf-did-the-readers-see) uses them as an example of two consistent observations of the wrong edition.
 The old fixture passed one layout to both channels. Production obtains a separate pypdf extraction and a fresh Poppler extraction. The controls capture and stage the exact 58-file 6.16.1 source directory but do not import pypdf, parse a PDF or run a producer. The version and import-origin negatives use module-shaped objects and retained real version/path data. Positive copied imports of both exact readers have separate evidence in the completed compatibility probe. The top-level preload case matches the producer's guard; it makes no claim about a preloaded `pypdf.*` submodule without the top-level module.
 

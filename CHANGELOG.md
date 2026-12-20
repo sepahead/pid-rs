@@ -7,6 +7,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- [Check the opening counts](README.md#what-the-counts-mean) against the reading map and the proof inventory. Preserve the difference between a project derivation and a claim of priority. [Restore the specified figure fonts](audit/evidence/reader-guide-2026-12-20.md#which-pdf-did-the-readers-see) in the bias paper. Both former reader pairs remain available as negative cases.
+
 - [Match retained reader data to the installed bias paper](audit/evidence/reader-guide-2026-12-20.md#which-pdf-did-the-readers-see). Two records still named an older PDF after a design change. Compare both with the installed file before registration. Retain the old pair as a negative example. Check all 30 destinations and preserve the original tolerances, equations and proof evidence.
 
 - [Explain when synergy changes without fewer errors](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#does-more-synergy-mean-fewer-mistakes). Derive sharp bounds for a symmetric binary response. Prove strict increase in each coordinate of the real formula in Lean. Compare the actual costs in populations with the same averaged decompositions. Add [three figures, controls and reproducible checks](audit/research/symmetric-response/README.md). List the [finite-alphabet declarations](audit/research/result-map/LEAN.md) and check their axioms on a supplementary toolchain. Preserve previous failures and the original formal baseline.

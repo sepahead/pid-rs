@@ -27,17 +27,17 @@
       "bytes": 370299,
       "sha256": "7c7ba1579f74b19f79250e1cc7b02fdf5afd69d8a343cd2591f1e54eae153bd9"
     },
-    "audit/formal/latex/prefix-mgw-bias/controls/full-reader-v3.json": {
-      "bytes": 38474,
-      "sha256": "814151372f2b2f8bb14706a21aed58515220d68164d2292c7cc9cc6823ff870f"
+    "audit/formal/latex/prefix-mgw-bias/controls/full-reader-v4.json": {
+      "bytes": 38443,
+      "sha256": "2cc4680a58100ec10a15f0851ea90e2cc17412f4bfd8e3e5c97e8179639696a1"
     },
-    "audit/formal/latex/prefix-mgw-bias/controls/full-v3.layout.txt": {
-      "bytes": 45478,
-      "sha256": "4cdac4fa2a399d04591d9a8247f160fe4e1c50ac2c3a419f85056f421c1fb6da"
+    "audit/formal/latex/prefix-mgw-bias/controls/full-v4.layout.txt": {
+      "bytes": 45719,
+      "sha256": "88fdc2fb0cb29fc14f2a0013222e2d26e1f17f38076499a786a4db33b217f898"
     },
-    "audit/formal/latex/prefix-mgw-bias/controls/full-v3.words.xhtml.txt": {
-      "bytes": 519958,
-      "sha256": "077123f6e3af4c3e8905ac3cbea32250a82d2027b944c817ccbb4f62c2fe6f86"
+    "audit/formal/latex/prefix-mgw-bias/controls/full-v4.words.xhtml.txt": {
+      "bytes": 519941,
+      "sha256": "11365b9186442696f98007c19efdbd888d03a5519836e99b649a2e0f18e9b921"
     },
     "audit/formal/latex/prefix-mgw-bias/controls/roster-v6.json": {
       "bytes": 5769,
@@ -63,9 +63,9 @@
       "bytes": 5013,
       "sha256": "7295bafe18f6f6b275f27b8de3b4e30b44c5a81974d5b2326f0ea49a9fed1aa4"
     },
-    "audit/formal/latex/prefix-mgw-bias/navigation-v3.json": {
+    "audit/formal/latex/prefix-mgw-bias/navigation-v4.json": {
       "bytes": 19606,
-      "sha256": "4b9372c420adc4a538979478d2249e1b6af2ca8a98b83cf50c9ff81cc0bc089a"
+      "sha256": "efd4532b7c54b3c6e175927749f157aafa05653805f74e65d8dea7a35194ff5a"
     },
     "audit/formal/latex/prefix-mgw-bias/reader-source-v2.json": {
       "bytes": 8668,
@@ -120,8 +120,8 @@
       "sha256": "d30a1dc53e0a3fd421b3440341e3c75f0b0bc073475f1654751acd61f762057b"
     },
     "output/pdf/prefix-mgw-bias.pdf": {
-      "bytes": 328992,
-      "sha256": "7345f14771102721955b3d65d944636246b4ce0557151f29b02718630f034f2d"
+      "bytes": 393643,
+      "sha256": "96a056c12a7914cb8b94d4bd924d4e9d69c8a8d518060b266f95eb2e80e27e14"
     },
     "scripts/check-formal-pdf-log.sh": {
       "bytes": 2417,
@@ -133,7 +133,7 @@
   "historical_predecessor_package_manifest_sha256": "0a26c5ef0ea190ca03f680c493b6ef70d09240b8195bc1beda3e187f7abc5af4",
   "outputs": {
     "full": {
-      "bytes": 328992,
+      "bytes": 393643,
       "https_uris": [
         "https://arxiv.org/abs/2002.03356v5",
         "https://doi.org/10.1103/PhysRevE.103.032149",
@@ -155,7 +155,7 @@
       ],
       "pages": 14,
       "path": "output/pdf/prefix-mgw-bias.pdf",
-      "sha256": "7345f14771102721955b3d65d944636246b4ce0557151f29b02718630f034f2d",
+      "sha256": "96a056c12a7914cb8b94d4bd924d4e9d69c8a8d518060b266f95eb2e80e27e14",
       "status": "December design reference. Requires separate exact reproduction."
     },
     "summary": {

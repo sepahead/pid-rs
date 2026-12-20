@@ -21,7 +21,7 @@ from types import ModuleType, SimpleNamespace
 import warnings
 
 BUILDER = "scripts/build-prefix-mgw-bias-pdf.py"
-BUILDER_SHA256 = "31f8ad6edcf196c3092a4a6910adebc86f83e680dc894f9d3f89b1b162cb3ae8"
+BUILDER_SHA256 = "47e0b9f56426fe34b632c71c3ae17fa924e0525334f153df2de9ae88b92ccf4f"
 ASSETS = "audit/formal/latex/prefix-mgw-bias/"
 CASE_ROSTER = ASSETS + "controls/roster-v6.json"
 CASE_ROSTER_SHA256 = "ebfdda4f9af219604e2090ca7a2638f24e6f41c96b6686c61eb330a6ecb15e4d"
@@ -140,14 +140,14 @@ def main():
         require(sha(predecessor_profile_raw) == PREDECESSOR_NATIVE_PROFILE_SHA256,
                 "predecessor native profile changed")
         predecessor_profile = runtime.strict_json(predecessor_profile_raw)
-        nav = runtime.strict_json(inputs[ASSETS + "navigation-v3.json"])
-        bbox = inputs[ASSETS + "controls/full-v3.words.xhtml.txt"]
-        layout = inputs[ASSETS + "controls/full-v3.layout.txt"].decode().split("\f")
+        nav = runtime.strict_json(inputs[ASSETS + "navigation-v4.json"])
+        bbox = inputs[ASSETS + "controls/full-v4.words.xhtml.txt"]
+        layout = inputs[ASSETS + "controls/full-v4.layout.txt"].decode().split("\f")
         if layout and not layout[-1].strip():
             layout.pop()
         # Retained pypdf outline and text were read separately from Poppler.
         # The production build must still parse its own PDF with both readers.
-        actual = runtime.strict_json(inputs[ASSETS + "controls/full-reader-v3.json"])
+        actual = runtime.strict_json(inputs[ASSETS + "controls/full-reader-v4.json"])
         require(actual["pdf_sha256"] == nav["pdf_sha256"] == manifest["outputs"]["full"]["sha256"]
                 and actual["reader"] == "pypdf 6.16.1", "reader input identity differs")
         pages = actual["pages"]

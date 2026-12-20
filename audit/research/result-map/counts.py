@@ -114,14 +114,36 @@ def formal_sources():
     return sizes
 
 
+def headline(guide, counts, overlap, names, declarations):
+    def kinds(row):
+        return (f"{row[0]} theorems, {row[1]} propositions, {row[2]} lemmas "
+                f"and {row[3]} corollaries.")
+
+    total, projects, formal, executed = counts
+    summary = (
+        f"- **{total[-1]} selected statements** include {kinds(total)}\n"
+        f"- **{projects[-1]} have a project derivation without a prior-result label**. "
+        f"They include {kinds(projects)} This count does not establish priority.\n"
+        f"- **{formal[-1]} have a formal part checked, {executed[-1]} have an execution "
+        f"record and {overlap} have both**. The finite-alphabet Lean project separately "
+        f"contains {names} named theorems among {declarations} declarations, including "
+        "intermediate steps."
+    )
+    check(guide.count(" selected statements** include ") == 1 and
+         guide.count(" have a project derivation without a prior-result label**") == 1 and
+         guide.count(" have a formal part checked, ") == 1 and
+         summary in "\n".join(guide.splitlines()[:25]), "opening counts")
+
+
 def check_tables(data, pdfs, verified):
     entries = rows(data[TOPICS])
     selected = {t: v for t, v in entries.items() if "R" in v[1] and "P" not in v[1]}
     formal, executed = ({t: v for t, v in entries.items() if flag in v[1]} for flag in "LE")
-    lines = []
+    lines, totals = [], []
     for label, group in zip(LABELS, (entries, selected, formal, executed), strict=True):
         counts = Counter(k for k, _ in group.values())
         values = [counts[k] for k in ORDER] + [len(group)]
+        totals.append(values)
         lines.append("| " + label + " | " + " | ".join(map(str, values)) + " |")
     table = ("| Selection in this revision | Theorems | Propositions | Lemmas | Corollaries | Total |\n"
              "|---|---:|---:|---:|---:|---:|\n" + "\n".join(lines))
@@ -161,6 +183,7 @@ def check_tables(data, pdfs, verified):
     check(data[DETAILS].count(f"solver checks {algebra} [PID algebra obligations]") == 1 and
           data[DETAILS].count(f"and {harmonic} [conditional arithmetic obligations]") == 1,
           "solver counts")
+    headline(data[GUIDE], totals, overlap, names, declarations)
     return lines, sizes, included, excluded
 
 
@@ -211,11 +234,22 @@ def controls(data, pdfs, verified):
     reject("document count", DETAILS, "top-level PDF files", "top-level proofs")
     reject("document count", files=pdfs | {"output/pdf/extra.pdf"})
     reject("nested files", files=pdfs | {"output/pdf/other/extra.pdf"})
-    reject("finite count", GUIDE, "246 named theorems", "339 named theorems")
+    reject("finite count", GUIDE, "**246 named theorems**", "**339 named theorems**")
     reject("finite count", DETAILS, "339 declarations", "338 declarations")
     reject("solver counts", DETAILS, "5 [PID algebra", "6 [PID algebra")
     reject("solver counts", DETAILS, "4 [conditional arithmetic", "3 [conditional arithmetic")
-    check(cases == 35, "control roster")
+    for old, new in (("93 selected statements**", "92 selected statements**"),
+                     ("33 theorems, 45", "32 theorems, 46"),
+                     ("77 have a project", "76 have a project"),
+                     ("25 theorems, 39", "24 theorems, 40"),
+                     ("8 have a formal", "7 have a formal"),
+                     ("28 have an execution", "27 have an execution"),
+                     ("6 have both**", "8 have both**"),
+                     ("contains 246 named", "contains 247 named"),
+                     ("among 339 declarations", "among 338 declarations"),
+                     ("- **93 selected", "\n"*26 + "- **93 selected")):
+        reject("opening counts", GUIDE, old, new)
+    check(cases == 45, "control roster")
     print(cases, "incorrect counts or inputs rejected for their stated reasons")
 
 

@@ -3366,7 +3366,8 @@ registration. This also checks the two bias and two derivative reports. The thre
 lists have 28, 11 and 23 entries. They share inputs. The bias list includes its two PDFs.
 The [Linux workflow](../.github/workflows/real-log-library-read.yml) checks file identity.
 The reader compares the digest of the installed bias paper with both observations.
-It checks all 30 heading records and rejects the [obsolete pair](../audit/evidence/reader-guide-2026-12-20.md#which-pdf-did-the-readers-see), including each old record on its own.
+It checks all 30 heading records and rejects [two obsolete pairs](../audit/evidence/reader-guide-2026-12-20.md#which-pdf-did-the-readers-see), including each old record on its own.
+Only the registered producer checks the new PDF bytes against the installed file and requires embedded, subset fonts with Unicode maps in this paper.
 It also rejects the obsolete publication note. Reproduction requires the separate
 registered native builds and controls. They read the fresh PDFs with both tools.
 

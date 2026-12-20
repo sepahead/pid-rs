@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # Each pair is the builder's kind and the corresponding installed file stem.
 PROFILES = (
     ("prefix-mgw-bias/publication-inputs-v3.json", 28,
-     "d989083655e4acfcaba1e4e89e38c9e2dd8ec9e0f6e1b13bd410d2e9956c248a",
+     "14063060af369b5f0c6c7f2b25c9f8ff7b3dd43b03d4cb4742f2344958008b06",
      {"full": "prefix-mgw-bias", "summary": "prefix-mgw-bias-summary"}),
     ("mgw-derivative-notes/publication-inputs-v4.json", 11,
      "157316281c0925d318f7406637ebf6bcfe0faac5c41fa77e851c428c83fc4691",
@@ -54,20 +54,20 @@ BASE = "audit/formal/latex/prefix-mgw-bias/"
 BUILDER = "scripts/build-prefix-mgw-bias-pdf.py"
 CONTROL = "scripts/check-prefix-mgw-bias-pdf-self-test.py"
 ROSTER = BASE + "controls/roster-v6.json"
-BUILD_SHA = "31f8ad6edcf196c3092a4a6910adebc86f83e680dc894f9d3f89b1b162cb3ae8"
-TEST_SHA = "5af17e151149142cddae2b5f6685a9ed6827468b4a64a03684a17d88a456f5df"
+BUILD_SHA = "47e0b9f56426fe34b632c71c3ae17fa924e0525334f153df2de9ae88b92ccf4f"
+TEST_SHA = "9f30fd1757165907d0701d5b02ad48a2480a006ce1cc515508c46d88ec5c1185"
 ROSTER_SHA = "ebfdda4f9af219604e2090ca7a2638f24e6f41c96b6686c61eb330a6ecb15e4d"
 REGISTRATIONS = (
     (BASE + "controls/registration-v3.template.json",
-     "1d55093d6f3e3a0f88f3192fa5e2a106ccd5bae5610d452b85ab8c62cabfe37d",
+     "e1b2a94e5d84550799fa17910031aa4b0da84d3549e43711ff1fe6aacd3b2996",
      {"builder_sha256": BUILD_SHA, "self_test_sha256": TEST_SHA,
       "roster_sha256": ROSTER_SHA, "maximum_cases": 168}),
     (BASE + "execution-full-v3.template.json",
-     "ebed735d2907c03faf5ed567e4f30bf2597717ba28ecabda54d07b185e93b903",
+     "f95e3560140010a883af8f0ce70d364b6cbc43fba36511718cdf41cfef7985f9",
      {"kind": "full", "builder_sha256": BUILD_SHA, "manifest_sha256": PROFILES[0][2],
       "maximum_builds": 2, "maximum_commands": 44}),
     (BASE + "execution-summary-v3.template.json",
-     "48be25b0f310e5fa955021a2846343c42d84f5323dc0296966fce76b74bb622c",
+     "4e5c7c8547b257c6de30fa11ad0e4faec467a11f10dd03d4e3d09d33f84e091e",
      {"kind": "summary", "builder_sha256": BUILD_SHA, "manifest_sha256": PROFILES[0][2],
       "maximum_builds": 2, "maximum_commands": 38}),
 )
@@ -162,7 +162,7 @@ def reader_identity(reference, reader, navigation):
     if reader.get("pdf_sha256") != reference or navigation.get("pdf_sha256") != reference:
         raise ValueError("bias reader input identity differs")
     fields("bias navigation", {
-        "schema": "pid-rs/prefix-mgw-bias-pdf-navigation-v3", "pages": 14,
+        "schema": "pid-rs/prefix-mgw-bias-pdf-navigation-v4", "pages": 14,
         "heading_count": 30, "numeric_tolerance_pt": 0.00001,
     }, navigation)
     fields("bias extraction", {"reader": "pypdf 6.16.1"}, reader)
@@ -198,18 +198,25 @@ def bias_controls():
     profile = json.loads(raw, object_pairs_hook=distinct)
     reference = sha256(read("output/pdf/prefix-mgw-bias.pdf")).hexdigest()
     keys = [BASE + name for name in (
-        "controls/full-reader-v3.json", "navigation-v3.json",
-        "controls/full-v3.layout.txt", "controls/full-v3.words.xhtml.txt",
+        "controls/full-reader-v4.json", "navigation-v4.json",
+        "controls/full-v4.layout.txt", "controls/full-v4.words.xhtml.txt",
     )]
     if any(key not in profile["files"] for key in keys):
         raise ValueError("missing bias reader input")
     reader, nav = (json.loads(read(key), object_pairs_hook=distinct) for key in keys[:2])
     reader_identity(reference, reader, nav)
-    old_reader, old_nav = (json.loads(read(key.replace("-v3.", "-v2.")), object_pairs_hook=distinct)
-                           for key in keys[:2])
-    # The 20 December design update retained two mutually consistent, obsolete records.
-    for left, right in ((old_reader, old_nav), (old_reader, nav), (reader, old_nav)):
-        reject("bias reader input identity differs", reader_identity, reference, left, right)
+    # Each old pair is internally consistent. Neither describes the selected PDF.
+    obsolete = 0
+    for revision in ("-v2.", "-v3."):
+        old_reader, old_nav = (json.loads(read(key.replace("-v4.", revision)), object_pairs_hook=distinct)
+                               for key in keys[:2])
+        if old_reader["pdf_sha256"] != old_nav["pdf_sha256"]:
+            raise ValueError("inconsistent historical bias inputs")
+        for left, right in ((old_reader, old_nav), (old_reader, nav), (reader, old_nav)):
+            reject("bias reader input identity differs", reader_identity, reference, left, right)
+            obsolete += 1
+    if obsolete != 6:
+        raise ValueError("incomplete bias identity controls")
     reject("incomplete bias extraction", reader_identity, reference, {**reader, "pages": []}, nav)
     reject("incomplete bias outline", reader_identity, reference, {**reader, "outline": []}, nav)
     reject("incomplete bias outline", reader_identity, reference, reader, {**nav, "headings": []})
@@ -228,7 +235,7 @@ def bias_controls():
            {**reader, "outline": [row, repeated, *reader["outline"][2:]]},
            {**nav, "headings": [nav["headings"][0], heading, *nav["headings"][2:]]})
     print("Bias paper, reader and navigation agree on file identity and 30 headings."
-          " Rejected 11 incorrect combinations.")
+          " Rejected 14 incorrect combinations.")
 
 
 def check():

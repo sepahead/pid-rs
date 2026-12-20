@@ -418,8 +418,8 @@
       {
         "git_mode": "100644",
         "path": "CHANGELOG.md",
-        "sha256": "58670c7ac214c32802d6add4632b7eada3b35e0d8a7fc3c6712beb70a896accc",
-        "size_bytes": 374298
+        "sha256": "42e470e13284e7ec44af051fd21d1c93544eadf1276f278fa3a230bee5e66a9a",
+        "size_bytes": 374677
       },
       {
         "git_mode": "100644",
@@ -616,8 +616,8 @@
       {
         "git_mode": "100644",
         "path": "README.md",
-        "sha256": "388af3a35b65b51e5b6a2158c5c39c3c3eb74f086d07e532ebb335706868f8bf",
-        "size_bytes": 99098
+        "sha256": "4784e5f7e669982595d50d190c550da438e1a665133c1c6da7e2a44b3bbd2195",
+        "size_bytes": 99642
       },
       {
         "git_mode": "100644",
@@ -682,8 +682,8 @@
       {
         "git_mode": "100644",
         "path": "SESSION_HANDOFF.md",
-        "sha256": "d3300b7ad4dd2d631172eb8f85bc908a5e5dff43d9302d4dc13a4325a502698f",
-        "size_bytes": 14927
+        "sha256": "7cc1628ef40e5d21384cda788d05af6dde2234f0d6822af20d9c999f7d1ea423",
+        "size_bytes": 15098
       },
       {
         "git_mode": "100644",
@@ -15886,8 +15886,8 @@
       {
         "git_mode": "100644",
         "path": "audit/evidence/reader-guide-2026-12-20.md",
-        "sha256": "5be0565ccf0d07a9be42d4920e3756e16ca568af960c244d546a9d69df9c38f2",
-        "size_bytes": 40943
+        "sha256": "23a3f93313445223245d8bcbf461769e079635088ddb0f14424abfb380230e70",
+        "size_bytes": 43457
       },
       {
         "git_mode": "100644",
@@ -19330,8 +19330,8 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/mathematical-results-guide-current/edition.json",
-        "sha256": "2255939a9a7f1a9c604531f742bf1cf21f289a98b3b83fd8eecefc964b90737e",
-        "size_bytes": 337799
+        "sha256": "92d81908a8a9302f1e07ff4316dca9812d6bdfae838bb6b1aec47b1a1fc6561e",
+        "size_bytes": 338348
       },
       {
         "git_mode": "100644",
@@ -19906,8 +19906,8 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/prefix-mgw-bias/PUBLICATION.md",
-        "sha256": "ef78a253aa2c26fdf6ea3e65400ef1ebc1e0f41a5e7148226ad28482fe8238da",
-        "size_bytes": 13434
+        "sha256": "263cfbabe024d325ba75a726a6a46adf2b8b0bd3e342eef8805df86a622038bd",
+        "size_bytes": 13574
       },
       {
         "git_mode": "100644",
@@ -19978,8 +19978,8 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/prefix-mgw-bias/controls/CONTROLS.md",
-        "sha256": "d14423b5a3ca06eb1fa311685373b0ec0f694f62d76fba1013b1d07532132657",
-        "size_bytes": 7201
+        "sha256": "8d7c11c99fb1adbc3e505f735fa5d1317d731252e00dcc70d30bba1d93464338",
+        "size_bytes": 7350
       },
       {
         "git_mode": "100644",
@@ -19998,6 +19998,12 @@
         "path": "audit/formal/latex/prefix-mgw-bias/controls/full-reader-v3.json",
         "sha256": "814151372f2b2f8bb14706a21aed58515220d68164d2292c7cc9cc6823ff870f",
         "size_bytes": 38474
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/latex/prefix-mgw-bias/controls/full-reader-v4.json",
+        "sha256": "2cc4680a58100ec10a15f0851ea90e2cc17412f4bfd8e3e5c97e8179639696a1",
+        "size_bytes": 38443
       },
       {
         "git_mode": "100644",
@@ -20025,6 +20031,18 @@
       },
       {
         "git_mode": "100644",
+        "path": "audit/formal/latex/prefix-mgw-bias/controls/full-v4.layout.txt",
+        "sha256": "88fdc2fb0cb29fc14f2a0013222e2d26e1f17f38076499a786a4db33b217f898",
+        "size_bytes": 45719
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/latex/prefix-mgw-bias/controls/full-v4.words.xhtml.txt",
+        "sha256": "11365b9186442696f98007c19efdbd888d03a5519836e99b649a2e0f18e9b921",
+        "size_bytes": 519941
+      },
+      {
+        "git_mode": "100644",
         "path": "audit/formal/latex/prefix-mgw-bias/controls/full.layout.txt",
         "sha256": "0379e887ac233fabfbbdcd7039370028fba75cd081faa0053709a8855b4e5228",
         "size_bytes": 45717
@@ -20044,7 +20062,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/prefix-mgw-bias/controls/registration-v3.template.json",
-        "sha256": "1d55093d6f3e3a0f88f3192fa5e2a106ccd5bae5610d452b85ab8c62cabfe37d",
+        "sha256": "e1b2a94e5d84550799fa17910031aa4b0da84d3549e43711ff1fe6aacd3b2996",
         "size_bytes": 796
       },
       {
@@ -20086,7 +20104,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/prefix-mgw-bias/execution-full-v3.template.json",
-        "sha256": "ebed735d2907c03faf5ed567e4f30bf2597717ba28ecabda54d07b185e93b903",
+        "sha256": "f95e3560140010a883af8f0ce70d364b6cbc43fba36511718cdf41cfef7985f9",
         "size_bytes": 1457
       },
       {
@@ -20104,7 +20122,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/prefix-mgw-bias/execution-summary-v3.template.json",
-        "sha256": "48be25b0f310e5fa955021a2846343c42d84f5323dc0296966fce76b74bb622c",
+        "sha256": "4e5c7c8547b257c6de30fa11ad0e4faec467a11f10dd03d4e3d09d33f84e091e",
         "size_bytes": 1460
       },
       {
@@ -20169,6 +20187,12 @@
       },
       {
         "git_mode": "100644",
+        "path": "audit/formal/latex/prefix-mgw-bias/navigation-v4.json",
+        "sha256": "efd4532b7c54b3c6e175927749f157aafa05653805f74e65d8dea7a35194ff5a",
+        "size_bytes": 19606
+      },
+      {
+        "git_mode": "100644",
         "path": "audit/formal/latex/prefix-mgw-bias/publication-inputs-v1.json",
         "sha256": "dd04a548aa0a067b88ee0f79529e1b77e8f004a92be65f1bbb1901956779f96d",
         "size_bytes": 9629
@@ -20182,7 +20206,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/prefix-mgw-bias/publication-inputs-v3.json",
-        "sha256": "d989083655e4acfcaba1e4e89e38c9e2dd8ec9e0f6e1b13bd410d2e9956c248a",
+        "sha256": "14063060af369b5f0c6c7f2b25c9f8ff7b3dd43b03d4cb4742f2344958008b06",
         "size_bytes": 9636
       },
       {
@@ -39922,8 +39946,8 @@
       {
         "git_mode": "100644",
         "path": "audit/research/result-map/counts.py",
-        "sha256": "51c2a99e237abc127c5303a60e84e345361b046ae9867f98869bc9cb0c93e72a",
-        "size_bytes": 12916
+        "sha256": "d61fe54a3f48a65f2441fd65966892a3f163d774a48b0195ffb52559b28691ad",
+        "size_bytes": 14864
       },
       {
         "git_mode": "100644",
@@ -47122,8 +47146,8 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/prefix-mgw-bias.pdf",
-        "sha256": "7345f14771102721955b3d65d944636246b4ce0557151f29b02718630f034f2d",
-        "size_bytes": 328992
+        "sha256": "96a056c12a7914cb8b94d4bd924d4e9d69c8a8d518060b266f95eb2e80e27e14",
+        "size_bytes": 393643
       },
       {
         "git_mode": "100644",
@@ -47266,8 +47290,8 @@
       {
         "git_mode": "100644",
         "path": "scripts/README.md",
-        "sha256": "875656a48a7bcdfb4d53dbdc65c8c4dea79b18b303ccbb6a4f3355a44ac995d9",
-        "size_bytes": 329499
+        "sha256": "2ab375d1263cfbbc0804d591b6c3bd4e8e2e7a383a97e53c02f7f39ab7a7c7e6",
+        "size_bytes": 329650
       },
       {
         "git_mode": "100755",
@@ -47356,7 +47380,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/build-prefix-mgw-bias-pdf.py",
-        "sha256": "31f8ad6edcf196c3092a4a6910adebc86f83e680dc894f9d3f89b1b162cb3ae8",
+        "sha256": "47e0b9f56426fe34b632c71c3ae17fa924e0525334f153df2de9ae88b92ccf4f",
         "size_bytes": 42960
       },
       {
@@ -47578,7 +47602,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-certified-sxpid2-claim.py",
-        "sha256": "4ffc92d129c4493bd9be3782599fa6604d2c8e37f499e52e218dc522351b7191",
+        "sha256": "f537ebc2108e4a5f3a0bb9c012b8eed7504c893eff75c97c27e1f7cf9c1f020f",
         "size_bytes": 91174
       },
       {
@@ -48184,7 +48208,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-lean-toolchain-freeze.py",
-        "sha256": "95bd2b08adce89cbda48099d7aee28966509a01db686e47fba6d42a5f9332ab9",
+        "sha256": "15c59ddae7679f8ea8a1da85ce60e0c01d84cdfe7f6bf7bc786beceae66c6ca8",
         "size_bytes": 141265
       },
       {
@@ -48538,8 +48562,8 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-native-report-inputs.py",
-        "sha256": "21f2db0f61a6cd472db48593782205ce25a51bf9ae2d24dc5e87cf67ed81e726",
-        "size_bytes": 14133
+        "sha256": "af76a8641bb1bf78e0131f6fb54c5c2d48fbc041d7e5e42614b748fff139e3bb",
+        "size_bytes": 14440
       },
       {
         "git_mode": "100644",
@@ -48670,7 +48694,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-prefix-mgw-bias-pdf-self-test.py",
-        "sha256": "5af17e151149142cddae2b5f6685a9ed6827468b4a64a03684a17d88a456f5df",
+        "sha256": "9f30fd1757165907d0701d5b02ad48a2480a006ce1cc515508c46d88ec5c1185",
         "size_bytes": 34192
       },
       {
@@ -49048,7 +49072,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/current_guide.py",
-        "sha256": "3259596dfbe836777b37a7557b44910648836a328fc49e55bd41ea8fe9106309",
+        "sha256": "2678726e15834b06be74272c8cb78c3ece2e04f57bc4a6a62157b12b3a0dd9f4",
         "size_bytes": 4451
       },
       {
@@ -49232,8 +49256,8 @@
         "size_bytes": 8040
       }
     ],
-    "entries_sha256": "451630e4583f8ff880f277fc2b132d594ff017deb180de9a6685dd7554dc35dc",
-    "entry_count": 8181
+    "entries_sha256": "29b28215901d2accd7801a1c23fb2531602a3300fbd1b8e188ff0c3ca6acf6d7",
+    "entry_count": 8185
   },
   "subprojections": [
     {
@@ -49245,15 +49269,15 @@
       ]
     },
     {
-      "entries_sha256": "b48c24cd52c991d1d1bb1d7356be643a61b83fa3a822d05ad8742cd028048bb9",
-      "entry_count": 2648,
+      "entries_sha256": "73b71b4e3db72c883c855940c52ca13b9a812391c19413e2950656139a70604a",
+      "entry_count": 2652,
       "name": "formal_sources_and_receipts",
       "selectors": [
         "audit/formal/"
       ]
     },
     {
-      "entries_sha256": "ca8b7cbd6af93d9f8d2fb486d73cf8e468724e5a5bc495a93af6829aefd455f2",
+      "entries_sha256": "497b8fadef2c5a1a5d32a7829ec419dae5b72511341595c8c4e0523ad411dfc4",
       "entry_count": 79,
       "name": "generated_pdf_set",
       "selectors": [
@@ -49261,7 +49285,7 @@
       ]
     },
     {
-      "entries_sha256": "70f41ecc93aa03554d214a7c3cf447359c67c928f9a93d853f74bec752eae87e",
+      "entries_sha256": "89c33e3654bf1d4704c3de7f5afd7244378227b912a40168154ce3ac380dd489",
       "entry_count": 3,
       "name": "release_documents",
       "selectors": [

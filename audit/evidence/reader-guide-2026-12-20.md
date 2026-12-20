@@ -526,3 +526,42 @@ sensor and workflow reports. This comparison checks changes in extracted
 text. It cannot detect every missing glyph or test an older mathematical
 claim against a later decision. Check the [source pairs](../../READING_INDEX.md)
 before carrying an older result into a new analysis.
+
+**G18. The first native build still failed.** At `4e8f898` the two
+168-case checks passed. The full producer then reported
+`pinned bytes changed: reviewed PDF`. The [intermediate reading](../formal/latex/prefix-mgw-bias/navigation-v3.json)
+identified the file correctly, but that file did not meet the publication
+contract. Running `pdffonts` on the PDF at that revision gives 63 entries,
+including 18 Type 3 and 33 Helvetica entries. The registered build used
+the five pinned font files and the existing design. It produced 24
+entries, all embedded and subset with Unicode maps. Its SHA-256 is
+`96a056c12a7914cb8b94d4bd924d4e9d69c8a8d518060b266f95eb2e80e27e14`.
+Use the [current navigation](../formal/latex/prefix-mgw-bias/navigation-v4.json)
+and [new observations](../formal/latex/prefix-mgw-bias/controls/full-reader-v4.json)
+for this file. Keep both rejected pairs. The preliminary reader now tests
+14 changes including the six cases with either old pair or one of its members.
+
+I compared the font inventories for all 70 top-level reports with those
+at `5d3b1be`. Only the new 86-page guide and this paper changed counts
+of entries, Type 3 entries, Helvetica entries or missing embedding,
+subsetting or Unicode marks. Some other publications have different
+font contracts. This test grants them no new status.
+
+At 105 dots per inch the two bias renderings differ on pages 8, 11 and
+12 alone. I inspected each corrected figure at page scale and at higher
+resolution. The two extracted text comparisons and the 30 destinations
+still agree. The shapes, row labels and plus and minus signs distinguish
+the data without colour. The design, byline, titles, hyperlinks and
+equations stay in place. The ten routes and publication review questions
+from the [native review](verification-readers-2026-12-18.md) apply here.
+The replacement is the output of the declared production process. It
+keeps the original font checks and tolerances. Only another full run
+from the committed inputs can establish a repeat.
+
+**G19. Keep the opening counts reproducible.** The [count check](../research/result-map/counts.py)
+now reconstitutes the three opening lines from the same register, overlap
+and finite-alphabet inventory as the longer tables. Ten more controls
+change a count, redistribute entries between kinds, or move the summary
+below the introduction. They raise the count test to 45 negative cases.
+The 35 earlier cases remain. Review the labels and antecedents as well
+as the totals before changing an interpretation.

@@ -4,7 +4,7 @@ Updated 20 December 2026 by project date. Start with the [reader guide](README.m
 
 ## Start here
 
-Before a new report build, [compare each reader record with its PDF](audit/evidence/reader-guide-2026-12-20.md#which-pdf-did-the-readers-see). The 20 December design change left two records for an older file. Recheck both the input lists and the full production run. Keep each result with its exact commit.
+Before a new report build, [compare each reader record with its PDF](audit/evidence/reader-guide-2026-12-20.md#which-pdf-did-the-readers-see). The 20 December design change left two records for an older file. The next full build detected substituted fonts in three figures. Recheck both the input lists and the full production run. When changing the evidence, review the first three count lines in the reader guide as well as its tables. Keep each result with its exact commit.
 
 Check [pages 75–86](output/pdf/mathematical-results-guide-current.pdf) against the
 [derivation](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#does-more-synergy-mean-fewer-mistakes)
