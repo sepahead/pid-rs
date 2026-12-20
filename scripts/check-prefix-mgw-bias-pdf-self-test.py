@@ -21,7 +21,7 @@ from types import ModuleType, SimpleNamespace
 import warnings
 
 BUILDER = "scripts/build-prefix-mgw-bias-pdf.py"
-BUILDER_SHA256 = "327b682a7b8934b1135af5b7b60c460bd05bc86b912bbe85aecf5b28eb2dd457"
+BUILDER_SHA256 = "33d3f73c1f0f578686c7a0921a874d0c0a00de7c406b2c7a1ce571bb872957bb"
 ASSETS = "audit/formal/latex/prefix-mgw-bias/"
 CASE_ROSTER = ASSETS + "controls/roster-v6.json"
 CASE_ROSTER_SHA256 = "ebfdda4f9af219604e2090ca7a2638f24e6f41c96b6686c61eb330a6ecb15e4d"

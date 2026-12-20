@@ -1,8 +1,8 @@
 {
-  "builder_sha256": "327b682a7b8934b1135af5b7b60c460bd05bc86b912bbe85aecf5b28eb2dd457",
+  "builder_sha256": "33d3f73c1f0f578686c7a0921a874d0c0a00de7c406b2c7a1ce571bb872957bb",
   "deadline_utc": "REPLACE_WITH_FIXED_UTC_WITHIN_45_MINUTES",
   "kind": "summary",
-  "manifest_sha256": "d128a51389dc090e7742b8af47406c9c25009593245603c8e1b85c3238a44865",
+  "manifest_sha256": "b25a57dba3a76935e7495a2b6ec980c8fd7cb08079ea33bfe95d137fb762e255",
   "maximum_builds": 2,
   "maximum_commands": 38,
   "optimization": 0,

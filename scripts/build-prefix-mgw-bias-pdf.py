@@ -27,7 +27,7 @@ from xml.sax.saxutils import escape
 
 ASSETS = "audit/formal/latex/prefix-mgw-bias/"
 MANIFEST = ASSETS + "publication-inputs-v3.json"
-MANIFEST_SHA256 = "d128a51389dc090e7742b8af47406c9c25009593245603c8e1b85c3238a44865"
+MANIFEST_SHA256 = "b25a57dba3a76935e7495a2b6ec980c8fd7cb08079ea33bfe95d137fb762e255"
 NATIVE_PROFILE = ASSETS + "native-tools-v2.json"
 READER_MANIFEST = ASSETS + "reader-source-v2.json"
 EXPECTED_READER_VERSION = "6.16.1"

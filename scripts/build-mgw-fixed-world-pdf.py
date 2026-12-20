@@ -56,11 +56,11 @@ REQUIRED_RECORDED_LOCAL = frozenset({
     "pid-rs-workflow-publication.sty", *(name + ".pdf" for name in FIGURE_NAMES),
 })
 MANIFEST = ASSETS + "publication-inputs-v18.json"
-MANIFEST_SHA = "ae4c7f23f37798bb505513b402df8aa65bc54e4980bee32acf89a1526e83b2a6"
+MANIFEST_SHA = "9dd62f3f30a9f5aa3befd0878ff25de1063a5e4aa62a1f01a27a275dda1a55fb"
 RUNTIME = "audit/formal/lean-prefix-mgw-mean/replay-support/runtime.py"
 RUNTIME_SHA = "bd8a9f2272a20422863c9902ce2148d2957471bb958d13949fece923cb6a7f5d"
-EXPECTED_PDF_SHA = "497491a011c40e70ac07f869f8633d6d7cfdafa92630142fb6230b26fa14d803"
-EXPECTED_PDF_BYTES = 259008
+EXPECTED_PDF_SHA = "2f20d8eb73a797503ddc0fb60e51b1fa305de339515157e2c46ecaeb180fc6e4"
+EXPECTED_PDF_BYTES = 247556
 EXPECTED_PDF_PAGES = 9  # Inspected reference; no PDF page parser runs here.
 EXPECTED_MARKDOWN_SHA = "63a97ed62deb9237a8c2dcf45a97da2509535bea6a103eb045b85b7687c4a8de"
 EXPECTED_BODY_SHA = "2b62fd6dfca9ac3f3e4a3272f86258e782e42aa6aba60c8dc867b446f62a75b7"

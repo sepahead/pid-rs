@@ -22,7 +22,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = "audit/formal/latex/mgw-target-copy/"
 PROFILE = ASSETS + "publication-inputs-v6.json"
-PROFILE_SHA = "4cf5746bd49eda4f8bd550599c864555110e72575debe2e0660cff955232256b"
+PROFILE_SHA = "5384d163b69de6b9419674c01420b904e64955c27be5b0b43b39b995dfcf3a1b"
 MD = "audit/evidence/finite-target-copy-mgw-synergy.md"
 SVG = "audit/formal/latex/figures/mgw-target-copy/event-union.svg"
 PDF = "output/pdf/finite-target-copy-mgw-synergy.pdf"

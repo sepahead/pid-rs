@@ -45,8 +45,8 @@
       "sha256": "90da44cc2cecf922bc755a5337fa1cd4fbc9681b558d6d33620837de807550a6"
     },
     "audit/formal/latex/pid-rs-workflow-publication.sty": {
-      "bytes": 26558,
-      "sha256": "48f7ec712a39d13272dcc43a8786384712aa8a9458635539d16cf53e2700ca15"
+      "bytes": 35034,
+      "sha256": "1e7792b6234e702b079c6bdf4ec1f8f86867b25fba2ddfc0abd704505cb21d8b"
     },
     "audit/formal/latex/prefix-mgw-bias/reader-source-v2.json": {
       "bytes": 8668,
@@ -757,8 +757,8 @@
         ]
       },
       "pdf": {
-        "bytes": 445717,
-        "sha256": "fe70cd2effebbb5d4c25511c1dacab0aa2a84ff6277995846d9f69217d809d6d"
+        "bytes": 433282,
+        "sha256": "b932fda901def30ae3ad700a36b96dc9dc1cc9831b6613837fd024adde2401d7"
       },
       "status": "reviewed-reference",
       "tex": {
@@ -931,8 +931,8 @@
         ]
       },
       "pdf": {
-        "bytes": 116318,
-        "sha256": "dcdf314712d259a7785650c11dfb94a9fd81f64068e382b438b9a8289beec08f"
+        "bytes": 109515,
+        "sha256": "aece23a95a2a216e81536d64a003370327f4256369ca62d19abc0b1f7ee98dde"
       },
       "status": "reviewed-reference",
       "tex": {

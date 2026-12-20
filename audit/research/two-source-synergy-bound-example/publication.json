@@ -17,9 +17,9 @@
     "audit/research/two-source-synergy-bound-example/build_pdf.py": "3c23bdb7ef5c48dd9d96922232798453b48bcf7ec0230e0ecf7686ab504ff876",
     "audit/research/three-source-alphabet-counts/build_pdf.py": "2124c6e9229599f923c2bdabae657e3e6f77fbec0307ac765ae6d062c2d3ae5d",
     "audit/formal/latex/pid-rs-report-tables.sty": "90da44cc2cecf922bc755a5337fa1cd4fbc9681b558d6d33620837de807550a6",
-    "audit/formal/latex/pid-rs-workflow-publication.sty": "48f7ec712a39d13272dcc43a8786384712aa8a9458635539d16cf53e2700ca15"
+    "audit/formal/latex/pid-rs-workflow-publication.sty": "1e7792b6234e702b079c6bdf4ec1f8f86867b25fba2ddfc0abd704505cb21d8b"
   },
-  "pdf_sha256": "518c2e96711d9ca706c3601c79dc08fedc96897b48dac4934ac9d8f5c563f79f",
+  "pdf_sha256": "d2fdcc9d38968658fc1a4ea8cf9c2d8bc85de386d891398469f7b0161124c8b2",
   "pdf_urls": [
     "https://arxiv.org/abs/2002.03356v5",
     "https://github.com/sepahead/pid-rs/blob/70e55aacc5c7fb53270a306db962c259e46482d8/audit/research/two-source-synergy-bound-example/counts.json",

@@ -20,8 +20,8 @@
       "sha256": "90da44cc2cecf922bc755a5337fa1cd4fbc9681b558d6d33620837de807550a6"
     },
     "audit/formal/latex/pid-rs-workflow-publication.sty": {
-      "bytes": 26558,
-      "sha256": "48f7ec712a39d13272dcc43a8786384712aa8a9458635539d16cf53e2700ca15"
+      "bytes": 35034,
+      "sha256": "1e7792b6234e702b079c6bdf4ec1f8f86867b25fba2ddfc0abd704505cb21d8b"
     },
     "audit/formal/latex/prefix-mgw-bias/controls/blocked-full-04.pdf": {
       "bytes": 370299,
@@ -116,12 +116,12 @@
       "sha256": "bd8a9f2272a20422863c9902ce2148d2957471bb958d13949fece923cb6a7f5d"
     },
     "output/pdf/prefix-mgw-bias-summary.pdf": {
-      "bytes": 42551,
-      "sha256": "880eb5763bb2318b8b4ebaeb31173a210c1bb495bd436f0ff0c25a05d80c11b8"
+      "bytes": 40729,
+      "sha256": "d30a1dc53e0a3fd421b3440341e3c75f0b0bc073475f1654751acd61f762057b"
     },
     "output/pdf/prefix-mgw-bias.pdf": {
-      "bytes": 405421,
-      "sha256": "bd422ffdd00f9f3c859a322e498cc3bedca1d8c7bb1941b2b42143e5920c8db5"
+      "bytes": 328992,
+      "sha256": "7345f14771102721955b3d65d944636246b4ce0557151f29b02718630f034f2d"
     },
     "scripts/check-formal-pdf-log.sh": {
       "bytes": 2417,
@@ -133,7 +133,7 @@
   "historical_predecessor_package_manifest_sha256": "0a26c5ef0ea190ca03f680c493b6ef70d09240b8195bc1beda3e187f7abc5af4",
   "outputs": {
     "full": {
-      "bytes": 405421,
+      "bytes": 328992,
       "https_uris": [
         "https://arxiv.org/abs/2002.03356v5",
         "https://doi.org/10.1103/PhysRevE.103.032149",
@@ -155,11 +155,11 @@
       ],
       "pages": 14,
       "path": "output/pdf/prefix-mgw-bias.pdf",
-      "sha256": "bd422ffdd00f9f3c859a322e498cc3bedca1d8c7bb1941b2b42143e5920c8db5",
+      "sha256": "7345f14771102721955b3d65d944636246b4ce0557151f29b02718630f034f2d",
       "status": "December design reference. Requires separate exact reproduction."
     },
     "summary": {
-      "bytes": 42551,
+      "bytes": 40729,
       "https_uris": [
         "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
         "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
@@ -168,7 +168,7 @@
       ],
       "pages": 1,
       "path": "output/pdf/prefix-mgw-bias-summary.pdf",
-      "sha256": "880eb5763bb2318b8b4ebaeb31173a210c1bb495bd436f0ff0c25a05d80c11b8",
+      "sha256": "d30a1dc53e0a3fd421b3440341e3c75f0b0bc073475f1654751acd61f762057b",
       "status": "December design reference. Requires separate exact reproduction."
     }
   },

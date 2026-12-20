@@ -4,15 +4,15 @@
   "discovery_artifact_adoption_sha256": "71e05f6d04969e57e84679e88c2b4a89f1311828b640c937afc0937b0000315b",
   "expected_pages": 9,
   "expected_pandoc_version": "pandoc 3.10.2",
-  "expected_pdf_sha256": "332cae368a55fc550f36de91c509fae4136690ed71c81fc2d5dc583f0182505d",
+  "expected_pdf_sha256": "5691d453a8f5e6a5ec06c1a7d76374f7846d0cbed56a6679519d12a589e88a39",
   "files": {
     "audit/formal/latex/pid-rs-report-tables.sty": {
       "bytes": 4051,
       "sha256": "90da44cc2cecf922bc755a5337fa1cd4fbc9681b558d6d33620837de807550a6"
     },
     "audit/formal/latex/pid-rs-workflow-publication.sty": {
-      "bytes": 26558,
-      "sha256": "48f7ec712a39d13272dcc43a8786384712aa8a9458635539d16cf53e2700ca15"
+      "bytes": 35034,
+      "sha256": "1e7792b6234e702b079c6bdf4ec1f8f86867b25fba2ddfc0abd704505cb21d8b"
     },
     "audit/formal/latex/prefix-mgw-mean/body.expected.md": {
       "bytes": 20006,
@@ -39,8 +39,8 @@
       "sha256": "36ba7f8c6979e069fa5b2f0cb1a2bc5449397628c8ad3051c10a1d7de82162cd"
     },
     "output/pdf/prefix-mgw-mean.pdf": {
-      "bytes": 192942,
-      "sha256": "332cae368a55fc550f36de91c509fae4136690ed71c81fc2d5dc583f0182505d"
+      "bytes": 180721,
+      "sha256": "5691d453a8f5e6a5ec06c1a7d76374f7846d0cbed56a6679519d12a589e88a39"
     },
     "scripts/check-formal-pdf-log.sh": {
       "bytes": 2417,

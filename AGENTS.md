@@ -351,12 +351,24 @@ unless their own scope explicitly requires migration. Reuse reviewed repository-
 packages, headers, and figure grammar instead of importing an external runtime dependency. Preserve
 the source palette identities: lapis `#1F3F60`, turquoise `#1F6968`, ink `#2C3E50`, mineral blue
 `#D2E0E2`, ivory `#F7F3E9`, bronze body accent `#916400`, saffron structure `#B28218`, and
-pomegranate `#743E37`. Use turquoise for subordinate headings, not for the primary title. Keep
-vector paper grain, girih/rosette or related restrained geometric patterns low contrast and
-decorative only. A pattern must never encode mathematical status, table value, or graph magnitude
-without a text/shape label. Keep real searchable text above decoration, preserve generous spacing
-and grayscale legibility. Render-inspect every changed page at normal size and inspect a declared
-high-risk subset at high resolution.
+pomegranate `#743E37`. Use turquoise for subordinate headings, not for the primary title. Dark-cover
+monographs frame Page 1 with a midnight-sapphire stitched-leather plaque (`rounded corners=4.5pt`,
+velvety low-contrast girih/lotus damask, 22-SPI antique-gold saddle stitching, a full-length uniform
+double-tooled stitched satin-brass title separator matching the recessed 26-SPI subtitle pocket
+inset without fade, and a low-contrast faceted 3-stripe author underline directly beneath the author
+name), paired with blind-embossed stitched calfskin summary/abstract/callout panels carrying subtle
+29-SPI alternating tri-color heritage saddle stitching (Antique Bronze, Sapphire-Teal, Satin Gold)
+integrated into the raised welt perimeter. Section and title rules use uniform full-width 38-SPI
+micro-stitched triple-blade rails (crisp square ends, zero fade, zero angled bevels), and running
+pages pair bottom-left tri-color stitched footers with 180-degree top-right mirrored running headers.
+Keep vector paper grain, girih/rosette or related restrained geometric patterns low contrast and
+decorative only, rendered with 100% opaque pre-blended sRGB layers (valid single-element sRGB
+`/OutputIntents`, zero `/SMask`, zero forced page transparency `/Group`, and zero alpha-blending
+`/ExtGState` from styling) so every PDF renders crisply without tile blanking or scroll flicker in
+Adobe Acrobat Reader, macOS Preview, and web viewers. A pattern must never encode mathematical
+status, table value, or graph magnitude without a text/shape label. Keep real searchable text above
+decoration, preserve generous spacing and grayscale legibility. Render-inspect every changed page at
+normal size and inspect a declared high-risk subset at high resolution.
 Do not publish absolute paths or links to the private design source; the reviewed repository-local
 TeX/SVG assets are the portable authority.
 

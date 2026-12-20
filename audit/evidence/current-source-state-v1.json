@@ -99,8 +99,8 @@
     {
       "path": "output/pdf/mathematical-problem-solving-workflow.pdf",
       "role": "generated_pdf_byte_identity_only",
-      "sha256": "c261085f911fd581fb9b74fe25695edba3c777ce84cfa2173acb9e22d87b34f6",
-      "size_bytes": 917412
+      "sha256": "94754850d9de050adc6ce623eeccf211e983d3b6250885eb5d9d766c6b8922bd",
+      "size_bytes": 950054
     },
     {
       "path": "output/pdf/support-change-tolerant-averaged-sxpid-continuity.pdf",
@@ -382,8 +382,8 @@
       {
         "git_mode": "100644",
         "path": ".gitleaks.toml",
-        "sha256": "0b5a559a8e5559529631b90895de753947d943de948e9f8bb21ed14dbd277a6c",
-        "size_bytes": 30556
+        "sha256": "7bf52b5343a6d6bcc468558fa40d5f513783c165c58c6a36172a664142d9cbc2",
+        "size_bytes": 30704
       },
       {
         "git_mode": "100644",
@@ -406,8 +406,8 @@
       {
         "git_mode": "100644",
         "path": "AGENTS.md",
-        "sha256": "3a3cb8f8412bf63befd9d78401c97e28bee0902d3955d2d9b9009df3bfba21e0",
-        "size_bytes": 111727
+        "sha256": "29e1b8233077341ffd26cb93c0ff58d78b9434477d57c2bffe3b9cf136108c62",
+        "size_bytes": 112958
       },
       {
         "git_mode": "100644",
@@ -6447,6 +6447,12 @@
       },
       {
         "git_mode": "100644",
+        "path": "audit/evidence/mathematical-workflow-visual-receipt-2026-12-20.md",
+        "sha256": "e36438a5a1291697731aeef00c12480e12cb5daa6ce89c1dfacc76827468073f",
+        "size_bytes": 5641
+      },
+      {
+        "git_mode": "100644",
         "path": "audit/evidence/mathematical-workflow-visual-review-2026-09-05/actual-views.json",
         "sha256": "7ebed4e3dd202180d5acc3fbcd5c985c15ff41c6a075e3894123f0fd608f9dae",
         "size_bytes": 89628
@@ -6474,6 +6480,12 @@
         "path": "audit/evidence/mathematical-workflow-visual-review-2026-12-13/actual-views.json",
         "sha256": "5d5334741dcf66e16773f899216bde43874df05816b29d3e46227873efe0812f",
         "size_bytes": 129316
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/evidence/mathematical-workflow-visual-review-2026-12-20/actual-views.json",
+        "sha256": "6a1e5eaf215619444db7e9fb910e8eaa9a162777ade7e087788c09941790ab5f",
+        "size_bytes": 129586
       },
       {
         "git_mode": "100644",
@@ -18736,7 +18748,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/embodied-sensor-utility/publication-inputs-v2.json",
-        "sha256": "c8e3e14dd3dad816f05c103048bdc9c99b5bf3bd74b576cc434aaa8bd96457e1",
+        "sha256": "f2b252340adb8a2fcd0f35871a4777357a0c0f1843197048f0f39e076620a9a4",
         "size_bytes": 33798
       },
       {
@@ -19312,8 +19324,8 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/mathematical-results-guide-current/edition.json",
-        "sha256": "e2bd09e46a639fba111f5352913bc9b02e8bd4ef1fcd327ec3c5a7ce36562503",
-        "size_bytes": 327830
+        "sha256": "c8162292c79ff9e310303c1d751e2261e855168c29ff8cb898fae02ea16063ab",
+        "size_bytes": 327905
       },
       {
         "git_mode": "100644",
@@ -19600,7 +19612,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/mgw-derivative-notes/publication-inputs-v4.json",
-        "sha256": "0d057fcd4d4a8db4d62b5a443f6ddc57f3d9e0ec3e6d07c6b62f6d5b6e831b44",
+        "sha256": "157316281c0925d318f7406637ebf6bcfe0faac5c41fa77e851c428c83fc4691",
         "size_bytes": 21021
       },
       {
@@ -19690,7 +19702,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/mgw-fixed-world/publication-inputs-v18.json",
-        "sha256": "ae4c7f23f37798bb505513b402df8aa65bc54e4980bee32acf89a1526e83b2a6",
+        "sha256": "9dd62f3f30a9f5aa3befd0878ff25de1063a5e4aa62a1f01a27a275dda1a55fb",
         "size_bytes": 77348
       },
       {
@@ -19780,7 +19792,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/mgw-target-copy/publication-inputs-v6.json",
-        "sha256": "4cf5746bd49eda4f8bd550599c864555110e72575debe2e0660cff955232256b",
+        "sha256": "5384d163b69de6b9419674c01420b904e64955c27be5b0b43b39b995dfcf3a1b",
         "size_bytes": 44533
       },
       {
@@ -19810,8 +19822,8 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/numerical-assurance/header.tex",
-        "sha256": "12b798ebdcfdebe72737a5dfdbbf9b014f09a37b44623cb5ad516a7389346cd3",
-        "size_bytes": 22204
+        "sha256": "7961b4e00d36cfafa77b12c6d6135aa05d72887708bb1e925514603bd9c8d47f",
+        "size_bytes": 45767
       },
       {
         "git_mode": "100644",
@@ -19840,8 +19852,8 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/pid-rs-workflow-publication.sty",
-        "sha256": "48f7ec712a39d13272dcc43a8786384712aa8a9458635539d16cf53e2700ca15",
-        "size_bytes": 26558
+        "sha256": "1e7792b6234e702b079c6bdf4ec1f8f86867b25fba2ddfc0abd704505cb21d8b",
+        "size_bytes": 35034
       },
       {
         "git_mode": "100644",
@@ -19852,8 +19864,8 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/pid-sensor-placement-and-galadriel-guide/header.tex",
-        "sha256": "f4768e640aefd138e6bcabca6478c1a9db8169ba32596797a79ea8de750380a3",
-        "size_bytes": 22201
+        "sha256": "971031b45b8113e0af13123ff66ade71543175bdd291eaae9f4259680ffe7a54",
+        "size_bytes": 45764
       },
       {
         "git_mode": "100644",
@@ -19864,8 +19876,8 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/pid2-represented-coordinate-assurance/header.tex",
-        "sha256": "a53cd3ae9c1457725f1b9170ee5d13dd627192a4018bca191e7a3f2e3e6c1e79",
-        "size_bytes": 23541
+        "sha256": "096c4ba8fb2860f935ac147f6c773db51466161763a2a2fd59e392c5fe07c42b",
+        "size_bytes": 47130
       },
       {
         "git_mode": "100644",
@@ -20008,7 +20020,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/prefix-mgw-bias/controls/registration-v3.template.json",
-        "sha256": "164d19be53c9765ef5854330e64fdecac566169257e988cc17942315e0b9ca76",
+        "sha256": "6f6b30dfa8e678622a0dc6e0fb22ac8b0f43da22a225d551383a3c7ff50e8b98",
         "size_bytes": 796
       },
       {
@@ -20050,7 +20062,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/prefix-mgw-bias/execution-full-v3.template.json",
-        "sha256": "2b7a65e4f686c778d3713aecc9d249ac99c2c33ef0062cd6143209a19f28abb0",
+        "sha256": "61272b736b444b996d6dfd5e0f0f1eb7ba9e6eeda3bb7f9558fc9d4108a6a454",
         "size_bytes": 1457
       },
       {
@@ -20068,7 +20080,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/prefix-mgw-bias/execution-summary-v3.template.json",
-        "sha256": "ee6e4dde75bd0130a613856e3bf978f38598f3af0c6de62d7e9d964d7fcf1afd",
+        "sha256": "ce04e5dbdc4eb1dd75137c6f6d88ddaada416e8c31b3769c1d6bb709f7648ece",
         "size_bytes": 1460
       },
       {
@@ -20140,7 +20152,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/prefix-mgw-bias/publication-inputs-v3.json",
-        "sha256": "d128a51389dc090e7742b8af47406c9c25009593245603c8e1b85c3238a44865",
+        "sha256": "b25a57dba3a76935e7495a2b6ec980c8fd7cb08079ea33bfe95d137fb762e255",
         "size_bytes": 9636
       },
       {
@@ -20218,7 +20230,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/prefix-mgw-mean/publication-inputs-v2.json",
-        "sha256": "1539b69c9d9518b59e6973c638776cf859fb7d66b94682445171e53f1ebf622c",
+        "sha256": "54a4a2987d756c5cd584a45ec9222cd1f9a99b5090e31fedd5422e6072043a51",
         "size_bytes": 3298
       },
       {
@@ -20278,7 +20290,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/real-occupancy-sensors/publication-inputs-v15.json",
-        "sha256": "7afb6df9101b9af252dfabf05f0e4af3470f170eac88d883e2976497a6b74d5a",
+        "sha256": "6017f6fd020fcb568b70cebb1cd9fdb1f5c74d6f1cd07e2d42be339734fdefc9",
         "size_bytes": 57930
       },
       {
@@ -20524,8 +20536,8 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/source-coupling-compression/pid-rs-workflow-publication.sty",
-        "sha256": "48f7ec712a39d13272dcc43a8786384712aa8a9458635539d16cf53e2700ca15",
-        "size_bytes": 26558
+        "sha256": "1e7792b6234e702b079c6bdf4ec1f8f86867b25fba2ddfc0abd704505cb21d8b",
+        "size_bytes": 35034
       },
       {
         "git_mode": "100644",
@@ -20590,8 +20602,8 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/sxpid3-source-marginal-and-bounded-audit/header.tex",
-        "sha256": "8d409a0571f264f29f5c55e37a050377896831811aff7be4b132364b2e6b6a94",
-        "size_bytes": 19055
+        "sha256": "76e7157fc12d88cab276c741165a005ddd5def2c8b1954d1dcff02acaf1646a6",
+        "size_bytes": 44653
       },
       {
         "git_mode": "100644",
@@ -44098,7 +44110,7 @@
       {
         "git_mode": "100644",
         "path": "audit/research/two-source-synergy-bound-example/publication.json",
-        "sha256": "751d87c1abad0a2f4be9f7384bde94cc5f505d2da23171f0bec56b4eb1c76016",
+        "sha256": "d6defd38ab5ec581cdb06c99a29a0da427a92facc2d8bbded9f976f58682b52d",
         "size_bytes": 3482
       },
       {
@@ -46528,20 +46540,20 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/angular-four-moment-radius.pdf",
-        "sha256": "b4a0da32133cbb4a25766e8defae666b947fa5237c4f4836bde5d2d317e61b39",
-        "size_bytes": 120298
+        "sha256": "556e5ef768a9a03df5dbc14c1accdce3f57fe7d27f46ffe6118dedb2d6f0afc8",
+        "size_bytes": 110814
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/angular-quadrature-grid.pdf",
-        "sha256": "56ff46b6a38ee77ccc9399421168ba025136ca690bc590154fa86e3d98799f65",
-        "size_bytes": 99319
+        "sha256": "b3de2fad9e9924e11e6639e31b05c92c7198dccbf01723d6a33c1f64d8744855",
+        "size_bytes": 90991
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/angular-ray-monotonicity.pdf",
-        "sha256": "395c5dc7f8e423a187579dba8b6ded59f21efabba4c5bca1c74713740049e9a1",
-        "size_bytes": 179805
+        "sha256": "28c010c5f3d25478a0274a7ee3e42043ecdc5099b70511de575f898ba0760837",
+        "size_bytes": 163240
       },
       {
         "git_mode": "100644",
@@ -46552,86 +46564,86 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/angular-truncation-extremum.pdf",
-        "sha256": "031d557f6227bca118f9e62d03a6037144f6bc4d21775b210122016b11796a17",
-        "size_bytes": 131079
+        "sha256": "87f4d2b75555fac3a6efec2c93bdf29c50152c61a9f88a9ad4d3b4dcab517b1e",
+        "size_bytes": 118605
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/angular-unit-boundary.pdf",
-        "sha256": "20fca034780060183aee17873d244fed21018a8d503676d6fab185d9cfd2c673",
-        "size_bytes": 143748
+        "sha256": "f38ad2b948bb9b7dfbbd8eb1b40b53c2147c04161b8ed22f624e2a6490eb7fdf",
+        "size_bytes": 129647
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/canonical-count-tables.pdf",
-        "sha256": "b604b1efd8819e6a1fc0b18ec137262b6a7ec9e637d1211326655016afc17389",
-        "size_bytes": 82483
+        "sha256": "2de5dbc9301864347cf0aff66d1570261ce459cc613d7399351681d8f4156690",
+        "size_bytes": 75195
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/categorical-agreement-and-test-size.pdf",
-        "sha256": "3854367ce7e3dc540300fea3e64a89b2ab57cca870c4c52bb4b05c6bbc3d4047",
-        "size_bytes": 137293
+        "sha256": "1ad84f5c2a3bc9ed25e39456ad4a87b5f5ef1a15843c22db746500b5655c543c",
+        "size_bytes": 126025
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/categorical-agreement-noisy-parity.pdf",
-        "sha256": "3f873052d9c537f8d202c6acbea1077474085e010661147b24c61de44272636a",
-        "size_bytes": 115849
+        "sha256": "b9cab7b1eca46e6fb863bc31278129c159d7476704ff758d4b903cc0fb32e642",
+        "size_bytes": 108705
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/categorical-count-order.pdf",
-        "sha256": "a8972e5bd85fee2b3baed212e8a203c9d92962ef072294d37717622206d280cd",
-        "size_bytes": 190966
+        "sha256": "5cae830ce4d1f34cd840c52e3afd7b4da99b43374146e3bd54adf94b9c73ccd9",
+        "size_bytes": 174358
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/categorical-counted-events.pdf",
-        "sha256": "8d9b18ea582d89320961fad2b8650092bc333ef698c7d5482e209b7115c176d0",
-        "size_bytes": 157857
+        "sha256": "69df8d4389b19c2232ae9a6a4f3a5563a7aa7dbfeb8a4075de4e7f11b2d0ba23",
+        "size_bytes": 145408
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/categorical-decoded-inversion.pdf",
-        "sha256": "75a0fd5c96c2efae63fda759430a709a820361a0e3df18d5cb65ca811f8d8c20",
-        "size_bytes": 151762
+        "sha256": "53cd2b9998637109e482265bc96b2f099526ca709ca0680f08cd67b7d19561a8",
+        "size_bytes": 140764
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/categorical-decoded-product-checks.pdf",
-        "sha256": "997189c26400a07122544833a074cfe6c66dcb6ea4ec8143c2f68d657e081044",
-        "size_bytes": 129133
+        "sha256": "fbb40f387899c5a7666a14733f4d5e3cdee107245a503b2c51aa2cf85fc7bbd0",
+        "size_bytes": 122038
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/categorical-state-arrays.pdf",
-        "sha256": "d91e73e37aad287c6ee6cfae293a315e8f56695d8c961561b895ae5a9e6e389b",
-        "size_bytes": 126688
+        "sha256": "705906f06ff8351e33bc1905b60d81e7c82ac59badf0f58d7619f384ef493d9d",
+        "size_bytes": 118393
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/categorical-state-token.pdf",
-        "sha256": "39f0bc5d5f74e2779c5d428163ebe9f9b35e03fd95992dcbd6ed39aa16e84131",
-        "size_bytes": 96473
+        "sha256": "ad459fccb97008baa08d656e0a07e3447c6800fbe859d1e12c5e364266ecff48",
+        "size_bytes": 88156
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/categorical-target-replacement.pdf",
-        "sha256": "7d7937620ec8466d99c27f4aa398809947bcd22f897dbea73342875d4d9c5338",
-        "size_bytes": 145201
+        "sha256": "d6545fca0c24bcd594fae5228e1de0bdeead742cf5afead59329fae18d72876e",
+        "size_bytes": 132705
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/categorical-third-source-budget-sharpness.pdf",
-        "sha256": "11568fe8f943f56ce64faeecf81a6e4ffbc1e781aa1fcb9c4f2da48bf94459ce",
-        "size_bytes": 226592
+        "sha256": "c1a61bcaa3fdaf52e16f3352435a3eff160267f824940907f05dccaa365420e2",
+        "size_bytes": 210103
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/categorical-whole-count-input.pdf",
-        "sha256": "3f6de02513078a7c0490ae54052b65b6f11a92f8b1504a2f493356a3fb05f881",
-        "size_bytes": 133991
+        "sha256": "b0f01e96c2a36e1c9b6f8c7ba4a55c30a5df1092a3cdd5d6a133183e581e015f",
+        "size_bytes": 124358
       },
       {
         "git_mode": "100644",
@@ -46642,14 +46654,14 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/cross-implementation-reverification.pdf",
-        "sha256": "8507e71161ee4c1e553293ac40329703b428794266a48a69a88f77cf1369334e",
-        "size_bytes": 597946
+        "sha256": "688a74bccc28529c01c5ff57dc3339388381b327bf58f26bcb070717a2d965b2",
+        "size_bytes": 586072
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/dendritic-stimulus-resolution.pdf",
-        "sha256": "2a25461fa3e4dc26398d587554b00ac22b749f77d410ceb1290e7f1f1c1ffe71",
-        "size_bytes": 289774
+        "sha256": "a7071b2926a6e9ad82a82fb13fcd5d84a31500442b4cd70ea67a201a839bfc9a",
+        "size_bytes": 274086
       },
       {
         "git_mode": "100644",
@@ -46666,14 +46678,14 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/embodied-sensor-overview.pdf",
-        "sha256": "dcdf314712d259a7785650c11dfb94a9fd81f64068e382b438b9a8289beec08f",
-        "size_bytes": 116318
+        "sha256": "aece23a95a2a216e81536d64a003370327f4256369ca62d19abc0b1f7ee98dde",
+        "size_bytes": 109515
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/embodied-sensor-utility.pdf",
-        "sha256": "fe70cd2effebbb5d4c25511c1dacab0aa2a84ff6277995846d9f69217d809d6d",
-        "size_bytes": 445717
+        "sha256": "b932fda901def30ae3ad700a36b96dc9dc1cc9831b6613837fd024adde2401d7",
+        "size_bytes": 433282
       },
       {
         "git_mode": "100644",
@@ -46684,8 +46696,8 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/fault-tolerant-shared-exclusions.pdf",
-        "sha256": "7a8620fcbb31dc8f306ceef881c4b1a1a1d94f84b60251295c13fe97965702a0",
-        "size_bytes": 464779
+        "sha256": "ad2c4a199982b74ad6e1c52e129bf427f87d7ac60ca0789eb4e16386a3cada8c",
+        "size_bytes": 444316
       },
       {
         "git_mode": "100644",
@@ -46696,20 +46708,20 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/finite-copy-bootstrap-coverage.pdf",
-        "sha256": "2502a60b24bb075e60b4fc4ea607218a475db6248da5fce32f33c1cdbce4719e",
-        "size_bytes": 81660
+        "sha256": "b2b109582ca7ec805c6d0f5450a2ba7420a71fdee0cedf1f3ff1470da8c669ab",
+        "size_bytes": 74553
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/finite-prefix-mgw-gradient.pdf",
-        "sha256": "108eb3b562e780e42f113983593d4243b041da46e21288f66d2dab03a179afb1",
-        "size_bytes": 248159
+        "sha256": "d68b028a6af83a14359d1bbb213744d6fb92b2fc3c760e6f076a84892216c690",
+        "size_bytes": 232733
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/finite-target-copy-mgw-synergy.pdf",
-        "sha256": "c8b8696f0ad67408dd08b17f1ee90c7fed896cddecc944d1ab8cde2dbae68274",
-        "size_bytes": 219670
+        "sha256": "aef9c4f42e79d44b38affe3d92b587bb48aeafbbea24e59356a979f3080471ed",
+        "size_bytes": 205321
       },
       {
         "git_mode": "100644",
@@ -46726,14 +46738,14 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/independent-categorical-order.pdf",
-        "sha256": "9dd210c17c9678d51ca4cf96692455477d336340f5137499671a9ac51c4b48b2",
-        "size_bytes": 182594
+        "sha256": "4881f54e8736cbf173b639cb8ad1ed91b787b9467609fd2a4384803bbae86ed5",
+        "size_bytes": 168837
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/independent-label-shared-exclusions.pdf",
-        "sha256": "d2f7a518938e553aab935f424be50db8cb4fc286fd4e078eecb9c1c4d62deacb",
-        "size_bytes": 186984
+        "sha256": "4c9fe506be619b376ab354c49c84b26a563b58930329e8e82aba1a12273d914b",
+        "size_bytes": 175909
       },
       {
         "git_mode": "100644",
@@ -46786,26 +46798,26 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/mathematical-foundations-reader.pdf",
-        "sha256": "22602e8d0d43069261fb45208e26ec1009401e57f11a20f477157d31d98129b8",
-        "size_bytes": 865874
+        "sha256": "a9f740ab69f47a3a2f60a237e00192c55559188020a6ed1c02bbd447a2f4162a",
+        "size_bytes": 849186
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/mathematical-problem-solving-workflow.pdf",
-        "sha256": "c261085f911fd581fb9b74fe25695edba3c777ce84cfa2173acb9e22d87b34f6",
-        "size_bytes": 917412
+        "sha256": "94754850d9de050adc6ce623eeccf211e983d3b6250885eb5d9d766c6b8922bd",
+        "size_bytes": 950054
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/mathematical-problem-solving-workflow.rendering-receipt.tsv",
-        "sha256": "d3bf7ed0f31ff15701b86f7e83ce591f92a13dbe7a9c2bdd7b23666a9109a2c0",
-        "size_bytes": 19059
+        "sha256": "3448799a4b7537d7df642446d96c09edcaa36ac6ed7f659a05c043928101f4ab",
+        "size_bytes": 19063
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/mathematical-results-guide-current.pdf",
-        "sha256": "c33e47481c4111dfab9fcb924fce828f51481d1badc4c616579d5ab188508513",
-        "size_bytes": 1419332
+        "sha256": "f6953581f7bc83c87c030288dafceeac658612ec13e71bf99d114a10ccbc9990",
+        "size_bytes": 1337134
       },
       {
         "git_mode": "100644",
@@ -46816,38 +46828,38 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/mgw-fixed-world-added-information.pdf",
-        "sha256": "497491a011c40e70ac07f869f8633d6d7cfdafa92630142fb6230b26fa14d803",
-        "size_bytes": 259008
+        "sha256": "2f20d8eb73a797503ddc0fb60e51b1fa305de339515157e2c46ecaeb180fc6e4",
+        "size_bytes": 247556
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/nested-categorical-sources.pdf",
-        "sha256": "fbdd6d7ed2ebe7f78789f8d347529d8ca011385cc8a323598d4417519816d98d",
-        "size_bytes": 155357
+        "sha256": "7d9ea559b888353b4923692047125bbf04db9c865663207bd0f06fba50188f4b",
+        "size_bytes": 140124
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/normalized-shannon-arithmetic.pdf",
-        "sha256": "e87f4aa3a22a56ce232c2cdf32a1370f97ec512013e90b05fd57ad678ff9a172",
-        "size_bytes": 99177
+        "sha256": "926336c659b8bae2eb21e097f0a8700d03759468558f90851a53d54eb42bf3c0",
+        "size_bytes": 90915
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/numerical-assurance.pdf",
-        "sha256": "17c80f04bbe7242af1bd1db9fbcff4fe9252910db955017f5a594500dc84c304",
-        "size_bytes": 761504
+        "sha256": "96e637b569e2cb0816ed443db8869b012d4bc8817e8432cddc5c3ec8b7d1e672",
+        "size_bytes": 755679
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/pid-sensor-placement-and-galadriel-guide.pdf",
-        "sha256": "1eed4962af41a621ef6c56bde8a59d91ce20a98231ad2dcc5666e1ba14441641",
-        "size_bytes": 1550119
+        "sha256": "3d6f34de46355b2bd7450259ed53be1d66c60d153f4fbd3ed0daf3cca500f265",
+        "size_bytes": 1555110
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/pid2-represented-coordinate-assurance.pdf",
-        "sha256": "d8d35ea647c0f04a7ca0b812c867e053576b217c4a7746748904e89c7e509630",
-        "size_bytes": 442887
+        "sha256": "f80b6cc1e097c7e62b453d7bd1efa6a4f444b4e3f0af25966ae016f470ac5495",
+        "size_bytes": 426607
       },
       {
         "git_mode": "100644",
@@ -46858,32 +46870,32 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/prefix-mgw-bias-summary.pdf",
-        "sha256": "880eb5763bb2318b8b4ebaeb31173a210c1bb495bd436f0ff0c25a05d80c11b8",
-        "size_bytes": 42551
+        "sha256": "d30a1dc53e0a3fd421b3440341e3c75f0b0bc073475f1654751acd61f762057b",
+        "size_bytes": 40729
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/prefix-mgw-bias.pdf",
-        "sha256": "bd422ffdd00f9f3c859a322e498cc3bedca1d8c7bb1941b2b42143e5920c8db5",
-        "size_bytes": 405421
+        "sha256": "7345f14771102721955b3d65d944636246b4ce0557151f29b02718630f034f2d",
+        "size_bytes": 328992
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/prefix-mgw-mean.pdf",
-        "sha256": "332cae368a55fc550f36de91c509fae4136690ed71c81fc2d5dc583f0182505d",
-        "size_bytes": 192942
+        "sha256": "5691d453a8f5e6a5ec06c1a7d76374f7846d0cbed56a6679519d12a589e88a39",
+        "size_bytes": 180721
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/recorded-light-and-motion.pdf",
-        "sha256": "8f4e9affd400a6f6567d7d03838140054b5432085681ab54e2e32fc214cff249",
-        "size_bytes": 192321
+        "sha256": "d726306e22b0a6d87b8fc7e1fff59851ebf4b87d6f79958cc1bb268335568798",
+        "size_bytes": 182585
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/recorded-office-sensors.pdf",
-        "sha256": "4c9a4ee33f9407b411f08a818356394f14325cdd79d9f749e90c9eb730dfeb93",
-        "size_bytes": 311909
+        "sha256": "6ff49c1c0c9b72f7ae1992bf51c2cf5f8fd9a4885027fad038073da2f2ae1840",
+        "size_bytes": 300138
       },
       {
         "git_mode": "100644",
@@ -46906,50 +46918,50 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/robot-wrist-copied-target.pdf",
-        "sha256": "c0d8f5a2f4083e3f3084c91e666e6b69a69595ab61459a285bc4f309bd5b2b92",
-        "size_bytes": 210191
+        "sha256": "afdd99aa21ff7c13f50092b37a4ee9c34313acd705a2f89a73acb94c081dcc26",
+        "size_bytes": 200502
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/robot-wrist-slope-signs.pdf",
-        "sha256": "14ed4da5af653f68168c4c362fe6a4d6deb4ce6fca7878b4c15caccdeb485d13",
-        "size_bytes": 146196
+        "sha256": "dab226aa63fedab6c5a81999634b1932c7b83eaf42da7350f0f57fdd1d8ee951",
+        "size_bytes": 134114
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/signed-log-certificate-enclosure.pdf",
-        "sha256": "edd2cac860c52214c6c999a2266c2fc995cf79937de7bf22ed2f3be229707693",
-        "size_bytes": 215805
+        "sha256": "76613f2c713c7ec5809d01cd14ba23bbe2e346cb41ef3f7317c2df6236d3b15a",
+        "size_bytes": 191034
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/signed-motion-marginal-envelopes.pdf",
-        "sha256": "22ee486650267bf5be0709cb08d3b633407813ff69e4fb3887d07f670a6879fa",
-        "size_bytes": 217722
+        "sha256": "318b0e13801bbea600ee2157a42fa6ee3db42a6ee1aa61c26c0fb0d745a0e2a0",
+        "size_bytes": 205206
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/source-coupling-compression.pdf",
-        "sha256": "793737d233414f4d0374feae599c74bf2b15a792ed84a6394ba0176ba2056c94",
-        "size_bytes": 245904
+        "sha256": "95a4705e6f8ec213f71986b239767ea5c6bc99c539a259b73c6774389ac4b05a",
+        "size_bytes": 234072
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/stopped-prefix-probability.pdf",
-        "sha256": "5576b809e0b8dc4ca7221999234f2069cc4d1c9da3b7fd4d39b069ed1d9cff15",
-        "size_bytes": 327883
+        "sha256": "eb510da4a40b95c7eb3669aa08c917955cd00931568ee8bda330191a4b486d57",
+        "size_bytes": 315718
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/strict-neighbour-count-geometry.pdf",
-        "sha256": "70864994120a99ce0f832136e05707c780cb75f4461045c26f9a64c89de0ab0c",
-        "size_bytes": 247703
+        "sha256": "d691b34355f90c5d28bec58324c7286aa217e0a06bbfe8d71a04efac3afce653",
+        "size_bytes": 232345
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/support-change-mi-cusp.pdf",
-        "sha256": "a96ded7ecea1245feaf8b55396b69d5bc52147211e6453aec007b37ff0db04f6",
-        "size_bytes": 87139
+        "sha256": "39e5abb22f3863e6017139baa5f909d60609fa67301512c92319571694920d03",
+        "size_bytes": 78287
       },
       {
         "git_mode": "100644",
@@ -46960,32 +46972,32 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/sxpid3-source-marginal-and-bounded-audit.pdf",
-        "sha256": "7789045da2e7474316cd0b34d8669644cc3eac24b8c470de3c89689080197061",
-        "size_bytes": 600160
+        "sha256": "df850fe1a9d87eb345c342f3330f8fe964dd193e6b9d89e129b27017f85ce4d8",
+        "size_bytes": 597123
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/three-source-alphabet-counts.pdf",
-        "sha256": "c76e9f0875cc737e30929d6eec0bf024f572f998f31ada27948c4867bffb80cc",
-        "size_bytes": 103891
+        "sha256": "5b096bac2c793285f92f66c75622d715afbf1bebfbbed21d4d731d6b4eea106a",
+        "size_bytes": 94177
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/three-source-six-certificate-observations.pdf",
-        "sha256": "c4c761ff1a15da65123c2b4358c59e3e09160ef1c51b2103e9bf5a1cf1fae503",
-        "size_bytes": 151520
+        "sha256": "23558ea544286d8134f374551195de98201495caf89b59bc59a6fa3921648728",
+        "size_bytes": 140092
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/three-source-supported-states.pdf",
-        "sha256": "5962fe6cee9911a70d2e8735f7fee835b462dee8a72fff1fa769b5daf55f7cf7",
-        "size_bytes": 146461
+        "sha256": "33e490b6e2658558ee3a4839b88947d133f7afd1f0ecd7a7415883db1fc6458e",
+        "size_bytes": 133782
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/three-source-w02.pdf",
-        "sha256": "18945fea5426ab263a38a21071497846e378519371fd1507f35673169d0300f4",
-        "size_bytes": 73117
+        "sha256": "a7d2590442d25d01b9eaf5dc5e40ee6846aa73575ae30a5305e5c2c38dcd6b43",
+        "size_bytes": 66043
       },
       {
         "git_mode": "100644",
@@ -46996,8 +47008,8 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/two-source-synergy-bound-example.pdf",
-        "sha256": "518c2e96711d9ca706c3601c79dc08fedc96897b48dac4934ac9d8f5c563f79f",
-        "size_bytes": 144827
+        "sha256": "d2fdcc9d38968658fc1a4ea8cf9c2d8bc85de386d891398469f7b0161124c8b2",
+        "size_bytes": 138718
       },
       {
         "git_mode": "100644",
@@ -47044,7 +47056,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/build-finite-target-copy-mgw-pdf.py",
-        "sha256": "cd5957abd2514b64f5a2524675eedc7b1c2929b18e898737627c4b55bc0b5ddb",
+        "sha256": "e2a5e9fcbc367f9517da515b25b7517fce9267784641e2988a3d15a953cbdfa3",
         "size_bytes": 11100
       },
       {
@@ -47062,7 +47074,7 @@
       {
         "git_mode": "100755",
         "path": "scripts/build-mgw-fixed-world-pdf.py",
-        "sha256": "db40d823dd909a4f0fc397bdfef7404b26e9be00fd1345acb30ea7b1372e03fe",
+        "sha256": "dfc76d43ac20ebfdfa29ceb7f2830c3cf1d6b61ab67241a6b6c11379ce8a4891",
         "size_bytes": 44038
       },
       {
@@ -47098,25 +47110,25 @@
       {
         "git_mode": "100644",
         "path": "scripts/build-prefix-mgw-bias-pdf.py",
-        "sha256": "327b682a7b8934b1135af5b7b60c460bd05bc86b912bbe85aecf5b28eb2dd457",
+        "sha256": "33d3f73c1f0f578686c7a0921a874d0c0a00de7c406b2c7a1ce571bb872957bb",
         "size_bytes": 42960
       },
       {
         "git_mode": "100644",
         "path": "scripts/build-prefix-mgw-mean-pdf.py",
-        "sha256": "7501f2b33b42913f00897da1128164c0a223e99fad7ed8ace867df71704236f7",
+        "sha256": "39c5104fda95d0d7bf9d6b9fad55157a9a3e9dbc65bf958a283d3b8155acdfad",
         "size_bytes": 14432
       },
       {
         "git_mode": "100755",
         "path": "scripts/build-recorded-office-sensors-pdf.py",
-        "sha256": "f0b52ed4fa398b2bafd20e940861c159901b792c40f327f8426ddcc512537b0c",
+        "sha256": "49f90b582e6e89d294ec714b689c3f411d31f42612c9c018fcf7c74f6def38d6",
         "size_bytes": 25274
       },
       {
         "git_mode": "100644",
         "path": "scripts/build-source-coupling-compression-pdf.py",
-        "sha256": "c46d9b646ed672e804389dbd9e6b30c39e52b19587101141a7b552b223b17898",
+        "sha256": "ad61940c9a55e57a5ddd0abb00ddff288e88e95b60a8d9b094bba568a20a87c9",
         "size_bytes": 57746
       },
       {
@@ -47926,8 +47938,8 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-lean-toolchain-freeze.py",
-        "sha256": "1c0bb7cc47a718c42b0dca413d879b862ee0d42410c69d7f5d5aabc6276966ec",
-        "size_bytes": 140801
+        "sha256": "e80f6b716a30e3db7056328c6d8f6e786f22de5084ef8e14e9381f3f9d212fa3",
+        "size_bytes": 141265
       },
       {
         "git_mode": "100644",
@@ -48214,14 +48226,14 @@
       {
         "git_mode": "100755",
         "path": "scripts/check-mathematical-workflow-pdf-self-test.sh",
-        "sha256": "e9a7034a3f886d19b0a8ee9e44a0a534e8daca9a6653d2c75e0006ad564a98d2",
+        "sha256": "7275805cf4e5a82c53b2135422169a2cd46828a79dabfa5a9ece8ce0384e040a",
         "size_bytes": 332093
       },
       {
         "git_mode": "100755",
         "path": "scripts/check-mathematical-workflow-pdf.sh",
-        "sha256": "8f9a2bc638c9cb9f15ac6e07170fe6731cb9d36039fa425cc5d48ba9db0db48f",
-        "size_bytes": 288657
+        "sha256": "ccf7391a31a7cca04a84ae7c7fb9fdf297694c3f8158cd211d1d0d0c4cf4f92e",
+        "size_bytes": 288681
       },
       {
         "git_mode": "100644",
@@ -48280,7 +48292,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-native-report-inputs.py",
-        "sha256": "762521afa80b425b2a07c2a3920b54669de3a070e3e5a202e5886364885d45e1",
+        "sha256": "fa5fbbd315a5c338d23ddb0ee73f44f1251064185d63b5c2bea850725c4bf0ea",
         "size_bytes": 9730
       },
       {
@@ -48412,7 +48424,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-prefix-mgw-bias-pdf-self-test.py",
-        "sha256": "6d9da7d2a903cfff4baf2a50f37eae3310da7241fcf90494f0efc5f52581ae79",
+        "sha256": "7cb72a2a4996941759b1043a101c2a06e88ec277779ba2ec096cef0af6c0d62b",
         "size_bytes": 34192
       },
       {
@@ -48790,7 +48802,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/current_guide.py",
-        "sha256": "4ffad8f69c668df164db74c8d46fc9e3e3bb18887b262f592446a7907fb9e954",
+        "sha256": "508a08e269e5b7004784dac4c72b5db8c566d7dfa4906c08022d51859f2f3b1a",
         "size_bytes": 4451
       },
       {
@@ -48974,8 +48986,8 @@
         "size_bytes": 8040
       }
     ],
-    "entries_sha256": "6ae9444adaa6e1a79fac2ec1f325b639172ed392792c5dade1a384052527ef1e",
-    "entry_count": 8138
+    "entries_sha256": "4acc7a0ba5d815b1fe72f8c8b895aba39b9b45d4ccb0b177c510c466e0ad4b5d",
+    "entry_count": 8140
   },
   "subprojections": [
     {
@@ -48987,7 +48999,7 @@
       ]
     },
     {
-      "entries_sha256": "01e611af491f7de7a83337b77a7d759c308e4463c50d852a0b95697dbabaec90",
+      "entries_sha256": "3a15bc7310991057b1bea434c83cea11c8d64b17b4bf467ba10df26f70c98747",
       "entry_count": 2644,
       "name": "formal_sources_and_receipts",
       "selectors": [
@@ -48995,7 +49007,7 @@
       ]
     },
     {
-      "entries_sha256": "951904956d0c612af3c8eed6a63e779afd8c606d15248fd5a9f588ae5a21af1b",
+      "entries_sha256": "4cb821b313e3941eaa34f6ddb506581ca8de1965a75c81170a58b186a4d56c97",
       "entry_count": 79,
       "name": "generated_pdf_set",
       "selectors": [

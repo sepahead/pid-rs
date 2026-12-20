@@ -11,13 +11,13 @@ ROOT = Path(__file__).resolve().parents[1]
 # Each pair is the builder's kind and the corresponding installed file stem.
 PROFILES = (
     ("prefix-mgw-bias/publication-inputs-v3.json", 28,
-     "d128a51389dc090e7742b8af47406c9c25009593245603c8e1b85c3238a44865",
+     "b25a57dba3a76935e7495a2b6ec980c8fd7cb08079ea33bfe95d137fb762e255",
      {"full": "prefix-mgw-bias", "summary": "prefix-mgw-bias-summary"}),
     ("mgw-derivative-notes/publication-inputs-v4.json", 11,
-     "0d057fcd4d4a8db4d62b5a443f6ddc57f3d9e0ec3e6d07c6b62f6d5b6e831b44",
+     "157316281c0925d318f7406637ebf6bcfe0faac5c41fa77e851c428c83fc4691",
      {"gradient": "finite-prefix-mgw-gradient", "cusp": "support-change-mi-cusp"}),
     ("embodied-sensor-utility/publication-inputs-v2.json", 23,
-     "c8e3e14dd3dad816f05c103048bdc9c99b5bf3bd74b576cc434aaa8bd96457e1",
+     "f2b252340adb8a2fcd0f35871a4777357a0c0f1843197048f0f39e076620a9a4",
      {"full": "embodied-sensor-utility", "overview": "embodied-sensor-overview"}),
 )
 NOTE = "audit/research/embodied-sensor-utility/PUBLICATION.md"
@@ -53,20 +53,20 @@ BASE = "audit/formal/latex/prefix-mgw-bias/"
 BUILDER = "scripts/build-prefix-mgw-bias-pdf.py"
 CONTROL = "scripts/check-prefix-mgw-bias-pdf-self-test.py"
 ROSTER = BASE + "controls/roster-v6.json"
-BUILD_SHA = "327b682a7b8934b1135af5b7b60c460bd05bc86b912bbe85aecf5b28eb2dd457"
-TEST_SHA = "6d9da7d2a903cfff4baf2a50f37eae3310da7241fcf90494f0efc5f52581ae79"
+BUILD_SHA = "33d3f73c1f0f578686c7a0921a874d0c0a00de7c406b2c7a1ce571bb872957bb"
+TEST_SHA = "7cb72a2a4996941759b1043a101c2a06e88ec277779ba2ec096cef0af6c0d62b"
 ROSTER_SHA = "ebfdda4f9af219604e2090ca7a2638f24e6f41c96b6686c61eb330a6ecb15e4d"
 REGISTRATIONS = (
     (BASE + "controls/registration-v3.template.json",
-     "164d19be53c9765ef5854330e64fdecac566169257e988cc17942315e0b9ca76",
+     "6f6b30dfa8e678622a0dc6e0fb22ac8b0f43da22a225d551383a3c7ff50e8b98",
      {"builder_sha256": BUILD_SHA, "self_test_sha256": TEST_SHA,
       "roster_sha256": ROSTER_SHA, "maximum_cases": 168}),
     (BASE + "execution-full-v3.template.json",
-     "2b7a65e4f686c778d3713aecc9d249ac99c2c33ef0062cd6143209a19f28abb0",
+     "61272b736b444b996d6dfd5e0f0f1eb7ba9e6eeda3bb7f9558fc9d4108a6a454",
      {"kind": "full", "builder_sha256": BUILD_SHA, "manifest_sha256": PROFILES[0][2],
       "maximum_builds": 2, "maximum_commands": 44}),
     (BASE + "execution-summary-v3.template.json",
-     "ee6e4dde75bd0130a613856e3bf978f38598f3af0c6de62d7e9d964d7fcf1afd",
+     "ce04e5dbdc4eb1dd75137c6f6d88ddaada416e8c31b3769c1d6bb709f7648ece",
      {"kind": "summary", "builder_sha256": BUILD_SHA, "manifest_sha256": PROFILES[0][2],
       "maximum_builds": 2, "maximum_commands": 38}),
 )

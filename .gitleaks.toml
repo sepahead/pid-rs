@@ -196,6 +196,7 @@ id = "generic-api-key"
   regexTarget = "line"
   regexes = [
     '''(?m)^[ \t]*"output/pdf/categorical\-state\-token\.pdf":[ \t]*"39f0bc5d5f74e2779c5d428163ebe9f9b35e03fd95992dcbd6ed39aa16e84131",?[ \t]*$''',
+    '''(?m)^[ \t]*"output/pdf/categorical\-state\-token\.pdf":[ \t]*"ad459fccb97008baa08d656e0a07e3447c6800fbe859d1e12c5e364266ecff48",?[ \t]*$''',
   ]
   paths = [
     '''^audit/formal/latex/mathematical\-results\-guide\-current/edition\.json$''',

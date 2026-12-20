@@ -668,7 +668,7 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
     ".github/workflows/ksg-m1a-composite-v12.yml": (
         "c4b658a58f5afa93a25d918183de2f4e53559050c64f0bd723b5ed8f39a5e318"
     ),
-    "AGENTS.md": "3a3cb8f8412bf63befd9d78401c97e28bee0902d3955d2d9b9009df3bfba21e0",
+    "AGENTS.md": "29e1b8233077341ffd26cb93c0ff58d78b9434477d57c2bffe3b9cf136108c62",
     "CHANGELOG.md": "8ad90c777123a507a32454a768c0d1c17efd57cb825586c01859ca50804522ea",
     "MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md": (
         "6ef6a9d1c81468db3c3698ccb5f65f1879d22c97db65ec5dd74b799a6ab62be7"
@@ -697,10 +697,10 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
     ),
     "justfile": "5eef6bbb7d4f0d4ecb42af5f302da20b6943b6db2ced093c07db290708d02032",
     "output/pdf/mathematical-problem-solving-workflow.pdf": (
-        "c261085f911fd581fb9b74fe25695edba3c777ce84cfa2173acb9e22d87b34f6"
+        "94754850d9de050adc6ce623eeccf211e983d3b6250885eb5d9d766c6b8922bd"
     ),
     "output/pdf/mathematical-problem-solving-workflow.rendering-receipt.tsv": (
-        "d3bf7ed0f31ff15701b86f7e83ce591f92a13dbe7a9c2bdd7b23666a9109a2c0"
+        "3448799a4b7537d7df642446d96c09edcaa36ac6ed7f659a05c043928101f4ab"
     ),
     "scripts/README.md": 'b74b15449ccfbb03d75eb30eecd6cc9926572416cf52ef46b3bf4d1cbc734410',
     "scripts/check-certified-sxpid2-claim-self-test.py": (
@@ -719,7 +719,7 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
         "d1d5abebb81578bd8aba90415951c38b6d272664f776e8e46414c3a150297421"
     ),
     "scripts/build-finite-target-copy-mgw-pdf.py": (
-        "cd5957abd2514b64f5a2524675eedc7b1c2929b18e898737627c4b55bc0b5ddb"
+        "e2a5e9fcbc367f9517da515b25b7517fce9267784641e2988a3d15a953cbdfa3"
     ),
     "scripts/check-formal-pdf-style.py": (
         "76edf2da60c67f543f7cf2e94816024571e0156677c20b897ea2577fac17ffe0"
@@ -743,10 +743,10 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
         "c9a54df51b2d3f28ed07bc2c47c606b0016f7f82158fccf2db1b2839fb592d7b"
     ),
     "scripts/check-mathematical-workflow-pdf-self-test.sh": (
-        "e9a7034a3f886d19b0a8ee9e44a0a534e8daca9a6653d2c75e0006ad564a98d2"
+        "7275805cf4e5a82c53b2135422169a2cd46828a79dabfa5a9ece8ce0384e040a"
     ),
     "scripts/check-mathematical-workflow-pdf.sh": (
-        "8f9a2bc638c9cb9f15ac6e07170fe6731cb9d36039fa425cc5d48ba9db0db48f"
+        "ccf7391a31a7cca04a84ae7c7fb9fdf297694c3f8158cd211d1d0d0c4cf4f92e"
     ),
     "audit/evidence/mathematical-workflow-visual-receipt-2026-09-05.md": "4454d1975ff69a55944258f469e0603ce4cd9065b384218da013436cdfcef602",
     "audit/evidence/mathematical-workflow-visual-review-2026-09-05/actual-views.json": "7ebed4e3dd202180d5acc3fbcd5c985c15ff41c6a075e3894123f0fd608f9dae",
@@ -757,6 +757,8 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
     "audit/evidence/mathematical-workflow-visual-review-2026-11-20/actual-views.json": "79a0af9166144fed4789e6c49fbfdb5f321b4042b10c6e7ad9382c1a8a9c88d7",
     "audit/evidence/mathematical-workflow-visual-receipt-2026-12-13.md": "5b0420536d9282998d694c317f82c5e4fe24887c44d31ab4d96d4cc5b7c864a2",
     "audit/evidence/mathematical-workflow-visual-review-2026-12-13/actual-views.json": "5d5334741dcf66e16773f899216bde43874df05816b29d3e46227873efe0812f",
+    "audit/evidence/mathematical-workflow-visual-receipt-2026-12-20.md": "e36438a5a1291697731aeef00c12480e12cb5daa6ce89c1dfacc76827468073f",
+    "audit/evidence/mathematical-workflow-visual-review-2026-12-20/actual-views.json": "6a1e5eaf215619444db7e9fb910e8eaa9a162777ade7e087788c09941790ab5f",
     "audit/formal/latex/figures/mathematical-workflow/four-object-assurance-chain.svg": "9cd110dcecdd839ea37046cccc8a3a387557ca710c2589faacc367bdb1f7e324",
     "audit/formal/latex/figures/mathematical-workflow/obligation-dag-minimal-cuts.svg": "127942939fa8fabcabb541fa31401ad8afc46215542130a0940104731f9ad999",
     "audit/formal/latex/figures/mathematical-workflow/shared-oracle-correlated-routes.svg": "81d75b0deb6623d9230cabba297ed8855cc0421d2ae7949164d551bd2e89eb1f",
@@ -818,6 +820,8 @@ EXPECTED_WORKFLOW_VISUAL_RECEIPT_OPERATIONAL_PATHS = frozenset(
         "audit/evidence/mathematical-workflow-visual-review-2026-11-20/actual-views.json",
         "audit/evidence/mathematical-workflow-visual-receipt-2026-12-13.md",
         "audit/evidence/mathematical-workflow-visual-review-2026-12-13/actual-views.json",
+        "audit/evidence/mathematical-workflow-visual-receipt-2026-12-20.md",
+        "audit/evidence/mathematical-workflow-visual-review-2026-12-20/actual-views.json",
     }
 )
 EXPECTED_CURRENT_OPERATIONAL_ADDED_PATHS = (

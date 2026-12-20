@@ -23,7 +23,7 @@
 \usepackage{seqsplit}
 \usepackage{xurl}
 \usepackage{tikz}
-\usetikzlibrary{calc}
+\usetikzlibrary{calc,patterns}
 \selectcolormodel{rgb}
 \definecolor{PidBannerDeep}{HTML}{0D1826}
 \definecolor{PidBannerMid}{HTML}{1B2E43}
@@ -31,10 +31,18 @@
 \definecolor{PidBannerChampagne}{HTML}{EADBB9}
 \definecolor{PidBannerGold}{HTML}{C2A874}
 \definecolor{PidBannerBronze}{HTML}{947642}
+\definecolor{PidBannerGirihInk}{HTML}{1C2D40}
+\definecolor{PidBannerLotusInk}{HTML}{1B2938}
+\definecolor{PidBannerFanLight}{HTML}{233243}
+\definecolor{PidBannerFanGold}{HTML}{1F2C39}
+\definecolor{PidBannerFanTeal}{HTML}{142738}
 \definecolor{PidHeaderGold}{HTML}{DCA520}
 \definecolor{PidLapisAccent}{HTML}{1F3F60}
 \definecolor{PidTealAccent}{HTML}{1F6968}
 \definecolor{PidBronzeAccent}{HTML}{916400}
+\colorlet{PidIvory}{PidPaper}
+\colorlet{PidInk}{PidNavy}
+\colorlet{PidLapis}{PidLapisAccent}
 
 \edef\PidSrgbOiNum{\directlua{
   local pid_srgb_hex = [[
@@ -147,8 +155,7 @@
 \ExplSyntaxOff
 \ifPidUsePdfMgmt
   \ExplSyntaxOn
-  \pdfmanagement_add:nnx { Catalog } { OutputIntents } { [~\PidSrgbOiNum\c_space_tl 0\c_space_tl R~] }
-  \pdfmanagement_add:nnn { Page } { Group } { <<~/Type~/Group~/S~/Transparency~/CS~/DeviceRGB~/I~true~>> }
+  \pdfmanagement_add:nnx { Catalog } { OutputIntents } { \PidSrgbOiNum\c_space_tl 0\c_space_tl R }
   \ExplSyntaxOff
 \else
   \directlua{
@@ -157,12 +164,151 @@
     if not cur_cat:find("/OutputIntents", 1, true) then
       pdf.setcatalog(cur_cat .. " /OutputIntents [ " .. oi .. " 0 R ]")
     end
-    local cur_pattr = pdf.getpageattributes() or ""
-    if not cur_pattr:find("/Group", 1, true) then
-      pdf.setpageattributes(cur_pattr .. " /Group << /Type /Group /S /Transparency /CS /DeviceRGB /I true >>")
-    end
   }
 \fi
+
+% --- Authentic CV Persian girih star-and-cross & lotus-fan patterns ----------
+% Pure vector PDF Type-1 Patterns (zero Form XObjects, zero /SMask).
+\newcommand{\PidGirihRosetteGlyph}{%
+  \pgfpathmoveto{\pgfpointpolar{90}{1.38pt}}%
+  \pgfpathlineto{\pgfpointpolar{67.5}{0.84pt}}%
+  \pgfpathlineto{\pgfpointpolar{45}{1.16pt}}%
+  \pgfpathlineto{\pgfpointpolar{22.5}{0.84pt}}%
+  \pgfpathlineto{\pgfpointpolar{0}{1.38pt}}%
+  \pgfpathlineto{\pgfpointpolar{-22.5}{0.84pt}}%
+  \pgfpathlineto{\pgfpointpolar{-45}{1.16pt}}%
+  \pgfpathlineto{\pgfpointpolar{-67.5}{0.84pt}}%
+  \pgfpathlineto{\pgfpointpolar{-90}{1.38pt}}%
+  \pgfpathlineto{\pgfpointpolar{-112.5}{0.84pt}}%
+  \pgfpathlineto{\pgfpointpolar{-135}{1.16pt}}%
+  \pgfpathlineto{\pgfpointpolar{-157.5}{0.84pt}}%
+  \pgfpathlineto{\pgfpointpolar{180}{1.38pt}}%
+  \pgfpathlineto{\pgfpointpolar{157.5}{0.84pt}}%
+  \pgfpathlineto{\pgfpointpolar{135}{1.16pt}}%
+  \pgfpathlineto{\pgfpointpolar{112.5}{0.84pt}}%
+  \pgfpathclose%
+  \pgfusepath{stroke}%
+  \pgfpathmoveto{\pgfpointpolar{22.5}{0.62pt}}%
+  \pgfpathlineto{\pgfpointpolar{67.5}{0.62pt}}%
+  \pgfpathlineto{\pgfpointpolar{112.5}{0.62pt}}%
+  \pgfpathlineto{\pgfpointpolar{157.5}{0.62pt}}%
+  \pgfpathlineto{\pgfpointpolar{202.5}{0.62pt}}%
+  \pgfpathlineto{\pgfpointpolar{247.5}{0.62pt}}%
+  \pgfpathlineto{\pgfpointpolar{292.5}{0.62pt}}%
+  \pgfpathlineto{\pgfpointpolar{337.5}{0.62pt}}%
+  \pgfpathclose%
+  \pgfusepath{stroke}%
+  \foreach \pidroang in {0,45,...,315}{%
+    \pgfscope%
+      \pgftransformrotate{\pidroang}%
+      \pgfpathmoveto{\pgfpoint{0.12pt}{0pt}}%
+      \pgfpathcurveto{\pgfpoint{0.30pt}{0.16pt}}{\pgfpoint{0.52pt}{0.16pt}}{\pgfpoint{0.70pt}{0pt}}%
+      \pgfpathcurveto{\pgfpoint{0.52pt}{-0.16pt}}{\pgfpoint{0.30pt}{-0.16pt}}{\pgfpoint{0.12pt}{0pt}}%
+      \pgfusepath{stroke}%
+    \endpgfscope%
+  }%
+  \pgfpathcircle{\pgfpoint{0pt}{0pt}}{0.055pt}%
+  \pgfusepath{fill}%
+}
+
+\pgfdeclarepatternformonly{pidheadergirih}
+  {\pgfpoint{-0.35pt}{-0.35pt}}
+  {\pgfpoint{13.35pt}{13.35pt}}
+  {\pgfpoint{13.00pt}{13.00pt}}
+  {%
+    \pgftransformshift{\pgfpoint{6.5pt}{6.5pt}}%
+    \pgftransformscale{4.0}%
+    \pgfsetlinewidth{0.32pt}%
+    \pgfsetroundcap%
+    \pgfsetroundjoin%
+    \PidGirihRosetteGlyph%
+  }
+
+\pgfdeclarepatternformonly{pidheaderlotus}
+  {\pgfpoint{-0.30pt}{-0.30pt}}
+  {\pgfpoint{11.50pt}{9.90pt}}
+  {\pgfpoint{11.20pt}{9.60pt}}
+  {%
+    \pgfsetlinewidth{0.27pt}%
+    \pgfsetroundcap%
+    \pgfsetroundjoin%
+    \pgfpathmoveto{\pgfpoint{0pt}{4.35pt}}%
+    \pgfpathcurveto{\pgfpoint{1.10pt}{4.35pt}}{\pgfpoint{1.65pt}{4.85pt}}{\pgfpoint{2.35pt}{5.55pt}}%
+    \pgfpathmoveto{\pgfpoint{11.20pt}{4.35pt}}%
+    \pgfpathcurveto{\pgfpoint{10.10pt}{4.35pt}}{\pgfpoint{9.55pt}{4.85pt}}{\pgfpoint{8.85pt}{5.55pt}}%
+    \pgfpathmoveto{\pgfpoint{5.60pt}{0.40pt}}%
+    \pgfpathlineto{\pgfpoint{5.60pt}{2.35pt}}%
+    \pgfpathmoveto{\pgfpoint{5.35pt}{1.78pt}}%
+    \pgfpathcurveto{\pgfpoint{4.20pt}{0.98pt}}{\pgfpoint{2.90pt}{1.15pt}}{\pgfpoint{2.10pt}{2.20pt}}%
+    \pgfpathcurveto{\pgfpoint{3.65pt}{2.40pt}}{\pgfpoint{4.65pt}{2.28pt}}{\pgfpoint{5.35pt}{1.78pt}}%
+    \pgfpathmoveto{\pgfpoint{5.85pt}{1.78pt}}%
+    \pgfpathcurveto{\pgfpoint{7.00pt}{0.98pt}}{\pgfpoint{8.30pt}{1.15pt}}{\pgfpoint{9.10pt}{2.20pt}}%
+    \pgfpathcurveto{\pgfpoint{7.55pt}{2.40pt}}{\pgfpoint{6.55pt}{2.28pt}}{\pgfpoint{5.85pt}{1.78pt}}%
+    \pgfpathmoveto{\pgfpoint{5.60pt}{2.35pt}}%
+    \pgfpathcurveto{\pgfpoint{4.20pt}{2.92pt}}{\pgfpoint{3.05pt}{3.85pt}}{\pgfpoint{2.35pt}{5.55pt}}%
+    \pgfpathcurveto{\pgfpoint{3.45pt}{5.25pt}}{\pgfpoint{4.12pt}{5.72pt}}{\pgfpoint{4.28pt}{6.55pt}}%
+    \pgfpathcurveto{\pgfpoint{3.95pt}{7.22pt}}{\pgfpoint{4.42pt}{7.82pt}}{\pgfpoint{5.60pt}{9.08pt}}%
+    \pgfpathcurveto{\pgfpoint{6.78pt}{7.82pt}}{\pgfpoint{7.25pt}{7.22pt}}{\pgfpoint{6.92pt}{6.55pt}}%
+    \pgfpathcurveto{\pgfpoint{7.08pt}{5.72pt}}{\pgfpoint{7.75pt}{5.25pt}}{\pgfpoint{8.85pt}{5.55pt}}%
+    \pgfpathcurveto{\pgfpoint{8.15pt}{3.85pt}}{\pgfpoint{7.00pt}{2.92pt}}{\pgfpoint{5.60pt}{2.35pt}}%
+    \pgfpathmoveto{\pgfpoint{5.60pt}{3.20pt}}\pgfpathlineto{\pgfpoint{3.00pt}{5.64pt}}%
+    \pgfpathmoveto{\pgfpoint{5.60pt}{3.20pt}}\pgfpathlineto{\pgfpoint{4.32pt}{6.60pt}}%
+    \pgfpathmoveto{\pgfpoint{5.60pt}{3.20pt}}\pgfpathlineto{\pgfpoint{5.60pt}{9.08pt}}%
+    \pgfpathmoveto{\pgfpoint{5.60pt}{3.20pt}}\pgfpathlineto{\pgfpoint{6.88pt}{6.60pt}}%
+    \pgfpathmoveto{\pgfpoint{5.60pt}{3.20pt}}\pgfpathlineto{\pgfpoint{8.20pt}{5.64pt}}%
+    \pgfpathmoveto{\pgfpoint{5.60pt}{3.08pt}}\pgfpathlineto{\pgfpoint{6.42pt}{4.22pt}}%
+    \pgfpathlineto{\pgfpoint{5.60pt}{5.34pt}}\pgfpathlineto{\pgfpoint{4.78pt}{4.22pt}}%
+    \pgfpathclose%
+    \pgfusepath{stroke}%
+    \pgfpathcircle{\pgfpoint{5.60pt}{4.22pt}}{0.24pt}%
+    \pgfusepath{fill}%
+  }
+
+\newcommand{\PidHeaderBannerFan}{%
+  % Exact pre-blended opaque match to the velvety midnight-sapphire damask (zero ExtGState alpha)
+  \draw[PidBannerFanLight,line width=0.28pt]
+    plot[smooth,tension=0.76] coordinates
+      {(0.40,1.45) (2.30,0.96) (4.35,0.70) (6.40,0.54) (8.25,0.48) (9.80,0.52)};
+  \draw[PidBannerFanLight,line width=0.28pt]
+    plot[smooth,tension=0.76] coordinates
+      {(0.40,2.60) (2.30,1.88) (4.35,1.38) (6.40,1.08) (8.25,0.98) (9.80,1.04)};
+  \draw[PidBannerFanLight,line width=0.28pt]
+    plot[smooth,tension=0.76] coordinates
+      {(0.40,3.85) (2.30,2.95) (4.35,2.28) (6.40,1.86) (8.25,1.64) (9.80,1.58)};
+  \draw[PidBannerFanGold,line width=0.28pt]
+    plot[smooth,tension=0.76] coordinates
+      {(0.40,5.40) (2.30,4.28) (4.35,3.42) (6.40,2.82) (8.25,2.40) (9.80,2.16)};
+  \draw[PidBannerFanTeal,line width=0.22pt]
+    (2.30,0.96) -- (2.30,4.28)
+    (4.35,0.70) -- (4.35,2.28)
+    (6.40,0.54) -- (6.40,2.82)
+    (8.25,0.48) -- (8.25,1.64);
+  \draw[PidBannerFanGold,line width=0.24pt]
+    (6.40,0.54) -- (6.40,2.82);
+}
+
+% --- 100%-Opaque Zero-ExtGState 38-SPI micro-stitched triple-blade rail ------
+% Uniform edge-to-edge full width (x = 0 to \linewidth) with crisp square ends,
+% zero fade, zero angled bevels, zero transparency (instant Acrobat scrolling).
+\newcommand{\PidHeaderStitchedBlade}[8]{%
+  % #1 startPt, #2 endPt, #3 railW, #4 stitchW, #5 col, #6 dashOnPt, #7 dashOffPt, #8 dashPhasePt
+  \path let \p1=(#1), \p2=(#2) in
+    coordinate (phsb@n) at (\x1,\y1)
+    coordinate (phsb@f) at (\x2,\y1);
+  \pgfmathsetmacro{\phsbHlOn}{0.56*(#6)}%
+  \pgfmathsetmacro{\phsbHlOff}{(#6)+(#7)-\phsbHlOn}%
+  \pgfmathsetmacro{\phsbHlPh}{(#8)-0.22*(#6)}%
+  \draw[#5!60!PidIvory,line width=#3] (phsb@n) -- (phsb@f);
+  \draw[#5!48!black!22!PidIvory,line width=#4,line cap=round,
+    dash pattern=on #6pt off #7pt,dash phase=#8pt]
+    ([yshift=-0.045pt]phsb@n) -- ([yshift=-0.045pt]phsb@f);
+  \draw[#5!88!black!68!PidIvory,line width=#4,line cap=round,
+    dash pattern=on #6pt off #7pt,dash phase=#8pt]
+    (phsb@n) -- (phsb@f);
+  \draw[white!86!PidBannerChampagne!55!#5,line width=0.075pt,line cap=round,
+    dash pattern=on \phsbHlOn pt off \phsbHlOff pt,dash phase=\phsbHlPh pt]
+    ([yshift=0.045pt]phsb@n) -- ([yshift=0.045pt]phsb@f);
+}
 
 \newcommand{\PidHeaderTripleBlade}[1][\linewidth]{%
   \begin{tikzpicture}[baseline=-0.044cm,x=1cm,y=1cm,sharp corners]
@@ -170,92 +316,377 @@
     \def\py{0.044}%
     \useasboundingbox (0,-0.052) rectangle (\rw,0.052);
     \begin{scope}
-      \clip (\rw,{\py cm - 0.28pt}) -- (0.10cm,{\py cm - 0.28pt}) --
-            (0.148cm,{\py cm + 0.28pt}) -- (\rw,{\py cm + 0.28pt}) -- cycle;
-      \fill[PidBronzeAccent] (0.10cm,{\py cm - 0.40pt}) rectangle ({0.44*\rw},{\py cm + 0.40pt});
-      \foreach \s in {0,...,19}{%
-        \pgfmathsetmacro{\xa}{0.435*\rw + \s*(0.565*\rw/20.0)}%
-        \pgfmathsetmacro{\xb}{0.435*\rw + (\s+1.06)*(0.565*\rw/20.0)}%
-        \pgfmathsetmacro{\u}{(\s+0.5)/20.0}%
-        \pgfmathsetmacro{\pct}{max(0,min(100,int(round(100*(1 - 3*\u*\u + 2*\u*\u*\u)))))}%
-        \fill[PidBronzeAccent!\pct!PidPaper] (\xa,{\py cm - 0.40pt}) rectangle (\xb,{\py cm + 0.40pt});
-      }
+      \clip (0,{\py cm - 0.28pt}) rectangle (\rw,{\py cm + 0.28pt});
+      \PidHeaderStitchedBlade{0,\py}{\rw,\py}{0.52pt}{0.28pt}{PidBronzeAccent}{0.92}{0.54}{0}
     \end{scope}
     \begin{scope}
-      \clip (\rw,-0.22pt) -- (0.045cm,-0.22pt) --
-            (0.089cm,0.22pt) -- (\rw,0.22pt) -- cycle;
-      \fill[PidTealAccent!70!PidLapisAccent] (0.045cm,-0.34pt) rectangle ({0.44*\rw},0.34pt);
-      \foreach \s in {0,...,19}{%
-        \pgfmathsetmacro{\xa}{0.435*\rw + \s*(0.565*\rw/20.0)}%
-        \pgfmathsetmacro{\xb}{0.435*\rw + (\s+1.06)*(0.565*\rw/20.0)}%
-        \pgfmathsetmacro{\u}{(\s+0.5)/20.0}%
-        \pgfmathsetmacro{\pct}{max(0,min(100,int(round(100*(1 - 3*\u*\u + 2*\u*\u*\u)))))}%
-        \fill[PidTealAccent!70!PidLapisAccent!\pct!PidPaper] (\xa,-0.34pt) rectangle (\xb,0.34pt);
-      }
+      \clip (0,-0.22pt) rectangle (\rw,0.22pt);
+      \PidHeaderStitchedBlade{0,0}{\rw,0}{0.40pt}{0.23pt}{PidTealAccent!74!PidLapisAccent}{0.88}{0.58}{-0.49}
     \end{scope}
     \begin{scope}
-      \clip (\rw,{-\py cm - 0.30pt}) -- (0,{-\py cm - 0.30pt}) --
-            (0.052cm,{-\py cm + 0.30pt}) -- (\rw,{-\py cm + 0.30pt}) -- cycle;
-      \fill[PidHeaderGold] (0,{-\py cm - 0.42pt}) rectangle ({0.44*\rw},{-\py cm + 0.42pt});
-      \foreach \s in {0,...,19}{%
-        \pgfmathsetmacro{\xa}{0.435*\rw + \s*(0.565*\rw/20.0)}%
-        \pgfmathsetmacro{\xb}{0.435*\rw + (\s+1.06)*(0.565*\rw/20.0)}%
-        \pgfmathsetmacro{\u}{(\s+0.5)/20.0}%
-        \pgfmathsetmacro{\pct}{max(0,min(100,int(round(100*(1 - 3*\u*\u + 2*\u*\u*\u)))))}%
-        \fill[PidHeaderGold!\pct!PidPaper] (\xa,{-\py cm - 0.42pt}) rectangle (\xb,{-\py cm + 0.42pt});
-      }
+      \clip (0,{-\py cm - 0.30pt}) rectangle (\rw,{-\py cm + 0.30pt});
+      \PidHeaderStitchedBlade{0,-\py}{\rw,-\py}{0.56pt}{0.31pt}{PidHeaderGold}{0.92}{0.54}{-0.97}
     \end{scope}
   \end{tikzpicture}%
 }
 
-\newcommand{\PidHeaderStripedFooter}[2][3.20]{%
+% --- 100%-Opaque Mirrored Tri-Color Stitched Running Footer & Header ---------
+% Zero Form XObjects, zero /SMask, zero /ExtGState transparency: bottom-left
+% Antique Bronze -> Sapphire-Teal -> Champagne-Gold flowing into tri-color
+% saddle stitching; top-right 180-deg mirror on running headers.
+\newcommand{\PidHeaderStripedFooter}[2][3.10]{%
   \begin{tikzpicture}[baseline=-0.04cm,x=1cm,y=1cm,sharp corners]
     \pgfmathsetmacro{\fw}{#2/1cm}%
     \pgfmathsetmacro{\sw}{#1}%
     \pgfmathsetmacro{\sone}{\sw/3.0}%
     \pgfmathsetmacro{\stwo}{2.0*\sw/3.0}%
     \useasboundingbox (0,-0.025) rectangle (\fw,0.025);
-    \draw[PidTealAccent!82!black!40,line width=0.40pt] (\sw,0) -- (\fw,0);
+    \draw[PidBannerBronze!54!PidLapisAccent!14!PidIvory,line width=0.82pt] (\sw,0) -- (\fw,0);
+    \draw[PidLapisAccent!45!PidBannerBronze!16!PidIvory,line width=0.24pt] (\sw,0.30pt) -- (\fw,0.30pt);
+    \draw[white!68!PidIvory,line width=0.26pt] (\sw,-0.36pt) -- (\fw,-0.36pt);
+    \draw[PidLapisAccent!62!PidBannerBronze!30!PidIvory,line width=0.36pt,line cap=round,
+      dash pattern=on 1.24pt off 1.16pt] ({\sw+0.08},-0.065pt) -- ({\fw-0.04},-0.065pt);
+    \draw[PidBannerBronze!92!PidBronzeAccent!90!PidIvory,line width=0.30pt,line cap=round,
+      dash pattern=on 1.24pt off 5.96pt,dash phase=0pt] ({\sw+0.08},0pt) -- ({\fw-0.04},0pt);
+    \draw[PidTealAccent!78!PidLapisAccent!90!PidIvory,line width=0.30pt,line cap=round,
+      dash pattern=on 1.24pt off 5.96pt,dash phase=-2.40pt] ({\sw+0.08},0pt) -- ({\fw-0.04},0pt);
+    \draw[PidHeaderGold!86!PidBannerChampagne!90!PidIvory,line width=0.30pt,line cap=round,
+      dash pattern=on 1.24pt off 5.96pt,dash phase=-4.80pt] ({\sw+0.08},0pt) -- ({\fw-0.04},0pt);
+    \draw[PidBannerChampagne!88!white!72!PidIvory,line width=0.10pt,line cap=round,
+      dash pattern=on 0.78pt off 1.62pt,dash phase=-0.23pt] ({\sw+0.08},0.05pt) -- ({\fw-0.04},0.05pt);
     \begin{scope}
       \clip (0,-0.55pt) -- (\sw,-0.55pt) -- ({\sw-0.07},0.55pt) -- (0,0.55pt) -- cycle;
-      \fill[PidBannerChampagne!74!PidHeaderGold] (0,-0.66pt) rectangle ({\sone*0.55},0.66pt);
-      \fill[PidBannerGold!90!PidHeaderGold] ({\sone*0.50},-0.66pt) rectangle ({\sone+0.06},0.66pt);
-      \fill[PidTealAccent!66!PidLapisAccent,opacity=0.92]
+      \fill[PidBannerBronze!94!PidBronzeAccent] (0,-0.66pt) rectangle ({\sone*0.54},0.66pt);
+      \fill[PidBannerBronze!88!PidBannerGold] ({\sone*0.50},-0.66pt) rectangle ({\sone+0.06},0.66pt);
+      \fill[PidTealAccent!66!PidLapisAccent!92!PidIvory]
         ({\sone+0.03},-0.68pt) -- ({\stwo+0.03},-0.68pt) -- ({\stwo-0.04},0.68pt) -- ({\sone-0.04},0.68pt) -- cycle;
-      \fill[PidBannerBronze!88!PidBannerGold]
+      \fill[PidBannerGold!94!PidHeaderGold]
         ({\stwo+0.03},-0.68pt) -- ({(\stwo+\sw)*0.52},-0.68pt) -- ({(\stwo+\sw)*0.52-0.04},0.68pt) -- ({\stwo-0.04},0.68pt) -- cycle;
-      \fill[PidBannerBronze!94!PidBronzeAccent]
+      \fill[PidBannerChampagne!72!PidHeaderGold]
         ({(\stwo+\sw)*0.48},-0.68pt) -- ({\sw+0.04},-0.68pt) -- ({\sw-0.03},0.68pt) -- ({(\stwo+\sw)*0.48-0.04},0.68pt) -- cycle;
     \end{scope}
   \end{tikzpicture}%
 }
 
-\newcommand{\PidHeaderTriStripeBar}[2]{%
-  \coordinate (pidhbar@sw) at #1;
-  \coordinate (pidhbar@nw) at #2;
+\newcommand{\PidHeaderStripedHeader}[2][3.10]{%
+  \begin{tikzpicture}[baseline=-0.02cm,x=1cm,y=1cm,sharp corners]
+    \pgfmathsetmacro{\fw}{#2/1cm}%
+    \pgfmathsetmacro{\sw}{#1}%
+    \pgfmathsetmacro{\sone}{\sw/3.0}%
+    \pgfmathsetmacro{\stwo}{2.0*\sw/3.0}%
+    \useasboundingbox (0,-0.025) rectangle (\fw,0.025);
+    \draw[PidBannerBronze!54!PidLapisAccent!14!PidIvory,line width=0.82pt] (0,0) -- ({\fw-\sw},0);
+    \draw[PidLapisAccent!45!PidBannerBronze!16!PidIvory,line width=0.24pt] (0,0.30pt) -- ({\fw-\sw},0.30pt);
+    \draw[white!68!PidIvory,line width=0.26pt] (0,-0.36pt) -- ({\fw-\sw},-0.36pt);
+    \draw[PidLapisAccent!62!PidBannerBronze!30!PidIvory,line width=0.36pt,line cap=round,
+      dash pattern=on 1.24pt off 1.16pt] (0.04,-0.065pt) -- ({\fw-\sw-0.08},-0.065pt);
+    \draw[PidBannerBronze!92!PidBronzeAccent!90!PidIvory,line width=0.30pt,line cap=round,
+      dash pattern=on 1.24pt off 5.96pt,dash phase=0pt] (0.04,0pt) -- ({\fw-\sw-0.08},0pt);
+    \draw[PidTealAccent!78!PidLapisAccent!90!PidIvory,line width=0.30pt,line cap=round,
+      dash pattern=on 1.24pt off 5.96pt,dash phase=-2.40pt] (0.04,0pt) -- ({\fw-\sw-0.08},0pt);
+    \draw[PidHeaderGold!86!PidBannerChampagne!90!PidIvory,line width=0.30pt,line cap=round,
+      dash pattern=on 1.24pt off 5.96pt,dash phase=-4.80pt] (0.04,0pt) -- ({\fw-\sw-0.08},0pt);
+    \draw[PidBannerChampagne!88!white!72!PidIvory,line width=0.10pt,line cap=round,
+      dash pattern=on 0.78pt off 1.62pt,dash phase=-0.23pt] (0.04,0.05pt) -- ({\fw-\sw-0.08},0.05pt);
+    \begin{scope}
+      \clip ({\fw-\sw},0.55pt) -- (\fw,0.55pt) -- (\fw,-0.55pt) -- ({\fw-\sw+0.07},-0.55pt) -- cycle;
+      \fill[PidBannerChampagne!72!PidHeaderGold] ({\fw-\sw-0.04},-0.66pt) rectangle ({\fw-\sw+\sone*0.54},0.66pt);
+      \fill[PidBannerGold!94!PidHeaderGold] ({\fw-\sw+\sone*0.50},-0.66pt) rectangle ({\fw-\stwo+0.04},0.66pt);
+      \fill[PidTealAccent!66!PidLapisAccent!92!PidIvory]
+        ({\fw-\stwo-0.03},0.68pt) -- ({\fw-\sone-0.03},0.68pt) -- ({\fw-\sone+0.04},-0.68pt) -- ({\fw-\stwo+0.04},-0.68pt) -- cycle;
+      \fill[PidBannerBronze!88!PidBannerGold]
+        ({\fw-\sone-0.03},0.68pt) -- ({\fw-\sone*0.48},0.68pt) -- ({\fw-\sone*0.48+0.04},-0.68pt) -- ({\fw-\sone+0.04},-0.68pt) -- cycle;
+      \fill[PidBannerBronze!94!PidBronzeAccent]
+        ({\fw-\sone*0.52},0.68pt) -- (\fw,0.68pt) -- (\fw,-0.68pt) -- ({\fw-\sone*0.52+0.04},-0.68pt) -- cycle;
+    \end{scope}
+  \end{tikzpicture}%
+}
+
+% --- 100%-Opaque Node-Height-Matched Faceted Art Deco 3-Stripe Bar -----------
+\newcommand{\PidHeaderTriStripeBar}[3][PidIvory]{%
+  \coordinate (pidhbar@sw) at #2;
+  \coordinate (pidhbar@nw) at #3;
   \path let \p1=(pidhbar@sw), \p2=(pidhbar@nw), \n1={\y2-\y1} in
     \pgfextra{\pgfmathsetmacro{\pidhbarN}{int(ceil(\n1/8.5pt)+2)}\xdef\PidHBarMax{\pidhbarN}};
-  \fill[PidBannerDeep!55!black,opacity=0.11]
-    ([xshift=0.22mm,yshift=-0.65mm]pidhbar@nw) -- ([xshift=0.54mm,yshift=0.05mm]pidhbar@nw) --
-    ([xshift=0.86mm,yshift=-0.65mm]pidhbar@nw) -- ([xshift=0.86mm,yshift=0.65mm]pidhbar@sw) --
-    ([xshift=0.54mm,yshift=-0.05mm]pidhbar@sw) -- ([xshift=0.22mm,yshift=0.65mm]pidhbar@sw) -- cycle;
+  \fill[PidBannerDeep!11!#1]
+    ([xshift=0.28mm,yshift=-0.78mm]pidhbar@nw) -- ([xshift=0.78mm,yshift=0.05mm]pidhbar@nw) --
+    ([xshift=1.28mm,yshift=-0.78mm]pidhbar@nw) -- ([xshift=1.28mm,yshift=0.78mm]pidhbar@sw) --
+    ([xshift=0.78mm,yshift=-0.05mm]pidhbar@sw) -- ([xshift=0.28mm,yshift=0.78mm]pidhbar@sw) -- cycle;
   \begin{scope}
     \clip
-      ([xshift=0.06mm,yshift=-0.62mm]pidhbar@nw) -- ([xshift=0.38mm,yshift=0.20mm]pidhbar@nw) --
-      ([xshift=0.70mm,yshift=-0.62mm]pidhbar@nw) -- ([xshift=0.70mm,yshift=0.62mm]pidhbar@sw) --
-      ([xshift=0.38mm,yshift=-0.20mm]pidhbar@sw) -- ([xshift=0.06mm,yshift=0.62mm]pidhbar@sw) -- cycle;
-    \fill[PidBannerGold!95!PidHeaderGold] ([xshift=0.00mm,yshift=0.30mm]pidhbar@nw) rectangle ([xshift=0.76mm,yshift=-0.30mm]pidhbar@sw);
+      ([xshift=0.06mm,yshift=-0.75mm]pidhbar@nw) -- ([xshift=0.60mm,yshift=0.24mm]pidhbar@nw) --
+      ([xshift=1.14mm,yshift=-0.75mm]pidhbar@nw) -- ([xshift=1.14mm,yshift=0.75mm]pidhbar@sw) --
+      ([xshift=0.60mm,yshift=-0.24mm]pidhbar@sw) -- ([xshift=0.06mm,yshift=0.75mm]pidhbar@sw) -- cycle;
+    \fill[PidBannerGold!95!PidHeaderGold] ([xshift=0.00mm,yshift=0.35mm]pidhbar@nw) rectangle ([xshift=1.22mm,yshift=-0.35mm]pidhbar@sw);
     \foreach \k in {0,...,\PidHBarMax}{%
-      \fill[PidBannerBronze!90!PidBronzeAccent,opacity=0.86]
-        ([xshift=-0.04mm,yshift=\k*3.0mm-1.0mm]pidhbar@sw) -- ([xshift=0.80mm,yshift=\k*3.0mm-0.22mm]pidhbar@sw) --
-        ([xshift=0.80mm,yshift=\k*3.0mm+0.78mm]pidhbar@sw) -- ([xshift=-0.04mm,yshift=\k*3.0mm]pidhbar@sw) -- cycle;
-      \fill[PidTealAccent!62!PidLapisAccent,opacity=0.90]
-        ([xshift=-0.04mm,yshift=\k*3.0mm]pidhbar@sw) -- ([xshift=0.80mm,yshift=\k*3.0mm+0.78mm]pidhbar@sw) --
-        ([xshift=0.80mm,yshift=\k*3.0mm+1.78mm]pidhbar@sw) -- ([xshift=-0.04mm,yshift=\k*3.0mm+1.0mm]pidhbar@sw) -- cycle;
-      \draw[PidBannerChampagne!95!white,opacity=0.55,line width=0.22pt]
-        ([xshift=-0.04mm,yshift=\k*3.0mm+1.0mm]pidhbar@sw) -- ([xshift=0.80mm,yshift=\k*3.0mm+1.78mm]pidhbar@sw);
+      \fill[PidBannerBronze!90!PidBronzeAccent]
+        ([xshift=-0.04mm,yshift=\k*3.2mm-1.05mm]pidhbar@sw) -- ([xshift=1.26mm,yshift=\k*3.2mm-0.05mm]pidhbar@sw) --
+        ([xshift=1.26mm,yshift=\k*3.2mm+1.02mm]pidhbar@sw) -- ([xshift=-0.04mm,yshift=\k*3.2mm+0.02mm]pidhbar@sw) -- cycle;
+      \fill[PidTealAccent!64!PidLapisAccent]
+        ([xshift=-0.04mm,yshift=\k*3.2mm+0.02mm]pidhbar@sw) -- ([xshift=1.26mm,yshift=\k*3.2mm+1.02mm]pidhbar@sw) --
+        ([xshift=1.26mm,yshift=\k*3.2mm+2.08mm]pidhbar@sw) -- ([xshift=-0.04mm,yshift=\k*3.2mm+1.08mm]pidhbar@sw) -- cycle;
+      \draw[PidBannerChampagne!86!white,line width=0.24pt]
+        ([xshift=-0.04mm,yshift=\k*3.2mm+1.08mm]pidhbar@sw) -- ([xshift=1.26mm,yshift=\k*3.2mm+2.08mm]pidhbar@sw);
     }
+    % Opaque chamfered ivory cap bevels (zero transparency)
+    \fill[PidBannerGold!45!#1] ([xshift=0.00mm,yshift=0.35mm]pidhbar@nw) rectangle ([xshift=1.22mm,yshift=-0.72mm]pidhbar@nw);
+    \fill[PidBannerGold!45!#1] ([xshift=0.00mm,yshift=-0.35mm]pidhbar@sw) rectangle ([xshift=1.22mm,yshift=0.72mm]pidhbar@sw);
   \end{scope}%
+}
+
+% --- 100%-Opaque CV Top-Banner Haute-Maroquinerie Cover Plaque ---------------
+% Zero Form XObjects, zero /SMask, zero /ExtGState transparency: every layer
+% uses pre-blended opaque sRGB tones so Adobe Acrobat renders instantaneously.
+\newcommand{\PidCoverLeatherBanner}[4]{%
+  % #1 topDropMm, #2 bannerHeightMm, #3 seamOffsetFromTopMm, #4 pocketHeightMm
+  \pgfmathsetmacro{\bnrBot}{-(#1+#2)}%
+  \pgfmathsetmacro{\bnrSeamUp}{-(#3)+0.26}%
+  \pgfmathsetmacro{\bnrSeamDn}{-(#3)-0.26}%
+  \pgfmathsetmacro{\bnrSeamSh}{-(#3)-0.03}%
+  \pgfmathsetmacro{\bnrSeamHl}{-(#3)+0.02}%
+  \pgfmathsetmacro{\pktTop}{4.2+(#4)}%
+  \coordinate (bnr@nw) at ([xshift=18mm,yshift=-#1 mm]current page.north west);
+  \coordinate (bnr@se) at ([xshift=-18mm,yshift=\bnrBot mm]current page.north east);
+  \coordinate (bnr@sw) at ([xshift=18mm,yshift=\bnrBot mm]current page.north west);
+  \coordinate (bnr@ne) at ([xshift=-18mm,yshift=-#1 mm]current page.north east);
+  % 4-layer opaque architectural elevation shadow pre-blended onto PidIvory
+  \fill[PidBannerDeep!6!PidIvory,rounded corners=5.0pt]
+    ([xshift=0.4mm,yshift=-1.6mm]bnr@sw) rectangle ([xshift=-0.4mm,yshift=0.4mm]bnr@ne);
+  \fill[PidBannerDeep!13!PidIvory,rounded corners=4.5pt]
+    ([xshift=0.4mm,yshift=-1.1mm]bnr@sw) rectangle ([xshift=-0.4mm,yshift=0.4mm]bnr@ne);
+  \fill[PidBannerDeep!22!PidIvory,rounded corners=4.0pt]
+    ([xshift=0.3mm,yshift=-0.6mm]bnr@sw) rectangle ([xshift=-0.3mm,yshift=0.3mm]bnr@ne);
+  \fill[PidBannerDeep!34!PidIvory,rounded corners=3.6pt]
+    ([xshift=0.2mm,yshift=-0.25mm]bnr@sw) rectangle ([xshift=-0.2mm,yshift=0.2mm]bnr@ne);
+  % Smooth 48-step opaque midnight Prussian sapphire base (exact dark veil baked in)
+  \begin{scope}
+    \clip[rounded corners=4.5pt] (bnr@sw) rectangle (bnr@ne);
+    \foreach \cs in {0,...,47}{%
+      \pgfmathsetmacro{\cx}{\cs*174.0/48.0}%
+      \pgfmathsetmacro{\cxb}{(\cs+1.12)*174.0/48.0}%
+      \pgfmathsetmacro{\cp}{int(round(61*\cs/47.0))}%
+      \fill[PidBannerMid!\cp!PidBannerDeep]
+        ([xshift=\cx mm]bnr@sw) rectangle ([xshift=\cxb mm]bnr@nw);
+    }
+    % Woven-silk Persian girih star-and-cross damask strictly inside stitched perimeter (exact velvety opaque tone)
+    \begin{scope}
+      \clip[rounded corners=1.2pt] ([xshift=1.75mm,yshift=1.75mm]bnr@sw) rectangle ([xshift=-1.75mm,yshift=-1.75mm]bnr@ne);
+      \begin{scope}
+        \clip ([xshift=1.80mm,yshift=2.95mm]bnr@sw) rectangle ([xshift=-1.80mm,yshift=-2.50mm]bnr@ne);
+        \path[pattern=pidheadergirih,pattern color=PidBannerGirihInk]
+          ([xshift=1.6mm,yshift=1.6mm]bnr@sw) rectangle ([xshift=-1.6mm,yshift=-1.6mm]bnr@ne);
+      \end{scope}
+      \path[pattern=pidheaderlotus,pattern color=PidBannerLotusInk]
+        ([xshift=1.8mm,yshift=1.8mm]bnr@sw) rectangle ([xshift=-1.8mm,yshift=8.2mm]bnr@se);
+      \path[pattern=pidheaderlotus,pattern color=PidBannerLotusInk]
+        ([xshift=1.8mm,yshift=-8.2mm]bnr@nw) rectangle ([xshift=-1.8mm,yshift=-1.8mm]bnr@ne);
+      \begin{scope}[shift={(bnr@sw)}]
+        \PidHeaderBannerFan
+      \end{scope}
+      \begin{scope}[shift={(bnr@se)},xscale=-1]
+        \PidHeaderBannerFan
+      \end{scope}
+    \end{scope}
+  \end{scope}
+  % Haute-maroquinerie 4-sided midnight-sapphire leather perimeter (100% opaque, exact muted antique-gold tone)
+  \draw[PidBannerDeep!85!black,line width=0.54pt,rounded corners=4.5pt]
+    (bnr@sw) rectangle (bnr@ne);
+  \draw[white!11!PidBannerMid,line width=0.24pt]
+    ([xshift=2.2mm,yshift=-0.22mm]bnr@nw) -- ([xshift=-2.2mm,yshift=-0.22mm]bnr@ne);
+  \draw[PidBannerDeep!68!black,line width=2.20pt,rounded corners=1.95pt]
+    ([xshift=0.90mm,yshift=0.90mm]bnr@sw) rectangle ([xshift=-0.90mm,yshift=-0.90mm]bnr@ne);
+  \draw[PidBannerDeep!55!black,line width=0.55pt,rounded corners=3.14pt]
+    ([xshift=0.48mm,yshift=0.48mm]bnr@sw) rectangle ([xshift=-0.48mm,yshift=-0.48mm]bnr@ne);
+  \draw[PidBannerGold!44!PidBannerDeep,line width=0.36pt,rounded corners=3.14pt]
+    ([xshift=0.48mm,yshift=0.48mm]bnr@sw) rectangle ([xshift=-0.48mm,yshift=-0.48mm]bnr@ne);
+  \draw[PidBannerDeep!55!black,line width=0.50pt,rounded corners=1.10pt]
+    ([xshift=1.32mm,yshift=1.32mm]bnr@sw) rectangle ([xshift=-1.32mm,yshift=-1.32mm]bnr@ne);
+  \draw[PidBannerGold!32!PidBannerDeep,line width=0.32pt,rounded corners=1.10pt]
+    ([xshift=1.32mm,yshift=1.32mm]bnr@sw) rectangle ([xshift=-1.32mm,yshift=-1.32mm]bnr@ne);
+  \draw[PidBannerDeep!60!black,line width=0.45pt,rounded corners=1.10pt]
+    ([xshift=1.52mm,yshift=1.52mm]bnr@sw) rectangle ([xshift=-1.52mm,yshift=-1.52mm]bnr@ne);
+  % Couture 22-SPI waxed-gold saddle stitching around all 4 sides (100% opaque)
+  \draw[PidBannerDeep!45!black,line width=0.39pt,line cap=round,
+    dash pattern=on 1.68pt off 1.62pt,rounded corners=1.95pt]
+    ([xshift=0.90mm+0.045pt,yshift=0.90mm-0.09pt]bnr@sw) rectangle ([xshift=-0.90mm+0.045pt,yshift=-0.90mm-0.09pt]bnr@ne);
+  \draw[PidBannerGold!46!PidBannerDeep,line width=0.32pt,line cap=round,
+    dash pattern=on 1.68pt off 1.62pt,rounded corners=1.95pt]
+    ([xshift=0.90mm,yshift=0.90mm]bnr@sw) rectangle ([xshift=-0.90mm,yshift=-0.90mm]bnr@ne);
+  \draw[PidBannerChampagne!36!PidBannerGold!48!PidBannerDeep,line width=0.13pt,line cap=round,
+    dash pattern=on 1.18pt off 2.12pt,dash phase=-0.25pt,rounded corners=1.95pt]
+    ([xshift=0.90mm-0.025pt,yshift=0.90mm+0.06pt]bnr@sw) rectangle ([xshift=-0.90mm-0.025pt,yshift=-0.90mm+0.06pt]bnr@ne);
+  % Full-length uniform double-tooled & micro-stitched satin-brass separator
+  % (edge-to-edge matching the 6.0mm recessed pocket inset, zero fade, 100% opaque)
+  \begin{scope}[sharp corners]
+    \draw[PidBannerGold!40!PidBannerDeep,line width=0.28pt]
+      ([xshift=6.0mm,yshift=\bnrSeamUp mm]bnr@nw) -- ([xshift=-6.0mm,yshift=\bnrSeamUp mm]bnr@ne);
+    \draw[PidBannerGold!32!PidBannerDeep,line width=0.25pt]
+      ([xshift=6.0mm,yshift=\bnrSeamDn mm]bnr@nw) -- ([xshift=-6.0mm,yshift=\bnrSeamDn mm]bnr@ne);
+    \draw[PidBannerDeep!45!black,line width=0.30pt,line cap=round,
+      dash pattern=on 1.48pt off 1.44pt]
+      ([xshift=6.0mm,yshift=\bnrSeamSh mm]bnr@nw) -- ([xshift=-6.0mm,yshift=\bnrSeamSh mm]bnr@ne);
+    \draw[PidBannerGold!44!PidBannerDeep,line width=0.24pt,line cap=round,
+      dash pattern=on 1.48pt off 1.44pt]
+      ([xshift=6.0mm,yshift=-#3 mm]bnr@nw) -- ([xshift=-6.0mm,yshift=-#3 mm]bnr@ne);
+    \draw[PidBannerChampagne!34!PidBannerDeep,line width=0.10pt,line cap=round,
+      dash pattern=on 1.04pt off 1.88pt,dash phase=-0.22pt]
+      ([xshift=6.0mm,yshift=\bnrSeamHl mm]bnr@nw) -- ([xshift=-6.0mm,yshift=\bnrSeamHl mm]bnr@ne);
+  \end{scope}
+  % Recessed obsidian-sapphire stitched subtitle pocket (100% opaque, exact Turn-79 tone)
+  \coordinate (pkt@sw) at ([xshift=6.0mm,yshift=4.2mm]bnr@sw);
+  \coordinate (pkt@ne) at ([xshift=-6.0mm,yshift=\pktTop mm]bnr@se);
+  \fill[PidBannerDeep!74!black,rounded corners=3.2pt]
+    ([xshift=0.2mm,yshift=-0.4mm]pkt@sw) rectangle ([xshift=0.2mm,yshift=-0.2mm]pkt@ne);
+  \fill[PidBannerDeep!78!PidBannerMid,rounded corners=3.0pt] (pkt@sw) rectangle (pkt@ne);
+  \draw[PidBannerDeep!65!black,line width=0.46pt,rounded corners=3.0pt] (pkt@sw) rectangle (pkt@ne);
+  \draw[white!8!PidBannerMid,line width=0.20pt]
+    ([xshift=1.6mm,yshift=-0.16mm]pkt@sw |- pkt@ne) -- ([xshift=-1.6mm,yshift=-0.16mm]pkt@ne);
+  \draw[PidBannerDeep!70!black,line width=1.48pt,rounded corners=1.70pt]
+    ([xshift=0.55mm,yshift=0.55mm]pkt@sw) rectangle ([xshift=-0.55mm,yshift=-0.55mm]pkt@ne);
+  \draw[PidBannerGold!32!PidBannerDeep,line width=0.26pt,rounded corners=2.30pt]
+    ([xshift=0.28mm,yshift=0.28mm]pkt@sw) rectangle ([xshift=-0.28mm,yshift=-0.28mm]pkt@ne);
+  \draw[PidBannerGold!24!PidBannerDeep,line width=0.22pt,rounded corners=1.10pt]
+    ([xshift=0.82mm,yshift=0.82mm]pkt@sw) rectangle ([xshift=-0.82mm,yshift=-0.82mm]pkt@ne);
+  \draw[PidBannerDeep!45!black,line width=0.29pt,line cap=round,
+    dash pattern=on 1.44pt off 1.39pt,rounded corners=1.70pt]
+    ([xshift=0.55mm+0.035pt,yshift=0.55mm-0.065pt]pkt@sw) rectangle ([xshift=-0.55mm+0.035pt,yshift=-0.55mm-0.065pt]pkt@ne);
+  \draw[PidBannerGold!36!PidBannerDeep,line width=0.24pt,line cap=round,
+    dash pattern=on 1.44pt off 1.39pt,rounded corners=1.70pt]
+    ([xshift=0.55mm,yshift=0.55mm]pkt@sw) rectangle ([xshift=-0.55mm,yshift=-0.55mm]pkt@ne);
+  \draw[PidBannerChampagne!26!PidBannerDeep,line width=0.095pt,line cap=round,
+    dash pattern=on 1.00pt off 1.83pt,dash phase=-0.22pt,rounded corners=1.70pt]
+    ([xshift=0.55mm-0.02pt,yshift=0.55mm+0.045pt]pkt@sw) rectangle ([xshift=-0.55mm-0.02pt,yshift=-0.55mm+0.045pt]pkt@ne);
+}
+
+% --- 100%-Opaque CV Profile-style embossed stitched calfskin bezel -----------
+% Zero Form XObjects, zero /SMask, zero /ExtGState transparency.
+\newcommand{\PidProfilePanelDraw}[3]{%
+  % #1 widthMm, #2 heightMm, #3 includeGirih (1 or 0)
+  \def\ppW{#1}\def\ppH{#2}%
+  \pgfmathsetmacro{\ppWelt}{1.55}%
+  \pgfmathsetmacro{\ppSt}{0.82}%
+  \useasboundingbox (0,0) rectangle (\ppW mm,\ppH mm);
+  % Soft opaque elevation shadow pre-blended onto PidIvory
+  \fill[PidBannerDeep!5!PidIvory,rounded corners=3.8pt]
+    (0.25mm,-0.75mm) rectangle (\ppW mm-0.15mm,\ppH mm-0.25mm);
+  \fill[PidBannerDeep!10!PidIvory,rounded corners=3.4pt]
+    (0.15mm,-0.38mm) rectangle (\ppW mm-0.08mm,\ppH mm-0.12mm);
+  % Warm pillowed calfskin base + blind-debossed inner well (100% opaque)
+  \begin{scope}
+    \clip[rounded corners=3.2pt] (0,0) rectangle (\ppW mm,\ppH mm);
+    \fill[PidIvory!58!white] (0,0) rectangle (\ppW mm,\ppH mm);
+    \fill[white!72!PidIvory] (0,\ppH mm-1.15mm) rectangle (\ppW mm,\ppH mm);
+    \fill[PidBannerBronze!6!PidIvory!58!white] (0,0) rectangle (\ppW mm,1.15mm);
+    \begin{scope}
+      \clip[rounded corners=2.0pt] (\ppWelt mm,\ppWelt mm) rectangle (\ppW mm-\ppWelt mm,\ppH mm-\ppWelt mm);
+      \fill[PidIvory!46!white] (\ppWelt mm,\ppWelt mm) rectangle (\ppW mm-\ppWelt mm,\ppH mm-\ppWelt mm);
+      \ifnum#3=1
+        \path[pattern=pidheadergirih,pattern color=PidBannerBronze!7!PidIvory!46!white]
+          (\ppWelt mm,\ppWelt mm) rectangle (\ppW mm-\ppWelt mm,\ppH mm-\ppWelt mm);
+      \fi
+      % Top & left subtle deboss edge + bottom ivory lip (100% opaque)
+      \fill[PidBannerBronze!5!PidIvory!46!white] (\ppWelt mm,\ppH mm-\ppWelt mm-0.65mm) rectangle (\ppW mm-\ppWelt mm,\ppH mm-\ppWelt mm);
+      \fill[PidBannerBronze!9!PidIvory!46!white] (\ppWelt mm,\ppH mm-\ppWelt mm-0.25mm) rectangle (\ppW mm-\ppWelt mm,\ppH mm-\ppWelt mm);
+      \fill[PidBannerBronze!5!PidIvory!46!white] (\ppWelt mm,\ppWelt mm) rectangle (\ppWelt mm+0.45mm,\ppH mm-\ppWelt mm);
+      \fill[white!62!PidIvory] (\ppWelt mm,\ppWelt mm) rectangle (\ppW mm-\ppWelt mm,\ppWelt mm+0.45mm);
+    \end{scope}
+  \end{scope}
+  % Sculpted blind-debossed inner step lip
+  \draw[white!82!PidIvory,line width=0.36pt,rounded corners=2.0pt]
+    (\ppWelt mm+0.05pt,\ppWelt mm-0.06pt) rectangle (\ppW mm-\ppWelt mm+0.05pt,\ppH mm-\ppWelt mm-0.06pt);
+  \draw[PidBannerBronze!62!PidLapis!34!PidIvory,line width=0.34pt,rounded corners=2.0pt]
+    (\ppWelt mm-0.035pt,\ppWelt mm+0.045pt) rectangle (\ppW mm-\ppWelt mm-0.035pt,\ppH mm-\ppWelt mm+0.045pt);
+  % Quiet blind-creased stitch channel (filet) centered on raised welt
+  \draw[PidBannerBronze!50!PidLapis!11!PidIvory,line width=0.68pt,rounded corners=2.6pt]
+    (\ppSt mm,\ppSt mm) rectangle (\ppW mm-\ppSt mm,\ppH mm-\ppSt mm);
+  % Couture 29-SPI subtle tri-color heritage saddle stitching (Bronze -> Sapphire-Teal -> Satin Gold, 100% opaque)
+  \draw[PidLapis!55!PidBannerBronze!20!PidIvory,line width=0.28pt,line cap=round,
+    dash pattern=on 1.24pt off 1.20pt,rounded corners=2.6pt]
+    (\ppSt mm+0.03pt,\ppSt mm-0.05pt) rectangle (\ppW mm-\ppSt mm+0.03pt,\ppH mm-\ppSt mm-0.05pt);
+  \draw[PidBannerBronze!82!PidBronzeAccent!48!PidIvory,line width=0.24pt,line cap=round,
+    dash pattern=on 1.24pt off 6.08pt,dash phase=0pt,rounded corners=2.6pt]
+    (\ppSt mm,\ppSt mm) rectangle (\ppW mm-\ppSt mm,\ppH mm-\ppSt mm);
+  \draw[PidTealAccent!68!PidLapisAccent!46!PidIvory,line width=0.24pt,line cap=round,
+    dash pattern=on 1.24pt off 6.08pt,dash phase=-2.44pt,rounded corners=2.6pt]
+    (\ppSt mm,\ppSt mm) rectangle (\ppW mm-\ppSt mm,\ppH mm-\ppSt mm);
+  \draw[PidHeaderGold!76!PidBannerGold!52!PidIvory,line width=0.24pt,line cap=round,
+    dash pattern=on 1.24pt off 6.08pt,dash phase=-4.88pt,rounded corners=2.6pt]
+    (\ppSt mm,\ppSt mm) rectangle (\ppW mm-\ppSt mm,\ppH mm-\ppSt mm);
+  \draw[PidBannerChampagne!86!white!56!PidIvory,line width=0.08pt,line cap=round,
+    dash pattern=on 0.82pt off 1.62pt,dash phase=-0.20pt,rounded corners=2.6pt]
+    (\ppSt mm-0.02pt,\ppSt mm+0.038pt) rectangle (\ppW mm-\ppSt mm-0.02pt,\ppH mm-\ppSt mm+0.038pt);
+  % Outer burnished specular edge & perimeter rim
+  \draw[white!78!PidIvory,line width=0.30pt]
+    (1.8mm,\ppH mm-0.22mm) -- (\ppW mm-1.8mm,\ppH mm-0.22mm);
+  \draw[PidBannerBronze!48!PidLapis!52!PidIvory,line width=0.52pt,rounded corners=3.2pt]
+    (0,0) rectangle (\ppW mm,\ppH mm);
+}
+
+% --- Low-contrast 100%-opaque horizontal 3-stripe author underline ----------
+% Echoes the signature faceted 3-color motif at ~24% visual weight pre-blended
+% onto PidIvory directly beneath the cover author name (zero transparency).
+\newcommand{\PidAuthorSubtleTripleStripe}[1][44mm]{%
+  \noindent\begin{tikzpicture}[baseline=0pt,x=1mm,y=1mm,sharp corners]
+    \pgfmathsetmacro{\aw}{#1/1mm}%
+    \pgfmathsetmacro{\kmax}{int(ceil(\aw/3.6)+1)}%
+    \useasboundingbox (0,0) rectangle (\aw,0.92);
+    \begin{scope}
+      \clip (0.70,0.04) -- ({\aw-0.70},0.04) -- (\aw,0.46) -- ({\aw-0.70},0.88) -- (0.70,0.88) -- (0,0.46) -- cycle;
+      \fill[PidHeaderGold!24!PidIvory] (0,0) rectangle (\aw,0.92);
+      \foreach \k in {0,...,\kmax}{%
+        \fill[PidBannerBronze!24!PidIvory]
+          ({\k*3.6-1.10},0) -- ({\k*3.6-0.10},0.92) -- ({\k*3.6+1.10},0.92) -- ({\k*3.6+0.10},0) -- cycle;
+        \fill[PidTealAccent!20!PidIvory]
+          ({\k*3.6+0.10},0) -- ({\k*3.6+1.10},0.92) -- ({\k*3.6+2.30},0.92) -- ({\k*3.6+1.30},0) -- cycle;
+      }
+    \end{scope}
+  \end{tikzpicture}%
+}
+
+% --- Embossed calfskin stitched cover summary panel -------------------------
+% Subtle tri-color saddle stitching is integrated directly into the raised
+% calfskin welt; text sits symmetrically inside the blind-debossed well with
+% exact single-pass measured height and zero drift.
+\newsavebox{\PidCovSumBox}
+\newlength{\PidCovSumH}
+\newcommand{\PidCoverSummaryCard}[1]{%
+  \sbox{\PidCovSumBox}{\begin{minipage}{\dimexpr\textwidth-13.0mm\relax}#1\end{minipage}}%
+  \setlength{\PidCovSumH}{\dimexpr\ht\PidCovSumBox+\dp\PidCovSumBox\relax}%
+  \noindent\begin{tikzpicture}[baseline=(card@top.base)]
+    \pgfmathsetmacro{\cardW}{\textwidth/1mm}%
+    \pgfmathsetmacro{\txtH}{\PidCovSumH/1mm}%
+    \pgfmathsetmacro{\padT}{5.4}%
+    \pgfmathsetmacro{\padB}{5.4}%
+    \pgfmathsetmacro{\cardH}{\txtH+\padT+\padB}%
+    \coordinate (card@top) at (0,\cardH mm);
+    \PidProfilePanelDraw{\cardW}{\cardH}{1}
+    \node[anchor=north west,inner sep=0pt] at (6.5mm,\cardH mm-\padT mm) {\usebox{\PidCovSumBox}};
+  \end{tikzpicture}\par
+}
+
+% --- Profile-style blind-embossed stitched callout for key blockquotes -------
+% Uses the stitched calfskin bezel + top/bottom 3-stripe metallic crowns cleanly
+% without crowding short single-line callouts with a stubby vertical bar.
+\newsavebox{\PidQuoteBox}
+\newlength{\PidQuoteH}
+\renewenvironment{quote}{%
+  \par\vspace{0.55em}%
+  \begin{lrbox}{\PidQuoteBox}%
+  \begin{minipage}{\dimexpr\linewidth-11.0mm\relax}%
+  \small\color{PidInk}%
+}{%
+  \end{minipage}%
+  \end{lrbox}%
+  \setlength{\PidQuoteH}{\dimexpr\ht\PidQuoteBox+\dp\PidQuoteBox\relax}%
+  \noindent\begin{tikzpicture}[baseline=(q@top.base)]
+    \pgfmathsetmacro{\qW}{\linewidth/1mm}%
+    \pgfmathsetmacro{\qTxtH}{\PidQuoteH/1mm}%
+    \pgfmathsetmacro{\qPad}{3.6}%
+    \pgfmathsetmacro{\qH}{\qTxtH+2*\qPad}%
+    \coordinate (q@top) at (0,\qH mm);
+    \PidProfilePanelDraw{\qW}{\qH}{0}
+    \node[anchor=north west,inner sep=0pt] at (5.5mm,\qH mm-\qPad mm) {\usebox{\PidQuoteBox}};
+  \end{tikzpicture}\par\vspace{0.55em}%
 }
 
 
@@ -266,6 +697,8 @@
 \fancyfoot[L]{\makebox[0pt][l]{\raisebox{9.5pt}[0pt][0pt]{\PidHeaderStripedFooter{\textwidth}}}\footnotesize\color{PidSlate}Sepehr Mahmoudian · 3 September 2026}
 \fancyfoot[R]{\footnotesize\bfseries\color{PidBronze}\thepage}
 \setlength{\headheight}{15pt}
+\renewcommand{\headrulewidth}{0.25pt}
+\renewcommand{\headrule}{\nointerlineskip\vbox to 0pt{\vskip 1.8pt\hbox to\headwidth{\PidHeaderStripedHeader{\headwidth}\hss}\vss}}
 
 \newcommand{\PidRuleOverlay}{%
   \edef\PidSavedPrevDepth{\the\prevdepth}%
@@ -314,26 +747,42 @@
 \makeatletter
 \renewcommand{\maketitle}{%
   \begin{titlepage}
-    \pagecolor{PidNavy}\color{white}
-    \vspace*{.8cm}
-    {\Large\bfseries\color{PidGold}PID-RS MATHEMATICAL AUDIT\par}
-    \vspace{.22cm}
-    \begin{tikzpicture}[remember picture,overlay]\draw[PidBannerDeep!55!black,opacity=0.35,line width=1.65pt,rounded corners=3pt] ([xshift=11mm,yshift=-11mm]current page.north west) rectangle ([xshift=-11mm,yshift=11mm]current page.south east);\draw[PidBannerGold!82!PidBannerBronze,opacity=0.50,line width=0.36pt,rounded corners=3.6pt] ([xshift=10.1mm,yshift=-10.1mm]current page.north west) rectangle ([xshift=-10.1mm,yshift=10.1mm]current page.south east);\draw[PidBannerGold!74!PidBannerBronze,opacity=0.38,line width=0.30pt,rounded corners=2.4pt] ([xshift=11.9mm,yshift=-11.9mm]current page.north west) rectangle ([xshift=-11.9mm,yshift=11.9mm]current page.south east);\draw[PidBannerGold!80!PidBannerMid,opacity=0.55,line width=0.28pt,line cap=round,dash pattern=on 1.7pt off 1.6pt,rounded corners=3pt] ([xshift=11mm,yshift=-11mm]current page.north west) rectangle ([xshift=-11mm,yshift=11mm]current page.south east);\PidHeaderTriStripeBar{([xshift=15.5mm,yshift=158mm]current page.south west)}{([xshift=15.5mm,yshift=209mm]current page.south west)}\end{tikzpicture}\noindent\vbox{\hbox{\color{PidHeaderGold}\rule{0.28\textwidth}{1.0pt}}\vskip 1.8pt\hbox{\color{PidTeal}\rule{0.22\textwidth}{0.75pt}}\vskip 1.8pt\hbox{\color{PidBronze}\rule{0.16\textwidth}{0.95pt}}}\par
-    \vspace{1.8cm}
-    {\fontsize{31}{37}\selectfont\bfseries\@title\par}
-    \vfill
-    \begin{minipage}{0.88\textwidth}
+    \thispagestyle{empty}
+    \pagecolor{PidPaper}\color{PidNavy}
+    \begin{tikzpicture}[remember picture,overlay]
+      \PidCoverLeatherBanner{16}{106}{73.0}{18.5}
+      \node[anchor=south west,inner sep=0pt] at ([xshift=18mm,yshift=24mm]current page.south west)
+        {\PidHeaderStripedFooter[4.20]{\dimexpr\paperwidth-36mm\relax}};
+    \end{tikzpicture}
+    \vspace*{5.5mm}
+    \hspace*{8.0mm}\begin{minipage}{\dimexpr\textwidth-16mm\relax}
+      {\small\bfseries\color{PidBannerChampagne}PID-RS MATHEMATICAL AUDIT\par}
+      \vspace{6.5mm}
+      \RaggedRight
+      {\fontsize{24}{29.5}\selectfont\bfseries\color{PidBannerIvory}\@title\par}
+    \end{minipage}\par
+    \vspace{33.5mm}
+    \hspace*{9.8mm}\begin{minipage}{\dimexpr\textwidth-19.6mm\relax}
+      {\large\bfseries\color{PidBannerIvory}18 positions · 108 audit expressions · bounded exact evidence\par}
+    \end{minipage}\par
+    \vspace{15.5mm}
+    \PidCoverSummaryCard{%
+      {\small\bfseries\color{PidTeal}\MakeUppercase{factorization · exact finite-count products · bounded audit}\par}
+      \vspace{4.5mm}
       \large
       A self-contained account of source-marginal factorization, the 18/108/166 distinction,
       exact finite-count products, bounded two-route agreement, negative results, and the remaining
       proof and refinement obligations.
-    \end{minipage}\par
-    \vspace{1.2cm}
-    {\large\@author\par}
-    \vspace{3mm}
-    {\large\@date\par}
-    \vspace{.55cm}
-    {\small Canonical narrative: \texttt{SXPID3\_SOURCE\_MARGINAL\_AND\_BOUNDED\_AUDIT.md}\par}
+    }
+    \vfill
+    {\large\color{PidNavy}\@author\par}
+    \vspace{1.2mm}
+    \PidAuthorSubtleTripleStripe[44mm]\par
+    \vspace{2.4mm}
+    {\large\color{PidNavy}\@date\par}
+    \vspace{2.5mm}
+    {\small\color{PidSlate}Canonical narrative: \texttt{SXPID3\_SOURCE\_MARGINAL\_AND\_BOUNDED\_AUDIT.md}\par}
+    \vspace{17mm}
   \end{titlepage}
   \pagecolor{PidPaper}\color{PidNavy}
 }

@@ -27,9 +27,9 @@ SOURCE="audit/formal/latex/mathematical-problem-solving-workflow.tex"
 MARKDOWN="MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md"
 COMMITTED="output/pdf/mathematical-problem-solving-workflow.pdf"
 RENDERING_RECEIPT="output/pdf/mathematical-problem-solving-workflow.rendering-receipt.tsv"
-VISUAL_RECEIPT="audit/evidence/mathematical-workflow-visual-receipt-2026-12-13.md"
-VISUAL_RECORDS="audit/evidence/mathematical-workflow-visual-review-2026-12-13/actual-views.json"
-PRIOR_VISUAL_RECORDS="audit/evidence/mathematical-workflow-visual-review-2026-11-20/actual-views.json"
+VISUAL_RECEIPT="audit/evidence/mathematical-workflow-visual-receipt-2026-12-20.md"
+VISUAL_RECORDS="audit/evidence/mathematical-workflow-visual-review-2026-12-20/actual-views.json"
+PRIOR_VISUAL_RECORDS="audit/evidence/mathematical-workflow-visual-review-2026-12-13/actual-views.json"
 SHARED_STYLE="audit/formal/latex/pid-rs-report-tables.sty"
 PUBLICATION_STYLE="audit/formal/latex/pid-rs-workflow-publication.sty"
 FIGURE_DIR="audit/formal/latex/figures/mathematical-workflow"
@@ -1385,7 +1385,7 @@ primer_digest = hashlib.sha256(primer.encode("utf-8")).hexdigest()
 if primer_digest != "e4c8a2915681444417418da67603685f2185ca5bb73067764b9f75e87a40f620":
     fail(f"typeset-only primer exact-byte custody drifted: {primer_digest}")
 style_digest = hashlib.sha256(style_bytes).hexdigest()
-if style_digest != "48f7ec712a39d13272dcc43a8786384712aa8a9458635539d16cf53e2700ca15":
+if style_digest != "1e7792b6234e702b079c6bdf4ec1f8f86867b25fba2ddfc0abd704505cb21d8b":
     fail(f"workflow publication style exact-byte custody drifted: {style_digest}")
 PY
 
@@ -1537,14 +1537,14 @@ expected_fields = {
     "detail_targets": "10",
     "figure_pages_reviewed": "5-6,10,12",
     "changed_pages": "1-87",
-    "previous_publication_pdf_sha256": "b4f1a9e19a93c9aea5458509c42a9a807f0c74e071a6be59e253879ff5910560",
+    "previous_publication_pdf_sha256": "c261085f911fd581fb9b74fe25695edba3c777ce84cfa2173acb9e22d87b34f6",
     "lens_count": "20",
     "status": "passed",
-    "review_date_utc": "2026-12-13",
+    "review_date_utc": "2026-12-20",
     "reviewer_kind": "dated-model-visual-inspections",
-    "sittings": "6",
-    "actual_view_records": "audit/evidence/mathematical-workflow-visual-review-2026-12-13/actual-views.json",
-    "actual_view_records_sha256": "5d5334741dcf66e16773f899216bde43874df05816b29d3e46227873efe0812f",
+    "sittings": "8",
+    "actual_view_records": "audit/evidence/mathematical-workflow-visual-review-2026-12-20/actual-views.json",
+    "actual_view_records_sha256": "6a1e5eaf215619444db7e9fb910e8eaa9a162777ade7e087788c09941790ab5f",
     "timing_scope": "December-observations-after-view-for-all-174-redesigned-pages-and-ten-details;times-self-reported",
 }
 for name, expected in expected_fields.items():
@@ -1987,9 +1987,9 @@ def compact_pages(pages):
 
 # The reviewed prose is literal; a new review re-pins it with the fields above.
 required_statements = (
-    "The 174 normal-size page records cover pages 1–87 in color and grayscale at 120 dpi after the publication-style and sRGB color-profile update. All 174 page images changed visually and were freshly inspected in Sitting E. Separate December records in Sitting F bind ten 300-dpi full-page images covering every figure on pages 5, 6, 10 and 12 and the corrected paragraph on page 73 in both modes.",
+    "The 174 normal-size page records cover pages 1–87 in color and grayscale at 120 dpi after the opaque pre-blended sRGB and stitched-panel publication update. All 174 page images changed visually and were freshly inspected in Sitting G. Separate December records in Sitting H bind ten 300-dpi full-page images covering every figure on pages 5, 6, 10 and 12 and the corrected paragraph on page 73 in both modes.",
     "No blank, clipped, overlapping, misordered, or visibly corrupt page was observed.",
-    "Prior sittings A–D remain preserved in sitting provenance while December sittings E and F record fresh model inspection of every changed page and detail image. Times are self-reported. Human review, independent institutional review and mathematical correctness fall outside this visual receipt.",
+    "Prior sittings A–F remain preserved in sitting provenance while December sittings G and H record fresh model inspection of every changed page and detail image. Times are self-reported. Human review, independent institutional review and mathematical correctness fall outside this visual receipt.",
     "The two earlier views of page 59 remain in the superseded October record. They contribute no current page coverage. The current cover dates the October protocol edition. Its November corrected printing and the two systems mentioned on page 73 are identified in the dated correction notice.",
 )
 tail_text = "\n".join(lines[table_cursor + 1 :])
@@ -2027,11 +2027,11 @@ if raw != canonical_receipt.encode("utf-8"):
 # Derive eligible carry-forwards from its actual page digests and this rendering
 # receipt. New observations are required for every changed image.
 prior_bytes = Path(sys.argv[10]).read_bytes()
-if hashlib.sha256(prior_bytes).hexdigest() != "79a0af9166144fed4789e6c49fbfdb5f321b4042b10c6e7ad9382c1a8a9c88d7":
+if hashlib.sha256(prior_bytes).hexdigest() != "5d5334741dcf66e16773f899216bde43874df05816b29d3e46227873efe0812f":
     fail("November actual-view source digest differs")
 prior = json.loads(prior_bytes)
-if (sittings[:4] != prior["sittings"] or superseded != prior["superseded_views"]
-        or [s["id"] for s in sittings] != ["A", "B", "C", "D", "E", "F"]):
+if (sittings[:6] != prior["sittings"] or superseded != prior["superseded_views"]
+        or [s["id"] for s in sittings] != ["A", "B", "C", "D", "E", "F", "G", "H"]):
     fail("prior sitting or superseded-view provenance differs")
 prior_pages = {(row["mode"], row["pages"][0]): row for row in prior["views"] if row["kind"] == "page"}
 if set(prior_pages) != set(render_rows):
@@ -2042,10 +2042,10 @@ if changed != set(render_rows):
 for view in views:
     key = (view["mode"], view["pages"][0])
     if view["kind"] == "crop":
-        if view["sitting"] != "F":
+        if view["sitting"] != "H":
             fail("December detail is outside its declared sitting")
     elif key in changed:
-        if view["sitting"] != "E":
+        if view["sitting"] != "G":
             fail("December changed page lacks a direct observation")
     elif view != prior_pages[key]:
         fail("prior carried page differs from its original observation")

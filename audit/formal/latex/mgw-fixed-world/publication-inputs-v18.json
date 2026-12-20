@@ -1,10 +1,10 @@
 {
   "body_expectation": "Both actual figure-corrected discovery builds reproduced the unchanged 29,078-byte body.expected.tex, SHA-256 2b62fd6dfca9ac3f3e4a3272f86258e782e42aa6aba60c8dc867b446f62a75b7. The earlier prose-corrected discovery produced this same body but was not selected because the embedded figure retained VI.3. The corrected vector and new containing paper both use VI.C. Profiles v1, v2 and v3 preserve the earlier observations and pending states. No body source or mathematical value changed during the figure correction.",
   "expected_document": {
-    "bytes": 259008,
+    "bytes": 247556,
     "path": "output/pdf/mgw-fixed-world-added-information.pdf",
     "reported_pages": 9,
-    "sha256": "497491a011c40e70ac07f869f8633d6d7cfdafa92630142fb6230b26fa14d803"
+    "sha256": "2f20d8eb73a797503ddc0fb60e51b1fa305de339515157e2c46ecaeb180fc6e4"
   },
   "files": {
     "METHODS.md": {
@@ -103,9 +103,9 @@
       "sha256": "90da44cc2cecf922bc755a5337fa1cd4fbc9681b558d6d33620837de807550a6"
     },
     "audit/formal/latex/pid-rs-workflow-publication.sty": {
-      "bytes": 26558,
+      "bytes": 35034,
       "mode": "0o644",
-      "sha256": "48f7ec712a39d13272dcc43a8786384712aa8a9458635539d16cf53e2700ca15"
+      "sha256": "1e7792b6234e702b079c6bdf4ec1f8f86867b25fba2ddfc0abd704505cb21d8b"
     },
     "audit/formal/lean-mgw-fixed-world/EVIDENCE.md": {
       "bytes": 9987,
@@ -700,7 +700,7 @@
   "input_observation_scope": "Historical v4 native observations are recorded in publication-inputs-v5.json. They precede the v18 linked-source binding. The tool, TeX and font pins identify the registered native inputs. Fresh executions have separate records and bounded native-input coverage.",
   "profile": "darwin-arm64-texlive-2024-pandoc-3.10.2",
   "reference": {
-    "sha256": "497491a011c40e70ac07f869f8633d6d7cfdafa92630142fb6230b26fa14d803",
+    "sha256": "2f20d8eb73a797503ddc0fb60e51b1fa305de339515157e2c46ecaeb180fc6e4",
     "status": "admitted"
   },
   "schema": "pid-rs/mgw-fixed-world-publication-v1",
