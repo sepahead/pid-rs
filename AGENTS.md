@@ -810,7 +810,7 @@ by default but re-exports some items only under a feature, the row says so.
 
 Runnable end-to-end examples live in `crates/pid-core/examples/`: `ksg_and_pid.rs` (continuous MI +
 2-source `I^sx_∩` PID on a synthetic system) and `discrete_sxpid.rs` (discrete shared-exclusions PID
-on canonical logic gates, with deterministic reference-matching output).
+on canonical logic gates), and `occupancy_sensors.rs` (office data, with an optional continuous-input refusal check). Follow the [current source instructions](README.md#run-the-examples-from-this-revision). The immutable review tag predates some of these examples.
 
 ## Build / test / lint (mirror CI)
 
@@ -912,7 +912,7 @@ python3 scripts/check-z3-ksg-integer-harmonic-self-test.py   # 12 semantic + 52 
 python3 -O scripts/check-z3-ksg-integer-harmonic-self-test.py
 python3 -I -B scripts/check-publication-links.py          # staged Markdown/PDF target and action graph
 python3 -O -I -B scripts/check-publication-links.py
-python3 -I -B scripts/check-publication-links-self-test.py  # 4 controls + 111 hostile staged/link/PDF mutations
+python3 -I -B scripts/check-publication-links-self-test.py  # 4 controls + 116 hostile staged/link/PDF mutations
 python3 -O -I -B scripts/check-publication-links-self-test.py
 python3 -I -S -B scripts/check-native-report-inputs.py   # three active profiles, six installed reports
 python3 -O -I -S -B scripts/check-native-report-inputs.py
@@ -1314,7 +1314,14 @@ Wiring rules for the READMEs that do exist:
 
 When a change affects a result, method, limitation, or linked report described in the root README,
 update that entry in the same change. Check its number, method identity, source revision, and link
-against the files that will be published.
+against the files that will be published. Keep the [reading index](READING_INDEX.md)
+paired with the declared report sources. A report, claim, executable, study or
+entry point can be missing even when every existing link resolves. Stage both
+guides and the affected paths. Run the [guide and example checks](scripts/README.md#reader-guide).
+For release-specific commands test the actual release. For current examples
+build the current checkout. A shared version string cannot identify those bytes.
+Verify all figure values and labels against the data, including units, loss,
+sample selection, missing classes and denominators. A digest only binds bytes.
 
 Complete one coherent milestone and run its applicable causal, source-consistency, package, and
 scientific gates. Use the mandatory Rust/API and publication checks stated above when those

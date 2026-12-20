@@ -46,13 +46,13 @@
     <text x="14.00" y="209.00" font-size="8.9" xml:space="preserve" fill="#1F3F60" font-weight="700">Room occupancy</text>
     <text x="149.00" y="209.00" font-size="8.1" xml:space="preserve" fill="#1F6968" font-weight="700">D   F   G</text>
     <text x="14.00" y="220.00" font-size="7.75" xml:space="preserve">Record light and motion.</text>
-    <text x="14.00" y="229.20" font-size="7.75" xml:space="preserve">Then fix the motion bits.</text>
+    <text x="14.00" y="229.20" font-size="7.75" xml:space="preserve">Group by the motion bits.</text>
     <text x="149.00" y="220.00" font-size="7.75" xml:space="preserve">Measure signed changes.</text>
     <text x="149.00" y="229.20" font-size="7.75" xml:space="preserve">Count correct predictions</text>
     <text x="149.00" y="238.40" font-size="7.75" xml:space="preserve">in a separate test.</text>
-    <text x="291.00" y="220.00" font-size="7.75" xml:space="preserve">Compare the same minutes.</text>
+    <text x="291.00" y="220.00" font-size="7.75" xml:space="preserve">Compare the same rows.</text>
     <text x="291.00" y="229.20" font-size="7.75" xml:space="preserve">Keep fitting dates separate.</text>
-    <text x="291.00" y="238.40" font-size="7.75" xml:space="preserve">Check occupied days.</text>
+    <text x="291.00" y="238.40" font-size="7.75" xml:space="preserve">Check each target class.</text>
     <line x1="130.00" y1="222.00" x2="141.00" y2="222.00" stroke="#1F6968" stroke-width="0.75"/>
     <polygon points="141.00,222.00 138.26,223.22 138.26,220.78" fill="#1F6968"/>
     <line x1="273.00" y1="222.00" x2="284.00" y2="222.00" stroke="#916400" stroke-width="0.75"/>
@@ -116,6 +116,6 @@
     <text x="294.00" y="445.00" font-size="7.65" xml:space="preserve">Check execution and loss.</text>
     <text x="14.00" y="465.00" font-size="8.2" xml:space="preserve" fill="#743E37" font-weight="700">A proof about exact counts cannot establish a benefit on a new recording.</text>
     <line x1="14.00" y1="486.00" x2="417.00" y2="486.00" stroke="#D2E0E2" stroke-width="0.7"/>
-    <text x="14.00" y="496.00" font-size="5.6" xml:space="preserve" fill="#596A73">Source   Worked examples and proposed validation tests. Arrows indicate the order of the questions.</text>
+    <text x="14.00" y="496.00" font-size="6.1" xml:space="preserve" fill="#596A73">Source   Worked examples and proposed validation tests. Arrows indicate the order of the questions.</text>
   </g>
 </svg>

@@ -1,8 +1,15 @@
 # Session handoff for pid-rs
 
-Updated 18 December 2026 by project date. Start with the [reader guide](README.md), the [current results](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) and [instructions for contributors](AGENTS.md). Use the [method catalog](METHODS.md) for definitions and the [assurance registry](audit/evidence/assurance-registry.json) for decisions about specific claims.
+Updated 20 December 2026 by project date. Start with the [reader guide](README.md), the [current results](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) and [instructions for contributors](AGENTS.md). Use the [method catalog](METHODS.md) for definitions and the [assurance registry](audit/evidence/assurance-registry.json) for decisions about specific claims.
 
 ## Start here
+
+Use the [question index](READING_INDEX.md) for all installed reports and the
+[current examples](README.md#run-the-examples-from-this-revision) for code. For
+later edits, repeat the [guide checks](scripts/README.md#reader-guide). The
+[correction record](audit/evidence/reader-guide-2026-12-20.md) distinguishes the
+review tag, the two controller loss functions, two occupancy data sets and the
+scope of the 92 selected mathematical statements. No release or claim was promoted.
 
 Read [pages 56–74](output/pdf/mathematical-results-guide-current.pdf) together with the [evidence and failure record](audit/research/sensor-decisions/EXTENSION.md). The project now connects three questions.
 

@@ -270,7 +270,7 @@
     ]
   },
   "F": {
-    "topic": "Changes of labels",
+    "topic": "Grouping and changes of labels",
     "statements": [
       [
         "lemma",
@@ -316,6 +316,16 @@
         "proposition",
         "Least signed atom change for a fixed measured marginal",
         "R,E"
+      ],
+      [
+        "proposition",
+        "Both grouping inequalities can fail",
+        "R,X"
+      ],
+      [
+        "theorem",
+        "Grouping bounds for signed atoms",
+        "R"
       ]
     ]
   },
@@ -356,6 +366,26 @@
         "proposition",
         "Ideal gain is conditional information",
         "P"
+      ],
+      [
+        "theorem",
+        "Sign of the mean gain for a fixed family",
+        "R"
+      ],
+      [
+        "proposition",
+        "Cost of using the reported probability",
+        "R"
+      ],
+      [
+        "proposition",
+        "Saving with imperfect readings and storage",
+        "R,X"
+      ],
+      [
+        "proposition",
+        "Matching local information and different costs",
+        "R,X"
       ]
     ]
   },

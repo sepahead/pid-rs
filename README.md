@@ -15,13 +15,15 @@ Author: **Sepehr Mahmoudian**. See [authorship and citation](AUTHORSHIP.md).
 
 A **source** is an input, such as a touch reading. A **target** is the quantity to explain, such as contact with an object. Mutual information measures how much the observations tell us about the target on average. Partial information decomposition (PID) asks how the sources share this information, what each contributes alone and what they contribute together.
 
-[Run the categorical example](#categorical-data-is-not-numeric-data) · [Use Python](#python) · [Choose an estimator](#capabilities) · [Check assumptions](#scientific-cautions) · [Find a proof or data set](#read-use-or-continue-the-project) · [Resume work](SESSION_HANDOFF.md)
+[Start from source](#run-the-examples-from-this-revision) · [Run the categorical example](#categorical-data-is-not-numeric-data) · [Use Python](#python) · [Choose an estimator](#capabilities) · [Check assumptions](#scientific-cautions) · [Find a proof or data set](#read-use-or-continue-the-project) · [All reports by question](READING_INDEX.md) · [Resume work](SESSION_HANDOFF.md)
 
 ## What pid-rs adds to shared exclusions
 
 **A gripper stores one number. What can its controller do with it?** For each pair of touch and motor current readings, select all cases that match either reading. Count each case once. The stored number is the fraction of these cases with contact. This is the probability used by the categorical shared exclusions of [Makkeh, Gutknecht and Wibral (MGW)](https://arxiv.org/abs/2002.03356v5).
 
-The project constructed two populations, P and Q. In each, 102 cases have equal probability. Each of six input pairs occurs 17 times. The numbers of contacts per pair are the same up to a change of order. A controller that sees the pair can therefore attain the same minimum cost in both populations for any common finite set of actions and any finite cost that depends only on action and contact.
+The project constructed two populations, P and Q. In each, 102 cases have equal probability. Touch has two states and current has three levels. Each of six input pairs occurs 17 times. List all three current levels for the first touch state, then repeat for the second state. The contact counts are `9, 8, 1, 16, 1, 10` in P and `16, 1, 1, 9, 8, 10` in Q. Each matching pool has 51 cases with the same touch plus 34 with the same current, less 17 counted twice. For example, the first report in P is `(9 + 8 + 1 + 16) / 68 = 1/2`.
+
+The numbers of contacts per pair are the same up to a change of order. A controller that sees the pair can therefore attain the same minimum cost in both populations for any common finite set of actions and any finite cost that depends only on action and contact.
 
 **Once the controller keeps only the number, the choice of rule matters.** Charge three units for missing contact, two for a false alarm and zero for a correct decision. Each controller knows its own population. The table gives total cost over 102 cases. Lower is better.
 
@@ -37,7 +39,7 @@ The project constructed two populations, P and Q. In each, 102 cases have equal 
 
 A simple comparison matters here. Current alone costs 78. That beats both increasing thresholds and ties the lookup for Q. If the interface permits any number, the full probability of contact has only five possible values in either model and attains 56. The cost of the restriction comes from **which** number is stored.
 
-Why does the ranking change? In P, the smaller report 19/68 has contact rate 8/17. The larger report 35/68 has contact rate only 1/17. A lookup can report contact for the smaller number alone. An increasing threshold cannot. The cutoff 2/5 follows by comparing the cost of a false alarm with the cost of a miss, weighted by their probabilities.
+Why does the ranking change? In P, the smaller report 19/68 has contact rate 8/17. The larger report 35/68 has contact rate only 1/17. A lookup can report contact for the smaller number alone. An increasing threshold cannot. Let $p$ be the probability of contact given the information used. Reporting contact costs $2(1-p)$ in expectation. Silence costs $3p$. Thus the cutoff is $2/5$, with a tie resolved in favour of reporting contact.
 
 **The distinction also matters for information.** Log loss is the negative natural logarithm of the probability assigned to the actual outcome. The average saving over the overall contact rate is signed MGW redundancy when the controller uses the stored probability directly. It is mutual information when the controller uses the actual contact rate at each stored number. Values below are in nats per case.
 
@@ -49,7 +51,7 @@ Why does the ranking change? In P, the smaller report 19/68 has contact rate 8/1
 
 P gives a worse probability forecast but retains more information. In fact, a conversion of P's numbers reproduces Q's joint distribution of reports and contact without seeing the contact label. The conversion changes the order of the numbers. This explains why a free choice of action can do at least as well in P, even when a threshold does worse.
 
-[Blackwell's comparison of experiments](https://arxiv.org/abs/1701.07602) and the [decomposition of forecast scores](https://arxiv.org/abs/0806.0813) supply the general principles. **The project adds the conversion, the exact cost ranges and a test of rounding** for these pooled forecasts. The [calculation](audit/research/sensor-decisions/decoding.py) tries all 32 and 16 lookup rules and all six and five increasing thresholds. The [Rust comparison](audit/research/sensor-decisions/compiled.py) checks the information values. Direct scoring also answers the cost question. These are models. Test a fitted controller on new episodes at the precision of the device.
+Blackwell's comparison of experiments, as given by [Rauh and colleagues, Theorem 1](https://arxiv.org/pdf/1701.07602v3#page=2), and [Bröcker's decomposition of forecast scores](https://arxiv.org/abs/0806.0813v2) supply the general principles. **The project adds the conversion, the exact cost ranges and a test of rounding** for these pooled forecasts. The [calculation](audit/research/sensor-decisions/decoding.py) tries all 32 and 16 lookup rules and all six and five increasing thresholds. The [Rust comparison](audit/research/sensor-decisions/compiled.py) checks the information values. The [direct calculation](scripts/check-reader-examples.py) recalculates both tables from labelled cases. Direct scoring also answers the cost question. These are models. Test a fitted controller on new episodes at the precision of the device.
 
 [Counts and derivation](audit/research/sensor-decisions/README.md#which-number-should-the-controller-keep) · [Illustrated guide, pages 42–48 and 52–55](output/pdf/mathematical-results-guide-current.pdf) · [Checks and adverse examples](audit/research/sensor-decisions/REVIEW.md#decision-rules-on-13-december)
 
@@ -57,11 +59,13 @@ P gives a worse probability forecast but retains more information. In fact, a co
 
 A labelled table tells us which actions cost least **on that table**. It leaves three questions open. Can we tell which details of a table matter? Does a rule work for an entire class of systems? Does an observed difference hold for the population?
 
-**Which details matter?** The two models above have the same entropies for every subset of variables and the same two-source results under both Williams–Beer and the optimization of Bertschinger and colleagues. The project examples prove that these summaries cannot determine the sign of the log saving for this particular matching rule. The MGW definition gives that saving directly. A second pair of [24-case models](audit/research/sensor-decisions/README.md#which-decision-survives-storage) shows the limit. Even all four mean MGW atoms agree. After storage one model loses two cost units and the other loses none. Check how often contact occurs at each stored value.
+**Which details matter?** The two models above have the same entropies for every subset of variables and the same two-source results under both Williams–Beer and the optimization of Bertschinger and colleagues. The project examples prove that these summaries cannot determine the sign of the log saving for this particular matching rule. The MGW definition gives that saving directly.
 
-**When does matching help?** The [project proof](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#how-many-readings-must-match) connects a known count of ways to cover the inputs to the sign of the MGW score. It requires the target to be independent of each vector obtained by deleting one input. An increasing switch on a match to either of two inputs then cannot beat the best constant. In four-bit parity, requiring one, two, three or four matches makes majority prediction wrong, right, wrong and right. The proof also explains how a better logarithmic score can increase decision cost.
+A second pair of [24-case models](audit/research/sensor-decisions/README.md#which-decision-survives-storage) shows the limit. Even all four mean MGW atoms agree. Now charge **one unit for a miss and four for a false alarm**. The new threshold is $4/5$. The full pair costs 8 in each model. The best lookup costs 10 in A and 8 in B. In A, one report mixes two contacts in two cases with four contacts in six. Separate decisions cost 0 plus 4. A common decision costs at least 6. With the earlier costs of three and two, the pair and the lookup each cost 9 in both models. Check the loss and the contact rate at each stored value.
 
-**Can a smaller decomposition bound a larger one?** [Ehrlich and colleagues (2023)](https://arxiv.org/abs/2209.10438v2) weight each atom by the smallest number of inputs in one of its groups. This gives a measure called representational complexity after division by the total information. In the [new examples and proof](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#how-many-neural-readings-must-be-kept-together), both published comparisons for grouping sources fail with signed categorical MGW atoms. Four equiprobable cases give 0.939614 against a proposed lower bound of 1. Fourteen give 2.155317 against an upper bound of 2. The replacement uses the informative and misinformative parts separately. It can settle a question or leave it open. These are mathematical checks of the formula. They make no claim about the paper's network measurements.
+**When does matching help?** The [project proof](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#how-many-readings-must-match) uses a known coefficient. Select groups of inputs so that together they cover all inputs. Count the selections with an odd number of groups and subtract the count with an even number. Suppose that the target is independent of each vector obtained by deleting one input. A negative coefficient gives a negative average log saving if the full input is informative. Zero gives zero. One and two give positive savings for an informative full input. At three or above either sign is possible. This is the cumulative MGW value at the matching rule. For two inputs and a binary target, an increasing threshold on the probability from either match then cannot beat the best constant. With four independent fair bits and their parity as target, requiring at least one, two, three or four matches makes majority prediction wrong, right, wrong and right. The proof also explains how a better logarithmic score can increase decision cost.
+
+**Can a smaller decomposition bound a larger one?** [Ehrlich and colleagues (2023)](https://arxiv.org/abs/2209.10438v2) weight each atom by the smallest number of inputs in one of its groups. This gives a measure called representational complexity after division by the total information. In the [new examples and proof](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#how-many-neural-readings-must-be-kept-together), the inputs are grouped into tuples without losing a value. Total mutual information is positive. Both published comparisons can fail with signed categorical MGW atoms. Four equiprobable cases give 0.939614 against a proposed lower bound of 1. Fourteen give 2.155317 against an upper bound of 2. The replacement uses the informative and misinformative parts separately. It can settle a question or leave it open. This [version-specific analysis](audit/research/sensor-decisions/EXTENSION.md) has no recorded confirmation from the authors or publisher. It does not reassess their network measurements.
 
 **What can a sample establish?** The [statistical argument](#categorical-sxpid-under-a-dependency-coloring-new-project-analysis) combines a frequency bound for dependent observations with the project's estimate of how the atoms change when probabilities move. In the same 30,000-row example it distinguishes independent trials from repeated copies. The sign guarantee depends on the sampling plan. The exact table alone cannot supply it.
 
@@ -71,14 +75,14 @@ The proofs and [replay](audit/research/sensor-decisions/EXTENSION.md) use the st
 
 | Question | What the project adds | Why it matters |
 |---|---|---|
-| Can a controller pool trials matching either input? | [Two exact populations and a proof of the minimum of five occupied input pairs](audit/research/sensor-decisions/README.md) | The Williams–Beer minimum and the optimization of Bertschinger, Rauh, Olbrich, Jost and Ay agree across populations. Signed MGW redundancy shows that pooling reduces mean logarithmic loss in one and increases it in the other. Direct scoring also decides this question. |
+| Can a controller pool trials matching either input? | [A sign reversal with as few as five occupied pairs](audit/research/sensor-decisions/README.md). The minimum assumes a binary target, equal pairwise distributions and equal optimal full-input risks for every finite loss on actions and target labels. | The Williams–Beer minimum and the optimization of Bertschinger, Rauh, Olbrich, Jost and Ay agree across populations. Signed MGW redundancy shows that pooling reduces mean logarithmic loss in one and increases it in the other. Direct scoring also decides this question. |
 | Is the sign reliable beyond the observed table? | [A worked finite-sample bound](audit/research/sensor-decisions/README.md#can-30000-observations-settle-the-sign) that allows empty cells and specified dependence | A positive MGW synergy passes the fixed 95% sign check for 30,000 independent binary trials. Storing 10,000 trials three times gives the same table and leaves the sign unresolved under this bound. |
 | Can a rare event or rounding hide a contribution? | [Exact products and a proof for every entry of a three-source report](audit/formal/sxpid3-count-intervals/README.md) | Check the sign on the supplied counts, even when terms nearly cancel. The proof does not certify the compiled program or settle sampling error. |
 | Where should another sensor go? | [A recovery test using intersections of surviving sensor groups](audit/research/sensor-decisions/README.md) | A third copy can correct a hidden error while adding zero clean information. The conclusion needs a justified set of possible readings and faults. |
 
 ## How the mathematical results fit together
 
-Start with the quantity to explain, the observations and the decision. The first map groups 86 selected mathematical statements, including prior results. The letters carry over to the applications. Each arrow gives a reading direction. The [topic register and sources](audit/research/result-map/README.md) explain the scope. The [formal dependency graph](audit/formal/sxpid3-count-intervals/DEPENDENCIES.md) gives proof dependencies for the count and interval work.
+Start with the quantity to explain, the observations and the decision. The first map groups 92 selected mathematical statements, including prior results. The letters carry over to the applications. Each arrow gives a reading direction. The [topic register and sources](audit/research/result-map/README.md) explain the scope. The [formal dependency graph](audit/formal/sxpid3-count-intervals/DEPENDENCIES.md) gives proof dependencies for the count and interval work.
 
 ![From categorical matches or continuous reference measures to ten groups of mathematical results](audit/research/result-map/research-routes.svg)
 
@@ -111,7 +115,7 @@ sources together. The redundancy estimate comes from the continuous shared-exclu
 [Kraskov et al. (2004)](https://doi.org/10.1103/PhysRevE.69.066138) ·
 [Method definitions](METHODS.md)
 
-[Schick-Poland and colleagues](https://arxiv.org/abs/2106.12393) give a more general formulation using measures. This library supplies no general estimator for arbitrary mixtures of labels, real values and singular distributions. Williams and Beer's minimum specific information and the optimization of Bertschinger, Rauh, Olbrich, Jost and Ay (BROJA) answer different questions. Do not mix their contributions with MGW values.
+[Schick-Poland and colleagues](https://arxiv.org/abs/2106.12393) give a more general formulation using measures. This library supplies no general estimator for arbitrary mixtures of labels, real values and singular distributions. Williams and Beer's minimum specific information and the [optimization of Bertschinger, Rauh, Olbrich, Jost and Ay (BROJA)](https://doi.org/10.3390/e16042161) answer different questions. Do not mix their contributions with MGW values.
 
 For two sources $S_1,S_2$ and target $T$, write $I$ for mutual information. The four signed contributions, or **atoms**, are redundancy $\mathrm{Red}$, two unique contributions $\mathrm{Unq}$ and synergy $\mathrm{Syn}$. For a fixed categorical distribution they satisfy
 
@@ -125,6 +129,18 @@ Both types store the informative and misinformative parts. Each is nonnegative i
 
 Keep the position, the complete state for a pointwise value and the exact supported `SxAtomInterpretation` revision. Record source order, target, units, array sizes and input hashes. A lone number cannot supply these details. The categorical calculations use 4, 18 and 166 positions for two, three and four sources. [Lyu, Clark and Raviv (2026)](https://doi.org/10.1103/8rzp-w5z1) discuss separate limits on consistency across subsystems.
 
+## Run the examples from this revision
+
+Use one checkout for the examples, library and Python bindings. Record the commit and any local changes before running them. The workspace requires Rust 1.89 or later.
+
+```bash
+git rev-parse HEAD
+git status --short
+cargo run --locked --release -p pid-core --example discrete_sxpid
+```
+
+To use the Rust snippets in another project, set the dependency revision to that full commit ID as shown in [source use](#source-use-and-registry-status). An ID alone cannot reproduce uncommitted changes. The [July review tag](https://github.com/sepahead/pid-rs/blob/a9a275157237999c8da6ab813130d74f6113dec9/README.md) has its own instructions. It predates the `net_nats()` method, the office example and Python's `software_identity()`.
+
 ## What the signed categorical results add
 
 The two grippers have equal source–target tables for each sensor. Williams–Beer and BROJA therefore tie across these populations. The MGW value distinguishes the log losses of the specified pooling rule. This application explains **which probability** the signed quantity scores. It gives no general ranking of decompositions.
@@ -134,6 +150,12 @@ The two grippers have equal source–target tables for each sensor. Williams–B
 - **Simulated neuron.** In 651 stimulus settings, record basal and tuft input counts in groups of 100. Add one bit to say whether the original basal count was larger. The most frequent spike class in each group gives 486 correct labels with or without the bit. The bit adds 0.011554 nats per setting. MGW assigns −0.059624 nats to the bit alone. Four positive terms offset this value. Williams–Beer assigns the gain to all three inputs together. On withheld levels the bit improved log loss for both splits at width 100 and worsened it at width 50. [Counts and predictions](audit/research/dendritic-stimulus-resolution/README.md)
 - **Recorded robot wrist motion.** For task LP4, the most frequent label gives 72 correct out of 117 with neither, either or both trend signs. Given torque, force adds 0.017518 nats per episode. The unique contribution of force is zero under Williams–Beer and −0.000415 nats under MGW. A larger joint contribution offsets the negative value. These are counts from the same episodes. [All five tasks](audit/research/robot-wrist-slope-signs/EXPOSITION.md)
 - **A test with a known answer.** Use the force trend itself as target and first source. Keep a constant middle source and torque trend last. Force now predicts all 117 labels. Torque adds zero conditional mutual information. Yet two MGW terms are −0.244337 and +0.244337 nats. A program that replaces every term by zero fails this test. [Exact count check](audit/research/robot-wrist-copied-target/README.md) · [Earlier noisy-copy example, section VI.C](https://arxiv.org/pdf/2002.03356v5#page=11) · [When all five terms vanish](audit/research/categorical-third-source-budget-sharpness/independent/copy-target/COPY-TARGET.md)
+
+### How many people are in a room?
+
+The [room study](audit/research/recorded-light-and-motion/README.md) uses 10,129 timestamped rows from [Singh and Chaudhari](https://doi.org/10.24432/C5P605). The light bit is one above zero lux. Keep both passive infrared readings as separate bits. The target has four possible occupant counts, from zero to three. Each model starts with half a count per class at each input. Fit on the first two dates. Compare the most likely class on each of the 5,888 later rows, with ties going to the smaller count. Light alone gets 5,594 right. Light and two motion bits get 5,738 right. Mean log loss falls by 0.144921 nats per row. No later row has exactly one occupant. These are simultaneous classifications, with no test of that class on the later dates.
+
+Direct scoring measures this change. The [companion calculation](audit/research/signed-motion-marginal-envelopes/README.md) asks what can be proved **without** the third reading. The two motion bits and the target alone bound how much the signed allocation must change if both bits are replaced by constants. The bound is sharp if any third reading is allowed. The two studies reuse one recording.
 
 ### Occupancy in an office
 
@@ -148,7 +170,7 @@ and Brier score than light alone and joint matching on all three inspected recor
 The report retains the five-rule comparison and portable calculator; no predictive advantage
 from PID is established.
 
-Download the three files from [UCI Occupancy Detection](https://doi.org/10.24432/C5X01N), then run:
+For the [Rust office example](crates/pid-core/examples/occupancy_sensors.rs), follow the [source instructions](#run-the-examples-from-this-revision). Download the three files from [UCI Occupancy Detection](https://doi.org/10.24432/C5X01N), then run:
 
 ```bash
 cargo run --locked --release -p pid-core --features experimental-continuous \
@@ -192,10 +214,14 @@ fn main() -> Result<(), pid_core::PidError> {
     let s2 = DiscreteMatRef::new(&s2_data, 4, 1)?;
     let t = DiscreteMatRef::new(&t_data, 4, 1)?;
     let pid = discrete_sxpid2(s1, s2, t)?;
+    assert!((pid.red.net_nats() - (2.0_f64 / 3.0).ln()).abs() < 1e-14);
+    assert!((pid.syn.net_nats() - (4.0_f64 / 3.0).ln()).abs() < 1e-14);
     println!("Red={:.4} Syn={:.4}", pid.red.net_nats(), pid.syn.net_nats());
     Ok(())
 }
 ```
+
+On this exclusive-or (XOR) table the target is one exactly when the bits differ. At each query three rows match at least one bit. Only one of those rows has the observed target, whose prior probability is one half. Thus the mean redundancy is $\ln(2/3)$ nats. Neither input alone tells us anything about the target. Each unique term cancels the redundancy. The pair tells us $\ln 2$ nats, so synergy is $\ln 2+\ln(2/3)=\ln(4/3)$ nats. The example prints `Red=-0.4055 Syn=0.2877`.
 
 The distinction from $I_{\min}$ is concrete on the two-bit COPY of independent fair sources,
 $T=(S_1,S_2)$: categorical SxPID assigns redundancy $\ln(4/3)$ nats, while $I_{\min}$ assigns
@@ -211,23 +237,31 @@ a force trend gives the three states negative, zero and positive. The direct cat
 takes those labels. Its atoms describe the encoded readings. Record the rule, its boundary
 cases and any data used to choose it. [Worked sensor example](audit/research/robot-wrist-slope-signs/EXPOSITION.md)
 
-To learn equal-width bins from training rows, fit the transform once and reuse its edges on the
-evaluation rows.
+If the readings are numerical, fitting a binning rule changes the question. Here
+each column has separate training endpoints 0 and 1. Two equal bins put values
+below 0.5 in the first bin and above 0.5 in the second. None of the four new
+rows meets the boundary. Their **labels** give the same XOR table. The calculation
+therefore recovers the categorical redundancy. It gives no continuous PID estimate.
 
-```rust,ignore
+```rust
 use pid_core::stable::quantized::{
     fitted_quantized_sxpid2, EqualWidthQuantizer, QuantizerConfig,
 };
+use pid_core::MatRef;
 
-// Fit on training rows, then reuse exactly those edges on evaluation rows.
-let s1_quantizer = EqualWidthQuantizer::fit(s1_train, 8, QuantizerConfig::default())?;
-let s2_quantizer = EqualWidthQuantizer::fit(s2_train, 8, QuantizerConfig::default())?;
-let target_quantizer = EqualWidthQuantizer::fit(target_train, 8, QuantizerConfig::default())?;
-let s1 = s1_quantizer.transform_with_report(s1_eval)?;
-let s2 = s2_quantizer.transform_with_report(s2_eval)?;
-let target = target_quantizer.transform_with_report(target_eval)?;
-let result = fitted_quantized_sxpid2(&s1, &s2, &target)?;
-let pid = result.pid;
+fn main() -> Result<(), pid_core::PidError> {
+    let endpoints = [0.0, 1.0];
+    let fit = || EqualWidthQuantizer::fit(
+        MatRef::new(&endpoints, 2, 1)?, 2, QuantizerConfig::default(),
+    );
+    let (a, b, t) = (fit()?, fit()?, fit()?);
+    let s1 = a.transform_with_report(MatRef::new(&[0.1, 0.2, 0.8, 0.9], 4, 1)?)?;
+    let s2 = b.transform_with_report(MatRef::new(&[0.2, 0.7, 0.3, 0.8], 4, 1)?)?;
+    let target = t.transform_with_report(MatRef::new(&[0.3, 0.9, 0.6, 0.1], 4, 1)?)?;
+    let result = fitted_quantized_sxpid2(&s1, &s2, &target)?;
+    assert!((result.pid.red.net_nats() - (2.0_f64 / 3.0).ln()).abs() < 1e-14);
+    Ok(())
+}
 ```
 
 Quantized results depend on the bin count and numeric scaling. The composed result embeds all three
@@ -268,6 +302,13 @@ separator or text encoding is present. The canonical contract and fixed vectors 
 
 ## Continuous quickstart
 
+Suppose that an input has a density and the target adds independent noise
+with a density. For example, take independent uniform variables on the
+intervals from zero to one and from −0.05 to 0.05. Add the second to the
+first to get the target. The pair has a two-dimensional density. The eight
+fixed rows below illustrate the call with values in those ranges. They
+are not a random draw or a calibration check.
+
 ```rust
 use pid_core::stable::continuous::{ksg_mi_report, KsgConfig, KsgProvenance};
 use pid_core::MatRef;
@@ -290,6 +331,7 @@ fn main() -> Result<(), pid_core::PidError> {
         None,
     )?;
     let report = ksg_mi_report(s1, t, &config, &provenance)?;
+    assert!(report.estimate_nats.is_finite());
     println!("MI={:.3} nats", report.estimate_nats);
     Ok(())
 }
@@ -303,15 +345,15 @@ when they differ in binary64. Adding the four displayed decimals gives
 does the same comparison on three finite laws. See the [rounding analysis](audit/research/sensor-decisions/EXTENSION.md#what-do-the-examples-print).
 
 ```bash
-cargo run --release -p pid-core --features experimental-continuous --example ksg_and_pid
-cargo run --release --example discrete_sxpid
+cargo run --locked --release -p pid-core --features experimental-continuous --example ksg_and_pid
+cargo run --locked --release -p pid-core --example discrete_sxpid
 ```
 
 ## Python
 
 The Python extension supports CPython 3.11 or newer. Its distribution name is `pid-core-rs`; the
 import name is `pid_core_rs`. No 0.9.0 wheel or source distribution is
-published to PyPI. Build and test the exact tagged source tree locally instead:
+published to PyPI. Use a single active Python environment. If you use a virtual environment, deactivate Conda first. From the [same checkout](#run-the-examples-from-this-revision), build and test the default extension locally.
 
 ```bash
 python -m pip install maturin numpy pytest
@@ -449,8 +491,9 @@ These estimators are not interchangeable with ground truth.
   dependence can still require prohibitive sample sizes even in low dimension.
 - A practical general estimator for arbitrary combinations of discrete, continuous, singular, and
   mixed support remains absent. [Barà et al. (2025)](https://doi.org/10.1103/58bg-5n9s) provide a
-  narrower nearest-neighbour PID method for a discrete target with continuous sources; pid-rs does
-  not implement that method, and its restricted orientation does not close the general gap.
+  nearest-neighbour method for a discrete target with continuous sources. It uses the
+  [Williams–Beer minimum of specific information](https://arxiv.org/pdf/2409.13506#page=2).
+  This is a separate definition of redundancy. The method is unavailable here.
 - For continuous $I_\cap^{\mathrm{sx}}$, the relative units and preprocessing of the separate source
   variables
   determine how source neighborhoods are compared and are therefore part of the estimand, not an
@@ -680,8 +723,9 @@ and checksum manifests. Version 0.9.0 is not published to crates.io or PyPI, and
 host 0.9.0 documentation. Do not treat registry installation commands for 0.9.0 as
 available.
 
-Use its checksum-verified source archive or pin the exact peeled commit corresponding to the source
-offered for review. A Git dependency can be recorded as follows:
+To reproduce the prerelease, use the checksum-verified source archive or its peeled commit.
+For the examples on this page, replace the placeholder below with the full commit ID of
+[the checkout being read](#run-the-examples-from-this-revision). These can be different revisions.
 
 ```toml
 [dependencies]
@@ -720,10 +764,16 @@ pid-rs release status nor turns pid-rs into an NCP role subject.
 | [`pid-runlog`](crates/pid-runlog) | Versioned run-log schema plus replay/validate/compare CLI. |
 | [`pid-python`](crates/pid-python) | PyO3/maturin bindings exposed as `pid_core_rs`. |
 
-The workspace MSRV is Rust 1.89 and is checked in CI. The optional `parallel` feature must remain
+The minimum supported Rust version (MSRV) is 1.89. Continuous integration (CI)
+checks it. The [core](crates/pid-core/src/lib.rs) forbids unsafe Rust in its own code.
+This keeps the count and estimation code within Rust's checked memory rules.
+It does not cover all dependencies, the Python boundary, numerical errors or
+scientific assumptions. The optional `parallel` feature must remain
 bit-identical to the serial estimator path.
 
 ## Read, use, or continue the project
+
+The [complete reading index](READING_INDEX.md) pairs each installed standalone report with its source. It also links the current decisions, failed attempts, executable tools and earlier editions. The [categorical study list](audit/research/categorical-studies-index.md) follows the argument from a reading to an exact count.
 
 The [results guide](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) connects the results to the questions they answer. The [foundation guide](MATHEMATICAL_FOUNDATIONS_2026_11.md) gives the underlying mathematics. Use the [prior methods and baselines](PID_ALTERNATIVES_AND_INCREMENTAL_VALUE.md) to decide when a simpler calculation suffices. The [correction record](audit/evidence/corrections-and-counterexamples.md) preserves negative results.
 
@@ -753,7 +803,7 @@ The [results guide](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) connects the results 
 | Check what Lean verified about real logarithms | [Two library bounds](audit/formal/real-log-library-read/HOSTED-RESULTS.md) · [Four proof attempts](audit/formal/real-log-odd-tail/HOSTED-RESULTS.md) · [Two import runs](audit/formal/decoded-real-log-import/HOSTED-RESULTS.md) | Two existing inequalities and a joint library import passed. Four registered attempts at the sharper bound failed. A [later proof](audit/formal/sxpid3-count-intervals/README.md) passed separately. |
 | Bound rounding in finite categorical information | [Signed logarithm proof](audit/research/signed-log-certificate-enclosure/EXPOSITION.md) · [PDF](output/pdf/signed-log-certificate-enclosure.pdf) | For a returned coordinate from an admitted three-source table with up to 1,024 occupied rows, the interval is at most two output grid units wide. Two occupied rows attain the bound at each scheduled precision. A worked example gives a narrower real bound after one more term. |
 | Decide what a zero source-match value can tell you | [Agreement patterns and minimum test sizes](audit/research/categorical-agreement-and-test-size/README.md) · [Illustrated report](output/pdf/categorical-agreement-and-test-size.pdf) | Four observations give zero at all 18 rules and both targets, while the original labels carry half a bit of mutual information. A complete count-order test for three independent, nonconstant source bits needs ten occupied keys and sixteen observations when all three target labels occur at one reference. |
-| Check all three-source information products | [Proof for every admitted mathematical input](audit/research/categorical-decoded-inversion/README.md) · [Six-page report](output/pdf/categorical-decoded-inversion.pdf) · [Two calculations on 20 inputs](audit/research/categorical-decoded-product-checks/README.md) | Each file gives 108 positive rational products. The product of the appropriate lower atoms recovers each cumulative value. Two exact calculations agreed on 2,160 entries, including the 648 from six earlier certificates. |
+| Check all three-source information products | [Proof for every admitted mathematical input](audit/research/categorical-decoded-inversion/README.md) · [Products and empirical means](output/pdf/categorical-decoded-inversion.pdf) · [Later proof about typed reports](audit/formal/sxpid3-count-intervals/README.md) · [Open obligations for the complete certificate](claims/SX-CERTIFIED-AVERAGED-PID3-001/evidence-adjudication-index.md) · [Two calculations on 20 inputs](audit/research/categorical-decoded-product-checks/README.md) | Each file gives 108 positive rational products. The product of the appropriate lower atoms recovers each cumulative value. Two exact calculations agreed on 2,160 entries, including the 648 from six earlier certificates. |
 | Read six three-source categorical certificates | [Count tables, outputs and worked examples](audit/research/three-source-six-certificate-observations/README.md) · [PDF](output/pdf/three-source-six-certificate-observations.pdf) | The six tables supply 648 coordinate values and 360 checked relations, including a negative signed atom. |
 | Recover useful archived findings | [Current research notes in output](output/RESEARCH_NOTES_2026_10_10.md), [10 October map](RESEARCH_RESULTS_2026_10_10.md) | Categorical entropy bounds, signed-cancellation and predictor examples, stopped-gradient cost and uncertainty, fault-game controls, event logic, useful failures and unrun application plans; current qualified PDF remains open |
 | Study finite-prefix MGW means | [Standalone mean bridge](audit/formal/lean-prefix-mgw-mean/PUBLICATION.md), [PDF](output/pdf/prefix-mgw-mean.pdf) | Three separately verified formal results for a project-defined categorical statistic; no new estimator API or finite-sample coverage claim |
@@ -768,7 +818,7 @@ The [results guide](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) connects the results 
 | Re-check the estimators | [Cross-implementation re-verification](audit/evidence/cross-implementation-reverification-2026-09-26.md), [PDF](output/pdf/cross-implementation-reverification.pdf) | Finite estimator comparisons, the expected reason for each of 17 rejected inputs, a four-noise-level Gaussian comparison and a review of the formal statements |
 | Assess an application | [Ecosystem capabilities](ECOSYSTEM_CAPABILITIES.md), [sensor and Galadriel guide](PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md) | Physical inputs, alphabets, targets, simpler comparators, resource limits, and qualification gaps |
 | Tolerate faulty sensors | [Fault-tolerance note](audit/research/fault-tolerant-shared-exclusions/EXPOSITION.md), [PDF](output/pdf/fault-tolerant-shared-exclusions.pdf) | MGW events as fault-consistency sets, a Lean-checked validity bound, exact non-monotone examples and a fault-injection test with negative worst-case and wrong-budget results; development evidence only |
-| Compare source representations | [Source-partition report](audit/research/source-coupling-compression/EXPOSITION.md), [PDF](output/pdf/source-coupling-compression.pdf) | Bounds on the total change of the MGW atoms when sources are recoded: a coupling bound with exact three-source weights, lower bounds from mutual information with a closed-form best bound, a recoverable-tuple counterexample and exact checks on two public occupancy recordings; the published range bound is tighter on every distribution with a change; development evidence only, revised 31 October 2026 |
+| Compare source representations | [Source-partition report](audit/research/source-coupling-compression/EXPOSITION.md), [PDF](output/pdf/source-coupling-compression.pdf) | Bounds on the total change of the MGW atoms when sources are recoded: a coupling bound with exact three-source weights, lower bounds from mutual information with a closed-form best bound, a recoverable-tuple counterexample and exact checks on two public occupancy recordings; in the [30 retained comparisons](audit/research/source-coupling-compression/summary.csv) the range bound is smaller on all 21 distributions with a nonzero change and on four of the other nine. See the [outward rounding correction](audit/evidence/source-partition-bounds-correction-2026-11-18.md) and [sign constraints](audit/evidence/source-partition-sign-margin-2026-11-19.md). The records include pooled rows from the same recordings |
 | Plan an embodied sensor study | [Sensor overview](audit/research/embodied-sensor-utility/OVERVIEW.md), [overview PDF](output/pdf/embodied-sensor-overview.pdf), [full derivation](audit/research/embodied-sensor-utility/EXPOSITION.md) | Availability, signed MGW allocations and predictive loss; proposed offline evaluation against task loss, MI/CMI and masking baselines |
 | Develop or review a result | [Mathematical workflow](MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md), [discovery and durability blueprint](PID_DISCOVERY_VERIFICATION_AND_DURABILITY_BLUEPRINT.md) | Proof routes, counterexamples, failed attempts, formal checks, councils, and evidence preservation |
 | Understand the AI-assisted process | [Reader contract](RESEARCH_READER_AND_VERIFICATION_CONTRACT.md), [evidence report](RESEARCH_PROCESS_EVIDENCE_2026_10_10.md), [10 October map](RESEARCH_RESULTS_2026_10_10.md) | Actual strategy, selection, review dependencies, checked examples, diagrams and open gaps; no measured workflow-superiority claim |
@@ -791,7 +841,7 @@ entries with no dedicated paper, is in [`METHODS.md`](METHODS.md).
 | PID parthood foundation | Gutknecht, Wibral & Makkeh (2021). [Published paper](https://doi.org/10.1098/rspa.2021.0110) · [Preprint v2](https://arxiv.org/abs/2008.09535v2) |
 | Continuous shared exclusions | Ehrlich et al. (2024), [Physical Review E 110, 014115](https://doi.org/10.1103/PhysRevE.110.014115) · [Authors’ estimator code](https://gitlab.gwdg.de/wibral/continuouspidestimator) |
 | $I_{\min}$ PID | Williams & Beer (2010). [Defining preprint, v1](https://arxiv.org/abs/1004.2515v1) |
-| $\bar r$ and $\bar v$ | Gutknecht et al. called the degrees *Shannon invariants* in 2025. The November 2026 revision calls them *Shannon observables*. [2025 definitions, v1](https://arxiv.org/abs/2504.15779v1) · [2026 revision, v2](https://arxiv.org/abs/2504.15779v2) |
+| $\bar r$ and $\bar v$ | Gutknecht et al. called the degrees *Shannon invariants* in 2025. The November 2026 revision calls them *Shannon observables*. [2025 definitions, v1](https://arxiv.org/abs/2504.15779v1) · [2026 revision, v2](https://arxiv.org/abs/2504.15779v2). The [source-only ratios](audit/research/normalized-shannon-arithmetic/README.md) agree in exact arithmetic when the target is the complete source tuple with positive entropy. |
 | O-information | Rosas et al. (2019), [Physical Review E 100, 032305](https://doi.org/10.1103/PhysRevE.100.032305) |
 | kNN sample complexity | Gao, Ver Steeg & Galstyan (2015). [Published paper](https://proceedings.mlr.press/v38/gao15.html) |
 

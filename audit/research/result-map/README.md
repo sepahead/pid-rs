@@ -16,11 +16,11 @@ continuous observations produces a new finite-alphabet question.
 
 ![Starting objects and ten groups of mathematical questions](research-routes.svg)
 
-The [topic register](topics.json) assigns each of 86 selected statements
+The [topic register](topics.json) assigns each of 92 selected statements
 to one topic. It includes results from the literature and project work.
 This is a reading order. An arrow does not claim a logical implication.
 For formal dependencies use the [graph of 41 checked statements](../../formal/sxpid3-count-intervals/DEPENDENCIES.md).
-Those statements are proof components. Do not add them to the 86.
+Those statements are proof components. Do not add them to the 92.
 
 | Group | Start with | What else to check |
 |---|---|---|
@@ -29,8 +29,8 @@ Those statements are proof components. Do not add them to the 86.
 | C | [Count products, signs and intervals](../../formal/sxpid3-count-intervals/README.md) | Test the report format and compiled arithmetic separately. |
 | D | [Convergence on finite alphabets](../../../FINITE_ALPHABET_PLUGIN_CONVERGENCE.md) | [Shared observations](../../../DEPENDENCY_COLORED_SXPID_CONCENTRATION.md) can invalidate an independent-row argument. |
 | E | [Three nested readings](../nested-categorical-sources/EXPOSITION.md) | The total gain can hide large contributions with opposite signs. |
-| F | [Light and motion](../recorded-light-and-motion/README.md) | Holding a reading constant differs from selecting rows with that reading. |
-| G | [Conditional gain and synergy](../../formal/lean-mgw-fixed-world/PUBLICATION.md) | [Equal optimal risks](../sensor-decisions/README.md) can hide opposite changes in loss under pooling. |
+| F | [Light and motion](../recorded-light-and-motion/README.md) · [Grouping bounds](../../../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#how-many-neural-readings-must-be-kept-together) | Keeping a tuple preserves its components. Holding a reading constant differs from selecting rows with that reading. |
+| G | [Conditional gain and synergy](../../formal/lean-mgw-fixed-world/PUBLICATION.md) · [Matching, costs and ties](../sensor-decisions/EXTENSION.md) | [Equal optimal risks](../sensor-decisions/README.md) can hide opposite changes in loss under pooling. |
 | H | [A finite sequence and its gradient](../finite-prefix-mgw-gradient/EXPOSITION.md) | The bias bound needs a sampling model. Check training on new trials. |
 | I | [Angular approximation](../angular-unit-boundary/EXPOSITION.md) | [Strict neighbour counts](../strict-neighbour-count-geometry/README.md) have separate assumptions. Neither test establishes general calibration. |
 | J | [Compatible reports](../fault-tolerant-shared-exclusions/EXPOSITION.md) | [A replacement can hide a target](../sensor-decisions/README.md) even though a known erasure cannot. |
@@ -38,6 +38,7 @@ Those statements are proof components. Do not add them to the 86.
 The evidence column in each register entry uses P for a published result,
 R for a project derivation, X for a counterexample, B for a bounded check,
 E for execution, O for an open obligation and L for a verified formal part.
+The six additions are the two grouping statements in F and the four statements on the sign, cost, storage error and tied reports in G. The [worked checks](../sensor-decisions/EXTENSION.md) give the assumptions and open questions.
 These attributes can overlap. A statement can have more evidence than
 the selected attributes shown. They give no count of new discoveries
 or release qualifications. Use the linked source for the hypotheses,
@@ -57,8 +58,12 @@ The worked examples provide no deployment advantage guarantee.
 The displayed versions use the same content with outlined text on white.
 Inspect both the small view and a full-size rendering. Run
 `python3 -I -S -B audit/research/result-map/check.py` from the repository
-root and repeat with `-O`. It checks unique membership by title, the ten
-counts, the total, the kinds, the evidence codes and both image pairs.
+root and repeat with `-O`. Add `--self-test` for eleven adverse cases.
+The script requires five named digests and rejects duplicate keys. It checks
+unique membership by title, ten counts, the total, the kinds, the evidence codes,
+six application rows, titles, descriptions and the presence of outlines. Check
+the printed words visually. A list of hashes alone cannot detect an incorrect
+figure if the list changed at the same time.
 It does not prove a statement or verify the source interpretation.
 
 Cite Sepehr Mahmoudian (2026), *How to choose a calculation*, with the

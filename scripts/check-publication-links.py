@@ -570,9 +570,21 @@ class RawHTMLTargets(HTMLParser):
         line = self.base_line + self.getpos()[0] - 1
         lowered = tag.lower()
         for key, value in attributes:
+            name = key.lower()
+            if name == "srcset":
+                # Repository subset: a path and an optional density or width.
+                # A literal comma may be part of a URL in HTML. Require a space
+                # after each list separator and percent encoding inside paths.
+                for part in re.split(r",(?=[ \t\r\n\f])", value or ""):
+                    candidate = re.fullmatch(
+                        r"([^\s,]+)(?:[ \t\r\n\f]+(?:[1-9][0-9]*w|[1-9][0-9]*(?:\.[0-9]+)?x))?",
+                        part.strip(" \t\r\n\f"),
+                    )
+                    if candidate is None:
+                        raise ValueError(f"unsupported or empty srcset candidate {part!r}")
+                    self.links.append((line, candidate[1], "html-srcset"))
             if value is None:
                 continue
-            name = key.lower()
             if name in {"href", "src"}:
                 self.links.append((line, value, f"html-{name}"))
             if lowered == "a" and name in {"id", "name"}:
@@ -1840,7 +1852,7 @@ def main() -> int:
             entries,
             directories,
             anchors,
-            require_file=link.kind in {"markdown-image", "html-src"},
+            require_file=link.kind in {"markdown-image", "html-src", "html-srcset"},
         ):
             errors.append(
                 f"{link.source}:{link.line}: {link.kind} target "

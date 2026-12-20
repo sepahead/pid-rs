@@ -1069,6 +1069,11 @@ def semantic_controls(repo: Path) -> None:
 
 [NBSP anchor](#ab)
 
+<picture>
+  <source srcset="docs/data.txt 1x, docs/data.txt 2x">
+  <img src="docs/data.txt">
+</picture>
+
 # &amp;amp;
 
 [Entity heading](#amp)
@@ -1139,6 +1144,31 @@ H = (
     ),
     Hostile("autolink data", autolink("data:text/plain,x"), ("forbidden data: URI",)),
     Hostile("missing path", target("missing.md"), ("not present in the staged index",)),
+    Hostile(
+        "srcset directory",
+        lambda repo: readme(repo, '<picture><source srcset="docs"></picture>\n'),
+        ("image/resource target is not an indexed file",),
+    ),
+    Hostile(
+        "dark logo only",
+        lambda repo: readme(repo, '<picture><source srcset="missing.svg"></picture>\n'),
+        ("missing.svg", "not present in the staged index"),
+    ),
+    Hostile(
+        "missing second image",
+        lambda repo: readme(repo, '<img srcset="docs/data.txt 1x, missing.svg 2x">\n'),
+        ("missing.svg", "not present in the staged index"),
+    ),
+    Hostile(
+        "empty srcset",
+        lambda repo: readme(repo, '<source srcset="">\n'),
+        ("unsupported or empty srcset candidate",),
+    ),
+    Hostile(
+        "ambiguous srcset",
+        lambda repo: readme(repo, '<img srcset="docs/data.txt,missing.svg">\n'),
+        ("unsupported or empty srcset candidate",),
+    ),
     Hostile("missing anchor", target("target.md#absent"), ("missing Markdown anchor",)),
     Hostile("wrong case", target("Target.md"), ("case mismatch",)),
     Hostile(

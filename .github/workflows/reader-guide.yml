@@ -1,0 +1,91 @@
+name: Reader guide
+
+on:
+  push:
+    branches: [main, "verify/reader-guide-*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  guide:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Install the hash-pinned PDF verifier dependency
+        run: |
+          python -m pip install \
+            --disable-pip-version-check \
+            --no-cache-dir \
+            --no-deps \
+            --require-hashes \
+            --requirement audit/formal/requirements-pdf.txt
+      - name: Install hash-pinned Pandoc for Markdown paper rebuilds
+        shell: bash
+        env:
+          PANDOC_ARCHIVE_SHA256: c7edd535941c48be6a362081a748272837de81ae11777202d9c341d3d8261c9a
+          PANDOC_BINARY_SHA256: 867c5fc83e6b18991d1880e040867d31d09a0d5e68b0bfae362d2fbc71cf25ce
+          PANDOC_ARCHIVE_URL: https://github.com/jgm/pandoc/releases/download/3.10.2/pandoc-3.10.2-linux-amd64.tar.gz
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/pandoc-3.10.2-linux-amd64.tar.gz"
+          install_root="$RUNNER_TEMP/pandoc-3.10.2"
+          if [[ -e "$archive" || -L "$archive" || -e "$install_root" || -L "$install_root" ]]; then
+            echo "refusing pre-existing Pandoc archive or install path" >&2
+            exit 1
+          fi
+          curl --fail --location --proto '=https' --retry 5 --show-error \
+            --tlsv1.2 --output "$archive" "$PANDOC_ARCHIVE_URL"
+          printf '%s  %s\n' "$PANDOC_ARCHIVE_SHA256" "$archive" \
+            | sha256sum --check --strict
+          mkdir -m 0700 -- "$install_root"
+          mkdir -m 0700 -- "$install_root/bin"
+          tar -xzf "$archive" -C "$install_root/bin" --strip-components=2 -- \
+            pandoc-3.10.2/bin/pandoc
+          pandoc_bin="$install_root/bin/pandoc"
+          if [[ ! -f "$pandoc_bin" || -L "$pandoc_bin" || ! -x "$pandoc_bin" ]]; then
+            echo "hash-pinned Pandoc archive lacks the expected direct executable" >&2
+            exit 1
+          fi
+          if [[ "$(stat -c '%h' "$pandoc_bin")" != "1" ]]; then
+            echo "hash-pinned Pandoc executable is multiply linked" >&2
+            exit 1
+          fi
+          printf '%s  %s\n' "$PANDOC_BINARY_SHA256" "$pandoc_bin" \
+            | sha256sum --check --strict
+          if [[ "$("$pandoc_bin" --version | sed -n '1p')" != "pandoc 3.10.2" ]]; then
+            echo "hash-pinned Pandoc executable reports an unexpected version" >&2
+            exit 1
+          fi
+          printf 'PID_RS_CI_PANDOC_BIN=%s\n' "$install_root/bin" >> "$GITHUB_ENV"
+      - name: Check report pairs, discovery, topic counts and adverse cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$PID_RS_CI_PANDOC_BIN:$PATH"
+          for opt in '' -O; do
+            python $opt -I -B scripts/check-reader-guide.py --self-test
+            python $opt -I -S -B scripts/check-reader-examples.py
+            python $opt -I -S -B audit/research/result-map/check.py --self-test
+          done
+      - uses: dtolnay/rust-toolchain@4be7066ada62dd38de10e7b70166bc74ed198c30
+        with:
+          toolchain: stable
+      - name: Compile and run the three examples shown in the root guide
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo build --locked -p pid-core --lib
+          rustdoc --test --edition=2021 -L dependency=target/debug/deps \
+            --extern pid_core=target/debug/libpid_core.rlib README.md \
+            | tee "$RUNNER_TEMP/guide-examples.log"
+          grep -F 'test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out;' \
+            "$RUNNER_TEMP/guide-examples.log"

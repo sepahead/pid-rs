@@ -7,6 +7,12 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- [Connect the reader guide to the report inventory](READING_INDEX.md). Distinguish the
+  current examples from the July tag, give both controller losses, separate the room and
+  office data and correct the scope of the grouping and recoding comparisons. Update the
+  two maps. Require source and report pairs, all three runnable Rust examples, the dark
+  logo and a complete map inventory. See the [failure cases and evidence](audit/evidence/reader-guide-2026-12-20.md).
+
 - [Require complete records for six real-valued means](audit/formal/sxpid3-decoded-real-means/README.md#which-evidence-establishes-a-replay).
   The previous comparison could accept two empty summaries. Both archived platforms
   and two fresh local Lean runs contain all six proofs. Check the original inputs,

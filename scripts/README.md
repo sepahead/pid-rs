@@ -2493,7 +2493,11 @@ name; explicit page destinations, structure destinations reachable below `Struct
 actions, and acyclic `/Next` action graphs are typed. Relative/local PDF URIs, GoToR, active
 JavaScript and embedded-file name trees, malformed destination parameters, ambiguous Link/outline
 owners, same-main route aliases, unusable image/resource targets, and hidden URI bases are rejected.
-Four controls and 111 hostile mutations exercise the gate in normal and optimized Python. The
+For HTML `srcset` use a plain path, optionally followed by a positive integer width
+or a density of at least one with a positive integer part. Separate entries with
+a comma and a space. Encode literal commas in paths. Every listed target is checked.
+This deliberately narrow syntax omits data URLs and some browser conventions.
+Four controls and 116 hostile mutations exercise the gate in normal and optimized Python. The
 root-PDF cases reject both omission from the index and relative/local URI actions; its generated
 repository navigation must use canonical GitHub `blob/main` URLs while the Markdown source keeps
 portable repository-relative links.
@@ -4260,3 +4264,31 @@ consumer checkout.
 Licensed under either of [MIT](../LICENSE-MIT) or [Apache-2.0](../LICENSE-APACHE) at your option.
 
 The cross-toolchain figure check reads every recorded count, rejection and SVG digest for the categorical count-order charts. It renders each verified SVG again with the installed renderer and compares the two PDF files byte for byte. It checks the issued PDF by digest and compares its page size and searchable labels with the local render. The exact publication check also compares the native PDF bytes with the original print. [Figure comparison](check-categorical-figure-replay.py)
+
+## Reader guide
+
+From the repository root, stage each finished path by name. Use the same
+Pandoc and pypdf as the [publication check](check-publication-links.py).
+The [guide check](check-reader-guide.py) reads the staged documents and
+requires their working copies to match. It accepts actual links in the root
+[README](../README.md) or its [index](../READING_INDEX.md). It checks each
+source and printed report on one row using the registered build inputs.
+Update the reader, topic register, image sources, images, checks and review
+together. The [workflow](../.github/workflows/reader-guide.yml) runs these checks.
+
+```bash
+for opt in '' -O; do
+  python3 $opt -I -B scripts/check-reader-guide.py --self-test || exit 1
+  python3 $opt -I -S -B scripts/check-reader-examples.py || exit 1
+  python3 $opt -I -S -B audit/research/result-map/check.py --self-test || exit 1
+done
+cargo build --locked -p pid-core --lib
+rustdoc --test --edition=2021 -L dependency=target/debug/deps \
+  --extern pid_core=target/debug/libpid_core.rlib README.md
+```
+
+These commands assume Cargo's default build directory. Require three passed
+examples and none ignored. Also run the publication, release, method and
+source checks for the change. Read the actual text and compare it with the
+primary sources. The [review record](../audit/evidence/reader-guide-2026-12-20.md)
+explains the scope. A valid link can still lead to an unsuitable conclusion.

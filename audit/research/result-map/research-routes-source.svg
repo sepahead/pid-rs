@@ -24,8 +24,8 @@
     <text x="280.00" y="146.00" font-size="8.35" xml:space="preserve" fill="#1F6968" font-weight="700">I    Continuous measurements</text>
     <text x="417.00" y="146.00" font-size="8.1" xml:space="preserve" text-anchor="end" fill="#1F6968" font-weight="700">9</text>
     <line x1="280.00" y1="151.00" x2="417.00" y2="151.00" stroke="#1F6968" stroke-width="0.62"/>
-    <text x="14.00" y="164.00" font-size="8.0" xml:space="preserve">Order rules by implication. Subtract the contributions</text>
-    <text x="14.00" y="175.00" font-size="8.0" xml:space="preserve">of all strict predecessors to isolate one contribution.</text>
+    <text x="14.00" y="164.00" font-size="8.0" xml:space="preserve">Order the events. Subtract the contributions</text>
+    <text x="14.00" y="175.00" font-size="8.0" xml:space="preserve">at all weaker nodes to isolate one contribution.</text>
     <text x="14.00" y="186.00" font-size="8.0" xml:space="preserve">Keep its sign. Averaging uses the specified probabilities.</text>
     <text x="280.00" y="164.00" font-size="7.8" xml:space="preserve">Small neighbourhoods, angular</text>
     <text x="280.00" y="175.00" font-size="7.8" xml:space="preserve">reference values and strict</text>
@@ -47,7 +47,7 @@
     <polygon points="32.00,262.00 29.08,263.30 29.08,260.70" fill="#1F3F60"/>
     <text x="38.00" y="265.00" font-size="8.3" xml:space="preserve" fill="#1F6968" font-weight="700">C    Exact arithmetic</text>
     <text x="192.00" y="265.00" font-size="8.1" xml:space="preserve" text-anchor="end" fill="#1F6968" font-weight="700">12</text>
-    <text x="207.00" y="265.00" font-size="8.15" xml:space="preserve">Recover the signs and bound the rounding error.</text>
+    <text x="207.00" y="265.00" font-size="8.15" xml:space="preserve">Prove a sign or report an unresolved interval.</text>
     <line x1="38.00" y1="274.00" x2="417.00" y2="274.00" stroke="#D2E0E2" stroke-width="0.55"/>
     <line x1="19.00" y1="287.00" x2="32.00" y2="287.00" stroke="#1F3F60" stroke-width="0.72"/>
     <polygon points="32.00,287.00 29.08,288.30 29.08,285.70" fill="#1F3F60"/>
@@ -63,14 +63,14 @@
     <line x1="38.00" y1="324.00" x2="417.00" y2="324.00" stroke="#D2E0E2" stroke-width="0.55"/>
     <line x1="19.00" y1="337.00" x2="32.00" y2="337.00" stroke="#1F3F60" stroke-width="0.72"/>
     <polygon points="32.00,337.00 29.08,338.30 29.08,335.70" fill="#1F3F60"/>
-    <text x="38.00" y="340.00" font-size="8.3" xml:space="preserve" fill="#1F6968" font-weight="700">F    Changes of labels</text>
-    <text x="192.00" y="340.00" font-size="8.1" xml:space="preserve" text-anchor="end" fill="#1F6968" font-weight="700">9</text>
-    <text x="207.00" y="340.00" font-size="8.15" xml:space="preserve">Measure what merging or fixing labels changes.</text>
+    <text x="38.00" y="340.00" font-size="8.3" xml:space="preserve" fill="#1F6968" font-weight="700">F    Grouping and changes of labels</text>
+    <text x="192.00" y="340.00" font-size="8.1" xml:space="preserve" text-anchor="end" fill="#1F6968" font-weight="700">11</text>
+    <text x="207.00" y="340.00" font-size="8.15" xml:space="preserve">Test what grouping or fixing readings preserves.</text>
     <line x1="38.00" y1="349.00" x2="417.00" y2="349.00" stroke="#D2E0E2" stroke-width="0.55"/>
     <line x1="19.00" y1="362.00" x2="32.00" y2="362.00" stroke="#1F3F60" stroke-width="0.72"/>
     <polygon points="32.00,362.00 29.08,363.30 29.08,360.70" fill="#1F3F60"/>
     <text x="38.00" y="365.00" font-size="8.3" xml:space="preserve" fill="#1F6968" font-weight="700">G    Prediction</text>
-    <text x="192.00" y="365.00" font-size="8.1" xml:space="preserve" text-anchor="end" fill="#1F6968" font-weight="700">7</text>
+    <text x="192.00" y="365.00" font-size="8.1" xml:space="preserve" text-anchor="end" fill="#1F6968" font-weight="700">11</text>
     <text x="207.00" y="365.00" font-size="8.15" xml:space="preserve">Compare a signed part with the gain under a loss.</text>
     <line x1="38.00" y1="374.00" x2="417.00" y2="374.00" stroke="#D2E0E2" stroke-width="0.55"/>
     <line x1="19.00" y1="387.00" x2="32.00" y2="387.00" stroke="#1F3F60" stroke-width="0.72"/>
@@ -83,11 +83,11 @@
     <polygon points="32.00,412.00 29.08,413.30 29.08,410.70" fill="#1F3F60"/>
     <text x="38.00" y="415.00" font-size="8.3" xml:space="preserve" fill="#1F6968" font-weight="700">J    Sensor faults and availability</text>
     <text x="192.00" y="415.00" font-size="8.1" xml:space="preserve" text-anchor="end" fill="#1F6968" font-weight="700">5</text>
-    <text x="207.00" y="415.00" font-size="8.15" xml:space="preserve">Distinguish a missing reading from a false one.</text>
+    <text x="207.00" y="415.00" font-size="8.15" xml:space="preserve">Find which states still fit a faulty report.</text>
     <rect x="14.00" y="432.00" width="403.00" height="19.00" fill="#F5EBD3"/>
-    <text x="20.00" y="444.60" font-size="8.5" xml:space="preserve" fill="#916400" font-weight="700">86 named statements     ·     counts by topic include previously published results</text>
+    <text x="20.00" y="444.60" font-size="8.5" xml:space="preserve" fill="#916400" font-weight="700">92 named statements     ·     counts by topic include previously published results</text>
     <text x="14.00" y="466.00" font-size="8" xml:space="preserve">Arrows show which definition to start from. Statistical inference also needs a sampling model.</text>
     <line x1="14.00" y1="486.00" x2="417.00" y2="486.00" stroke="#D2E0E2" stroke-width="0.7"/>
-    <text x="14.00" y="496.00" font-size="5.6" xml:space="preserve" fill="#596A73">Source   Grouped statement register. The letters identify topics on both maps.</text>
+    <text x="14.00" y="496.00" font-size="6.1" xml:space="preserve" fill="#596A73">Source   Grouped statement register. The letters identify topics on both maps.</text>
   </g>
 </svg>
