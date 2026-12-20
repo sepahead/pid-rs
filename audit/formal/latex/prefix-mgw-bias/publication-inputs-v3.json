@@ -27,17 +27,17 @@
       "bytes": 370299,
       "sha256": "7c7ba1579f74b19f79250e1cc7b02fdf5afd69d8a343cd2591f1e54eae153bd9"
     },
-    "audit/formal/latex/prefix-mgw-bias/controls/full-reader-v2.json": {
-      "bytes": 38443,
-      "sha256": "8dbc4eed11f64d75a8fa3f73110ef277ca12d36598fc870f037f62819bd173bb"
+    "audit/formal/latex/prefix-mgw-bias/controls/full-reader-v3.json": {
+      "bytes": 38474,
+      "sha256": "814151372f2b2f8bb14706a21aed58515220d68164d2292c7cc9cc6823ff870f"
     },
-    "audit/formal/latex/prefix-mgw-bias/controls/full-v2.layout.txt": {
-      "bytes": 45719,
-      "sha256": "88fdc2fb0cb29fc14f2a0013222e2d26e1f17f38076499a786a4db33b217f898"
+    "audit/formal/latex/prefix-mgw-bias/controls/full-v3.layout.txt": {
+      "bytes": 45478,
+      "sha256": "4cdac4fa2a399d04591d9a8247f160fe4e1c50ac2c3a419f85056f421c1fb6da"
     },
-    "audit/formal/latex/prefix-mgw-bias/controls/full-v2.words.xhtml.txt": {
-      "bytes": 519941,
-      "sha256": "11365b9186442696f98007c19efdbd888d03a5519836e99b649a2e0f18e9b921"
+    "audit/formal/latex/prefix-mgw-bias/controls/full-v3.words.xhtml.txt": {
+      "bytes": 519958,
+      "sha256": "077123f6e3af4c3e8905ac3cbea32250a82d2027b944c817ccbb4f62c2fe6f86"
     },
     "audit/formal/latex/prefix-mgw-bias/controls/roster-v6.json": {
       "bytes": 5769,
@@ -63,9 +63,9 @@
       "bytes": 5013,
       "sha256": "7295bafe18f6f6b275f27b8de3b4e30b44c5a81974d5b2326f0ea49a9fed1aa4"
     },
-    "audit/formal/latex/prefix-mgw-bias/navigation-v2.json": {
+    "audit/formal/latex/prefix-mgw-bias/navigation-v3.json": {
       "bytes": 19606,
-      "sha256": "0a1916112ceaae6c96b4c6aff7ebe53051352d20e6003463e93e269215924550"
+      "sha256": "4b9372c420adc4a538979478d2249e1b6af2ca8a98b83cf50c9ff81cc0bc089a"
     },
     "audit/formal/latex/prefix-mgw-bias/reader-source-v2.json": {
       "bytes": 8668,

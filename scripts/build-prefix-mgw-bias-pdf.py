@@ -27,7 +27,7 @@ from xml.sax.saxutils import escape
 
 ASSETS = "audit/formal/latex/prefix-mgw-bias/"
 MANIFEST = ASSETS + "publication-inputs-v3.json"
-MANIFEST_SHA256 = "b25a57dba3a76935e7495a2b6ec980c8fd7cb08079ea33bfe95d137fb762e255"
+MANIFEST_SHA256 = "d989083655e4acfcaba1e4e89e38c9e2dd8ec9e0f6e1b13bd410d2e9956c248a"
 NATIVE_PROFILE = ASSETS + "native-tools-v2.json"
 READER_MANIFEST = ASSETS + "reader-source-v2.json"
 EXPECTED_READER_VERSION = "6.16.1"
@@ -651,7 +651,7 @@ def main() -> int:
         reader_copy = args.work_dir / "reader" / "pypdf"
         stage_reader_source(reader_copy, reader_bytes, snapshot)
         reader_module = import_pinned_reader(reader_copy)
-        navigation = runtime.strict_json(inputs[ASSETS + "navigation-v2.json"])
+        navigation = runtime.strict_json(inputs[ASSETS + "navigation-v3.json"])
         expected = manifest["outputs"][args.kind]
         produced = []
         for index in (1, 2):

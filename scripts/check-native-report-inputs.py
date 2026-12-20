@@ -5,13 +5,14 @@ The byte check also runs where that native toolchain is unavailable.
 """
 from hashlib import sha256
 import json
+from math import isfinite
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 # Each pair is the builder's kind and the corresponding installed file stem.
 PROFILES = (
     ("prefix-mgw-bias/publication-inputs-v3.json", 28,
-     "b25a57dba3a76935e7495a2b6ec980c8fd7cb08079ea33bfe95d137fb762e255",
+     "d989083655e4acfcaba1e4e89e38c9e2dd8ec9e0f6e1b13bd410d2e9956c248a",
      {"full": "prefix-mgw-bias", "summary": "prefix-mgw-bias-summary"}),
     ("mgw-derivative-notes/publication-inputs-v4.json", 11,
      "157316281c0925d318f7406637ebf6bcfe0faac5c41fa77e851c428c83fc4691",
@@ -53,20 +54,20 @@ BASE = "audit/formal/latex/prefix-mgw-bias/"
 BUILDER = "scripts/build-prefix-mgw-bias-pdf.py"
 CONTROL = "scripts/check-prefix-mgw-bias-pdf-self-test.py"
 ROSTER = BASE + "controls/roster-v6.json"
-BUILD_SHA = "33d3f73c1f0f578686c7a0921a874d0c0a00de7c406b2c7a1ce571bb872957bb"
-TEST_SHA = "7cb72a2a4996941759b1043a101c2a06e88ec277779ba2ec096cef0af6c0d62b"
+BUILD_SHA = "31f8ad6edcf196c3092a4a6910adebc86f83e680dc894f9d3f89b1b162cb3ae8"
+TEST_SHA = "5af17e151149142cddae2b5f6685a9ed6827468b4a64a03684a17d88a456f5df"
 ROSTER_SHA = "ebfdda4f9af219604e2090ca7a2638f24e6f41c96b6686c61eb330a6ecb15e4d"
 REGISTRATIONS = (
     (BASE + "controls/registration-v3.template.json",
-     "6f6b30dfa8e678622a0dc6e0fb22ac8b0f43da22a225d551383a3c7ff50e8b98",
+     "1d55093d6f3e3a0f88f3192fa5e2a106ccd5bae5610d452b85ab8c62cabfe37d",
      {"builder_sha256": BUILD_SHA, "self_test_sha256": TEST_SHA,
       "roster_sha256": ROSTER_SHA, "maximum_cases": 168}),
     (BASE + "execution-full-v3.template.json",
-     "61272b736b444b996d6dfd5e0f0f1eb7ba9e6eeda3bb7f9558fc9d4108a6a454",
+     "ebed735d2907c03faf5ed567e4f30bf2597717ba28ecabda54d07b185e93b903",
      {"kind": "full", "builder_sha256": BUILD_SHA, "manifest_sha256": PROFILES[0][2],
       "maximum_builds": 2, "maximum_commands": 44}),
     (BASE + "execution-summary-v3.template.json",
-     "ce04e5dbdc4eb1dd75137c6f6d88ddaada416e8c31b3769c1d6bb709f7648ece",
+     "48be25b0f310e5fa955021a2846343c42d84f5323dc0296966fce76b74bb622c",
      {"kind": "summary", "builder_sha256": BUILD_SHA, "manifest_sha256": PROFILES[0][2],
       "maximum_builds": 2, "maximum_commands": 38}),
 )
@@ -156,6 +157,80 @@ def binding_controls():
     print("Rejected two obsolete source references and eleven incorrect registration fields")
 
 
+def reader_identity(reference, reader, navigation):
+    """Match both retained observations to the installed bias paper before registration."""
+    if reader.get("pdf_sha256") != reference or navigation.get("pdf_sha256") != reference:
+        raise ValueError("bias reader input identity differs")
+    fields("bias navigation", {
+        "schema": "pid-rs/prefix-mgw-bias-pdf-navigation-v3", "pages": 14,
+        "heading_count": 30, "numeric_tolerance_pt": 0.00001,
+    }, navigation)
+    fields("bias extraction", {"reader": "pypdf 6.16.1"}, reader)
+    pages = reader.get("pages")
+    if type(pages) is not list or len(pages) != 14 or any(
+            type(page) is not str or not page.strip() for page in pages):
+        raise ValueError("incomplete bias extraction")
+    outline, headings = reader.get("outline"), navigation.get("headings")
+    if any(type(items) is not list or len(items) != 30 for items in (outline, headings)):
+        raise ValueError("incomplete bias outline")
+    names = set()
+    for entry, heading in zip(outline, headings, strict=True):
+        if (type(entry) is not dict or type(heading) is not dict
+                or type(entry.get("level")) is not int or entry["level"] not in (0, 1)
+                or type(entry.get("page")) is not int or not 1 <= entry["page"] <= 14
+                or any(type(entry.get(key)) is not str or not entry[key].strip()
+                       for key in ("title", "name"))
+                or any(type(entry.get(key)) is not float or not isfinite(entry[key])
+                       for key in ("x", "top"))):
+            raise ValueError("invalid bias outline entry")
+        fields("bias heading", {
+            "title": entry["title"], "level": entry["level"], "destination_name": entry["name"],
+            "destination_page": entry["page"], "destination_x": entry["x"],
+            "destination_y_from_top": entry["top"],
+        }, heading)
+        names.add(entry["name"])
+    if len(names) != 30:
+        raise ValueError("duplicate bias destination")
+
+
+def bias_controls():
+    raw = read("audit/formal/latex/" + PROFILES[0][0])
+    profile = json.loads(raw, object_pairs_hook=distinct)
+    reference = sha256(read("output/pdf/prefix-mgw-bias.pdf")).hexdigest()
+    keys = [BASE + name for name in (
+        "controls/full-reader-v3.json", "navigation-v3.json",
+        "controls/full-v3.layout.txt", "controls/full-v3.words.xhtml.txt",
+    )]
+    if any(key not in profile["files"] for key in keys):
+        raise ValueError("missing bias reader input")
+    reader, nav = (json.loads(read(key), object_pairs_hook=distinct) for key in keys[:2])
+    reader_identity(reference, reader, nav)
+    old_reader, old_nav = (json.loads(read(key.replace("-v3.", "-v2.")), object_pairs_hook=distinct)
+                           for key in keys[:2])
+    # The 20 December design update retained two mutually consistent, obsolete records.
+    for left, right in ((old_reader, old_nav), (old_reader, nav), (reader, old_nav)):
+        reject("bias reader input identity differs", reader_identity, reference, left, right)
+    reject("incomplete bias extraction", reader_identity, reference, {**reader, "pages": []}, nav)
+    reject("incomplete bias outline", reader_identity, reference, {**reader, "outline": []}, nav)
+    reject("incomplete bias outline", reader_identity, reference, reader, {**nav, "headings": []})
+    row = reader["outline"][0]
+    for key, value, reason in (
+        ("page", True, "invalid bias outline entry"),
+        ("level", 0.0, "invalid bias outline entry"),
+        ("top", row["top"] + 1, "incorrect destination_y_from_top in bias heading"),
+        ("title", "Unrelated", "incorrect title in bias heading"),
+    ):
+        outline = [{**row, key: value}, *reader["outline"][1:]]
+        reject(reason, reader_identity, reference, {**reader, "outline": outline}, nav)
+    repeated = {**reader["outline"][1], "name": row["name"]}
+    heading = {**nav["headings"][1], "destination_name": row["name"]}
+    reject("duplicate bias destination", reader_identity, reference,
+           {**reader, "outline": [row, repeated, *reader["outline"][2:]]},
+           {**nav, "headings": [nav["headings"][0], heading, *nav["headings"][2:]]})
+    print("Bias paper, reader and navigation agree on file identity and 30 headings."
+          " Rejected 11 incorrect combinations.")
+
+
 def check():
     inputs = 0
     installed = set()
@@ -214,6 +289,7 @@ def negative_controls():
 
 if __name__ == "__main__":
     check()
+    bias_controls()
     bindings()
     negative_controls()
     binding_controls()

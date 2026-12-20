@@ -3364,9 +3364,11 @@ cap or general cross-toolchain reproduction.
 Run `python3 -I -S -B scripts/check-native-report-inputs.py` and repeat with `-O` before
 registration. This also checks the two bias and two derivative reports. The three current
 lists have 28, 11 and 23 entries. They share inputs. The bias list includes its two PDFs.
-The [Linux workflow](../.github/workflows/real-log-library-read.yml) checks file identity,
-including a rejection test for the obsolete publication note. Reproduction requires the
-separate registered native builds and controls.
+The [Linux workflow](../.github/workflows/real-log-library-read.yml) checks file identity.
+The reader compares the digest of the installed bias paper with both observations.
+It checks all 30 heading records and rejects the [obsolete pair](../audit/evidence/reader-guide-2026-12-20.md#which-pdf-did-the-readers-see), including each old record on its own.
+It also rejects the obsolete publication note. Reproduction requires the separate
+registered native builds and controls. They read the fresh PDFs with both tools.
 
 Exact aggregate runs require 16 nonempty `PID_RS_EMBODIED_SENSOR_*` values:
 

@@ -1,5 +1,5 @@
 {
-  "builder_sha256": "33d3f73c1f0f578686c7a0921a874d0c0a00de7c406b2c7a1ce571bb872957bb",
+  "builder_sha256": "31f8ad6edcf196c3092a4a6910adebc86f83e680dc894f9d3f89b1b162cb3ae8",
   "deadline_utc": "REPLACE_WITH_FIXED_UTC_WITHIN_20_MINUTES",
   "maximum_cases": 168,
   "optimization": 0,
@@ -10,6 +10,6 @@
   "root": "REPLACE_WITH_CANONICAL_ASSEMBLED_ROOT",
   "roster_sha256": "ebfdda4f9af219604e2090ca7a2638f24e6f41c96b6686c61eb330a6ecb15e4d",
   "schema": "pid-rs/prefix-mgw-bias-pdf-controls-v2",
-  "self_test_sha256": "7cb72a2a4996941759b1043a101c2a06e88ec277779ba2ec096cef0af6c0d62b",
+  "self_test_sha256": "5af17e151149142cddae2b5f6685a9ed6827468b4a64a03684a17d88a456f5df",
   "status": "UNRESOLVED_SOURCE_REVIEW"
 }

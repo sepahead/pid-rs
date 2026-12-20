@@ -418,8 +418,8 @@
       {
         "git_mode": "100644",
         "path": "CHANGELOG.md",
-        "sha256": "5b962bc7bdb61c2048561c0a75fae7024f88de851d50ddfb238a7630c666d0b1",
-        "size_bytes": 373909
+        "sha256": "58670c7ac214c32802d6add4632b7eada3b35e0d8a7fc3c6712beb70a896accc",
+        "size_bytes": 374298
       },
       {
         "git_mode": "100644",
@@ -616,8 +616,8 @@
       {
         "git_mode": "100644",
         "path": "README.md",
-        "sha256": "73ffb5a367134c075529daccb61d1cdd3bc122361ea00161888c783f951d8def",
-        "size_bytes": 98892
+        "sha256": "388af3a35b65b51e5b6a2158c5c39c3c3eb74f086d07e532ebb335706868f8bf",
+        "size_bytes": 99098
       },
       {
         "git_mode": "100644",
@@ -682,8 +682,8 @@
       {
         "git_mode": "100644",
         "path": "SESSION_HANDOFF.md",
-        "sha256": "98c8550db3c62b9ddaa8054205ca406543150a16fe534735026ac44c746fe9a6",
-        "size_bytes": 14619
+        "sha256": "d3300b7ad4dd2d631172eb8f85bc908a5e5dff43d9302d4dc13a4325a502698f",
+        "size_bytes": 14927
       },
       {
         "git_mode": "100644",
@@ -15886,8 +15886,8 @@
       {
         "git_mode": "100644",
         "path": "audit/evidence/reader-guide-2026-12-20.md",
-        "sha256": "1c09e00bc4a7aab71ea3d734ac3fbca30b314e6169cb62bf87ec3d99cbdd5f19",
-        "size_bytes": 37276
+        "sha256": "5be0565ccf0d07a9be42d4920e3756e16ca568af960c244d546a9d69df9c38f2",
+        "size_bytes": 40943
       },
       {
         "git_mode": "100644",
@@ -19330,8 +19330,8 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/mathematical-results-guide-current/edition.json",
-        "sha256": "92a503e0f084e0cf2920012503662d7e5935aeac4f8f551795cda96bfa1f179f",
-        "size_bytes": 337250
+        "sha256": "2255939a9a7f1a9c604531f742bf1cf21f289a98b3b83fd8eecefc964b90737e",
+        "size_bytes": 337799
       },
       {
         "git_mode": "100644",
@@ -19906,8 +19906,8 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/prefix-mgw-bias/PUBLICATION.md",
-        "sha256": "549cae804ff062eaa02cfcd7464074d554ea1f147cc272748f46df962ea88e85",
-        "size_bytes": 13241
+        "sha256": "ef78a253aa2c26fdf6ea3e65400ef1ebc1e0f41a5e7148226ad28482fe8238da",
+        "size_bytes": 13434
       },
       {
         "git_mode": "100644",
@@ -19978,8 +19978,8 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/prefix-mgw-bias/controls/CONTROLS.md",
-        "sha256": "9131f517d9fc8c1c42648a67f4efebac7bdd1fa896b767db1f669d95f744e9b3",
-        "size_bytes": 6903
+        "sha256": "d14423b5a3ca06eb1fa311685373b0ec0f694f62d76fba1013b1d07532132657",
+        "size_bytes": 7201
       },
       {
         "git_mode": "100644",
@@ -19995,6 +19995,12 @@
       },
       {
         "git_mode": "100644",
+        "path": "audit/formal/latex/prefix-mgw-bias/controls/full-reader-v3.json",
+        "sha256": "814151372f2b2f8bb14706a21aed58515220d68164d2292c7cc9cc6823ff870f",
+        "size_bytes": 38474
+      },
+      {
+        "git_mode": "100644",
         "path": "audit/formal/latex/prefix-mgw-bias/controls/full-v2.layout.txt",
         "sha256": "88fdc2fb0cb29fc14f2a0013222e2d26e1f17f38076499a786a4db33b217f898",
         "size_bytes": 45719
@@ -20004,6 +20010,18 @@
         "path": "audit/formal/latex/prefix-mgw-bias/controls/full-v2.words.xhtml.txt",
         "sha256": "11365b9186442696f98007c19efdbd888d03a5519836e99b649a2e0f18e9b921",
         "size_bytes": 519941
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/latex/prefix-mgw-bias/controls/full-v3.layout.txt",
+        "sha256": "4cdac4fa2a399d04591d9a8247f160fe4e1c50ac2c3a419f85056f421c1fb6da",
+        "size_bytes": 45478
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/latex/prefix-mgw-bias/controls/full-v3.words.xhtml.txt",
+        "sha256": "077123f6e3af4c3e8905ac3cbea32250a82d2027b944c817ccbb4f62c2fe6f86",
+        "size_bytes": 519958
       },
       {
         "git_mode": "100644",
@@ -20026,7 +20044,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/prefix-mgw-bias/controls/registration-v3.template.json",
-        "sha256": "6f6b30dfa8e678622a0dc6e0fb22ac8b0f43da22a225d551383a3c7ff50e8b98",
+        "sha256": "1d55093d6f3e3a0f88f3192fa5e2a106ccd5bae5610d452b85ab8c62cabfe37d",
         "size_bytes": 796
       },
       {
@@ -20068,7 +20086,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/prefix-mgw-bias/execution-full-v3.template.json",
-        "sha256": "61272b736b444b996d6dfd5e0f0f1eb7ba9e6eeda3bb7f9558fc9d4108a6a454",
+        "sha256": "ebed735d2907c03faf5ed567e4f30bf2597717ba28ecabda54d07b185e93b903",
         "size_bytes": 1457
       },
       {
@@ -20086,7 +20104,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/prefix-mgw-bias/execution-summary-v3.template.json",
-        "sha256": "ce04e5dbdc4eb1dd75137c6f6d88ddaada416e8c31b3769c1d6bb709f7648ece",
+        "sha256": "48be25b0f310e5fa955021a2846343c42d84f5323dc0296966fce76b74bb622c",
         "size_bytes": 1460
       },
       {
@@ -20145,6 +20163,12 @@
       },
       {
         "git_mode": "100644",
+        "path": "audit/formal/latex/prefix-mgw-bias/navigation-v3.json",
+        "sha256": "4b9372c420adc4a538979478d2249e1b6af2ca8a98b83cf50c9ff81cc0bc089a",
+        "size_bytes": 19606
+      },
+      {
+        "git_mode": "100644",
         "path": "audit/formal/latex/prefix-mgw-bias/publication-inputs-v1.json",
         "sha256": "dd04a548aa0a067b88ee0f79529e1b77e8f004a92be65f1bbb1901956779f96d",
         "size_bytes": 9629
@@ -20158,7 +20182,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/prefix-mgw-bias/publication-inputs-v3.json",
-        "sha256": "b25a57dba3a76935e7495a2b6ec980c8fd7cb08079ea33bfe95d137fb762e255",
+        "sha256": "d989083655e4acfcaba1e4e89e38c9e2dd8ec9e0f6e1b13bd410d2e9956c248a",
         "size_bytes": 9636
       },
       {
@@ -47242,8 +47266,8 @@
       {
         "git_mode": "100644",
         "path": "scripts/README.md",
-        "sha256": "d0767d40d73961067df2da37e1979b1a6c9156f0f7ba9c82874e6926b4b71172",
-        "size_bytes": 329209
+        "sha256": "875656a48a7bcdfb4d53dbdc65c8c4dea79b18b303ccbb6a4f3355a44ac995d9",
+        "size_bytes": 329499
       },
       {
         "git_mode": "100755",
@@ -47332,7 +47356,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/build-prefix-mgw-bias-pdf.py",
-        "sha256": "33d3f73c1f0f578686c7a0921a874d0c0a00de7c406b2c7a1ce571bb872957bb",
+        "sha256": "31f8ad6edcf196c3092a4a6910adebc86f83e680dc894f9d3f89b1b162cb3ae8",
         "size_bytes": 42960
       },
       {
@@ -47554,7 +47578,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-certified-sxpid2-claim.py",
-        "sha256": "a1122b98113828c816f5dff7eeb589b2ee7b71baefd181b3cdd28af0aec5047d",
+        "sha256": "4ffc92d129c4493bd9be3782599fa6604d2c8e37f499e52e218dc522351b7191",
         "size_bytes": 91174
       },
       {
@@ -48160,7 +48184,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-lean-toolchain-freeze.py",
-        "sha256": "a281176268b6b667875e3ed105c4f41a94c5010ba5aac04d81d8f99625dc439a",
+        "sha256": "95bd2b08adce89cbda48099d7aee28966509a01db686e47fba6d42a5f9332ab9",
         "size_bytes": 141265
       },
       {
@@ -48514,8 +48538,8 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-native-report-inputs.py",
-        "sha256": "fa5fbbd315a5c338d23ddb0ee73f44f1251064185d63b5c2bea850725c4bf0ea",
-        "size_bytes": 9730
+        "sha256": "21f2db0f61a6cd472db48593782205ce25a51bf9ae2d24dc5e87cf67ed81e726",
+        "size_bytes": 14133
       },
       {
         "git_mode": "100644",
@@ -48646,7 +48670,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-prefix-mgw-bias-pdf-self-test.py",
-        "sha256": "7cb72a2a4996941759b1043a101c2a06e88ec277779ba2ec096cef0af6c0d62b",
+        "sha256": "5af17e151149142cddae2b5f6685a9ed6827468b4a64a03684a17d88a456f5df",
         "size_bytes": 34192
       },
       {
@@ -49024,7 +49048,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/current_guide.py",
-        "sha256": "2c2b82030c7ffdc8dad83d55d6dce598c8999d474bff44dbd630859c07a8553d",
+        "sha256": "3259596dfbe836777b37a7557b44910648836a328fc49e55bd41ea8fe9106309",
         "size_bytes": 4451
       },
       {
@@ -49208,8 +49232,8 @@
         "size_bytes": 8040
       }
     ],
-    "entries_sha256": "45699a1a084427c95092eb1692e8e3d36bb96b2ee8377981030654ffd3c24391",
-    "entry_count": 8177
+    "entries_sha256": "451630e4583f8ff880f277fc2b132d594ff017deb180de9a6685dd7554dc35dc",
+    "entry_count": 8181
   },
   "subprojections": [
     {
@@ -49221,8 +49245,8 @@
       ]
     },
     {
-      "entries_sha256": "f3667973ec88a33af051e130f99c089ecb2ebbb0ba66e4fa75fd4e89b50d4ab6",
-      "entry_count": 2644,
+      "entries_sha256": "b48c24cd52c991d1d1bb1d7356be643a61b83fa3a822d05ad8742cd028048bb9",
+      "entry_count": 2648,
       "name": "formal_sources_and_receipts",
       "selectors": [
         "audit/formal/"
@@ -49237,7 +49261,7 @@
       ]
     },
     {
-      "entries_sha256": "935056e24e6f9895a9c4a1f1bfe017a38fbf2bc3f92fa70eba5c574d09f05949",
+      "entries_sha256": "70f41ecc93aa03554d214a7c3cf447359c67c928f9a93d853f74bec752eae87e",
       "entry_count": 3,
       "name": "release_documents",
       "selectors": [

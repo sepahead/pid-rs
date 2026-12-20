@@ -469,3 +469,60 @@ The following checks also ran from the exported revision in normal and optimized
 The [current guide](../../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) and [installed PDF](../../output/pdf/mathematical-results-guide-current.pdf) now use the December title and date. The new comparison occupies pages 75–86. The review covered the title, citation, running headers and the full new section. The remaining page bodies on pages 2–74 matched the previous edition after accounting for the page 21 citation. Page 14 keeps the date of the earlier results. Figure 19 compares 25 values with 25 independent count calculations. Figure 20 checks rational endpoints, outward rounding, threshold and marks. Figure 21 checks all 128 outcomes and both purchases. [Methods, adverse cases and limits](../research/symmetric-response/REVIEW.md) · [Rebuild instructions](../../scripts/README.md#reader-guide).
 
 For the compiled comparison I used a clean source export from `76cbad7`, Rust 1.99.1, the committed Cargo lockfile, Python 3.13.7, maturin 1.14.1 and NumPy 2.5.1 on macOS arm64. The three crates did not change from `516ccb8`. The 1,837 tables gave 14,696 comparisons per mode. The maximum absolute difference was about 1.263 times ten to the power −15 nats, within the threshold of two times ten to the power −14. This is a finite test. The [procedure](../research/symmetric-response/README.md#repeat-the-checks) builds the binding in a fresh directory. It does not rely on a separately installed distribution.
+
+## Which PDF did the readers see?
+
+**G17. Two observations agreed about an older file.** The change from
+`5d3b1be` to `76cbad7` replaced the installed bias paper. The profile named
+the new file. Its [navigation](../formal/latex/prefix-mgw-bias/navigation-v2.json)
+and [reader record](../formal/latex/prefix-mgw-bias/controls/full-reader-v2.json)
+still named the old one. At `caf08d9` both sets of files matched their
+individual pins. The former preliminary check passed all 62 entries and
+six reports. The first registered bias control stopped with
+`reader input identity differs`. It earned no reproduction credit.
+
+To repeat the mismatch, export `caf08d9` with `git archive`. Run
+`python3 -IBS scripts/check-native-report-inputs.py` in the export and repeat
+with `-OIBS`. Compare `outputs.full.sha256` in the bias publication profile
+with `pdf_sha256` in each old record. The old digest begins `bd422ffd`.
+The installed [paper](../../output/pdf/prefix-mgw-bias.pdf) gives `7345f147`.
+The [new preliminary check](../../scripts/check-native-report-inputs.py) reads
+the installed file itself. In both modes it rejects the old pair, each
+obsolete member separately and eight malformed or inconsistent readings.
+It compares the two retained heading lists. It cannot replace extraction.
+
+For the new records I read the installed file with the 58 checked source
+files of pypdf 6.16.1 and with Poppler. I checked the named destinations
+against the outline and matched the actual headings to the retained
+[coordinates](../formal/latex/prefix-mgw-bias/navigation-v3.json). All 30
+locations and all eight protected identifiers still pass the original
+checks. Poppler raw and layout text agree with the predecessor on each of
+the 14 pages after removing whitespace. The pypdf text differs in spacing
+on pages 8, 11 and 12. Keep the new word boxes, layout and pypdf text.
+The [builder](../../scripts/build-prefix-mgw-bias-pdf.py) still requires
+both actual extractions from each new full PDF.
+
+I inspected pages 1–14 and the one-page summary, including page 8 at
+higher resolution. At page 8 the signed error subtracts the two omitted
+nonnegative means. Its lower limit is minus the upper bound on the second
+mean. At page 11 the two queries include three of four cells but exclude
+different cells. At page 12 the four equally likely increments give a mean
+of one quarter under independence. This is a check of the figures and their
+interpretation. It gives no new theorem, confidence interval or proof replay.
+The [original control critique and alternatives](verification-readers-2026-12-18.md)
+still apply. Updating just the PDF digest would have left earlier text and
+word boxes. Relaxing the tolerance would have tested the wrong condition.
+
+**Scope of the design comparison.** Between `5d3b1be` and `76cbad7`, I
+compared page lists from `pdftotext -layout` and `-raw` plus URL lists from
+`pdfinfo -url` for all 55 changed top-level reports, covering 733 pages.
+URL lists matched. In 51 reports both page comparisons agreed after
+whitespace removal. In the other four I inspected the raw-text differences.
+The foundations chart now reads “Foundations and finite distributions”.
+The three-source audit adds the cover labels for 18 positions and 108
+expressions. Other changes concern a hyphen, heading case and movement
+of paragraphs or contents entries between pages of the foundations,
+sensor and workflow reports. This comparison checks changes in extracted
+text. It cannot detect every missing glyph or test an older mathematical
+claim against a later decision. Check the [source pairs](../../READING_INDEX.md)
+before carrying an older result into a new analysis.

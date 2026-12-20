@@ -803,7 +803,7 @@ bit-identical to the serial estimator path.
 
 ## Read, use, or continue the project
 
-The [complete reading index](READING_INDEX.md) pairs each installed standalone report with its source. It also links the current decisions, failed attempts, executable tools and earlier editions. The [categorical study list](audit/research/categorical-studies-index.md) follows the argument from a reading to an exact count.
+The [complete reading index](READING_INDEX.md) pairs each installed standalone report with its source. For each edition check which PDF the readers inspected. A [bias paper example](audit/evidence/reader-guide-2026-12-20.md#which-pdf-did-the-readers-see) shows why the PDF and both reader records must agree. It also links the current decisions, failed attempts, executable tools and earlier editions. The [categorical study list](audit/research/categorical-studies-index.md) follows the argument from a reading to an exact count.
 
 The [results guide](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) connects the results to the questions they answer. The [foundation guide](MATHEMATICAL_FOUNDATIONS_2026_11.md) gives the underlying mathematics. Use the [prior methods and baselines](PID_ALTERNATIVES_AND_INCREMENTAL_VALUE.md) to decide when a simpler calculation suffices. The [correction record](audit/evidence/corrections-and-counterexamples.md) preserves negative results.
 
