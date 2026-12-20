@@ -1,0 +1,6 @@
+FalseDirection.lean:4:55: error: Type mismatch
+  strict_first a b c
+has type
+  StrictMonoOn (fun x => gap q x h) (Set.Icc 0 q)
+but is expected to have type
+  StrictAntiOn (fun x => gap q x h) (Set.Icc 0 q)

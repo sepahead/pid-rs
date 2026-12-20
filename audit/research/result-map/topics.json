@@ -334,6 +334,11 @@
     "statements": [
       [
         "theorem",
+        "Sharp bounds for a symmetric response",
+        "R,T,L,E"
+      ],
+      [
+        "theorem",
         "Log-score decomposition",
         "P,R"
       ],

@@ -1,0 +1,19 @@
+PidFiniteConvergence/Deterministic 0 0 0
+PidFiniteConvergence/Dependence 0 0 0
+PidFiniteConvergence/SxEventBridge 0 0 0
+PidFiniteConvergence/FractionalCover 0 0 0
+PidFiniteConvergence/LocalContinuity 0 0 0
+PidFiniteConvergence/SupportChangeContinuity 0 0 0
+PidFiniteConvergence/TwoSourceCountEventBridge 0 0 0
+PidFiniteConvergence/TwoSourceMobiusAtomBridge 0 0 0
+PidFiniteConvergence 0 0 0
+PidFiniteConvergenceSemanticContract 0 0 0
+PidFiniteConvergenceSxPid2AtomSemanticContract 0 0 0
+ReadAll 0 30646 0
+Traceback (most recent call last):
+  File "development/check-finite.py", line 42, in <module>
+    obs=parse(out)
+  File "development/check-finite.py", line 36, in parse
+    if not m or m[1] in obs:raise RuntimeError(row)
+                            ^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: 'PidFiniteConvergence.sum_positive_coordinate_event_eq_half_l1' depends on axioms: [propext,

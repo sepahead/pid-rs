@@ -4281,9 +4281,24 @@ for opt in '' -O; do
   python3 $opt -I -B scripts/check-reader-guide.py --self-test || exit 1
   python3 $opt -I -S -B scripts/check-reader-examples.py || exit 1
   python3 $opt -I -S -B audit/research/result-map/check.py --self-test || exit 1
+  python3 $opt -I -S -B audit/research/result-map/counts.py --self-test || exit 1
+  python3 $opt -I -S -B audit/research/result-map/register.py || exit 1
+  python3 $opt -I -S -B audit/research/symmetric-response/check.py || exit 1
+  python3 $opt -I -S -B audit/research/symmetric-response/replay.py --read-only || exit 1
   python3 $opt -I -S -B scripts/check-reader-rust.py || exit 1
 done
 ```
+
+The [recount](../audit/research/result-map/counts.py) checks the selected titles,
+evidence labels, PDF inventory, named Lean records and two solver input lists.
+Rebuild each proof from its [own study](../audit/research/result-map/README.md#how-to-count-the-results)
+before reporting a fresh verification. The recount gives no proof credit.
+The [response study](../audit/research/symmetric-response/README.md#repeat-the-checks)
+gives the commands for the compiled comparisons and the two supplementary
+stock Lean replays. The read-only path above checks the records only.
+Run the [publication checks](current_guide.py) after the last update of the
+current Lean freeze file. A late change to that file invalidated a previous
+edition even though the report text had stayed the same.
 
 The [Rust check](check-reader-rust.py) builds in a new directory. It uses
 [Cargo's artifact messages](https://doc.rust-lang.org/cargo/reference/external-tools.html#compiler-messages)

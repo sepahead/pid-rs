@@ -13,7 +13,14 @@ Author: **Sepehr Mahmoudian**. See [authorship and citation](AUTHORSHIP.md).
   <strong>Shared-exclusions partial information decomposition and mutual-information estimators in Rust.</strong>
 </p>
 
-A **source** is an input, such as a touch reading. A **target** is the quantity to explain, such as contact with an object. Mutual information measures how much the observations tell us about the target on average. Partial information decomposition (PID) asks how the sources share this information, what each contributes alone and what they contribute together.
+**What information does a sensor add, and when does it change a decision?**
+pid-rs is a safe Rust library with Python bindings for partial information decomposition (PID) and mutual information. A **source** is an input, such as a touch reading. A **target** is the quantity to explain, such as contact with an object. Mutual information measures how much the observations tell us about the target on average. For two sources, PID separates what the sources share, what each contributes alone and what they contribute together.
+
+The [Mathematical Results Guide](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) ([PDF](output/pdf/mathematical-results-guide-current.pdf)) and [technical reports](READING_INDEX.md) connect proofs to [simulated neural responses](#simulated-neural-responses-and-recorded-movement), [recorded sensor data](#how-many-people-are-in-a-room) and [proposed tests for embodied agents](audit/research/embodied-sensor-utility/OVERVIEW.md).
+
+In two [gripper models](#why-the-new-mathematics-and-statistics-matter) built in pid-rs, all four average contributions under the definition of [Makkeh, Gutknecht and Wibral](https://doi.org/10.1103/PhysRevE.103.032149) agree. Suppose the controller stores only the contact rate among cases that match either sensor reading. At the stated costs, only one model still permits the best decision for every input pair.
+
+[Mathematical results and checks](#what-the-counts-mean) · [Limits of the evidence](KNOWN_LIMITATIONS.md)
 
 [Start from source](#run-the-examples-from-this-revision) · [Run the categorical example](#categorical-data-is-not-numeric-data) · [Use Python](#python) · [Choose an estimator](#capabilities) · [Check assumptions](#scientific-cautions) · [Find a proof or data set](#read-use-or-continue-the-project) · [All reports by question](READING_INDEX.md) · [Resume work](SESSION_HANDOFF.md)
 
@@ -75,6 +82,7 @@ The proofs and [replay](audit/research/sensor-decisions/EXTENSION.md) use the st
 
 | Question | What the project adds | Why it matters |
 |---|---|---|
+| Does a higher synergy value mean better prediction? | [Sharp bounds for a symmetric response](audit/research/symmetric-response/README.md) with an exact proof of how the difference changes | The two definitions can differ by about 0.415 bits while the best single input predicts as accurately as the pair. Even identical averaged decompositions can hide different costs. |
 | Can a controller pool trials matching either input? | [A sign reversal with as few as five occupied pairs](audit/research/sensor-decisions/README.md). The minimum assumes a binary target, equal pairwise distributions and equal optimal full-input risks for every finite loss on actions and target labels. | The Williams–Beer minimum and the optimization of Bertschinger, Rauh, Olbrich, Jost and Ay agree across populations. Signed MGW redundancy shows that pooling reduces mean logarithmic loss in one and increases it in the other. Direct scoring also decides this question. |
 | Is the sign reliable beyond the observed table? | [A worked finite-sample bound](audit/research/sensor-decisions/README.md#can-30000-observations-settle-the-sign) that allows empty cells and specified dependence | A positive MGW synergy passes the fixed 95% sign check for 30,000 independent binary trials. Storing 10,000 trials three times gives the same table and leaves the sign unresolved under this bound. |
 | Can a rare event or rounding hide a contribution? | [Exact products and a proof for every entry of a three-source report](audit/formal/sxpid3-count-intervals/README.md) | Check the sign on the supplied counts, even when terms nearly cancel. The proof does not certify the compiled program or settle sampling error. |
@@ -82,11 +90,33 @@ The proofs and [replay](audit/research/sensor-decisions/EXTENSION.md) use the st
 
 ## How the mathematical results fit together
 
-Start with the quantity to explain, the observations and the decision. The first map groups 92 selected mathematical statements, including prior results. The letters carry over to the applications. Each arrow gives a reading direction. The [topic register and sources](audit/research/result-map/README.md) explain the scope. The [formal dependency graph](audit/formal/sxpid3-count-intervals/DEPENDENCIES.md) gives proof dependencies for the count and interval work.
+Start with the quantity to explain, the observations and the decision. The first map groups 93 selected mathematical statements, including prior results. The letters carry over to the applications. Each arrow gives a reading direction. The [topic register and sources](audit/research/result-map/README.md) explain the scope. The [formal dependency graph](audit/formal/sxpid3-count-intervals/DEPENDENCIES.md) gives proof dependencies for the count and interval work.
 
 ![From categorical matches or continuous reference measures to ten groups of mathematical results](audit/research/result-map/research-routes.svg)
 
 ![How neural trials, robot measurements, sensor placement, control and continuous signals use the results](audit/research/result-map/research-decisions.svg)
+
+### What the counts mean
+
+The [register](audit/research/result-map/topics.json) selects one title for each statement. A theorem states a main result. A proposition states another result. A lemma is a step used in a proof. A corollary follows from another result. A title can have several [evidence labels](audit/research/result-map/README.md).
+
+| Selection in this revision | Theorems | Propositions | Lemmas | Corollaries | Total |
+|---|---:|---:|---:|---:|---:|
+| All selected statements, including prior work | 33 | 45 | 5 | 10 | 93 |
+| Project derivation without a prior-result label | 25 | 39 | 4 | 9 | 77 |
+| With a formally verified part | 3 | 5 | 0 | 0 | 8 |
+| With an execution record | 9 | 15 | 0 | 4 | 28 |
+
+Read each row separately. The last two rows share 6 statements. Of the 15 entries marked as prior results, the project also derives 12. One further entry records a bounded counterexample. Five entries in all carry the counterexample label. A project derivation can prove a known fact again. A proof in Lean covers the stated mathematical model. Tests of a program and checks with a logical solver have their own scope.
+
+One [Lean project on finite alphabets](audit/formal/LEAN_4_33_FREEZE_AND_REPLAY.md#replay-and-nonclaims) has **246 named theorems** in eight modules. They are part of [339 declarations](audit/research/result-map/LEAN.md), which also include 84 definitions, 7 inductive types, a structure and an abbreviation. They include steps in longer proofs. The [detailed count](audit/research/result-map/README.md#how-to-count-the-results) separates these steps, named bounds, counterexamples and solver checks.
+
+**What do these results let us check?**
+
+- [Matching rules](audit/formal/lean-sx-dnf-order/EXPOSITION.md) tell us when one pattern of sensor matches implies another. [Forecasts and decisions](audit/research/sensor-decisions/README.md) separate a gain in logarithmic score from a reduction in the least expected cost.
+- [Bounds for categorical data](READING_INDEX.md#which-conclusions-survive-sampling) allow a previously empty cell to acquire probability. A separate sampling bound allows dependence when the rows can be divided into specified groups of independent observations.
+- [Exact integer products](audit/formal/EXACT_LOG_PRODUCT_SXPID2_ASSURANCE.md) can settle a sign on an observed count table. For [selected sums](MATHEMATICAL_FOUNDATIONS_2026_11.md#52-represented-binary64-and-quantizer-assurance), the code adds the stored 64-bit floating-point inputs exactly in any order, then rounds once. The inputs can already contain error.
+- [Continuous examples](READING_INDEX.md#when-the-inputs-are-continuous) require a choice of scale and reference measure. The [hyperbolic result](MATHEMATICAL_FOUNDATIONS_2026_11.md#a-proved-population-level-transfer-and-why-it-stops-there) gives a limit as neighbourhoods shrink under stated density assumptions. The experimental hyperbolic estimator measures pairwise mutual information only.
 
 ## Method provenance and claim boundary
 

@@ -7,6 +7,10 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- [Explain when synergy changes without fewer errors](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#does-more-synergy-mean-fewer-mistakes). Derive sharp bounds for a symmetric binary response. Prove strict increase in each coordinate of the real formula in Lean. Compare the actual costs in populations with the same averaged decompositions. Add [three figures, controls and reproducible checks](audit/research/symmetric-response/README.md). List the [finite-alphabet declarations](audit/research/result-map/LEAN.md) and check their axioms on a supplementary toolchain. Preserve previous failures and the original formal baseline.
+
+- [Report each kind of mathematical evidence separately](README.md#what-the-counts-mean). Connect the opening example to the guide, the technical reports and applications. Check statement kinds, evidence labels, named bounds, document totals and selected Lean and solver inventories against their sources. See [the dated recount and replay](audit/evidence/reader-guide-2026-12-20.md#statement-and-proof-counts).
+
 - [Repair standalone Rust checks](audit/evidence/reader-guide-2026-12-20.md#recovery-after-the-first-hosted-check). Read the exact build paths from Cargo. Test each root example at its own line. Repair the geometry, heuristic and sensor checks, require exact heuristic replay and review the current guide inputs. Preserve the three failures of the first hosted check. Bind both report readers to the complete publication record.
 
 - [Connect the reader guide to the report inventory](READING_INDEX.md). Distinguish the
@@ -46,7 +50,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Explain what the project adds to categorical shared exclusions. Compare [two sampling designs](audit/research/sensor-decisions/README.md#can-30000-observations-settle-the-sign) for the same positive synergy. Check the four [false report claims](audit/formal/sxpid3-count-intervals/Rejected.lean.txt) and compare the reviewed proof records during each replay. Refresh the current changelog digest after the earlier check rejected the changed file. The historical digests and proof requirements stay fixed.
 
-- Link the [mathematical and application maps](audit/research/result-map/README.md). Their register groups 86 selected statements once by topic, including prior work. The separate dependency graph follows proof terms.
+- Link the [mathematical and application maps](audit/research/result-map/README.md). The initial register grouped 86 selected statements once by topic, including prior work. Use the current register for later additions. The separate dependency graph follows proof terms.
 
 - Check the sharper odd-power remainder and all 108 categorical products against a seven-pass calculation. Prove containment, signs and existence for the typed report. Keep the four failed attempts and the separate parser, solver and execution obligations. [Proof and dependency map](audit/formal/sxpid3-count-intervals/README.md)
 - Add [worked sensor decisions](audit/research/sensor-decisions/README.md) on equal optimal risks, opposite pooling gains, consistency and recovery. Correct LP4 rounding, the equal-window calculation and the precision of the prior comparison. Retain the adverse examples. [Review and checks](audit/research/sensor-decisions/REVIEW.md)

@@ -1,4 +1,4 @@
-"""Build the November guide or verify its source, PDF and navigation profile."""
+"""Build the current results guide or verify its source, PDF and navigation profile."""
 import argparse
 import hashlib
 import sys
@@ -44,7 +44,7 @@ def inputs(profile):
 
 def verify(path, profile):
     if digest(path) != profile["pdf_sha256"]:
-        raise ValueError("PDF differs from the reviewed November edition")
+        raise ValueError("PDF differs from the reviewed edition")
     info = command(["pdfinfo", str(path)])
     fields = dict(line.split(":", 1) for line in info.splitlines() if ":" in line)
     for key, wanted in profile["pdfinfo"].items():
@@ -89,6 +89,9 @@ def build_figures(work, env):
     sheet.write_text('text { font-family: "Source Sans Pro"; }\n', encoding="utf-8")
     render_env = {**env, "FONTCONFIG_FILE": str(config), "PANGOCAIRO_BACKEND": "fc"}
     for study, diagram in (
+        ("symmetric-response", "symmetric-response"),
+        ("symmetric-response", "equal-information"),
+        ("symmetric-response", "contextual-cost"),
         ("independent-label-shared-exclusions", "label-gap"),
         ("signed-motion-marginal-envelopes", "motion-groups"),
         ("recorded-light-and-motion", "measured-light-and-motion"),
@@ -143,7 +146,7 @@ def main():
     if args.check_committed:
         verify(COMMITTED, profile)
     else:
-        with tempfile.TemporaryDirectory(prefix="pid-results-november-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="pid-results-current-") as tmp:
             generated = build(Path(tmp))
             verify(generated, profile)
             if args.check:
@@ -165,7 +168,7 @@ def main():
                     os.replace(staged, dest)
                 finally:
                     staged.unlink(missing_ok=True)
-    print("November guide passed " + ("shipped-object checks." if args.check_committed else "canonical reproduction."))
+    print("current results guide passed " + ("shipped-object checks." if args.check_committed else "canonical reproduction."))
 
 
 if __name__ == "__main__":

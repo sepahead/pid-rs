@@ -1,0 +1,55 @@
+from pathlib import Path
+import os,subprocess as sp,sys,runpy,re,json,collections
+h=Path(__file__).resolve().parent
+src=h.parent/'proof-src'
+b=Path(sys.argv[1])
+t=h/sys.argv[2];t.mkdir()
+mod='PidFiniteConvergence'
+f=runpy.run_path(str(src/'scripts/check-lean-finite-convergence.py'))
+_,decl,names=f['check_sources']()
+p=src/'audit/formal/lean'
+if len(names)!=246 or decl!=339:raise RuntimeError((decl,len(names)))
+seq=['Deterministic','Dependence','SxEventBridge','FractionalCover','LocalContinuity','SupportChangeContinuity','TwoSourceCountEventBridge','TwoSourceMobiusAtomBridge']
+allmods=[mod+'/'+n for n in seq]+[mod,mod+'SemanticContract',mod+'SxPid2AtomSemanticContract']
+ld=str(t)+os.pathsep+os.environ['LEAN_PATH'].split(os.pathsep,1)[-1]
+env=dict(LEAN_PATH=ld,PATH=str(b)+os.pathsep+os.defpath,LANG='C',LC_ALL='C',HOME=str(t))
+(t/mod).mkdir()
+def run(step,*cmd,reject=None):
+ r=sp.run(cmd,cwd=t,env=env,capture_output=True,timeout=1400)
+ (t/(step+'.out')).write_bytes(r.stdout)
+ (t/(step+'.err')).write_bytes(r.stderr)
+ print(step,r.returncode,len(r.stdout),len(r.stderr),flush=True)
+ if reject:
+  if r.returncode!=1 or reject not in r.stdout: raise RuntimeError(step)
+ elif r.returncode or r.stderr: raise RuntimeError(step)
+ return r.stdout.decode()
+for n in allmods:(t/(n+'.lean')).write_bytes((p/(n+'.lean')).read_bytes())
+def compile(n,*others,**kw):
+ return run(n,b/'lean','-j1','-t','0','-DwarningAsError=true',*others,n+'.lean',**kw)
+for n in allmods:compile(n,'-o',n+'.olean')
+(t/'ReadAll.lean').write_text('import PidFiniteConvergence\n'+''.join('#print axioms PidFiniteConvergence.'+n+'\n' for n in names))
+out=compile('ReadAll')
+def parse(out):
+ obs={}
+ for row in out.splitlines():
+  m=re.fullmatch(r"'PidFiniteConvergence\.(\S+)' (?:depends on axioms: \[([^\]]+)\]|does not depend on any axioms)",row)
+  if not m or m[1] in obs:raise RuntimeError(row)
+  ax=[] if m[2] is None else m[2].split(', ')
+  if not set(ax)<={'propext','Classical.choice','Quot.sound'}:raise ValueError('axioms')
+  obs[m[1]]=ax
+ if tuple(obs)!=names: raise RuntimeError('missing declaration')
+ return obs
+obs=parse(out)
+print(collections.Counter(tuple(v) for v in obs.values()),flush=True)
+(t/'readback.json').write_text(json.dumps(obs,indent=2,ensure_ascii=False)+'\n')
+(t/'Wrong.lean').write_text((t/mod/'Deterministic.lean').read_text().replace('∀ᶠ n in atTop, 0 < u n := by','∀ᶠ n in atTop, u n < 0 := by',1))
+compile('Wrong',reject=b'mismatch')
+(t/'Forged.lean').write_text("import PidFiniteConvergence\nnamespace PidFiniteConvergence\naxiom impossible : False\ntheorem wrong : False := impossible\n#print axioms wrong\n")
+bad=compile('Forged')
+try: parse(bad)
+except ValueError as exc:
+ if str(exc)!='axioms':raise
+else: raise RuntimeError('accepted additional axiom')
+fresh=run('Fresh',b/'leanchecker','-v','--fresh',mod)
+if fresh.strip()!='replaying PidFiniteConvergence with --fresh':raise RuntimeError(fresh)
+print('SUCCESS')

@@ -1,0 +1,5 @@
+import SymmetricProof
+open SymmetricResponse
+example {q x h : ℝ} (a : 0 < q) (b : q < 1) (c : x ∈ Set.Icc 0 q)
+    (d : h ∈ Set.Icc 0 (1 - q)) :
+    (gap q x h = 0 ↔ x = q ∧ h = 1 - q) := (sharp a b c d).2.1

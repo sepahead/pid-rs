@@ -1,0 +1,4 @@
+import SymmetricProof
+open SymmetricResponse
+example {q h : ℝ} (a : 0 < q) (b : q < 1) (c : h ∈ Set.Icc 0 (1 - q)) :
+    StrictAntiOn (fun x => gap q x h) (Set.Icc 0 q) := strict_first a b c

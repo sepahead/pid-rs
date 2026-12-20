@@ -1,0 +1,50 @@
+SymmetricProof.lean:37:2: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+SymmetricProof.lean:43:76: error: unsolved goals
+case e'_9
+s x : ℝ
+b : s < 1
+c : x ∈ Set.Icc 0 s
+hd : 0 < 2 - s
+hz : 0 ≤ x / (2 - s)
+hu : x / (2 - s) < 1
+hp : 1 + x / (2 - s) ≠ 0
+hm : 1 - x / (2 - s) ≠ 0
+hi : HasDerivAt (fun x => x) 1 x
+hj : HasDerivAt (fun x => x / (2 - s)) (1 / (2 - s)) x
+h1 :
+  HasDerivAt ((fun x => s + x) * fun y => Real.log (1 + y / (2 - s)))
+    (1 * Real.log (1 + x / (2 - s)) + (s + x) * (1 / (2 - s) / (1 + x / (2 - s)))) x
+h2 :
+  HasDerivAt ((fun x => s - x) * fun y => Real.log (1 - y / (2 - s)))
+    (-1 * Real.log (1 - x / (2 - s)) + (s - x) * (-(1 / (2 - s)) / (1 - x / (2 - s)))) x
+h3 :
+  HasDerivAt
+    (fun x =>
+      (((fun x => s + x) * fun y => Real.log (1 + y / (2 - s))) +
+            (fun x => s - x) * fun y => Real.log (1 - y / (2 - s)))
+          x /
+        2)
+    ((1 * Real.log (1 + x / (2 - s)) + (s + x) * (1 / (2 - s) / (1 + x / (2 - s))) +
+        (-1 * Real.log (1 - x / (2 - s)) + (s - x) * (-(1 / (2 - s)) / (1 - x / (2 - s))))) /
+      2)
+    x
+⊢ -(s * x * (4 - s * 4 + s ^ 2 - x ^ 2)⁻¹ * 4) + x * (4 - s * 4 + s ^ 2 - x ^ 2)⁻¹ * 4 +
+        Real.log (-(s * (2 - s)⁻¹) + x * (2 - s)⁻¹ + (2 - s)⁻¹ * 2) -
+      Real.log (-(s * (2 - s)⁻¹) - x * (2 - s)⁻¹ + (2 - s)⁻¹ * 2) =
+    s * (2 - s + x)⁻¹ - s * (2 - s - x)⁻¹ + x * (2 - s + x)⁻¹ + x * (2 - s - x)⁻¹ +
+        Real.log (-(s * (2 - s)⁻¹) + x * (2 - s)⁻¹ + (2 - s)⁻¹ * 2) -
+      Real.log (-(s * (2 - s)⁻¹) - x * (2 - s)⁻¹ + (2 - s)⁻¹ * 2)
+SymmetricProof.lean:80:4: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+SymmetricProof.lean:87:4: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`

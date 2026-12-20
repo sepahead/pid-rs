@@ -1,9 +1,9 @@
 -- Emit one canonical Markdown body. The TeX cover supplies the same title and byline.
 function Pandoc(doc)
-  if doc.blocks[1].t ~= "Header" or pandoc.utils.stringify(doc.blocks[1]) ~= "Mathematical results guide for November 2026" then
+  if doc.blocks[1].t ~= "Header" or pandoc.utils.stringify(doc.blocks[1]) ~= "Mathematical results guide for December 2026" then
     error("unexpected current guide title")
   end
-  if pandoc.utils.stringify(doc.blocks[2]) ~= "Sepehr Mahmoudian · 14 December 2026" then
+  if pandoc.utils.stringify(doc.blocks[2]) ~= "Sepehr Mahmoudian · 20 December 2026" then
     error("unexpected current guide byline")
   end
   doc.blocks:remove(1)
@@ -13,6 +13,9 @@ function Pandoc(doc)
     HorizontalRule = function() return pandoc.RawBlock("latex", "\\clearpage") end,
     Image = function(image)
       local figures = {
+        ["audit/research/symmetric-response/figures/symmetric-response.svg"] = "symmetric-response.pdf",
+        ["audit/research/symmetric-response/figures/equal-information.svg"] = "equal-information.pdf",
+        ["audit/research/symmetric-response/figures/contextual-cost.svg"] = "contextual-cost.pdf",
         ["audit/research/categorical-agreement-and-test-size/noisy-parity/figures/counts-and-implications.svg"] = "counts-and-implications.pdf",
         ["audit/research/independent-label-shared-exclusions/figures/label-gap.svg"] = "label-gap.pdf",
         ["audit/research/signed-motion-marginal-envelopes/figures/motion-groups.svg"] = "motion-groups.pdf",
@@ -34,8 +37,9 @@ function Pandoc(doc)
       }
       local target = figures[image.src]
       if not target then error("unregistered current-guide figure: " .. image.src) end
+      local height = image.src:match("^audit/research/symmetric%-response/") and "0.40" or "0.25"
       return pandoc.RawInline("latex", "\\href{https://github.com/sepahead/pid-rs/blob/main/" ..
-        image.src .. "}{\\includegraphics[width=0.94\\linewidth,height=0.25\\textheight,keepaspectratio]{" .. target .. "}}")
+        image.src .. "}{\\includegraphics[width=0.94\\linewidth,height=" .. height .. "\\textheight,keepaspectratio]{" .. target .. "}}")
     end,
     Link = function(link)
       if not link.target:match("^https://") then

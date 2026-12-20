@@ -4,12 +4,31 @@ Updated 20 December 2026 by project date. Start with the [reader guide](README.m
 
 ## Start here
 
+Check [pages 75–86](output/pdf/mathematical-results-guide-current.pdf) against the
+[derivation](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#does-more-synergy-mean-fewer-mistakes)
+and the [source records](audit/research/symmetric-response/README.md).
+The [finite-alphabet register](audit/research/result-map/LEAN.md) links 339
+declarations. The four named results on the new formula are separate.
+Read the [failure record](audit/research/symmetric-response/REVIEW.md)
+before interpreting the replay. The project keeps its original Lean baseline.
+
+When checking a publication, compare the actual statement, assumptions,
+evidence status, equations and figure labels across the source and installed
+PDF. Use the [source pairs](READING_INDEX.md), then the [current decision
+records](audit/evidence/assurance-registry.json). Check cited examples against
+their pinned inputs. A reproducible historical PDF can describe an older
+decision. Mark its date and link the successor. Do not rewrite an old receipt.
+Check the operational hashes before the publication profile and the source
+manifest. See [the edition failure](audit/evidence/reader-guide-2026-12-20.md#statement-and-proof-counts).
+
+Use the [count table](README.md#what-the-counts-mean) and [study records](audit/research/result-map/README.md#how-to-count-the-results) together. The [recount and verification log](audit/evidence/reader-guide-2026-12-20.md#statement-and-proof-counts) records the source revisions and limitations. A count of project derivations is a selection by evidence label. Use a separate literature comparison for any claim of priority.
+
 Use the [question index](READING_INDEX.md) for all installed reports and the
 [current examples](README.md#run-the-examples-from-this-revision) for code. For
 later edits, repeat the [guide checks](scripts/README.md#reader-guide). The
 [correction record](audit/evidence/reader-guide-2026-12-20.md) distinguishes the
 review tag, the two controller loss functions, two occupancy data sets and the
-scope of the 92 selected mathematical statements. No release or claim was promoted.
+scope of the 93 selected mathematical statements. No release or claim was promoted.
 
 The first guide preflight could not link the three programs on Rust 1.100.1.
 The current mathematical guide and the certified two-source check also rejected changed documentation. Follow
@@ -23,7 +42,7 @@ Read [pages 56–74](output/pdf/mathematical-results-guide-current.pdf) together
 2. For a decomposition of grouped recordings, use both nonnegative components. The two signed-weight counterexamples concern the 2023 definition of representational complexity. They have no bearing on the separate continuous estimator.
 3. For an empirical probability table, justify the sampling plan before using the bounds in the [30,000-row example](audit/research/sensor-decisions/README.md#can-30000-observations-settle-the-sign). A sign of an atom cannot certify a controller.
 
-The new derivations are written proofs and exact finite checks. The compiled checks compare the stable implementation at selected inputs. No formal statement, estimator, release or physical qualification has changed. For the next application, test a fixed observation policy against a single input and the complete tuple using new episodes. Seek tighter bounds when the grouped interval cannot decide the question.
+The derivations on pages 56–74 are written proofs and exact finite checks. The compiled checks compare the stable implementation at selected inputs. No formal statement, estimator, release or physical qualification has changed. For the next application, test a fixed observation policy against a single input and the complete tuple using new episodes. Seek tighter bounds when the grouped interval cannot decide the question.
 
 Also repeat the [count report checks](audit/formal/sxpid3-count-intervals/README.md#checking-the-evidence-readers). The older standalone checks could accept an extra column, a duplicate field or a floating node count. The new checks require the original bytes and types, each original diagnostic and all 97 commands. Compare the original 41 records and 43 graph arrows. Recheck the proof itself separately. The [Linux job](.github/workflows/real-log-library-read.yml) runs both modes and includes the new finite comparisons.
 

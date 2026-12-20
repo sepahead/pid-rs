@@ -70,7 +70,7 @@
     <line x1="19.00" y1="362.00" x2="32.00" y2="362.00" stroke="#1F3F60" stroke-width="0.72"/>
     <polygon points="32.00,362.00 29.08,363.30 29.08,360.70" fill="#1F3F60"/>
     <text x="38.00" y="365.00" font-size="8.3" xml:space="preserve" fill="#1F6968" font-weight="700">G    Prediction</text>
-    <text x="192.00" y="365.00" font-size="8.1" xml:space="preserve" text-anchor="end" fill="#1F6968" font-weight="700">11</text>
+    <text x="192.00" y="365.00" font-size="8.1" xml:space="preserve" text-anchor="end" fill="#1F6968" font-weight="700">12</text>
     <text x="207.00" y="365.00" font-size="8.15" xml:space="preserve">Compare a signed part with the gain under a loss.</text>
     <line x1="38.00" y1="374.00" x2="417.00" y2="374.00" stroke="#D2E0E2" stroke-width="0.55"/>
     <line x1="19.00" y1="387.00" x2="32.00" y2="387.00" stroke="#1F3F60" stroke-width="0.72"/>
@@ -85,7 +85,7 @@
     <text x="192.00" y="415.00" font-size="8.1" xml:space="preserve" text-anchor="end" fill="#1F6968" font-weight="700">5</text>
     <text x="207.00" y="415.00" font-size="8.15" xml:space="preserve">Find which states still fit a faulty report.</text>
     <rect x="14.00" y="432.00" width="403.00" height="19.00" fill="#F5EBD3"/>
-    <text x="20.00" y="444.60" font-size="8.5" xml:space="preserve" fill="#916400" font-weight="700">92 named statements     ·     counts by topic include previously published results</text>
+    <text x="20.00" y="444.60" font-size="8.5" xml:space="preserve" fill="#916400" font-weight="700">93 named statements     ·     counts by topic include previously published results</text>
     <text x="14.00" y="466.00" font-size="8" xml:space="preserve">Arrows show which definition to start from. Statistical inference also needs a sampling model.</text>
     <line x1="14.00" y1="486.00" x2="417.00" y2="486.00" stroke="#D2E0E2" stroke-width="0.7"/>
     <text x="14.00" y="496.00" font-size="6.1" xml:space="preserve" fill="#596A73">Source   Grouped statement register. The letters identify topics on both maps.</text>

@@ -1,0 +1,6 @@
+FalseCorner.lean:5:43: error: Type mismatch
+  (sharp a b c d).right.left
+has type
+  gap q x h = 0 ↔ x = 0 ∧ h = 0
+but is expected to have type
+  gap q x h = 0 ↔ x = q ∧ h = 1 - q

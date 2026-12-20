@@ -1,0 +1,21 @@
+PidFiniteConvergence/Deterministic 0 0 0
+PidFiniteConvergence/Dependence 0 0 0
+PidFiniteConvergence/SxEventBridge 0 0 0
+PidFiniteConvergence/FractionalCover 0 0 0
+PidFiniteConvergence/LocalContinuity 0 0 0
+PidFiniteConvergence/SupportChangeContinuity 0 0 0
+PidFiniteConvergence/TwoSourceCountEventBridge 0 0 0
+PidFiniteConvergence/TwoSourceMobiusAtomBridge 0 0 0
+PidFiniteConvergence 0 0 0
+PidFiniteConvergenceSemanticContract 0 0 0
+PidFiniteConvergenceSxPid2AtomSemanticContract 0 0 0
+ReadAll 1 30697 0
+Traceback (most recent call last):
+  File "development/check-finite2.py", line 31, in <module>
+    out=compile('ReadAll')
+  File "development/check-finite2.py", line 28, in compile
+    return run(n,b/'lean','-j1','-t','0','-DwarningAsError=true',*others,n+'.lean',**kw)
+  File "development/check-finite2.py", line 24, in run
+    elif r.returncode or r.stderr: raise RuntimeError(step)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: ReadAll

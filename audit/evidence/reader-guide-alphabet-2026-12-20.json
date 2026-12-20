@@ -1,0 +1,1891 @@
+{
+  "source": "5d3b1be3a9cffdd1db432c74f5cf1435ca1ea138",
+  "scope": "Six supplementary runs, normal and optimized Python. Original provider inventory is the reference. False means unequal. Elapsed times describe individual replay steps only. Lists of unrelated additional files are omitted. Each changed file lists its observed size and SHA-256.",
+  "original_provider_count": 16395,
+  "runs": {
+    "recovered": {
+      "added": 7020,
+      "missing": [],
+      "changed": {
+        "mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Basic.ir": [
+          2024,
+          "fd6293599c96665e4e7505727efeae53258565c234bf4370e5135617ec59f7d8"
+        ],
+        "mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Basic.olean": [
+          522088,
+          "5ea4cfa15d460fb3df56f390b461aa7412a62c7a4941a3a89d7d06df5f38c4d9"
+        ],
+        "mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Basic.olean.private": [
+          2160456,
+          "516aa1ab49469d2a52d354bdf972932ab97f46fe9b28b3aa7b9e0b703f71730d"
+        ],
+        "mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Basic.olean.server": [
+          71304,
+          "21979d0a924a1486789210a60627094088e85059a34e563be1f9498a08ceac55"
+        ],
+        "mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Sigma.ir": [
+          1920,
+          "845b44e11a211781e803c2e219569deeac9564f06a91cb77de3884523318c842"
+        ],
+        "mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Sigma.olean": [
+          56664,
+          "bf581bb26913f2f3d7ab96fde07772c1c3c79eed8445059e554052a63fb1d9b5"
+        ],
+        "mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Sigma.olean.private": [
+          132008,
+          "1360750b9d0ccbc5e54fb6a1270e4984efe2d60c060cffec57e05565255094af"
+        ],
+        "mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Sigma.olean.server": [
+          9120,
+          "5de572f2e6e006689c7799fd269a65f1d39576f8f240789bea3b85a22b8f4a6b"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Even.ir": [
+          7040,
+          "1c661268a801b447a9d076172473179e1c74ce154886c54a10c7b96b9c3b82b3"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Even.olean": [
+          122832,
+          "e0a3eb5240a71f0a860fe054be567e617e90d88f42820480ae5139d94eb2d618"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Even.olean.private": [
+          158848,
+          "60aa62afc3a4d51ff5928908ac0b15ea80919a0b482aec6ce9a55640dd47dcda"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Even.olean.server": [
+          13680,
+          "6b34ca8f6c272306f6220b78844e6d9425feaff5816e3c7dcb36a31ea2d012cb"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Pi/Basic.ir": [
+          31608,
+          "c364484dfda4bf11d04ed2e11b3ef66ed6156525923974e0d79520233549b453"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Pi/Basic.olean": [
+          402816,
+          "cf364ec8ffcc97b1f3411b6638682b4b423cbfc8b79adf8e2d916b024a98ed1a"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Pi/Basic.olean.private": [
+          242864,
+          "558a7d4ac436ebbccf2cb0df465104c40db7b3212a985e59612124257a66ac12"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Pi/Basic.olean.server": [
+          18504,
+          "b608bf797544302c401a27ec0c3153da538d0e82c4f9a5f7c4fc7981bb446a30"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Units/Equiv.ir": [
+          35688,
+          "a417ccc6a6c378dc7239fec619cc1633b0b678c7e4589b244b43d5643616108d"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Units/Equiv.olean": [
+          280016,
+          "586d652d5e5de7a6343c24c5beec7da5a8833567f95a9f5d58564428b01beaa0"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Units/Equiv.olean.private": [
+          137744,
+          "0f63cc9c856b3513663f7d643409e3a17f320d2431e7fb35101b97ae335e9b00"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Units/Equiv.olean.server": [
+          18704,
+          "dce9ba0160ba52d49bd4e976fd46626100c100783f6f934a1710c6dd79e38332"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/Finset.ir": [
+          3224,
+          "2a69ac239ca239829f315045a64b8ade95c49d562b4f6bef9cb2db3273379426"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/Finset.olean": [
+          339088,
+          "2a0b6e659009651c2d1aa5fe860539707d2c1732f403845147cf4073d056673c"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/Finset.olean.private": [
+          884032,
+          "44d4e424036b9490cdf6c5675b6c3f0005dff9cd015ee04342e599235c882d5f"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/Finset.olean.server": [
+          49592,
+          "693980e3a208ceeee2abeb8170ea8fca261de344dcf0b2ce7c22b27fe501ddf2"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/List.ir": [
+          2232,
+          "3252c4a572d5e9faa3fc1941cbecd5a32935aac384f93e71da7aadfa3819e473"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/List.olean": [
+          146504,
+          "caf313472df16817feb479019f15ad7c69883380e8c51057a76dae8fb5139ade"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/List.olean.private": [
+          368888,
+          "e053538e94ecb7f4e47823e096dcd28d118b404cb4e1ebccd11ab8c8b4d2a33d"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/List.olean.server": [
+          16544,
+          "1fb95775e207afdb09e05b9f94f366762d4a8c6142583d0947ec6fdc3bc21d92"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/Multiset.ir": [
+          2520,
+          "21bb5e5a87d8c6e04e8e6aff805435707f679d83664f75798159ef0863c668a3"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/Multiset.olean": [
+          115832,
+          "eb84291eaa2d3a57f2a5f310636d73e0f63a2b398ee77d4af7f2f080a1c89212"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/Multiset.olean.private": [
+          129976,
+          "8919f78ce6078dcd9840431208ff81af1133558b2de9fdac87f52d532dcdb847"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/Multiset.olean.server": [
+          10480,
+          "de5e23763aedae8f356f742149705859d49cbef60d5f26a202fe4742aab20784"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Lattice.ir": [
+          3920,
+          "4ccc20d1972405654ea7ef177c34be14d5426f785350003da700a53571a5489b"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Lattice.olean": [
+          67488,
+          "2581cfd1eeeb5934a7c1ba32d6350a8643990f035e91abb4507d4f0e669f4182"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Lattice.olean.private": [
+          96232,
+          "069af51e7fc0a4ef59600a0dc96ed8dd2ce0212fc360f26315da6164a7d667db"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Lattice.olean.server": [
+          7264,
+          "2a09e41cb077a25270672022af0ccd6be5f9651e91be8f37f9eba1e90c814739"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Nat.ir": [
+          2056,
+          "7fb3bb917da1ca494eee9e99135ca03086fdd845673cf845ec459223c0b39323"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Nat.olean": [
+          13576,
+          "5b8410818415a4fd420c18fb165fef1b464e7a53f49ff55a08ac1b8e2b8e28e7"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Nat.olean.private": [
+          18792,
+          "901fc49b8b2d2b074d3fb01d05a887c6370ac26ec320db0727d7fc04ad8d53ef"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Nat.olean.server": [
+          3048,
+          "bec759c6f3fcc75e1510463bd123b3bca74f6b004f97be5925f64bb3e6f5f021"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/OrderIso.ir": [
+          10680,
+          "3412302db519aefc40c135ebbb2e83c9da17577dcd468daf62566dccabb49864"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/OrderIso.olean": [
+          125744,
+          "3e5a496f121fd5d85ddba7c7866de683b7d3adb80cf729c0213286906320c193"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/OrderIso.olean.private": [
+          38016,
+          "5d65772976040dccbde68b75d91363c3ac71b0206981e9cb0326c6a264c30a59"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/OrderIso.olean.server": [
+          9240,
+          "f08bd266547def89b204f71cee1cd38c81ea4a962eb235a47b2cbe484d6ab719"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Synonym.ir": [
+          68688,
+          "f9d9a8379240d7eba7a81fa5e50026b5db36430839746e29cf63214c3cd7591e"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Synonym.olean": [
+          743064,
+          "aaf70c6dde36148cb4ecc0c5c756ccb2f083678ba96e1ea2b8fd62025ace9e37"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Synonym.olean.private": [
+          187072,
+          "7eb462b0f072aa5a6f920f6f37c74bacef488f7e3a2e4b1697f0740b17f89ba7"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Synonym.olean.server": [
+          63184,
+          "20f48dc89b0d2ad5394042348269712814aea5bf435022b22a74a84428611b07"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Unbundled/Abs.ir": [
+          65800,
+          "806a1e114dad9915c5ed40ef1829e33ad9d4fa8c1cc132ef58fca5c15929f80c"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Unbundled/Abs.olean": [
+          270600,
+          "6a35c23356481e7c02ecca4db0bd1740e7f4a413ddaee57833bbf6f60261f0dd"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Unbundled/Abs.olean.private": [
+          567968,
+          "9ca423212bac1c534216baaefc475c71e77943d826ef3daa3499703462963f4f"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Unbundled/Abs.olean.server": [
+          26144,
+          "d7fcc2206718bf6d958fb4be4c35013f2ef9c722211a049660bc6181432b184f"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Unbundled/Basic.ir": [
+          1888,
+          "ba8ebb73daf33b836ac78696e018c2ea8947405e0239cbc90c2e9403069600bb"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Unbundled/Basic.olean": [
+          389952,
+          "71c5bc6b8655b8e74ba04b7dfc644fe42846c52d04d937e77dec671a8fe1f24c"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Unbundled/Basic.olean.private": [
+          507544,
+          "db8bf0661c4016315cd1da92e207bf1142bff630de7a849e7e1e3d5868912244"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Unbundled/Basic.olean.server": [
+          67240,
+          "6138aa515d57ba80b361481eeb2502b10bc75b092c3b9c102786be59a065f3df"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Canonical/Defs.ir": [
+          4992,
+          "f29c5fffac19ac6ad6a93e1de58705f4b3edbddcdef0991fbe6da252812e8dc3"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Canonical/Defs.olean": [
+          119256,
+          "f2a99914bd9118d145810d0ef361cfc34c20175281f8c4f1e4f69c86307e04da"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Canonical/Defs.olean.private": [
+          145048,
+          "8adad4ca173b5c54312466af5a6744ed30cd9c2346987c9001d5c04ffa6ce0de"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Canonical/Defs.olean.server": [
+          13480,
+          "aec2358fb86fe06283ed96ebab1cb7f47bc42a2a0cf0b87b095b841ffe5878a9"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Defs.ir": [
+          1712,
+          "c24d5ab13b704d89840523f2e53e1f91695ce9e06a38fa878a1105afacf05a33"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Defs.olean": [
+          131128,
+          "e9ac882147a28f988bb1e2197ee36e32f365a45cdc8c02fb37a087b1bf8a4cd8"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Defs.olean.private": [
+          112256,
+          "5c74b5206e4283366851c44a2c9c2ff9efca50d809a2572f88f966ed41978971"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Defs.olean.server": [
+          10024,
+          "a93c329b3041192b92a17ab69b9db4bef8c1c033a8604eda0ce9e10c89388467"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/OrderDual.ir": [
+          2000,
+          "7cd4c89ac3b34f748eec85763e1bc8b18e7e2c4bb6a02945ee16da2546b44c7e"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/OrderDual.olean": [
+          10776,
+          "51d4d8075f8b1832e23f52150dfd8e510f19c133ee124e04c8d393ca7fa9fd05"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/OrderDual.olean.private": [
+          22264,
+          "5bc8859077a7cb5ee544f9055f0610d26cb86b27e6f2174d41e116aae729f77f"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/OrderDual.olean.server": [
+          1688,
+          "368c33d744e3f2368d22d86bc65bcea34e50733587513ea536a84db56f3846e1"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/OrderDual.ir": [
+          1888,
+          "9d39b7006a5acb4a510650bba53dacd1a44834e1d9fb05cec23b5c3c22a5da77"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/OrderDual.olean": [
+          26280,
+          "51b11408dad27fc830e164341f21f284071240a1da821bca927d802447b166c4"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/OrderDual.olean.private": [
+          29816,
+          "445679cc29081446213536dcfa9c1d789b98ea2bc6aeb3e823480c415cc7aa95"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/OrderDual.olean.server": [
+          3960,
+          "cf3ffd1db3bd63e0d7d7320e72583122a3ad022270e1c652bd5c9e5a25c761b0"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/Pow.ir": [
+          2184,
+          "ca8072fcdc6aa58c4d2c675b8d7faaca5c123d909f1bf61b72d3e5b036eb4019"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/Pow.olean": [
+          153440,
+          "30fe13a8597c716d73b41df353c6ae026029bb2aa758aa60ef1554278695c43c"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/Pow.olean.private": [
+          230248,
+          "ddefe0fb0319c4e839ccec6701cc8e3f04303c56e8ed85ac1db6240a98f5af5c"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/Pow.olean.server": [
+          21624,
+          "dfd993cf71f26c35e3d55804380bbd745eb38f0a2e5ad21330138eeb6e77dbac"
+        ],
+        "mathlib/Mathlib/Data/Finset/Option.ir": [
+          16152,
+          "84b0d8437c9fb4c4df645b38869f6b602f34387de4758d77a9b9d4098e9421b3"
+        ],
+        "mathlib/Mathlib/Data/Finset/Option.olean": [
+          76808,
+          "c0be912d930412ffab675dfe60ccc76b1e2c354dd1bf2889a24529bda9beee41"
+        ],
+        "mathlib/Mathlib/Data/Finset/Option.olean.private": [
+          170440,
+          "1f1010f4949d17427db6702c71c0849c825fb678eea1733398915a35b5b6a389"
+        ],
+        "mathlib/Mathlib/Data/Finset/Option.olean.server": [
+          9240,
+          "ffe607719f3b60a3f5b156ff5bba79afe948bfc67fc8a48e8163c5868ca5897d"
+        ],
+        "mathlib/Mathlib/Data/Finset/Prod.ir": [
+          8760,
+          "337d10baf39ba31106625a31e8e2796a012012531a009b2c57d96cf298b9caef"
+        ],
+        "mathlib/Mathlib/Data/Finset/Prod.olean": [
+          173688,
+          "85715375842f59eecce64705e8cca2e4277a1ea0ed00f39b28ad9de1c2ecb9b0"
+        ],
+        "mathlib/Mathlib/Data/Finset/Prod.olean.private": [
+          991328,
+          "76272c12ee48609fe400cabdbadbbd0b2a2206f2f2760ddb59eb11ced3e051cb"
+        ],
+        "mathlib/Mathlib/Data/Finset/Prod.olean.server": [
+          20664,
+          "9be1c18d91804ae38bc0aa7211cbe002603da53f322d810207d0c1cf21ef6e24"
+        ],
+        "mathlib/Mathlib/Data/Finset/Sigma.ir": [
+          6744,
+          "cb55b611c6b76e17fb031bcb2ae9c159dc11d44cbd3dd92710595e1f72de0e56"
+        ],
+        "mathlib/Mathlib/Data/Finset/Sigma.olean": [
+          107616,
+          "2ce385d41c265702e3d4dd30ff03f987cac0a6bfeb8e8956ae1efe5b96901612"
+        ],
+        "mathlib/Mathlib/Data/Finset/Sigma.olean.private": [
+          338952,
+          "396af95f56f37248aed3d44e48c31f11998c51de901f55370a36f43f604febc1"
+        ],
+        "mathlib/Mathlib/Data/Finset/Sigma.olean.server": [
+          9440,
+          "5bb7f4366c7b1f9976f0163731033c8178fd74267fad42b4c9e8c7c1c7fece37"
+        ],
+        "mathlib/Mathlib/Data/List/Enum.ir": [
+          1560,
+          "a60aecdc329f62aac2947922c4a0f0dda45eb32c9c69fc600a74222cf80a3810"
+        ],
+        "mathlib/Mathlib/Data/List/Enum.olean": [
+          14512,
+          "b9ad718491dc5b20c2c6342148216d707b2f57bc22403228c384a9ab0e0e203e"
+        ],
+        "mathlib/Mathlib/Data/List/Enum.olean.private": [
+          22568,
+          "0aad51931c1e76fad56590deceb2d908af58a4fa90356c9995b1ae86060ecb52"
+        ],
+        "mathlib/Mathlib/Data/List/Enum.olean.server": [
+          2256,
+          "b2ec984cbb71f09adcb8a505cb2bbb437d7bae18a86ccc576b47fe304e9afe69"
+        ],
+        "mathlib/Mathlib/Data/List/MinMax.ir": [
+          12184,
+          "4b5ad2cd6ae9fe458947cde921052b21c2b84053247771e4ea839afd8cae02e9"
+        ],
+        "mathlib/Mathlib/Data/List/MinMax.olean": [
+          181688,
+          "dc34a230671629d868acd1450b3534ba7288467b2e7471bdc1a827815a94243b"
+        ],
+        "mathlib/Mathlib/Data/List/MinMax.olean.private": [
+          742144,
+          "2ecd3a1145b114443d23892d96c9c5c9b331457e1110eda7d3485a8f1411f929"
+        ],
+        "mathlib/Mathlib/Data/List/MinMax.olean.server": [
+          21904,
+          "ff0d52848c094c3f6ac3f2787beba32007940b86bbfaa097d1b79a383be5ab23"
+        ],
+        "mathlib/Mathlib/Data/List/OffDiag.ir": [
+          10480,
+          "9aabcb17abaea6b28653f28872f7e4cddcd2c88bc5138bd7e62318f35dc47d89"
+        ],
+        "mathlib/Mathlib/Data/List/OffDiag.olean": [
+          41656,
+          "807af2670057703f5c670e8e75a8541873f0508c31bd3ec2a75a5ebe0827c6a7"
+        ],
+        "mathlib/Mathlib/Data/List/OffDiag.olean.private": [
+          458688,
+          "c9404f8d41a0713356e78812935770a7e049c66200a19deb76286f7574763a2e"
+        ],
+        "mathlib/Mathlib/Data/List/OffDiag.olean.server": [
+          5096,
+          "ef5d0b3b3e4f1490c413bc5f0b83c3e02fe98be5d83a08c31691776c9e153baa"
+        ],
+        "mathlib/Mathlib/Data/Multiset/OrderedMonoid.ir": [
+          1896,
+          "10e5a2e7be755f3f16f9edd2044e9ca150ae5ebe8450ce538d263534a41c07f0"
+        ],
+        "mathlib/Mathlib/Data/Multiset/OrderedMonoid.olean": [
+          6872,
+          "642884a908c2373d2d95d746a481579d5e52a24f60cbf115fb0fd50e626b0b2c"
+        ],
+        "mathlib/Mathlib/Data/Multiset/OrderedMonoid.olean.private": [
+          13728,
+          "9b228895322379b168fcaac55643d79d7e36707e1fb2b116a0e700c2a55b75be"
+        ],
+        "mathlib/Mathlib/Data/Multiset/OrderedMonoid.olean.server": [
+          1416,
+          "47445bbb11a55c34b37d9df1b9a309125b09b7437a5bc2a28d4eb46a524babda"
+        ],
+        "mathlib/Mathlib/Data/Set/Lattice/Image.ir": [
+          1632,
+          "0e1c056e64c9a36946a5fb4fc8d78925d3eee56ae743f1b33a10870031943a70"
+        ],
+        "mathlib/Mathlib/Data/Set/Lattice/Image.olean": [
+          208176,
+          "c97ccb19c26f29622f557b9dafce0aa8eb00eca5fca52501e74066f4d37d9209"
+        ],
+        "mathlib/Mathlib/Data/Set/Lattice/Image.olean.private": [
+          651952,
+          "1a41c471856ae7134fc85993e8e688f239dfdd4e808d951626e14a58c549a4f6"
+        ],
+        "mathlib/Mathlib/Data/Set/Lattice/Image.olean.server": [
+          30808,
+          "6c2a113529a4e4e43d8e5d6bffd7a53fd7c595073ac24ea76cf6e5c67137e69b"
+        ],
+        "mathlib/Mathlib/Data/Set/Sigma.ir": [
+          1672,
+          "06d4ea1bb676cabb491643b7215d520c8e85d57b90394a429806dd03e39b380d"
+        ],
+        "mathlib/Mathlib/Data/Set/Sigma.olean": [
+          123776,
+          "cd6479702235ce7680b183c1a23839310d7f19af2b3b78b50e6fe84312bc70c7"
+        ],
+        "mathlib/Mathlib/Data/Set/Sigma.olean.private": [
+          754856,
+          "c8da6c7072b5dd5d9c16f9f2ef7229f5b255acd5d281725c3c2285097027f9b5"
+        ],
+        "mathlib/Mathlib/Data/Set/Sigma.olean.server": [
+          14672,
+          "cb362c7114959a6e39d632f9d87a2f140de6d49c51407f1dbca6415faca40f61"
+        ],
+        "mathlib/Mathlib/Order/CompleteLattice/Finset.ir": [
+          1808,
+          "467a44dde6dec2cd10803b4fdf4d0506f02d1a10b641faace6d4671d4ef04477"
+        ],
+        "mathlib/Mathlib/Order/CompleteLattice/Finset.olean": [
+          104392,
+          "7d0f73d47c1372f2993a6c1b3c995b51e6c101e93c4213ebdb8c05e10b9872c5"
+        ],
+        "mathlib/Mathlib/Order/CompleteLattice/Finset.olean.private": [
+          204656,
+          "11e8559121e13c20b9fcb7e593ccbc4a1ab526c005f2bc15685ea7c6efa65e0d"
+        ],
+        "mathlib/Mathlib/Order/CompleteLattice/Finset.olean.server": [
+          14104,
+          "5338fdde88be4a861db04f784c388c68125a1be7cc9c39a6651723934cf350cf"
+        ],
+        "mathlib/Mathlib/Tactic/Bound/Attribute.ir": [
+          436680,
+          "f87471a8b050d0963ab779b91e6836971dcf4e3c07c3b8b82a6e7d80aa6adbe2"
+        ],
+        "mathlib/Mathlib/Tactic/Bound/Attribute.olean": [
+          447512,
+          "84b5f68d4d0a6c6d95128bd5d6ddd6ee612a29bcbcbcb7b9e58d201e23750c5f"
+        ],
+        "mathlib/Mathlib/Tactic/Bound/Attribute.olean.private": [
+          999168,
+          "b15b17581d6b31c652e2e48a356efd9ea0cc23cdd56ec068c10b9c58d495124b"
+        ],
+        "mathlib/Mathlib/Tactic/Bound/Attribute.olean.server": [
+          9040,
+          "f7cffadf86b6b5ce3d99b901949c6ade44a1192eb2188d85834fab3618d0f437"
+        ],
+        "mathlib/Mathlib/Tactic/Bound/Init.ir": [
+          13832,
+          "21a8e2e8d6ce8acc4afa1a01b0611b0fa74074c39fac647f608dfe135ad06b6b"
+        ],
+        "mathlib/Mathlib/Tactic/Bound/Init.olean": [
+          14808,
+          "90c85120892feb36507320d42af4c48da5739e022e437aa838f8b74681f11636"
+        ],
+        "mathlib/Mathlib/Tactic/Bound/Init.olean.private": [
+          23696,
+          "2e8240c46621f10c06e1241c0f24eb151cb4480a46372100242ec9cddf97b524"
+        ],
+        "mathlib/Mathlib/Tactic/Bound/Init.olean.server": [
+          1384,
+          "69db3a2721012435898f85c64b7f70a4140d8194dc69347dec3d63ca0875b480"
+        ]
+      },
+      "normal": {
+        "sha256": "93fa7971217d4610f4c01d586fe98cfea0fdbacd811c750ede983a7d80dbfdc4",
+        "receipt": {
+          "scope": "ordinary portable replay of previously observed proof; separate from historical scored receipt",
+          "executing_version": "Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+          "checks": {
+            "modules": 2292,
+            "reported_regions": 11448,
+            "file_mapped_regions": 11430,
+            "non_file_mapped_regions": 18,
+            "ordinary_trust_header": 1025
+          },
+          "source_sha256": {
+            "AlphabetCounts.lean": "ab340702db5e125c4d29d6446845325b16eb8ad5d3c0f5e1e976651f4cb2d9d0",
+            "Contract.lean": "61c8d92c30a934c91aa025c27d24468619f6974fdc9154edba57d5deb701a55e",
+            "CountEvidence.lean": "7974d99f28bf04af3c8f58afd0c9c59977e5f05674db8e3981e92ad786c4657a",
+            "CountRaw.lean": "2ac11744a833f75e2de5ec6f26f1e1def58d868341f9d6dd733d786029600eea"
+          },
+          "declarations_sha256": "70e5e8c6d673bf5244ba12660ae472a2d67f112d140d5e90ff23ead6f4c1131a",
+          "dependency_query_sha256": "90f9976b919b6ac191f88e94839f0f5c424a99669e2b3a7869ed179941024f2a",
+          "local_provider_count": 23415,
+          "complete_provider_file_map_equals_original": false,
+          "local_lean_and_leanchecker": {
+            "lean": [
+              49968,
+              "1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554"
+            ],
+            "leanchecker": [
+              78224,
+              "cfde41cb11dde58c84e9c60c551fd104bb2fc1104ad44dca932a923120272a35"
+            ]
+          },
+          "two_tool_executables_equal_original": true,
+          "owned_products_equal_original": true,
+          "steps": [
+            {
+              "operation": "compile Contract",
+              "seconds": 0.94
+            },
+            {
+              "operation": "compile CountRaw",
+              "seconds": 0.993
+            },
+            {
+              "operation": "compile AlphabetCounts",
+              "seconds": 1.104
+            },
+            {
+              "operation": "compile CountEvidence",
+              "seconds": 4.865
+            },
+            {
+              "operation": "leanchecker --fresh CountEvidence",
+              "seconds": 65.711
+            },
+            {
+              "operation": "supplementary read-only dependency query",
+              "seconds": 0.986
+            }
+          ],
+          "dependencies_sha256": "e868fe7bddde50eb8dd47c2f1c34c5bde7e0d81805058e279dfb210573327179"
+        }
+      },
+      "optimized": {
+        "sha256": "4ede27940fe0c9c3751d2696a8458fa68df5f6f17d189f67f8a09d98440b0095",
+        "receipt": {
+          "scope": "ordinary portable replay of previously observed proof; separate from historical scored receipt",
+          "executing_version": "Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+          "checks": {
+            "modules": 2292,
+            "reported_regions": 11448,
+            "file_mapped_regions": 11430,
+            "non_file_mapped_regions": 18,
+            "ordinary_trust_header": 1025
+          },
+          "source_sha256": {
+            "AlphabetCounts.lean": "ab340702db5e125c4d29d6446845325b16eb8ad5d3c0f5e1e976651f4cb2d9d0",
+            "Contract.lean": "61c8d92c30a934c91aa025c27d24468619f6974fdc9154edba57d5deb701a55e",
+            "CountEvidence.lean": "7974d99f28bf04af3c8f58afd0c9c59977e5f05674db8e3981e92ad786c4657a",
+            "CountRaw.lean": "2ac11744a833f75e2de5ec6f26f1e1def58d868341f9d6dd733d786029600eea"
+          },
+          "declarations_sha256": "70e5e8c6d673bf5244ba12660ae472a2d67f112d140d5e90ff23ead6f4c1131a",
+          "dependency_query_sha256": "90f9976b919b6ac191f88e94839f0f5c424a99669e2b3a7869ed179941024f2a",
+          "local_provider_count": 23415,
+          "complete_provider_file_map_equals_original": false,
+          "local_lean_and_leanchecker": {
+            "lean": [
+              49968,
+              "1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554"
+            ],
+            "leanchecker": [
+              78224,
+              "cfde41cb11dde58c84e9c60c551fd104bb2fc1104ad44dca932a923120272a35"
+            ]
+          },
+          "two_tool_executables_equal_original": true,
+          "owned_products_equal_original": true,
+          "steps": [
+            {
+              "operation": "compile Contract",
+              "seconds": 1.05
+            },
+            {
+              "operation": "compile CountRaw",
+              "seconds": 0.933
+            },
+            {
+              "operation": "compile AlphabetCounts",
+              "seconds": 1.195
+            },
+            {
+              "operation": "compile CountEvidence",
+              "seconds": 4.891
+            },
+            {
+              "operation": "leanchecker --fresh CountEvidence",
+              "seconds": 65.823
+            },
+            {
+              "operation": "supplementary read-only dependency query",
+              "seconds": 0.946
+            }
+          ],
+          "dependencies_sha256": "e868fe7bddde50eb8dd47c2f1c34c5bde7e0d81805058e279dfb210573327179"
+        }
+      }
+    },
+    "rebuilt": {
+      "added": 0,
+      "missing": [],
+      "changed": {
+        "mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Basic.ir": [
+          2024,
+          "fd6293599c96665e4e7505727efeae53258565c234bf4370e5135617ec59f7d8"
+        ],
+        "mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Basic.olean": [
+          522088,
+          "5ea4cfa15d460fb3df56f390b461aa7412a62c7a4941a3a89d7d06df5f38c4d9"
+        ],
+        "mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Basic.olean.private": [
+          2160456,
+          "516aa1ab49469d2a52d354bdf972932ab97f46fe9b28b3aa7b9e0b703f71730d"
+        ],
+        "mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Basic.olean.server": [
+          71304,
+          "21979d0a924a1486789210a60627094088e85059a34e563be1f9498a08ceac55"
+        ],
+        "mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Sigma.ir": [
+          1920,
+          "845b44e11a211781e803c2e219569deeac9564f06a91cb77de3884523318c842"
+        ],
+        "mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Sigma.olean": [
+          56664,
+          "bf581bb26913f2f3d7ab96fde07772c1c3c79eed8445059e554052a63fb1d9b5"
+        ],
+        "mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Sigma.olean.private": [
+          132008,
+          "1360750b9d0ccbc5e54fb6a1270e4984efe2d60c060cffec57e05565255094af"
+        ],
+        "mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Sigma.olean.server": [
+          9120,
+          "5de572f2e6e006689c7799fd269a65f1d39576f8f240789bea3b85a22b8f4a6b"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Even.ir": [
+          7040,
+          "1c661268a801b447a9d076172473179e1c74ce154886c54a10c7b96b9c3b82b3"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Even.olean": [
+          122832,
+          "e0a3eb5240a71f0a860fe054be567e617e90d88f42820480ae5139d94eb2d618"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Even.olean.private": [
+          158848,
+          "60aa62afc3a4d51ff5928908ac0b15ea80919a0b482aec6ce9a55640dd47dcda"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Even.olean.server": [
+          13680,
+          "6b34ca8f6c272306f6220b78844e6d9425feaff5816e3c7dcb36a31ea2d012cb"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Pi/Basic.ir": [
+          31608,
+          "c364484dfda4bf11d04ed2e11b3ef66ed6156525923974e0d79520233549b453"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Pi/Basic.olean": [
+          402816,
+          "cf364ec8ffcc97b1f3411b6638682b4b423cbfc8b79adf8e2d916b024a98ed1a"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Pi/Basic.olean.private": [
+          242864,
+          "558a7d4ac436ebbccf2cb0df465104c40db7b3212a985e59612124257a66ac12"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Pi/Basic.olean.server": [
+          18504,
+          "b608bf797544302c401a27ec0c3153da538d0e82c4f9a5f7c4fc7981bb446a30"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Units/Equiv.ir": [
+          35688,
+          "a417ccc6a6c378dc7239fec619cc1633b0b678c7e4589b244b43d5643616108d"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Units/Equiv.olean": [
+          280016,
+          "586d652d5e5de7a6343c24c5beec7da5a8833567f95a9f5d58564428b01beaa0"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Units/Equiv.olean.private": [
+          137744,
+          "0f63cc9c856b3513663f7d643409e3a17f320d2431e7fb35101b97ae335e9b00"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Units/Equiv.olean.server": [
+          18704,
+          "dce9ba0160ba52d49bd4e976fd46626100c100783f6f934a1710c6dd79e38332"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/Finset.ir": [
+          3224,
+          "2a69ac239ca239829f315045a64b8ade95c49d562b4f6bef9cb2db3273379426"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/Finset.olean": [
+          339088,
+          "2a0b6e659009651c2d1aa5fe860539707d2c1732f403845147cf4073d056673c"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/Finset.olean.private": [
+          884032,
+          "44d4e424036b9490cdf6c5675b6c3f0005dff9cd015ee04342e599235c882d5f"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/Finset.olean.server": [
+          49592,
+          "693980e3a208ceeee2abeb8170ea8fca261de344dcf0b2ce7c22b27fe501ddf2"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/List.ir": [
+          2232,
+          "3252c4a572d5e9faa3fc1941cbecd5a32935aac384f93e71da7aadfa3819e473"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/List.olean": [
+          146504,
+          "caf313472df16817feb479019f15ad7c69883380e8c51057a76dae8fb5139ade"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/List.olean.private": [
+          368888,
+          "e053538e94ecb7f4e47823e096dcd28d118b404cb4e1ebccd11ab8c8b4d2a33d"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/List.olean.server": [
+          16544,
+          "1fb95775e207afdb09e05b9f94f366762d4a8c6142583d0947ec6fdc3bc21d92"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/Multiset.ir": [
+          2520,
+          "21bb5e5a87d8c6e04e8e6aff805435707f679d83664f75798159ef0863c668a3"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/Multiset.olean": [
+          115832,
+          "eb84291eaa2d3a57f2a5f310636d73e0f63a2b398ee77d4af7f2f080a1c89212"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/Multiset.olean.private": [
+          129976,
+          "8919f78ce6078dcd9840431208ff81af1133558b2de9fdac87f52d532dcdb847"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/Multiset.olean.server": [
+          10480,
+          "de5e23763aedae8f356f742149705859d49cbef60d5f26a202fe4742aab20784"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Lattice.ir": [
+          3920,
+          "4ccc20d1972405654ea7ef177c34be14d5426f785350003da700a53571a5489b"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Lattice.olean": [
+          67488,
+          "2581cfd1eeeb5934a7c1ba32d6350a8643990f035e91abb4507d4f0e669f4182"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Lattice.olean.private": [
+          96232,
+          "069af51e7fc0a4ef59600a0dc96ed8dd2ce0212fc360f26315da6164a7d667db"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Lattice.olean.server": [
+          7264,
+          "2a09e41cb077a25270672022af0ccd6be5f9651e91be8f37f9eba1e90c814739"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Nat.ir": [
+          2056,
+          "7fb3bb917da1ca494eee9e99135ca03086fdd845673cf845ec459223c0b39323"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Nat.olean": [
+          13576,
+          "5b8410818415a4fd420c18fb165fef1b464e7a53f49ff55a08ac1b8e2b8e28e7"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Nat.olean.private": [
+          18792,
+          "901fc49b8b2d2b074d3fb01d05a887c6370ac26ec320db0727d7fc04ad8d53ef"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Nat.olean.server": [
+          3048,
+          "bec759c6f3fcc75e1510463bd123b3bca74f6b004f97be5925f64bb3e6f5f021"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/OrderIso.ir": [
+          10680,
+          "3412302db519aefc40c135ebbb2e83c9da17577dcd468daf62566dccabb49864"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/OrderIso.olean": [
+          125744,
+          "3e5a496f121fd5d85ddba7c7866de683b7d3adb80cf729c0213286906320c193"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/OrderIso.olean.private": [
+          38016,
+          "5d65772976040dccbde68b75d91363c3ac71b0206981e9cb0326c6a264c30a59"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/OrderIso.olean.server": [
+          9240,
+          "f08bd266547def89b204f71cee1cd38c81ea4a962eb235a47b2cbe484d6ab719"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Synonym.ir": [
+          68688,
+          "f9d9a8379240d7eba7a81fa5e50026b5db36430839746e29cf63214c3cd7591e"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Synonym.olean": [
+          743064,
+          "aaf70c6dde36148cb4ecc0c5c756ccb2f083678ba96e1ea2b8fd62025ace9e37"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Synonym.olean.private": [
+          187072,
+          "7eb462b0f072aa5a6f920f6f37c74bacef488f7e3a2e4b1697f0740b17f89ba7"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Synonym.olean.server": [
+          63184,
+          "20f48dc89b0d2ad5394042348269712814aea5bf435022b22a74a84428611b07"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Unbundled/Abs.ir": [
+          65800,
+          "806a1e114dad9915c5ed40ef1829e33ad9d4fa8c1cc132ef58fca5c15929f80c"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Unbundled/Abs.olean": [
+          270600,
+          "6a35c23356481e7c02ecca4db0bd1740e7f4a413ddaee57833bbf6f60261f0dd"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Unbundled/Abs.olean.private": [
+          567968,
+          "9ca423212bac1c534216baaefc475c71e77943d826ef3daa3499703462963f4f"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Unbundled/Abs.olean.server": [
+          26144,
+          "d7fcc2206718bf6d958fb4be4c35013f2ef9c722211a049660bc6181432b184f"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Unbundled/Basic.ir": [
+          1888,
+          "ba8ebb73daf33b836ac78696e018c2ea8947405e0239cbc90c2e9403069600bb"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Unbundled/Basic.olean": [
+          389952,
+          "71c5bc6b8655b8e74ba04b7dfc644fe42846c52d04d937e77dec671a8fe1f24c"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Unbundled/Basic.olean.private": [
+          507544,
+          "db8bf0661c4016315cd1da92e207bf1142bff630de7a849e7e1e3d5868912244"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Unbundled/Basic.olean.server": [
+          67240,
+          "6138aa515d57ba80b361481eeb2502b10bc75b092c3b9c102786be59a065f3df"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Canonical/Defs.ir": [
+          4992,
+          "f29c5fffac19ac6ad6a93e1de58705f4b3edbddcdef0991fbe6da252812e8dc3"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Canonical/Defs.olean": [
+          119256,
+          "f2a99914bd9118d145810d0ef361cfc34c20175281f8c4f1e4f69c86307e04da"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Canonical/Defs.olean.private": [
+          145048,
+          "8adad4ca173b5c54312466af5a6744ed30cd9c2346987c9001d5c04ffa6ce0de"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Canonical/Defs.olean.server": [
+          13480,
+          "aec2358fb86fe06283ed96ebab1cb7f47bc42a2a0cf0b87b095b841ffe5878a9"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Defs.ir": [
+          1712,
+          "c24d5ab13b704d89840523f2e53e1f91695ce9e06a38fa878a1105afacf05a33"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Defs.olean": [
+          131128,
+          "e9ac882147a28f988bb1e2197ee36e32f365a45cdc8c02fb37a087b1bf8a4cd8"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Defs.olean.private": [
+          112256,
+          "5c74b5206e4283366851c44a2c9c2ff9efca50d809a2572f88f966ed41978971"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Defs.olean.server": [
+          10024,
+          "a93c329b3041192b92a17ab69b9db4bef8c1c033a8604eda0ce9e10c89388467"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/OrderDual.ir": [
+          2000,
+          "7cd4c89ac3b34f748eec85763e1bc8b18e7e2c4bb6a02945ee16da2546b44c7e"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/OrderDual.olean": [
+          10776,
+          "51d4d8075f8b1832e23f52150dfd8e510f19c133ee124e04c8d393ca7fa9fd05"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/OrderDual.olean.private": [
+          22264,
+          "5bc8859077a7cb5ee544f9055f0610d26cb86b27e6f2174d41e116aae729f77f"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/OrderDual.olean.server": [
+          1688,
+          "368c33d744e3f2368d22d86bc65bcea34e50733587513ea536a84db56f3846e1"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/OrderDual.ir": [
+          1888,
+          "9d39b7006a5acb4a510650bba53dacd1a44834e1d9fb05cec23b5c3c22a5da77"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/OrderDual.olean": [
+          26280,
+          "51b11408dad27fc830e164341f21f284071240a1da821bca927d802447b166c4"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/OrderDual.olean.private": [
+          29816,
+          "445679cc29081446213536dcfa9c1d789b98ea2bc6aeb3e823480c415cc7aa95"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/OrderDual.olean.server": [
+          3960,
+          "cf3ffd1db3bd63e0d7d7320e72583122a3ad022270e1c652bd5c9e5a25c761b0"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/Pow.ir": [
+          2184,
+          "ca8072fcdc6aa58c4d2c675b8d7faaca5c123d909f1bf61b72d3e5b036eb4019"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/Pow.olean": [
+          153440,
+          "30fe13a8597c716d73b41df353c6ae026029bb2aa758aa60ef1554278695c43c"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/Pow.olean.private": [
+          230248,
+          "ddefe0fb0319c4e839ccec6701cc8e3f04303c56e8ed85ac1db6240a98f5af5c"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/Pow.olean.server": [
+          21624,
+          "dfd993cf71f26c35e3d55804380bbd745eb38f0a2e5ad21330138eeb6e77dbac"
+        ],
+        "mathlib/Mathlib/Data/Finset/Option.ir": [
+          16152,
+          "84b0d8437c9fb4c4df645b38869f6b602f34387de4758d77a9b9d4098e9421b3"
+        ],
+        "mathlib/Mathlib/Data/Finset/Option.olean": [
+          76808,
+          "c0be912d930412ffab675dfe60ccc76b1e2c354dd1bf2889a24529bda9beee41"
+        ],
+        "mathlib/Mathlib/Data/Finset/Option.olean.private": [
+          170440,
+          "1f1010f4949d17427db6702c71c0849c825fb678eea1733398915a35b5b6a389"
+        ],
+        "mathlib/Mathlib/Data/Finset/Option.olean.server": [
+          9240,
+          "ffe607719f3b60a3f5b156ff5bba79afe948bfc67fc8a48e8163c5868ca5897d"
+        ],
+        "mathlib/Mathlib/Data/Finset/Prod.ir": [
+          8760,
+          "337d10baf39ba31106625a31e8e2796a012012531a009b2c57d96cf298b9caef"
+        ],
+        "mathlib/Mathlib/Data/Finset/Prod.olean": [
+          173688,
+          "85715375842f59eecce64705e8cca2e4277a1ea0ed00f39b28ad9de1c2ecb9b0"
+        ],
+        "mathlib/Mathlib/Data/Finset/Prod.olean.private": [
+          991328,
+          "76272c12ee48609fe400cabdbadbbd0b2a2206f2f2760ddb59eb11ced3e051cb"
+        ],
+        "mathlib/Mathlib/Data/Finset/Prod.olean.server": [
+          20664,
+          "9be1c18d91804ae38bc0aa7211cbe002603da53f322d810207d0c1cf21ef6e24"
+        ],
+        "mathlib/Mathlib/Data/Finset/Sigma.ir": [
+          6744,
+          "cb55b611c6b76e17fb031bcb2ae9c159dc11d44cbd3dd92710595e1f72de0e56"
+        ],
+        "mathlib/Mathlib/Data/Finset/Sigma.olean": [
+          107616,
+          "2ce385d41c265702e3d4dd30ff03f987cac0a6bfeb8e8956ae1efe5b96901612"
+        ],
+        "mathlib/Mathlib/Data/Finset/Sigma.olean.private": [
+          338952,
+          "396af95f56f37248aed3d44e48c31f11998c51de901f55370a36f43f604febc1"
+        ],
+        "mathlib/Mathlib/Data/Finset/Sigma.olean.server": [
+          9440,
+          "5bb7f4366c7b1f9976f0163731033c8178fd74267fad42b4c9e8c7c1c7fece37"
+        ],
+        "mathlib/Mathlib/Data/List/Enum.ir": [
+          1560,
+          "a60aecdc329f62aac2947922c4a0f0dda45eb32c9c69fc600a74222cf80a3810"
+        ],
+        "mathlib/Mathlib/Data/List/Enum.olean": [
+          14512,
+          "b9ad718491dc5b20c2c6342148216d707b2f57bc22403228c384a9ab0e0e203e"
+        ],
+        "mathlib/Mathlib/Data/List/Enum.olean.private": [
+          22568,
+          "0aad51931c1e76fad56590deceb2d908af58a4fa90356c9995b1ae86060ecb52"
+        ],
+        "mathlib/Mathlib/Data/List/Enum.olean.server": [
+          2256,
+          "b2ec984cbb71f09adcb8a505cb2bbb437d7bae18a86ccc576b47fe304e9afe69"
+        ],
+        "mathlib/Mathlib/Data/List/MinMax.ir": [
+          12184,
+          "4b5ad2cd6ae9fe458947cde921052b21c2b84053247771e4ea839afd8cae02e9"
+        ],
+        "mathlib/Mathlib/Data/List/MinMax.olean": [
+          181688,
+          "dc34a230671629d868acd1450b3534ba7288467b2e7471bdc1a827815a94243b"
+        ],
+        "mathlib/Mathlib/Data/List/MinMax.olean.private": [
+          742144,
+          "2ecd3a1145b114443d23892d96c9c5c9b331457e1110eda7d3485a8f1411f929"
+        ],
+        "mathlib/Mathlib/Data/List/MinMax.olean.server": [
+          21904,
+          "ff0d52848c094c3f6ac3f2787beba32007940b86bbfaa097d1b79a383be5ab23"
+        ],
+        "mathlib/Mathlib/Data/List/OffDiag.ir": [
+          10480,
+          "9aabcb17abaea6b28653f28872f7e4cddcd2c88bc5138bd7e62318f35dc47d89"
+        ],
+        "mathlib/Mathlib/Data/List/OffDiag.olean": [
+          41656,
+          "807af2670057703f5c670e8e75a8541873f0508c31bd3ec2a75a5ebe0827c6a7"
+        ],
+        "mathlib/Mathlib/Data/List/OffDiag.olean.private": [
+          458688,
+          "c9404f8d41a0713356e78812935770a7e049c66200a19deb76286f7574763a2e"
+        ],
+        "mathlib/Mathlib/Data/List/OffDiag.olean.server": [
+          5096,
+          "ef5d0b3b3e4f1490c413bc5f0b83c3e02fe98be5d83a08c31691776c9e153baa"
+        ],
+        "mathlib/Mathlib/Data/Multiset/OrderedMonoid.ir": [
+          1896,
+          "10e5a2e7be755f3f16f9edd2044e9ca150ae5ebe8450ce538d263534a41c07f0"
+        ],
+        "mathlib/Mathlib/Data/Multiset/OrderedMonoid.olean": [
+          6872,
+          "642884a908c2373d2d95d746a481579d5e52a24f60cbf115fb0fd50e626b0b2c"
+        ],
+        "mathlib/Mathlib/Data/Multiset/OrderedMonoid.olean.private": [
+          13728,
+          "9b228895322379b168fcaac55643d79d7e36707e1fb2b116a0e700c2a55b75be"
+        ],
+        "mathlib/Mathlib/Data/Multiset/OrderedMonoid.olean.server": [
+          1416,
+          "47445bbb11a55c34b37d9df1b9a309125b09b7437a5bc2a28d4eb46a524babda"
+        ],
+        "mathlib/Mathlib/Data/Set/Lattice/Image.ir": [
+          1632,
+          "0e1c056e64c9a36946a5fb4fc8d78925d3eee56ae743f1b33a10870031943a70"
+        ],
+        "mathlib/Mathlib/Data/Set/Lattice/Image.olean": [
+          208176,
+          "c97ccb19c26f29622f557b9dafce0aa8eb00eca5fca52501e74066f4d37d9209"
+        ],
+        "mathlib/Mathlib/Data/Set/Lattice/Image.olean.private": [
+          651952,
+          "1a41c471856ae7134fc85993e8e688f239dfdd4e808d951626e14a58c549a4f6"
+        ],
+        "mathlib/Mathlib/Data/Set/Lattice/Image.olean.server": [
+          30808,
+          "6c2a113529a4e4e43d8e5d6bffd7a53fd7c595073ac24ea76cf6e5c67137e69b"
+        ],
+        "mathlib/Mathlib/Data/Set/Sigma.ir": [
+          1672,
+          "06d4ea1bb676cabb491643b7215d520c8e85d57b90394a429806dd03e39b380d"
+        ],
+        "mathlib/Mathlib/Data/Set/Sigma.olean": [
+          123776,
+          "cd6479702235ce7680b183c1a23839310d7f19af2b3b78b50e6fe84312bc70c7"
+        ],
+        "mathlib/Mathlib/Data/Set/Sigma.olean.private": [
+          754856,
+          "c8da6c7072b5dd5d9c16f9f2ef7229f5b255acd5d281725c3c2285097027f9b5"
+        ],
+        "mathlib/Mathlib/Data/Set/Sigma.olean.server": [
+          14672,
+          "cb362c7114959a6e39d632f9d87a2f140de6d49c51407f1dbca6415faca40f61"
+        ],
+        "mathlib/Mathlib/Order/CompleteLattice/Finset.ir": [
+          1808,
+          "467a44dde6dec2cd10803b4fdf4d0506f02d1a10b641faace6d4671d4ef04477"
+        ],
+        "mathlib/Mathlib/Order/CompleteLattice/Finset.olean": [
+          104392,
+          "7d0f73d47c1372f2993a6c1b3c995b51e6c101e93c4213ebdb8c05e10b9872c5"
+        ],
+        "mathlib/Mathlib/Order/CompleteLattice/Finset.olean.private": [
+          204656,
+          "11e8559121e13c20b9fcb7e593ccbc4a1ab526c005f2bc15685ea7c6efa65e0d"
+        ],
+        "mathlib/Mathlib/Order/CompleteLattice/Finset.olean.server": [
+          14104,
+          "5338fdde88be4a861db04f784c388c68125a1be7cc9c39a6651723934cf350cf"
+        ],
+        "mathlib/Mathlib/Tactic/Bound/Attribute.ir": [
+          436680,
+          "f87471a8b050d0963ab779b91e6836971dcf4e3c07c3b8b82a6e7d80aa6adbe2"
+        ],
+        "mathlib/Mathlib/Tactic/Bound/Attribute.olean": [
+          447512,
+          "84b5f68d4d0a6c6d95128bd5d6ddd6ee612a29bcbcbcb7b9e58d201e23750c5f"
+        ],
+        "mathlib/Mathlib/Tactic/Bound/Attribute.olean.private": [
+          999168,
+          "b15b17581d6b31c652e2e48a356efd9ea0cc23cdd56ec068c10b9c58d495124b"
+        ],
+        "mathlib/Mathlib/Tactic/Bound/Attribute.olean.server": [
+          9040,
+          "f7cffadf86b6b5ce3d99b901949c6ade44a1192eb2188d85834fab3618d0f437"
+        ],
+        "mathlib/Mathlib/Tactic/Bound/Init.ir": [
+          13832,
+          "21a8e2e8d6ce8acc4afa1a01b0611b0fa74074c39fac647f608dfe135ad06b6b"
+        ],
+        "mathlib/Mathlib/Tactic/Bound/Init.olean": [
+          14808,
+          "90c85120892feb36507320d42af4c48da5739e022e437aa838f8b74681f11636"
+        ],
+        "mathlib/Mathlib/Tactic/Bound/Init.olean.private": [
+          23696,
+          "2e8240c46621f10c06e1241c0f24eb151cb4480a46372100242ec9cddf97b524"
+        ],
+        "mathlib/Mathlib/Tactic/Bound/Init.olean.server": [
+          1384,
+          "69db3a2721012435898f85c64b7f70a4140d8194dc69347dec3d63ca0875b480"
+        ]
+      },
+      "normal": {
+        "sha256": "f9243ce1fcfd00e5a77fed4425ecd255cf98bf0472ad3391c7f4a71eb04dcc91",
+        "receipt": {
+          "scope": "ordinary portable replay of previously observed proof; separate from historical scored receipt",
+          "executing_version": "Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+          "checks": {
+            "modules": 2292,
+            "reported_regions": 11448,
+            "file_mapped_regions": 11427,
+            "non_file_mapped_regions": 21,
+            "ordinary_trust_header": 1025
+          },
+          "source_sha256": {
+            "AlphabetCounts.lean": "ab340702db5e125c4d29d6446845325b16eb8ad5d3c0f5e1e976651f4cb2d9d0",
+            "Contract.lean": "61c8d92c30a934c91aa025c27d24468619f6974fdc9154edba57d5deb701a55e",
+            "CountEvidence.lean": "7974d99f28bf04af3c8f58afd0c9c59977e5f05674db8e3981e92ad786c4657a",
+            "CountRaw.lean": "2ac11744a833f75e2de5ec6f26f1e1def58d868341f9d6dd733d786029600eea"
+          },
+          "declarations_sha256": "70e5e8c6d673bf5244ba12660ae472a2d67f112d140d5e90ff23ead6f4c1131a",
+          "dependency_query_sha256": "90f9976b919b6ac191f88e94839f0f5c424a99669e2b3a7869ed179941024f2a",
+          "local_provider_count": 16395,
+          "complete_provider_file_map_equals_original": false,
+          "local_lean_and_leanchecker": {
+            "lean": [
+              49968,
+              "1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554"
+            ],
+            "leanchecker": [
+              78224,
+              "cfde41cb11dde58c84e9c60c551fd104bb2fc1104ad44dca932a923120272a35"
+            ]
+          },
+          "two_tool_executables_equal_original": true,
+          "owned_products_equal_original": true,
+          "steps": [
+            {
+              "operation": "compile Contract",
+              "seconds": 1.095
+            },
+            {
+              "operation": "compile CountRaw",
+              "seconds": 1.039
+            },
+            {
+              "operation": "compile AlphabetCounts",
+              "seconds": 1.197
+            },
+            {
+              "operation": "compile CountEvidence",
+              "seconds": 4.943
+            },
+            {
+              "operation": "leanchecker --fresh CountEvidence",
+              "seconds": 65.742
+            },
+            {
+              "operation": "supplementary read-only dependency query",
+              "seconds": 0.942
+            }
+          ],
+          "dependencies_sha256": "e868fe7bddde50eb8dd47c2f1c34c5bde7e0d81805058e279dfb210573327179"
+        }
+      },
+      "optimized": {
+        "sha256": "2fe04a3bd719b054e563a3c05f47f6733c1ffe680f34f23c259e9f503abc57e6",
+        "receipt": {
+          "scope": "ordinary portable replay of previously observed proof; separate from historical scored receipt",
+          "executing_version": "Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+          "checks": {
+            "modules": 2292,
+            "reported_regions": 11448,
+            "file_mapped_regions": 11430,
+            "non_file_mapped_regions": 18,
+            "ordinary_trust_header": 1025
+          },
+          "source_sha256": {
+            "AlphabetCounts.lean": "ab340702db5e125c4d29d6446845325b16eb8ad5d3c0f5e1e976651f4cb2d9d0",
+            "Contract.lean": "61c8d92c30a934c91aa025c27d24468619f6974fdc9154edba57d5deb701a55e",
+            "CountEvidence.lean": "7974d99f28bf04af3c8f58afd0c9c59977e5f05674db8e3981e92ad786c4657a",
+            "CountRaw.lean": "2ac11744a833f75e2de5ec6f26f1e1def58d868341f9d6dd733d786029600eea"
+          },
+          "declarations_sha256": "70e5e8c6d673bf5244ba12660ae472a2d67f112d140d5e90ff23ead6f4c1131a",
+          "dependency_query_sha256": "90f9976b919b6ac191f88e94839f0f5c424a99669e2b3a7869ed179941024f2a",
+          "local_provider_count": 16395,
+          "complete_provider_file_map_equals_original": false,
+          "local_lean_and_leanchecker": {
+            "lean": [
+              49968,
+              "1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554"
+            ],
+            "leanchecker": [
+              78224,
+              "cfde41cb11dde58c84e9c60c551fd104bb2fc1104ad44dca932a923120272a35"
+            ]
+          },
+          "two_tool_executables_equal_original": true,
+          "owned_products_equal_original": true,
+          "steps": [
+            {
+              "operation": "compile Contract",
+              "seconds": 0.888
+            },
+            {
+              "operation": "compile CountRaw",
+              "seconds": 0.936
+            },
+            {
+              "operation": "compile AlphabetCounts",
+              "seconds": 1.102
+            },
+            {
+              "operation": "compile CountEvidence",
+              "seconds": 4.851
+            },
+            {
+              "operation": "leanchecker --fresh CountEvidence",
+              "seconds": 65.743
+            },
+            {
+              "operation": "supplementary read-only dependency query",
+              "seconds": 0.972
+            }
+          ],
+          "dependencies_sha256": "e868fe7bddde50eb8dd47c2f1c34c5bde7e0d81805058e279dfb210573327179"
+        }
+      }
+    },
+    "cache": {
+      "added": 0,
+      "missing": [],
+      "changed": {
+        "mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Basic.ir": [
+          2024,
+          "fd6293599c96665e4e7505727efeae53258565c234bf4370e5135617ec59f7d8"
+        ],
+        "mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Basic.olean": [
+          522088,
+          "5ea4cfa15d460fb3df56f390b461aa7412a62c7a4941a3a89d7d06df5f38c4d9"
+        ],
+        "mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Basic.olean.private": [
+          2160456,
+          "516aa1ab49469d2a52d354bdf972932ab97f46fe9b28b3aa7b9e0b703f71730d"
+        ],
+        "mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Basic.olean.server": [
+          71304,
+          "21979d0a924a1486789210a60627094088e85059a34e563be1f9498a08ceac55"
+        ],
+        "mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Sigma.ir": [
+          1920,
+          "845b44e11a211781e803c2e219569deeac9564f06a91cb77de3884523318c842"
+        ],
+        "mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Sigma.olean": [
+          56664,
+          "bf581bb26913f2f3d7ab96fde07772c1c3c79eed8445059e554052a63fb1d9b5"
+        ],
+        "mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Sigma.olean.private": [
+          132008,
+          "1360750b9d0ccbc5e54fb6a1270e4984efe2d60c060cffec57e05565255094af"
+        ],
+        "mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Sigma.olean.server": [
+          9120,
+          "5de572f2e6e006689c7799fd269a65f1d39576f8f240789bea3b85a22b8f4a6b"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Even.ir": [
+          7040,
+          "1c661268a801b447a9d076172473179e1c74ce154886c54a10c7b96b9c3b82b3"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Even.olean": [
+          122832,
+          "e0a3eb5240a71f0a860fe054be567e617e90d88f42820480ae5139d94eb2d618"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Even.olean.private": [
+          158848,
+          "60aa62afc3a4d51ff5928908ac0b15ea80919a0b482aec6ce9a55640dd47dcda"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Even.olean.server": [
+          13680,
+          "6b34ca8f6c272306f6220b78844e6d9425feaff5816e3c7dcb36a31ea2d012cb"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Pi/Basic.ir": [
+          31608,
+          "c364484dfda4bf11d04ed2e11b3ef66ed6156525923974e0d79520233549b453"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Pi/Basic.olean": [
+          402816,
+          "cf364ec8ffcc97b1f3411b6638682b4b423cbfc8b79adf8e2d916b024a98ed1a"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Pi/Basic.olean.private": [
+          242864,
+          "558a7d4ac436ebbccf2cb0df465104c40db7b3212a985e59612124257a66ac12"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Pi/Basic.olean.server": [
+          18504,
+          "b608bf797544302c401a27ec0c3153da538d0e82c4f9a5f7c4fc7981bb446a30"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Units/Equiv.ir": [
+          35688,
+          "a417ccc6a6c378dc7239fec619cc1633b0b678c7e4589b244b43d5643616108d"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Units/Equiv.olean": [
+          280016,
+          "586d652d5e5de7a6343c24c5beec7da5a8833567f95a9f5d58564428b01beaa0"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Units/Equiv.olean.private": [
+          137744,
+          "0f63cc9c856b3513663f7d643409e3a17f320d2431e7fb35101b97ae335e9b00"
+        ],
+        "mathlib/Mathlib/Algebra/Group/Units/Equiv.olean.server": [
+          18704,
+          "dce9ba0160ba52d49bd4e976fd46626100c100783f6f934a1710c6dd79e38332"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/Finset.ir": [
+          3224,
+          "2a69ac239ca239829f315045a64b8ade95c49d562b4f6bef9cb2db3273379426"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/Finset.olean": [
+          339088,
+          "2a0b6e659009651c2d1aa5fe860539707d2c1732f403845147cf4073d056673c"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/Finset.olean.private": [
+          884032,
+          "44d4e424036b9490cdf6c5675b6c3f0005dff9cd015ee04342e599235c882d5f"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/Finset.olean.server": [
+          49592,
+          "693980e3a208ceeee2abeb8170ea8fca261de344dcf0b2ce7c22b27fe501ddf2"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/List.ir": [
+          2232,
+          "3252c4a572d5e9faa3fc1941cbecd5a32935aac384f93e71da7aadfa3819e473"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/List.olean": [
+          146504,
+          "caf313472df16817feb479019f15ad7c69883380e8c51057a76dae8fb5139ade"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/List.olean.private": [
+          368888,
+          "e053538e94ecb7f4e47823e096dcd28d118b404cb4e1ebccd11ab8c8b4d2a33d"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/List.olean.server": [
+          16544,
+          "1fb95775e207afdb09e05b9f94f366762d4a8c6142583d0947ec6fdc3bc21d92"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/Multiset.ir": [
+          2520,
+          "21bb5e5a87d8c6e04e8e6aff805435707f679d83664f75798159ef0863c668a3"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/Multiset.olean": [
+          115832,
+          "eb84291eaa2d3a57f2a5f310636d73e0f63a2b398ee77d4af7f2f080a1c89212"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/Multiset.olean.private": [
+          129976,
+          "8919f78ce6078dcd9840431208ff81af1133558b2de9fdac87f52d532dcdb847"
+        ],
+        "mathlib/Mathlib/Algebra/Order/BigOperators/Group/Multiset.olean.server": [
+          10480,
+          "de5e23763aedae8f356f742149705859d49cbef60d5f26a202fe4742aab20784"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Lattice.ir": [
+          3920,
+          "4ccc20d1972405654ea7ef177c34be14d5426f785350003da700a53571a5489b"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Lattice.olean": [
+          67488,
+          "2581cfd1eeeb5934a7c1ba32d6350a8643990f035e91abb4507d4f0e669f4182"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Lattice.olean.private": [
+          96232,
+          "069af51e7fc0a4ef59600a0dc96ed8dd2ce0212fc360f26315da6164a7d667db"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Lattice.olean.server": [
+          7264,
+          "2a09e41cb077a25270672022af0ccd6be5f9651e91be8f37f9eba1e90c814739"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Nat.ir": [
+          2056,
+          "7fb3bb917da1ca494eee9e99135ca03086fdd845673cf845ec459223c0b39323"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Nat.olean": [
+          13576,
+          "5b8410818415a4fd420c18fb165fef1b464e7a53f49ff55a08ac1b8e2b8e28e7"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Nat.olean.private": [
+          18792,
+          "901fc49b8b2d2b074d3fb01d05a887c6370ac26ec320db0727d7fc04ad8d53ef"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Nat.olean.server": [
+          3048,
+          "bec759c6f3fcc75e1510463bd123b3bca74f6b004f97be5925f64bb3e6f5f021"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/OrderIso.ir": [
+          10680,
+          "3412302db519aefc40c135ebbb2e83c9da17577dcd468daf62566dccabb49864"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/OrderIso.olean": [
+          125744,
+          "3e5a496f121fd5d85ddba7c7866de683b7d3adb80cf729c0213286906320c193"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/OrderIso.olean.private": [
+          38016,
+          "5d65772976040dccbde68b75d91363c3ac71b0206981e9cb0326c6a264c30a59"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/OrderIso.olean.server": [
+          9240,
+          "f08bd266547def89b204f71cee1cd38c81ea4a962eb235a47b2cbe484d6ab719"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Synonym.ir": [
+          68688,
+          "f9d9a8379240d7eba7a81fa5e50026b5db36430839746e29cf63214c3cd7591e"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Synonym.olean": [
+          743064,
+          "aaf70c6dde36148cb4ecc0c5c756ccb2f083678ba96e1ea2b8fd62025ace9e37"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Synonym.olean.private": [
+          187072,
+          "7eb462b0f072aa5a6f920f6f37c74bacef488f7e3a2e4b1697f0740b17f89ba7"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Synonym.olean.server": [
+          63184,
+          "20f48dc89b0d2ad5394042348269712814aea5bf435022b22a74a84428611b07"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Unbundled/Abs.ir": [
+          65800,
+          "806a1e114dad9915c5ed40ef1829e33ad9d4fa8c1cc132ef58fca5c15929f80c"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Unbundled/Abs.olean": [
+          270600,
+          "6a35c23356481e7c02ecca4db0bd1740e7f4a413ddaee57833bbf6f60261f0dd"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Unbundled/Abs.olean.private": [
+          567968,
+          "9ca423212bac1c534216baaefc475c71e77943d826ef3daa3499703462963f4f"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Unbundled/Abs.olean.server": [
+          26144,
+          "d7fcc2206718bf6d958fb4be4c35013f2ef9c722211a049660bc6181432b184f"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Unbundled/Basic.ir": [
+          1888,
+          "ba8ebb73daf33b836ac78696e018c2ea8947405e0239cbc90c2e9403069600bb"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Unbundled/Basic.olean": [
+          389952,
+          "71c5bc6b8655b8e74ba04b7dfc644fe42846c52d04d937e77dec671a8fe1f24c"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Unbundled/Basic.olean.private": [
+          507544,
+          "db8bf0661c4016315cd1da92e207bf1142bff630de7a849e7e1e3d5868912244"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Group/Unbundled/Basic.olean.server": [
+          67240,
+          "6138aa515d57ba80b361481eeb2502b10bc75b092c3b9c102786be59a065f3df"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Canonical/Defs.ir": [
+          4992,
+          "f29c5fffac19ac6ad6a93e1de58705f4b3edbddcdef0991fbe6da252812e8dc3"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Canonical/Defs.olean": [
+          119256,
+          "f2a99914bd9118d145810d0ef361cfc34c20175281f8c4f1e4f69c86307e04da"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Canonical/Defs.olean.private": [
+          145048,
+          "8adad4ca173b5c54312466af5a6744ed30cd9c2346987c9001d5c04ffa6ce0de"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Canonical/Defs.olean.server": [
+          13480,
+          "aec2358fb86fe06283ed96ebab1cb7f47bc42a2a0cf0b87b095b841ffe5878a9"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Defs.ir": [
+          1712,
+          "c24d5ab13b704d89840523f2e53e1f91695ce9e06a38fa878a1105afacf05a33"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Defs.olean": [
+          131128,
+          "e9ac882147a28f988bb1e2197ee36e32f365a45cdc8c02fb37a087b1bf8a4cd8"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Defs.olean.private": [
+          112256,
+          "5c74b5206e4283366851c44a2c9c2ff9efca50d809a2572f88f966ed41978971"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Defs.olean.server": [
+          10024,
+          "a93c329b3041192b92a17ab69b9db4bef8c1c033a8604eda0ce9e10c89388467"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/OrderDual.ir": [
+          2000,
+          "7cd4c89ac3b34f748eec85763e1bc8b18e7e2c4bb6a02945ee16da2546b44c7e"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/OrderDual.olean": [
+          10776,
+          "51d4d8075f8b1832e23f52150dfd8e510f19c133ee124e04c8d393ca7fa9fd05"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/OrderDual.olean.private": [
+          22264,
+          "5bc8859077a7cb5ee544f9055f0610d26cb86b27e6f2174d41e116aae729f77f"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/OrderDual.olean.server": [
+          1688,
+          "368c33d744e3f2368d22d86bc65bcea34e50733587513ea536a84db56f3846e1"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/OrderDual.ir": [
+          1888,
+          "9d39b7006a5acb4a510650bba53dacd1a44834e1d9fb05cec23b5c3c22a5da77"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/OrderDual.olean": [
+          26280,
+          "51b11408dad27fc830e164341f21f284071240a1da821bca927d802447b166c4"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/OrderDual.olean.private": [
+          29816,
+          "445679cc29081446213536dcfa9c1d789b98ea2bc6aeb3e823480c415cc7aa95"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/OrderDual.olean.server": [
+          3960,
+          "cf3ffd1db3bd63e0d7d7320e72583122a3ad022270e1c652bd5c9e5a25c761b0"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/Pow.ir": [
+          2184,
+          "ca8072fcdc6aa58c4d2c675b8d7faaca5c123d909f1bf61b72d3e5b036eb4019"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/Pow.olean": [
+          153440,
+          "30fe13a8597c716d73b41df353c6ae026029bb2aa758aa60ef1554278695c43c"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/Pow.olean.private": [
+          230248,
+          "ddefe0fb0319c4e839ccec6701cc8e3f04303c56e8ed85ac1db6240a98f5af5c"
+        ],
+        "mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/Pow.olean.server": [
+          21624,
+          "dfd993cf71f26c35e3d55804380bbd745eb38f0a2e5ad21330138eeb6e77dbac"
+        ],
+        "mathlib/Mathlib/Data/Finset/Option.ir": [
+          16152,
+          "84b0d8437c9fb4c4df645b38869f6b602f34387de4758d77a9b9d4098e9421b3"
+        ],
+        "mathlib/Mathlib/Data/Finset/Option.olean": [
+          76808,
+          "c0be912d930412ffab675dfe60ccc76b1e2c354dd1bf2889a24529bda9beee41"
+        ],
+        "mathlib/Mathlib/Data/Finset/Option.olean.private": [
+          170440,
+          "1f1010f4949d17427db6702c71c0849c825fb678eea1733398915a35b5b6a389"
+        ],
+        "mathlib/Mathlib/Data/Finset/Option.olean.server": [
+          9240,
+          "ffe607719f3b60a3f5b156ff5bba79afe948bfc67fc8a48e8163c5868ca5897d"
+        ],
+        "mathlib/Mathlib/Data/Finset/Prod.ir": [
+          8760,
+          "337d10baf39ba31106625a31e8e2796a012012531a009b2c57d96cf298b9caef"
+        ],
+        "mathlib/Mathlib/Data/Finset/Prod.olean": [
+          173688,
+          "85715375842f59eecce64705e8cca2e4277a1ea0ed00f39b28ad9de1c2ecb9b0"
+        ],
+        "mathlib/Mathlib/Data/Finset/Prod.olean.private": [
+          991328,
+          "76272c12ee48609fe400cabdbadbbd0b2a2206f2f2760ddb59eb11ced3e051cb"
+        ],
+        "mathlib/Mathlib/Data/Finset/Prod.olean.server": [
+          20664,
+          "9be1c18d91804ae38bc0aa7211cbe002603da53f322d810207d0c1cf21ef6e24"
+        ],
+        "mathlib/Mathlib/Data/Finset/Sigma.ir": [
+          6744,
+          "cb55b611c6b76e17fb031bcb2ae9c159dc11d44cbd3dd92710595e1f72de0e56"
+        ],
+        "mathlib/Mathlib/Data/Finset/Sigma.olean": [
+          107616,
+          "2ce385d41c265702e3d4dd30ff03f987cac0a6bfeb8e8956ae1efe5b96901612"
+        ],
+        "mathlib/Mathlib/Data/Finset/Sigma.olean.private": [
+          338952,
+          "396af95f56f37248aed3d44e48c31f11998c51de901f55370a36f43f604febc1"
+        ],
+        "mathlib/Mathlib/Data/Finset/Sigma.olean.server": [
+          9440,
+          "5bb7f4366c7b1f9976f0163731033c8178fd74267fad42b4c9e8c7c1c7fece37"
+        ],
+        "mathlib/Mathlib/Data/List/Enum.ir": [
+          1560,
+          "a60aecdc329f62aac2947922c4a0f0dda45eb32c9c69fc600a74222cf80a3810"
+        ],
+        "mathlib/Mathlib/Data/List/Enum.olean": [
+          14512,
+          "b9ad718491dc5b20c2c6342148216d707b2f57bc22403228c384a9ab0e0e203e"
+        ],
+        "mathlib/Mathlib/Data/List/Enum.olean.private": [
+          22568,
+          "0aad51931c1e76fad56590deceb2d908af58a4fa90356c9995b1ae86060ecb52"
+        ],
+        "mathlib/Mathlib/Data/List/Enum.olean.server": [
+          2256,
+          "b2ec984cbb71f09adcb8a505cb2bbb437d7bae18a86ccc576b47fe304e9afe69"
+        ],
+        "mathlib/Mathlib/Data/List/MinMax.ir": [
+          12184,
+          "4b5ad2cd6ae9fe458947cde921052b21c2b84053247771e4ea839afd8cae02e9"
+        ],
+        "mathlib/Mathlib/Data/List/MinMax.olean": [
+          181688,
+          "dc34a230671629d868acd1450b3534ba7288467b2e7471bdc1a827815a94243b"
+        ],
+        "mathlib/Mathlib/Data/List/MinMax.olean.private": [
+          742144,
+          "2ecd3a1145b114443d23892d96c9c5c9b331457e1110eda7d3485a8f1411f929"
+        ],
+        "mathlib/Mathlib/Data/List/MinMax.olean.server": [
+          21904,
+          "ff0d52848c094c3f6ac3f2787beba32007940b86bbfaa097d1b79a383be5ab23"
+        ],
+        "mathlib/Mathlib/Data/List/OffDiag.ir": [
+          10480,
+          "9aabcb17abaea6b28653f28872f7e4cddcd2c88bc5138bd7e62318f35dc47d89"
+        ],
+        "mathlib/Mathlib/Data/List/OffDiag.olean": [
+          41656,
+          "807af2670057703f5c670e8e75a8541873f0508c31bd3ec2a75a5ebe0827c6a7"
+        ],
+        "mathlib/Mathlib/Data/List/OffDiag.olean.private": [
+          458688,
+          "c9404f8d41a0713356e78812935770a7e049c66200a19deb76286f7574763a2e"
+        ],
+        "mathlib/Mathlib/Data/List/OffDiag.olean.server": [
+          5096,
+          "ef5d0b3b3e4f1490c413bc5f0b83c3e02fe98be5d83a08c31691776c9e153baa"
+        ],
+        "mathlib/Mathlib/Data/Multiset/OrderedMonoid.ir": [
+          1896,
+          "10e5a2e7be755f3f16f9edd2044e9ca150ae5ebe8450ce538d263534a41c07f0"
+        ],
+        "mathlib/Mathlib/Data/Multiset/OrderedMonoid.olean": [
+          6872,
+          "642884a908c2373d2d95d746a481579d5e52a24f60cbf115fb0fd50e626b0b2c"
+        ],
+        "mathlib/Mathlib/Data/Multiset/OrderedMonoid.olean.private": [
+          13728,
+          "9b228895322379b168fcaac55643d79d7e36707e1fb2b116a0e700c2a55b75be"
+        ],
+        "mathlib/Mathlib/Data/Multiset/OrderedMonoid.olean.server": [
+          1416,
+          "47445bbb11a55c34b37d9df1b9a309125b09b7437a5bc2a28d4eb46a524babda"
+        ],
+        "mathlib/Mathlib/Data/Set/Lattice/Image.ir": [
+          1632,
+          "0e1c056e64c9a36946a5fb4fc8d78925d3eee56ae743f1b33a10870031943a70"
+        ],
+        "mathlib/Mathlib/Data/Set/Lattice/Image.olean": [
+          208176,
+          "c97ccb19c26f29622f557b9dafce0aa8eb00eca5fca52501e74066f4d37d9209"
+        ],
+        "mathlib/Mathlib/Data/Set/Lattice/Image.olean.private": [
+          651952,
+          "1a41c471856ae7134fc85993e8e688f239dfdd4e808d951626e14a58c549a4f6"
+        ],
+        "mathlib/Mathlib/Data/Set/Lattice/Image.olean.server": [
+          30808,
+          "6c2a113529a4e4e43d8e5d6bffd7a53fd7c595073ac24ea76cf6e5c67137e69b"
+        ],
+        "mathlib/Mathlib/Data/Set/Sigma.ir": [
+          1672,
+          "06d4ea1bb676cabb491643b7215d520c8e85d57b90394a429806dd03e39b380d"
+        ],
+        "mathlib/Mathlib/Data/Set/Sigma.olean": [
+          123776,
+          "cd6479702235ce7680b183c1a23839310d7f19af2b3b78b50e6fe84312bc70c7"
+        ],
+        "mathlib/Mathlib/Data/Set/Sigma.olean.private": [
+          754856,
+          "c8da6c7072b5dd5d9c16f9f2ef7229f5b255acd5d281725c3c2285097027f9b5"
+        ],
+        "mathlib/Mathlib/Data/Set/Sigma.olean.server": [
+          14672,
+          "cb362c7114959a6e39d632f9d87a2f140de6d49c51407f1dbca6415faca40f61"
+        ],
+        "mathlib/Mathlib/Order/CompleteLattice/Finset.ir": [
+          1808,
+          "467a44dde6dec2cd10803b4fdf4d0506f02d1a10b641faace6d4671d4ef04477"
+        ],
+        "mathlib/Mathlib/Order/CompleteLattice/Finset.olean": [
+          104392,
+          "7d0f73d47c1372f2993a6c1b3c995b51e6c101e93c4213ebdb8c05e10b9872c5"
+        ],
+        "mathlib/Mathlib/Order/CompleteLattice/Finset.olean.private": [
+          204656,
+          "11e8559121e13c20b9fcb7e593ccbc4a1ab526c005f2bc15685ea7c6efa65e0d"
+        ],
+        "mathlib/Mathlib/Order/CompleteLattice/Finset.olean.server": [
+          14104,
+          "5338fdde88be4a861db04f784c388c68125a1be7cc9c39a6651723934cf350cf"
+        ],
+        "mathlib/Mathlib/Tactic/Bound/Attribute.ir": [
+          436680,
+          "f87471a8b050d0963ab779b91e6836971dcf4e3c07c3b8b82a6e7d80aa6adbe2"
+        ],
+        "mathlib/Mathlib/Tactic/Bound/Attribute.olean": [
+          447512,
+          "84b5f68d4d0a6c6d95128bd5d6ddd6ee612a29bcbcbcb7b9e58d201e23750c5f"
+        ],
+        "mathlib/Mathlib/Tactic/Bound/Attribute.olean.private": [
+          999168,
+          "b15b17581d6b31c652e2e48a356efd9ea0cc23cdd56ec068c10b9c58d495124b"
+        ],
+        "mathlib/Mathlib/Tactic/Bound/Attribute.olean.server": [
+          9040,
+          "f7cffadf86b6b5ce3d99b901949c6ade44a1192eb2188d85834fab3618d0f437"
+        ],
+        "mathlib/Mathlib/Tactic/Bound/Init.ir": [
+          13832,
+          "21a8e2e8d6ce8acc4afa1a01b0611b0fa74074c39fac647f608dfe135ad06b6b"
+        ],
+        "mathlib/Mathlib/Tactic/Bound/Init.olean": [
+          14808,
+          "90c85120892feb36507320d42af4c48da5739e022e437aa838f8b74681f11636"
+        ],
+        "mathlib/Mathlib/Tactic/Bound/Init.olean.private": [
+          23696,
+          "2e8240c46621f10c06e1241c0f24eb151cb4480a46372100242ec9cddf97b524"
+        ],
+        "mathlib/Mathlib/Tactic/Bound/Init.olean.server": [
+          1384,
+          "69db3a2721012435898f85c64b7f70a4140d8194dc69347dec3d63ca0875b480"
+        ]
+      },
+      "normal": {
+        "sha256": "db7623a640c3589bbafb927ed20c040ecf921e4fb41a365c346a397a51ff8c52",
+        "receipt": {
+          "scope": "ordinary portable replay of previously observed proof; separate from historical scored receipt",
+          "executing_version": "Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+          "checks": {
+            "modules": 2292,
+            "reported_regions": 11448,
+            "file_mapped_regions": 11427,
+            "non_file_mapped_regions": 21,
+            "ordinary_trust_header": 1025
+          },
+          "source_sha256": {
+            "AlphabetCounts.lean": "ab340702db5e125c4d29d6446845325b16eb8ad5d3c0f5e1e976651f4cb2d9d0",
+            "Contract.lean": "61c8d92c30a934c91aa025c27d24468619f6974fdc9154edba57d5deb701a55e",
+            "CountEvidence.lean": "7974d99f28bf04af3c8f58afd0c9c59977e5f05674db8e3981e92ad786c4657a",
+            "CountRaw.lean": "2ac11744a833f75e2de5ec6f26f1e1def58d868341f9d6dd733d786029600eea"
+          },
+          "declarations_sha256": "70e5e8c6d673bf5244ba12660ae472a2d67f112d140d5e90ff23ead6f4c1131a",
+          "dependency_query_sha256": "90f9976b919b6ac191f88e94839f0f5c424a99669e2b3a7869ed179941024f2a",
+          "local_provider_count": 16395,
+          "complete_provider_file_map_equals_original": false,
+          "local_lean_and_leanchecker": {
+            "lean": [
+              49968,
+              "1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554"
+            ],
+            "leanchecker": [
+              78224,
+              "cfde41cb11dde58c84e9c60c551fd104bb2fc1104ad44dca932a923120272a35"
+            ]
+          },
+          "two_tool_executables_equal_original": true,
+          "owned_products_equal_original": true,
+          "steps": [
+            {
+              "operation": "compile Contract",
+              "seconds": 0.983
+            },
+            {
+              "operation": "compile CountRaw",
+              "seconds": 0.939
+            },
+            {
+              "operation": "compile AlphabetCounts",
+              "seconds": 1.103
+            },
+            {
+              "operation": "compile CountEvidence",
+              "seconds": 4.901
+            },
+            {
+              "operation": "leanchecker --fresh CountEvidence",
+              "seconds": 64.343
+            },
+            {
+              "operation": "supplementary read-only dependency query",
+              "seconds": 0.95
+            }
+          ],
+          "dependencies_sha256": "e868fe7bddde50eb8dd47c2f1c34c5bde7e0d81805058e279dfb210573327179"
+        }
+      },
+      "optimized": {
+        "sha256": "34b9551f0dac50729eee8e623b1cff1d23afed9d49f3308a11ea4409a90e8d26",
+        "receipt": {
+          "scope": "ordinary portable replay of previously observed proof; separate from historical scored receipt",
+          "executing_version": "Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+          "checks": {
+            "modules": 2292,
+            "reported_regions": 11448,
+            "file_mapped_regions": 11430,
+            "non_file_mapped_regions": 18,
+            "ordinary_trust_header": 1025
+          },
+          "source_sha256": {
+            "AlphabetCounts.lean": "ab340702db5e125c4d29d6446845325b16eb8ad5d3c0f5e1e976651f4cb2d9d0",
+            "Contract.lean": "61c8d92c30a934c91aa025c27d24468619f6974fdc9154edba57d5deb701a55e",
+            "CountEvidence.lean": "7974d99f28bf04af3c8f58afd0c9c59977e5f05674db8e3981e92ad786c4657a",
+            "CountRaw.lean": "2ac11744a833f75e2de5ec6f26f1e1def58d868341f9d6dd733d786029600eea"
+          },
+          "declarations_sha256": "70e5e8c6d673bf5244ba12660ae472a2d67f112d140d5e90ff23ead6f4c1131a",
+          "dependency_query_sha256": "90f9976b919b6ac191f88e94839f0f5c424a99669e2b3a7869ed179941024f2a",
+          "local_provider_count": 16395,
+          "complete_provider_file_map_equals_original": false,
+          "local_lean_and_leanchecker": {
+            "lean": [
+              49968,
+              "1b370cfcbf44e80d1b004ab1b1ab9a4c73951f9f7c242140bcff9bc577576554"
+            ],
+            "leanchecker": [
+              78224,
+              "cfde41cb11dde58c84e9c60c551fd104bb2fc1104ad44dca932a923120272a35"
+            ]
+          },
+          "two_tool_executables_equal_original": true,
+          "owned_products_equal_original": true,
+          "steps": [
+            {
+              "operation": "compile Contract",
+              "seconds": 0.933
+            },
+            {
+              "operation": "compile CountRaw",
+              "seconds": 1.047
+            },
+            {
+              "operation": "compile AlphabetCounts",
+              "seconds": 1.052
+            },
+            {
+              "operation": "compile CountEvidence",
+              "seconds": 4.947
+            },
+            {
+              "operation": "leanchecker --fresh CountEvidence",
+              "seconds": 62.04
+            },
+            {
+              "operation": "supplementary read-only dependency query",
+              "seconds": 0.93
+            }
+          ],
+          "dependencies_sha256": "e868fe7bddde50eb8dd47c2f1c34c5bde7e0d81805058e279dfb210573327179"
+        }
+      }
+    }
+  }
+}

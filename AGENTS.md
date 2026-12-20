@@ -1332,6 +1332,19 @@ entry point can be missing even when every existing link resolves. Stage both
 guides and the affected paths. Run the [guide and example checks](scripts/README.md#reader-guide).
 For release-specific commands test the actual release. For current examples
 build the current checkout. A shared version string cannot identify those bytes.
+For every change to a mathematical statement, bound, study, formal record or report,
+check the [count table](README.md#what-the-counts-mean) and [scope](audit/research/result-map/README.md#how-to-count-the-results).
+Update the topic register, both guides, maps and checks together. Recount each
+label from the source in both Python modes with [the count check](audit/research/result-map/counts.py).
+A project derivation may repeat a known result. A theorem can include several
+bounds. Explain the counting rule. Keep formal dependencies, solver obligations,
+statements and reports separate. Repeat the affected proofs and negative tests.
+Use the [line register](audit/research/result-map/LEAN.md) to find the formal
+declaration. Compare its actual hypotheses and conclusion with the
+statement in the source and in the PDF. For the [supplementary proof
+replays](audit/research/symmetric-response/README.md#repeat-the-checks),
+keep the fixed formula, analytic proof, decisions and executable checks
+separate. A read-only count cannot stand in for a kernel run.
 Run the [root Rust examples](scripts/check-reader-rust.py) in both Python modes.
 Use Cargo's artifact messages for separately compiled clients. The library
 can be in one directory and its dependencies in several others. A hard-coded

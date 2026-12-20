@@ -1,0 +1,23 @@
+{
+  "audit/formal/lean/PidFiniteConvergence.lean": "3b99c57000d6bf14077e8caf4de2f86d27f9654a8d984c9fc59d720947de84f8",
+  "audit/formal/lean/PidFiniteConvergence/Dependence.lean": "39419a78bd294abdf7d545083ae6207c7e1db9ffbe88c3c03d2545c8397f709e",
+  "audit/formal/lean/PidFiniteConvergence/Deterministic.lean": "e9dbd7c5b4578aabf92b76c0b8b684db4c1c1038dcdb033239b0076685c41610",
+  "audit/formal/lean/PidFiniteConvergence/FractionalCover.lean": "4ea504a565a69f5222c205e01050b750e780ed17cb02558fe08e0c32e2f5718c",
+  "audit/formal/lean/PidFiniteConvergence/LocalContinuity.lean": "ac390d977bce813c7e882f719f33fdaed106fd2b776304f7c119f01bb0483756",
+  "audit/formal/lean/PidFiniteConvergence/SupportChangeContinuity.lean": "f5b8b110f69e9d879edbc46948fa67153932540c2cf0ad791771fd6fe30c8370",
+  "audit/formal/lean/PidFiniteConvergence/SxEventBridge.lean": "cfedf974c73e11e56041013a47797462100f4b896235d6c4185c9ca0a232d77e",
+  "audit/formal/lean/PidFiniteConvergence/TwoSourceCountEventBridge.lean": "fa3a1c5450648da4c4768dbd88e261abf1bcd3051f5af4526a63631c83f8648a",
+  "audit/formal/lean/PidFiniteConvergence/TwoSourceMobiusAtomBridge.lean": "bc282ca506f50ac5af661b87b166cc76561a4da308ffe39892ad8df7f2fd875e",
+  "audit/formal/lean/PidFiniteConvergenceSemanticContract.lean": "79705d3313c4cc479b978449d404d4a49b60890d42050e8860c8b6dfebafd703",
+  "audit/formal/lean/PidFiniteConvergenceSxPid2AtomSemanticContract.lean": "536844605093f3aa3be480919de8c1fccff29f25930b3459a2cbfc995e739c47",
+  "audit/research/symmetric-response/FiniteAxioms.txt": "b2326b193824bdc95d5f9fda28566810e354c982e61c733e37dceeccd1612dd5",
+  "audit/research/symmetric-response/SymmetricChecks.lean": "5eac28fbd3c1d610db4b1de71e55bb35d6aa1419443fdae318f78aebc1a8eae9",
+  "audit/research/symmetric-response/SymmetricModel.lean": "1f08c40a7c9428e4952fd7fef07e302c92b36a7456d1b5ddc184ec9ee9661f0d",
+  "audit/research/symmetric-response/SymmetricProof.lean": "2763adfb88a3982307680b3f39fdeee32c2503733d995983a0adae952ecf1155",
+  "audit/research/symmetric-response/Terms.txt": "65a211563b35128e88fb306e0e4186c286a3d02fe941c0cf3c708609937fec49",
+  "audit/research/symmetric-response/controls/FalseCorner.lean.txt": "5c38ccbe695777c84ca30abb70ec5f8ca8d6848278ab71a20a20e3a2b4b499de",
+  "audit/research/symmetric-response/controls/FalseCorner.out": "737c8ed7d0d8d4809068bea11a4a54d4550fd402f90ae77139b7cc03e061976c",
+  "audit/research/symmetric-response/controls/FalseDirection.lean.txt": "58b0840070bad2fd5716dbf6ecc65e2211853a7fec8908a602c32fb90095dc9a",
+  "audit/research/symmetric-response/controls/FalseDirection.out": "e2ad6c0b87ad9dee6ac34675ed6f09996d88e9e49b86d9149ac8cd7fecd9daab",
+  "audit/research/symmetric-response/controls/Wrong.out": "94fc1bba652e8606119ccc0b2c730278e58276e6f2e6dfc02a9268e1b8905c29"
+}

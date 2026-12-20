@@ -1,0 +1,25 @@
+Wrong.lean:42:2: error: Type mismatch
+  Tendsto.eventually hu (Ioi_mem_nhds hx)
+has type
+  ∀ᶠ (x : ℕ) in atTop, 0 < u x
+but is expected to have type
+  ∀ᶠ (n : ℕ) in atTop, u n < 0
+Wrong.lean:72:2: error: Tactic `apply` failed: could not unify the conclusion of `eventually_positive_of_tendsto
+  (tendsto_event_mass event hcoord)`
+  ∀ᶠ (n : ℕ) in atTop, ∑ i ∈ event, mass n i < 0
+with the goal
+  ∀ᶠ (n : ℕ) in atTop, 0 < ∑ i ∈ event, mass n i
+
+Note: The full type of `eventually_positive_of_tendsto (tendsto_event_mass event hcoord)` is
+  0 < ∑ i ∈ event, limitMass i → ∀ᶠ (n : ℕ) in atTop, ∑ i ∈ event, mass n i < 0
+
+ι : Type u_1
+event : Finset ι
+mass : ℕ → ι → ℝ
+limitMass : ι → ℝ
+cell : ι
+hcoord : ∀ (i : ι), Tendsto (fun n => mass n i) atTop (𝓝 (limitMass i))
+hnonneg : ∀ (i : ι), 0 ≤ limitMass i
+hcell : cell ∈ event
+hpositive : 0 < limitMass cell
+⊢ ∀ᶠ (n : ℕ) in atTop, 0 < ∑ i ∈ event, mass n i

@@ -1,0 +1,19 @@
+SymmetricProof.lean:34:9: error: Tactic `unfold` failed to unfold `slope` in
+  (fun v => J (v - h)) = fun x =>
+    (((fun x => 1 + (x - h)) * fun y => Real.log (1 + (y - h))) +
+          (fun x => 1 - (x - h)) * fun y => Real.log (1 - (y - h)))
+        x /
+      2
+SymmetricProof.lean:54:9: error: Tactic `unfold` failed to unfold `slope` in
+  L s = fun x =>
+    (((fun x => s + x) * fun y => Real.log (1 + y / (2 - s))) + (fun x => s - x) * fun y => Real.log (1 - y / (2 - s)))
+        x /
+      2
+SymmetricProof.lean:58:27: error: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+SymmetricProof.lean:127:46: error: `dsimp` made no progress
+SymmetricProof.lean:132:46: error: `dsimp` made no progress

@@ -12,7 +12,7 @@ STEMS = ("research-routes", "research-decisions")
 ASSETS = {"topics.json"} | {
     stem + suffix for stem in STEMS for suffix in ("-source.svg", ".svg")
 }
-KINDS = dict(theorem=32, proposition=45, lemma=5, corollary=10)
+KINDS = dict(theorem=33, proposition=45, lemma=5, corollary=10)
 CODES = "ABCDEFGHIJ"
 
 
@@ -75,7 +75,7 @@ def validate(manifest, files):
             names.add(title)
             kinds[kind] += 1
             flags = evidence.split(",")
-            check(len(set(flags)) == len(flags) and set(flags) <= set("PRXBEOL"), "evidence")
+            check(len(set(flags)) == len(flags) and set(flags) <= set("PRXBEOLT"), "evidence")
     check(kinds == KINDS, "statement kinds")
     check([v.split()[0] for v in labels if "named statements" in v] == [str(len(names))],
           "statement total")
@@ -119,7 +119,7 @@ def self_test(manifest, files):
         data["A"]["statements"][0][1] = value
         reject(expected, **{"topics.json": json.dumps(data).encode()})
     for name, before, after, problem in (
-        ("research-routes", b"92 named", b"91 named", "statement total"),
+        ("research-routes", b"93 named", b"92 named", "statement total"),
         ("research-routes", b"F    Grouping", b"F    Other", "topic label F"),
         ("research-decisions", b"D   F   G", b"D   F   Z", "application topics"),
     ):
