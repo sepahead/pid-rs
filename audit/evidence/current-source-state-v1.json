@@ -51,44 +51,44 @@
     {
       "path": "output/pdf/certified-sxpid2-executable-assurance.pdf",
       "role": "generated_pdf_byte_identity_only",
-      "sha256": "1d8d38809f877dd4499b8fe79ebe9e469fa116aa1ba4cbc2d5d4e35bafd76800",
-      "size_bytes": 481102
+      "sha256": "324a4aea0a4698c45e6e1470aa9d43a3344f9019128cdaa448225514e90e634f",
+      "size_bytes": 554980
     },
     {
       "path": "output/pdf/dependency-colored-sxpid-concentration.pdf",
       "role": "generated_pdf_byte_identity_only",
-      "sha256": "2ec369aad99c7c9577dc6f7226f6984e5a8ae73288202c547fe48fa93e53dbaf",
-      "size_bytes": 842667
+      "sha256": "5fffa92b3df8b3d69523e7482fc23504994b48a4f78bd102ae28299905580414",
+      "size_bytes": 915813
     },
     {
       "path": "output/pdf/ecosystem-compatibility-audit.pdf",
       "role": "generated_pdf_byte_identity_only",
-      "sha256": "2292aa5c037d14b76ff94dad5d8f3d3e2a159fdbb1cd307c27ef3512231c69c4",
-      "size_bytes": 359829
+      "sha256": "eaf1f94636eef82f6497a528c2740c3c584232160760f9fe7931dff82c6874ee",
+      "size_bytes": 402222
     },
     {
       "path": "output/pdf/exact-log-product-sxpid2-assurance.pdf",
       "role": "generated_pdf_byte_identity_only",
-      "sha256": "51d8d0b5f34c05ff607a1e1a6348c6789ea46476e66362b74cb01f9af0a2d580",
-      "size_bytes": 373585
+      "sha256": "602eab8f67faa5aab1d23b6bdf1f8259dcc68daeedfcc53748e15ee17fc88dd7",
+      "size_bytes": 408331
     },
     {
       "path": "output/pdf/finite-alphabet-plugin-convergence.pdf",
       "role": "generated_pdf_byte_identity_only",
-      "sha256": "0bfa685f1c6d73e21be166c30af78e6e74337b54ee8a2b62c1d99bd0c0dd1511",
-      "size_bytes": 471617
+      "sha256": "f50565345de7fbb4dcb0713fc2b1324eb5cc00392b5bf21cfa33c157ff930a81",
+      "size_bytes": 529872
     },
     {
       "path": "output/pdf/formal-tool-adoption-audit.pdf",
       "role": "generated_pdf_byte_identity_only",
-      "sha256": "d983915c2ec288fdb4432c799f8b1b48de1ec1cd51138863f20184165e51f7e3",
-      "size_bytes": 381315
+      "sha256": "04e8e0803803dd4255eaec606077d19b6801c207b5400a7ea6e98ee559351c4d",
+      "size_bytes": 433983
     },
     {
       "path": "output/pdf/foundational-shared-exclusions-pid-audit.pdf",
       "role": "generated_pdf_byte_identity_only",
-      "sha256": "723057c3e2c04d87a2467105138094c4b95d1e5acb8a278cb543a877d5b44786",
-      "size_bytes": 374732
+      "sha256": "ec3c140d911d1507bcb423f00fcbde6e8ed8345cfc56aabee29675c01fa6c7c6",
+      "size_bytes": 419069
     },
     {
       "path": "output/pdf/ksg-m1a-composite-v4-process.pdf",
@@ -105,14 +105,14 @@
     {
       "path": "output/pdf/support-change-tolerant-averaged-sxpid-continuity.pdf",
       "role": "generated_pdf_byte_identity_only",
-      "sha256": "4e68897f9f06d8f69e5ecc46be6e30c16a336950b45fbbb3bab25c158224bee8",
-      "size_bytes": 356243
+      "sha256": "997bab972e056ed66585635fda751a7c933340cc89fdb3f5884dec33e84b4f83",
+      "size_bytes": 385290
     },
     {
       "path": "output/pdf/two-source-sxpid-count-atom-bridge.pdf",
       "role": "generated_pdf_byte_identity_only",
-      "sha256": "cccc71bf5bfd02097db7ce1b91bb617e37481c7e12f9adadc5da6477375a9ce6",
-      "size_bytes": 429739
+      "sha256": "81810546dba3718a04ace6b9d605bcef9c700a19acda9a59c04d9342df8ea7b5",
+      "size_bytes": 463315
     }
   ],
   "historical_release": {
@@ -592,8 +592,8 @@
       {
         "git_mode": "100644",
         "path": "PID_DISCOVERY_VERIFICATION_AND_DURABILITY_BLUEPRINT.pdf",
-        "sha256": "d49a2de87a85ae4d5d7ed626f146bb6eded46cf3d693f3bc4352adf4f9993987",
-        "size_bytes": 513213
+        "sha256": "2787726c7ccf7ad0fa077267df87930969ff2ecef1eed6b44734a55c8a31e7b1",
+        "size_bytes": 597533
       },
       {
         "git_mode": "100644",
@@ -6682,8 +6682,8 @@
       {
         "git_mode": "100644",
         "path": "audit/evidence/pid-discovery-verification-blueprint-authorship-2026-09-23.json",
-        "sha256": "bb0f2ec268b21c7c9b7b070625c1ca0682fe00cf1770f14ea84a965f69e2cf8d",
-        "size_bytes": 2043
+        "sha256": "c78a7e401bd1cf306a565326713cf1373ff95fc60ad87833362be4a67af9afad",
+        "size_bytes": 2044
       },
       {
         "git_mode": "100644",
@@ -6760,7 +6760,7 @@
       {
         "git_mode": "100644",
         "path": "audit/evidence/post-publication-custody-authorship-2026-09-23.json",
-        "sha256": "0c9afb010793d21a8a151280936958a3e8240e3334586f347597f07ef6a73535",
+        "sha256": "9cdc7e90cb703e1d502e69576f9c867bebbcea97f1630f313e5da487e5ded9b7",
         "size_bytes": 830
       },
       {
@@ -6790,8 +6790,8 @@
       {
         "git_mode": "100644",
         "path": "audit/evidence/post-publication-custody/header.tex",
-        "sha256": "e8635c294dab71057176c5a93f57109e454659c6f2d4e1c6819b766f4b3a5072",
-        "size_bytes": 3577
+        "sha256": "a0112b624b6f7564a9c61e4c69950c09a7a60ce37833f95272dc6318592cec04",
+        "size_bytes": 19803
       },
       {
         "git_mode": "100644",
@@ -18640,8 +18640,8 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/certified-sxpid2-executable-assurance.tex",
-        "sha256": "3fd115f468d251294636dde447316fc43ff6fdce1579ebc39f043aefdc2912e5",
-        "size_bytes": 87628
+        "sha256": "c9ace5fe966a869390cce1f56621ce491945c4ece562750a2bd70eaa6f2935cf",
+        "size_bytes": 87667
       },
       {
         "git_mode": "100644",
@@ -18670,14 +18670,14 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/dependency-colored-sxpid-concentration.tex",
-        "sha256": "79930e3806a5560a4d4f56aacbbbbd2c1eb0a205e03878627aadbab9c858e490",
-        "size_bytes": 108387
+        "sha256": "049c40d3174cccfdfee5411609e8780c3f9454f82105f3a51d4ebbb423ead58a",
+        "size_bytes": 108426
       },
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/ecosystem-compatibility-audit.tex",
-        "sha256": "afcc904724757b61c247be074e0b492545aa1cc8038bc6863b17185ef81f7a3d",
-        "size_bytes": 47173
+        "sha256": "a0a051a797e7c71c43549040aa660e5c8a6877b3ab4918a5edd81f6afdb07f7d",
+        "size_bytes": 47212
       },
       {
         "git_mode": "100644",
@@ -18760,8 +18760,8 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/exact-log-product-sxpid2-assurance.tex",
-        "sha256": "d9b6e69720744e8c781769f6435e081c8393ed3e75cfc654c87ab3013aae486e",
-        "size_bytes": 45187
+        "sha256": "67f34ffb0bf7b603fa3a59d4b67a74298afb395e325b9ab128d0d2255dafa330",
+        "size_bytes": 45226
       },
       {
         "git_mode": "100644",
@@ -19132,8 +19132,8 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/finite-alphabet-plugin-convergence.tex",
-        "sha256": "20c50a94a4176fa5352a44e855d573489e07e93312ad49dc6f6cdf8acab3730b",
-        "size_bytes": 69072
+        "sha256": "0620b75103f6f1e94f780e511ca831eff879e53a104deb2ffecf65cfc77eae75",
+        "size_bytes": 69111
       },
       {
         "git_mode": "100644",
@@ -19150,14 +19150,14 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/formal-tool-adoption-audit.tex",
-        "sha256": "d9d370e9e98c34e753555ff16fb3b78149c2a15d17a1d3c906a5da6a2c184189",
-        "size_bytes": 63726
+        "sha256": "94428adf29b09ec7ca450999c7aa972ff6c77680649c3216b402dba856594460",
+        "size_bytes": 63765
       },
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/foundational-shared-exclusions-pid-audit.tex",
-        "sha256": "2d0404cf56727fdafe9bc2046e80855f344c4bd028376a1157b1501cd0391f81",
-        "size_bytes": 54064
+        "sha256": "7567c5fab958f666dc126cf10c847d7ba1b8411b7626fc2cc92f2702e7e9d0cc",
+        "size_bytes": 54103
       },
       {
         "git_mode": "100644",
@@ -19330,7 +19330,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/mathematical-results-guide-current/edition.json",
-        "sha256": "92d81908a8a9302f1e07ff4316dca9812d6bdfae838bb6b1aec47b1a1fc6561e",
+        "sha256": "425c5ca8f573012712cc6cd304a97df226a3bec119f7a1062c3c10a06e406143",
         "size_bytes": 338348
       },
       {
@@ -19840,8 +19840,14 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/pid-discovery-verification-and-durability-blueprint-header.tex",
-        "sha256": "5a320a5328eddb67b0724e0c4c07da59c6f2524af5c8a8b6780e9d5af807ba72",
-        "size_bytes": 9208
+        "sha256": "f58e0e8b07cc63f0a4a1cfb0fb9eebeb9b4fce94e90369a5fa0e45db9aaf6487",
+        "size_bytes": 38652
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/formal/latex/pid-rs-formal-publication.sty",
+        "sha256": "0e9b3ec45b53793e5761791b2858fdeffc51efdedb17878bc5c7cf13e137c1a2",
+        "size_bytes": 23446
       },
       {
         "git_mode": "100644",
@@ -20445,6 +20451,12 @@
       },
       {
         "git_mode": "100644",
+        "path": "audit/formal/latex/sRGB_v4_ICC_IEC61966-2-1.icc",
+        "sha256": "049e05b4b9f85e2b65d43e1bed89e301d157f14ba8dadefe3a92e12814d763da",
+        "size_bytes": 3268
+      },
+      {
+        "git_mode": "100644",
         "path": "audit/formal/latex/signed-log-certificate-enclosure/body.tex",
         "sha256": "e0eb30a8044bfabde5ed33fb26d803ed04fecf15181dd3b991c2e445720310b7",
         "size_bytes": 48393
@@ -20644,8 +20656,8 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/support-change-tolerant-averaged-sxpid-continuity.tex",
-        "sha256": "cc6ec516257a4fd79f9688093899f57d6b0b056e08496a1852db9762312cf864",
-        "size_bytes": 33575
+        "sha256": "54a143dd8bc208597b106ea14aad32435df137e489a4011d43b0190c14a1d574",
+        "size_bytes": 33614
       },
       {
         "git_mode": "100644",
@@ -20662,8 +20674,8 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/two-source-sxpid-count-atom-bridge.tex",
-        "sha256": "79708485321165c84900754d33c8c6dc648694f9ddda9068ee335f45e997a371",
-        "size_bytes": 32393
+        "sha256": "567edac28f312eb5b8249cebb09fec038e53778be279b9f53dcf61b2195aa2ce",
+        "size_bytes": 32432
       },
       {
         "git_mode": "100644",
@@ -46918,8 +46930,8 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/certified-sxpid2-executable-assurance.pdf",
-        "sha256": "1d8d38809f877dd4499b8fe79ebe9e469fa116aa1ba4cbc2d5d4e35bafd76800",
-        "size_bytes": 481102
+        "sha256": "324a4aea0a4698c45e6e1470aa9d43a3344f9019128cdaa448225514e90e634f",
+        "size_bytes": 554980
       },
       {
         "git_mode": "100644",
@@ -46936,14 +46948,14 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/dependency-colored-sxpid-concentration.pdf",
-        "sha256": "2ec369aad99c7c9577dc6f7226f6984e5a8ae73288202c547fe48fa93e53dbaf",
-        "size_bytes": 842667
+        "sha256": "5fffa92b3df8b3d69523e7482fc23504994b48a4f78bd102ae28299905580414",
+        "size_bytes": 915813
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/ecosystem-compatibility-audit.pdf",
-        "sha256": "2292aa5c037d14b76ff94dad5d8f3d3e2a159fdbb1cd307c27ef3512231c69c4",
-        "size_bytes": 359829
+        "sha256": "eaf1f94636eef82f6497a528c2740c3c584232160760f9fe7931dff82c6874ee",
+        "size_bytes": 402222
       },
       {
         "git_mode": "100644",
@@ -46960,8 +46972,8 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/exact-log-product-sxpid2-assurance.pdf",
-        "sha256": "51d8d0b5f34c05ff607a1e1a6348c6789ea46476e66362b74cb01f9af0a2d580",
-        "size_bytes": 373585
+        "sha256": "602eab8f67faa5aab1d23b6bdf1f8259dcc68daeedfcc53748e15ee17fc88dd7",
+        "size_bytes": 408331
       },
       {
         "git_mode": "100644",
@@ -46972,8 +46984,8 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/finite-alphabet-plugin-convergence.pdf",
-        "sha256": "0bfa685f1c6d73e21be166c30af78e6e74337b54ee8a2b62c1d99bd0c0dd1511",
-        "size_bytes": 471617
+        "sha256": "f50565345de7fbb4dcb0713fc2b1324eb5cc00392b5bf21cfa33c157ff930a81",
+        "size_bytes": 529872
       },
       {
         "git_mode": "100644",
@@ -46996,14 +47008,14 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/formal-tool-adoption-audit.pdf",
-        "sha256": "d983915c2ec288fdb4432c799f8b1b48de1ec1cd51138863f20184165e51f7e3",
-        "size_bytes": 381315
+        "sha256": "04e8e0803803dd4255eaec606077d19b6801c207b5400a7ea6e98ee559351c4d",
+        "size_bytes": 433983
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/foundational-shared-exclusions-pid-audit.pdf",
-        "sha256": "723057c3e2c04d87a2467105138094c4b95d1e5acb8a278cb543a877d5b44786",
-        "size_bytes": 374732
+        "sha256": "ec3c140d911d1507bcb423f00fcbde6e8ed8345cfc56aabee29675c01fa6c7c6",
+        "size_bytes": 419069
       },
       {
         "git_mode": "100644",
@@ -47134,8 +47146,8 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/post-publication-custody-2026-09-02.pdf",
-        "sha256": "58910977f3204a1c8e051bf15605f05465927c2f89d4c54f60f6e74d5121d60f",
-        "size_bytes": 182579
+        "sha256": "d70a991a03ac658307d19994169fb2c3ca11ae923106866d12da1af305c94d86",
+        "size_bytes": 198546
       },
       {
         "git_mode": "100644",
@@ -47236,8 +47248,8 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/support-change-tolerant-averaged-sxpid-continuity.pdf",
-        "sha256": "4e68897f9f06d8f69e5ecc46be6e30c16a336950b45fbbb3bab25c158224bee8",
-        "size_bytes": 356243
+        "sha256": "997bab972e056ed66585635fda751a7c933340cc89fdb3f5884dec33e84b4f83",
+        "size_bytes": 385290
       },
       {
         "git_mode": "100644",
@@ -47272,8 +47284,8 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/two-source-sxpid-count-atom-bridge.pdf",
-        "sha256": "cccc71bf5bfd02097db7ce1b91bb617e37481c7e12f9adadc5da6477375a9ce6",
-        "size_bytes": 429739
+        "sha256": "81810546dba3718a04ace6b9d605bcef9c700a19acda9a59c04d9342df8ea7b5",
+        "size_bytes": 463315
       },
       {
         "git_mode": "100644",
@@ -47602,7 +47614,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-certified-sxpid2-claim.py",
-        "sha256": "f537ebc2108e4a5f3a0bb9c012b8eed7504c893eff75c97c27e1f7cf9c1f020f",
+        "sha256": "51eaee6f83e72b9c637cb2ab61528a9e6df3a8d58794f425d068c0cc173551b0",
         "size_bytes": 91174
       },
       {
@@ -48208,7 +48220,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-lean-toolchain-freeze.py",
-        "sha256": "15c59ddae7679f8ea8a1da85ce60e0c01d84cdfe7f6bf7bc786beceae66c6ca8",
+        "sha256": "912a6b6cbba7b78e8a1b13701c1948f5775b285f33613a5454593ba62d30b0cf",
         "size_bytes": 141265
       },
       {
@@ -48592,8 +48604,8 @@
       {
         "git_mode": "100755",
         "path": "scripts/check-pid-discovery-verification-blueprint-pdf.sh",
-        "sha256": "98a19ef08b9fed194bbf56ee8b1981535c33ad8838afb610cc486c1c8266d920",
-        "size_bytes": 46489
+        "sha256": "1ed9213fc560adb31f464a008fdb2cbe7ff692a0162b9836115dead8d9ca4a9c",
+        "size_bytes": 46215
       },
       {
         "git_mode": "100644",
@@ -48676,7 +48688,7 @@
       {
         "git_mode": "100755",
         "path": "scripts/check-post-publication-custody-pdf.sh",
-        "sha256": "f0194a749bbc92024938ee7eb17c94c78cc78587073fa94c85d9e674c8eed753",
+        "sha256": "7685ddda0725c8c03bb0a956d30b65b992cefc5230085aa92e598bff1002b993",
         "size_bytes": 7221
       },
       {
@@ -48688,8 +48700,8 @@
       {
         "git_mode": "100755",
         "path": "scripts/check-post-publication-custody.py",
-        "sha256": "eac57d399bc6b8a1c7558bdb933d31f4dcbcb9d9a80a1c1bb8e648fcd4cc77be",
-        "size_bytes": 42919
+        "sha256": "754aa6a34e9f46cc77c819cc8dd26f56f4fe8a283162ae6e1d9bd1374af24f9a",
+        "size_bytes": 43047
       },
       {
         "git_mode": "100644",
@@ -49072,7 +49084,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/current_guide.py",
-        "sha256": "2678726e15834b06be74272c8cb78c3ece2e04f57bc4a6a62157b12b3a0dd9f4",
+        "sha256": "73386c6e5d80d4f8f0bcc921eea79a5e539363da0ba8447fafe8a99f0e1e7386",
         "size_bytes": 4451
       },
       {
@@ -49256,8 +49268,8 @@
         "size_bytes": 8040
       }
     ],
-    "entries_sha256": "29b28215901d2accd7801a1c23fb2531602a3300fbd1b8e188ff0c3ca6acf6d7",
-    "entry_count": 8185
+    "entries_sha256": "d31bf1f0fe5ce329bec5ae93497472cdcc4c84d64e96281162bdc90a29ab0c46",
+    "entry_count": 8187
   },
   "subprojections": [
     {
@@ -49269,15 +49281,15 @@
       ]
     },
     {
-      "entries_sha256": "73b71b4e3db72c883c855940c52ca13b9a812391c19413e2950656139a70604a",
-      "entry_count": 2652,
+      "entries_sha256": "088cbdfeae1c3f61c6d4e87c7545252510a27481930bc4cd32e9a554f559a85f",
+      "entry_count": 2654,
       "name": "formal_sources_and_receipts",
       "selectors": [
         "audit/formal/"
       ]
     },
     {
-      "entries_sha256": "497b8fadef2c5a1a5d32a7829ec419dae5b72511341595c8c4e0523ad411dfc4",
+      "entries_sha256": "6cebef2b25f028f95e9feccd3c4ba21b6bb562125ac604ed99e730617ec57b7e",
       "entry_count": 79,
       "name": "generated_pdf_set",
       "selectors": [

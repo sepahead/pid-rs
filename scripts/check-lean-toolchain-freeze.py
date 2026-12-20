@@ -707,7 +707,7 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
         "d148606d7e2772e204cd5f686672d2fd981ed49b05d84e7796622675245ab6ab"
     ),
     "scripts/check-certified-sxpid2-claim.py": (
-        'f537ebc2108e4a5f3a0bb9c012b8eed7504c893eff75c97c27e1f7cf9c1f020f'
+        '51eaee6f83e72b9c637cb2ab61528a9e6df3a8d58794f425d068c0cc173551b0'
     ),
     "scripts/check-cargo-deny-toolchain-self-test.sh": (
         "f1cf41670f187b622b1da2d5ca03faebad4cdc8111dfe6de6ac53e769f8c15cf"

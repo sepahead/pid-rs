@@ -1,0 +1,462 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{pid-rs-formal-publication}[2026/12/20 pid-rs opaque sRGB formal-report publication architecture]
+
+% 100% opaque pre-blended sRGB stitched-leather publication design for the
+% standalone pdfTeX formal reports. Keeps pid-rs-report-tables.sty untouched
+% so historical table-style digests remain invariant, while matching the
+% shared pid-rs visual system (zero non-opaque ExtGState, zero SMask, zero
+% transparency groups, embedded sRGB IEC61966-2.1 OutputIntent).
+\RequirePackage{xcolor}
+\selectcolormodel{rgb}
+\RequirePackage{tikz}
+\usetikzlibrary{calc,patterns}
+\RequirePackage{eso-pic}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\RequirePackage{needspace}
+
+% Embed sRGB IEC61966-2.1 OutputIntent directly from pdfTeX so colors match
+% identically across Adobe Acrobat Reader and macOS Preview.
+\AtBeginDocument{%
+  \ifdefined\pdfobj
+    \immediate\pdfobj stream attr{/N 3} file{sRGB_v4_ICC_IEC61966-2-1.icc}%
+    \edef\PidFormalSrgbIccId{\the\pdflastobj}%
+    \immediate\pdfobj{<< /Type /OutputIntent /S /GTS_PDFA1 /OutputConditionIdentifier (sRGB IEC61966-2.1) /RegistryName (http://www.color.org) /Info (sRGB IEC61966-2.1) /DestOutputProfile \PidFormalSrgbIccId\space 0 R >>}%
+    \edef\PidFormalSrgbOiId{\the\pdflastobj}%
+    \pdfcatalog{/OutputIntents [ \PidFormalSrgbOiId\space 0 R ]}%
+  \fi
+}
+
+% Core shared pid-rs palette (identical tokens to pid-rs-workflow-publication.sty).
+\definecolor{PidCvLapis}{HTML}{1F3F60}
+\definecolor{PidCvInk}{HTML}{2C3E50}
+\definecolor{PidCvTurquoise}{HTML}{1F6968}
+\definecolor{PidCvMineral}{HTML}{D2E0E2}
+\definecolor{PidCvIvory}{HTML}{F7F3E9}
+\definecolor{PidCvBronze}{HTML}{916400}
+\definecolor{PidCvSaffron}{HTML}{B28218}
+\definecolor{PidCvMuted}{HTML}{596A73}
+
+% Extended midnight-sapphire stitched-leather & brushed-brass tokens.
+\definecolor{PidBannerDeep}{HTML}{0D1826}
+\definecolor{PidBannerMid}{HTML}{1B2E43}
+\definecolor{PidBannerIvory}{HTML}{FAF8F2}
+\definecolor{PidBannerChampagne}{HTML}{EADBB9}
+\definecolor{PidBannerGold}{HTML}{C2A874}
+\definecolor{PidBannerBronze}{HTML}{947642}
+\definecolor{PidHeaderGold}{HTML}{DCA520}
+
+\colorlet{PidPrimary}{PidCvLapis}
+\colorlet{PidSecondary}{PidCvTurquoise}
+\colorlet{PidAccent}{PidCvBronze}
+\colorlet{PidText}{PidCvInk}
+\colorlet{PidMuted}{PidCvMuted}
+\colorlet{PidRule}{PidCvMineral}
+\colorlet{PidSoft}{PidCvIvory}
+\colorlet{PidTableHeader}{PidCvMineral}
+\colorlet{PidTableStripe}{PidCvIvory}
+\colorlet{PidCodeBackground}{PidCvMineral!24!PidCvIvory}
+\colorlet{PidPanelFill}{PidCvIvory!46!white}
+
+\pagecolor{PidCvIvory}
+\color{PidCvInk}
+
+% Vector-only low-contrast paper grain (decorative only).
+\pgfdeclarepatternformonly{pidformalpapergrain}
+  {\pgfpoint{0pt}{0pt}}
+  {\pgfpoint{18pt}{18pt}}
+  {\pgfpoint{18pt}{18pt}}
+  {%
+    \pgfsetlinewidth{0.12pt}%
+    \pgfpathmoveto{\pgfpoint{1.5pt}{4.0pt}}%
+    \pgfpathlineto{\pgfpoint{6.5pt}{4.3pt}}%
+    \pgfpathmoveto{\pgfpoint{11.0pt}{12.0pt}}%
+    \pgfpathlineto{\pgfpoint{16.0pt}{11.7pt}}%
+    \pgfpathmoveto{\pgfpoint{4.0pt}{16.0pt}}%
+    \pgfpathlineto{\pgfpoint{8.0pt}{15.8pt}}%
+    \pgfusepath{stroke}%
+  }
+
+% Compact title-band rosette (100% opaque pre-blended sRGB).
+\pgfdeclarepatternformonly{pidformaltitlerosette}
+  {\pgfpoint{0pt}{0pt}}
+  {\pgfpoint{12pt}{12pt}}
+  {\pgfpoint{12pt}{12pt}}
+  {%
+    \pgfsetlinewidth{0.28pt}%
+    \pgfsetroundcap%
+    \pgfsetroundjoin%
+    \pgfpathmoveto{\pgfpoint{6pt}{0.7pt}}%
+    \pgfpathlineto{\pgfpoint{7.5pt}{4.5pt}}%
+    \pgfpathlineto{\pgfpoint{11.3pt}{6pt}}%
+    \pgfpathlineto{\pgfpoint{7.5pt}{7.5pt}}%
+    \pgfpathlineto{\pgfpoint{6pt}{11.3pt}}%
+    \pgfpathlineto{\pgfpoint{4.5pt}{7.5pt}}%
+    \pgfpathlineto{\pgfpoint{0.7pt}{6pt}}%
+    \pgfpathlineto{\pgfpoint{4.5pt}{4.5pt}}%
+    \pgfpathclose%
+    \pgfpathcircle{\pgfpoint{6pt}{6pt}}{0.42pt}%
+    \pgfusepath{stroke}%
+  }
+
+\newcommand{\PidFormalRosette}{%
+  \begin{scope}
+    \foreach \angle in {0,45,...,315}{%
+      \draw[PidCvSaffron!17!PidCvIvory,line width=0.28pt]
+        (0,0) -- (\angle:7.2mm);
+      \draw[PidCvTurquoise!17!PidCvIvory,line width=0.24pt]
+        (\angle:2.4mm) -- ({\angle+22.5}:5.2mm);
+    }
+    \draw[PidCvLapis!17!PidCvIvory,line width=0.28pt] (0,0) circle (4.8mm);
+    \draw[PidCvSaffron!17!PidCvIvory,line width=0.24pt,rotate=22.5] (0,0) rectangle (6.5mm,6.5mm);
+  \end{scope}%
+}
+
+\newcommand{\PidFormalPageGround}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \path[pattern=pidformalpapergrain,pattern color=PidCvMineral!24!PidCvIvory]
+      (current page.south west) rectangle (current page.north east);
+    \fill[PidBannerDeep!8!PidCvIvory]
+      (current page.north west) rectangle
+      ([yshift=-2.1mm]current page.north east);
+    \draw[PidBannerGold!26!PidCvIvory,line width=0.28pt]
+      ([yshift=-2.1mm]current page.north west) -- ([yshift=-2.1mm]current page.north east);
+    \fill[PidCvTurquoise!7!PidCvIvory]
+      ([yshift=2.1mm]current page.south west) rectangle
+      (current page.south east);
+    \draw[PidBannerGold!22!PidCvIvory,line width=0.26pt]
+      ([yshift=2.1mm]current page.south west) -- ([yshift=2.1mm]current page.south east);
+    \foreach \x in {0,12,...,204}{%
+      \draw[PidCvMineral!38!PidCvIvory,line width=0.25pt]
+        ([xshift=\x mm,yshift=-0.5mm]current page.north west) -- ++(6mm,-1.2mm);
+    }
+    \begin{scope}[shift={([xshift=-7.5mm,yshift=-7.5mm]current page.north east)}]
+      \PidFormalRosette
+    \end{scope}
+    \begin{scope}[shift={([xshift=7.5mm,yshift=7.5mm]current page.south west)},rotate=180]
+      \PidFormalRosette
+    \end{scope}
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureBG{\PidFormalPageGround}
+
+% --- 100%-Opaque Zero-ExtGState 38-SPI micro-stitched triple-blade rails -----
+\newcommand{\PidFormalStitchedBlade}[8]{%
+  \path let \p1=(#1), \p2=(#2) in
+    coordinate (pfsb@n) at (\x1,\y1)
+    coordinate (pfsb@f) at (\x2,\y1);
+  \pgfmathsetmacro{\pfsbHlOn}{0.56*(#6)}%
+  \pgfmathsetmacro{\pfsbHlOff}{(#6)+(#7)-\pfsbHlOn}%
+  \pgfmathsetmacro{\pfsbHlPh}{(#8)-0.22*(#6)}%
+  \draw[#5!60!PidCvIvory,line width=#3] (pfsb@n) -- (pfsb@f);
+  \draw[#5!48!black!22!PidCvIvory,line width=#4,line cap=round,
+    dash pattern=on #6pt off #7pt,dash phase=#8pt]
+    ([yshift=-0.045pt]pfsb@n) -- ([yshift=-0.045pt]pfsb@f);
+  \draw[#5!88!black!68!PidCvIvory,line width=#4,line cap=round,
+    dash pattern=on #6pt off #7pt,dash phase=#8pt]
+    (pfsb@n) -- (pfsb@f);
+  \draw[white!86!PidBannerChampagne!55!#5,line width=0.075pt,line cap=round,
+    dash pattern=on \pfsbHlOn pt off \pfsbHlOff pt,dash phase=\pfsbHlPh pt]
+    ([yshift=0.045pt]pfsb@n) -- ([yshift=0.045pt]pfsb@f);
+}
+
+\newcommand{\PidFormalTitleRail}{%
+  {\setlength{\parskip}{0pt}\par\noindent\begin{tikzpicture}[baseline=-0.064cm,x=1cm,y=1cm,sharp corners]
+    \pgfmathsetmacro{\rw}{\linewidth/1cm}%
+    \def\ry{0.060}%
+    \useasboundingbox (0,-0.072) rectangle (\rw,0.072);
+    \begin{scope}
+      \clip (0,{\ry cm - 0.38pt}) rectangle (\rw,{\ry cm + 0.38pt});
+      \PidFormalStitchedBlade{0,\ry}{\rw,\ry}{0.72pt}{0.38pt}{PidCvBronze}{1.02}{0.56}{0}
+    \end{scope}
+    \begin{scope}
+      \clip (0,-0.28pt) rectangle (\rw,0.28pt);
+      \PidFormalStitchedBlade{0,0}{\rw,0}{0.50pt}{0.28pt}{PidCvTurquoise!74!PidCvLapis}{0.96}{0.62}{-0.52}
+    \end{scope}
+    \begin{scope}
+      \clip (0,{-\ry cm - 0.36pt}) rectangle (\rw,{-\ry cm + 0.36pt});
+      \PidFormalStitchedBlade{0,-\ry}{\rw,-\ry}{0.66pt}{0.36pt}{PidHeaderGold}{1.00}{0.58}{-1.04}
+    \end{scope}
+  \end{tikzpicture}}%
+}
+
+% --- 100%-Opaque Low-Contrast Faceted 3-Stripe Author Underline --------------
+\newcommand{\PidFormalAuthorSubtleTripleStripe}[1][38mm]{%
+  \noindent\begin{tikzpicture}[x=1mm,y=1mm,sharp corners,baseline=0pt]
+    \pgfmathsetmacro{\aw}{#1/1mm}%
+    \pgfmathsetmacro{\kmax}{int(ceil(\aw/3.6)+1)}%
+    \useasboundingbox (0,0) rectangle (\aw,0.88);
+    \begin{scope}
+      \clip (0.65,0.04) -- ({\aw-0.65},0.04) -- (\aw,0.44) -- ({\aw-0.65},0.84) -- (0.65,0.84) -- (0,0.44) -- cycle;
+      \fill[PidHeaderGold!24!PidCvIvory] (0,0) rectangle (\aw,0.88);
+      \foreach \k in {0,...,\kmax}{%
+        \fill[PidBannerBronze!24!PidCvIvory]
+          ({\k*3.6-1.10},0) -- ({\k*3.6-0.10},0.88) -- ({\k*3.6+1.10},0.88) -- ({\k*3.6+0.10},0) -- cycle;
+        \fill[PidCvTurquoise!20!PidCvIvory]
+          ({\k*3.6+0.10},0) -- ({\k*3.6+1.10},0.88) -- ({\k*3.6+2.30},0.88) -- ({\k*3.6+1.30},0) -- cycle;
+      }
+    \end{scope}
+  \end{tikzpicture}%
+}
+
+% --- 100%-Opaque Mirrored Tri-Color Stitched Running Footer & Header ---------
+\newcommand{\PidFormalStripedFooterRule}[2][3.00]{%
+  \begin{tikzpicture}[baseline=-0.04cm,x=1cm,y=1cm,sharp corners]
+    \pgfmathsetmacro{\fw}{#2/1cm}%
+    \pgfmathsetmacro{\sw}{#1}%
+    \pgfmathsetmacro{\sone}{\sw/3.0}%
+    \pgfmathsetmacro{\stwo}{2.0*\sw/3.0}%
+    \useasboundingbox (0,-0.025) rectangle (\fw,0.025);
+    \draw[PidBannerBronze!54!PidCvLapis!14!PidCvIvory,line width=0.82pt] (\sw,0) -- (\fw,0);
+    \draw[PidCvLapis!45!PidBannerBronze!16!PidCvIvory,line width=0.24pt] (\sw,0.30pt) -- (\fw,0.30pt);
+    \draw[white!68!PidCvIvory,line width=0.26pt] (\sw,-0.36pt) -- (\fw,-0.36pt);
+    \draw[PidCvLapis!62!PidBannerBronze!30!PidCvIvory,line width=0.36pt,line cap=round,
+      dash pattern=on 1.24pt off 1.16pt] ({\sw+0.08},-0.065pt) -- ({\fw-0.04},-0.065pt);
+    \draw[PidBannerBronze!92!PidCvBronze!90!PidCvIvory,line width=0.30pt,line cap=round,
+      dash pattern=on 1.24pt off 5.96pt,dash phase=0pt] ({\sw+0.08},0pt) -- ({\fw-0.04},0pt);
+    \draw[PidCvTurquoise!78!PidCvLapis!90!PidCvIvory,line width=0.30pt,line cap=round,
+      dash pattern=on 1.24pt off 5.96pt,dash phase=-2.40pt] ({\sw+0.08},0pt) -- ({\fw-0.04},0pt);
+    \draw[PidHeaderGold!86!PidBannerChampagne!90!PidCvIvory,line width=0.30pt,line cap=round,
+      dash pattern=on 1.24pt off 5.96pt,dash phase=-4.80pt] ({\sw+0.08},0pt) -- ({\fw-0.04},0pt);
+    \draw[PidBannerChampagne!88!white!72!PidCvIvory,line width=0.10pt,line cap=round,
+      dash pattern=on 0.78pt off 1.62pt,dash phase=-0.23pt] ({\sw+0.08},0.05pt) -- ({\fw-0.04},0.05pt);
+    \begin{scope}
+      \clip (0,-0.55pt) -- (\sw,-0.55pt) -- ({\sw-0.07},0.55pt) -- (0,0.55pt) -- cycle;
+      \fill[PidBannerBronze!94!PidCvBronze] (0,-0.66pt) rectangle ({\sone*0.54},0.66pt);
+      \fill[PidBannerBronze!88!PidBannerGold] ({\sone*0.50},-0.66pt) rectangle ({\sone+0.06},0.66pt);
+      \fill[PidCvTurquoise!66!PidCvLapis!92!PidCvIvory]
+        ({\sone+0.03},-0.68pt) -- ({\stwo+0.03},-0.68pt) -- ({\stwo-0.04},0.68pt) -- ({\sone-0.04},0.68pt) -- cycle;
+      \fill[PidBannerGold!94!PidHeaderGold]
+        ({\stwo+0.03},-0.68pt) -- ({(\stwo+\sw)*0.52},-0.68pt) -- ({(\stwo+\sw)*0.52-0.04},0.68pt) -- ({\stwo-0.04},0.68pt) -- cycle;
+      \fill[PidBannerChampagne!72!PidHeaderGold]
+        ({(\stwo+\sw)*0.48},-0.68pt) -- ({\sw+0.04},-0.68pt) -- ({\sw-0.03},0.68pt) -- ({(\stwo+\sw)*0.48-0.04},0.68pt) -- cycle;
+    \end{scope}
+  \end{tikzpicture}%
+}
+
+\newcommand{\PidFormalStripedHeaderRule}[2][3.00]{%
+  \begin{tikzpicture}[baseline=-0.02cm,x=1cm,y=1cm,sharp corners]
+    \pgfmathsetmacro{\fw}{#2/1cm}%
+    \pgfmathsetmacro{\sw}{#1}%
+    \pgfmathsetmacro{\sone}{\sw/3.0}%
+    \pgfmathsetmacro{\stwo}{2.0*\sw/3.0}%
+    \useasboundingbox (0,-0.025) rectangle (\fw,0.025);
+    \draw[PidBannerBronze!54!PidCvLapis!14!PidCvIvory,line width=0.82pt] (0,0) -- ({\fw-\sw},0);
+    \draw[PidCvLapis!45!PidBannerBronze!16!PidCvIvory,line width=0.24pt] (0,0.30pt) -- ({\fw-\sw},0.30pt);
+    \draw[white!68!PidCvIvory,line width=0.26pt] (0,-0.36pt) -- ({\fw-\sw},-0.36pt);
+    \draw[PidCvLapis!62!PidBannerBronze!30!PidCvIvory,line width=0.36pt,line cap=round,
+      dash pattern=on 1.24pt off 1.16pt] (0.04,-0.065pt) -- ({\fw-\sw-0.08},-0.065pt);
+    \draw[PidBannerBronze!92!PidCvBronze!90!PidCvIvory,line width=0.30pt,line cap=round,
+      dash pattern=on 1.24pt off 5.96pt,dash phase=0pt] (0.04,0pt) -- ({\fw-\sw-0.08},0pt);
+    \draw[PidCvTurquoise!78!PidCvLapis!90!PidCvIvory,line width=0.30pt,line cap=round,
+      dash pattern=on 1.24pt off 5.96pt,dash phase=-2.40pt] (0.04,0pt) -- ({\fw-\sw-0.08},0pt);
+    \draw[PidHeaderGold!86!PidBannerChampagne!90!PidCvIvory,line width=0.30pt,line cap=round,
+      dash pattern=on 1.24pt off 5.96pt,dash phase=-4.80pt] (0.04,0pt) -- ({\fw-\sw-0.08},0pt);
+    \draw[PidBannerChampagne!88!white!72!PidCvIvory,line width=0.10pt,line cap=round,
+      dash pattern=on 0.78pt off 1.62pt,dash phase=-0.23pt] (0.04,0.05pt) -- ({\fw-\sw-0.08},0.05pt);
+    \begin{scope}
+      \clip ({\fw-\sw},0.55pt) -- (\fw,0.55pt) -- (\fw,-0.55pt) -- ({\fw-\sw+0.07},-0.55pt) -- cycle;
+      \fill[PidBannerChampagne!72!PidHeaderGold] ({\fw-\sw-0.04},-0.66pt) rectangle ({\fw-\sw+\sone*0.54},0.66pt);
+      \fill[PidBannerGold!94!PidHeaderGold] ({\fw-\sw+\sone*0.50},-0.66pt) rectangle ({\fw-\stwo+0.04},0.66pt);
+      \fill[PidCvTurquoise!66!PidCvLapis!92!PidCvIvory]
+        ({\fw-\stwo-0.03},0.68pt) -- ({\fw-\sone-0.03},0.68pt) -- ({\fw-\sone+0.04},-0.68pt) -- ({\fw-\stwo+0.04},-0.68pt) -- cycle;
+      \fill[PidBannerBronze!88!PidBannerGold]
+        ({\fw-\sone-0.03},0.68pt) -- ({\fw-\sone*0.48},0.68pt) -- ({\fw-\sone*0.48+0.04},-0.68pt) -- ({\fw-\sone+0.04},-0.68pt) -- cycle;
+      \fill[PidBannerBronze!94!PidCvBronze]
+        ({\fw-\sone*0.52},0.68pt) -- (\fw,0.68pt) -- (\fw,-0.68pt) -- ({\fw-\sone*0.52+0.04},-0.68pt) -- cycle;
+    \end{scope}
+  \end{tikzpicture}%
+}
+
+% --- 100%-Opaque Subtle 29-SPI Tri-Color Stitched Seam for Breakable Panels --
+\newcommand{\PidFormalTriStitchPath}[2]{%
+  \coordinate (pfts@a) at (#1);
+  \coordinate (pfts@b) at (#2);
+  \draw[PidBannerBronze!50!PidCvLapis!10!PidCvIvory,line width=0.60pt] (pfts@a) -- (pfts@b);
+  \draw[PidCvLapis!55!PidBannerBronze!18!PidCvIvory,line width=0.25pt,line cap=round,
+    dash pattern=on 1.22pt off 1.18pt]
+    ([xshift=0.03pt,yshift=-0.045pt]pfts@a) -- ([xshift=0.03pt,yshift=-0.045pt]pfts@b);
+  \draw[PidBannerBronze!82!PidCvBronze!42!PidCvIvory,line width=0.21pt,line cap=round,
+    dash pattern=on 1.22pt off 5.98pt,dash phase=0pt] (pfts@a) -- (pfts@b);
+  \draw[PidCvTurquoise!68!PidCvLapis!40!PidCvIvory,line width=0.21pt,line cap=round,
+    dash pattern=on 1.22pt off 5.98pt,dash phase=-2.40pt] (pfts@a) -- (pfts@b);
+  \draw[PidHeaderGold!76!PidBannerGold!44!PidCvIvory,line width=0.21pt,line cap=round,
+    dash pattern=on 1.22pt off 5.98pt,dash phase=-4.80pt] (pfts@a) -- (pfts@b);
+  \draw[PidBannerChampagne!86!white!52!PidCvIvory,line width=0.08pt,line cap=round,
+    dash pattern=on 0.80pt off 1.60pt,dash phase=-0.19pt]
+    ([xshift=-0.02pt,yshift=0.035pt]pfts@a) -- ([xshift=-0.02pt,yshift=0.035pt]pfts@b);
+}
+
+\newcommand{\PidFormalSectionRail}{%
+  {\setlength{\parskip}{0pt}\par\noindent\begin{tikzpicture}[baseline=-0.044cm,x=1cm,y=1cm,sharp corners]
+    \pgfmathsetmacro{\rw}{\linewidth/1cm}%
+    \def\subry{0.044}%
+    \useasboundingbox (0,-0.052) rectangle (\rw,0.052);
+    \begin{scope}
+      \clip (0,{\subry cm - 0.28pt}) rectangle (\rw,{\subry cm + 0.28pt});
+      \PidFormalStitchedBlade{0,\subry}{\rw,\subry}{0.52pt}{0.28pt}{PidCvBronze}{0.92}{0.54}{0}
+    \end{scope}
+    \begin{scope}
+      \clip (0,-0.22pt) rectangle (\rw,0.22pt);
+      \PidFormalStitchedBlade{0,0}{\rw,0}{0.40pt}{0.23pt}{PidCvTurquoise!74!PidCvLapis}{0.88}{0.58}{-0.49}
+    \end{scope}
+    \begin{scope}
+      \clip (0,{-\subry cm - 0.30pt}) rectangle (\rw,{-\subry cm + 0.30pt});
+      \PidFormalStitchedBlade{0,-\subry}{\rw,-\subry}{0.56pt}{0.31pt}{PidHeaderGold}{0.92}{0.54}{-0.97}
+    \end{scope}
+  \end{tikzpicture}}%
+}
+
+\makeatletter
+\renewcommand{\PidConfigureSections}{%
+  \titleformat{\section}
+    {\Large\sffamily\bfseries\color{PidCvLapis}}
+    {\thesection}{0.70em}{}
+    [\vspace{0.03em}\PidFormalSectionRail]
+  \titlespacing*{\section}{0pt}{1.10em}{0.44em}
+  \titleformat{\subsection}
+    {\large\sffamily\bfseries\color{PidCvTurquoise}}
+    {\thesubsection}{0.65em}{}
+  \titlespacing*{\subsection}{0pt}{0.92em}{0.32em}
+  \titleformat{\subsubsection}
+    {\normalsize\sffamily\bfseries\color{PidCvLapis}}
+    {\thesubsubsection}{0.58em}{}
+  \titlespacing*{\subsubsection}{0pt}{0.78em}{0.26em}
+}
+
+\renewcommand{\PidSetRunningHeads}[2]{%
+  \pagestyle{fancy}%
+  \fancyhf{}%
+  \fancyhead[L]{\footnotesize\sffamily\color{PidMuted}#1}%
+  \fancyhead[R]{\footnotesize\sffamily\color{PidMuted}#2}%
+  \fancyfoot[L]{\makebox[0pt][l]{\raisebox{9.5pt}[0pt][0pt]{\PidFormalStripedFooterRule{\textwidth}}}}%
+  \fancyfoot[C]{\footnotesize\sffamily\bfseries\color{PidCvBronze}\thepage}%
+  \setlength{\headheight}{14pt}%
+  \renewcommand{\headrulewidth}{0.38pt}%
+  \renewcommand{\headrule}{%
+    \nointerlineskip\vbox to 0pt{\vskip 1.8pt\hbox to\headwidth{\PidFormalStripedHeaderRule{\headwidth}\hss}\vss}}%
+  \fancypagestyle{pidfirst}{%
+    \fancyhf{}%
+    \fancyfoot[L]{\makebox[0pt][l]{\raisebox{9.5pt}[0pt][0pt]{\PidFormalStripedFooterRule{\textwidth}}}}%
+    \fancyfoot[C]{\footnotesize\sffamily\bfseries\color{PidCvBronze}\thepage}%
+    \renewcommand{\headrulewidth}{0pt}%
+    \renewcommand{\headrule}{}}%
+}
+
+\renewcommand{\PidReportTitle}[2]{%
+  {\sffamily\bfseries\fontsize{22}{26}\selectfont\color{PidCvLapis}#1\par}%
+  \vspace{0.42em}%
+  {\sffamily\fontsize{12}{14.5}\selectfont\color{PidCvTurquoise}#2\par}%
+}
+
+\renewcommand{\PidMakeTitle}{%
+  \begingroup
+  \thispagestyle{pidfirst}%
+  \noindent\begin{tikzpicture}[baseline=(current bounding box.south)]
+    \def\bandH{7.0mm}%
+    \path[use as bounding box] (0,0) rectangle (\linewidth,\bandH);
+    \fill[PidBannerDeep!12!PidCvIvory,rounded corners=2.5pt]
+      (0.32mm,-0.40mm) rectangle (\linewidth+0.32mm,\bandH-0.40mm);
+    \begin{scope}
+      \clip[rounded corners=2.4pt] (0,0) rectangle (\linewidth,\bandH);
+      \shade[left color=PidBannerDeep,middle color=PidBannerMid,right color=PidCvLapis!88!PidCvTurquoise]
+        (0,0) rectangle (\linewidth,\bandH);
+      \begin{scope}
+        \clip (1.08mm,1.08mm) rectangle (\linewidth-1.08mm,\bandH-1.08mm);
+        \path[pattern=pidformaltitlerosette,pattern color=white!4!PidBannerDeep]
+          (0,0) rectangle (0.2\linewidth,\bandH);
+        \path[pattern=pidformaltitlerosette,pattern color=white!6!PidBannerMid]
+          (0.2\linewidth,0) rectangle (0.4\linewidth,\bandH);
+        \path[pattern=pidformaltitlerosette,pattern color=white!8!PidBannerMid]
+          (0.4\linewidth,0) rectangle (0.6\linewidth,\bandH);
+        \path[pattern=pidformaltitlerosette,pattern color=white!6!PidCvLapis]
+          (0.6\linewidth,0) rectangle (0.8\linewidth,\bandH);
+        \path[pattern=pidformaltitlerosette,pattern color=white!4!PidCvLapis]
+          (0.8\linewidth,0) rectangle (\linewidth,\bandH);
+      \end{scope}
+    \end{scope}
+    \draw[PidBannerDeep!85!black,line width=0.46pt,rounded corners=2.4pt]
+      (0,0) rectangle (\linewidth,\bandH);
+    \draw[white!16!PidBannerMid,line width=0.20pt]
+      (1.8mm,\bandH-0.18mm) -- (\linewidth-1.8mm,\bandH-0.18mm);
+    \draw[PidBannerDeep!68!black,line width=1.48pt,rounded corners=1.20pt]
+      (0.62mm,0.62mm) rectangle (\linewidth-0.62mm,\bandH-0.62mm);
+    \draw[PidBannerDeep!55!black,line width=0.46pt,rounded corners=1.75pt]
+      (0.34mm,0.34mm) rectangle (\linewidth-0.34mm,\bandH-0.34mm);
+    \draw[PidBannerGold!52!PidBannerDeep,line width=0.30pt,rounded corners=1.75pt]
+      (0.34mm,0.34mm) rectangle (\linewidth-0.34mm,\bandH-0.34mm);
+    \draw[PidBannerDeep!55!black,line width=0.40pt,rounded corners=0.78pt]
+      (0.90mm,0.90mm) rectangle (\linewidth-0.90mm,\bandH-0.90mm);
+    \draw[PidBannerGold!40!PidBannerDeep,line width=0.25pt,rounded corners=0.78pt]
+      (0.90mm,0.90mm) rectangle (\linewidth-0.90mm,\bandH-0.90mm);
+    \draw[PidBannerDeep!45!black,line width=0.31pt,line cap=round,
+      dash pattern=on 1.45pt off 1.45pt,rounded corners=1.20pt]
+      ([xshift=0.035pt,yshift=-0.065pt]0.62mm,0.62mm) rectangle
+      ([xshift=0.035pt,yshift=-0.065pt]\linewidth-0.62mm,\bandH-0.62mm);
+    \draw[PidBannerGold!58!PidBannerDeep,line width=0.26pt,line cap=round,
+      dash pattern=on 1.45pt off 1.45pt,rounded corners=1.20pt]
+      (0.62mm,0.62mm) rectangle (\linewidth-0.62mm,\bandH-0.62mm);
+    \draw[PidBannerChampagne!44!PidBannerGold!58!PidBannerDeep,line width=0.10pt,line cap=round,
+      dash pattern=on 1.00pt off 1.90pt,dash phase=-0.20pt,rounded corners=1.20pt]
+      ([xshift=-0.02pt,yshift=0.04pt]0.62mm,0.62mm) rectangle
+      ([xshift=-0.02pt,yshift=0.04pt]\linewidth-0.62mm,\bandH-0.62mm);
+    \node[anchor=west,inner sep=0,text=PidBannerIvory,font=\sffamily\small\bfseries]
+      at (3.1mm,3.5mm) {PID-RS TECHNICAL REPORT SERIES};
+  \end{tikzpicture}%
+  \par\vspace{0.85em}%
+  {\raggedright\@title\par}%
+  \vspace{0.62em}%
+  {\raggedright\small\sffamily\color{PidMuted}\@author\hfill\@date\par}%
+  \vspace{0.14em}%
+  \PidFormalAuthorSubtleTripleStripe[38mm]\par
+  \vspace{0.34em}%
+  \PidFormalTitleRail%
+  \par\vspace{0.52em}%
+  \endgroup
+}
+
+\renewcommand{\PidConfigureAbstract}{%
+  \renewenvironment{abstract}{%
+    \par\vspace{0.18em}%
+    \begin{tcolorbox}[%
+      enhanced,breakable,frame hidden,
+      colback=PidPanelFill,arc=2.4pt,
+      left=4.6mm,right=4.6mm,top=2.4mm,bottom=2.4mm,
+      before skip=2pt,after skip=4pt,
+      overlay unbroken={%
+        \draw[PidBannerBronze!48!PidCvLapis!46!PidCvIvory,line width=0.46pt,rounded corners=2.4pt]
+          (frame.south west) rectangle (frame.north east);
+        \PidFormalTriStitchPath{[xshift=1.4mm,yshift=-0.75mm]frame.north west}{[xshift=-1.4mm,yshift=-0.75mm]frame.north east}
+        \PidFormalTriStitchPath{[xshift=1.4mm,yshift=0.75mm]frame.south west}{[xshift=-1.4mm,yshift=0.75mm]frame.south east}
+        \PidFormalTriStitchPath{[xshift=0.75mm,yshift=-1.4mm]frame.north west}{[xshift=0.75mm,yshift=1.4mm]frame.south west}
+        \PidFormalTriStitchPath{[xshift=-0.75mm,yshift=-1.4mm]frame.north east}{[xshift=-0.75mm,yshift=1.4mm]frame.south east}
+      },
+      overlay first={%
+        \draw[PidBannerBronze!48!PidCvLapis!46!PidCvIvory,line width=0.46pt]
+          (frame.south west) -- (frame.north west) -- (frame.north east) -- (frame.south east);
+        \PidFormalTriStitchPath{[xshift=1.4mm,yshift=-0.75mm]frame.north west}{[xshift=-1.4mm,yshift=-0.75mm]frame.north east}
+        \PidFormalTriStitchPath{[xshift=0.75mm,yshift=-1.4mm]frame.north west}{[xshift=0.75mm]frame.south west}
+        \PidFormalTriStitchPath{[xshift=-0.75mm,yshift=-1.4mm]frame.north east}{[xshift=-0.75mm]frame.south east}
+      },
+      overlay middle={%
+        \draw[PidBannerBronze!48!PidCvLapis!46!PidCvIvory,line width=0.46pt]
+          (frame.south west) -- (frame.north west) (frame.north east) -- (frame.south east);
+        \PidFormalTriStitchPath{[xshift=0.75mm]frame.north west}{[xshift=0.75mm]frame.south west}
+        \PidFormalTriStitchPath{[xshift=-0.75mm]frame.north east}{[xshift=-0.75mm]frame.south east}
+      },
+      overlay last={%
+        \draw[PidBannerBronze!48!PidCvLapis!46!PidCvIvory,line width=0.46pt]
+          (frame.north west) -- (frame.south west) -- (frame.south east) -- (frame.north east);
+        \PidFormalTriStitchPath{[xshift=1.4mm,yshift=0.75mm]frame.south west}{[xshift=-1.4mm,yshift=0.75mm]frame.south east}
+        \PidFormalTriStitchPath{[xshift=0.75mm]frame.north west}{[xshift=0.75mm,yshift=1.4mm]frame.south west}
+        \PidFormalTriStitchPath{[xshift=-0.75mm]frame.north east}{[xshift=-0.75mm,yshift=1.4mm]frame.south east}
+      }%
+    ]%
+    \begin{center}\small\sffamily\bfseries\color{PidCvLapis}\MakeUppercase{Abstract}\end{center}%
+    \vspace{-0.45em}%
+    \small\color{PidCvInk}%
+  }{%
+    \end{tcolorbox}\par\vspace{0.20em}%
+  }%
+}
+\makeatother

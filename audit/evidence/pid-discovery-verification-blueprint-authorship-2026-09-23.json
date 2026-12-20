@@ -2,14 +2,14 @@
   "author": "Sepehr Mahmoudian",
   "current": {
     "header": {
-      "bytes": 9208,
+      "bytes": 38652,
       "path": "audit/formal/latex/pid-discovery-verification-and-durability-blueprint-header.tex",
-      "sha256": "5a320a5328eddb67b0724e0c4c07da59c6f2524af5c8a8b6780e9d5af807ba72"
+      "sha256": "f58e0e8b07cc63f0a4a1cfb0fb9eebeb9b4fce94e90369a5fa0e45db9aaf6487"
     },
     "pdf": {
-      "bytes": 513213,
+      "bytes": 597533,
       "path": "PID_DISCOVERY_VERIFICATION_AND_DURABILITY_BLUEPRINT.pdf",
-      "sha256": "d49a2de87a85ae4d5d7ed626f146bb6eded46cf3d693f3bc4352adf4f9993987"
+      "sha256": "2787726c7ccf7ad0fa077267df87930969ff2ecef1eed6b44734a55c8a31e7b1"
     },
     "source": {
       "bytes": 115821,

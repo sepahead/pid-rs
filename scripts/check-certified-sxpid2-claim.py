@@ -229,10 +229,10 @@ EXPECTED_REVIEWED_EXECUTABLE_EVIDENCE_SHA256 = {
         "45672b32d57b0e7fcc4d6bb8830c7a152c09ff2cdc8edba5495f92b084f3edaa"
     ),
     "audit/formal/latex/certified-sxpid2-executable-assurance.tex": (
-        "3fd115f468d251294636dde447316fc43ff6fdce1579ebc39f043aefdc2912e5"
+        "c9ace5fe966a869390cce1f56621ce491945c4ece562750a2bd70eaa6f2935cf"
     ),
     "audit/formal/latex/exact-log-product-sxpid2-assurance.tex": (
-        "d9b6e69720744e8c781769f6435e081c8393ed3e75cfc654c87ab3013aae486e"
+        "67f34ffb0bf7b603fa3a59d4b67a74298afb395e325b9ab128d0d2255dafa330"
     ),
     "audit/tools/certified-sxpid/deny.toml": (
         "8f5451e9ef2ee389a212f3c55b0d58032f5fe119fcff7109b74eff6d8ce04c03"
@@ -244,10 +244,10 @@ EXPECTED_REVIEWED_EXECUTABLE_EVIDENCE_SHA256 = {
         "8e318585121bdbfa3bcfbbef9587855cfc5ee2bd3f35dcccac8c4e38d4488a37"
     ),
     "output/pdf/certified-sxpid2-executable-assurance.pdf": (
-        "1d8d38809f877dd4499b8fe79ebe9e469fa116aa1ba4cbc2d5d4e35bafd76800"
+        "324a4aea0a4698c45e6e1470aa9d43a3344f9019128cdaa448225514e90e634f"
     ),
     "output/pdf/exact-log-product-sxpid2-assurance.pdf": (
-        "51d8d0b5f34c05ff607a1e1a6348c6789ea46476e66362b74cb01f9af0a2d580"
+        "602eab8f67faa5aab1d23b6bdf1f8259dcc68daeedfcc53748e15ee17fc88dd7"
     ),
     "claims/SX-CERTIFIED-AVERAGED-PID2-001/failures/lean-exact-log-checker-adjudication-v1.md": (
         "646639199233515b72bf81b8f2843a781ae985abfde3cd1e77aa24691840c3e0"

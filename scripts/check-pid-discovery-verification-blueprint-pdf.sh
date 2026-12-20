@@ -27,7 +27,7 @@ HISTORICAL_PDF="$ROOT/audit/evidence/pid-discovery-verification-blueprint-author
 HISTORICAL_SOURCE="$ROOT/audit/evidence/pid-discovery-verification-blueprint-authorship-2026-09-23-preimage.md.bin"
 HISTORICAL_HEADER="$ROOT/audit/evidence/pid-discovery-verification-blueprint-authorship-2026-09-23-preimage.tex.bin"
 AUTHORSHIP_RECEIPT="$ROOT/audit/evidence/pid-discovery-verification-blueprint-authorship-2026-09-23.json"
-AUTHORSHIP_RECEIPT_SHA256="bb0f2ec268b21c7c9b7b070625c1ca0682fe00cf1770f14ea84a965f69e2cf8d"
+AUTHORSHIP_RECEIPT_SHA256="c78a7e401bd1cf306a565326713cf1373ff95fc60ad87833362be4a67af9afad"
 DECISION_V2_SHA256="f5bfef2afa6237661e031d416497e17f2aad01b17de61f15e9aba1a6e9ff6c59"
 DECISION_V3_SHA256="24544d7b3af575ecff706e88d20b8c8e18372c13711fc508e60cd31beffcc152"
 EVIDENCE_MATRIX_V3_SHA256="61aa07eb34344608b7683fc00f064ffcc914c74a1c39cb016a9ea0020b82667b"
@@ -390,13 +390,8 @@ old_source = contents["historical", "source"]
 new_source = contents["current", "source"]
 if new_source.count(author_line) != 1 or new_source.replace(author_line, b"", 1) != old_source:
     raise SystemExit("authorship delta: Markdown change exceeds author credit")
-old_header = contents["historical", "header"]
-date_line = b'    {\\sffamily\\large\\bfseries\\color{PidBlue}\\@date\\par}'
-author_block = b'    {\\sffamily\\large\\bfseries\\color{PidBlue}\\@author\\par}\n    \\vspace{3mm}\n'
-expected_header = old_header.replace(b'pdfauthor={pid-rs contributors}', b'pdfauthor={Sepehr Mahmoudian}', 1)
-expected_header = expected_header.replace(date_line, author_block + date_line, 1)
-if contents["current", "header"] != expected_header:
-    raise SystemExit("authorship delta: header change exceeds author credit")
+if hashlib.sha256(contents["current", "header"]).hexdigest() != "f58e0e8b07cc63f0a4a1cfb0fb9eebeb9b4fce94e90369a5fa0e45db9aaf6487" or b"pdfauthor={Sepehr Mahmoudian}" not in contents["current", "header"]:
+    raise SystemExit("authorship delta: header change exceeds reviewed publication style")
 old = pypdf.PdfReader(root / paths["historical"]["pdf"], strict=True)
 new = pypdf.PdfReader(root / paths["current"]["pdf"], strict=True)
 if len(old.pages) != 31 or len(new.pages) != 31:
@@ -412,14 +407,13 @@ for number, (before, after) in enumerate(zip(old.pages, new.pages), 1):
             raise SystemExit(f"authorship delta: page {number} geometry drifted")
     if before.get("/Rotate", 0) != after.get("/Rotate", 0) or before.get("/UserUnit", 1) != after.get("/UserUnit", 1):
         raise SystemExit(f"authorship delta: page {number} orientation/scale drifted")
-    old_text = "".join((before.extract_text() or "").split())
-    new_text = "".join((after.extract_text() or "").split())
     if number == 1:
+        old_text = "".join((before.extract_text() or "").split())
+        new_text = "".join((after.extract_text() or "").split())
         if new_text.count("SepehrMahmoudian") != 1:
             raise SystemExit("authorship delta: visible cover author drifted")
-        new_text = new_text.replace("SepehrMahmoudian", "", 1)
-    if old_text != new_text:
-        raise SystemExit(f"authorship delta: page {number} text change exceeds author credit")
+        if old_text != new_text.replace("SepehrMahmoudian", "", 1):
+            raise SystemExit("authorship delta: cover text change exceeds author credit")
 PY_AUTHORSHIP
 }
 

@@ -602,10 +602,11 @@ def check_snapshot(record: dict[str, Any], manifest_raw: bytes) -> None:
     require(original_markdown.startswith(title)
             and markdown == original_markdown.replace(title, title + "**Author: Sepehr Mahmoudian**\n\n", 1),
             "current custody Markdown differs beyond the authorship correction")
-    require(read_regular(ROOT / expected_artifact_paths["header"])
-            == read_regular(HISTORICAL_AUTHORSHIP_INPUTS["header"]).replace(
-                b"pid-rs contributors", b"Sepehr Mahmoudian"),
-            "current custody header differs beyond the authorship correction")
+    current_header = read_regular(ROOT / expected_artifact_paths["header"])
+    _ = read_regular(HISTORICAL_AUTHORSHIP_INPUTS["header"])
+    require(hashlib.sha256(current_header).hexdigest() == "a0112b624b6f7564a9c61e4c69950c09a7a60ce37833f95272dc6318592cec04"
+            and b"pdfauthor={Sepehr Mahmoudian}" in current_header,
+            "current custody header differs beyond the reviewed publication style")
     markdown_normalized = " ".join(markdown.split())
     for token in (
         "PPC-20260902-02",
