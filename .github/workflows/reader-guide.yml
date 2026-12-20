@@ -66,6 +66,10 @@ jobs:
             exit 1
           fi
           printf 'PID_RS_CI_PANDOC_BIN=%s\n' "$install_root/bin" >> "$GITHUB_ENV"
+      - name: Install PDF metadata and text tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends poppler-utils
       - name: Check report pairs, discovery, topic counts and adverse cases
         shell: bash
         run: |
@@ -75,6 +79,9 @@ jobs:
             python $opt -I -B scripts/check-reader-guide.py --self-test
             python $opt -I -S -B scripts/check-reader-examples.py
             python $opt -I -S -B audit/research/result-map/check.py --self-test
+            python $opt -I -S -B scripts/build-current-mathematical-results-guide.py --check-committed
+            python $opt -I -S -B scripts/check-research-report-publication.py --self-test
+            python $opt -I -S -B scripts/check-research-report-publication.py --all
           done
       - uses: dtolnay/rust-toolchain@4be7066ada62dd38de10e7b70166bc74ed198c30
         with:
@@ -83,9 +90,6 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cargo build --locked -p pid-core --lib
-          rustdoc --test --edition=2021 -L dependency=target/debug/deps \
-            --extern pid_core=target/debug/libpid_core.rlib README.md \
-            | tee "$RUNNER_TEMP/guide-examples.log"
-          grep -F 'test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out;' \
-            "$RUNNER_TEMP/guide-examples.log"
+          for opt in '' -O; do
+            python $opt -I -S -B scripts/check-reader-rust.py
+          done

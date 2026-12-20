@@ -71,20 +71,12 @@ def compile_and_read():
         env = dict(os.environ, CARGO_NET_OFFLINE="true", CARGO_BUILD_JOBS="1",
                    CARGO_INCREMENTAL="0", CARGO_PROFILE_DEV_DEBUG="0",
                    CARGO_TARGET_DIR=str(target / "target"))
-        command = ["cargo", "build", "--offline", "--locked", "--no-default-features",
-                   "-p", "pid-core", "--lib", "--message-format=json"]
-        output = subprocess.check_output(command, cwd=ROOT, env=env, text=True)
-        libraries = []
-        for line in output.splitlines():
-            message = json.loads(line)
-            if message.get("reason") == "compiler-artifact" and message["target"]["name"] == "pid_core":
-                libraries.extend(Path(path) for path in message["filenames"] if path.endswith(".rlib"))
-        require(len(libraries) == 1, "compiled pid-core library")
-        deps = target / "target/debug/deps"
+        sys.path.insert(0, str(ROOT / "scripts"))
+        from pid_core_build import build
+        links, _ = build(target / "target", env, "geometry", offline=True)
         client = target / "moments-client"
-        subprocess.run(["rustc", "--edition=2021", "--extern", "pid_core=" + str(libraries[0]),
-                        "-L", "dependency=" + str(deps), str(HERE / "public_moments.rs"),
-                        "-o", str(client)], cwd=ROOT, env=env, check=True)
+        subprocess.run(["rustc", *links, str(HERE / "public_moments.rs"), "-o", str(client)],
+                       cwd=ROOT, env=env, check=True)
         cases = (HERE / "cases.txt").read_bytes()
         raw = subprocess.check_output([str(client)], input=cases)
         result = read_cases(cases, raw)

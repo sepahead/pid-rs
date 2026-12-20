@@ -11,6 +11,12 @@ later edits, repeat the [guide checks](scripts/README.md#reader-guide). The
 review tag, the two controller loss functions, two occupancy data sets and the
 scope of the 92 selected mathematical statements. No release or claim was promoted.
 
+The first guide preflight could not link the three programs on Rust 1.100.1.
+The current mathematical guide and the certified two-source check also rejected changed documentation. Follow
+[the repairs and commands](audit/evidence/reader-guide-2026-12-20.md#recovery-after-the-first-hosted-check)
+for the affected clients and the guide. Check all hosted results on the
+exact revision before treating that revision as integrated.
+
 Read [pages 56–74](output/pdf/mathematical-results-guide-current.pdf) together with the [evidence and failure record](audit/research/sensor-decisions/EXTENSION.md). The project now connects three questions.
 
 1. For a known categorical matching rule, a probability identity explains which sign and cost conclusions hold under independence of every proper input vector from the target. A comparison of 24-case models separates signed information from losses after storage.

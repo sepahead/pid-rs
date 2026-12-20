@@ -2007,7 +2007,7 @@ Run `python3 -ISB audit/research/three-source-supported-states/replay.py` and re
 
 The [synergy-bound example](../audit/research/two-source-synergy-bound-example/README.md) compares two continuity bounds with the actual signed synergy change for two fixed categorical tables. From its study directory, run `python3 -I -S -B example.py --check`, `python3 -I -S -B verify_numbers.py` and `python3 -I -S -B verify_signed_synergy.py`. Repeat the commands with `-O` before `-I` for the optimized interpreter. The aggregate PDF gate runs all six checks. The last program reconstructs the signed atom from event counts. Rational arithmetic determines the sign and verifies rounding for these tables. The leaf builder’s `--check` compares freshly typeset bytes with the shipped PDF. Its `--check-committed` mode verifies the source and PDF digests, metadata, searchable text, embedded fonts and links without typesetting.
 
-The [November mathematical results guide](../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) has a
+The [current mathematical results guide](../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) has a
 [separate PDF](../output/pdf/mathematical-results-guide-current.pdf). Run
 `python3 -I -S -B scripts/build-current-mathematical-results-guide.py --check` to rebuild and
 compare the canonical bytes. On a different typesetting installation, `--check-committed` verifies
@@ -4281,14 +4281,28 @@ for opt in '' -O; do
   python3 $opt -I -B scripts/check-reader-guide.py --self-test || exit 1
   python3 $opt -I -S -B scripts/check-reader-examples.py || exit 1
   python3 $opt -I -S -B audit/research/result-map/check.py --self-test || exit 1
+  python3 $opt -I -S -B scripts/check-reader-rust.py || exit 1
 done
-cargo build --locked -p pid-core --lib
-rustdoc --test --edition=2021 -L dependency=target/debug/deps \
-  --extern pid_core=target/debug/libpid_core.rlib README.md
 ```
 
-These commands assume Cargo's default build directory. Require three passed
-examples and none ignored. Also run the publication, release, method and
+The [Rust check](check-reader-rust.py) builds in a new directory. It uses
+[Cargo's artifact messages](https://doc.rust-lang.org/cargo/reference/external-tools.html#compiler-messages)
+to locate the library and dependencies. See the [common build check](pid_core_build.py).
+The staged and working root README must agree. Each of the three reviewed
+programs must match its recorded text, compile and run at its actual line.
+After editing a program, first review the inputs, assertions and expected
+result. Test the changed example before recording its new digest. Keep
+the three runtime failures and broken import as separate controls.
+After checking changes to the [guide inputs](../audit/formal/latex/mathematical-results-guide-current/edition.json),
+run the two checks below before the final source-state step. Use a host with
+the registered publication tools for the second command.
+
+```sh
+python3 -I -S -B scripts/build-current-mathematical-results-guide.py --check-committed
+python3 -I -S -B scripts/build-current-mathematical-results-guide.py --check
+```
+
+Require three passed examples and none ignored. Also run the publication, release, method and
 source checks for the change. Read the actual text and compare it with the
 primary sources. The [review record](../audit/evidence/reader-guide-2026-12-20.md)
 explains the scope. A valid link can still lead to an unsuitable conclusion.

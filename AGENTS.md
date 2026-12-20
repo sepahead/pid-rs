@@ -1320,8 +1320,25 @@ entry point can be missing even when every existing link resolves. Stage both
 guides and the affected paths. Run the [guide and example checks](scripts/README.md#reader-guide).
 For release-specific commands test the actual release. For current examples
 build the current checkout. A shared version string cannot identify those bytes.
+Run the [root Rust examples](scripts/check-reader-rust.py) in both Python modes.
+Use Cargo's artifact messages for separately compiled clients. The library
+can be in one directory and its dependencies in several others. A hard-coded
+intermediate directory failed on Rust 1.100.1. Test the original client with
+a fresh build, the locked dependencies and the intended features.
 Verify all figure values and labels against the data, including units, loss,
 sample selection, missing classes and denominators. A digest only binds bytes.
+
+When editing the scripts guide, also check the [reviewed documentation](scripts/check-certified-sxpid2-claim.py).
+Review the changed text. Run that check and its self-test in both modes.
+Update current hashes in dependency order. Keep the historical ones fixed.
+After freezing the operational files, review any changed inputs of the
+[current guide profile](audit/formal/latex/mathematical-results-guide-current/edition.json).
+Check the exact changed sources and their effects. Keep earlier receipts.
+Keep the [reader](scripts/current_guide.py) outside that profile to avoid a
+circular digest. Reconcile its expected counts and digest after review.
+Run both checks of the [current guide](scripts/README.md#reader-guide) before
+emitting the source state. The profile includes operational files as well as
+printed content. A passing source-state check alone can miss a stale guide.
 
 Complete one coherent milestone and run its applicable causal, source-consistency, package, and
 scientific gates. Use the mandatory Rust/API and publication checks stated above when those

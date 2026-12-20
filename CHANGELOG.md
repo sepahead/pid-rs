@@ -7,6 +7,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- [Repair standalone Rust checks](audit/evidence/reader-guide-2026-12-20.md#recovery-after-the-first-hosted-check). Read the exact build paths from Cargo. Test each root example at its own line. Repair the geometry, heuristic and sensor checks, require exact heuristic replay and review the current guide inputs. Preserve the three failures of the first hosted check. Bind both report readers to the complete publication record.
+
 - [Connect the reader guide to the report inventory](READING_INDEX.md). Distinguish the
   current examples from the July tag, give both controller losses, separate the room and
   office data and correct the scope of the grouping and recoding comparisons. Update the

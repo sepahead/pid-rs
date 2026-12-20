@@ -23,16 +23,11 @@ def compile_and_run(work: Path):
     target = work / "target"
     environment = dict(os.environ, CARGO_NET_OFFLINE="true", CARGO_BUILD_JOBS="1",
                        CARGO_TARGET_DIR=str(target), CARGO_INCREMENTAL="0", CARGO_PROFILE_DEV_DEBUG="0")
-    subprocess.run(["cargo", "build", "--offline", "--locked", "--no-default-features",
-                    "--features", "experimental-heuristics", "-p", "pid-core", "--lib"],
-                   cwd=ROOT, env=environment, check=True)
-    deps = target / "debug/deps"
-    libraries = list(deps.glob("libpid_core-*.rlib"))
-    if len(libraries) != 1:
-        raise RuntimeError(f"expected one fresh pid-core library, received {len(libraries)}")
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from pid_core_build import build
+    links, _ = build(target, environment, "sketch", offline=True)
     binary = work / ("probe.exe" if os.name == "nt" else "probe")
-    subprocess.run(["rustc", "--edition=2021", "--extern", "pid_core="+str(libraries[0]),
-                    "-L", "dependency="+str(deps), str(HERE / "probe.rs"), "-o", str(binary)],
+    subprocess.run(["rustc", *links, str(HERE / "probe.rs"), "-o", str(binary)],
                    cwd=ROOT, env=environment, check=True)
     raw = work / "native.tsv"
     with raw.open("wb") as out:
@@ -60,5 +55,9 @@ def main():
                       "stream_mutations_refused":len(fields["active_mutations"]),
                       "scientific_json_sha256":hashlib.sha256(result).hexdigest(),
                       "byte_match_with_retained_result":result==recorded},sort_keys=True))
+    if result != recorded:
+        raise ValueError("the numerical checks ran, but the result differs from the retained bytes")
+
+
 if __name__=="__main__":
     main()

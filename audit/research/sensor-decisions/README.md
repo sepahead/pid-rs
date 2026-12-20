@@ -238,29 +238,20 @@ installed stable extension. These are bit comparisons on a specified
 build. Different upstream logarithms can change the products. Investigate
 a difference before using an output from another build.
 
-To reproduce the records with the same compiler, run the following from the
-repository root. Give Cargo a fresh target directory outside the checkout.
-The example uses a directory from `mktemp`. Keep the outputs for comparison.
+From the repository root, use the [replay program](replay_exchange.py)
+with the same compiler to repeat the measurement. It builds the locked
+library twice, in debug and release mode. It reads the artifact paths
+from Cargo for each build. It compiles the original Rust caller and
+requires all 257 records to match byte for byte. The release caller
+uses optimization and thin link-time optimization. Keep the two
+compiler logs and result streams in the printed directory.
 
 ```sh
 (
   set -eu
-  folder=audit/research/sensor-decisions
-  CARGO_TARGET_DIR="$(mktemp -d)"
-  export CARGO_TARGET_DIR
-  printf '%s\n' "$CARGO_TARGET_DIR"
-  cargo build --locked -p pid-core --lib
-  cargo build --locked --release -p pid-core --lib
-  for profile in debug release; do
-    target="$CARGO_TARGET_DIR/$profile"
-    set --
-    if [ "$profile" = release ]; then set -- -O -C lto=thin; fi
-    rustc -D warnings --edition=2021 "$@" \
-      --extern "pid_core=$target/libpid_core.rlib" \
-      -L "dependency=$target/deps" "$folder/exchange.rs" -o "$target/emit"
-    "$target/emit" > "$target/records.txt"
-    cmp "$target/records.txt" "$folder/exchange-records.txt"
-  done
+  work="$(mktemp -d)"
+  printf '%s\n' "$work"
+  python3 -I -S -B audit/research/sensor-decisions/replay_exchange.py "$work/exchange"
 )
 ```
 

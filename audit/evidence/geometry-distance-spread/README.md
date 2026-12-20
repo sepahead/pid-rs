@@ -10,7 +10,7 @@ The correction subtracts a represented common offset before updating the scaled 
 
 ## Replay
 
-From the repository root, the first command checks the saved original and corrected readings, their rational comparisons and the negative controls. The second builds the selected public Rust library with default features disabled and reads all 102 inputs through its public entry point. It needs the locked Cargo dependencies in the offline cache and a matching Rust toolchain.
+From the repository root, the first command checks the saved original and corrected readings, their rational comparisons and the negative controls. The second builds the selected public Rust library with default features disabled and reads all 102 inputs through its public entry point. It needs the locked Cargo dependencies in the offline cache and a matching Rust toolchain. The [build check](../../../scripts/pid_core_build.py) finds the library and dependencies in Cargo's messages. The test compares the fresh output with the retained bytes after checking the numerical results.
 
 ```sh
 python3 -B audit/evidence/geometry-distance-spread/replay.py --recorded

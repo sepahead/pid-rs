@@ -141,13 +141,14 @@ coverage. They cannot establish novelty or validity.
 Use `git archive` separately for each input revision. Use a fresh
 `CARGO_TARGET_DIR` for each build. With Rust 1.99.1 on Apple silicon,
 `cargo build --offline --locked -p pid-core --lib` built both libraries.
-For the original examples, extract each complete Rust block into a file.
-Pass `--edition=2021`, `-L dependency=TARGET/debug/deps` and
+For the original examples I extracted each complete Rust block into a file.
+That run passed `--edition=2021`, `-L dependency=TARGET/debug/deps` and
 `--extern pid_core=TARGET/debug/libpid_core.rlib` to `rustc`, with
-`TARGET` replaced by that revision's build directory. Run each successful
-executable. The current categorical example printed −0.4055 and 0.2877 nats.
+`TARGET` replaced by that revision's build directory. I ran each successful
+executable. That layout assumption failed on a newer build tool. The current categorical example printed −0.4055 and 0.2877 nats.
 The continuous call printed 0.760 nats. The revised three examples
-ran together with [the rustdoc command](../../scripts/README.md#reader-guide).
+ran together under rustdoc with the same paths. Use the
+[current command](../../scripts/README.md#reader-guide) for subsequent checks.
 
 At 516ccb8, the three [Rust examples](../../crates/pid-core/examples)
 ran in release mode using the locked dependencies. The office example
@@ -251,3 +252,195 @@ with no guarantee of identical rendering on another platform. Check links
 and actions using the publication tests. Print fidelity, paper profile and
 embedded PDF fonts do not apply to the changed Markdown and SVG files.
 This review makes no change to the installed PDF editions.
+
+## Recovery after the first hosted check
+
+**G8. Did the examples run?** On commit
+`b2d7396d1855095327b647823c32607d2b039f25`, the
+[first guide job](https://github.com/sepahead/pid-rs/actions/runs/50599983214)
+found the three root examples. It built the library with Rust 1.100.1 on
+Linux. All three imports then failed with E0463. No example ran. The
+retrieved full log had SHA-256
+`a171923bf397d94bc6be2eb75347d2f257d94b95c6b1a11278d53b131ed113b8`.
+GitHub can expire logs. The commit preserves the command.
+
+In a local export, Rust 1.99.1 ran the three examples with relative and
+absolute dependency paths. Rust 1.100.1 rejected both. On that host,
+the previous path omitted directories containing the new build's
+dependencies. Keeping the compiler, source and library fixed and adding
+the directories from the same build let all three run. The hosted failure
+log alone cannot identify the missing file. Cargo treats the
+[intermediate layout](https://doc.rust-lang.org/cargo/reference/build-cache.html)
+as internal. Read its
+[artifact messages](https://doc.rust-lang.org/cargo/reference/external-tools.html)
+for the current build.
+
+Two separate advisory reviews examined the source and failure log before
+discussion. Both requested evidence for each example, stale artifact
+controls, a fresh build and a hostile runtime test. One review preferred
+adding temporary Cargo examples in a separate export. This would test
+ordinary programs but would omit the Markdown test procedure. The other
+review replaced a program by an empty function in memory. The old fence
+count accepted the change. The new [reader](../../scripts/check-reader-rust.py)
+checks the three complete program bodies, the staged and working text,
+the line of each successful test and the total. These are automated
+reviews with shared inputs, without independent human review.
+
+I considered leaving the command unchanged, skipping the step, using an
+older compiler, using absolute paths alone, guessing a new directory,
+scanning the whole target, maintaining copies, adding a new workspace
+member, including the root guide in crate documentation, using a private
+export, running only the crate's own tests and using the emitted paths.
+The first and fourth failed here. Skipping and crate-only testing omit
+the root guide. Pinning the compiler leaves current users without a
+check. Guessing and scanning can miss files or admit stale ones. Copies
+can drift. A workspace member or a new crate document changes another
+interface. I kept rustdoc and used the locked build's own messages.
+The extra work is a fresh compilation, a successful run and four
+deliberate failures. Revisit the export option if Cargo no longer
+identifies the necessary files.
+
+At the three example lines, a changed assertion must panic in the
+corresponding program alone. A separate missing import must fail at
+compilation in the first program. Each control requires two other
+successes. Five source changes and twelve build-message changes test
+omission, substitution and ambiguous or stale inputs. A separate
+export with workspace version 0.9.1 and the unchanged 0.9.0 lockfile
+failed at the locked build in both Python modes. The [commands](../../scripts/README.md#reader-guide)
+also ran with an ambient Cargo target containing unrelated artifacts.
+The selected build used a fresh path with spaces. These checks assume
+a trusted local toolchain and a stable checkout. They cannot establish
+the truth of a new example that a future editor approves by digest.
+
+**G9. Other clients.** On Rust 1.100.1, the previous
+[geometry replay](geometry-distance-spread/README.md) and sensor
+command failed to import the library. The [heuristic replay](heuristic-sketch-sample-size.md)
+found zero libraries in its assumed directory. All three now use
+[one build procedure](../../scripts/pid_core_build.py). The feature sets
+are empty, default and experimental heuristics with its continuous
+prerequisite, respectively. The [sensor replay](../research/sensor-decisions/replay_exchange.py)
+retains separate debug and release builds and checks all 257 records
+in each. The robot study's [original client](../research/robot-wrist-copied-target/rust/original/run.py)
+reads an earlier build with specific file hashes. It is a historical
+input. Use its [published replay](../research/robot-wrist-copied-target/rust/README.md)
+for the retained measurements.
+
+A one-bit control exposes a second issue. In an isolated export, replace
+the first `s.to_bits()` in the [probe](heuristic-sketch-check/probe.rs)
+by `s.to_bits() ^ u64::from(n == 4 && k == 1 && !wide && !swapped)`.
+With Rust 1.99.1 the first endpoint changes from `3fe5b990b1cb3fb4` to
+`3fe5b990b1cb3fb5`. The numerical tolerance still holds. The earlier
+`--build` reported a byte mismatch but returned zero. The revised command
+reports the same mismatch and exits with an error. Both Python modes
+gave the same result. This additional check distinguishes a replay of
+the exact record from a result within tolerance. The six other stream
+controls, tolerances and original result files are unchanged.
+
+**G10. Which documents were checked?** The same
+[hosted CI](https://github.com/sepahead/pid-rs/actions/runs/50599984526)
+refused the changed `AGENTS.md` at the
+[guide check](https://github.com/sepahead/pid-rs/actions/runs/50599984526/job/156132484583)
+and the changed `scripts/README.md` at the
+[certified two-source check](https://github.com/sepahead/pid-rs/actions/runs/50599984526/job/156132484929).
+The local aggregate stopped at the same guide input. The first
+commit changed six registered files. Its own source manifest passed.
+That manifest does not replace either document check.
+
+The scripts guide adds the image-source rule and the reader checks,
+updates the mutation count and identifies the current edition. Its
+two-source definitions, scope and commands are unchanged. Only the
+current scripts-guide entry changes in the corresponding claim reader.
+The operational checks bind this reader, the contributor guide, scripts
+guide and changelog. The historical Lean records remain fixed. Review
+the current mathematical guide inputs after those changes and before
+generating the source manifest. Keep every earlier input and the PDF,
+text, font and link requirements. The new build clients also belong in
+the input list. None of these operations grants a new scientific or
+formal result.
+
+### Scope of the local recheck
+
+On Apple silicon, I repeated the three root programs, the 102 geometry
+inputs, the heuristic sample-size study and both sensor builds on Rust
+1.89.0, 1.99.1 and 1.100.1, with ordinary and optimized Python. All three
+root lines passed and every named control gave its expected failure.
+All 990 geometry fields on admitted inputs met the criterion, and the 12
+other inputs were refused. The heuristic results, including the 48 endpoint
+calls and four stream prefixes, matched the retained bytes. All debug and
+release sensor comparisons matched all 257 records. The certified
+two-source reader rejected 126 mutations per Python mode. The Lean
+toolchain check rejected 147 per mode. Those are tests of the checks.
+
+The review questions above apply again to this correction. The inputs,
+losses and sampling designs did not change. No new drawing, PDF text,
+statistical test, fit or population estimate enters G8 to G10. This
+recheck has no experimental independence from the source fixtures. The
+failures concern linkage, the meaning of an exit status and the identity
+of the reviewed text. A future different binary output needs a new
+numerical comparison even if the build and documentation checks pass.
+
+**G11. Can a shorter review file evade the checks?** In a private
+copy of the earlier guide builder I replaced the inputs by an empty
+object, repeated the inputs key, cleared the metadata and the lists
+of phrases on all 74 pages, changed the edition name and supplied 52.0
+in place of 52. I then changed the opening question of the Markdown
+source. With the original PDF present, `--check-committed` still
+succeeded in each Python mode. In a separate example, the individual
+report reader accepted a file containing just two occurrences of the
+inputs key. The last gave only the digest for
+`strict-neighbour-count-geometry.pdf`. These are weaknesses of the
+standalone checks. They do not show that the official files were changed.
+
+Both callers now use the [complete publication record reader](../../scripts/current_guide.py).
+The current record retains 1,887 input paths. Fourteen have updated
+contents. It adds 18 paths for the reading guide, the maps, build
+and publication checks and this report. The Markdown text and the
+74-page PDF of the mathematical results guide are unchanged. The reader
+requires the named fields, all 1,905 paths, eight metadata fields, 52
+font entries as an integer, 544 phrases across 74 pages and 188 distinct
+destinations. It rejects duplicate keys before using a field. Checking
+counts alone would miss a substitution. It therefore checks the digest
+of the complete reviewed record. The enclosing source manifest covers
+this reader separately to avoid hashing the reader through its own
+input. Changing both trust points can defeat this comparison. Review
+their diffs together and check the actual publication.
+
+Run `python3 -I -S -B scripts/current_guide.py` and repeat with `-O`.
+The positive case reads the full record. Twelve negative cases require
+their individual diagnostics. Then repeat the guide checks and the
+individual report checks. A successful individual report check covers
+its own PDF, metadata and byline. Only the guide builder reads each
+input file and compares the rebuilt guide.
+
+**G12. Which scientific statement and which report?** Two separate
+advisory reviews challenged the publication checks. Both found that
+removing the required source checks could make an incomplete review
+pass. One changed the first probability of a constant sample in the
+guide. The other substituted a different report and its digest in memory.
+I tested the changed probability in a copy. For four independent binary
+observations with probability 1/3 of one, the two constant sequences have
+total probability $(1/3)^4+(2/3)^4=17/81$. The previous reader accepted
+18/81 in the Markdown while the PDF still gave 17/81 when the input map
+was empty. The corrected test also rejects a reissued digest of this
+incorrect source. The reviewed PDF and the original source both give
+the correct number. No result or interval changes. These are development
+tests on exposed examples. Neither review is independent human evidence.
+
+The individual report check accepted a name in an acknowledgement
+after a different writer and dimensions of one by one followed by the
+letters A4. I reproduced both weaknesses in a synthetic page in memory.
+The [new check](../../scripts/check-research-report-publication.py)
+uses each report's title, page count, first-page dimensions, series
+heading layout and complete byline with its position. It checks the
+first page's extracted text. This cannot establish visual legibility,
+authorship or geometry on other pages. The guide's link comparison
+checks the set of destinations. It cannot detect every change in a
+label or in a repeated link. The exact PDF hash is a separate check.
+
+Run `python3 -I -S -B scripts/check-research-report-publication.py --all`
+and repeat with `--self-test` in place of `--all`. Run both again with
+`-O`. All 27 selected reports and 16 field controls ran in each mode.
+The [reader workflow](../../.github/workflows/reader-guide.yml) also
+checks the installed guide in both modes. Keep these checks separate
+from typesetting. A future report with a different byline or format
+requires explicit review before changing the expected text.

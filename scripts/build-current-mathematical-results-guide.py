@@ -1,7 +1,7 @@
 """Build the November guide or verify its source, PDF and navigation profile."""
 import argparse
 import hashlib
-import json
+import sys
 import os
 from pathlib import Path
 import re
@@ -12,6 +12,9 @@ from xml.sax.saxutils import escape
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import current_guide
+
 SOURCE = ROOT / "MATHEMATICAL_RESULTS_GUIDE_CURRENT.md"
 STYLE = ROOT / "audit/formal/latex"
 PROFILE_DIR = STYLE / "mathematical-results-guide-current"
@@ -135,7 +138,7 @@ def main():
     action.add_argument("--check-committed", action="store_true", help="qualify the shipped source and PDF")
     action.add_argument("--output", type=Path, help="write a verified reproduction at this PDF path")
     args = cli.parse_args()
-    profile = json.loads((PROFILE_DIR / "edition.json").read_text(encoding="utf-8"))
+    profile = current_guide.read()
     inputs(profile)
     if args.check_committed:
         verify(COMMITTED, profile)
