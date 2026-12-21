@@ -21,9 +21,11 @@
     </style>
   </defs>
   <rect width="1600" height="1030" fill="#F7F3E9"/>
-  <rect width="1600" height="145" fill="#1F3F60"/>
-  <rect width="1600" height="145" fill="url(#rosette)"/>
+  <rect width="1600" height="145" fill="#152436"/>
+  <rect x="10" y="10" width="1580" height="112" rx="8" fill="none" stroke="#947642" stroke-width="1.2"/>
+  <rect x="16" y="16" width="1568" height="100" rx="5" fill="none" stroke="#C2A874" stroke-width="1.0" stroke-dasharray="5 4"/>
   <rect y="130" width="1600" height="15" fill="#1F6968"/>
+  <line x1="0" y1="130" x2="1600" y2="130" stroke="#C2A874" stroke-width="1.8"/>
   <text x="70" y="64" class="title">MEASUREMENT IS NOT YET A PID SOURCE</text>
   <text x="70" y="105" class="subtitle">Transforms, grouping, target custody, and row law are part of the mathematical object.</text>
 

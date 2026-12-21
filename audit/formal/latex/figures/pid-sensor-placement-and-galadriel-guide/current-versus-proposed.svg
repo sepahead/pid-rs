@@ -31,9 +31,11 @@
   </defs>
 
   <rect width="1200" height="1270" fill="#F7F3E9"/>
-  <rect width="1200" height="148" fill="#1F3F60"/>
-  <rect width="1200" height="148" fill="url(#girih)"/>
+  <rect width="1200" height="148" fill="#152436"/>
+  <rect x="10" y="10" width="1180" height="114" rx="8" fill="none" stroke="#947642" stroke-width="1.2"/>
+  <rect x="16" y="16" width="1168" height="102" rx="5" fill="none" stroke="#C2A874" stroke-width="1.0" stroke-dasharray="5 4"/>
   <rect y="132" width="1200" height="16" fill="#1F6968"/>
+  <line x1="0" y1="132" x2="1200" y2="132" stroke="#C2A874" stroke-width="1.8"/>
   <text x="60" y="61" class="title">PID IN GALADRIEL: CURRENT AND PROPOSED LANES</text>
   <text x="60" y="103" class="subtitle">Shared vocabulary does not create a shared method, estimand, or implementation.</text>
 

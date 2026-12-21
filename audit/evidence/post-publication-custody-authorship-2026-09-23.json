@@ -4,8 +4,8 @@
   "historical_visual_receipt_applies_to_current_pdf": false,
   "pages": 6,
   "pdf": {
-    "bytes": 198546,
-    "sha256": "d70a991a03ac658307d19994169fb2c3ca11ae923106866d12da1af305c94d86"
+    "bytes": 174384,
+    "sha256": "f3051b59fa43a57e6a67f4e7f06f42f45427eb9d5589f2d942e5ed79928ad63a"
   },
   "schema": "pid-rs/publication-authorship-successor/v1",
   "scope": "Authorship-only successor, 23 September 2026: Sepehr Mahmoudian appears in source, first-page byline and PDF Author metadata. Existing dates and mathematical body are unchanged. Focused source/TeX correspondence, final TeX log, PDF metadata and first-page rendering were inspected; this does not transfer a historical all-page visual review to the new bytes.",

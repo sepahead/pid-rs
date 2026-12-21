@@ -45,6 +45,8 @@ EXPECTED_CURRENT_BUILDER_SHA256 = "9e361f0bbbf0a958aab7f4ba35d1ce4fa62d22592ea38
 HISTORICAL_AUTHORSHIP_INPUTS = {
     "markdown": ROOT / "audit/evidence/post-publication-custody-2026-09-02.authorship-preimage-v1.md.txt",
     "header": ROOT / "audit/evidence/post-publication-custody/header.authorship-preimage-v1.tex.txt",
+    "figure_svg": ROOT / "audit/evidence/post-publication-custody/state-machine.preimage-v1.svg.txt",
+    "figure_pdf": ROOT / "audit/evidence/post-publication-custody/state.preimage-v1.pdf.bin",
     "receipt_pdf": ROOT / "audit/evidence/post-publication-custody-2026-09-02.authorship-preimage-v1.pdf.bin",
 }
 
@@ -607,6 +609,10 @@ def check_snapshot(record: dict[str, Any], manifest_raw: bytes) -> None:
     require(hashlib.sha256(current_header).hexdigest() == "a0112b624b6f7564a9c61e4c69950c09a7a60ce37833f95272dc6318592cec04"
             and b"pdfauthor={Sepehr Mahmoudian}" in current_header,
             "current custody header differs beyond the reviewed publication style")
+    require(sha256(read_regular(ROOT / expected_artifact_paths["figure_svg"])) == "77a9736be2137737731af914d27097c828c82114782167d36dd7903cbabe255e",
+            "current custody figure SVG differs beyond the reviewed publication style")
+    require(sha256(read_regular(ROOT / expected_artifact_paths["figure_pdf"])) == "64111b9122599a69a2f324323de7b6af1db056f163199c54840836f4db414d00",
+            "current custody figure PDF differs beyond the reviewed publication style")
     markdown_normalized = " ".join(markdown.split())
     for token in (
         "PPC-20260902-02",
