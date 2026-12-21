@@ -19342,7 +19342,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/mathematical-results-guide-current/edition.json",
-        "sha256": "57d664198d611093272d0ccd3bfd8f07807d7f5a682e9d79077cf6d9902ee9b1",
+        "sha256": "9f475b79b21e04d5e8da8e14f1724be78d2966bd0ff314db0115eb546032ef62",
         "size_bytes": 338707
       },
       {
@@ -46852,8 +46852,8 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/angular-relative-bound-20261005/relative-error.pdf",
-        "sha256": "5752880f70f3affbd59dda780946de3ce0e60d611a11464fc4b736065bdbe761",
-        "size_bytes": 98411
+        "sha256": "07e1b413130ca4b6d2f3d74c2e673d40b9ee0059713a2f99915f9af620999bc5",
+        "size_bytes": 112966
       },
       {
         "git_mode": "100644",
@@ -47092,8 +47092,8 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/mathematical-foundations-reader.pdf",
-        "sha256": "a9f740ab69f47a3a2f60a237e00192c55559188020a6ed1c02bbd447a2f4162a",
-        "size_bytes": 849186
+        "sha256": "dbae4984af7a3fb1cb5210295b892d8689f75796ce0d37caa68e1721dfd68697",
+        "size_bytes": 877808
       },
       {
         "git_mode": "100644",
@@ -49102,7 +49102,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/current_guide.py",
-        "sha256": "cef661836daf7e7888802a109edbce6a74666ce99718b752c9222f74ebc53caf",
+        "sha256": "512219f079e23473757c3ea12e319247d90bd24b36bcb464ab53d3a5ef2a7a36",
         "size_bytes": 4451
       },
       {
@@ -49286,7 +49286,7 @@
         "size_bytes": 8040
       }
     ],
-    "entries_sha256": "46a6af8991b8070032efa88a9a5e55f5d93148d6892485fb8b8f8106e74744a5",
+    "entries_sha256": "2ffa39f8d7aaca19804c3c12c5c39b67f355c67c55f8f707741da0976487b417",
     "entry_count": 8190
   },
   "subprojections": [
@@ -49299,7 +49299,7 @@
       ]
     },
     {
-      "entries_sha256": "f3b684c362ace643919f86cd9faa62618905b00127a8a186a7106e3d2d661df9",
+      "entries_sha256": "f223085c97c3e3bd2905d4877a20f978cab7c85e937a62be96f881ef49e3ac39",
       "entry_count": 2654,
       "name": "formal_sources_and_receipts",
       "selectors": [
@@ -49307,7 +49307,7 @@
       ]
     },
     {
-      "entries_sha256": "786a37bfbd20229c49bcb14d239f28fe122f3d6df1a5e7e1bc9574cf4126ee20",
+      "entries_sha256": "364c46553d7259b89adb591e374b42f854355704ed8886e8f4ea0ea8c880e0c3",
       "entry_count": 79,
       "name": "generated_pdf_set",
       "selectors": [
