@@ -1,0 +1,6 @@
+cells each target [1, 2, 1, 2] N 12 pairs (9, 7) false accepted 0 least best margin 1 omissions [1, 1]
+cells each target [3, 6, 3, 6, 1, 2, 1, 2] N 48 pairs (129, 195) false accepted 0 least best margin 1 omissions [15, 15, 15]
+cells each target [2, 4, 2, 4, 1, 2, 1, 2] N 36 pairs (129, 195) false accepted 6 least best margin 0 omissions [19, 19, 19]
+cells each target [7, 49, 7, 49, 1, 7, 1, 7] N 256 pairs (129, 195) false accepted 0 least best margin 40 omissions [15, 15, 15]
+n 2 primitive ordered source tuples tested 5 all ranks covered by table size {12: 4}
+n 3 primitive ordered source tuples tested 67 all ranks covered by table size {48: 12}

@@ -1,0 +1,40 @@
+21 December 2026 / comparative count designs / draft 1
+Inputs known initially. Exploratory and retrospective only. Analysis objective from
+review of "minimality is open" in a secondary text. Source 9a2d339223dc60639b8133384997c1199c45b877.
+No promotion, no external submission. Prior arithmetic and all 256-count tests remain fixed.
+Version S1: componentwise inequalities from the existing problem only.
+Full support probability on binary n+1 tuples. All mutually independent INSIDE each law.
+One common n-bit query. Nonconstant monotone Boolean rules. True means granted on all patterns.
+All integer counts positive. Exact rational frequencies. Every complete design is required
+to detect every false weak implication by a strict failure in at least one table.
+Number of distributions held at known minimum C(n,floor(n/2)); no assumed equality of counts
+or fair target for lower bounds. No constraints on how distributions are selected.
+Smallest observations per member of a minimum-size collection at n=2 are 12 and at n=3 are 48.
+Constructions: (2/3,1/2), (3/4,1/2,1/3) and cyclic rotations. Both use a fair target.
+Question if 2^(2^n) is ever optimal at n>=4: expect smaller upper, no general minimum claim.
+Reflect q_j=2^(-2^j), j=1..m=floor(n/2), earlier probabilities 1-q_m..1-q_1 then 1/2
+only if odd, then q_1..q_m. Proof must use strict separation for every proper prefix
+(low tail with x=q_j <=1/4 and high product >2/3), symmetry for remaining prefixes,
+and extension of each of the w covering chains. Positive target factor, total 2^E,
+E=4*2^m-3+(n mod 2), e.g. 5,6,13,14,29,30. Strictly below old sufficient total n>=3.
+Proof and computation are separate. Reject any sign or denominator mismatch or unexamined case.
+First judge outside publication path. Enumerate reduced marginals up to 48 incl targets.
+At n=2,3 require per-member impossibility below threshold by exhaustive enumeration
+of strict comparisons and cross-obstructions, plus direct proof using gcd, inequalities.
+Use minimal n=3 ties 2/3,1/2,1/3 to check strictness. Independently compare every pair of
+truth tables and both event counts across 12,48,256 and centered constructions, exhaustive
+n=2..4; include every zero, tie, mask order and omission count. Check exact *integer*
+case boundaries and verify positive cells, distinct rules, inputs and all signs.
+Check construction prefixes n=2..12. Test every partial row of generated 48 tables with
+original stock CountedEvents caller (unmodified, 3 x 2 x 18=108 outputs) and compare
+counts independently. Any missing output, unrelated failure or false claim ends that route.
+Old logs unaltered. Treat this as candidate-exposed finite checking only.
+Authorization: deterministic code & proof changes within count-design study, accompanying
+evidence and integration, no rust API edits, no stock proof changes, no editing other assets.
+No formal promotion, no statistical or software-estimator claims. No adaptive empirical data.
+No secret judge, empirical trial or selection by performance. Write and review on copy
+of fixed file set. Named controls must run in both Python modes. Store failures
+and diagnostic causes. Retain ordinary outputs. 3 hours for this numerical scope, at most
+5 candidate repairs to substantive semantics, first complete. No extension of proof after failure
+without new scope. Normal troubleshooting recorded separately. Supplemental workflow editing
+uses separate comparison and judge. Use prior councils as independently authored advisory text.

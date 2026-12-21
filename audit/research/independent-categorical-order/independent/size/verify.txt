@@ -1,0 +1,17 @@
+n 2 rules,true,false (4, 9, 7)
+all sizes with legal product tables, counts by number of probes they detect {8: [1, 0], 12: [2, 4]}
+number of legal product tables 7 full chain witnesses [(12, (4, 6, 6)), (12, (6, 4, 6)), (12, (6, 8, 6)), (12, (8, 6, 6))]
+full pair cover at cap 12 best sum and count (24, 2)
+shape count 3 union count 5
+n 3 rules,true,false (18, 129, 195)
+all sizes with legal product tables, counts by number of probes they detect {16: [1, 0, 0], 24: [8, 0, 0], 32: [9, 0, 0], 36: [24, 0, 0], 40: [10, 6, 0], 48: [47, 6, 12]}
+number of legal product tables 123 full chain witnesses [(48, (12, 24, 32, 24)), (48, (12, 32, 24, 24)), (48, (16, 24, 36, 24)), (48, (16, 36, 24, 24)), (48, (24, 12, 32, 24)), (48, (24, 16, 36, 24)), (48, (24, 32, 12, 24)), (48, (24, 36, 16, 24)), (48, (32, 12, 24, 24)), (48, (32, 24, 12, 24)), (48, (36, 16, 24, 24)), (48, (36, 24, 16, 24))]
+full pair cover at cap 40 best sum and count (240, 6)
+full pair cover at cap 48 best sum and count (144, 3)
+shape count 61 union count 21324
+counts 12 [(6, 4, 6), (4, 6, 6)] false accepted 0 least best margin 1 false after one omission [1, 1]
+counts 48 [(32, 24, 12, 24), (12, 32, 24, 24), (24, 12, 32, 24)] false accepted 0 least best margin 1 false after one omission [15, 15, 15]
+counts 48 [(36, 24, 16, 24), (16, 36, 24, 24), (24, 16, 36, 24)] false accepted 0 least best margin 1 false after one omission [15, 15, 15]
+counts 40 [(32, 20, 20, 20), (20, 32, 20, 20), (20, 20, 32, 20), (20, 20, 8, 20), (8, 20, 20, 20), (20, 8, 20, 20)] false accepted 0 least best margin 1 false after one omission [2, 2, 2, 2, 2, 2]
+counts 36 [(24, 18, 12, 18), (12, 24, 18, 18), (18, 12, 24, 18)] false accepted 6 least best margin 0 false after one omission [19, 19, 19]
+counts 256 [(224, 128, 32, 128), (32, 224, 128, 128), (128, 32, 224, 128)] false accepted 0 least best margin 40 false after one omission [15, 15, 15]

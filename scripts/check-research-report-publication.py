@@ -87,8 +87,8 @@ REPORTS = {
         'When does replacing a target label change a source-rule comparison?', '8', 4,
         'Sepehr Mahmoudian 26 November 2026'),
     'independent-categorical-order': (
-        'Independent distributions that test source-event inclusion', '9', 4,
-        'Sepehr Mahmoudian 26 November 2026'),
+        'Independent distributions that test source-event inclusion', '12', 4,
+        'Sepehr Mahmoudian 26 November 2026, revised 21 December 2026'),
     'categorical-decoded-inversion': (
         'Exact information products from a three-source count file', '7', 4,
         'Sepehr Mahmoudian 26 November 2026; revised 1 December 2026'),

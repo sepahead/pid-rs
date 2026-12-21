@@ -11,7 +11,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITION = ROOT / "audit/formal/latex/mathematical-results-guide-current/edition.json"
-EXPECTED = "57d664198d611093272d0ccd3bfd8f07807d7f5a682e9d79077cf6d9902ee9b1"
+EXPECTED = "d1a09807df59a59f52b9ebcf8f5de17cf359db6ed8d80f5f8d186f675a8bf958"
 KEYS = {"edition", "scope", "inputs", "pdf_sha256", "pdfinfo",
         "embedded_font_entries", "page_text", "uri_targets"}
 FIELDS = {"Author", "Encrypted", "JavaScript", "Page size", "Pages", "Subject", "Tagged", "Title"}
@@ -34,7 +34,7 @@ def decode(raw):
     profile = json.loads(raw, object_pairs_hook=unique)
     require(type(profile) is dict and set(profile) == KEYS, "publication fields")
     inputs = profile["inputs"]
-    require(type(inputs) is dict and len(inputs) == 1953 and all(
+    require(type(inputs) is dict and len(inputs) == 1980 and all(
         type(digest) is str and re.fullmatch("[0-9a-f]{64}", digest)
         for digest in inputs.values()), "publication inputs")
     fields = profile["pdfinfo"]
@@ -45,7 +45,7 @@ def decode(raw):
     pages = profile["page_text"]
     require(type(pages) is list and len(pages) == 86 and all(
         type(row) is list and row and all(type(phrase) is str and phrase.strip() for phrase in row)
-        for row in pages) and sum(map(len, pages)) == 608, "publication phrases")
+        for row in pages) and sum(map(len, pages)) == 614, "publication phrases")
     urls = profile["uri_targets"]
     require(type(urls) is list and all(type(s) is str for s in urls)
             and len(urls) == len(set(urls)) == 198, "publication destinations")

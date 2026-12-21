@@ -7,6 +7,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- [Reduce the observation count for testing logical implications](audit/research/independent-categorical-order/README.md). With three sources and three product distributions the smallest complete design uses 48 observations per table. Keep the 256-observation example for its larger margin. Compare every omission, record the six comparisons that a boundary case misses and [repeat both calculations](audit/research/independent-categorical-order/REPRODUCE.md). Correct the cost reference. The reader returns 108 records of four counts per design. [Evidence, errors and limits](audit/research/independent-categorical-order/EVIDENCE.md)
+
 - [Correct the PDF identities and reader records](audit/evidence/reader-guide-2026-12-20.md#what-changed-in-the-installed-files). Rebuild three reports from their final inputs. Correct two records of word positions and two object counts. Test the current file tables and check the installed PDFs before a registered run. Retain the former failures and the exact comparison rules.
 
 - [Check the opening counts](README.md#what-the-counts-mean) against the reading map and the proof inventory. Preserve the difference between a project derivation and a claim of priority. [Restore the specified figure fonts](audit/evidence/reader-guide-2026-12-20.md#which-pdf-did-the-readers-see) in the bias paper. Both former reader pairs remain available as negative cases.

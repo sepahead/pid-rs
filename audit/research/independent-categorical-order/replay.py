@@ -1,4 +1,4 @@
-"""Recompute and compare the three positive-product calculations and their adverse controls."""
+"""Recompute and compare the positive-product calculations and their adverse controls."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import subprocess
@@ -10,6 +10,9 @@ def main():
     py=[sys.executable,"-I","-S","-B"]+(["-O"] if sys.flags.optimize else [])
     tests=[
         (["reference/judge.py","tables","observed/stock-108.txt"],"observed/three-tables.json"),
+        *[([f"independent/size/{name}.py"],f"independent/size/{name}.txt")
+          for name in ("check","verify","reflection","follow")],
+        (["check_sizes.py"],"observed/size-checks.txt"),
         (["general/check.py"],"observed/two-general-constructions.json"),
         (["reference/check_controls.py"],"observed/controls.json"),
         (["independent/product_tables.py","reference/wire.py"],"independent/ordinary-product.json")]
@@ -26,7 +29,17 @@ def main():
         for name in names:
             if (directory/name).read_bytes()!=(root/"tables"/name).read_bytes():
                 raise ValueError(f"Canonical word differs for {name}.")
-    print("Verified three reconstructed count words, 108 supplied native counts, 4,683 scalar rank patterns and both product-law constructions for n=2,3,4. Four altered scientific reports were refused.")
+        compact=directory/"compact"
+        subprocess.run(py+["compact.py",str(compact)],cwd=root,check=True,timeout=35)
+        for folder in (compact,root/"compact",root/"tables"):
+            if sorted(p.name for p in folder.iterdir())!=names:
+                raise ValueError(f"Unexpected count words in {folder}.")
+        for name in names:
+            if (compact/name).read_bytes()!=(root/"compact"/name).read_bytes():
+                raise ValueError(f"Smaller word differs for {name}.")
+    print("Verified two designs of three words and 108 supplied four-count records each. "
+          "Checked 4,683 scalar rank patterns, both original general constructions for n=2,3,4 "
+          "and the smaller constructions. Refused the four earlier changes and the 17 size and five row controls.")
 
 
 if __name__=="__main__":

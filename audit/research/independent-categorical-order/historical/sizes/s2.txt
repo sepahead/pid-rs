@@ -1,0 +1,17 @@
+S2. 21 Dec. Known after separate reviewer readings (no statistical credit).
+Ratify an additional worked example for three sources when table count can change.
+Expected least possible maximum 40 with at least six tables below 48,
+using triples of 4/5,1/2,1/2 and their complements (all rotations, fair target).
+Positive count lower bound 40 for detecting any single or double, 48 for two in one,
+hence aggregate 144 or more under free #tables: assign each needed pattern to a detecting
+table; every table per assigned pattern pays at least 24. Verified analytically through
+products of reduced denominators. Show the largest available difference over labels and
+files for the least-separated false inclusion at 256 is 40, 48 gives 1, 36 loses 6.
+Known predictions from two reports and linear counting. Check exhaustively all 123
+count tables up to 48 through reduced fractions AND through integer splits independent.
+Every failure must have the intended diagnostic, including ties or an empty list.
+First judge hash ddd531c4d550747025235b85610aa207e0c6235ff9a51bd1acf03aa0de8cccdd.
+Retain all prior cases: n=2..12 prefix, n=2..4 truth, n=2..3 full search, 108+108.
+Second pass retains S1, adds cases and historical rejections. n>3 no general observation
+minimum. No hidden control, formal result, empirical test, runtime claim, or priority.
+Branch main integrated 9a2d339. Retain the old figures. No template or design editing.

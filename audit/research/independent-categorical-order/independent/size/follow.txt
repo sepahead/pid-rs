@@ -1,0 +1,24 @@
+n 4 exponent 13 margins [464, 1664, 464]
+n 5 exponent 14 margins [208, 448, 448, 208]
+n 6 exponent 29 margins [1889024, 29241344, 107577344, 29241344, 1889024]
+n 7 exponent 30 margins [840448, 11481088, 27148288, 27148288, 11481088, 840448]
+n 8 exponent 61 margins all positive and symmetric
+n 9 exponent 62 margins all positive and symmetric
+n 10 exponent 125 margins all positive and symmetric
+n 11 exponent 126 margins all positive and symmetric
+n 12 exponent 253 margins all positive and symmetric
+n 13 exponent 254 margins all positive and symmetric
+n 14 exponent 509 margins all positive and symmetric
+n 15 exponent 510 margins all positive and symmetric
+n 16 exponent 1021 margins all positive and symmetric
+n 17 exponent 1022 margins all positive and symmetric
+n 18 exponent 2045 margins all positive and symmetric
+n 19 exponent 2046 margins all positive and symmetric
+n 20 exponent 4093 margins all positive and symmetric
+2 exception 12 [1]
+3 exception 48 [2, 1]
+negative shifted exponent prefix 2 gap -16
+negative reversed high side only prefix 1 gap -844
+negative wrong q2 prefix 1 gap -88
+negative small three-source tie prefix 1 gap 0
+n4 all pairs 7246 20310 margin 464 lost after omission [434, 540, 144, 244, 540, 144]

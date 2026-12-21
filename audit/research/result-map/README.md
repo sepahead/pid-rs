@@ -25,7 +25,7 @@ Those statements are proof components. Do not add them to the 93.
 | Group | Start with | What else to check |
 |---|---|---|
 | A | [Match events, groups and the order](../categorical-studies-index.md) | Rules can agree on one distribution and disagree on other states. |
-| B | [Testing implications](../categorical-count-order/README.md) | [Target replacement](../categorical-target-replacement/README.md) can hide a counterexample. |
+| B | [Testing implications](../categorical-count-order/README.md) | [Target replacement](../categorical-target-replacement/README.md) can hide a counterexample. [Independent test tables](../independent-categorical-order/README.md) separate the minimum number of tables from their size. |
 | C | [Count products, signs and intervals](../../formal/sxpid3-count-intervals/README.md) | Test the report format and compiled arithmetic separately. |
 | D | [Convergence on finite alphabets](../../../FINITE_ALPHABET_PLUGIN_CONVERGENCE.md) | [Shared observations](../../../DEPENDENCY_COLORED_SXPID_CONCENTRATION.md) can invalidate an independent-row argument. |
 | E | [Three nested readings](../nested-categorical-sources/EXPOSITION.md) | The total gain can hide large contributions with opposite signs. |

@@ -4,6 +4,8 @@ Updated 21 December 2026 by project date. Start with the [reader guide](README.m
 
 ## Start here
 
+Use the [product table comparison](audit/research/independent-categorical-order/README.md) to test whether a smaller input still exposes the same errors. Read the [negative examples](audit/research/independent-categorical-order/EVIDENCE.md) and [repeat both designs](audit/research/independent-categorical-order/REPRODUCE.md). Three 48-observation tables reproduce all 324 correct answers. Compare the sets of errors after each omission. Their sizes alone hide a difference. The 256-observation illustration remains valid. The least count with four or more sources is a separate open problem.
+
 When a report changes, [read the installed files and compare the current tables](audit/evidence/reader-guide-2026-12-20.md#what-changed-in-the-installed-files). Use [the native reader commands](scripts/README.md) before registering a build. A successful input check can coexist with a stale observation. The complete production run and the hosted test cover different failures.
 
 Before a new report build, [compare each reader record with its PDF](audit/evidence/reader-guide-2026-12-20.md#which-pdf-did-the-readers-see). The 20 December design change left two records for an older file. The next full build detected substituted fonts in three figures. Recheck both the input lists and the full production run. When changing the evidence, review the first three count lines in the reader guide as well as its tables. Keep each result with its exact commit.

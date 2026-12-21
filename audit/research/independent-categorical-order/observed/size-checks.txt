@@ -1,0 +1,15 @@
+2 12 16 [1, 1]
+2 32 16 [1, 1]
+3 48 324 [15, 15, 15]
+3 256 324 [15, 15, 15]
+3 64 324 [15, 15, 15]
+4 8192 27556 [434, 540, 144, 244, 540, 144]
+4 648 27556 [510, 542, 246, 322, 542, 246]
+Six tables of 40 suffice. Three of 36 with both critical ties miss six false pairs.
+Each omission loses 15 pairs, 14 shared across designs.
+17 adverse cases rejected for their expected reasons.
+Five further row and schema controls refused for the expected reasons.
+2 ({8: 1, 12: 6}, {12: 4})
+3 ({16: 1, 24: 8, 32: 9, 36: 24, 40: 16, 48: 65}, {48: 12})
+256 ([(112, 64, 16), (16, 112, 64), (64, 16, 112)], (15, 15, 15), 40)
+48 ([(18, 12, 8), (8, 18, 12), (12, 8, 18)], (15, 15, 15), 1)

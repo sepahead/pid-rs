@@ -64,7 +64,7 @@ For the [third-input check](audit/research/categorical-third-source-budget-sharp
 | Which rows belong to a union of matching events? | [Source](audit/research/categorical-counted-events/README.md) | [PDF](output/pdf/categorical-counted-events.pdf) |
 | Which of the 18 three-source rules imply one another on a table? | [Source](audit/research/categorical-count-order/README.md) | [PDF](output/pdf/categorical-count-order.pdf) |
 | Can replacement of a target change the comparison? | [Source](audit/research/categorical-target-replacement/README.md) | [PDF](output/pdf/categorical-target-replacement.pdf) |
-| How do independent distributions test event inclusion? | [Source](audit/research/independent-categorical-order/README.md) | [PDF](output/pdf/independent-categorical-order.pdf) |
+| How few independent product tables and observations suffice to test event inclusion? | [Source](audit/research/independent-categorical-order/README.md) | [PDF](output/pdf/independent-categorical-order.pdf) |
 | Which observations suffice to distinguish two source rules? | [Source](audit/research/categorical-agreement-and-test-size/README.md) | [PDF](output/pdf/categorical-agreement-and-test-size.pdf) |
 | Which implications fail on noisy parity tables? | [Source](audit/research/categorical-agreement-and-test-size/noisy-parity/README.md) | [PDF](output/pdf/categorical-agreement-noisy-parity.pdf) |
 | How do alphabet sizes enter weighted event counts? | [Source](audit/research/three-source-alphabet-counts/README.md) | [PDF](output/pdf/three-source-alphabet-counts.pdf) |
