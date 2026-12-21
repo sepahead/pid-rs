@@ -928,6 +928,9 @@ python3 -I -B scripts/check-publication-links-self-test.py  # 4 controls + 116 h
 python3 -O -I -B scripts/check-publication-links-self-test.py
 python3 -I -S -B scripts/check-native-report-inputs.py   # three active profiles, six installed reports
 python3 -O -I -S -B scripts/check-native-report-inputs.py
+# On the selected native machine, read the installed reports before registration.
+"$PID_RS_SOURCE_COUPLING_PYTHON" -I -B scripts/check-native-report-observations.py
+"$PID_RS_SOURCE_COUPLING_PYTHON" -O -I -B scripts/check-native-report-observations.py
 python3 -I -S -B scripts/check-native-report-results.py self-test
 python3 -O -I -S -B scripts/check-native-report-results.py self-test
 python3 -I -S -B audit/formal/sxpid3-decoded-real-means/evidence.py
@@ -996,9 +999,9 @@ scripts/check-numerical-assurance-pdf.sh --exact  # represented-binary64 assuran
 scripts/check-numerical-assurance-pdf.sh --cross-toolchain
 scripts/check-numerical-assurance-pdf-self-test.sh  # 1 contract + 3 accepted + 44 hostile controls
 scripts/check-pid-sensor-placement-and-galadriel-guide-pdf.sh --exact  # current/proposed Galadriel placement guide
-scripts/check-cross-implementation-reverification-pdf.sh --exact  # re-verification report, 22 pages
+scripts/check-cross-implementation-reverification-pdf.sh --exact  # re-verification report, 25 pages
 scripts/check-cross-implementation-reverification-pdf.sh --cross-toolchain
-scripts/check-fault-tolerant-shared-exclusions-pdf.sh --exact  # fault-tolerance note, 14 pages
+scripts/check-fault-tolerant-shared-exclusions-pdf.sh --exact  # fault-tolerance note, 15 pages
 scripts/check-fault-tolerant-shared-exclusions-pdf.sh --cross-toolchain
 scripts/check-sxpid3-source-marginal-audit-pdf.sh --exact  # canonical MD/PDF SxPID3 audit coherence
 python3 scripts/generate-ksg-local-arithmetic-oracle.py  # no-write replay of all 8,198 rows
@@ -1361,6 +1364,11 @@ After freezing the operational files, review any changed inputs of the
 Check the exact changed sources and their effects. Keep earlier receipts.
 Keep the [reader](scripts/current_guide.py) outside that profile to avoid a
 circular digest. Reconcile its expected counts and digest after review.
+Check the current file tables in each publication note against the actual files.
+Record earlier identities with their revision. A design change can alter the
+coordinates of words, the PDF objects and source identifiers. Read the
+[installed reports](scripts/check-native-report-observations.py) before
+registration. Rebuild every affected report after all shared inputs are final.
 Run both checks of the [current guide](scripts/README.md#reader-guide) before
 emitting the source state. The profile includes operational files as well as
 printed content. A passing source-state check alone can miss a stale guide.

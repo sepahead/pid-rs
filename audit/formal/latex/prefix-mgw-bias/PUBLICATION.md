@@ -47,12 +47,21 @@ The [aggregate PDF gate](../../../../scripts/check-formal-pdf-set.sh) includes b
 
 Every invocation retains the exact input snapshots, environment, child command registrations, stdout/stderr, resource outcomes, PDF structure data and final result. A nonzero exit, diagnostic, timeout, output limit, source/tool drift, wrong raw PDF, navigation mismatch or finalization after the deadline fails the attempt. The runtime's process-group accounting is bounded cooperative supervision, not a hard memory cap, atomic census or guarantee about escaped descendants. No automatic extra build is permitted after failure.
 
-For the [18 December correction](../../../evidence/verification-readers-2026-12-18.md), compare
-each full build with the installed 14 pages, 405,421 bytes and SHA-256
+Compare each new build with the files in the [current v3 profile](publication-inputs-v3.json).
+
+| Current file | Bytes | SHA-256 |
+|---|---:|---|
+| [Fourteen-page PDF](../../../../output/pdf/prefix-mgw-bias.pdf) | 393,643 | `96a056c12a7914cb8b94d4bd924d4e9d69c8a8d518060b266f95eb2e80e27e14` |
+| [One-page summary](../../../../output/pdf/prefix-mgw-bias-summary.pdf) | 40,729 | `d30a1dc53e0a3fd421b3440341e3c75f0b0bc073475f1654751acd61f762057b` |
+| [v3 input profile](publication-inputs-v3.json) | 9,636 | `14063060af369b5f0c6c7f2b25c9f8ff7b3dd43b03d4cb4742f2344958008b06` |
+
+The [18 December correction](../../../evidence/verification-readers-2026-12-18.md)
+describes the preceding edition at `5d3b1be3a9cffdd1db432c74f5cf1435ca1ea138`.
+The full report then had 14 pages, 405,421 bytes and SHA-256
 `bd422ffdd00f9f3c859a322e498cc3bedca1d8c7bb1941b2b42143e5920c8db5`.
-Compare each one-page summary with 42,551 bytes and SHA-256
+The one-page summary then had 42,551 bytes and SHA-256
 `880eb5763bb2318b8b4ebaeb31173a210c1bb495bd436f0ff0c25a05d80c11b8`.
-The older 373,340-byte and 35,689-byte references describe an earlier edition. The v3 manifest binds these selected authored references after focused source/TeX, first-page and metadata review; it is not a fresh exact-production receipt or a transferred historical all-page visual review. The September 12 v2 builds instead reproduced predecessor PDFs d84ef0523047f5ea6fd7852711d309aab033018bf2276cd109232e2bc9bdd91a and 6d8cd31d068312c58ffaa15ff263fed4468e4384826d7d1bcff259c1808cc9d4. Different future PDF bytes require new source and visual adjudication, not page-count or text-similarity substitution.
+The older 373,340-byte and 35,689-byte references describe an earlier edition. The current v3 manifest identifies the files in the table. It supplies neither an execution record nor a new visual review. The September 12 v2 builds instead reproduced predecessor PDFs d84ef0523047f5ea6fd7852711d309aab033018bf2276cd109232e2bc9bdd91a and 6d8cd31d068312c58ffaa15ff263fed4468e4384826d7d1bcff259c1808cc9d4. Different future PDF bytes require new source and visual adjudication, not page-count or text-similarity substitution.
 
 Cross-toolchain requests return status 2 before registration reads, output creation or tool launch. There is no admitted Linux bias-PDF reproduction relation. Aggregate registration, public integration, exact-commit hosted evidence and mainline promotion are separate milestones. PDF results do not replay the five bias exports, establish Rust implementation correspondence, or add variance, MSE, coverage, stopping or application guarantees. The finite categorical MGW assumptions and nats units remain those of the canonical papers and theorem map.
 

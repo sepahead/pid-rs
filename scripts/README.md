@@ -1947,7 +1947,7 @@ estimator calibration or independent review.
 
 `build-fault-tolerant-shared-exclusions-pdf.sh` and `check-fault-tolerant-shared-exclusions-pdf.sh`
 follow the same pattern for `audit/research/fault-tolerant-shared-exclusions/EXPOSITION.md`, with
-14 A4 pages and their own sentinels and link inventory. The note's `run.sh` takes the UCI data
+15 A4 pages and their own sentinels and link inventory. The note's `run.sh` takes the UCI data
 directory, reruns the theory checks, the pid-rs down-set cross-check, all three experiment versions
 and, with `--with-lean`, the Lean compile and axiom receipt, and compares every output with the
 retained copy. The Lean file compiles against the pinned project in `audit/formal/lean` without
@@ -3362,7 +3362,7 @@ native route does not provide complete TeX dependency closure, an operating-syst
 cap or general cross-toolchain reproduction.
 
 Run `python3 -I -S -B scripts/check-native-report-inputs.py` and repeat with `-O` before
-registration. This also checks the two bias and two derivative reports. The three current
+registration. The check includes the two bias and two derivative reports. The three current
 lists have 28, 11 and 23 entries. They share inputs. The bias list includes its two PDFs.
 The [Linux workflow](../.github/workflows/real-log-library-read.yml) checks file identity.
 The reader compares the digest of the installed bias paper with both observations.
@@ -3370,6 +3370,22 @@ It checks all 30 heading records and rejects [two obsolete pairs](../audit/evide
 Only the registered producer checks the new PDF bytes against the installed file and requires embedded, subset fonts with Unicode maps in this paper.
 It also rejects the obsolete publication note. Reproduction requires the separate
 registered native builds and controls. They read the fresh PDFs with both tools.
+
+Before starting the clocks on the native machine, use the Python executable selected
+for the source-coupling paper. It must have the recorded pypdf 6.16.1 sources. Put
+the selected Poppler programs first on the path. Run both commands from the root.
+
+```sh
+"$PID_RS_SOURCE_COUPLING_PYTHON" -I -B scripts/check-native-report-observations.py
+"$PID_RS_SOURCE_COUPLING_PYTHON" -O -I -B scripts/check-native-report-observations.py
+```
+
+This [comparison](check-native-report-observations.py) reads 52 pages in four installed
+sensor and derivative reports. It checks every field, including the coordinates
+of words. It also reads the source-coupling report and an in-memory copy from
+the PDF writer. It rejects 22 changes, including [obsolete observations](../audit/evidence/reader-guide-2026-12-20.md#what-changed-in-the-installed-files).
+The check shares the producers' readers. The complete registered run must still
+build both copies, check the fresh output and inspect all results.
 
 Exact aggregate runs require 16 nonempty `PID_RS_EMBODIED_SENSOR_*` values:
 
@@ -3616,11 +3632,10 @@ renderer independence, pixel identity, or cross-toolchain PDF byte identity. The
 a mathematical source or rendered paper from being silently omitted. They verify artifact
 completeness and bounded rendering properties, not theorem truth.
 
-Before the aggregate LaTeX-paper builds, `check-formal-pdf-style.py` enforces the fourteen-paper shared visual-system
-contract: every paper loads the common package and title/section/header helpers exactly once,
-every explicit `booktabs` top rule is followed by an explicit header-row band, Markdown-generated
-workflow tables install the same band hook, and no source introduces vertical or legacy table
-rules. `check-formal-pdf-style-self-test.py` proves that missing and duplicate header bands, a
+Before the aggregate builds, `check-formal-pdf-style.py` reads all 15 standalone TeX papers.
+It checks the package and heading commands for each type of paper. It also checks the header
+row after a `booktabs` top rule, the hook in the workflow tables and the rules between cells.
+`check-formal-pdf-style-self-test.py` checks that missing and duplicate header bands, a
 `toprule` redefinition, a missing Markdown hook, a legacy rule, and palette drift all fail closed.
 This is syntactic regression protection. It does not replace rendered-page inspection, establish
 accessibility conformance, or validate the papers' mathematics.

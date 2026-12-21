@@ -15,8 +15,10 @@ The revised note credits the four-cell RndErr example of Finn and Lizier and its
 | Current file | Bytes | SHA-256 |
 |---|---:|---|
 | [Markdown](../../evidence/finite-target-copy-mgw-synergy.md) | 34,442 | `6ba1fd84da88c3820ed03e48f647e2d64ba065fab946ebf6be35cc5087b06952` |
-| [13-page A4 PDF](../../../output/pdf/finite-target-copy-mgw-synergy.pdf) | 219,670 | `c8b8696f0ad67408dd08b17f1ee90c7fed896cddecc944d1ab8cde2dbae68274` |
-| [v6 input profile](../latex/mgw-target-copy/publication-inputs-v6.json) | 44,533 | `4cf5746bd49eda4f8bd550599c864555110e72575debe2e0660cff955232256b` |
+| [13-page A4 PDF](../../../output/pdf/finite-target-copy-mgw-synergy.pdf) | 205,321 | `aef9c4f42e79d44b38affe3d92b587bb48aeafbbea24e59356a979f3080471ed` |
+| [v6 input profile](../latex/mgw-target-copy/publication-inputs-v6.json) | 44,533 | `5384d163b69de6b9419674c01420b904e64955c27be5b0b43b39b995dfcf3a1b` |
+
+At `5d3b1be3a9cffdd1db432c74f5cf1435ca1ea138`, the preceding PDF had 219,670 bytes and SHA-256 `c8b8696f0ad67408dd08b17f1ee90c7fed896cddecc944d1ab8cde2dbae68274`. Its 44,533-byte v6 profile had SHA-256 `4cf5746bd49eda4f8bd550599c864555110e72575debe2e0660cff955232256b`. The byte count of the profile did not change. Check the digest too.
 
 The [December record](../../evidence/verification-readers-2026-12-18.md) corrects the former 184,545-byte PDF and 44,532-byte profile listings. The v6 profile selects the same six tool binaries, TeX files and source epoch. The software-citation link, figure caption, text and revision date belong to this edition. The original alternate-toolchain mode still declines unreviewed combinations.
 

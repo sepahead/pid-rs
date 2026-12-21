@@ -565,3 +565,127 @@ change a count, redistribute entries between kinds, or move the summary
 below the introduction. They raise the count test to 45 negative cases.
 The 35 earlier cases remain. Review the labels and antecedents as well
 as the totals before changing an interpretation.
+
+## What changed in the installed files?
+
+Follow-up on 21 December 2026. Can a reader reproduce the installed reports
+from the declared sources? This review compares the files before the update
+at `5d3b1be3a9cffdd1db432c74f5cf1435ca1ea138` with the files after it
+at `da6233359083c6d41a0f7db3a9097debc79bc07c`. The faults below concern
+the identity of publications. None changes an equation, a task outcome,
+a statistical estimate or a proof. No design source changed in this repair.
+
+**G20. Three installed reports had stale identifiers.** The formal PDF job
+in [run 50672358979](https://github.com/sepahead/pid-rs/actions/runs/50672358979)
+stopped at the cross-implementation report. For each of the three builders
+below, list the ordered sources in its `source_digest_record`. For each file
+write its lowercase SHA-256, two spaces, its repository path and a newline.
+Take the first 32 hexadecimal digits of the SHA-256 of those lines. Convert
+these to the 16 bytes required in **each** of the two trailer fields.
+The common publication package had changed at `76cbad7`. The installed
+identifiers disagreed with the resulting values.
+
+| Report | Pages | ID from the final inputs |
+|---|---:|---|
+| [Cross-implementation](../../output/pdf/cross-implementation-reverification.pdf) | 25 | `F3426A45035D583F68D2E3B2484A6D1C` |
+| [Stopped prefix](../../output/pdf/stopped-prefix-probability.pdf) | 9 | `6541B77AD227D094BF2750B101745B5E` |
+| [Fault tolerance](../../output/pdf/fault-tolerant-shared-exclusions.pdf) | 15 | `9EB500A5EFAF29477B600811C9EF3857` |
+
+For each file stem `NAME` I ran `scripts/build-NAME-pdf.sh --output FILE`.
+I compared the former bytes with the actual new output. Substitution of
+both old hexadecimal fields in memory accounted for **every** difference.
+I installed the builder outputs. All 49 pages matched in an 88 dpi Poppler
+render and in raw text, layout text and word coordinates. The separate
+review inspected all 49 pages at 84 dpi and details on pages 10, 2 and
+10 respectively at 144 dpi. There is no changed visible page. Both
+`scripts/check-NAME-pdf.sh --exact` and `--cross-toolchain` passed locally.
+The stopped-prefix suite gave two positive and 18 negative cases per
+Python mode. An independent comparison rejected the old pair, a single
+changed field and an unrelated extra byte. A local alternate-mode check
+does not establish the result on a Linux host.
+
+**G21. Two records described older word positions.** At `292c6fd` the
+registered bias and derivative builds passed after G17 and G18. The first
+sensor PDF matched its reference bytes. The exact check still stopped at
+`reference bytes or typed observation differ`. Repeating `pdftotext -bbox`
+on both files at `5d3b1be` reproduced the two old hashes. On the installed
+[paper](../../output/pdf/embodied-sensor-utility.pdf) and
+[overview](../../output/pdf/embodied-sensor-overview.pdf), all 14,798 and
+1,715 words retained their order and page. Only word coordinates changed.
+On page 9 the maximum vertical coordinate of each word in “Add candidate
+2 to baseline 1” increased by 0.000001 PDF point. The same change affects
+six tokens in the two candidate labels on overview page 2. I inspected both
+figures. For example, with independent observed availability indicators,
+independent of the readings and target, a duplicate of the first fair bit
+adds information only when the first sensor is absent and the second is
+present. Its expected gain is `(1 − 0.8) × 0.9 × ln 2` nats. The unrelated
+bit adds zero. The completing bit adds `0.9 × ln 2` nats. No ranking changes.
+
+The [profile](../formal/latex/embodied-sensor-utility/publication-inputs-v2.json)
+changes just the two word-position digests. Both derivative records already
+agreed. Keep the executable checks for Poppler 26.06.0 and pypdf 6.16.1.
+An exploratory coordinate check that required positive width for every
+token rejected a combining tilde on page 22. A combining mark can have
+zero advance. The subsequent inspection found two such tildes, two dots
+and a combining slash across the four documents. No production rule
+changed. The first additional reader invocation omitted the output argument
+for piped input to `pdftotext` and stopped with status 99. The current call
+specifies both streams. No failing call supplies positive evidence.
+
+**G22. The old object totals described the old file.** The source-coupling
+reader visits an indirect object once per object number and generation.
+It visits direct values on each traversal. These totals describe the
+reader's traversal, not the number of mathematical statements. On the old
+[report](../../output/pdf/source-coupling-compression.pdf), the original and
+its writer copy gave 3,759 and 3,751 visits. On the new one the totals
+were 3,610 and 3,602. A separate iterative traversal found 17 fewer page
+group dictionaries with four values each and 32 fewer dictionaries with
+one opacity value each. Thus both totals fall by `17 × 5 + 32 × 2 = 149`.
+Both editions retained 17 pages, 20 counted fonts, 46 actions, the colour
+profile and the text digest. The [case file](native-report-checks-v1.json)
+changes only these two totals. The original controller ran all 86 cases in
+both Python modes. Testing each output in each reader mode rejected seven
+alterations, including the complete old pair and either old value alone.
+The full aggregate had stopped earlier at G21. This was a separate test.
+
+**G23. Distinguish current tables from dated records.** The names v3, v6
+and v18 persisted through changes of file contents. The
+[bias](../formal/latex/prefix-mgw-bias/PUBLICATION.md),
+[target-copy](../formal/lean-mgw-target-copy/PUBLICATION.md) and
+[fixed-law](../formal/lean-mgw-fixed-world/PUBLICATION.md) notes now separate
+the former files from the current ones. The [input check](../../scripts/check-native-report-inputs.py)
+reads all eight rows and rejects 30 changes in the table, file targets,
+sizes and hashes. The 13 December workflow receipt is historical. The
+20 December receipt explicitly names its predecessor. Neither needs a
+change for this repair.
+
+Run the [new comparison](../../scripts/check-native-report-observations.py)
+before registration with the [recorded tools](../../scripts/README.md).
+It compares all four installed reader observations and checks the original
+source-coupling file and its writer copy. It rejects 22 changes per Python
+mode. It shares the production readers. This is a check of the records,
+separate from the two fresh production builds and their command logs.
+
+**Review scope.** Two advisory reviews recorded their findings separately
+before comparison. One reconstructed the source lists of six trailer
+checks. The other inspected the sensor observations and source-coupling
+records. They shared the repository, model family and reader dependencies.
+Both called for retaining the strict checks. There was no human or separate
+institutional review. The evidence was already visible. This retrospective
+comparison gives no selection or independent-replication credit.
+
+I applied the [review questions](#specific-review-questions) and
+[visual checks](#visual-review) above. The only visible differences under
+review were in documentation. No page, graphical, statistical or decision
+rule changed. The previous visual inspection cannot certify a later edition.
+Leaving the files, rerunning the failed check, comparing only sizes,
+accepting matching text alone, checking one trailer field or ignoring
+coordinate changes each miss a demonstrated fault. Editing the PDFs by
+hand would bypass the builder. Dropping traversal totals or increasing
+tolerances would lose a check. Reverting the publications would lose
+the selected edition. Regenerating all reports before the shared sources
+were final would risk another mismatch. The selected route rebuilds the
+three affected files, checks the unchanged ones against the actual reader
+and keeps the older evidence available by commit. Reopen this conclusion
+on any other byte difference or changed meaning. The full registered run,
+the exact hosted revision and a scientific review remain separate checks.

@@ -101,7 +101,7 @@ def utc(value):
 
 def profile():
     raw = read(PROFILE)
-    require(sha256(raw).hexdigest() == "3d67329d724d3b731be07314e27cb4e2407073a00aec69350eb2a6f72c90e0fc",
+    require(sha256(raw).hexdigest() == "b418dd30163ac99f387be5b3bb9dcf2c44671dd5f5b5b701aea6e4879d65bd31",
             "reviewed report contract")
     data = parse(raw)
     require(data["production"].keys() == REPORTS.keys()

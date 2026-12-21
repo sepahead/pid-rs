@@ -7,6 +7,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- [Correct the PDF identities and reader records](audit/evidence/reader-guide-2026-12-20.md#what-changed-in-the-installed-files). Rebuild three reports from their final inputs. Correct two records of word positions and two object counts. Test the current file tables and check the installed PDFs before a registered run. Retain the former failures and the exact comparison rules.
+
 - [Check the opening counts](README.md#what-the-counts-mean) against the reading map and the proof inventory. Preserve the difference between a project derivation and a claim of priority. [Restore the specified figure fonts](audit/evidence/reader-guide-2026-12-20.md#which-pdf-did-the-readers-see) in the bias paper. Both former reader pairs remain available as negative cases.
 
 - [Match retained reader data to the installed bias paper](audit/evidence/reader-guide-2026-12-20.md#which-pdf-did-the-readers-see). Two records still named an older PDF after a design change. Compare both with the installed file before registration. Retain the old pair as a negative example. Check all 30 destinations and preserve the original tolerances, equations and proof evidence.

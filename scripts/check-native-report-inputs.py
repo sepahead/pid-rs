@@ -5,6 +5,7 @@ The byte check also runs where that native toolchain is unavailable.
 """
 from hashlib import sha256
 import json
+import os
 from math import isfinite
 from pathlib import Path
 
@@ -18,7 +19,7 @@ PROFILES = (
      "157316281c0925d318f7406637ebf6bcfe0faac5c41fa77e851c428c83fc4691",
      {"gradient": "finite-prefix-mgw-gradient", "cusp": "support-change-mi-cusp"}),
     ("embodied-sensor-utility/publication-inputs-v2.json", 23,
-     "f2b252340adb8a2fcd0f35871a4777357a0c0f1843197048f0f39e076620a9a4",
+     "5db07922eae4b94923d6b392e553ac8a33a37539508ca6ea152391d23b00faf3",
      {"full": "embodied-sensor-utility", "overview": "embodied-sensor-overview"}),
 )
 NOTE = "audit/research/embodied-sensor-utility/PUBLICATION.md"
@@ -269,6 +270,63 @@ def check():
     print(f"{inputs} input entries and {len(installed)} installed PDFs match their profiles")
 
 
+# Only the table headed "Current file" describes this checkout. Earlier
+# sizes and digests belong to the dated records below each table.
+TABLES = {
+    "audit/formal/latex/prefix-mgw-bias/PUBLICATION.md": (
+        "output/pdf/prefix-mgw-bias.pdf",
+        "output/pdf/prefix-mgw-bias-summary.pdf",
+        "audit/formal/latex/prefix-mgw-bias/publication-inputs-v3.json",
+    ),
+    "audit/formal/lean-mgw-fixed-world/PUBLICATION.md": (
+        "output/pdf/mgw-fixed-world-added-information.pdf",
+        "audit/formal/latex/mgw-fixed-world/publication-inputs-v18.json",
+    ),
+    "audit/formal/lean-mgw-target-copy/PUBLICATION.md": (
+        "audit/evidence/finite-target-copy-mgw-synergy.md",
+        "output/pdf/finite-target-copy-mgw-synergy.pdf",
+        "audit/formal/latex/mgw-target-copy/publication-inputs-v6.json",
+    ),
+}
+HEADER = "| Current file | Bytes | SHA-256 |\n|---|---:|---|\n"
+
+
+def current_rows(note, raw):
+    text = raw.decode("utf-8")
+    if text.count(HEADER) != 1:
+        raise ValueError("current file table")
+    rows = text.split(HEADER)[1].split("\n\n")[0].splitlines()
+    if len(rows) != len(TABLES[note]):
+        raise ValueError("current file count")
+    for line, name in zip(rows, TABLES[note], strict=True):
+        relative = os.path.relpath(ROOT / name, (ROOT / note).parent)
+        data = read(name)
+        suffix = f"]({relative}) | {len(data):,} | `{sha256(data).hexdigest()}` |"
+        if not (line.startswith("| [") and line.count("](") == 1 and line.endswith(suffix)
+                and line.count("|") == 4):
+            raise ValueError("current file differs: " + name)
+    return rows
+
+
+def publication_tables():
+    total = 0
+    for note in TABLES:
+        raw = read(note)
+        rows = current_rows(note, raw)
+        reject("current file table", current_rows, note, raw + HEADER.encode())
+        reject("current file count", current_rows, note, raw.replace((rows[0] + "\n").encode(), b"", 1))
+        for row, name in zip(rows, TABLES[note], strict=True):
+            for wrong in (row.replace("](", "](wrong/"), row.replace(") | ", ") | 0"),
+                          row.replace(" | `", " | `0")):
+                reject("current file differs: " + name, current_rows, note,
+                       raw.replace(row.encode(), wrong.encode(), 1))
+                total += 1
+        total += 2
+    if len(TABLES) != 3 or total != 30:
+        raise ValueError("incomplete table checks")
+    print("Three publication notes match eight installed files. Rejected 30 alterations.")
+
+
 def negative_controls():
     raw = read(NOTE)
     digest = sha256(raw).hexdigest()
@@ -297,6 +355,7 @@ def negative_controls():
 if __name__ == "__main__":
     check()
     bias_controls()
+    publication_tables()
     bindings()
     negative_controls()
     binding_controls()

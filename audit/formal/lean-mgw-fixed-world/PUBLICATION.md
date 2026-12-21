@@ -80,7 +80,15 @@ This was a citation defect, not a mathematical counterexample or a proof failure
 ## Current reference and publication controls
 
 The current [v18 input profile](../latex/mgw-fixed-world/publication-inputs-v18.json)
-binds the authored nine-page PDF of 259,008 bytes with SHA-256
+binds the following nine-page report. The revision is part of the identity.
+
+| Current file | Bytes | SHA-256 |
+|---|---:|---|
+| [Nine-page PDF](../../../output/pdf/mgw-fixed-world-added-information.pdf) | 247,556 | `2f20d8eb73a797503ddc0fb60e51b1fa305de339515157e2c46ecaeb180fc6e4` |
+| [v18 input profile](../latex/mgw-fixed-world/publication-inputs-v18.json) | 77,348 | `9dd62f3f30a9f5aa3befd0878ff25de1063a5e4aa62a1f01a27a275dda1a55fb` |
+
+At `5d3b1be3a9cffdd1db432c74f5cf1435ca1ea138` the v18 file selected the
+259,008-byte predecessor with SHA-256
 `497491a011c40e70ac07f869f8633d6d7cfdafa92630142fb6230b26fa14d803`.
 The [v17 profile](../latex/mgw-fixed-world/publication-inputs-v17.json) retains the earlier 231,810-byte selection.
 The paper names **Sepehr Mahmoudian** as author. The v17 profile binds the revised method catalog. The [v16 profile](../latex/mgw-fixed-world/publication-inputs-v16.json) binds the finite-source theorem premises in `METHODS.md` and the revised recording conditions and occupancy tie rule in the linked office report. The [v15 profile](../latex/mgw-fixed-world/publication-inputs-v15.json) bound the structural-paper citation and corrected descriptor-transfer condition in `METHODS.md`. The [v14 profile](../latex/mgw-fixed-world/publication-inputs-v14.json) recorded the distinction between FA-2 ergodic convergence and finite-sample dependence bounds. The [v13 profile](../latex/mgw-fixed-world/publication-inputs-v13.json) bound the clarification of ergodic sampling, tuple-copy targets and the binary64 denominator threshold for Shannon ratios. The [v12 input profile](../latex/mgw-fixed-world/publication-inputs-v12.json) bound the target-based Shannon arithmetic. The [v11 profile](../latex/mgw-fixed-world/publication-inputs-v11.json) bound the cited office report after its score-definition revision. Under v11, two exact builds in each Python mode reproduced the same nine-page paper. The [19 November citation record](../../evidence/statistical-method-primary-sources-2026-11-19.md) identifies the selected bytes. Profiles v1–v10 retain the earlier bindings.

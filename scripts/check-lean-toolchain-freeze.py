@@ -668,8 +668,8 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
     ".github/workflows/ksg-m1a-composite-v12.yml": (
         "c4b658a58f5afa93a25d918183de2f4e53559050c64f0bd723b5ed8f39a5e318"
     ),
-    "AGENTS.md": "133a428e8e80395fd0f31e566a61a76dddfd8148887d934eb983e230965ebd54",
-    "CHANGELOG.md": "42e470e13284e7ec44af051fd21d1c93544eadf1276f278fa3a230bee5e66a9a",
+    "AGENTS.md": "e73bd179415a97d7ad48ee8a6ca3feb78e42922ab2dfdccc0aeec4cef6b81d8d",
+    "CHANGELOG.md": "07fafde89df22b3c942abbe00241250915f7784cd2eb5ab637210f95129945c2",
     "MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md": (
         "6ef6a9d1c81468db3c3698ccb5f65f1879d22c97db65ec5dd74b799a6ab62be7"
     ),
@@ -702,12 +702,12 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
     "output/pdf/mathematical-problem-solving-workflow.rendering-receipt.tsv": (
         "3448799a4b7537d7df642446d96c09edcaa36ac6ed7f659a05c043928101f4ab"
     ),
-    "scripts/README.md": '2ab375d1263cfbbc0804d591b6c3bd4e8e2e7a383a97e53c02f7f39ab7a7c7e6',
+    "scripts/README.md": '4504d193cc093ac9f533ff96fd35ead40965f3858e016181261b3a3f0f017898',
     "scripts/check-certified-sxpid2-claim-self-test.py": (
         "d148606d7e2772e204cd5f686672d2fd981ed49b05d84e7796622675245ab6ab"
     ),
     "scripts/check-certified-sxpid2-claim.py": (
-        '51eaee6f83e72b9c637cb2ab61528a9e6df3a8d58794f425d068c0cc173551b0'
+        '3548b9252ffb0b9d543d729f7b29206097be5713e004748c43ff2cfab1d963c5'
     ),
     "scripts/check-cargo-deny-toolchain-self-test.sh": (
         "f1cf41670f187b622b1da2d5ca03faebad4cdc8111dfe6de6ac53e769f8c15cf"

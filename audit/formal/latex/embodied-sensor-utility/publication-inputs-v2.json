@@ -711,7 +711,7 @@
           "subsection*.8"
         ],
         "pages": 29,
-        "poppler_bbox_sha256": "3f189c2537933b89af978051ca1d4c825eebd7fba0760f41a25571d546f33e27",
+        "poppler_bbox_sha256": "b4b050563a785c36bd093ba3207b209199c7f0df0429ba40f4eb73da4c35ccf9",
         "poppler_layout_sha256": "023d342e6d938300032f27286c10f96c3581f902e51b596bc83e18d9b33ccc14",
         "pypdf_text_sha256": [
           "b68006972f26812badcdc1db37f395e3543d8379aa9dc645b43e25838dc9f405",
@@ -909,7 +909,7 @@
           "subsection*.3"
         ],
         "pages": 5,
-        "poppler_bbox_sha256": "2e50b752979fdeacf48eba134c3c9f3c7ec54a9fa3ed5242975dffc71f2794ff",
+        "poppler_bbox_sha256": "76a2c59e5ae842d0907bdc03b8a2744dbc5d590374deb3924113e3e64117f6d5",
         "poppler_layout_sha256": "1ee8b6d1ceb26f836f6c6ced59b26376f236f1920e26f8492cd7a1c0c3cd9458",
         "pypdf_text_sha256": [
           "8fed687ce75f09fe3cc4a9120459b9b0cc7d4642f90efd947347577072175f92",

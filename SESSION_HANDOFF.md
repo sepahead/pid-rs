@@ -1,8 +1,10 @@
 # Session handoff for pid-rs
 
-Updated 20 December 2026 by project date. Start with the [reader guide](README.md), the [current results](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) and [instructions for contributors](AGENTS.md). Use the [method catalog](METHODS.md) for definitions and the [assurance registry](audit/evidence/assurance-registry.json) for decisions about specific claims.
+Updated 21 December 2026 by project date. Start with the [reader guide](README.md), the [current results](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) and [instructions for contributors](AGENTS.md). Use the [method catalog](METHODS.md) for definitions and the [assurance registry](audit/evidence/assurance-registry.json) for decisions about specific claims.
 
 ## Start here
+
+When a report changes, [read the installed files and compare the current tables](audit/evidence/reader-guide-2026-12-20.md#what-changed-in-the-installed-files). Use [the native reader commands](scripts/README.md) before registering a build. A successful input check can coexist with a stale observation. The complete production run and the hosted test cover different failures.
 
 Before a new report build, [compare each reader record with its PDF](audit/evidence/reader-guide-2026-12-20.md#which-pdf-did-the-readers-see). The 20 December design change left two records for an older file. The next full build detected substituted fonts in three figures. Recheck both the input lists and the full production run. When changing the evidence, review the first three count lines in the reader guide as well as its tables. Keep each result with its exact commit.
 
