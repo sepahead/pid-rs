@@ -1953,19 +1953,59 @@ and, with `--with-lean`, the Lean compile and axiom receipt, and compares every 
 retained copy. The Lean file compiles against the pinned project in `audit/formal/lean` without
 adding files to it.
 
-`build-pid-sensor-placement-and-galadriel-guide-pdf.sh` renders
-`PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md` through Pandoc and LuaLaTeX. The canonical Markdown is
-the claim source. `figure-assets.json` binds three original handcrafted SVG/PDF pairs and separately
-imports the existing occupancy signed-cancellation pair by exact path, mode, size, and digest.
-The builder validates the original pairs' hashes and page boxes and the imported pair's exact
-identity before and after the build. It imports tracked PDF derivatives without invoking an SVG
-renderer. The original renderer observation is retained; exact reuse is not a new rendering
-observation. Neither proves SVG/PDF semantic equivalence, accessibility, or
-mathematical correctness. A source-derived duplicated trailer ID binds the Markdown, projection
-sources, manifest, SVGs, and PDF derivatives. Fixed time, timezone, locale, three LuaLaTeX passes,
-warning checks, embedded-font checks, and a private build directory make same-toolchain output
-reproducible. The builder accepts only an absolute PDF destination in an existing nonsymbolic,
-non-root directory. This is bounded publication hygiene, not authenticity or toolchain attestation.
+`build-pid-sensor-placement-and-galadriel-guide-pdf.sh` projects
+`PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md` through Pandoc and LuaLaTeX.
+Read the [placement checks and limits](../audit/evidence/placement-and-editions-2026-12-21.md).
+The [finite check](check-placement-subsets.py) reads all eight rows of the
+printed count table in the source. It checks both targets and the placement
+examples. It needs no packages. To compare the original observations too,
+export the fixture from a CREBAIN clone. Set `CREBAIN` to its root. Use a
+fresh directory for each export.
+
+```sh
+set -eu
+work="$(mktemp -d)"
+fixture=src-tauri/tests/fixtures/crebain_drone_mgw_v1.json
+git -C "$CREBAIN" archive 6ef60fabbf8c8a8008e7a77304d3e095b6b9e91d "$fixture" > "$work/source.tar"
+tar -xf "$work/source.tar" -C "$work"
+for flags in -IBS -OIBS; do
+  python3 "$flags" scripts/check-placement-subsets.py --self-test --fixture "$work/$fixture"
+done
+```
+
+To reproduce the three placement diagrams, use the versions recorded in
+[figure-assets.json](../audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/figure-assets.json)
+and the fonts named in each SVG. The observed system resolved Avenir Next
+Bold and Medium and Menlo Regular. Matching family names do not identify
+the files on another machine. The exporter fixes `SOURCE_DATE_EPOCH` at
+1788324182. It paints the paper and shadows separately at three times
+the SVG resolution. The foreground keeps the words as text. It does not
+modify the repository.
+
+```sh
+set -eu
+work="$(mktemp -d)"
+name=pid-sensor-placement-and-galadriel-guide
+figures=audit/formal/latex/figures/$name
+for flags in -IBS -OIBS; do
+  python3 "$flags" scripts/render-sensor-diagrams.py "$work/$flags"
+  for stem in current-versus-proposed measurement-to-estimand placement-evidence-funnel; do
+    cmp "$work/$flags/$stem.pdf" "$figures/$stem.pdf"
+  done
+  python3 "$flags" scripts/check-sensor-diagram-labels.py "output/pdf/$name.pdf" --self-test
+done
+```
+
+The guide builder reuses the tracked diagrams. A separate pair of
+files supplies the office cancellation figure. The builder checks the
+manifest, page boxes and bytes before and after the build. Its repeated
+trailer identifier depends on the Markdown, header, filters, manifest,
+SVGs and PDFs. With the default epoch 1797811200, it runs LuaLaTeX five
+times. Passes four and five must agree on the PDF, auxiliary file and
+contents. A pending reference rerun fails the build. Some font and
+tagging warnings remain. Read the review for the scope of the checks.
+The builder accepts only an absolute PDF destination in an existing
+nonsymbolic directory other than the filesystem root.
 For retained build evidence, `PID_GUIDE_BUILD_EVIDENCE_DIR` can name an absent absolute directory
 under an existing canonical parent. The builder creates that actual work directory with mode 0700
 and retains it on success or failure. Unset, the variable preserves ordinary temporary cleanup.
@@ -1973,19 +2013,27 @@ If a caller selects a private TeX cache, keep it within the declared `TEXMFOUTPU
 do not weaken TeX's output policy to make a cache writable.
 
 `check-pid-sensor-placement-and-galadriel-guide-pdf.sh` validates the retained categorical-latency
-archive and JSON receipt, including its path-safe 17-file inventory and the absence of AppleDouble
-metadata. It rebuilds the guide and checks the expected source-derived trailer ID, tagged structure,
+archive and JSON receipt, including the 17 regular files and absence of AppleDouble
+metadata. Run `python3 -IBS scripts/check-placement-timings.py --self-test` and repeat
+with `-OIBS` to recompute each mean from 100 batches and compare all eight interval
+endpoints with the archive, receipt and source. These are stored bootstrap endpoints.
+The script does not repeat the historical bootstrap or measure a new time. It also
+tests 14 rejected changes. The shell check rebuilds the guide and checks the expected source-derived trailer ID, tagged structure,
 all 49 A4 page boxes, link actions, primary-source URLs, text sentinels, and every rendered page. Its
-pinned pypdf object gate and exact 60-row font roster require every font to be embedded and
+pinned pypdf object gate and exact 71-row font roster require every font to be embedded and
 Unicode-mapped. Named CID/TrueType fonts must be subsetted; the two Type 1C rows must be subsetted
-WinAnsi SourceSansPro-Bold and SourceSansPro-Regular, one each. The 18 renderer-produced Type 3
+WinAnsi SourceSansPro-Bold and SourceSansPro-Regular, one each. The 23 renderer-produced Type 3
 rows are admitted only as structurally exact, zero-area, nonpainting U+0020 spacing shims on the
-three figure pages.
+three figure pages. The [text check](check-sensor-diagram-labels.py) separately compares
+110 ordered SVG labels with the diagrams and pages 4, 17 and 22. It also checks 17
+passages in the report. It runs 45 refusals on each PDF in each mode. The [subset check](check-placement-subsets.py)
+runs on the source table with 19 refusals per mode. It needs the optional fixture to establish
+the correspondence to the original 64 rows.
 Before rebuilding, the leaf runs
 `check-pid-sensor-placement-and-galadriel-guide-figure-import-self-test.py` in normal and optimized
-Python. Each mode tests 19 cases against the actual pinned asset-validation body and two cases
+Python. Each mode tests 37 cases against the actual pinned asset-validation body and two cases
 against the actual pinned Pandoc filter: exact PDF substitution and refusal of a missing binding.
-Fresh work directories retain each case during the leaf run. These 21 cases per mode cover the
+Fresh work directories retain each case during the leaf run. These 39 cases per mode cover the
 selected import contract; they do not replace the complete PDF checks or prove builder behavior,
 mathematics, visual equivalence, or general toolchain isolation. Subprocess timeouts and observed
 stream limits are bounded checks, not hard storage quotas or arbitrary descendant containment.
@@ -3738,24 +3786,27 @@ the field-level diagnostics. Its hostile self-test runs normal and optimized iso
 rejects 61 parser, identity, scope, custody, artifact, and semantic-escalation mutations, including
 unknown certificate fields, contradictory suffixes, and historical/current builder substitution.
 
-`build-post-publication-custody-pdf.sh` derives the six-page human receipt from the canonical
-Markdown, header, Lua filter, and handcrafted state-machine SVG. Each invocation renders a temporary
-PDF figure and builds one receipt PDF in a private directory. It checks the recorded identity fields,
-text bounds, and exact
-HTTPS action set before installing that PDF. A custom output leaves the repository figure unchanged. The
-visual receipt binds all six color and grayscale pages and 20 named lenses. The PDF remains
-untagged, so neither source descriptions nor visual inspection establish PDF/UA conformance.
-The addendum points to the blueprint's named 70-row council record and intentionally presents only
-ten grouped custody questions; the grouped prompts are not a replacement lens roster.
+`build-post-publication-custody-pdf.sh` renders the six-page report from
+the Markdown, header, Lua filter and state diagram. A custom output leaves
+the tracked diagram unchanged. The machine record describes the September
+observation. Its color and grayscale review covers the original PDF.
+The [December record](../audit/evidence/post-publication-custody-edition-2026-12-21.json)
+binds the corrected description to a new PDF. The original authorship
+record has its own September subject. Read the
+[comparison](../audit/evidence/placement-and-editions-2026-12-21.md)
+before reusing any of the three. The report remains untagged. The ten
+questions in the addendum summarize the separate 70-row review.
 
-`check-post-publication-custody-pdf.sh --exact` binds that visual receipt and subject hash, replays
-the machine checker in normal and optimized modes, performs two fresh builds, and requires both
-builds and committed bytes to agree. It checks the A4, PDF-1.7, font and metadata profile. A failed
-build reports its captured stdout, stderr and exit status before cleanup; the first failure prevents
-a second build. The self-test covers both failure positions. Its `--cross-toolchain` mode refuses
-with status 2 because no reviewed producer-equivalence profile exists. These are repository-custody and presentation
-controls only; they add no mathematical, statistical, estimator, application, release, or
-independent-review credit.
+`check-post-publication-custody-pdf.sh --exact` checks the records,
+runs the machine checks in both Python modes and requires two fresh
+builds to match the committed bytes. It checks A4 pages, PDF 1.7, fonts,
+metadata and the HTTPS actions. The self-test has two positive controls
+and 39 rejected cases including 21 source changes. A first build failure
+prevents the second build. Cross-toolchain mode refuses with status 2
+because no alternative producer has a reviewed comparison. These checks
+give evidence about the files and rendering. They cannot establish
+mathematical validity, application performance or authority to retire a
+branch today.
 
 ```text
 python3 -I -S -B scripts/check-post-publication-custody.py

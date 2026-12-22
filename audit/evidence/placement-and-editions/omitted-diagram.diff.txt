@@ -1,0 +1,137 @@
+--- a/PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md
++++ b/PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md
+@@ -197,8 +196,0 @@
+-
+-**Hold the target fixed.** Adding the acoustic bit leaves horizontal information unchanged.
+-For the volumetric target, only $V=R=1$ leaves uncertainty. That cell has probability $1/4$.
+-There $T_V=A$ is a fair bit. Hence the acoustic gain is $(\ln 2)/4$ nats.
+-Subtracting the two studies' totals would change the target as well. The horizontal study
+-itself violates diminishing returns. Given $V=0$, radar adds nothing. Given $V=1$, it
+-supplies a fair bit. Its conditional gain $(\ln 2)/2$ exceeds its gain alone,
+-$0.562335145-(\ln 2)/2\simeq0.215762$ nats, using the rounded total.
+@@ -648,6 +640,7 @@
+-A common table requires passive observation. Selection must preserve the scenario and readings.
+-If sensors interfere, model each reading $X_{j,D}(E)$ and affected outcome for that deployment.
+-Measure sets together or justify the joint law. A random choice of one device per trial or a
+-crossover study at different times can miss the dependence. Two independent fair bits give the
+-same single-device tables with their exclusive OR as target as with an independent fair target.
+-Only the pair determines the first target.
++A common table assumes passive observation. Selecting a sensor must leave the scenario and
++the other potential readings unchanged. If illumination, interference or a policy changes them,
++specify each reading $X_{j,D}(E)$ and any affected outcome for that deployment.
++Measure each candidate set jointly or justify a model for the missing joint counts.
++Randomly observing one device at a time does not suffice. For two independent fair bits,
++a target equal to their exclusive OR and an independent fair target give identical single-device
++tables. Only the first target is determined by the pair.
+@@ -680,4 +673,3 @@
+-minimum needs a nonempty scenario set $\Omega$ and attainment. Otherwise, for a nonempty set
+-of real utilities bounded below, use $\inf_{\omega\in\Omega}U_\omega(D)$.
+-Taking a minimum can destroy submodularity. For example, the smaller of two separate
+-sensor-presence indicators equals one only when both sensors are present. The mutual information must be well-defined under the declared joint law and finite if
++minimum requires finite $\Omega$ or an attained minimum; otherwise use
++$\inf_{\omega\in\Omega}U_\omega(D)$. A pointwise minimum of submodular functions is not generally
++submodular. The mutual information must be well-defined under the declared joint law and finite if
+@@ -689,2 +681 @@
+-Count devices and PID sources separately. Keep no-sensor and single-sensor options in the
+-mission comparison when feasible. For each eligible PID set $D$, preregister an ordered grouping
++Device count is not PID source count. For each shortlisted $D$, preregister an ordered grouping
+@@ -810 +800,0 @@
+-Here $D\subseteq J\subseteq V$. The grid can include sites outside the candidate set $J$.
+@@ -833,3 +823 @@
+-the same inputs, costs, budget and tie rule. Fitted estimates need not agree. If a second sensor
+-blinds both, total information can fall even though CMI is nonnegative under the new law.
+-Submodularity requires that this gain
++the same tie rule. Fitted estimates need not agree. Submodularity requires that this gain
+@@ -883,2 +870,0 @@
+-![Compare feasible locations on task loss. Use PID to examine the shortlisted sensors.](audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/placement-evidence-funnel.svg)
+-
+@@ -890,2 +876 @@
+-   exhaustive search on small cases, random or grid placement, coverage, greedy MI with exact
+-   conditional gains on the same law,
++   exhaustive search on small cases, random or grid placement, coverage, greedy MI using CMI,
+@@ -898,2 +883 @@
+-   and scientifically informative but changes no placement. Choose the role before the outer
+-   test. The best on a short list need not be the best on the map.
++   and scientifically informative but changes no placement. Do not blur these roles.
+@@ -1211 +1195 @@
+-## 7. Rust implementation and computational cost
++## 7. Computational cost and real-time feasibility
+@@ -1433 +1417 @@
+-| Gaussian-process MI placement | Which selected locations tell most about unselected locations, through $I(X_D;X_{V\setminus D})$ for $D\subseteq J\subseteq V$, under the Gaussian-process model? | Theorem 7 gives $(1-1/e)(\mathrm{OPT}-k\varepsilon)$ under the paper's approximate-monotonicity and discretization premises [[5]](#references) | A zero-$\varepsilon$ guarantee for arbitrary $I(X_D;T)$ or any PID score |
++| Gaussian-process MI placement | Which selected locations tell most about unselected locations, through $I(X_D;X_{J\setminus D})$, under the Gaussian-process model? | Theorem 7 gives $(1-1/e)(\mathrm{OPT}-k\varepsilon)$ under the paper's approximate-monotonicity and discretization premises [[5]](#references) | A zero-$\varepsilon$ guarantee for arbitrary $I(X_D;T)$ or any PID score |
+@@ -1442 +1426 @@
+-| O-information | Is a declared multivariate system globally redundancy- or synergy-dominated? | Symmetric target-free screening statistic under its published convention [[24]](#references) | A target-specific PID or separate atoms. Including $T$ leaves the statistic symmetric |
++| O-information | Is a declared multivariate system globally redundancy- or synergy-dominated? | Symmetric target-free screening statistic under its published convention [[24]](#references) | A target-conditioned PID unless $T$ is deliberately included as another system variable, or separate lattice coordinates |
+@@ -1445,10 +1429,7 @@
+-Wollstadt, Schmitt and Wibral [[7]](#references) use CMI to rank a new feature.
+-It counts its unique term plus synergy with the current set. The shared term drops out.
+-This does not separately minimize redundancy. Let $A,B$ be independent fair bits,
+-the target be $(A,B)$ and the current reading be $A$. Offering $(A,B)$ instead of
+-a constant increases CMI from zero to $\ln 2$. Categorical MGW redundancy also rises
+-from zero to $\ln 2$. The constant matches every row. The tuple matches only within
+-the event that $A$ matches. Thus the respective unions contain all rows or half.
+-The full feature selection algorithm also tests significance and removes features.
+-No sensor placement guarantee follows. Use direct loss if the allocation changes
+-neither the scientific conclusion nor a decision.
++Wollstadt, Schmitt, and Wibral show, in their feature-selection definitions and algorithm, that
++conditional MI maximizes relevancy while minimizing redundancy [[7]](#references). Under one exact
++fixed law, CMI is the chain-rule marginal gain of joint target MI, so those labels do not create two
++independent greedy baselines. Both views remain mandatory adjacent comparisons; the cited sequential
++feature-selection result is not a theorem about spatial placement, active sensing, or costs. If the
++joint-MI/CMI rule selects the same portfolio with equal or better held-out performance and the named
++MGW allocation changes no scientific conclusion, PID is unnecessary for placement.
+@@ -1652,10 +1633,10 @@
+-3. **Select against cost and stopping.** Let $H$ be the history, $Y$ the target and $C_d$
+-   the reading from choice $d$. For log loss with an exact passive law and unrestricted
+-   predictors, buying $d$ for everyone gains $I(C_d;Y\mid H)-\lambda k(d)$ on average.
+-   The cost $k(d)\ge0$ converts to nats through $\lambda\ge0$. After observing $H=h$,
+-   compare $I(C_d;Y\mid H=h)-\lambda k(d)$ with zero for stopping. For example, take
+-   independent $H,Y$ with $P(H=1)=1/4$ and $Y$ a fair bit. Let $C_d=Y$ if $H=1$
+-   and zero otherwise. At cost $(\ln2)/2$ nats, always buying loses $(\ln2)/4$.
+-   Buying only at $H=1$ gains $(\ln2)/8$ on average. Fitted models need held-out
+-   loss and cost comparisons for the actual policy.
+-4. **Make sequential scores prospective.** Under a fixed passive world, a selector using only $H$ and independent
++3. **Select against cost and stopping.** For one passive acquisition with an
++   exact law and unrestricted log-loss predictors, compare
++   $I(C_d;Y\mid H)-\lambda k(d)$ with the stop value zero. Here $k(d)\ge0$ and
++   $\lambda\ge0$ converts cost to loss units. With fitted models, compare their
++   held-out gain $G$ and cost.
++   Other task losses need their own comparison. A fixed set of at most four
++   available packages has at most 16 subsets to evaluate; choosing four camera
++   poses from a large candidate map is a different search space.
++4. **Make sequential scores prospective.** Let $H$ contain the complete available
++   history. Under a fixed passive world, a selector using only $H$ and independent
+@@ -2022 +2003 @@
+-| 32 | Common scenario | Subset comparisons assume candidate measurements share one scenario | Measure jointly or justify the joint law |
++| 32 | Common scenario | Subset comparisons assume candidate measurements share one scenario | Declare the coupling or collect a crossover design |
+@@ -2048 +2029 @@
+-| 58 | Gaussian-process transfer | The cited score is $I(X_D;X_{V\setminus D})$ for $D\subseteq J\subseteq V$ under a GP | Do not transfer its ratio to $I(X_D;T)$ or PID |
++| 58 | Gaussian-process transfer | The cited score is $I(X_D;X_{J\setminus D})$ under a GP | Do not transfer its ratio to $I(X_D;T)$ or PID |
+@@ -2118 +2099 @@
+-| 128 | Counterfactual identification | Single readings need not identify the joint law | Measure sets together or justify the model |
++| 128 | Counterfactual identification | Unobserved portfolios cannot be recovered from one universal table | Require crossover data or a validated counterfactual model |
+--- a/scripts/build-pid-sensor-placement-and-galadriel-guide-pdf.sh
++++ b/scripts/build-pid-sensor-placement-and-galadriel-guide-pdf.sh
+@@ -23 +23 @@
+-export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-1797811200}"
++export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-1788998400}"
+@@ -335,6 +335 @@
+-for pass in 1 2 3 4 5; do
+-  if [[ "$pass" == 5 ]]; then
+-    for ext in aux toc pdf; do
+-      cp "$work_root/$JOB.$ext" "$work_root/pass-4.$ext"
+-    done
+-  fi
++for pass in 1 2 3; do
+@@ -350,6 +344,0 @@
+-for ext in aux toc pdf; do
+-  if ! cmp -s "$work_root/pass-4.$ext" "$work_root/$JOB.$ext"; then
+-    echo "PID sensor-placement guide PDF build failed: passes 4 and 5 differ in $ext" >&2
+-    exit 1
+-  fi
+-done
+@@ -365,2 +354,2 @@
+-if grep -En 'Overfull \\[hv]box|Undefined control sequence|Missing character:|Rerun to get|[Uu]ndefined (references|citations)|multiply defined|undefined on input line' "$log" >&2; then
+-  echo "PID sensor-placement guide PDF build failed: layout, glyph or reference error" >&2
++if grep -En 'Overfull \\[hv]box|Undefined control sequence|Missing character:' "$log" >&2; then
++  echo "PID sensor-placement guide PDF build failed: layout or glyph error" >&2

@@ -1,0 +1,8 @@
+fa0d178e49b869ac23487cda7f2822b163bd284fd90eb5a3e8867716a0d98b45
+valid 0 benchmark-evidence=GO
+seconds 0 benchmark-evidence=GO
+boolean 0 benchmark-evidence=GO
+duplicate 0 benchmark-evidence=GO
+file-count 0 benchmark-evidence=GO
+drop-id 0 benchmark-evidence=GO
+drop-result 1 benchmark receipt completion or result inventory changed

@@ -663,13 +663,13 @@ PRESERVED_R14_OPERATIONAL_WIRING_HASHES = {
 }
 EXPECTED_OPERATIONAL_WIRING_HASHES = {
     **PRESERVED_R14_OPERATIONAL_WIRING_HASHES,
-    ".github/workflows/ci.yml": "9a1b7863dba8553c431e426cec7e2220134982e5f0ecf17834ce972822eb2ebc",
+    ".github/workflows/ci.yml": "bf48467b643c1368cc896a9b2c644f74ed2161aa0bc56c3495ae4de4b40d44a7",
     ".github/workflows/ksg-m1a-composite-v9.yml": "77c39e60cb965ee97abdc8e755b6e9c8f3c65c4db8e9568f0bc9e692d10195da",
     ".github/workflows/ksg-m1a-composite-v12.yml": (
         "c4b658a58f5afa93a25d918183de2f4e53559050c64f0bd723b5ed8f39a5e318"
     ),
-    "AGENTS.md": "e73bd179415a97d7ad48ee8a6ca3feb78e42922ab2dfdccc0aeec4cef6b81d8d",
-    "CHANGELOG.md": "a028a6f10511c7528eacc46a4c00fc166138a65734a201a62dbd0d53b1a81b5c",
+    "AGENTS.md": "832f40e23a774f6f8d47a52d0cc55ab4e2839defc82ce19e1b5470674070ab43",
+    "CHANGELOG.md": "9895e5940b6899e29299c0f13e915d77638744c3f5b980c5af66b8db8df65932",
     "MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md": (
         "6ef6a9d1c81468db3c3698ccb5f65f1879d22c97db65ec5dd74b799a6ab62be7"
     ),
@@ -702,12 +702,12 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
     "output/pdf/mathematical-problem-solving-workflow.rendering-receipt.tsv": (
         "3448799a4b7537d7df642446d96c09edcaa36ac6ed7f659a05c043928101f4ab"
     ),
-    "scripts/README.md": '4504d193cc093ac9f533ff96fd35ead40965f3858e016181261b3a3f0f017898',
+    "scripts/README.md": '6a4dd9db4defbd2ceff87bf17b871fd83fb86ca6c7e7870dc2bbc0725c73b663',
     "scripts/check-certified-sxpid2-claim-self-test.py": (
         "d148606d7e2772e204cd5f686672d2fd981ed49b05d84e7796622675245ab6ab"
     ),
     "scripts/check-certified-sxpid2-claim.py": (
-        '3548b9252ffb0b9d543d729f7b29206097be5713e004748c43ff2cfab1d963c5'
+        'd87d4744e765d477997cc76ae4ad8b824f84e6c7852e41c9a7a78a66c8dbf2fb'
     ),
     "scripts/check-cargo-deny-toolchain-self-test.sh": (
         "f1cf41670f187b622b1da2d5ca03faebad4cdc8111dfe6de6ac53e769f8c15cf"

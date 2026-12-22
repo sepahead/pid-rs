@@ -5,6 +5,9 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 SOURCE="$ROOT/PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md"
 PDF="$ROOT/output/pdf/pid-sensor-placement-and-galadriel-guide.pdf"
 BUILDER="$ROOT/scripts/build-pid-sensor-placement-and-galadriel-guide-pdf.sh"
+TIMING_CHECK="$ROOT/scripts/check-placement-timings.py"
+SUBSET_CHECK="$ROOT/scripts/check-placement-subsets.py"
+LABEL_CHECK="$ROOT/scripts/check-sensor-diagram-labels.py"
 FIGURE_IMPORT_SELF_TEST="$ROOT/scripts/check-pid-sensor-placement-and-galadriel-guide-figure-import-self-test.py"
 TAGPDF_OPENACTION_COMPAT="$ROOT/audit/formal/latex/mathematical-results-guide/tagpdf-openaction-compat.tex"
 EVIDENCE_RECEIPT="$ROOT/audit/evidence/categorical-pid-latency-718447aa-explicit-20260830.json"
@@ -26,7 +29,7 @@ for command_name in awk cmp find grep mktemp pdffonts pdfinfo pdftoppm pdftotext
 done
 
 for required in "$SOURCE" "$PDF" "$BUILDER" "$TAGPDF_OPENACTION_COMPAT" \
-    "$FIGURE_IMPORT_SELF_TEST" "$EVIDENCE_RECEIPT" "$EVIDENCE_ARCHIVE"; do
+    "$FIGURE_IMPORT_SELF_TEST" "$TIMING_CHECK" "$SUBSET_CHECK" "$LABEL_CHECK" "$EVIDENCE_RECEIPT" "$EVIDENCE_ARCHIVE"; do
   [[ -f "$required" && ! -L "$required" ]] || {
     echo "$CHECK_NAME failed: required input is absent, nonregular, or symbolic: $required" >&2
     exit 1
@@ -40,6 +43,10 @@ cleanup() {
 trap cleanup EXIT
 
 python3 "$ROOT/scripts/check-markdown-math.py" "$SOURCE"
+for flags in -IBS -OIBS; do
+  python3 "$flags" "$SUBSET_CHECK" --self-test
+  python3 "$flags" "$TIMING_CHECK" --self-test
+done
 
 # Resolve the selected executable and use absent work directories with a canonical parent.
 figure_import_work_root="$(cd "$tmp_root" && pwd -P)"
@@ -137,6 +144,9 @@ validate_pdf() {
   local fonts_stderr="$tmp_root/$label.pdffonts.stderr"
   local text="$tmp_root/$label.txt"
 
+  for flags in -IBS -OIBS; do
+    python3 "$flags" "$LABEL_CHECK" "$candidate" --self-test
+  done
   LC_ALL=C pdfinfo "$candidate" >"$info"
   grep -Eq '^Pages:[[:space:]]+49$' "$info" || {
     echo "$CHECK_NAME failed: $label page count is not the reviewed 49 pages" >&2
@@ -229,8 +239,8 @@ validate_pdf() {
       }
     }
     END {
-      expected["AvenirNext-Bold"] = 10
-      expected["AvenirNext-Medium"] = 7
+      expected["AvenirNext-Bold"] = 13
+      expected["AvenirNext-Medium"] = 9
       expected["LMMonoLt10-Regular"] = 1
       expected["LMRoman10-Bold"] = 2
       expected["LMRoman10-Italic"] = 1
@@ -245,7 +255,7 @@ validate_pdf() {
       expected["LMRoman9-Bold"] = 1
       expected["LMRoman9-Regular"] = 1
       expected["LatinModernMath-Regular"] = 3
-      expected["Menlo-Regular"] = 1
+      expected["Menlo-Regular"] = 2
       expected["SourceSansPro-Bold"] = 2
       expected["SourceSansPro-Regular"] = 3
       for (family in expected)
@@ -254,8 +264,8 @@ validate_pdf() {
         if (!(family in expected)) bad = 1
       if (type1c_family_count["SourceSansPro-Bold"] != 1 ||
           type1c_family_count["SourceSansPro-Regular"] != 1) bad = 1
-      if (rows != 60 || cid_type0c != 22 || truetype != 18 ||
-          type1c != 2 || type3 != 18) bad = 1
+      if (rows != 71 || cid_type0c != 22 || truetype != 24 ||
+          type1c != 2 || type3 != 23) bad = 1
       exit bad ? 1 : 0
     }
   ' "$fonts" || {
@@ -376,7 +386,7 @@ if isinstance(names, DictionaryObject):
         if names.get(key) is not None:
             fail(f"catalog names contain forbidden {key}")
 
-forbidden_keys = {"/AA", "/JS", "/JavaScript", "/Launch", "/SubmitForm", "/ImportData", "/RichMedia", "/Movie", "/Sound", "/FileAttachment", "/EmbeddedFile", "/XFA"}
+forbidden_keys = {"/SMask", "/AA", "/JS", "/JavaScript", "/Launch", "/SubmitForm", "/ImportData", "/RichMedia", "/Movie", "/Sound", "/FileAttachment", "/EmbeddedFile", "/XFA"}
 seen_indirect = set()
 type3_identities = set()
 type3_shapes = []
@@ -551,10 +561,10 @@ def walk(value, where):
 
 walk(root, "catalog")
 
-if len(type3_identities) != 18 or len(type3_shapes) != 18:
-    fail("Type 3 spacing-shim inventory is not exactly 18 fonts")
+if len(type3_identities) != 23 or len(type3_shapes) != 23:
+    fail("Type 3 spacing-shim inventory is not exactly 23 fonts")
 width_profile = Counter(round(shape["widths"][0], 6) for shape in type3_shapes)
-if width_profile != Counter({0.25: 17, 0.602051: 1}):
+if width_profile != Counter({0.25: 21, 0.602051: 2}):
     fail(f"Type 3 spacing-width profile changed: {dict(width_profile)}")
 
 # Local hostile canaries ensure that the narrow Type 3 exception cannot drift
@@ -589,7 +599,7 @@ def collect_reachable_type3(value, seen, found):
         for child in value:
             collect_reachable_type3(child, seen, found)
 
-expected_type3_pages = {4: 4, 17: 6, 22: 8}
+expected_type3_pages = {4: 5, 17: 10, 22: 8}
 observed_type3_pages = {}
 for page_number, page in enumerate(reader.pages, start=1):
     found = set()
@@ -674,6 +684,7 @@ required_uris = {
     "https://shiftleft.com/mirrors/www.hpl.hp.com/techreports/2003/HPL-2003-97R1.pdf",
     "https://web.stanford.edu/~boyd/papers/sensor_selection.html",
     "https://www.jmlr.org/papers/v24/21-0482.html",
+    "https://arxiv.org/abs/1207.1394v1",
     "https://www.jmlr.org/papers/v9/krause08a.html",
     "https://www.jmlr.org/papers/v9/krause08b.html",
 }

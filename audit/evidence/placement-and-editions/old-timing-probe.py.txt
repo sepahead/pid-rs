@@ -1,0 +1,21 @@
+from pathlib import Path
+import tempfile,sys,json,subprocess,hashlib
+home=Path(sys.argv[1])
+stem=home/'audit/evidence/categorical-pid-latency-718447aa-explicit-20260830'
+archive=stem.with_suffix('.tar.gz')
+data=stem.with_suffix('.json').read_text()
+checker=home/'scripts/check-pid-sensor-placement-and-galadriel-guide-pdf.sh'
+start='python3 -I -B - "$EVIDENCE_RECEIPT" "$EVIDENCE_ARCHIVE" <<\'PY\'\n'
+source=checker.read_text().split(start)[1].split('\nPY\n')[0]+'\n'
+print(hashlib.sha256(source.encode()).hexdigest())
+m=json.loads(data)
+m['results'][0]['mean_ci95_seconds']=[1,2]
+for name,altered in [('valid',data),('seconds',json.dumps(m)),('boolean',data.replace('"exit_status": 0','"exit_status": false',1)),('duplicate',data.replace('"exit_status": 0','"exit_status": 1, "exit_status": 0',1)),('file-count',data.replace('"regular_files": 17','"regular_files": 17.0',1)),('drop-id',data.replace('imin2_n128_q4','wrong',1)),('drop-result',json.dumps({**m,'results':m['results'][1:]}))]:
+    if name!='valid' and data==altered:raise ValueError(name)
+    with tempfile.TemporaryDirectory() as work:
+        changed=Path(work)/'receipt.json'
+        changed.write_text(altered)
+        result=subprocess.run([sys.executable,'-OIBS' if sys.flags.optimize else '-IBS','-',str(changed),str(archive)],input=source,text=True,capture_output=True,timeout=10)
+        print(name,result.returncode,result.stdout[:21].strip() or result.stderr.strip())
+        if (name=='drop-result' and (result.returncode!=1 or 'inventory changed' not in result.stderr)) or (name!='drop-result' and (result.returncode!=0 or 'benchmark-evidence=GO' not in result.stdout)):
+            raise ValueError(name)

@@ -32,7 +32,7 @@ Each table pairs an installed report with the input listed by the [publication c
 | Does an extra stimulus bit help in a neuron model? | [Source](audit/research/dendritic-stimulus-resolution/README.md) | [PDF](output/pdf/dendritic-stimulus-resolution.pdf) |
 | What must be measured to compare sensors on an embodied agent? | [Source](audit/research/embodied-sensor-utility/OVERVIEW.md) | [PDF](output/pdf/embodied-sensor-overview.pdf) |
 | How would the proposed sensor comparison work? | [Source](audit/research/embodied-sensor-utility/EXPOSITION.md) | [PDF](output/pdf/embodied-sensor-utility.pdf) |
-| Which information is needed before choosing a location in Galadriel? | [Source](PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md) | [PDF](output/pdf/pid-sensor-placement-and-galadriel-guide.pdf) |
+| Why can buying the most informative sensor first cost 24 errors in 64 cases? | [Source](PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md) | [PDF](output/pdf/pid-sensor-placement-and-galadriel-guide.pdf) |
 | Which possible states survive a lost or corrupted reading? | [Source](audit/research/fault-tolerant-shared-exclusions/EXPOSITION.md) | [PDF](output/pdf/fault-tolerant-shared-exclusions.pdf) |
 | Which software boundaries must an application check? | [TeX](audit/formal/latex/ecosystem-compatibility-audit.tex) | [PDF](output/pdf/ecosystem-compatibility-audit.pdf) |
 
@@ -158,7 +158,7 @@ Use the [assurance registry](audit/evidence/assurance-registry.json) and [limits
 | Question or record | Input | Report |
 |---|---|---|
 | Earlier mathematical results guide | [Source](MATHEMATICAL_RESULTS_GUIDE.md) | [PDF](output/pdf/mathematical-results-guide.pdf) |
-| What did the September preservation check establish? | [Source](audit/evidence/post-publication-custody-2026-09-02.md) | [PDF](output/pdf/post-publication-custody-2026-09-02.pdf) |
+| Which files do the September and December checks cover? | [Source](audit/evidence/post-publication-custody-2026-09-02.md) | [PDF](output/pdf/post-publication-custody-2026-09-02.pdf) |
 | Which formal tools were considered in the earlier assessment? | [TeX](audit/formal/latex/formal-tool-adoption-audit.tex) | [PDF](output/pdf/formal-tool-adoption-audit.pdf) |
 | Historical KSG process, version 4 | [TeX](audit/formal/latex/ksg-m1a-composite-v4-process.tex) | [PDF](output/pdf/ksg-m1a-composite-v4-process.pdf) |
 | Historical KSG boundary, version 5 | [TeX](audit/formal/latex/ksg-m1a-composite-v5-boundary.tex) | [PDF](output/pdf/ksg-m1a-composite-v5-boundary.pdf) |
@@ -166,5 +166,7 @@ Use the [assurance registry](audit/evidence/assurance-registry.json) and [limits
 | Historical KSG boundary, version 7 | [TeX](audit/formal/latex/ksg-m1a-composite-v7-boundary.tex) | [PDF](output/pdf/ksg-m1a-composite-v7-boundary.pdf) |
 
 **Review history.** The [July inventory](audit/review-packets/2026-07-25/README.md) and later records describe the evidence available at specific revisions. Distinguish a [memory limit](audit/evidence/three-source-original-proof-attempt-2026-11-20/README.md), [call agreement](audit/evidence/three-original-reachable-attempt-2026-11-21/README.md) and the [first Linux host result](audit/evidence/w03-host-origin-2026-11-25/README.md). For artificial tests see the [failed assertion test](audit/evidence/synthetic-assertion-route-attempt-2026-11-20/README.md), [output comparison](audit/evidence/synthetic-assertion-transport-2026-11-20/README.md), [first index test](audit/evidence/index-family-control-attempt-2026-11-21/README.md) and [later memory failure](audit/evidence/index-family-observer-v4-attempt-2026-11-21/README.md).
+
+Read the [source and edition comparison](audit/evidence/placement-and-editions-2026-12-21.md) for the placement example, September receipt, November foundations and October angular supplement. The angular note records its status at the time of writing. Its later deposit preserves the calculation. It has no new formal or estimator verification.
 
 The earlier KSG procedures are closed. Use the [current decision](claims/KSG-INTEGER-HARMONIC-001/revision-index.md). Read the [5 October record](RESEARCH_RESULTS_2026_10_05.md) and [archived angular note](audit/archive/angular-relative-bound-20261005/ARCHIVE.md) with the [earlier print](output/pdf/angular-relative-bound-20261005/relative-error.pdf). See the [failed draft and reasons for rejection](output/pdf/research-reader-contract-v2-draft/STATUS.md). The [current reader contract](RESEARCH_READER_AND_VERIFICATION_CONTRACT.md) governs new work.

@@ -23,7 +23,7 @@ MANIFEST = "audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/
 FIGURES = "audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide"
 REUSED = "audit/formal/latex/figures/real-occupancy-sensors/signed-cancellation"
 STEMS = ("current-versus-proposed", "measurement-to-estimand", "placement-evidence-funnel")
-VALIDATOR_SHA = "17f006ab45bd7dbe02521a9ebe1cc4d4684f461fa3d7964947a564d37f3b0dfc"
+VALIDATOR_SHA = "c4cfd2e1f267ca4db5ef83de7faed8363a7fe68662de1c3c4dad69a54c8e5197"
 FILTER_SHA = "769390a0e6b459eac1ac198e76011241cdd28e694a663e3cdac5381aa4b65d6f"
 START = b"""  python3 -I -B - "$FIGURE_MANIFEST" "$FIGURE_DIR" "$ROOT" <<'PY'
 """
@@ -57,7 +57,37 @@ def write_new(path: Path, raw: bytes, mode: int = 0o644) -> None:
 def mutate(fixture: Path, kind: str, key: str, value: object) -> None:
     path = fixture / MANIFEST
     manifest = json.loads(path.read_bytes())
-    if kind == "roster":
+    if kind == "metadata":
+        if key == "observation":
+            manifest["renderer_observation"]["date"] = value
+        elif key == "reverse":
+            manifest["assets"].reverse()
+        elif key == "changed-pair":
+            entry = manifest["assets"][0]
+            pdf = fixture / FIGURES / (entry["stem"] + ".pdf")
+            pdf.write_bytes(pdf.read_bytes() + b"\n")
+            entry["pdf_sha256"] = pin(pdf)["sha256"]
+        elif key == "extra":
+            manifest["unexpected"] = True
+        else:
+            manifest[key] = value
+        path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    elif kind == "asset":
+        manifest["assets"][0][key] = value
+        path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    elif kind == "raw":
+        text = path.read_text(encoding="utf-8")
+        require(key in text, "missing manifest marker")
+        path.write_text(text.replace(key, value, 1), encoding="utf-8")
+    elif kind == "path":
+        test_path = path if key == "manifest" else fixture / FIGURES / (STEMS[0] + "." + key)
+        if value == "mode":
+            test_path.chmod(0o600)
+        else:
+            target = fixture / "retained-file"
+            test_path.rename(target)
+            test_path.symlink_to(target)
+    elif kind == "roster":
         if key == "missing":
             del manifest["reused_assets"]
         elif key == "mapping":
@@ -197,6 +227,25 @@ def main() -> int:
     fields_error = b"reused figure fields changed"
     cases = [
         ("valid-import", "baseline", "", None, b"figure-assets=GO count=3 reused=1"),
+        ("boolean-pages", "asset", "pdf_pages", True, b"figure page count changed:"),
+        ("float-pages", "asset", "pdf_pages", 1.0, b"figure page count changed:"),
+        ("width-type", "asset", "pdf_page_points", [900, 952.5], b"figure page geometry fields changed:"),
+        ("geometry", "asset", "pdf_page_points", [900.0, 952.0], b"figure page geometry changed:"),
+        ("nonfinite", "raw", "952.5", "NaN", b"nonfinite manifest field:"),
+        ("duplicate", "raw", '"pdf_pages": 1', '"pdf_pages": 2, "pdf_pages": 1',
+         b"duplicate manifest field: pdf_pages"),
+        ("extra-field", "metadata", "extra", None, b"figure manifest fields changed"),
+        ("asset-field", "asset", "unsupported", 1, b"figure asset fields changed"),
+        ("order", "metadata", "reverse", None, b"figure manifest inventory or order changed"),
+        ("date", "metadata", "observation", "2026-09-02", b"figure renderer observation changed"),
+        ("scope", "metadata", "claim_boundary", "Unrestricted", b"figure observation scope changed"),
+        ("mismatch", "asset", "pdf_sha256", "0" * 64, b"figure digest changed:"),
+        ("changed-pair", "metadata", "changed-pair", None, b"reviewed figure manifest changed"),
+        ("man-link", "path", "manifest", "link", b"figure path is not canonical direct-regular:"),
+        ("svg-link", "path", "svg", "link", b"figure path is not canonical direct-regular:"),
+        ("derivative-link", "path", "pdf", "link", b"figure path is not canonical direct-regular:"),
+        ("man-mode", "path", "manifest", "mode", b"figure mode changed:"),
+        ("derivative-mode", "path", "pdf", "mode", b"figure mode changed:"),
         ("roster-missing", "roster", "missing", None, inventory_error),
         ("roster-mapping", "roster", "mapping", None, inventory_error),
         ("roster-extra-entry", "roster", "extra-entry", None, inventory_error),
@@ -252,9 +301,10 @@ def main() -> int:
         for relative, expected in source_pins.items():
             require(pin(root / relative) == expected, "selected source changed: " + relative)
         require(pin(pandoc)["sha256"] == args.pandoc_sha256, "selected Pandoc changed during controls")
-        require(len(rows) == 21, "planned control roster changed")
+        require(len(cases) == len({case[0] for case in cases}) == 37 and len(rows) == 39,
+                "planned control roster changed")
         result["status"] = "focused_import_controls_completed"
-        print("OK: 21 sensor import/filter controls; no TeX/PDF reproduction or new profile acceptance")
+        print("OK: 39 sensor import/filter controls; no TeX/PDF reproduction or new profile acceptance")
         return 0
     except BaseException as exc:
         result["failure"] = repr(exc)

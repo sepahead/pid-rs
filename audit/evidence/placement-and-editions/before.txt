@@ -1,0 +1,15 @@
+17f006ab45bd7dbe02521a9ebe1cc4d4684f461fa3d7964947a564d37f3b0dfc
+valid 0 figure-assets=GO count=3 reused=1
+page-boolean 0 figure-assets=GO count=3 reused=1
+page-float 0 figure-assets=GO count=3 reused=1
+duplicate 0 figure-assets=GO count=3 reused=1
+wrong-observation 0 figure-assets=GO count=3 reused=1
+claim 0 figure-assets=GO count=3 reused=1
+add 0 figure-assets=GO count=3 reused=1
+extra-asset-field 0 figure-assets=GO count=3 reused=1
+width 0 figure-assets=GO count=3 reused=1
+change-pdf 1 figure digest changed: measurement-to-estimand.pdf
+changed-and-resealed 0 figure-assets=GO count=3 reused=1
+direct-link 0 figure-assets=GO count=3 reused=1
+manifest-link 0 figure-assets=GO count=3 reused=1
+bad-digest 1 figure digest changed: measurement-to-estimand.pdf

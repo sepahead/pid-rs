@@ -11,8 +11,12 @@ VISUAL_RECEIPT_SHA256="f176cf45a9dd703e490328fdbe8f992e592ec6ddff0fbcef2073aa162
 VISUAL_RECEIPT_PDF_SHA256="d122cec2e2f77cf613a00d28601161cc75a28a93f777700e7919afb4f5fb8550"
 HISTORICAL_PDF="$ROOT/audit/evidence/post-publication-custody-2026-09-02.authorship-preimage-v1.pdf.bin"
 AUTHORSHIP_RECEIPT="$ROOT/audit/evidence/post-publication-custody-authorship-2026-09-23.json"
-AUTHORSHIP_RECEIPT_SHA256="9cdc7e90cb703e1d502e69576f9c867bebbcea97f1630f313e5da487e5ded9b7"
-AUTHORSHIP_PDF_SHA256="d70a991a03ac658307d19994169fb2c3ca11ae923106866d12da1af305c94d86"
+AUTHORSHIP_PDF="$ROOT/audit/evidence/post-publication-custody-2026-09-23.edition.pdf.bin"
+AUTHORSHIP_RECEIPT_SHA256="0c9afb010793d21a8a151280936958a3e8240e3334586f347597f07ef6a73535"
+AUTHORSHIP_PDF_SHA256="58910977f3204a1c8e051bf15605f05465927c2f89d4c54f60f6e74d5121d60f"
+EDITION_RECORD="$ROOT/audit/evidence/post-publication-custody-edition-2026-12-21.json"
+EDITION_RECORD_SHA256="15245a25fbbf8e29f3ff4006e96acd44974b85029d9467a0c6916ca6c9af167e"
+EDITION_PDF_SHA256="a723a6f111df77f5767d163ac1406e5183977a84c054d70926222e07a82ac518"
 MODE="${1:---exact}"
 CHECK_NAME="post-publication custody PDF check"
 
@@ -31,7 +35,7 @@ for tool in awk bash cmp grep mktemp pdffonts pdfinfo python3 rm shasum; do
     exit 2
   }
 done
-for path in "$BUILDER" "$RECORD_CHECKER" "$COMMITTED" "$VISUAL_RECEIPT" "$HISTORICAL_PDF" "$AUTHORSHIP_RECEIPT"; do
+for path in "$BUILDER" "$RECORD_CHECKER" "$COMMITTED" "$VISUAL_RECEIPT" "$HISTORICAL_PDF" "$AUTHORSHIP_RECEIPT" "$AUTHORSHIP_PDF" "$EDITION_RECORD"; do
   if [[ ! -f "$path" || -L "$path" ]]; then
     echo "$CHECK_NAME: required input is absent, non-regular, or symbolic: $path" >&2
     exit 1
@@ -65,8 +69,12 @@ require_sha256 "$HISTORICAL_PDF" "$VISUAL_RECEIPT_PDF_SHA256" \
   "historical visual-review receipt subject PDF"
 require_sha256 "$AUTHORSHIP_RECEIPT" "$AUTHORSHIP_RECEIPT_SHA256" \
   "authorship successor receipt"
-require_sha256 "$COMMITTED" "$AUTHORSHIP_PDF_SHA256" \
+require_sha256 "$AUTHORSHIP_PDF" "$AUTHORSHIP_PDF_SHA256" \
   "authorship successor subject PDF"
+require_sha256 "$EDITION_RECORD" "$EDITION_RECORD_SHA256" \
+  "current publication record"
+require_sha256 "$COMMITTED" "$EDITION_PDF_SHA256" \
+  "current publication PDF"
 require_unique_line \
   "schema: \`pid-rs/post-publication-custody-visual-review/v1\`" \
   "visual-review receipt schema"

@@ -2,16 +2,15 @@
 
 ## Current use, proposed research, and evidence gates
 
-**Document revision:** 10 September 2026\
+**Document revision:** 21 December 2026\
 **Ecosystem inspection date:** 30 August 2026\
-**Scope:** pid-rs, the inspected Galadriel revision, and a proposed sensor-placement research
-program\
-**Claim status:** current Galadriel use is implemented but bounded; sensor placement is proposed and
-has no implementation or performance claim in pid-rs or Galadriel
+**Scope:** pid-rs, the inspected Galadriel revision and a proposed sensor placement study\
+**Status:** Galadriel computes PID offline. The placement study has no field results.
 
-Section 8.4 adds the finite signed-synergy comparison, its prediction-loss
-implications, and steps for analysis, learning and acquisition. This revision
-does not extend the dated ecosystem inspection.
+The 10 September edition added the signed comparison in Section 8.4. This edition
+corrects the diagram exports and tests the greedy rule in Section 4.2.
+“Current” refers to the inspected revision. The dates distinguish a change to this
+guide from a new test of Galadriel.
 
 This guide answers two different questions:
 
@@ -28,7 +27,7 @@ alerts, authorization, or commands. The sensor analysis in this guide is grounde
 categorical CREBAIN path; results from the categorical XOR and continuous studies are not
 transferred to it.
 Galadriel does not currently optimize sensor locations. A defensible placement study would use a
-mission objective such as held-out task loss, coverage, mutual information, robust utility, or
+mission objective such as held-out task loss, coverage, mutual information (MI), robust utility, or
 Fisher information as the primary optimizer. PID can then audit a small shortlist of two- to
 four-source portfolios. It should become a placement objective only if a separately defined,
 tested objective beats those baselines without violating its assumptions.
@@ -195,6 +194,14 @@ The table prints each atom to nine decimal places. Those four displayed values s
 `0.562335144`; reconstruction uses the unrounded binary64 values, whose sum is
 `0.5623351446188083` and rounds to the displayed MI. The one-unit final-decimal difference is
 display rounding, not a failed PID identity.
+
+**Hold the target fixed.** Adding the acoustic bit leaves horizontal information unchanged.
+For the volumetric target, only $V=R=1$ leaves uncertainty. That cell has probability $1/4$.
+There $T_V=A$ is a fair bit. Hence the acoustic gain is $(\ln 2)/4$ nats.
+Subtracting the two studies' totals would change the target as well. The horizontal study
+itself violates diminishing returns. Given $V=0$, radar adds nothing. Given $V=1$, it
+supplies a fair bit. Its conditional gain $(\ln 2)/2$ exceeds its gain alone,
+$0.562335145-(\ln 2)/2\simeq0.215762$ nats, using the rounded total.
 
 The exploratory study computes the 18-node three-source lattice for `(V,R,A)` about `T_V`.
 Eighteen is the number of PID lattice positions, and hence the number of net atoms. The number 108
@@ -536,19 +543,17 @@ Conditional mutual information, ablation, interventions, predictive task loss, c
 robust optimization often answer those questions more directly. PID is justified only when the
 allocation itself matters.
 
-### 3.1 Why categorical MGW is the current object - and when it is not the right one
+### 3.1 Why the CREBAIN study uses categorical MGW
 
-Current Galadriel does not consume a generic "Wibral PID." It consumes the finite-categorical
-Makkeh-Gutknecht-Wibral (MGW) shared-exclusions construction because the frozen fixture is an
-empirical categorical law, the study asks for the informative/misinformative event allocation, the
-implementation retains signed atoms, and the current conformance controls and bounded assurance are
-written for that exact object. This is a lineage and estimand justification for the current fixture.
-It is not evidence that MGW is the best placement criterion.
+The frozen CREBAIN counts define a probability law on a finite set. For each observed row,
+compare the probability of a source match with its probability given the target. The Makkeh-Gutknecht-Wibral (MGW)
+definition compares the two negative log probabilities. This study retains both and their signed difference.
+The continuous sign study uses a different estimator. Neither study selects a sensor location.
 
 For a future study, select the method from the question before observing results:
 
-- Use joint or conditional MI when the question is total portfolio information or incremental target
-  information. These quantities are measure-independent with respect to the choice of PID functional.
+- Use joint MI for total information. Conditional mutual information (CMI) gives the gain from one
+  more input at a fixed joint law. These quantities are measure-independent with respect to the choice of PID functional.
 - Use held-out task loss and ablation when the question is detection, localization, calibration, or
   graceful degradation. PID cannot replace those direct outcomes.
 - Use Williams-Beer $I_{\min}$ only when its specific redundancy axiom and nonnegative decomposition
@@ -640,15 +645,12 @@ inter-rater or repeat reliability where applicable, and sensitivity to plausible
 audited high-accuracy subset or an explicit latent-label model may be necessary; neither can be
 inferred from the phrase "external target."
 
-Writing all candidates as $X_j(E)$ asserts a **common-scenario coupling** and passive-observation
-premise: each candidate can be evaluated on the same scenario, and deploying one sensor does not
-change the physical state or another candidate's potential measurement law. Simulation and a
-synchronized reference rig can sometimes supply this table. If placement, active illumination,
-radar emissions, occlusion, or a policy changes another measurement, the correct object is
-$X_{j,D}(E)$. Then a subset law cannot be borrowed from one universal table; every portfolio needs a
-declared intervention or design-specific joint model. Field data that never jointly observe
-candidate portfolios require a randomized/crossover design or a separately validated counterfactual
-model before a subset comparison is identified.
+A common table requires passive observation. Selection must preserve the scenario and readings.
+If sensors interfere, model each reading $X_{j,D}(E)$ and affected outcome for that deployment.
+Measure sets together or justify the joint law. A random choice of one device per trial or a
+crossover study at different times can miss the dependence. Two independent fair bits give the
+same single-device tables with their exclusive OR as target as with an independent fair target.
+Only the pair determines the first target.
 
 The primary objective should have a declared relation to the mission. A task utility can be direct
 by construction when its loss and decision rule match the mission; information, Fisher, coverage,
@@ -675,15 +677,17 @@ constraints or additional Pareto objectives.
 These expressions require domains, not only names. Declare a nonempty feasible family
 $\mathcal F\subseteq2^J$ and whether each objective is maximized or minimized. The rule $d_D$ must
 be measurable and frozen for evaluation, and $u(d_D(X_D),T)$ must be integrable. The displayed
-minimum requires finite $\Omega$ or an attained minimum; otherwise use
-$\inf_{\omega\in\Omega}U_\omega(D)$. A pointwise minimum of submodular functions is not generally
-submodular. The mutual information must be well-defined under the declared joint law and finite if
+minimum needs a nonempty scenario set $\Omega$ and attainment. Otherwise, for a nonempty set
+of real utilities bounded below, use $\inf_{\omega\in\Omega}U_\omega(D)$.
+Taking a minimum can destroy submodularity. For example, the smaller of two separate
+sensor-presence indicators equals one only when both sensors are present. The mutual information must be well-defined under the declared joint law and finite if
 it is compared as a real-valued optimization score; empirical and continuous estimators add their
 own support and sampling premises. The log-determinant is finite only when
 $\mathcal I_D(\theta)$ is positive definite; adding a ridge $\lambda I$ defines a different
 regularized objective and must be named as such.
 
-Device count is not PID source count. For each shortlisted $D$, preregister an ordered grouping
+Count devices and PID sources separately. Keep no-sensor and single-sensor options in the
+mission comparison when feasible. For each eligible PID set $D$, preregister an ordered grouping
 
 $$
 g_D=(G_1(D),\ldots,G_{k(D)}(D)),
@@ -778,10 +782,11 @@ across different $g$ or $k$ needs an additional declared mapping; the formula al
 one. MGW signed-net atoms can be negative, and no monotonicity, submodularity, calibration, or
 approximation guarantee follows merely from writing a linear score in PID coordinates.
 
-The bivariate case gives an exact recognition shortcut. Assume finite mutual informations and the
-usual four-node PID consistency/self-redundancy equations. Write atom weights as
-$(w_r,w_1,w_2,w_s)$ and let $I_1=I(S_1;T)$, $I_2=I(S_2;T)$, and
-$I_{12}=I(S_1,S_2;T)$. Substitution gives the elementary identity derived in this repository
+For two sources assume finite MI and the usual PID equations. Write $I_1=I(S_1;T)$,
+$I_2=I(S_2;T)$ and $I_{12}=I(S_1,S_2;T)$. For redundancy $\rho_M$ under method $M$,
+the unique terms are $I_1-\rho_M,I_2-\rho_M$ and synergy is
+$I_{12}-I_1-I_2+\rho_M$. With weights $(w_r,w_1,w_2,w_s)$ in redundancy, unique and synergy order,
+substitution gives
 
 $$
 \begin{aligned}
@@ -791,104 +796,107 @@ G^{\mathrm{net}}_w
 \end{aligned}
 $$
 
-Only the coefficient $w_r-w_1-w_2+w_s$ carries dependence on the selected bivariate redundancy
-functional when the three MI values are fixed. If that coefficient is zero, the score is
-measure-independent within these assumptions and should be named as its MI combination, not sold
-as a PID-specific criterion. A nonzero coefficient shows sensitivity to the chosen PID functional;
-it does not establish that the score is useful.
+At fixed MI, a zero coefficient of $\rho_M$ leaves an ordinary MI combination.
+A nonzero coefficient changes the score only when the chosen methods disagree on redundancy.
+Even then the ranking and the best action may stay the same.
 
-### 4.2 Why a generic mutual-information guarantee cannot be copied
+### 4.2 When can greedy selection miss the best sensors?
 
-Krause, Singh, and Guestrin prove a scoped greedy guarantee for a discretized Gaussian-process
-sensor-placement objective under the assumptions of their Lemma 5. For a $k$-sensor result $D_g$,
-their Theorem 7 has the form
+Start with no sensors. At each step add a feasible sensor with the largest increase in the
+objective. Can this greedy rule guarantee a fraction of the optimum?
 
-$$
-\mathrm{MI}(D_g)\ge(1-1/e)(\mathrm{OPT}-k\varepsilon),
-$$
-
-where $\varepsilon$ is the paper's approximate-monotonicity/discretization term [[5]](#references).
-It is not an unconditional exact $(1-1/e)$ guarantee. That result cannot be transferred to arbitrary
-target mutual information, let alone to a weighted PID objective.
-
-An elementary XOR counterexample shows the problem. Let $X_1,X_2$ be independent fair bits and
-$T=X_1\mathbin{\mathrm{XOR}}X_2$. For an index set $C$, define $f(C)=I(X_C;T)$. Then
+**A moving target.** Krause, Singh and Guestrin [[5]](#references) compare the readings $X_D$
+at selected sites $D$ with those at the **remaining** sites of a finite grid $V$.
+Here $D\subseteq J\subseteq V$. The grid can include sites outside the candidate set $J$.
+Write $M(D)=I(X_D;X_{V\setminus D})$. The same site can move from the second argument to the
+first. Their Lemma 5 assumes a Gaussian process on a compact Euclidean domain, a continuous
+positive-definite covariance kernel and a positive lower bound on measurement noise variance.
+For a positive integer budget $k$ and tolerance $\varepsilon>0$, it gives a sufficiently fine
+discretization. Adding a site to a feasible set of size at most $2k$ can then decrease $M$ by
+at most $\varepsilon$. For greedy choice $D_g$ of $k$ sites, their Theorem 7 gives
 
 $$
-f(\varnothing)=f(\{1\})=f(\{2\})=0,
-\qquad f(\{1,2\})=\log 2.
+M(D_g)\ge(1-1/e)(\mathrm{OPT}-k\varepsilon),
 $$
 
-Submodularity would require diminishing returns. With $C_0=\varnothing$, $C_1=\{1\}$, and
-candidate 2,
+where $\mathrm{OPT}$ is the best $k$-site value and $e$ is the base of natural logarithms.
+The guarantee depends on the objective, grid and error assumptions.
 
-$$
-f(C_0\cup\{2\})-f(C_0)\ge f(C_1\cup\{2\})-f(C_1).
-$$
-
-The left side is zero and the right side is $\log2$, so the inequality fails. This is an
-elementary project-retained counterexample, not a novelty claim. It proves only that a generic
-guarantee is unavailable; it does not refute the scoped Gaussian-process result.
-
-There is an important positive special case. Assume one fixed finite-categorical joint law,
-finite entropies, passive observations, and **mutual conditional independence** of all candidates
-given the target:
-
-$$
-P(X_J=x_J\mid T=t)=\prod_{j\in J}P(X_j=x_j\mid T=t)
-$$
-
-for every target value of positive probability. Pairwise conditional independence is not enough.
-Then, for every $D\subseteq J$,
-
-$$
-F(D)=I(X_D;T)=H(X_D)-H(X_D\mid T)
-=H(X_D)-\sum_{j\in D}H(X_j\mid T).
-$$
-
-Joint entropy is a submodular set function, and the conditional-entropy sum is modular. Hence
-$F$ is submodular. It is normalized, and it is monotone because for $j\notin D$,
+**A fixed target.** For $D\subseteq J$, let $F(D)=I(X_D;T)$ in nats. Assume a single law
+for all passive readings and the target. For $j\notin D$, the chain rule gives
 
 $$
 F(D\cup\{j\})-F(D)=I(X_j;T\mid X_D)\ge0.
 $$
 
-For $b\in\{1,\ldots,|J|\}$, assume an exact value oracle returns $F(D)$ for every subset queried by
-the algorithm. Under only the cardinality bound $|D|\le b$, standard greedy maximization therefore
-achieves at least $(1-1/e)$ of the optimum [[23]](#references). This theorem is usable
-only after the full conditional factorization is justified. Shared weather, occlusion, clocks,
-preprocessing, power, network failure, or placement coupling can violate it. Costs, non-cardinality
-constraints, estimation error, adaptive sensing, or a different objective require a different
-guarantee. The XOR law shows what can happen when the factorization fails.
+Thus maximizing the new total and maximizing the conditional gain give the same choices with
+the same inputs, costs, budget and tie rule. Fitted estimates need not agree. If a second sensor
+blinds both, total information can fall even though CMI is nonnegative under the new law.
+Submodularity requires that this gain
+cannot increase when $D$ grows. Take two independent fair bits and their exclusive OR (XOR)
+as target. Each bit alone leaves the other bit unknown, so its gain is zero. After one
+reading the other gives $\ln 2$ (Krause and Guestrin [[30]](#references), Example 1). This disproves diminishing returns. Greedy still obtains
+both bits with budget two.
 
-For the same fixed joint law and finite mutual informations, the chain rule also gives, for
-$j\notin D$,
+**A failure of the guarantee.** In this project example let $X_1,X_2,X_3$ be independent
+fair bits. Let $T$ be their sum modulo two. A fourth sensor $X_4$ reports $T$ with an
+independent flip of probability $3/8$. Given either target value, each pair of the first three
+bits has all four values with probability $1/4$. The fourth is independent of those bits
+given $T$. Pairwise conditional independence holds, but mutual conditional independence
+fails because the third bit is fixed given the first two and $T$.
+
+An unseen fair bit masks the parity given any two of the first three readings. Only $X_4$ has a positive
+first gain. A budget of three now leaves one parity bit hidden.
+All six greedy orders starting with $X_4$ have the same value
 
 $$
-I(X_{D\cup\{j\}};T)-I(X_D;T)=I(X_j;T\mid X_D).
+g=\tfrac58\ln(5/4)+\tfrac38\ln(3/4)<\tfrac1{20}\ln 2.
 $$
 
-Thus exact greedy maximization of joint target MI and exact greedy maximization of its CMI marginal
-gain are one rule, not two independent baselines. Ranking by univariate $I(X_j;T)$ is different.
-Separately fitted representations, inconsistent estimators, different tie rules, or different laws
-can break sample-level equality; that discrepancy is an estimator or protocol issue, not a failure
-of the population chain rule.
+Indeed $X_4$ is fair, the two conditional-to-marginal ratios are $5/4$ and $3/4$,
+and $((5/4)^5(3/4)^3)^{20}<2^8$. The first three sensors together give $\ln 2$.
+With one unit per error, repeat each three-bit row eight times, with three flips.
+Predict the report of sensor 4 to minimize loss after greedy selection.
+This gives 12 false alarms and 12 misses in 64 cases. The parity rule has neither.
+Direct counts settle this comparison without a PID.
 
-![A defensible placement workflow keeps PID secondary until it earns a task-grounded role.](audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/placement-evidence-funnel.svg)
+**A sufficient condition** (Corollary 4 of [[30]](#references)). Suppose that the candidates are mutually independent
+given the target. For every $t$ with positive mass, the joint conditional law must factor
+over all candidates. For finite alphabets, with $H$ denoting entropy in nats,
+
+$$
+F(D)=H(X_D)-\sum_{j\in D}H(X_j\mid T).
+$$
+
+The gain is $H(X_j\mid X_D)-H(X_j\mid T)$. More conditioning can only reduce the first
+term on average. The second stays fixed. Hence $F$ is submodular. With exact gains and
+only a size limit $b$ between 1 and $|J|$, adding up to $b$ sensors to a greedy prefix
+gains at most $b$ times the largest single gain by diminishing returns. Adding the optimal set
+would reach at least its value. Thus each step closes at least $1/b$ of the remaining
+gap. Since $F(\varnothing)=0$, after $b$ steps the fraction is at least
+$1-(1-1/b)^b\ge 1-1/e$ [[23]](#references) when the optimum is positive.
+A zero optimum means every feasible value is zero. Shared noise can defeat factorization.
+Factorization suffices but need not hold. Two copies of the same fair noise bit independent
+of $T$ are dependent given $T$, yet $F$ is identically zero. Neither argument covers arbitrary PID scores,
+unequal costs, estimated gains or placement-dependent observation laws.
+
+![Compare feasible locations on task loss. Use PID to examine the shortlisted sensors.](audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/placement-evidence-funnel.svg)
 
 ### 4.3 Recommended decision rule
 
 Use four stages:
 
-1. **Optimize a registered mission objective.** Compare exhaustive search on small cases, random or
-   grid placement, coverage, joint-target-MI greedy selection with CMI as its exact marginal gain,
+1. **Optimize a registered mission objective.** Compare no change, the best single sensor,
+   exhaustive search on small cases, random or grid placement, coverage, greedy MI with exact
+   conditional gains on the same law,
    robust submodular selection,
    Bayesian experimental design, Fisher-information selection, and task-loss methods.
 2. **Audit low-arity finalists.** Compute categorical MGW PID only for fixed two- to four-source
    portfolios whose target, source order, alphabet, and empirical law are fully declared.
 3. **Assign one registered PID role.** A PID-aware objective or tie-breaker must yield stable
    held-out decision benefit. A record-only explanation can instead be retained when it is stable
-   and scientifically informative but changes no placement. Do not blur these roles.
+   and scientifically informative but changes no placement. Choose the role before the outer
+   test. The best on a short list need not be the best on the map.
 4. **Validate on held-out episodes and hardware.** Simulation, replay, software-in-the-loop,
    hardware-in-the-loop, and field evidence are separate gates.
 
@@ -1198,9 +1206,9 @@ Required outputs are more than atoms:
 - blocked or dependence-aware uncertainty estimates, with the exact row-law premise;
 - results on outer held-out sites, days, and missions, including negative results.
 
-![Concrete raw measurements become frozen categorical sources; every arrow changes or constrains the estimand.](audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/measurement-to-estimand.svg)
+![Define the source labels before evaluation. Changes to the coding can change what the atoms measure.](audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/measurement-to-estimand.svg)
 
-## 7. Computational cost and real-time feasibility
+## 7. Rust implementation and computational cost
 
 ### 7.1 What is implemented
 
@@ -1422,7 +1430,7 @@ For $n=2$, the displayed formula is identically zero, so it cannot diagnose eith
 | Explicit dropout utility | What happens under a declared device-failure distribution or worst case? | Direct graceful-degradation evidence | Permission to interpret an MGW redundancy atom as fault tolerance |
 | Joint MI $I(X_D;T)$ | How informative is the complete portfolio about a fixed target? | Target-aware scalar; under one exact fixed law, its greedy marginal gain is exactly CMI | Which interaction role carries the information or a generic greedy guarantee |
 | Conditional MI $I(X_j;T\mid X_D)$ | What target information does $j$ add after $D$? | Natural marginal view of exact joint-MI greedy and a sequential feature-selection quantity [[7]](#references) | An independent exact objective, a spatial-placement theorem, or full symmetric lattice allocation |
-| Gaussian-process MI placement | Which selected locations tell most about unselected locations, through $I(X_D;X_{J\setminus D})$, under the Gaussian-process model? | Theorem 7 gives $(1-1/e)(\mathrm{OPT}-k\varepsilon)$ under the paper's approximate-monotonicity and discretization premises [[5]](#references) | A zero-$\varepsilon$ guarantee for arbitrary $I(X_D;T)$ or any PID score |
+| Gaussian-process MI placement | Which selected locations tell most about unselected locations, through $I(X_D;X_{V\setminus D})$ for $D\subseteq J\subseteq V$, under the Gaussian-process model? | Theorem 7 gives $(1-1/e)(\mathrm{OPT}-k\varepsilon)$ under the paper's approximate-monotonicity and discretization premises [[5]](#references) | A zero-$\varepsilon$ guarantee for arbitrary $I(X_D;T)$ or any PID score |
 | Robust submodular selection | Which set performs under declared adversarial functions? | For the paper's integral monotone-submodular family, SATURATE has a bicriterion result: it can match the best size-$k$ worst-case score while using up to $\alpha k$ elements, with the paper's logarithmic $\alpha$ [[6]](#references) | A same-budget guarantee, or robustness when a proposed PID score lacks those premises |
 | Convex sensor-selection heuristic | Which $k$ linear measurements reduce parameter-estimation error? | Convex relaxation, rounded subset, and a bound on the best attainable performance [[8]](#references) | A universal small chosen-subset-to-bound gap; the authors explicitly give none |
 | Goal-oriented Bayesian optimal experimental design (BOED) | Which sensors maximize expected information gain about a quantity of interest? | Efficient offline-online method for linear Bayesian inverse problems governed by expensive models [[9]](#references) | A model-free placement guarantee or PID allocation |
@@ -1431,16 +1439,19 @@ For $n=2$, the displayed formula is identically zero, so it cannot diagnose eith
 | Williams-Beer $I_{\min}$ | What decomposition follows from its redundancy definition? | Implemented nonnegative comparison PID in pid-rs [[2]](#references) | MGW eventwise components or evidence that either functional is universally preferable |
 | BROJA PID2 | What unique information is fixed by its coupling-optimization construction? | Important two-source functional-sensitivity comparator [[3]](#references) | A local pid-rs implementation, a higher-source drop-in replacement, or MGW semantics |
 | Target-aware co-information | What is $I(S_1;T)+I(S_2;T)-I(S_1,S_2;T)$ under the sign convention fixed in Section 8.1? | Cheap signed bivariate interaction balance | Separate redundancy and synergy or a higher-source atom vector |
-| O-information | Is a declared multivariate system globally redundancy- or synergy-dominated? | Symmetric target-free screening statistic under its published convention [[24]](#references) | A target-conditioned PID unless $T$ is deliberately included as another system variable, or separate lattice coordinates |
+| O-information | Is a declared multivariate system globally redundancy- or synergy-dominated? | Symmetric target-free screening statistic under its published convention [[24]](#references) | A target-specific PID or separate atoms. Including $T$ leaves the statistic symmetric |
 | Categorical MGW PID | How does one categorical law allocate target information under shared exclusions? | Named eventwise informative/misinformative and signed-net lattice decomposition [[1]](#references) | Placement optimality, causality, safety, or measure-independent truth |
 
-Wollstadt, Schmitt, and Wibral show, in their feature-selection definitions and algorithm, that
-conditional MI maximizes relevancy while minimizing redundancy [[7]](#references). Under one exact
-fixed law, CMI is the chain-rule marginal gain of joint target MI, so those labels do not create two
-independent greedy baselines. Both views remain mandatory adjacent comparisons; the cited sequential
-feature-selection result is not a theorem about spatial placement, active sensing, or costs. If the
-joint-MI/CMI rule selects the same portfolio with equal or better held-out performance and the named
-MGW allocation changes no scientific conclusion, PID is unnecessary for placement.
+Wollstadt, Schmitt and Wibral [[7]](#references) use CMI to rank a new feature.
+It counts its unique term plus synergy with the current set. The shared term drops out.
+This does not separately minimize redundancy. Let $A,B$ be independent fair bits,
+the target be $(A,B)$ and the current reading be $A$. Offering $(A,B)$ instead of
+a constant increases CMI from zero to $\ln 2$. Categorical MGW redundancy also rises
+from zero to $\ln 2$. The constant matches every row. The tuple matches only within
+the event that $A$ matches. Thus the respective unions contain all rows or half.
+The full feature selection algorithm also tests significance and removes features.
+No sensor placement guarantee follows. Use direct loss if the allocation changes
+neither the scientific conclusion nor a decision.
 
 Comparator fairness requires two reported panels. The **same-representation panel** gives every
 compatible objective the same candidate scenarios, outer splits, costs, labels, frozen categorical
@@ -1638,16 +1649,16 @@ episodes, and empty empirical cells do not establish population zeros.
    $U_C+\beta S=\mathrm{CMI}+(\beta-1)S$. Only $\beta=1$ preserves CMI identically. Hard bin assignments
    can be constant then jump as parameters move; differentiability of a
    probability functional does not supply gradients through that operation.
-3. **Select against cost and stopping.** For one passive acquisition with an
-   exact law and unrestricted log-loss predictors, compare
-   $I(C_d;Y\mid H)-\lambda k(d)$ with the stop value zero. Here $k(d)\ge0$ and
-   $\lambda\ge0$ converts cost to loss units. With fitted models, compare their
-   held-out gain $G$ and cost.
-   Other task losses need their own comparison. A fixed set of at most four
-   available packages has at most 16 subsets to evaluate; choosing four camera
-   poses from a large candidate map is a different search space.
-4. **Make sequential scores prospective.** Let $H$ contain the complete available
-   history. Under a fixed passive world, a selector using only $H$ and independent
+3. **Select against cost and stopping.** Let $H$ be the history, $Y$ the target and $C_d$
+   the reading from choice $d$. For log loss with an exact passive law and unrestricted
+   predictors, buying $d$ for everyone gains $I(C_d;Y\mid H)-\lambda k(d)$ on average.
+   The cost $k(d)\ge0$ converts to nats through $\lambda\ge0$. After observing $H=h$,
+   compare $I(C_d;Y\mid H=h)-\lambda k(d)$ with zero for stopping. For example, take
+   independent $H,Y$ with $P(H=1)=1/4$ and $Y$ a fair bit. Let $C_d=Y$ if $H=1$
+   and zero otherwise. At cost $(\ln2)/2$ nats, always buying loses $(\ln2)/4$.
+   Buying only at $H=1$ gains $(\ln2)/8$ on average. Fitted models need held-out
+   loss and cost comparisons for the actual policy.
+4. **Make sequential scores prospective.** Under a fixed passive world, a selector using only $H$ and independent
    randomness reveals no further target information through its action alone,
    conditional on $H$.
    Hidden selection inputs invalidate that premise. Greedy CMI is a one-step
@@ -2002,13 +2013,13 @@ routes or votes is not evidence that the selected mathematics is correct.
 | 23 | Resource receipts | Conservative per-call ceilings exist | Do not call them timings or aggregate RSS |
 | 24 | Real time | No retained target-hardware qualification | Start asynchronous and record-only |
 | 25 | Placement objective | No current ground set or objective exists | Label proposal unsupported until implemented |
-| 26 | Optimization theory | No PID monotonicity/submodularity theorem exists | Retain XOR and any PID-specific countermodels |
+| 26 | Optimization theory | The stated PID score has no proved general greedy guarantee | Retain XOR and any PID-specific countermodels |
 | 27 | Oracle | Existing routes share some semantics and custody | Publish shared cuts and hostile mutants |
 | 28 | Statistics | Fixed fixture has no population calibration | Outer holdout, dependence-aware UQ, multiplicity |
 | 29 | Authority | PID has no control edge | Preserve fail-closed record-only consumption |
 | 30 | Scientific value | PID is useful only if allocation changes knowledge or decision | Enforce the no-PID gates and publish negatives |
 | 31 | Fixed target | Portfolio-specific error is not one common PID target | Keep target fixed; put error in task utility |
-| 32 | Common scenario | Subset comparisons assume candidate measurements share one scenario | Declare the coupling or collect a crossover design |
+| 32 | Common scenario | Subset comparisons assume candidate measurements share one scenario | Measure jointly or justify the joint law |
 | 33 | Active sensing | One deployed sensor can alter another measurement | Use design-indexed $X_{j,D}$ when noninterference fails |
 | 34 | Devices versus sources | Physical device count need not equal PID arity | Type and retain $g_D$ and $k(D)$ |
 | 35 | Grouping stability | Changing grouping changes the lattice and estimand | Freeze grouping; never compare unmatched coordinates |
@@ -2034,7 +2045,7 @@ routes or votes is not evidence that the selected mathematics is correct.
 | 55 | Robust objective | A minimum need not exist on an infinite scenario set | Use an attained minimum or the correct infimum |
 | 56 | Fisher objective | Log determinant requires a positive-definite matrix | State model and rank premises before evaluation |
 | 57 | Regularization | Adding $\lambda I$ changes the objective | Name and tune the regularized estimand separately |
-| 58 | Gaussian-process transfer | The cited score is $I(X_D;X_{J\setminus D})$ under a GP | Do not transfer its ratio to $I(X_D;T)$ or PID |
+| 58 | Gaussian-process transfer | The cited score is $I(X_D;X_{V\setminus D})$ for $D\subseteq J\subseteq V$ under a GP | Do not transfer its ratio to $I(X_D;T)$ or PID |
 | 59 | Robust-submodular transfer | Guarantees require the paper's function family and constraints | Reprove every premise for a new objective |
 | 60 | Convex relaxation | A lower bound need not be close to the rounded subset | Report both and do not promise a small gap |
 | 61 | Goal-oriented BOED | The cited method assumes a linear Bayesian inverse problem and QoI | Treat nonlinear or model-free use as new work |
@@ -2104,7 +2115,7 @@ routes or votes is not evidence that the selected mathematics is correct.
 | 125 | Adaptive-policy estimand | Fixed-set PID does not validate a policy that changes observations | Give adaptive policies separate laws, estimators, and gates |
 | 126 | Design-indexed target | Deployment can change the target process itself | Use $T_D(E)$ when deterrence, illumination, or policy changes the target |
 | 127 | Fixed configuration as source | A fixed radar mode has zero entropy | Treat mode as a design index and the varying radar record as the source |
-| 128 | Counterfactual identification | Unobserved portfolios cannot be recovered from one universal table | Require crossover data or a validated counterfactual model |
+| 128 | Counterfactual identification | Single readings need not identify the joint law | Measure sets together or justify the model |
 | 129 | Failure-distribution drift | Maintenance and aging change dropout laws | Re-estimate or stress failure distributions across deployment phases |
 | 130 | Installation tolerance | Nominal map coordinates omit pose and calibration error | Perturb location, orientation, calibration, and occlusion geometry |
 | 131 | Responsive environment | Targets or operators can react to visible infrastructure | Use causal or game-aware evaluation, or restrict to passive settings |
@@ -2147,7 +2158,8 @@ routes or votes is not evidence that the selected mathematics is correct.
 - Five-source categorical PID is unsupported and the present lattice construction would be
   impractical to extend naively.
 - Target mutual information is not submodular in general, as the exact XOR counterexample shows;
-  it is submodular under the full mutual-conditional-independence premise proved in Section 4.2.
+  pairwise conditional independence can still leave greedy selection below 5% of the optimum.
+  Mutual conditional independence suffices for submodularity (Section 4.2).
 - Every linear atom score has a cumulative-basis representation, but that algebra gives it no
   inherited monotonicity, submodularity, calibration, or approximation guarantee. First recognize
   weights that equal MI, a named cumulative, or another established linear combination; treat any
@@ -2166,7 +2178,7 @@ routes or votes is not evidence that the selected mathematics is correct.
 ### 14.3 Smallest sound next milestones
 
 1. Retain a clean, reproducible 2/3/4-source benchmark on exact source bytes and target hardware.
-2. Add an elementary executable XOR non-submodularity regression without calling it a new theorem.
+2. Repeat the XOR and budget checks with `scripts/check-placement-subsets.py` before using greedy search.
 3. Specify a versioned placement claim card and machine-readable candidate-map fixture.
 4. Implement exact small-map enumeration and negative mutations before any heuristic optimizer.
 5. Design the visual/radar/acoustic benchmark first; add thermal as a separate four-source study.
@@ -2607,6 +2619,8 @@ against pid-rs commit 718447aa2acc6600a3bdce1d81cda0dba4f4ab3b.
     Conference on Machine Learning*, PMLR 202, 6424–6447 (2023),
     Propositions 1–2 and Theorem 1,
     [primary article](https://proceedings.mlr.press/v202/covert23a.html).
+30. Krause and Guestrin, “Near-optimal Nonmyopic Value of Information in Graphical Models”,
+    Example 1 and Corollary 4, [arXiv:1207.1394v1](https://arxiv.org/abs/1207.1394v1).
 
 ### Inspected ecosystem sources
 

@@ -26,6 +26,8 @@ The [Mathematical Results Guide](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) ([PDF](o
 
 In two [gripper models](#why-the-new-mathematics-and-statistics-matter) built in pid-rs, all four average contributions under the definition of [Makkeh, Gutknecht and Wibral](https://doi.org/10.1103/PhysRevE.103.032149) agree. Suppose the controller stores only the contact rate among cases that match either sensor reading. At the stated costs, only one model still permits the best decision for every input pair.
 
+In the [placement example](PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md#42-when-can-greedy-selection-miss-the-best-sensors), buying the most informative sensor first leaves 24 errors in 64 cases. Three other sensors together make no errors. Direct counts show why. The [replay and limits](audit/evidence/placement-and-editions-2026-12-21.md) distinguish this example from the three offline Galadriel studies. No field deployment follows from these counts.
+
 [Proof register](audit/research/result-map/LEAN.md) · [Limits of the evidence](KNOWN_LIMITATIONS.md)
 
 [Start from source](#run-the-examples-from-this-revision) · [Run the categorical example](#categorical-data-is-not-numeric-data) · [Use Python](#python) · [Choose an estimator](#capabilities) · [Check assumptions](#scientific-cautions) · [Find a proof or data set](#read-use-or-continue-the-project) · [All reports by question](READING_INDEX.md) · [Resume work](SESSION_HANDOFF.md)
@@ -862,7 +864,7 @@ The [results guide](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) connects the results 
 
 The recovery record lists the 38 categorical checks and 20 application checks. A separate [count-table supplement](audit/research/categorical-agreement-and-test-size/noisy-parity/README.md) works through 42 false implications on each of two tables. [Recovered proofs, recorded sensor examples and original print editions](audit/evidence/categorical-proofs-and-print-editions-2026-12-01.md)
 
-The November foundation guide defines data rows, count-table rows, rule indices and inverse-matrix rows separately. It includes a revised diagram that connects each result to its evidence. The September edition keeps its original print and checks. [November foundation guide](MATHEMATICAL_FOUNDATIONS_2026_11.md) · [November PDF](output/pdf/mathematical-foundations-reader.pdf) · [Original November print inputs](https://github.com/sepahead/pid-rs/tree/7d129069df6e649a04a1c81770061526c01d0f40) · [September edition](MATHEMATICAL_RESULTS_GUIDE.md)
+The November PDF names the source as it stood in the linked original commit. Its present name is `MATHEMATICAL_FOUNDATIONS_2026_11.md`. The September file now uses the old name. See the [print comparison](audit/evidence/placement-and-editions-2026-12-21.md). The November foundation guide defines data rows, count-table rows, rule indices and inverse-matrix rows separately. It includes a revised diagram that connects each result to its evidence. The September edition keeps its original print and checks. [November foundation guide](MATHEMATICAL_FOUNDATIONS_2026_11.md) · [November PDF](output/pdf/mathematical-foundations-reader.pdf) · [Original November print inputs](https://github.com/sepahead/pid-rs/tree/7d129069df6e649a04a1c81770061526c01d0f40) · [September edition](MATHEMATICAL_RESULTS_GUIDE.md)
 
 ## References
 

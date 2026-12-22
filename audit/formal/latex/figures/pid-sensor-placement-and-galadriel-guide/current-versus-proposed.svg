@@ -31,9 +31,11 @@
   </defs>
 
   <rect width="1200" height="1270" fill="#F7F3E9"/>
-  <rect width="1200" height="148" fill="#1F3F60"/>
-  <rect width="1200" height="148" fill="url(#girih)"/>
+  <rect width="1200" height="148" fill="#152436"/>
+  <rect x="10" y="10" width="1180" height="114" rx="8" fill="none" stroke="#947642" stroke-width="1.2"/>
+  <rect x="16" y="16" width="1168" height="102" rx="5" fill="none" stroke="#C2A874" stroke-width="1.0" stroke-dasharray="5 4"/>
   <rect y="132" width="1200" height="16" fill="#1F6968"/>
+  <line x1="0" y1="132" x2="1200" y2="132" stroke="#C2A874" stroke-width="1.8"/>
   <text x="60" y="61" class="title">PID IN GALADRIEL: CURRENT AND PROPOSED LANES</text>
   <text x="60" y="103" class="subtitle">Shared vocabulary does not create a shared method, estimand, or implementation.</text>
 
@@ -62,8 +64,8 @@
     <rect x="84" y="550" width="1032" height="82" rx="16" fill="#FFFFFF" stroke="#1F6968" stroke-width="2"/>
     <circle cx="124" cy="591" r="25" fill="#1F6968"/>
     <text x="124" y="598" class="step" text-anchor="middle">4</text>
-    <text x="169" y="584" class="nodeTitle">Record-only evidence</text>
-    <text x="169" y="611" class="small">JSON · Markdown · plain text · algebra and hostile controls · no operational authority edge</text>
+    <text x="169" y="584" class="nodeTitle">Offline results</text>
+    <text x="169" y="611" class="small">JSON · Markdown · plain text · algebra and hostile controls · no effect on control</text>
   </g>
 
   <path d="M124 326V341" stroke="#1F6968" stroke-width="3" marker-end="url(#arrowTeal)"/>
@@ -105,5 +107,5 @@
   <path d="M124 868V883" stroke="#916400" stroke-width="3" marker-end="url(#arrowBronze)"/>
   <path d="M124 970V985" stroke="#916400" stroke-width="3" marker-end="url(#arrowBronze)"/>
   <path d="M124 1072V1087" stroke="#916400" stroke-width="3" marker-end="url(#arrowBronze)"/>
-  <text x="600" y="1242" class="small" text-anchor="middle">No current Galadriel ground set, placement objective, search algorithm, or placement theorem exists.</text>
+  <text x="600" y="1242" class="small" text-anchor="middle">The inspected Galadriel revision 4669864 implements these PID studies. Sensor placement remains a proposal.</text>
 </svg>

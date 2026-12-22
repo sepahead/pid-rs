@@ -7,6 +7,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- [Correct the placement argument and identify the editions that were checked](audit/evidence/placement-and-editions-2026-12-21.md). Show the failure of greedy selection on all six paths, separate two target questions on the 64 observations and correct the interpretation of conditional information. Require stable references, direct figure comparisons and the correct non-painting font profile. Restore the original authorship record and distinguish the December report. Allow the full hosted PDF job 120 minutes including cache save. All checks remain in scope.
+
 - [Reduce the observation count for testing logical implications](audit/research/independent-categorical-order/README.md). With three sources and three product distributions the smallest complete design uses 48 observations per table. Keep the 256-observation example for its larger margin. Compare every omission, record the six comparisons that a boundary case misses and [repeat both calculations](audit/research/independent-categorical-order/REPRODUCE.md). Correct the cost reference. The reader returns 108 records of four counts per design. [Evidence, errors and limits](audit/research/independent-categorical-order/EVIDENCE.md)
 
 - [Correct the PDF identities and reader records](audit/evidence/reader-guide-2026-12-20.md#what-changed-in-the-installed-files). Rebuild three reports from their final inputs. Correct two records of word positions and two object counts. Test the current file tables and check the installed PDFs before a registered run. Retain the former failures and the exact comparison rules.

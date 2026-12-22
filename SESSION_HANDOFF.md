@@ -4,6 +4,8 @@ Updated 21 December 2026 by project date. Start with the [reader guide](README.m
 
 ## Start here
 
+Read [the placement and publication corrections](audit/evidence/placement-and-editions-2026-12-21.md). The CREBAIN example holds the target fixed. A separate parity example checks every tied greedy order. [Run both checks](scripts/README.md) with the pinned fixture when comparing raw observations. For changed reports, compare all displayed labels and wait for references to settle. The September evidence applies to its original files. The November guide uses a historical source name. Check the actual run on the intended commit before relying on hosted results.
+
 Use the [product table comparison](audit/research/independent-categorical-order/README.md) to test whether a smaller input still exposes the same errors. Read the [negative examples](audit/research/independent-categorical-order/EVIDENCE.md) and [repeat both designs](audit/research/independent-categorical-order/REPRODUCE.md). Three 48-observation tables reproduce all 324 correct answers. Compare the sets of errors after each omission. Their sizes alone hide a difference. The 256-observation illustration remains valid. The least count with four or more sources is a separate open problem.
 
 When a report changes, [read the installed files and compare the current tables](audit/evidence/reader-guide-2026-12-20.md#what-changed-in-the-installed-files). Use [the native reader commands](scripts/README.md) before registering a build. A successful input check can coexist with a stale observation. The complete production run and the hosted test cover different failures.

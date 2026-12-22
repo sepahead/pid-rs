@@ -1,0 +1,58 @@
+from pathlib import Path
+import hashlib,json,sys,subprocess,re,shutil
+A=Path(__file__).parent
+before=sys.argv[1]=="before"
+s=A/("old" if before else "new")
+work=A/sys.argv[2]
+work.mkdir(mode=0o700)
+builder=(s/'scripts/build-pid-sensor-placement-and-galadriel-guide-pdf.sh').read_bytes()
+ap=b'  python3 -I -B - "$FIGURE_MANIFEST" "$FIGURE_DIR" "$ROOT" <<\'PY\'\n'
+end=b"\nPY\n}\n\nvalidate_figure_assets\n"
+if builder.count(ap)!=1 or builder.count(end)!=1:raise SystemExit('builder changed')
+snippet=builder.split(ap)[1].split(end)[0]+b'\n'
+print(hashlib.sha256(snippet).hexdigest())
+(work/'judge.py').write_bytes(snippet)
+fig=Path("audit/formal/latex/figures")
+f=fig/"pid-sensor-placement-and-galadriel-guide"
+source=s/f/"figure-assets.json"
+raw=source.read_text()
+new=json.loads(raw)
+K=0
+for label,transform,diagnostic in [
+ ('valid',lambda raw:raw,''),
+ ('page-boolean',lambda t:t.replace('"pdf_pages": 1','"pdf_pages": true',1),'page count'),
+ ('page-float',lambda t:t.replace('"pdf_pages": 1','"pdf_pages": 1.0',1),'page count'),
+ ('duplicate',lambda t:t.replace('"pdf_pages": 1','"pdf_pages": 21, "pdf_pages": 1',1),'duplicate'),
+ ('wrong-observation',lambda t:t.replace('2.62.3','2.62.8',1),'renderer'),
+ ('claim',lambda t:re.sub(r'"claim_boundary": ".*?"\n}',r'"claim_boundary": "Unrestricted"\n}',t),'scope'),
+ ('add',lambda t:t.replace('"schema":','"unexpected": 5, "schema":',1),'fields'),
+ ('extra-asset-field',lambda t:t.replace('"stem":','"other": "X", "stem":',1),'fields'),
+ ('width',lambda t:t.replace('900.0','900',1),'geometry'),
+ ('change-pdf',lambda t:t,'digest'),
+ ('changed-and-resealed',lambda t:t,'reviewed'),
+ ('direct-link',lambda t:t,'direct-regular'),
+ ('manifest-link',lambda t:t,'direct-regular'),
+ ('bad-digest',lambda t:t.replace(new['assets'][1]['pdf_sha256'],'0'*64,1),'digest')]:
+ d=work/label
+ shutil.copytree(s/f,d/f)
+ for ext in ('svg','pdf'):
+    a=fig/"real-occupancy-sensors"/("signed-cancellation."+ext)
+    (d/a).parent.mkdir(exist_ok=True,parents=True);shutil.copy2(s/a,d/a)
+ m=d/f/source.name
+ out=transform(raw)
+ if label in ('change-pdf','changed-and-resealed'):
+    pdf=d/f/'measurement-to-estimand.pdf';pdf.write_bytes(pdf.read_bytes()+b'\n')
+    if 'resealed' in label:out=out.replace(new['assets'][1]['pdf_sha256'],hashlib.sha256(pdf.read_bytes()).hexdigest())
+ elif label not in ('valid','direct-link','manifest-link') and out==raw:raise SystemExit(label+" no change")
+ m.write_text(out)
+ if label.endswith('-link'):
+    real=m if label=='manifest-link' else d/f/'current-versus-proposed.svg'
+    dest=real.with_suffix('.copy');real.rename(dest);real.symlink_to(dest)
+ result=subprocess.run([sys.executable,'-I','-B',*(['-O'] if sys.flags.optimize else []),str(work/'judge.py'),str(m),str(m.parent),str(d)],text=True,capture_output=True,timeout=10)
+ (d/'stdout').write_text(result.stdout);(d/'stderr').write_text(result.stderr)
+ print(label,result.returncode,(result.stderr.strip()[:58] if result.returncode else result.stdout.strip()))
+ code=1 if (not before and diagnostic) or label in ('change-pdf','bad-digest') else 0
+ if result.returncode!=code or (code==0 and (result.stderr or 'figure-assets=GO count=3 reused=1' not in result.stdout)) or (code and (diagnostic not in result.stderr or result.stdout)):
+    raise SystemExit('unexpected result '+label)
+ K+=1
+if K!=14:raise SystemExit('missing cases')

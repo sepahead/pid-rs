@@ -70,8 +70,9 @@ python3 -I -S -B scripts/check-post-publication-custody.py
 python3 -O -I -S -B scripts/check-post-publication-custody.py
 ```
 
-The two runs must print the same success line. The checker reads only the JSON record and the TSV;
-it makes no network request, reads no local Git registry, and performs no mutation. It rejects
+The two runs must print the same success line. The checker reads the record, the remote list,
+the preserved publication files and their specified current sources and figures. It uses no
+network or live Git registry and changes no files. The record check rejects
 duplicate JSON keys, non-finite values, private absolute locators, malformed object IDs or ref
 names, reordered or changed manifest bytes, mismatched digest projections, changed publication
 identities, altered hosted-run census, weakened cleanup predicates, and missing retention or
@@ -313,8 +314,9 @@ The human-readable PDF is built from this Markdown with
 (TeX Live 2024), librsvg `rsvg-convert` 2.62.3, and an explicit Lua filter. The filter projects
 repository-relative evidence links to HTTPS `github.com/sepahead/pid-rs/blob/main/...` navigation
 links in the standalone PDF; it does not change the Markdown source or make the remote target
-immutable. The machine record binds the builder, header, filter, SVG source, and derived figure
-hashes after the final build. The PDF is intentionally untagged; no PDF/UA or assistive-technology
+immutable. The record binds the September files. A separate check rebuilds the current PDF.
+This edition updates the byline, presentation and check description. It is untagged. Thus
+no PDF/UA or assistive-technology
 conformance claim is made. A separate structural check rejects relative/file links and `/GoToR`
 actions; external URL reachability remains outside this offline check.
 
@@ -323,7 +325,7 @@ actions; external URL reachability remains outside this offline check.
 The publication closure was reviewed through the seventy named lens/outcome rows preserved in
 `PID_DISCOVERY_VERIFICATION_AND_DURABILITY_BLUEPRINT.md`, section “Dated 1 September 2026
 adversarial publication closure”: twenty mandatory lenses and fifty additional artifact-specific
-lenses. The separate PDF receipt records a twenty-lens color/grayscale visual review. This was a
+lenses. The visual receipt covers the original PDF in color and grayscale under twenty lenses. This was a
 self-review council of recorded agents and checks, not independent human or scientific review. The
 count records process coverage; it is not an assurance probability or a proof of correctness. This
 custody addendum groups the most relevant questions into the following ten prompts; it does not

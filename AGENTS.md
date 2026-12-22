@@ -942,7 +942,7 @@ python3 -I -S -B scripts/check-post-publication-custody.py  # dated mainline/cle
 python3 -O -I -S -B scripts/check-post-publication-custody.py
 python3 -I -S -B scripts/check-post-publication-custody-self-test.py  # 61 hostile mutations + isolation controls
 python3 -O -I -S -B scripts/check-post-publication-custody-self-test.py
-scripts/check-post-publication-custody-pdf-self-test.sh  # 2 controls + 31 hostile cases
+scripts/check-post-publication-custody-pdf-self-test.sh  # 2 controls + 39 hostile cases
 scripts/check-post-publication-custody-pdf.sh --exact    # exact-only two-build/PDF-byte gate
 python3 -I -B scripts/check-mathematical-results-guide-prose.py  # selected editorial subset; no ASD-STE100 conformance claim
 python3 -O -I -B scripts/check-mathematical-results-guide-prose.py
@@ -998,7 +998,10 @@ scripts/check-mathematical-results-guide-pdf.sh --cross-toolchain
 scripts/check-numerical-assurance-pdf.sh --exact  # represented-binary64 assurance, 23 pages
 scripts/check-numerical-assurance-pdf.sh --cross-toolchain
 scripts/check-numerical-assurance-pdf-self-test.sh  # 1 contract + 3 accepted + 44 hostile controls
-scripts/check-pid-sensor-placement-and-galadriel-guide-pdf.sh --exact  # current/proposed Galadriel placement guide
+python3 -IBS scripts/check-placement-subsets.py --self-test  # 16 subsets, six orders, 19 refusals
+python3 -OIBS scripts/check-placement-subsets.py --self-test
+scripts/check-pid-sensor-placement-and-galadriel-guide-pdf.sh --exact  # also tests labels and imports
+scripts/check-pid-sensor-placement-and-galadriel-guide-pdf.sh --cross-toolchain
 scripts/check-cross-implementation-reverification-pdf.sh --exact  # re-verification report, 25 pages
 scripts/check-cross-implementation-reverification-pdf.sh --cross-toolchain
 scripts/check-fault-tolerant-shared-exclusions-pdf.sh --exact  # fault-tolerance note, 15 pages
@@ -1353,6 +1356,9 @@ Use Cargo's artifact messages for separately compiled clients. The library
 can be in one directory and its dependencies in several others. A hard-coded
 intermediate directory failed on Rust 1.100.1. Test the original client with
 a fresh build, the locked dependencies and the intended features.
+For [placement](audit/evidence/placement-and-editions-2026-12-21.md), check the same target before
+subtracting information values. Distinguish sufficient conditions from necessary ones.
+Compare the printed labels and passages with the source after the final reference pass.
 Verify all figure values and labels against the data, including units, loss,
 sample selection, missing classes and denominators. A digest only binds bytes.
 

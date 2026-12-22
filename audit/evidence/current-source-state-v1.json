@@ -196,8 +196,8 @@
       {
         "git_mode": "100644",
         "path": ".github/workflows/ci.yml",
-        "sha256": "9a1b7863dba8553c431e426cec7e2220134982e5f0ecf17834ce972822eb2ebc",
-        "size_bytes": 106322
+        "sha256": "bf48467b643c1368cc896a9b2c644f74ed2161aa0bc56c3495ae4de4b40d44a7",
+        "size_bytes": 106298
       },
       {
         "git_mode": "100644",
@@ -406,8 +406,8 @@
       {
         "git_mode": "100644",
         "path": "AGENTS.md",
-        "sha256": "e73bd179415a97d7ad48ee8a6ca3feb78e42922ab2dfdccc0aeec4cef6b81d8d",
-        "size_bytes": 114648
+        "sha256": "832f40e23a774f6f8d47a52d0cc55ab4e2839defc82ce19e1b5470674070ab43",
+        "size_bytes": 115149
       },
       {
         "git_mode": "100644",
@@ -418,8 +418,8 @@
       {
         "git_mode": "100644",
         "path": "CHANGELOG.md",
-        "sha256": "a028a6f10511c7528eacc46a4c00fc166138a65734a201a62dbd0d53b1a81b5c",
-        "size_bytes": 375694
+        "sha256": "9895e5940b6899e29299c0f13e915d77638744c3f5b980c5af66b8db8df65932",
+        "size_bytes": 376259
       },
       {
         "git_mode": "100644",
@@ -604,20 +604,20 @@
       {
         "git_mode": "100644",
         "path": "PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md",
-        "sha256": "e94f007f8ed35e9a7e4cd916b7890b707d0ac8787b83ba3ac90d006874153767",
-        "size_bytes": 168314
+        "sha256": "56a648d109d5879435b9c552c5b2804b24f8ba9dc2714a24a07a5601df4b3dd2",
+        "size_bytes": 170509
       },
       {
         "git_mode": "100644",
         "path": "READING_INDEX.md",
-        "sha256": "dc40238802ff01a3dd9d115497bebbba86f93c1e4defc3e47e1f806ab82ab5fd",
-        "size_bytes": 25061
+        "sha256": "9f28dbe4146eaecc36c2ae6d3243fea107975b7bfdddb7676a25f0637a59b6e2",
+        "size_bytes": 25419
       },
       {
         "git_mode": "100644",
         "path": "README.md",
-        "sha256": "69e6e031cfaf7d8c2655061552b90c024d70ce1b1c67ecbf6f14923efcc26596",
-        "size_bytes": 99986
+        "sha256": "b57173a3e39264105a487f410caeec18950e2402d2e7109d039d288f1e6846aa",
+        "size_bytes": 100701
       },
       {
         "git_mode": "100644",
@@ -682,8 +682,8 @@
       {
         "git_mode": "100644",
         "path": "SESSION_HANDOFF.md",
-        "sha256": "187709368614c251ed012d05c31f584d018173e697502d4f2cdbf1a229469a65",
-        "size_bytes": 16071
+        "sha256": "2c15ae8de84357e6d1578d1ce644f030ded245b18519d378965966d11490bc9d",
+        "size_bytes": 16638
       },
       {
         "git_mode": "100644",
@@ -6735,6 +6735,60 @@
       },
       {
         "git_mode": "100644",
+        "path": "audit/evidence/placement-and-editions-2026-12-21.md",
+        "sha256": "1de457e550f4dd0dd69457dbcb31982b4f9b4e4d4d12998ec4e631b620911488",
+        "size_bytes": 30931
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/evidence/placement-and-editions/after.txt",
+        "sha256": "88c94e5675dfa324bdef1a22d1f023547d94c6d7a3f68197596ae0191804b3f4",
+        "size_bytes": 836
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/evidence/placement-and-editions/before.txt",
+        "sha256": "67c679af9bf00a3616775b17e630f653127825693d4388f56c0f9559b768244f",
+        "size_bytes": 764
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/evidence/placement-and-editions/old-timing-probe.py.txt",
+        "sha256": "2cabb5f3dd5db1671d1b5bf6e52aefb3242c3c1c7be1327e2a5ca90500c72192",
+        "size_bytes": 1683
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/evidence/placement-and-editions/old-timing-result.txt",
+        "sha256": "4ebdeb4c34ee4cf2e3c8b93690a2302cd03afe152911152727e5f8dea17237a2",
+        "size_bytes": 331
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/evidence/placement-and-editions/omitted-diagram.diff.txt",
+        "sha256": "82d858ea99c9f6c2a34e8e57052fc05ff1c43babe61308a4eb70588abfebd38b",
+        "size_bytes": 10865
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/evidence/placement-and-editions/probe.py.txt",
+        "sha256": "a4a9824beebdc015c64d35c8ca4b7e9602a0ebdb4bf23232d2ea97aeab56d103",
+        "size_bytes": 3360
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/evidence/placement-and-editions/selection-scope-2.txt",
+        "sha256": "72c69e2b4f23982c727a3cd287ff15b9d522a158bb082005c2bbb70451b24894",
+        "size_bytes": 1066
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/evidence/placement-and-editions/selection-scope.txt",
+        "sha256": "5ae5bf39b56575c4d8979ff5cd0067e1c907f4deae7ceaf5c03e5e45856f3dc2",
+        "size_bytes": 2025
+      },
+      {
+        "git_mode": "100644",
         "path": "audit/evidence/post-publication-custody-2026-09-02.authorship-preimage-v1.md.txt",
         "sha256": "2530f5bbc3c362246faba904418a5b82cea302f495ab7d7450aa8ed3b4983112",
         "size_bytes": 23123
@@ -6754,14 +6808,26 @@
       {
         "git_mode": "100644",
         "path": "audit/evidence/post-publication-custody-2026-09-02.md",
-        "sha256": "17f066b4d36e134c2050afca7cf20091720d16df4ff315bf7a68243046580c52",
-        "size_bytes": 23154
+        "sha256": "43d976275485d66854f75e2ac8f14d41530c5c30b11ed6f46469b4b17b75d362",
+        "size_bytes": 23252
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/evidence/post-publication-custody-2026-09-23.edition.pdf.bin",
+        "sha256": "58910977f3204a1c8e051bf15605f05465927c2f89d4c54f60f6e74d5121d60f",
+        "size_bytes": 182579
       },
       {
         "git_mode": "100644",
         "path": "audit/evidence/post-publication-custody-authorship-2026-09-23.json",
-        "sha256": "9cdc7e90cb703e1d502e69576f9c867bebbcea97f1630f313e5da487e5ded9b7",
+        "sha256": "0c9afb010793d21a8a151280936958a3e8240e3334586f347597f07ef6a73535",
         "size_bytes": 830
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/evidence/post-publication-custody-edition-2026-12-21.json",
+        "sha256": "15245a25fbbf8e29f3ff4006e96acd44974b85029d9467a0c6916ca6c9af167e",
+        "size_bytes": 1925
       },
       {
         "git_mode": "100644",
@@ -6792,6 +6858,18 @@
         "path": "audit/evidence/post-publication-custody/header.tex",
         "sha256": "a0112b624b6f7564a9c61e4c69950c09a7a60ce37833f95272dc6318592cec04",
         "size_bytes": 19803
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/evidence/post-publication-custody/state-machine.preimage-v1.svg.txt",
+        "sha256": "f0ce7e81ea1f9792481444cd5df8e4daad0f2f13d51624b99809119ab0b3984c",
+        "size_bytes": 6145
+      },
+      {
+        "git_mode": "100644",
+        "path": "audit/evidence/post-publication-custody/state.preimage-v1.pdf.bin",
+        "sha256": "2849dcb6734222e5fe5485d5b848c7f89ec6ed6e1b371ef305948a7de12e9f02",
+        "size_bytes": 120565
       },
       {
         "git_mode": "100644",
@@ -16906,14 +16984,14 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/figures/post-publication-custody/state-machine.svg",
-        "sha256": "f0ce7e81ea1f9792481444cd5df8e4daad0f2f13d51624b99809119ab0b3984c",
-        "size_bytes": 6145
+        "sha256": "77a9736be2137737731af914d27097c828c82114782167d36dd7903cbabe255e",
+        "size_bytes": 6727
       },
       {
         "git_mode": "100644",
         "path": "audit/formal/figures/post-publication-custody/state.pdf",
-        "sha256": "2849dcb6734222e5fe5485d5b848c7f89ec6ed6e1b371ef305948a7de12e9f02",
-        "size_bytes": 120565
+        "sha256": "64111b9122599a69a2f324323de7b6af1db056f163199c54840836f4db414d00",
+        "size_bytes": 99651
       },
       {
         "git_mode": "100644",
@@ -19030,44 +19108,44 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/current-versus-proposed.pdf",
-        "sha256": "3365514406d941fe1cbd9b2602291442d5fafc51a315934b7c9d62ef5d5bde1e",
-        "size_bytes": 123175
+        "sha256": "8c88a96ab19dc4a90c3c56bf5a7f93fd4149e6b4bbcfa98dd4bd02f6f3767909",
+        "size_bytes": 265444
       },
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/current-versus-proposed.svg",
-        "sha256": "1ab41ecd0c2510ceaf6858ce14f956379bcb1509dabc77fd3c35a2fa8772d73c",
-        "size_bytes": 8527
+        "sha256": "444e3b45ec2fac8714413351a64c5e1bfc510bb57ac2f0868279cf7ac57e4a46",
+        "size_bytes": 8779
       },
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/figure-assets.json",
-        "sha256": "07c6a640fef376d717fedda3d8b28a48314ff9f14d9209c64d53c380b2e668df",
-        "size_bytes": 2211
+        "sha256": "4f9d9a1ff059fe60a7a28dfb0b9ff7ed3505b56e780d5ff99c676bb8a364fb58",
+        "size_bytes": 2539
       },
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/measurement-to-estimand.pdf",
-        "sha256": "202a4b55eadaebce97d3453df3d9ad96643cfab61fa0996875f5bef02060cdc8",
-        "size_bytes": 82998
+        "sha256": "22369695760fa74b315f18a301f3dc04cdd8cc39211edf83f356d280d488f89c",
+        "size_bytes": 148922
       },
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/measurement-to-estimand.svg",
-        "sha256": "a652914324241c6f00f0953d59b3f0945ee5a3089701d84d121ce7742a6f7e0c",
-        "size_bytes": 7771
+        "sha256": "821cbd73093afa01dc7b0c20692d666496d763bc2dad01fee52fdab0461f8470",
+        "size_bytes": 8006
       },
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/placement-evidence-funnel.pdf",
-        "sha256": "63abdcbdbf710123b4dbe40c5a5123165afb8e50691bc952d6a40a316c43f2ff",
-        "size_bytes": 134178
+        "sha256": "e8ac9a5d64dc005a2d2b40c08b7d866bbd5d7c35c54118df48855bc9c12e5d6e",
+        "size_bytes": 224604
       },
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/placement-evidence-funnel.svg",
-        "sha256": "1b582e6fcc6f2780a1f039da710be163da5a41dc03a7b8bc0b33d2c6c396921f",
-        "size_bytes": 9454
+        "sha256": "09cbcff9e7e623715eee8eb5fc78d299ec2451464a415305a1445c9d4defa5b1",
+        "size_bytes": 9635
       },
       {
         "git_mode": "100644",
@@ -19330,7 +19408,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/mathematical-results-guide-current/edition.json",
-        "sha256": "d1a09807df59a59f52b9ebcf8f5de17cf359db6ed8d80f5f8d186f675a8bf958",
+        "sha256": "2a366757e8ff47378d41ce0e1dad479ea8e356cd2e0484f5b8099b2c86eacbdf",
         "size_bytes": 343228
       },
       {
@@ -19876,8 +19954,8 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/pid-sensor-placement-and-galadriel-guide/header.tex",
-        "sha256": "971031b45b8113e0af13123ff66ade71543175bdd291eaae9f4259680ffe7a54",
-        "size_bytes": 45764
+        "sha256": "6a04b8f62071927dabb46ac5a20f2e121c09729da4405f50e25811dde5802008",
+        "size_bytes": 45762
       },
       {
         "git_mode": "100644",
@@ -47002,8 +47080,8 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/angular-relative-bound-20261005/relative-error.pdf",
-        "sha256": "5752880f70f3affbd59dda780946de3ce0e60d611a11464fc4b736065bdbe761",
-        "size_bytes": 98411
+        "sha256": "07e1b413130ca4b6d2f3d74c2e673d40b9ee0059713a2f99915f9af620999bc5",
+        "size_bytes": 112966
       },
       {
         "git_mode": "100644",
@@ -47242,8 +47320,8 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/mathematical-foundations-reader.pdf",
-        "sha256": "a9f740ab69f47a3a2f60a237e00192c55559188020a6ed1c02bbd447a2f4162a",
-        "size_bytes": 849186
+        "sha256": "dbae4984af7a3fb1cb5210295b892d8689f75796ce0d37caa68e1721dfd68697",
+        "size_bytes": 877808
       },
       {
         "git_mode": "100644",
@@ -47296,8 +47374,8 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/pid-sensor-placement-and-galadriel-guide.pdf",
-        "sha256": "3d6f34de46355b2bd7450259ed53be1d66c60d153f4fbd3ed0daf3cca500f265",
-        "size_bytes": 1555110
+        "sha256": "6eff233a3e46668a687345359bda7df5ada13d23fadb2c5e03e2a85ab74e7a5d",
+        "size_bytes": 1859378
       },
       {
         "git_mode": "100644",
@@ -47308,8 +47386,8 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/post-publication-custody-2026-09-02.pdf",
-        "sha256": "d70a991a03ac658307d19994169fb2c3ca11ae923106866d12da1af305c94d86",
-        "size_bytes": 198546
+        "sha256": "a723a6f111df77f5767d163ac1406e5183977a84c054d70926222e07a82ac518",
+        "size_bytes": 174429
       },
       {
         "git_mode": "100644",
@@ -47464,8 +47542,8 @@
       {
         "git_mode": "100644",
         "path": "scripts/README.md",
-        "sha256": "4504d193cc093ac9f533ff96fd35ead40965f3858e016181261b3a3f0f017898",
-        "size_bytes": 330502
+        "sha256": "6a4dd9db4defbd2ceff87bf17b871fd83fb86ca6c7e7870dc2bbc0725c73b663",
+        "size_bytes": 332539
       },
       {
         "git_mode": "100755",
@@ -47536,8 +47614,8 @@
       {
         "git_mode": "100755",
         "path": "scripts/build-pid-sensor-placement-and-galadriel-guide-pdf.sh",
-        "sha256": "0973df7c653ff11c0cb6c1dee3a99b62d0b3a7dcd79829720e878d3b84641330",
-        "size_bytes": 13600
+        "sha256": "6373ec5a29009f8a569c2d231a1fe7d7bd0f38c4972b7e9c88f16596fc103e6d",
+        "size_bytes": 17111
       },
       {
         "git_mode": "100755",
@@ -47776,7 +47854,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-certified-sxpid2-claim.py",
-        "sha256": "3548b9252ffb0b9d543d729f7b29206097be5713e004748c43ff2cfab1d963c5",
+        "sha256": "d87d4744e765d477997cc76ae4ad8b824f84e6c7852e41c9a7a78a66c8dbf2fb",
         "size_bytes": 91174
       },
       {
@@ -48382,7 +48460,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-lean-toolchain-freeze.py",
-        "sha256": "6f9168a5b7d95754b4440038908a197201b27ba936aa7686fe5c7feab3b123ee",
+        "sha256": "e21fcf773a9b1eda652e0033015f800ba6c49840144ac142698e350e544281ab",
         "size_bytes": 141265
       },
       {
@@ -48790,14 +48868,14 @@
       {
         "git_mode": "100755",
         "path": "scripts/check-pid-sensor-placement-and-galadriel-guide-figure-import-self-test.py",
-        "sha256": "6ed1a122d1527f6c24ca83a3e9e7e50d7f250955087d65be6b6097bae7432552",
-        "size_bytes": 13721
+        "sha256": "f2c0489bbade4ef70780e9301c32715cd70cf7a37c5672802d82c164bd20775c",
+        "size_bytes": 16782
       },
       {
         "git_mode": "100755",
         "path": "scripts/check-pid-sensor-placement-and-galadriel-guide-pdf.sh",
-        "sha256": "30adef5f4e246b72d957dfe08e550563d7c6a1da049cb908ac62dfd94a25edce",
-        "size_bytes": 32311
+        "sha256": "8a1de21e27670caac8d58d7935aa055c492232e09223d370f873ebc83bbafa8b",
+        "size_bytes": 32806
       },
       {
         "git_mode": "100755",
@@ -48837,6 +48915,18 @@
       },
       {
         "git_mode": "100644",
+        "path": "scripts/check-placement-subsets.py",
+        "sha256": "dfc61e6b6bb09096ca29e737545301f480e30cde6b5cd3d9c4deec70eb5ef21d",
+        "size_bytes": 13484
+      },
+      {
+        "git_mode": "100644",
+        "path": "scripts/check-placement-timings.py",
+        "sha256": "e8dd8fb0c7a16bbc0dd1cc2c7eabbaf278988c81f24f977241ce4b7b5c9be0d4",
+        "size_bytes": 9481
+      },
+      {
+        "git_mode": "100644",
         "path": "scripts/check-post-commit-source-state-v2-self-test.py",
         "sha256": "b1f45814efca5754bdb33c0b41258be9f1874fd404ff7620505878a7c8fa4657",
         "size_bytes": 37332
@@ -48850,14 +48940,14 @@
       {
         "git_mode": "100755",
         "path": "scripts/check-post-publication-custody-pdf-self-test.sh",
-        "sha256": "c78587902b9f0ca0eb2be655160f0ad8dc1f96573baf48e03a7d01b08287c4ac",
-        "size_bytes": 25313
+        "sha256": "c43f5b48d94ace9d9b4eb3d7f20a51f2783c4fab2b60e47f5811f959da65d087",
+        "size_bytes": 27410
       },
       {
         "git_mode": "100755",
         "path": "scripts/check-post-publication-custody-pdf.sh",
-        "sha256": "7685ddda0725c8c03bb0a956d30b65b992cefc5230085aa92e598bff1002b993",
-        "size_bytes": 7221
+        "sha256": "0edeb9a081dcea5b7d5dc7822fb04b7aa685deddc6ee849a6ef4d8f3b530a2b6",
+        "size_bytes": 7785
       },
       {
         "git_mode": "100644",
@@ -48868,8 +48958,8 @@
       {
         "git_mode": "100755",
         "path": "scripts/check-post-publication-custody.py",
-        "sha256": "754aa6a34e9f46cc77c819cc8dd26f56f4fe8a283162ae6e1d9bd1374af24f9a",
-        "size_bytes": 43047
+        "sha256": "760a19bcfa42ecc00284e7c9bf79d522e4f858e79e17336d60fa8b0a4adbe2eb",
+        "size_bytes": 43948
       },
       {
         "git_mode": "100644",
@@ -49008,6 +49098,12 @@
         "path": "scripts/check-review-evidence.py",
         "sha256": "c9c2cd22f72b83c41ef048e06ee28e8f3f300854f5ff85a2027fe7573a8b0afa",
         "size_bytes": 121423
+      },
+      {
+        "git_mode": "100644",
+        "path": "scripts/check-sensor-diagram-labels.py",
+        "sha256": "7150bb16f1802f053229116c5e80dda8204e4eaa885128fbb8431a1fe2829dfd",
+        "size_bytes": 6370
       },
       {
         "git_mode": "100644",
@@ -49252,7 +49348,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/current_guide.py",
-        "sha256": "df9228ea84518f26937d9256932e2f9e6a09800879019fc00792f18bd7c8e0ab",
+        "sha256": "29ae6a10cb8dd6882c04e8c7cfd40614d6a69f6412b9fa93ee9be6179ebb9569",
         "size_bytes": 4451
       },
       {
@@ -49406,6 +49502,12 @@
         "size_bytes": 44186
       },
       {
+        "git_mode": "100644",
+        "path": "scripts/render-sensor-diagrams.py",
+        "sha256": "7c93c502c44f3df250afd7516173ec1d5ab05451b5168e907f1a3b6fc4307ae4",
+        "size_bytes": 4762
+      },
+      {
         "git_mode": "100755",
         "path": "scripts/repin-pidrs-self-test.sh",
         "sha256": "996b714488e28ee571dd6c445abe205262c77189ed6fc5af272ca8db34ba4556",
@@ -49436,8 +49538,8 @@
         "size_bytes": 8040
       }
     ],
-    "entries_sha256": "13ed8ce4bd4efa7ab084bc780334ea43f14f411ef7d3fc0eb6278a07c23cccd0",
-    "entry_count": 8215
+    "entries_sha256": "fac380eb3a28c689f61170f0eaeb2a3bb36c909c4418ee4fcc80c8503b1253f1",
+    "entry_count": 8232
   },
   "subprojections": [
     {
@@ -49449,7 +49551,7 @@
       ]
     },
     {
-      "entries_sha256": "e8c737a98e2c59ef5adcabe0a2bcfd971bf1129043036fd34135b28c2b11baa6",
+      "entries_sha256": "f9ef53b02e5c5843be80fac80c23cb437e6de47e6a55827ea86310caffc5b017",
       "entry_count": 2654,
       "name": "formal_sources_and_receipts",
       "selectors": [
@@ -49457,7 +49559,7 @@
       ]
     },
     {
-      "entries_sha256": "ff2383fa59d2de28fa1692cd32fa919e81585383619e23c64914a853881e131c",
+      "entries_sha256": "8721bee7dbafdad0b45875c72ca6e4d4c53e96f155ca77bec82158069e63f6e3",
       "entry_count": 79,
       "name": "generated_pdf_set",
       "selectors": [
@@ -49465,7 +49567,7 @@
       ]
     },
     {
-      "entries_sha256": "ba7f62abba6fae4560d583176204656bd37655b7d5b64a2e14bbe03f9ae84a25",
+      "entries_sha256": "a75be51428e912f6f5a5df594d937abb17f40365437b9f86597e6335b314b4d7",
       "entry_count": 3,
       "name": "release_documents",
       "selectors": [

@@ -20,7 +20,7 @@ FIGURE_STEMS=(
 
 # Freeze renderer timestamps and PDF identifiers for same-source reproducibility. The date is the
 # publication date at 00:00 UTC; callers may override it only through SOURCE_DATE_EPOCH.
-export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-1788998400}"
+export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-1797811200}"
 export FORCE_SOURCE_DATE=1
 export TZ=UTC
 export LC_ALL=C
@@ -114,31 +114,92 @@ from pypdf import PdfReader
 manifest_path = pathlib.Path(sys.argv[1])
 figure_dir = pathlib.Path(sys.argv[2])
 repository_root = pathlib.Path(sys.argv[3])
-manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise SystemExit(f"duplicate manifest field: {key}")
+        result[key] = value
+    return result
+
+
+def finite(token):
+    raise SystemExit(f"nonfinite manifest field: {token}")
+
+
+def direct(path):
+    if path.is_symlink() or not path.is_file() or path.resolve(strict=True) != path:
+        raise SystemExit(f"figure path is not canonical direct-regular: {path}")
+    if stat.S_IMODE(path.stat().st_mode) != 0o644:
+        raise SystemExit(f"figure mode changed: {path.name}")
+
+
+direct(manifest_path)
+manifest_raw = manifest_path.read_bytes()
+manifest = json.loads(manifest_raw.decode("utf-8"), object_pairs_hook=unique, parse_constant=finite)
+if type(manifest) is not dict or set(manifest) != {
+        "schema", "assets", "reused_assets", "renderer_observation", "claim_boundary"}:
+    if type(manifest) is dict and "reused_assets" not in manifest:
+        raise SystemExit("reused figure inventory changed")
+    raise SystemExit("figure manifest fields changed")
+expected_renderer = {
+    "date": "2026-12-21",
+    "command": "python3 -IBS scripts/render-sensor-diagrams.py NEW_DIRECTORY",
+    "rsvg_convert": "2.62.3",
+    "cairo": "1.18.4",
+    "pango": "1.57.1",
+    "harfbuzz": "14.2.1",
+    "fontconfig": "2.18.1",
+    "source_date_epoch": 1788324182,
+    "exporter_sha256": "7c93c502c44f3df250afd7516173ec1d5ab05451b5168e907f1a3b6fc4307ae4"
+}
+if json.dumps(manifest["renderer_observation"], sort_keys=True) != json.dumps(expected_renderer, sort_keys=True):
+    raise SystemExit("figure renderer observation changed")
+expected_scope = (
+    'On 21 December 2026 the exporter reproduced all three diagrams in both Python modes. '
+    'It composites the paper and shadows separately to preserve searchable text. '
+    'The fixed time controls file bytes. '
+    'It does not date the observation. '
+    'The earlier pairs remain at 9a2d339223dc60639b8133384997c1199c45b877. '
+    'The office example reuses the recorded SVG and PDF without conversion. '
+    'The builder reads the PDF files. '
+    'These checks cover file identity and page geometry. '
+    'They give no test of scientific meaning or accessibility.'
+)
+if manifest["claim_boundary"] != expected_scope:
+    raise SystemExit("figure observation scope changed")
 expected_stems = [
     "current-versus-proposed",
     "measurement-to-estimand",
     "placement-evidence-funnel",
 ]
 assets = manifest.get("assets")
-if manifest.get("schema") != "pid-rs.pid-sensor-placement-guide-figure-assets.v2":
+if manifest.get("schema") != "pid-rs.pid-sensor-placement-guide-figure-assets.v3":
     raise SystemExit("figure manifest schema changed")
-if not isinstance(assets, list) or [entry.get("stem") for entry in assets] != expected_stems:
+asset_keys = {"stem", "svg_sha256", "pdf_sha256", "pdf_pages", "pdf_page_points"}
+if type(assets) is not list or any(type(entry) is not dict or set(entry) != asset_keys for entry in assets):
+    raise SystemExit("figure asset fields changed")
+if [entry["stem"] for entry in assets] != expected_stems:
     raise SystemExit("figure manifest inventory or order changed")
 for entry in assets:
     stem = entry["stem"]
     for suffix in ("svg", "pdf"):
         path = figure_dir / f"{stem}.{suffix}"
+        direct(path)
         actual = hashlib.sha256(path.read_bytes()).hexdigest()
         if actual != entry[f"{suffix}_sha256"]:
             raise SystemExit(f"figure digest changed: {path.name}")
     reader = PdfReader(figure_dir / f"{stem}.pdf", strict=True)
-    if len(reader.pages) != entry["pdf_pages"] or len(reader.pages) != 1:
+    if type(entry["pdf_pages"]) is not int or entry["pdf_pages"] != 1 or len(reader.pages) != 1:
         raise SystemExit(f"figure page count changed: {stem}")
     page = reader.pages[0]
     width = float(page.mediabox.width)
     height = float(page.mediabox.height)
-    expected_width, expected_height = entry["pdf_page_points"]
+    points = entry["pdf_page_points"]
+    if (type(points) is not list or len(points) != 2 or
+            not all(type(v) is float and math.isfinite(v) and v > 0 for v in points)):
+        raise SystemExit(f"figure page geometry fields changed: {stem}")
+    expected_width, expected_height = points
     if not math.isclose(width, expected_width, abs_tol=0.002) or not math.isclose(
         height, expected_height, abs_tol=0.002
     ):
@@ -179,6 +240,10 @@ for suffix in ("svg", "pdf"):
 reader = PdfReader(repository_root / entry["pdf_repository_path"], strict=True)
 for page in reader.pages:
     page.get_contents()
+# The installed PDFs bind this roster through their trailer ID. Check it
+# here too, before a changed pair can be used to build a new report.
+if hashlib.sha256(manifest_raw).hexdigest() != "4f9d9a1ff059fe60a7a28dfb0b9ff7ed3505b56e780d5ff99c676bb8a364fb58":
+    raise SystemExit("reviewed figure manifest changed")
 print("figure-assets=GO count=3 reused=1")
 PY
 }
@@ -238,7 +303,7 @@ trailer_id="$(shasum -a 256 "$source_digest_record" | awk '{print toupper(substr
     --include-in-header="$TAGPDF_OPENACTION_COMPAT" \
     --metadata=title:'PID in Galadriel and sensor placement' \
     --metadata=author:'Sepehr Mahmoudian' \
-    --metadata=date:'10 September 2026' \
+    --metadata=date:'21 December 2026' \
     --variable=colorlinks=true --variable=linkcolor:PidTeal --variable=toccolor:PidTeal \
     --variable=urlcolor:PidBronze --variable=citecolor:PidTeal \
     --variable=papersize:a4 --variable=fontsize:10pt --variable=geometry:margin=18mm \
@@ -267,7 +332,12 @@ END {
 }' \
   "$raw_tex" >"$tagged_tex"
 
-for pass in 1 2 3; do
+for pass in 1 2 3 4 5; do
+  if [[ "$pass" == 5 ]]; then
+    for ext in aux toc pdf; do
+      cp "$work_root/$JOB.$ext" "$work_root/pass-4.$ext"
+    done
+  fi
   if ! lualatex --interaction=nonstopmode --halt-on-error --file-line-error \
       --jobname="$JOB" --output-directory="$work_root" "$tagged_tex" \
       >"$work_root/pass-$pass.log" 2>&1; then
@@ -277,6 +347,12 @@ for pass in 1 2 3; do
   fi
 done
 
+for ext in aux toc pdf; do
+  if ! cmp -s "$work_root/pass-4.$ext" "$work_root/$JOB.$ext"; then
+    echo "PID sensor-placement guide PDF build failed: passes 4 and 5 differ in $ext" >&2
+    exit 1
+  fi
+done
 validate_figure_assets
 
 built="$work_root/$JOB.pdf"
@@ -286,8 +362,8 @@ log="$work_root/$JOB.log"
   exit 1
 }
 
-if grep -En 'Overfull \\[hv]box|Undefined control sequence|Missing character:' "$log" >&2; then
-  echo "PID sensor-placement guide PDF build failed: layout or glyph error" >&2
+if grep -En 'Overfull \\[hv]box|Undefined control sequence|Missing character:|Rerun to get|[Uu]ndefined (references|citations)|multiply defined|undefined on input line' "$log" >&2; then
+  echo "PID sensor-placement guide PDF build failed: layout, glyph or reference error" >&2
   exit 1
 fi
 

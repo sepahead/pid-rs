@@ -551,9 +551,9 @@ jobs:
   formal-pdf-structure:
     name: Formal LaTeX / PDF inventory and cross-toolchain structure
     runs-on: ubuntu-24.04
-    # The ordered cross-toolchain aggregate did not finish inside the prior 60-minute job envelope.
-    # Keep a finite envelope with measured slow-run headroom; do not skip or split its gates.
-    timeout-minutes: 90
+    # Run 50822546226 finished the checks at minute 90 and timed out during cache save.
+    # Budget 30 more minutes for runner variation and cleanup. Keep every check.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
         with:

@@ -1,0 +1,15 @@
+c4cfd2e1f267ca4db5ef83de7faed8363a7fe68662de1c3c4dad69a54c8e5197
+valid 0 figure-assets=GO count=3 reused=1
+page-boolean 1 figure page count changed: current-versus-proposed
+page-float 1 figure page count changed: current-versus-proposed
+duplicate 1 duplicate manifest field: pdf_pages
+wrong-observation 1 figure renderer observation changed
+claim 1 figure observation scope changed
+add 1 figure manifest fields changed
+extra-asset-field 1 figure asset fields changed
+width 1 figure page geometry fields changed: current-versus-propos
+change-pdf 1 figure digest changed: measurement-to-estimand.pdf
+changed-and-resealed 1 reviewed figure manifest changed
+direct-link 1 figure path is not canonical direct-regular
+manifest-link 1 figure path is not canonical direct-regular
+bad-digest 1 figure digest changed: measurement-to-estimand.pdf

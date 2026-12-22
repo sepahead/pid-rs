@@ -105,14 +105,16 @@ required_lines = (
     "set -euo pipefail",
     'MODE="${1:---exact}"',
     'if [[ "$#" -gt 1 || ( "$MODE" != "--exact" && "$MODE" != "--cross-toolchain" ) ]]; then',
-    'for path in "$BUILDER" "$RECORD_CHECKER" "$COMMITTED" "$VISUAL_RECEIPT" "$HISTORICAL_PDF" "$AUTHORSHIP_RECEIPT"; do',
+    'for path in "$BUILDER" "$RECORD_CHECKER" "$COMMITTED" "$VISUAL_RECEIPT" "$HISTORICAL_PDF" "$AUTHORSHIP_RECEIPT" "$AUTHORSHIP_PDF" "$EDITION_RECORD"; do',
     '  if [[ ! -f "$path" || -L "$path" ]]; then',
     '  observed="$(shasum -a 256 "$path" | awk \'{print $1}\')"',
     '  count="$(grep -Fxc -- "$literal" "$VISUAL_RECEIPT" || true)"',
     'require_sha256 "$VISUAL_RECEIPT" "$VISUAL_RECEIPT_SHA256" \\',
     'require_sha256 "$HISTORICAL_PDF" "$VISUAL_RECEIPT_PDF_SHA256" \\',
     'require_sha256 "$AUTHORSHIP_RECEIPT" "$AUTHORSHIP_RECEIPT_SHA256" \\',
-    'require_sha256 "$COMMITTED" "$AUTHORSHIP_PDF_SHA256" \\',
+    'require_sha256 "$AUTHORSHIP_PDF" "$AUTHORSHIP_PDF_SHA256" \\',
+    'require_sha256 "$EDITION_RECORD" "$EDITION_RECORD_SHA256" \\',
+    'require_sha256 "$COMMITTED" "$EDITION_PDF_SHA256" \\',
     '  "schema: \\`pid-rs/post-publication-custody-visual-review/v1\\`" \\',
     '  "subject: \\`output/pdf/post-publication-custody-2026-09-02.pdf\\`" \\',
     'require_unique_line "pdf_sha256: \\`$VISUAL_RECEIPT_PDF_SHA256\\`" \\',
@@ -185,7 +187,8 @@ for block in required_blocks:
     if text.count(block) != 1:
         raise SystemExit(f"checker contract block drifted: {block.splitlines()[0]!r}")
 
-for variable in ("VISUAL_RECEIPT_SHA256", "VISUAL_RECEIPT_PDF_SHA256", "AUTHORSHIP_RECEIPT_SHA256", "AUTHORSHIP_PDF_SHA256"):
+for variable in ("VISUAL_RECEIPT_SHA256", "VISUAL_RECEIPT_PDF_SHA256", "AUTHORSHIP_RECEIPT_SHA256", "AUTHORSHIP_PDF_SHA256",
+                 "EDITION_RECORD_SHA256", "EDITION_PDF_SHA256"):
     match = re.search(rf'^{variable}="([0-9a-f]{{64}})"$', text, re.MULTILINE)
     if match is None:
         raise SystemExit(f"checker digest binding drifted: {variable}")
@@ -235,6 +238,8 @@ make_fixture() {
   cp "$VISUAL_RECEIPT" "$fixture/audit/evidence/"
   cp "$ROOT/audit/evidence/post-publication-custody-2026-09-02.authorship-preimage-v1.pdf.bin" "$fixture/audit/evidence/"
   cp "$ROOT/audit/evidence/post-publication-custody-authorship-2026-09-23.json" "$fixture/audit/evidence/"
+  cp "$ROOT/audit/evidence/post-publication-custody-2026-09-23.edition.pdf.bin" "$fixture/audit/evidence/"
+  cp "$ROOT/audit/evidence/post-publication-custody-edition-2026-12-21.json" "$fixture/audit/evidence/"
 
   cat >"$fixture/scripts/check-post-publication-custody.py" <<'PY'
 #!/usr/bin/env python3
@@ -396,17 +401,17 @@ import re
 import sys
 root = Path(sys.argv[1])
 checker = root / "scripts/check-post-publication-custody-pdf.sh"
-receipt = root / "audit/evidence/post-publication-custody-authorship-2026-09-23.json"
+receipt = root / "audit/evidence/post-publication-custody-edition-2026-12-21.json"
 pdf = (root / "output/pdf/post-publication-custody-2026-09-02.pdf").read_bytes()
 data = json.loads(receipt.read_text())
 data["pdf"] = {"bytes": len(pdf), "sha256": hashlib.sha256(pdf).hexdigest()}
 receipt.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
 text = checker.read_text()
-for name, value in (("AUTHORSHIP_PDF_SHA256", data["pdf"]["sha256"]),
-                    ("AUTHORSHIP_RECEIPT_SHA256", hashlib.sha256(receipt.read_bytes()).hexdigest())):
+for name, value in (("EDITION_PDF_SHA256", data["pdf"]["sha256"]),
+                    ("EDITION_RECORD_SHA256", hashlib.sha256(receipt.read_bytes()).hexdigest())):
     text, count = re.subn(r'^' + name + r'="[0-9a-f]{64}"$', name + '="' + value + '"', text, flags=re.M)
     if count != 1:
-        raise SystemExit("current authorship fixture binding missing")
+        raise SystemExit("current edition fixture binding missing")
 checker.write_text(text)
 PY_CURRENT_AUTHORSHIP
 }
@@ -442,8 +447,14 @@ run_contract_mutation "committed-byte comparison weakening is rejected" \
 run_contract_mutation "visual-receipt identity binding removal is rejected" \
   "require_sha256 \"\$VISUAL_RECEIPT\" \"\$VISUAL_RECEIPT_SHA256\" \\" \
   "# visual-receipt identity omitted \\"
-run_contract_mutation "current authorship subject-PDF binding removal is rejected" \
-  "require_sha256 \"\$COMMITTED\" \"\$AUTHORSHIP_PDF_SHA256\" \\" \
+run_contract_mutation "September authorship subject-PDF binding removal is rejected" \
+  "require_sha256 \"\$AUTHORSHIP_PDF\" \"\$AUTHORSHIP_PDF_SHA256\" \\" \
+  "# visual-receipt PDF binding omitted \\"
+run_contract_mutation "current edition subject-PDF binding removal is rejected" \
+  "require_sha256 \"\$COMMITTED\" \"\$EDITION_PDF_SHA256\" \\" \
+  "# visual-receipt PDF binding omitted \\"
+run_contract_mutation "current edition record binding removal is rejected" \
+  "require_sha256 \"\$EDITION_RECORD\" \"\$EDITION_RECORD_SHA256\" \\" \
   "# visual-receipt PDF binding omitted \\"
 run_contract_mutation "visual-receipt subject-locator weakening is rejected" \
   'subject: \`output/pdf/post-publication-custody-2026-09-02.pdf\`' \
@@ -518,6 +529,30 @@ replace_once \
 reseal_visual_receipt "$fixture"
 expect_failure "$fixture" --exact 1 "visual-review receipt disposition drifted" \
   "coordinated receipt-digest reseal cannot weaken the visual disposition"
+
+fixture="$TEST_ROOT/authorship-record"
+make_fixture "$fixture"
+printf '\nidentity mutation\n' >>"$fixture/audit/evidence/post-publication-custody-authorship-2026-09-23.json"
+expect_failure "$fixture" --exact 1 "authorship successor receipt identity drifted" \
+  "authorship-record drift is rejected with the matching diagnostic"
+
+fixture="$TEST_ROOT/authorship-pdf"
+make_fixture "$fixture"
+printf '\nidentity mutation\n' >>"$fixture/audit/evidence/post-publication-custody-2026-09-23.edition.pdf.bin"
+expect_failure "$fixture" --exact 1 "authorship successor subject PDF identity drifted" \
+  "authorship-pdf drift is rejected with the matching diagnostic"
+
+fixture="$TEST_ROOT/edition-record"
+make_fixture "$fixture"
+printf '\nidentity mutation\n' >>"$fixture/audit/evidence/post-publication-custody-edition-2026-12-21.json"
+expect_failure "$fixture" --exact 1 "current publication record identity drifted" \
+  "edition-record drift is rejected with the matching diagnostic"
+
+fixture="$TEST_ROOT/edition-pdf"
+make_fixture "$fixture"
+printf '\nidentity mutation\n' >>"$fixture/output/pdf/post-publication-custody-2026-09-02.pdf"
+expect_failure "$fixture" --exact 1 "current publication PDF identity drifted" \
+  "edition-pdf drift is rejected with the matching diagnostic"
 
 fixture="$TEST_ROOT/committed-drift-resealed"
 make_fixture "$fixture"
@@ -614,10 +649,10 @@ assert_checker_tmp_empty "filesystem-root temporary refusal"
 HOSTILE_COUNT=$((HOSTILE_COUNT + 1))
 pass "filesystem root is refused as a temporary cleanup domain"
 
-EXPECTED_CONTRACTS=19
+EXPECTED_CONTRACTS=21
 EXPECTED_POSITIVES=2
-EXPECTED_HOSTILES=33
-EXPECTED_TOTAL=35
+EXPECTED_HOSTILES=39
+EXPECTED_TOTAL=41
 if [[ "$CONTRACT_COUNT" -ne "$EXPECTED_CONTRACTS" \
     || "$POSITIVE_COUNT" -ne "$EXPECTED_POSITIVES" \
     || "$HOSTILE_COUNT" -ne "$EXPECTED_HOSTILES" \

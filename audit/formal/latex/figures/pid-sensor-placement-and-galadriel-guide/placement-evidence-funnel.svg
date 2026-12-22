@@ -27,11 +27,13 @@
     </style>
   </defs>
   <rect width="1600" height="1050" fill="#F7F3E9"/>
-  <rect width="1600" height="145" fill="#1F3F60"/>
-  <rect width="1600" height="145" fill="url(#topPattern)"/>
+  <rect width="1600" height="145" fill="#152436"/>
+  <rect x="10" y="10" width="1580" height="112" rx="8" fill="none" stroke="#947642" stroke-width="1.2"/>
+  <rect x="16" y="16" width="1568" height="100" rx="5" fill="none" stroke="#C2A874" stroke-width="1.0" stroke-dasharray="5 4"/>
   <rect y="130" width="1600" height="15" fill="#1F6968"/>
+  <line x1="0" y1="130" x2="1600" y2="130" stroke="#C2A874" stroke-width="1.8"/>
   <text x="70" y="64" class="title">A PLACEMENT METHOD MUST EARN ITS PID LAYER</text>
-  <text x="70" y="105" class="subtitle">Primary task evidence narrows the search; PID audits interaction only after the shortlist exists.</text>
+  <text x="70" y="105" class="subtitle">First compare task performance. Then use PID to study how the selected inputs work together.</text>
 
   <g filter="url(#shadow)">
     <rect x="55" y="200" width="330" height="550" rx="22" fill="#FFFFFF" stroke="#1F6968" stroke-width="2"/>
@@ -45,21 +47,21 @@
     <text x="82" y="578" class="body">Candidate = location + modality</text>
     <text x="82" y="607" class="body">+ device + configuration</text>
     <text x="82" y="641" class="body">Source-disjoint target custody</text>
-    <text x="82" y="670" class="body">Custody ≠ correctness / independence</text>
+    <text x="82" y="670" class="body">Check labels and dependence</text>
     <text x="82" y="704" class="body">Cost · power · bandwidth</text>
     <text x="82" y="733" class="body">Occlusion · clocks · failure</text>
 
     <rect x="430" y="230" width="330" height="490" rx="22" fill="#FFFFFF" stroke="#1F6968" stroke-width="2"/>
     <text x="457" y="274" class="stage">2 · OPTIMIZE THE TASK</text>
-    <text x="457" y="316" class="node">Registered applicable baselines</text>
+    <text x="457" y="316" class="node">Registered baselines</text>
     <rect x="457" y="350" width="276" height="286" rx="16" fill="#EDF5F3"/>
     <text x="481" y="390" class="body">Task loss and calibration</text>
     <text x="481" y="428" class="body">Coverage / set cover</text>
-    <text x="481" y="466" class="body">Joint MI; CMI is its exact gain</text>
+    <text x="481" y="466" class="body">At fixed law, MI gain = CMI</text>
     <text x="481" y="504" class="body">Robust submodular selection</text>
     <text x="481" y="542" class="body">Fisher / D-optimal design</text>
     <text x="481" y="580" class="body">Bayesian information gain</text>
-    <text x="457" y="676" class="small">Exact enumeration is authority on small maps.</text>
+    <text x="457" y="676" class="small">On small maps, test every feasible set.</text>
 
     <rect x="805" y="265" width="330" height="420" rx="22" fill="#FFFFFF" stroke="#916400" stroke-width="2"/>
     <text x="832" y="309" class="stage" fill="#916400">3 · AUDIT THE SHORTLIST</text>
@@ -69,11 +71,11 @@
     <text x="856" y="461" class="body">k = 2, 3, or 4 declared sources</text>
     <text x="856" y="499" class="body">k does not count physical devices</text>
     <text x="856" y="529" class="body">Signed atoms · fixed source order</text>
-    <text x="856" y="557" class="body">Declared source and target alphabets</text>
+    <text x="856" y="557" class="body">Source and target alphabets</text>
     <text x="832" y="626" class="small">No canonical scalar score is assumed.</text>
 
     <rect x="1180" y="300" width="365" height="350" rx="22" fill="#FFFFFF" stroke="#1F6968" stroke-width="2"/>
-    <text x="1207" y="344" class="stage">4 · CHALLENGE OUTER HOLDOUT</text>
+    <text x="1207" y="344" class="stage">4 · TEST ON HELD-OUT DATA</text>
     <text x="1207" y="386" class="node">Evidence before adoption</text>
     <text x="1207" y="428" class="body">Task noninferiority or gain</text>
     <text x="1207" y="462" class="body">Dropout and map stability</text>
@@ -101,7 +103,7 @@
 
   <rect x="567" y="850" width="466" height="90" rx="20" fill="#1F3F60"/>
   <text x="800" y="886" class="outcome" text-anchor="middle">B · RECORD-ONLY SCIENTIFIC EXPLANATION</text>
-  <text x="800" y="915" class="outcomeSmall" text-anchor="middle">Useful structure; no selection, control, or authority edge</text>
+  <text x="800" y="915" class="outcomeSmall" text-anchor="middle">No effect on selection or control</text>
 
   <rect x="1079" y="850" width="466" height="90" rx="20" fill="#916400"/>
   <text x="1312" y="886" class="outcome" text-anchor="middle">C · OMIT PID</text>
