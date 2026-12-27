@@ -1901,7 +1901,11 @@ mathematical, statistical, estimator, or application equivalence.
 
 `check-numerical-assurance-pdf-self-test.sh` runs one independent checker-contract audit, three
 accepted-mode controls, and 44 hostile controls. Each fixture includes the three exact historical
-Markdown inputs required by the production math checker. Both gate modes reject each missing
+Markdown inputs required by the production math checker. The [trailer
+test](../audit/evidence/web-and-print-2026-12-27.md#a-pdf-can-look-correct-after-its-source-changes)
+alters the two copies of the identifier in the PDF. It reads them back
+before testing the reader. Each other mutation must preserve the two values.
+Both gate modes reject each missing
 archive and each one-byte archive change. The suite also covers source and trailer-identifier drift,
 symbolic inputs, fixed page count, bounded OpenAction, forbidden actions, sentinels, source roster,
 builder wiring, raster checks, both candidate validations, exact byte comparison, and the bounded

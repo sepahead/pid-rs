@@ -406,8 +406,8 @@
       {
         "git_mode": "100644",
         "path": "AGENTS.md",
-        "sha256": "5a46a6c371abea0dee03de152c7c60a2c86feebaa3174d48a582d6719cd0e7e8",
-        "size_bytes": 48073
+        "sha256": "e84270b6774046c83ee2d11d19138b0f3b272780e9ee8ca035590c2c3c8d9980",
+        "size_bytes": 48388
       },
       {
         "git_mode": "100644",
@@ -418,8 +418,8 @@
       {
         "git_mode": "100644",
         "path": "CHANGELOG.md",
-        "sha256": "67e2f1feb24bd52408d8de11261b39b0a2c495c6c53804ad2a62b82cf38b07ef",
-        "size_bytes": 379441
+        "sha256": "fa58bdac71f24847aba9564bf964e319ea01b29c041ce562fa723ccee8014a92",
+        "size_bytes": 379771
       },
       {
         "git_mode": "100644",
@@ -17266,8 +17266,8 @@
       {
         "git_mode": "100644",
         "path": "audit/evidence/web-and-print-2026-12-27.md",
-        "sha256": "a6aec7ea50e2895370fa5a955689e016312c377785806e716c115e2d6c1e0a95",
-        "size_bytes": 15126
+        "sha256": "5abf5506200067afbf3f37a401d3330da058650c2e4fa414e50d5a1a0a5913aa",
+        "size_bytes": 18279
       },
       {
         "git_mode": "100644",
@@ -20200,8 +20200,8 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/mathematical-results-guide-current/edition.json",
-        "sha256": "23fc26d5a30e7ee809317e1ed7ebfea211eb241f55be6c046ebbde355642de17",
-        "size_bytes": 954650
+        "sha256": "4eec7c5aa96f96dfaae3152649bdb14cd5fb7e1d8db1d674df15d7cc2c77583d",
+        "size_bytes": 955019
       },
       {
         "git_mode": "100644",
@@ -51958,13 +51958,13 @@
       {
         "git_mode": "100644",
         "path": "output/pdf/numerical-assurance.pdf",
-        "sha256": "96e637b569e2cb0816ed443db8869b012d4bc8817e8432cddc5c3ec8b7d1e672",
+        "sha256": "69ab2b5578d9cbdf15cd4bdbb713273000ccd2b942895105dfe52ad3322ed16a",
         "size_bytes": 755679
       },
       {
         "git_mode": "100644",
         "path": "output/pdf/pid-sensor-placement-and-galadriel-guide.pdf",
-        "sha256": "559cb4645448332b8d8ef30cc64ab16f97a9167b5f6c6ef5eb10367cbab73561",
+        "sha256": "14db81d73343f095dfe26eac77f889caa18a17ccee40d6204f86db4d529f55b8",
         "size_bytes": 1859628
       },
       {
@@ -52360,8 +52360,8 @@
       {
         "git_mode": "100644",
         "path": "reading/reproduction.md",
-        "sha256": "60ff4e0d8a92f24001623dc848f76be7c7a483f76d217f03d5a978bff97200cc",
-        "size_bytes": 6139
+        "sha256": "f46085689392f0919fd06881de5889d2ce991aa48e865129a4094f99ccea86b0",
+        "size_bytes": 6654
       },
       {
         "git_mode": "100644",
@@ -52414,8 +52414,8 @@
       {
         "git_mode": "100644",
         "path": "scripts/README.md",
-        "sha256": "d3a096a5db562cf8c58c87d9874101455da4d439886dd495d01dcaec156a2a44",
-        "size_bytes": 334308
+        "sha256": "2b5f57085c2b6041b4af221df354046f585cb626cd2ef78f87f18c766d43d151",
+        "size_bytes": 334570
       },
       {
         "git_mode": "100755",
@@ -52732,7 +52732,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-certified-sxpid2-claim.py",
-        "sha256": "28eb6df8fb9de5f5bc4fd07b5b31ad3eb4664af215fe76125d0ae470cf9bb0fc",
+        "sha256": "02eac52ea3ac885cea70daaabc7b13a10f0a6bfce551495dc0767dc37a7eda67",
         "size_bytes": 91174
       },
       {
@@ -53338,7 +53338,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-lean-toolchain-freeze.py",
-        "sha256": "23a9483ef4498c7756643cfd5b191b2bb09b90f71b66859cfc9c9194f26c70a4",
+        "sha256": "1f71d7d1377decf5b6690d1a289bc01689bc9883b676552f8921257f8db141f1",
         "size_bytes": 141265
       },
       {
@@ -53710,8 +53710,8 @@
       {
         "git_mode": "100755",
         "path": "scripts/check-numerical-assurance-pdf-self-test.sh",
-        "sha256": "cbe0934e5f63754d3608fd87db90e6abc60d809c4d902712b0b15e5d57b8a367",
-        "size_bytes": 25249
+        "sha256": "f2ee4a5829335826b774eafdfade7556129d7d350dcbde860bb664682056c784",
+        "size_bytes": 26493
       },
       {
         "git_mode": "100755",
@@ -54028,8 +54028,8 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-stopped-prefix-probability-pdf-self-test.py",
-        "sha256": "4a0b80ea97a2457a6b90e54ac485de33fabcb63787e3d4c6c51500e6514f036a",
-        "size_bytes": 9627
+        "sha256": "beb8b9b93eb24653ff1df129d302a6936e21139c963a05422ec87f9342f79e1c",
+        "size_bytes": 10368
       },
       {
         "git_mode": "100755",
@@ -54232,7 +54232,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/current_guide.py",
-        "sha256": "4eeacf103251f6025da620fb71b7c2942a9760163419affe59690ce137831204",
+        "sha256": "c5a3cfd4733b588691b66c81499b707e299246b569f98db5369c4b28f6fa196a",
         "size_bytes": 4482
       },
       {
@@ -54434,7 +54434,7 @@
         "size_bytes": 8040
       }
     ],
-    "entries_sha256": "439c5bbf7e983a6a7cbc3f5a5699552a23a9ae718f0c652a787e2877e76338be",
+    "entries_sha256": "f1b2a3034f515e707095e19c48c29a55957fccc943d85374f551cf0369f75022",
     "entry_count": 9048
   },
   "subprojections": [
@@ -54447,7 +54447,7 @@
       ]
     },
     {
-      "entries_sha256": "0b6630d012f8c5e810fc6164e6afc3c9e22d760b3eb1ed9540ce3a4b6fdd073c",
+      "entries_sha256": "f516ee3593b8119c6815318ff90f603ae9e3cb99f64f683a87d241163a1bdabf",
       "entry_count": 2669,
       "name": "formal_sources_and_receipts",
       "selectors": [
@@ -54455,7 +54455,7 @@
       ]
     },
     {
-      "entries_sha256": "0c160c08b464c048b1d4c83c91d4a0e8c2fc8f75ed48d10a1d43e97838d7cba5",
+      "entries_sha256": "b28c7d9b580cd0352e7ef53dbea5616e1bcf9ea86c396b44e6c936df9833b7f1",
       "entry_count": 79,
       "name": "generated_pdf_set",
       "selectors": [
@@ -54463,7 +54463,7 @@
       ]
     },
     {
-      "entries_sha256": "74eb0051a2e78b03cac161bd4aae072d176fc2bb420e3cbdb07a2534e472d031",
+      "entries_sha256": "96fbea84655ebc7928619bdf744e0dc4def38965aa37744b1a649b502b970623",
       "entry_count": 3,
       "name": "release_documents",
       "selectors": [

@@ -585,6 +585,10 @@ A link can resolve while a hosting service omits the body of the file.
 Check both themes. Every new figure needs a caption, a large view that
 opens from the caption and a reproducible drawing with the source data.
 Test the source and zoom destinations against the same figure.
+Even a web-only link can change a source-derived PDF identifier.
+Rebuild dependent reports. Reopen each altered test file and check
+the intended change before claiming a successful rejection.
+See the [identifier controls](audit/evidence/web-and-print-2026-12-27.md#a-pdf-can-look-correct-after-its-source-changes).
 State which records remain historical and link to their corrected versions. A report, claim, executable, study or
 entry point can be missing even when every existing link resolves. Stage both
 guides and the affected paths. Run the [guide and example checks](scripts/README.md#reader-guide).

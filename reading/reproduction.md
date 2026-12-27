@@ -98,5 +98,12 @@ The two final comparisons require the same image identities and bytes.
 5. Build the foundations with `python3 -IBS scripts/build-reader-foundations.py --output /path/to/new.pdf`.
    For both guides follow the [print and reader checks](../scripts/README.md#reader-guide).
    Check all pages, captions and links. Review any change in the printed
-   page numbers before updating references. Run the publication checks
-   on the staged files, then check the rendered GitHub pages after publication.
+   page numbers before updating references.
+6. Rebuild any report that uses the Markdown as an input. An added web
+   link can change a PDF identifier even when every printed character
+   stays the same. In particular run the checks for
+   [numerical assurance](../scripts/check-numerical-assurance-pdf.sh)
+   and the [placement guide](../scripts/check-pid-sensor-placement-and-galadriel-guide-pdf.sh)
+   with `--exact`. Read the [failed check and its repair](../audit/evidence/web-and-print-2026-12-27.md#a-pdf-can-look-correct-after-its-source-changes).
+   Run the publication checks on the staged files, then check the rendered
+   GitHub pages after publication.

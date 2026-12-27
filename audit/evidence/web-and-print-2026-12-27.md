@@ -219,3 +219,51 @@ structure, search, reading order, link targets and reproducibility apply.
   pages. It enlarged the dense examples and inspected previews on light
   and dark backgrounds. This does not certify every device or every
   print process. Check the hosted display separately.
+
+## A PDF can look correct after its source changes
+
+The complete local print check on commit
+[747e606f](https://github.com/sepahead/pid-rs/tree/747e606f4e3ec79d933b9b99bb3b660fb181808e)
+failed. A zoom link is web content. The numerical report does not print
+that link. But it records an identifier computed from its sources,
+including the Markdown file. That identifier occurs twice at the end of
+the PDF. The numerical report still contained the two old values.
+The placement guide used the same convention. Rebuilding both reports
+changed **only** the two copies of that identifier in each file.
+We compared all other bytes, the text on every page, links and fonts.
+The three-source audit rebuilt byte for byte. Preserve the earlier copies
+at their original commit.
+
+| Source-dependent report | Pages | SHA-256 after rebuilding |
+|---|---:|---|
+| [Numerical assurance](../../output/pdf/numerical-assurance.pdf) | 23 | `69ab2b5578d9cbdf15cd4bdbb713273000ccd2b942895105dfe52ad3322ed16a` |
+| [Placement](../../output/pdf/pid-sensor-placement-and-galadriel-guide.pdf) | 49 | `14db81d73343f095dfe26eac77f889caa18a17ccee40d6204f86db4d529f55b8` |
+| [Three-source audit](../../output/pdf/sxpid3-source-marginal-and-bounded-audit.pdf) | 24 | `a7bf165726c68fad3a3cd64c0a8a1703ac73e475b9abc217ce2e3a6f07b3cc86` |
+
+**The next failure involved the test itself.** After rebuilding, control
+26 of the [numerical report tests](../../scripts/check-numerical-assurance-pdf-self-test.sh)
+tried to write two false identifiers. It assigned a private writer field
+called `_ID`. With pypdf 7.4.2 that assignment left both saved identifiers
+unchanged. The file passed the identifier comparison, so the test suite
+stopped with an error. It had supplied no evidence that the reader would
+accept a false identifier. The observed failed test remains a failure.
+A useful minimal check is to clone the reviewed file, assign the old
+field to two 16-byte zero strings, write it, reopen it and read the
+original bytes of both identifiers. They still match the two source
+values. The observed output digest in both Python modes was
+`86f46c0117d163b5ee90056055443cbae4dfe51fe39b90272dd4a189ce8de018`.
+
+The repair changes one bit in each identifier directly. It requires a
+unique pair at the expected width. It reads the saved file back before
+starting the production check. In ordinary and optimized Python,
+two hexadecimal digits changed at byte offsets 749047 and 749082,
+counting from zero. No other byte changed. Substituting an unchanged
+file now fails before the reader is tested. With the altered file the
+reader rejects the exact pair because the identifier differs from the
+source value. The other mutations must preserve the identifiers. The
+[stopped-prefix tests](../../scripts/check-stopped-prefix-probability-pdf-self-test.py)
+also used the old field to preserve the identifiers. They now read the
+saved values back instead. Both suites passed, with 48 checks for the
+numerical report and 2 positive and 18 adverse checks for the stopped
+prefix in each of its two modes. Earlier receipts apply to their earlier
+versions. This evidence concerns the publication tests only.

@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 
 from pypdf import PdfReader, PdfWriter
-from pypdf.generic import DictionaryObject, NameObject, TextStringObject
+from pypdf.generic import ArrayObject, DictionaryObject, NameObject, TextStringObject
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -61,16 +61,35 @@ def run(root, name, expected_error=None, mode="--exact"):
     print(f"ok: {name}", flush=True)
 
 
+def identifiers(reader):
+    values = reader.trailer.get("/ID")
+    if not isinstance(values, ArrayObject) or len(values) != 2:
+        raise SystemExit("fixture has no trailer ID pair")
+    result = []
+    for value in values:
+        raw = getattr(value, "original_bytes", None)
+        if raw is None and isinstance(value, bytes):
+            raw = bytes(value)
+        if raw is None or len(raw) != 16:
+            raise SystemExit("fixture has an invalid trailer ID")
+        result.append(raw)
+    if result[0] != result[1]:
+        raise SystemExit("fixture IDs differ")
+    return result
+
+
 def mutate_pdf(root, mutate):
     source = root / PDF
     reader = PdfReader(source, strict=True)
     writer = PdfWriter(clone_from=reader)
     writer.pdf_header = reader.pdf_header
     # Keep source-bound IDs so a metadata/action control cannot fail only on ID drift.
-    writer._ID = reader.trailer["/ID"]
+    expected = identifiers(reader)
     mutate(writer)
     with source.open("wb") as stream:
         writer.write(stream)
+    if identifiers(PdfReader(source, strict=True)) != expected:
+        raise SystemExit("fixture changed a source-bound trailer ID")
     # Match the mocked rebuild as well: exact-byte comparison cannot cause the rejection.
     shutil.copy2(source, root / "builder-output.pdf")
 

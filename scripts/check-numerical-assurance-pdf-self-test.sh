@@ -234,10 +234,11 @@ mutate_pdf() {
   local source="$1" destination="$2" mutation="$3"
   python3 -I -B - "$source" "$destination" "$mutation" <<'PY'
 from pathlib import Path
+import re
 import sys
 
 from pypdf import PdfReader, PdfWriter
-from pypdf.generic import ArrayObject, ByteStringObject, DictionaryObject, IndirectObject, NameObject
+from pypdf.generic import ArrayObject, DictionaryObject, IndirectObject, NameObject
 
 
 source = Path(sys.argv[1])
@@ -262,17 +263,39 @@ def raw_bytes(value):
     return raw
 
 
-source_ids = reader.trailer.get("/ID")
-if not isinstance(source_ids, ArrayObject) or len(source_ids) != 2:
-    raise SystemExit("fixture source trailer ID is malformed")
-writer._ID = ArrayObject([ByteStringObject(raw_bytes(value)) for value in source_ids])
+def identifiers(document):
+    values = document.trailer.get("/ID")
+    if not isinstance(values, ArrayObject) or len(values) != 2:
+        raise SystemExit("fixture trailer ID is malformed")
+    result = tuple(raw_bytes(value) for value in values)
+    if len(result[0]) != 16 or result[0] != result[1]:
+        raise SystemExit("fixture lacks equal 16-byte identifiers")
+    return result
 
-if mutation == "page-count":
+
+expected = identifiers(reader)
+if mutation == "trailer-id":
+    # Alter just the two equal hexadecimal identifiers in the exact publication.
+    # A writer attribute can be ignored without any error. Verify the saved file.
+    original = source.read_bytes()
+    marker = re.compile(rb"/ID\s*\[\s*<([a-fA-F0-9]{32})>\s*<([a-fA-F0-9]{32})>\s*\]")
+    matches = list(marker.finditer(original))
+    if len(matches) != 1:
+        raise SystemExit("expected one direct hexadecimal trailer ID pair")
+    match = matches[0]
+    altered = bytearray(original)
+    changed = bytes([expected[0][0] ^ 1]) + expected[0][1:]
+    for i in (1, 2):
+        if bytes.fromhex(match.group(i).decode("ascii")) != expected[i - 1]:
+            raise SystemExit("fixture raw trailer ID differs from the parsed ID")
+        start, stop = match.span(i)
+        altered[start:stop] = changed.hex().upper().encode("ascii")
+    destination.write_bytes(altered)
+    expected = (changed, changed)
+    if expected == identifiers(reader):
+        raise SystemExit("fixture did not request a different ID")
+elif mutation == "page-count":
     writer.remove_page(len(writer.pages) - 1)
-elif mutation == "trailer-id":
-    writer._ID = ArrayObject(
-        [ByteStringObject(b"\x00" * 16), ByteStringObject(b"\x00" * 16)]
-    )
 elif mutation == "open-action":
     if writer.root_object.pop(NameObject("/OpenAction"), None) is None:
         raise SystemExit("fixture source lacks OpenAction")
@@ -299,8 +322,11 @@ elif mutation == "link-action":
 else:
     raise SystemExit(f"unknown fixture mutation: {mutation}")
 
-with destination.open("wb") as stream:
-    writer.write(stream)
+if mutation != "trailer-id":
+    with destination.open("wb") as stream:
+        writer.write(stream)
+if identifiers(PdfReader(destination, strict=True)) != expected:
+    raise SystemExit("saved fixture trailer ID differs from the requested value")
 PY
 }
 

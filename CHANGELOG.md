@@ -7,6 +7,11 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- [Check the saved PDF identifiers](audit/evidence/web-and-print-2026-12-27.md#a-pdf-can-look-correct-after-its-source-changes).
+  Rebuild the numerical and placement reports after the web links
+  changed. Verify the altered files in two publication tests.
+  A private field assignment had left an intended test value unchanged.
+
 - [Read the full mathematical guides on the web and in print](audit/evidence/web-and-print-2026-12-27.md).
   The previous results file exceeded the rendered view on GitHub.
   Split the [results](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) and
