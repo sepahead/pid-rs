@@ -1,0 +1,374 @@
+@PidOrder.positivePart : {n : ℕ} →
+  {σ : Fin n → Type u_1} →
+    [inst : (i : Fin n) → Fintype (σ i)] →
+      {τ : Type u_2} →
+        [inst_1 : Fintype τ] → FaultTolerantInformation.FiniteLaw σ τ → PidOrder.Row σ τ → PidOrder.Node (Fin n) → ℝ
+@PidOrder.negativePart : {n : ℕ} →
+  {σ : Fin n → Type u_1} →
+    [inst : (i : Fin n) → Fintype (σ i)] →
+      {τ : Type u_2} →
+        [inst_1 : Fintype τ] → FaultTolerantInformation.FiniteLaw σ τ → PidOrder.Row σ τ → PidOrder.Node (Fin n) → ℝ
+@PidOrder.signedDifference : {n : ℕ} →
+  {σ : Fin n → Type u_1} →
+    [inst : (i : Fin n) → Fintype (σ i)] →
+      {τ : Type u_2} →
+        [inst_1 : Fintype τ] → FaultTolerantInformation.FiniteLaw σ τ → PidOrder.Row σ τ → PidOrder.Node (Fin n) → ℝ
+@PidOrder.meanPositive : {n : ℕ} →
+  {σ : Fin n → Type u_1} →
+    [inst : (i : Fin n) → Fintype (σ i)] →
+      {τ : Type u_2} → [inst_1 : Fintype τ] → FaultTolerantInformation.FiniteLaw σ τ → PidOrder.Node (Fin n) → ℝ
+@PidOrder.meanNegative : {n : ℕ} →
+  {σ : Fin n → Type u_1} →
+    [inst : (i : Fin n) → Fintype (σ i)] →
+      {τ : Type u_2} → [inst_1 : Fintype τ] → FaultTolerantInformation.FiniteLaw σ τ → PidOrder.Node (Fin n) → ℝ
+@PidOrder.difference : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (z : PidOrder.Row σ τ) (a : PidOrder.Node (Fin n)),
+  0 < P.mass z → PidOrder.localNet P z a = PidOrder.positivePart P z a - PidOrder.negativePart P z a
+@PidOrder.local_atom : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (z : PidOrder.Row σ τ) (a : PidOrder.Node (Fin n)),
+  0 < P.mass z → PidOrder.atoms (PidOrder.localNet P z) a = PidOrder.signedDifference P z a
+@PidOrder.weighted_atom : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (z : PidOrder.Row σ τ) (a : PidOrder.Node (Fin n)),
+  P.mass z * PidOrder.atoms (PidOrder.localNet P z) a = P.mass z * PidOrder.signedDifference P z a
+@PidOrder.mean_atom : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (a : PidOrder.Node (Fin n)),
+  PidOrder.meanAtom P a = PidOrder.meanPositive P a - PidOrder.meanNegative P a
+@PidOrder.component_cost : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (f : ℕ) (hf : f < n),
+  PidOrder.information P - PidOrder.cumulative P (PidOrder.threshold f hf) =
+    ∑ b with ¬b ≤ PidOrder.threshold f hf, (PidOrder.meanPositive P b - PidOrder.meanNegative P b)
+@PidOrder.local_components : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (z : PidOrder.Row σ τ) (a : PidOrder.Node (Fin n)),
+  0 < P.mass z → ∑ b ∈ PidOrder.lower a, PidOrder.signedDifference P z b = PidOrder.localNet P z a
+@PidOrder.mean_components : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (a : PidOrder.Node (Fin n)),
+  ∑ b ∈ PidOrder.lower a, (PidOrder.meanPositive P b - PidOrder.meanNegative P b) = PidOrder.cumulative P a
+@PidOrder.joint_identity : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (z : PidOrder.Row σ τ) (hn : 0 < n),
+  PidOrder.localNet P z (PidOrder.threshold 0 hn) =
+    Real.log (P.mass z / (PidOrder.sourceMass P z.1 * PidOrder.marginal P z.2))
+@PidOrder.full_sum : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ),
+  0 < n → ∑ b, (PidOrder.meanPositive P b - PidOrder.meanNegative P b) = PidOrder.information P
+@PidOrder.source_expectation : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (g : ((i : Fin n) → σ i) → ℝ),
+  ∑ x, P.mass x * g x.1 = ∑ s, PidOrder.sourceMass P s * g s
+@PidOrder.source_event : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (a : PidOrder.Node (Fin n)) (s : (i : Fin n) → σ i),
+  FaultTolerantInformation.eventMass P (↑a) s =
+    ∑ y with FaultTolerantInformation.mgwEvent (↑a) s y, PidOrder.sourceMass P y
+@PidOrder.sourceFunctional : {n : ℕ} →
+  {σ : Fin n → Type u_1} → [(i : Fin n) → Fintype (σ i)] → (((i : Fin n) → σ i) → ℝ) → PidOrder.Node (Fin n) → ℝ
+@PidOrder.source_factor : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (a : PidOrder.Node (Fin n)),
+  ∑ x, P.mass x * PidOrder.positivePart P x a = PidOrder.sourceFunctional (PidOrder.sourceMass P) a
+@PidOrder.source_atom : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (a : PidOrder.Node (Fin n)),
+  PidOrder.meanPositive P a = PidOrder.atoms (PidOrder.sourceFunctional (PidOrder.sourceMass P)) a
+@PidOrder.same_sources : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (a : PidOrder.Node (Fin n)) {υ : Type u_3}
+  [inst_2 : Fintype υ] (Q : FaultTolerantInformation.FiniteLaw σ υ),
+  PidOrder.sourceMass P = PidOrder.sourceMass Q →
+    ∑ x, P.mass x * PidOrder.positivePart P x a = ∑ x, Q.mass x * PidOrder.positivePart Q x a ∧
+      PidOrder.meanPositive P a = PidOrder.meanPositive Q a
+@PidOrder.byTarget : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  [inst_1 : Fintype τ] (Q : FaultTolerantInformation.FiniteLaw σ τ) (t : τ), PidOrder.marginal Q t = ∑ r, Q.mass (r, t)
+@PidOrder.numerator : {n : ℕ} →
+  {σ : Fin n → Type u_1} →
+    [inst : (i : Fin n) → Fintype (σ i)] →
+      {τ : Type u_2} →
+        [inst_1 : Fintype τ] →
+          FaultTolerantInformation.FiniteLaw σ τ → PidOrder.Node (Fin n) → ((i : Fin n) → σ i) → τ → ℝ
+@PidOrder.byTargetEvent : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  [inst_1 : Fintype τ] (Q : FaultTolerantInformation.FiniteLaw σ τ) (a : PidOrder.Node (Fin n)) (s : (i : Fin n) → σ i)
+  (t : τ), PidOrder.numerator Q a s t = ∑ r with FaultTolerantInformation.mgwEvent (↑a) s r, Q.mass (r, t)
+@PidOrder.bySourceEvent : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  [inst_1 : Fintype τ] (Q : FaultTolerantInformation.FiniteLaw σ τ) (a : PidOrder.Node (Fin n)) (s : (i : Fin n) → σ i),
+  FaultTolerantInformation.eventMass Q (↑a) s = ∑ r with FaultTolerantInformation.mgwEvent (↑a) s r, ∑ y, Q.mass (r, y)
+@PidOrder.firstLaw : {n : ℕ} →
+  {σ : Fin n → Type u_1} →
+    [inst : (i : Fin n) → Fintype (σ i)] →
+      {τ : Type u_2} →
+        {υ : Type u_3} →
+          [inst_1 : Fintype τ] →
+            [inst_2 : Fintype υ] → FaultTolerantInformation.FiniteLaw σ (τ × υ) → FaultTolerantInformation.FiniteLaw σ τ
+@PidOrder.secondLaw : {n : ℕ} →
+  {σ : Fin n → Type u_1} →
+    [inst : (i : Fin n) → Fintype (σ i)] →
+      {τ : Type u_2} →
+        {υ : Type u_3} →
+          [inst_1 : Fintype τ] →
+            [inst_2 : Fintype υ] → FaultTolerantInformation.FiniteLaw σ (τ × υ) → FaultTolerantInformation.FiniteLaw σ υ
+@PidOrder.prior : {n : ℕ} →
+  {σ : Fin n → Type u_1} →
+    [inst : (i : Fin n) → Fintype (σ i)] →
+      {τ : Type u_2} →
+        {υ : Type u_3} →
+          [inst_1 : Fintype τ] → [inst_2 : Fintype υ] → FaultTolerantInformation.FiniteLaw σ (τ × υ) → τ → ℝ
+@PidOrder.prior_eq : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2} {υ : Type u_3}
+  [inst_1 : Fintype τ] [inst_2 : Fintype υ] (P : FaultTolerantInformation.FiniteLaw σ (τ × υ)) (t : τ),
+  PidOrder.prior P t = ∑ r, ∑ u, P.mass (r, t, u)
+@PidOrder.prior_nn : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2} {υ : Type u_3}
+  [inst_1 : Fintype τ] [inst_2 : Fintype υ] (P : FaultTolerantInformation.FiniteLaw σ (τ × υ)) (t : τ),
+  0 ≤ PidOrder.prior P t
+@PidOrder.prior_bound : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  {υ : Type u_3} [inst_1 : Fintype τ] [inst_2 : Fintype υ] (P : FaultTolerantInformation.FiniteLaw σ (τ × υ))
+  (s : (i : Fin n) → σ i) (t : τ) (u : υ), P.mass (s, t, u) ≤ PidOrder.prior P t
+@PidOrder.given : {n : ℕ} →
+  {σ : Fin n → Type u_1} →
+    [inst : (i : Fin n) → Fintype (σ i)] →
+      {τ : Type u_2} →
+        {υ : Type u_3} →
+          [inst_1 : Fintype τ] →
+            [inst_2 : Fintype υ] →
+              FaultTolerantInformation.FiniteLaw σ (τ × υ) → τ → FaultTolerantInformation.FiniteLaw σ υ
+@PidOrder.conditional_product : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  {υ : Type u_3} [inst_1 : Fintype τ] [inst_2 : Fintype υ] (P : FaultTolerantInformation.FiniteLaw σ (τ × υ))
+  (s : (i : Fin n) → σ i) (t : τ) (u : υ), P.mass (s, t, u) = PidOrder.prior P t * (PidOrder.given P t).mass (s, u)
+@PidOrder.first_event : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  {υ : Type u_3} [inst_1 : Fintype τ] [inst_2 : Fintype υ] (P : FaultTolerantInformation.FiniteLaw σ (τ × υ))
+  (a : PidOrder.Node (Fin n)) (s : (i : Fin n) → σ i),
+  FaultTolerantInformation.eventMass (PidOrder.firstLaw P) (↑a) s = FaultTolerantInformation.eventMass P (↑a) s
+@PidOrder.split_event : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  {υ : Type u_3} [inst_1 : Fintype τ] [inst_2 : Fintype υ] (P : FaultTolerantInformation.FiniteLaw σ (τ × υ))
+  (a : PidOrder.Node (Fin n)) (s : (i : Fin n) → σ i) (t : τ),
+  PidOrder.numerator (PidOrder.firstLaw P) a s t =
+    PidOrder.prior P t * FaultTolerantInformation.eventMass (PidOrder.given P t) (↑a) s
+@PidOrder.split_joint : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  {υ : Type u_3} [inst_1 : Fintype τ] [inst_2 : Fintype υ] (P : FaultTolerantInformation.FiniteLaw σ (τ × υ))
+  (a : PidOrder.Node (Fin n)) (s : (i : Fin n) → σ i) (t : τ) (u : υ),
+  PidOrder.numerator P a s (t, u) = PidOrder.prior P t * PidOrder.numerator (PidOrder.given P t) a s u
+@PidOrder.split_marginal : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  {υ : Type u_3} [inst_1 : Fintype τ] [inst_2 : Fintype υ] (P : FaultTolerantInformation.FiniteLaw σ (τ × υ)) (t : τ)
+  (u : υ), PidOrder.marginal P (t, u) = PidOrder.prior P t * PidOrder.marginal (PidOrder.given P t) u
+@PidOrder.supported_log : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {α : Type u_2}
+  [inst_1 : Fintype α] (Q : FaultTolerantInformation.FiniteLaw σ α) (a : PidOrder.Node (Fin n)) (s : (i : Fin n) → σ i)
+  (t : α),
+  0 < Q.mass (s, t) →
+    PidOrder.localNet Q (s, t) a =
+      Real.log (PidOrder.numerator Q a s t) -
+        (Real.log (PidOrder.marginal Q t) + Real.log (FaultTolerantInformation.eventMass Q (↑a) s))
+@PidOrder.chain_local : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  {υ : Type u_3} [inst_1 : Fintype τ] [inst_2 : Fintype υ] (P : FaultTolerantInformation.FiniteLaw σ (τ × υ))
+  (a : PidOrder.Node (Fin n)) (s : (i : Fin n) → σ i) (t : τ) (u : υ),
+  0 < P.mass (s, t, u) →
+    PidOrder.localNet P (s, t, u) a =
+      PidOrder.localNet (PidOrder.firstLaw P) (s, t) a + PidOrder.localNet (PidOrder.given P t) (s, u) a
+@PidOrder.chain_at_atom : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  {υ : Type u_3} [inst_1 : Fintype τ] [inst_2 : Fintype υ] (P : FaultTolerantInformation.FiniteLaw σ (τ × υ))
+  (a : PidOrder.Node (Fin n)) (s : (i : Fin n) → σ i) (t : τ) (u : υ),
+  0 < P.mass (s, t, u) →
+    PidOrder.atoms (PidOrder.localNet P (s, t, u)) a =
+      PidOrder.atoms (PidOrder.localNet (PidOrder.firstLaw P) (s, t)) a +
+        PidOrder.atoms (PidOrder.localNet (PidOrder.given P t) (s, u)) a
+@PidOrder.chain_weighted : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  {υ : Type u_3} [inst_1 : Fintype τ] [inst_2 : Fintype υ] (P : FaultTolerantInformation.FiniteLaw σ (τ × υ))
+  (a : PidOrder.Node (Fin n)) (s : (i : Fin n) → σ i) (t : τ) (u : υ),
+  P.mass (s, t, u) * PidOrder.atoms (PidOrder.localNet P (s, t, u)) a =
+    P.mass (s, t, u) * PidOrder.atoms (PidOrder.localNet (PidOrder.firstLaw P) (s, t)) a +
+      PidOrder.prior P t *
+        ((PidOrder.given P t).mass (s, u) * PidOrder.atoms (PidOrder.localNet (PidOrder.given P t) (s, u)) a)
+@PidOrder.chain : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2} {υ : Type u_3}
+  [inst_1 : Fintype τ] [inst_2 : Fintype υ] (P : FaultTolerantInformation.FiniteLaw σ (τ × υ))
+  (a : PidOrder.Node (Fin n)),
+  PidOrder.meanAtom P a =
+    PidOrder.meanAtom (PidOrder.firstLaw P) a +
+      ∑ t with 0 < PidOrder.prior P t, PidOrder.prior P t * PidOrder.meanAtom (PidOrder.given P t) a
+@PidOrder.acceptsSet : {ι : Type u_1} → PidOrder.Node ι → Finset ι → Prop
+@PidOrder.picked : {ι : Type u_1} → (m : Finset ι) → m.Nonempty → PidOrder.Node ι
+@PidOrder.picked_iff : ∀ {ι : Type u_1} (m : Finset ι) (hm : m.Nonempty) (a : PidOrder.Node ι),
+  a ≤ PidOrder.picked m hm ↔ PidOrder.acceptsSet a m
+@PidOrder.empty_unavailable : ∀ {ι : Type u_1} (a : PidOrder.Node ι), ¬PidOrder.acceptsSet a ∅
+@PidOrder.accepted_mono : ∀ {ι : Type u_1} {a : PidOrder.Node ι} {m s : Finset ι},
+  m ⊆ s → PidOrder.acceptsSet a m → PidOrder.acceptsSet a s
+@PidOrder.readings : {ι : Type u_1} →
+  {σ : ι → Type u_2} → {K : Type u_3} → ((i : ι) → K → σ i) → Finset ι → K → (i : ι) → Option (σ i)
+@PidOrder.readings_eq : ∀ {ι : Type u_1} {σ : ι → Type u_2} {K : Type u_3} (X : (i : ι) → K → σ i) (m : Finset ι)
+  (j k : K), PidOrder.readings X m j = PidOrder.readings X m k ↔ ∀ i ∈ m, X i j = X i k
+@PidOrder.sameGroup : {ι : Type u_1} →
+  {σ : ι → Type u_2} → {K : Type u_3} → ((i : ι) → K → σ i) → PidOrder.Node ι → K → K → Prop
+@PidOrder.pool : {ι : Type u_1} →
+  {σ : ι → Type u_2} →
+    {K : Type u_3} → [inst : Fintype K] → PidDecision.Law K → ((i : ι) → K → σ i) → PidOrder.Node ι → K → ℝ
+@PidOrder.poolTarget : {ι : Type u_1} →
+  {σ : ι → Type u_2} →
+    {K : Type u_3} →
+      [inst : Fintype K] → {Y : Type u_4} → PidDecision.Law K → (K → Y) → ((i : ι) → K → σ i) → PidOrder.Node ι → K → ℝ
+@PidOrder.shared : {ι : Type u_1} →
+  {σ : ι → Type u_2} →
+    {K : Type u_3} →
+      [inst : Fintype K] → {Y : Type u_4} → PidDecision.Law K → (K → Y) → ((i : ι) → K → σ i) → PidOrder.Node ι → ℝ
+@PidOrder.pool_support : ∀ {ι : Type u_1} {σ : ι → Type u_2} {K : Type u_3} [inst : Fintype K] {Y : Type u_4}
+  (P : PidDecision.Law K) (T : K → Y) (X : (i : ι) → K → σ i) (a : PidOrder.Node ι) (k : K),
+  0 < P.p k → 0 < PidOrder.poolTarget P T X a k ∧ 0 < PidOrder.pool P X a k ∧ 0 < PidDecision.weight P T (T k)
+@PidOrder.self_redundancy : ∀ {ι : Type u_1} {σ : ι → Type u_2} {K : Type u_3} [inst : Fintype K] {Y : Type u_4}
+  (P : PidDecision.Law K) (T : K → Y) (X : (i : ι) → K → σ i) (m : Finset ι) (hm : m.Nonempty),
+  PidOrder.shared P T X (PidOrder.picked m hm) = PidDecision.mi P T (PidOrder.readings X m)
+@PidOrder.empty_information : ∀ {ι : Type u_1} {σ : ι → Type u_2} {K : Type u_3} [inst : Fintype K] {Y : Type u_4}
+  (P : PidDecision.Law K) (T : K → Y) (X : (i : ι) → K → σ i), PidDecision.mi P T (PidOrder.readings X ∅) = 0
+@PidOrder.subset_sum : ∀ {ι : Type u_1} [inst : Fintype ι] {σ : ι → Type u_2} {K : Type u_3} [inst_1 : Fintype K]
+  {Y : Type u_4} (P : PidDecision.Law K) (T : K → Y) (X : (i : ι) → K → σ i) (m : Finset ι),
+  PidDecision.mi P T (PidOrder.readings X m) =
+    ∑ a with PidOrder.acceptsSet a m, PidOrder.atoms (PidOrder.shared P T X) a
+@PidOrder.availableRisk : {ι : Type u_1} →
+  {σ : ι → Type u_2} →
+    {K : Type u_3} →
+      [inst : Fintype K] →
+        {Y : Type u_4} →
+          PidDecision.Law K →
+            (K → Y) → ((i : ι) → K → σ i) → {M : Type u_5} → [inst : Fintype M] → PidDecision.Law M → (M → Finset ι) → ℝ
+@PidOrder.totalValue : {ι : Type u_1} →
+  {σ : ι → Type u_2} →
+    {K : Type u_3} →
+      [inst : Fintype K] →
+        {Y : Type u_4} →
+          PidDecision.Law K →
+            (K → Y) → ((i : ι) → K → σ i) → {M : Type u_5} → [inst : Fintype M] → PidDecision.Law M → (M → Finset ι) → ℝ
+@PidOrder.increment : {ι : Type u_1} →
+  {σ : ι → Type u_2} →
+    {K : Type u_3} →
+      [inst : Fintype K] →
+        {Y : Type u_4} →
+          PidDecision.Law K →
+            (K → Y) →
+              ((i : ι) → K → σ i) →
+                {M : Type u_5} → [inst : Fintype M] → PidDecision.Law M → (M → Finset ι) → (M → Finset ι) → ℝ
+@PidOrder.coverage : {ι : Type u_1} →
+  {M : Type u_2} → [inst : Fintype M] → PidDecision.Law M → (M → Finset ι) → PidOrder.Node ι → ℝ
+@PidOrder.additional : {ι : Type u_1} →
+  {M : Type u_2} → [inst : Fintype M] → PidDecision.Law M → (M → Finset ι) → (M → Finset ι) → PidOrder.Node ι → ℝ
+@PidOrder.total_information : ∀ {ι : Type u_1} {σ : ι → Type u_2} {K : Type u_3} [inst : Fintype K] {Y : Type u_4}
+  (P : PidDecision.Law K) (T : K → Y) (X : (i : ι) → K → σ i) {M : Type u_5} [inst_1 : Fintype M]
+  (W : PidDecision.Law M) (f : M → Finset ι),
+  PidOrder.totalValue P T X W f = ∑ m, W.p m * PidDecision.mi P T (PidOrder.readings X (f m))
+@PidOrder.total_atoms : ∀ {ι : Type u_1} [inst : Fintype ι] {σ : ι → Type u_2} {K : Type u_3} [inst_1 : Fintype K]
+  {Y : Type u_4} (P : PidDecision.Law K) (T : K → Y) (X : (i : ι) → K → σ i) {M : Type u_5} [inst_2 : Fintype M]
+  (W : PidDecision.Law M) (f : M → Finset ι),
+  PidOrder.totalValue P T X W f = ∑ a, PidOrder.coverage W f a * PidOrder.atoms (PidOrder.shared P T X) a
+@PidOrder.weight_change : ∀ {ι : Type u_1} {M : Type u_2} [inst : Fintype M] (W : PidDecision.Law M)
+  (f g : M → Finset ι),
+  (∀ (m : M), f m ⊆ g m) →
+    ∀ (a : PidOrder.Node ι), PidOrder.coverage W g a - PidOrder.coverage W f a = PidOrder.additional W f g a
+@PidOrder.weight_range : ∀ {ι : Type u_1} {M : Type u_2} [inst : Fintype M] (W : PidDecision.Law M) (f g : M → Finset ι)
+  (a : PidOrder.Node ι), 0 ≤ PidOrder.additional W f g a ∧ PidOrder.additional W f g a ≤ 1
+@PidOrder.incremental_atoms : ∀ {ι : Type u_1} [inst : Fintype ι] {σ : ι → Type u_2} {K : Type u_3} [inst_1 : Fintype K]
+  {Y : Type u_4} (P : PidDecision.Law K) (T : K → Y) (X : (i : ι) → K → σ i) {M : Type u_5} [inst_2 : Fintype M]
+  (W : PidDecision.Law M) (f g : M → Finset ι),
+  (∀ (m : M), f m ⊆ g m) →
+    PidOrder.increment P T X W f g = ∑ a, PidOrder.additional W f g a * PidOrder.atoms (PidOrder.shared P T X) a
+@PidOrder.one_more : ∀ {ι : Type u_1} [inst : Fintype ι] {σ : ι → Type u_2} {K : Type u_3} [inst_1 : Fintype K]
+  {Y : Type u_4} (P : PidDecision.Law K) (T : K → Y) (X : (i : ι) → K → σ i) {M : Type u_5} [inst_2 : Fintype M]
+  (W : PidDecision.Law M) (g : M → Finset ι) (i : ι),
+  PidOrder.increment P T X W (fun m => (g m).erase i) g =
+    ∑ a,
+      (∑ m with PidOrder.acceptsSet a (g m) ∧ ¬PidOrder.acceptsSet a ((g m).erase i), W.p m) *
+        PidOrder.atoms (PidOrder.shared P T X) a
+PidOrder.low : PidOrder.Node Bool
+PidOrder.left : PidOrder.Node Bool
+PidOrder.right : PidOrder.Node Bool
+PidOrder.high : PidOrder.Node Bool
+PidOrder.nodes_two : ∀ (b : PidOrder.Node Bool),
+  b = PidOrder.low ∨ b = PidOrder.left ∨ b = PidOrder.right ∨ b = PidOrder.high
+PidOrder.order_two : ∀ (x y : PidOrder.Node Bool), x ≤ y ↔ PidOrder.before ↑x ↑y
+PidOrder.same_two : ∀ (x y : PidOrder.Node Bool), x = y ↔ ↑x = ↑y
+PidOrder.pair_lower : PidOrder.lower PidOrder.low = {PidOrder.low} ∧
+  PidOrder.lower PidOrder.left = {PidOrder.low, PidOrder.left} ∧
+    PidOrder.lower PidOrder.right = {PidOrder.low, PidOrder.right} ∧
+      PidOrder.lower PidOrder.high = {PidOrder.low, PidOrder.left, PidOrder.right, PidOrder.high}
+PidOrder.pair_distinct : PidOrder.low ≠ PidOrder.left ∧
+  PidOrder.low ≠ PidOrder.right ∧
+    PidOrder.low ≠ PidOrder.high ∧
+      PidOrder.left ≠ PidOrder.right ∧ PidOrder.left ≠ PidOrder.high ∧ PidOrder.right ≠ PidOrder.high
+@PidOrder.pair_events : ∀ {K : Type u_1} {σ : Bool → Type u_2} (X : (i : Bool) → K → σ i) (k j : K),
+  (PidOrder.sameGroup X PidOrder.low k j ↔ X false j = X false k ∨ X true j = X true k) ∧
+    (PidOrder.sameGroup X PidOrder.left k j ↔ X false j = X false k) ∧
+      (PidOrder.sameGroup X PidOrder.right k j ↔ X true j = X true k) ∧
+        (PidOrder.sameGroup X PidOrder.high k j ↔
+          PidDecision.both (X false) (X true) j = PidDecision.both (X false) (X true) k)
+@PidOrder.pair_pool : ∀ {K : Type u_1} [inst : Fintype K] {Y : Type u_2} {σ : Bool → Type u_3} (P : PidDecision.Law K)
+  (T : K → Y) (X : (i : Bool) → K → σ i) (k : K),
+  PidOrder.pool P X PidOrder.low k = PidDecision.eitherMass P (X false) (X true) k ∧
+    PidOrder.poolTarget P T X PidOrder.low k = PidDecision.eitherTarget P T (X false) (X true) k
+@PidOrder.pair_low : ∀ {K : Type u_1} [inst : Fintype K] {Y : Type u_2} {σ : Bool → Type u_3} (P : PidDecision.Law K)
+  (T : K → Y) (X : (i : Bool) → K → σ i),
+  PidOrder.shared P T X PidOrder.low = PidDecision.redundancy P T (X false) (X true)
+@PidOrder.from_observation : ∀ {K : Type u_1} [inst : Fintype K] {Y : Type u_2} {σ : Bool → Type u_3}
+  (P : PidDecision.Law K) (T : K → Y) (X : (i : Bool) → K → σ i) {O : Type u_4} (A : K → O) (a : PidOrder.Node Bool),
+  (∀ (k j : K), PidOrder.sameGroup X a k j ↔ A j = A k) → PidOrder.shared P T X a = PidDecision.mi P T A
+@PidOrder.pair_cumulatives : ∀ {K : Type u_1} [inst : Fintype K] {Y : Type u_2} {σ : Bool → Type u_3}
+  (P : PidDecision.Law K) (T : K → Y) (X : (i : Bool) → K → σ i),
+  PidOrder.shared P T X PidOrder.left = PidDecision.mi P T (X false) ∧
+    PidOrder.shared P T X PidOrder.right = PidDecision.mi P T (X true) ∧
+      PidOrder.shared P T X PidOrder.high = PidDecision.mi P T (PidDecision.both (X false) (X true))
+PidOrder.four_lower_sums : ∀ (c : PidOrder.Node Bool → ℝ),
+  PidOrder.atoms c PidOrder.low = c PidOrder.low ∧
+    PidOrder.atoms c PidOrder.low + PidOrder.atoms c PidOrder.left = c PidOrder.left ∧
+      PidOrder.atoms c PidOrder.low + PidOrder.atoms c PidOrder.right = c PidOrder.right ∧
+        PidOrder.atoms c PidOrder.low +
+            (PidOrder.atoms c PidOrder.left + (PidOrder.atoms c PidOrder.right + PidOrder.atoms c PidOrder.high)) =
+          c PidOrder.high
+@PidOrder.pair_atoms : ∀ {K : Type u_1} [inst : Fintype K] {Y : Type u_2} {σ : Bool → Type u_3} (P : PidDecision.Law K)
+  (T : K → Y) (X : (i : Bool) → K → σ i),
+  have c := PidOrder.shared P T X;
+  have r := PidDecision.redundancy P T (X false) (X true);
+  PidOrder.atoms c PidOrder.low = r ∧
+    PidOrder.atoms c PidOrder.left = PidDecision.uniqueTo P T (X false) r ∧
+      PidOrder.atoms c PidOrder.right = PidDecision.uniqueTo P T (X true) r ∧
+        PidOrder.atoms c PidOrder.high = PidDecision.synergy P T (X false) (X true) r
+@PidOrder.pair_increment : ∀ {K : Type u_1} [inst : Fintype K] {Y : Type u_2} {σ : Bool → Type u_3}
+  (P : PidDecision.Law K) (T : K → Y) (X : (i : Bool) → K → σ i) (U : PidDecision.Law PidDecision.Mask),
+  PidDecision.saving P T U (X false) (X true) =
+    U.p (false, true) * PidOrder.atoms (PidOrder.shared P T X) PidOrder.low +
+        (U.p (false, true) + U.p (true, true)) * PidOrder.atoms (PidOrder.shared P T X) PidOrder.right +
+      U.p (true, true) * PidOrder.atoms (PidOrder.shared P T X) PidOrder.high
+@PidOrder.pair_separate : ∀ {K : Type u_1} [inst : Fintype K] {Y : Type u_2} {σ : Bool → Type u_3}
+  (P : PidDecision.Law K) (T : K → Y) (X : (i : Bool) → K → σ i) (U : PidDecision.Law PidDecision.Mask),
+  PidDecision.separate U →
+    PidDecision.saving P T U (X false) (X true) =
+      PidDecision.weight U Prod.snd true *
+        ((1 - PidDecision.weight U Prod.fst true) * PidOrder.atoms (PidOrder.shared P T X) PidOrder.low +
+            PidOrder.atoms (PidOrder.shared P T X) PidOrder.right +
+          PidDecision.weight U Prod.fst true * PidOrder.atoms (PidOrder.shared P T X) PidOrder.high)
+PidOrder.fair : PidDecision.Law Bool
+PidOrder.allHere : PidDecision.Law PidDecision.Mask
+PidOrder.together : PidDecision.Law PidDecision.Mask
+PidOrder.fair_information : PidDecision.mi PidOrder.fair id id = Real.log 2
+PidOrder.always_copies : PidDecision.saving PidOrder.fair id PidOrder.allHere id id = 0 ∧
+  PidDecision.mi PidOrder.fair id (PidDecision.both id id) = Real.log 2
+PidOrder.tied_masks : PidDecision.weight PidOrder.together Prod.fst true = 1 / 2 ∧
+  PidDecision.weight PidOrder.together Prod.snd true = 1 / 2 ∧
+    ¬PidDecision.separate PidOrder.together ∧ PidDecision.saving PidOrder.fair id PidOrder.together id id = 0
+PidOrder.independent_masks : PidDecision.saving PidOrder.fair id (PidDecision.independent PidOrder.fair PidOrder.fair)
+    id id =
+  1 / 4 * Real.log 2
+PidOrder.constantGuess : Bool → ℝ
+PidOrder.excluded_prediction : PidDecision.distribution PidOrder.fair.p ∧
+  PidDecision.distribution PidOrder.constantGuess ∧
+    (¬∀ (y : Bool), 0 < PidOrder.fair.p y → 0 < PidOrder.constantGuess y) ∧
+      PidDecision.kl PidOrder.fair.p PidOrder.constantGuess < 0
+PidOrder.pairBits : Bool → Bool × Bool → Bool
+PidOrder.xorTarget : Bool × Bool → Bool
+PidOrder.xor_low : have P := PidDecision.independent PidOrder.fair PidOrder.fair;
+have k := (false, false);
+PidOrder.pool P PidOrder.pairBits PidOrder.low k = 3 / 4 ∧
+  PidOrder.poolTarget P PidOrder.xorTarget PidOrder.pairBits PidOrder.low k = 1 / 4 ∧
+    PidDecision.weight P PidOrder.xorTarget false = 1 / 2 ∧
+      PidOrder.pool P PidOrder.pairBits PidOrder.high k = 1 / 4 ∧
+        PidOrder.poolTarget P PidOrder.xorTarget PidOrder.pairBits PidOrder.high k = 1 / 4
+PidOrder.xor_ratio : have P := PidDecision.independent PidOrder.fair PidOrder.fair;
+have k := (false, false);
+have ratio := fun a =>
+  PidOrder.poolTarget P PidOrder.xorTarget PidOrder.pairBits a k /
+    (PidOrder.pool P PidOrder.pairBits a k * PidDecision.weight P PidOrder.xorTarget false);
+ratio PidOrder.low = 2 / 3 ∧ ratio PidOrder.high = 2 ∧ ratio PidOrder.low ≠ ratio PidOrder.high
+PidOrder.reveal : Bool → PidDecision.Mask
+PidOrder.reveal_target : PidDecision.risk PidOrder.fair id PidOrder.reveal -
+      PidDecision.risk PidOrder.fair id (PidDecision.both PidOrder.reveal id) =
+    0 ∧
+  PidDecision.weight PidOrder.fair PidOrder.reveal (false, true) * PidDecision.mi PidOrder.fair id id > 0
+PidOrder.repeated_target : PidDecision.mi PidOrder.fair (PidDecision.both id id) id = Real.log 2 ∧
+  PidDecision.mi PidOrder.fair id id + PidDecision.mi PidOrder.fair id id ≠
+    PidDecision.mi PidOrder.fair (PidDecision.both id id) id
+PidOrder.unused_symbol : PidDecision.weight PidOrder.fair (fun x => false) true = 0 ∧
+  PidDecision.posterior PidOrder.fair id (fun x => false) true = PidDecision.weight PidOrder.fair id ∧
+    (PidDecision.risk PidOrder.fair id fun x => false) = PidDecision.surprise (PidDecision.weight PidOrder.fair id)

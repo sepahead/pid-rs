@@ -2,6 +2,8 @@
 
 ## Abstract
 
+Sepehr Mahmoudian, 3 September 2026. Revised 22 December 2026. Cite this report with the exact repository revision or release. See the [software citation](CITATION.cff).
+
 This report documents three related but logically separate project results for a supplied local
 transcription intended to represent the finite categorical shared-exclusions PID of Makkeh,
 Gutknecht, and Wibral (MGW). First, a generic
@@ -31,7 +33,7 @@ relabeling errors. This bridge reduces the shared-semantics risk beneath the two
 it does not eliminate the need for independent source review or concrete formal and Rust
 refinement.
 
-Neither result defines a new PID. Williams--Beer $I_{\min}$, BROJA, the Ehrlich continuous
+These three results use the existing PID. Williams--Beer $I_{\min}$, BROJA, the Ehrlich continuous
 shared-exclusions estimator, and KSG are not imported or identified with the categorical quantity
 studied here. The bounded audit is exhaustive only on its declared sparse binary count domain. It
 does not establish independently reviewed paper-to-code correspondence, compiled Rust numerical
@@ -206,14 +208,14 @@ stronger formal or implementation claim. In compact form:
 
 - **Equations (4) and (5)--(8).** Finite categorical equality-event semantics at one realized
   source tuple is preserved. Source collections become sorted masks and stable keys. Independent
-  source review, formal event semantics, and parser-to-Rust refinement remain required.
+  source review and parser-to-Rust refinement remain open. Section 8 gives the later count proof.
 - **Equation (12).** The source event, target event, and positive log-ratio probabilities are
   preserved. The exclusion form is used only as a cross-check. Algebraic correspondence and a
   numerical or compiled comparison are required before that form is used operationally.
 - **Equation (13), the Appendix order, and Equation (A1).** The complete carrier, published order,
   and componentwise finite-poset inversion are preserved. The repository declares row/column
-  orientation, stable key order, and exact rational elimination. Concrete carrier/order
-  formalization and implementation correspondence remain required.
+  orientation, stable key order and exact rational elimination. The second formal system and
+  compiled comparison remain open.
 - **Equations (14a), (15a), and (15b).** The paper-defined pointwise informative/misinformative
   split is preserved. Bits become nats by multiplication with positive $\ln2$. Componentwise
   correspondence remains required, and signed net needs a separate subtraction analysis.
@@ -847,9 +849,10 @@ implemented exact route emitted the same route-neutral v2 expression-stream SHA-
 20c234cc664ad903aa66689d33d95b2db5bca5da3b0f9ee0b497d1246e3139b8
 ```
 
-The primary and independent routes also emitted identical six-block exact sign/zero censuses. They
-are implementation-disjoint under shared semantics, not logically independent: both retain the
-human paper transcription, declared registry, Python runtime class, and other documented premises.
+Both programs gave the same counts of negative, zero and positive results in each of six blocks.
+They use different algorithms. They share the project’s transcription of the paper,
+the registry, the Python runtime family and other premises. The evidence does not
+identify who transcribed the paper or how.
 
 The routes differ in their executable mechanisms:
 
@@ -1038,17 +1041,43 @@ The complete certificate program remains open. In particular:
 | Bounded two-route exact agreement | Supported on the declared $N\le5$ corpus |
 | Concrete three-source carrier/order/event executable reconstruction | Supported in one owner-controlled Python route |
 | Concrete three-source carrier/order proof in two formal systems | Open; the executable bridge is not a substitute |
-| Exact logarithm magnitude enclosure | Open for this 108-expression package |
+| Exact logarithm magnitude enclosure | Proved for the typed report below. The full file check remains open. |
 | Keyed compiled-Rust numerical refinement | Open |
-| Two-route executable product audit beyond binary alphabets or $N\le5$ | Open |
+| Two-route products for larger inputs | Verified examples below. No larger exhaustive comparison. |
 | Population/statistical validity | Outside this deterministic claim |
 
-A complete certificate would need canonical decoding, exact event/count reconstruction, the
-concrete carrier and order, exact products, directed logarithm intervals, resource preflight,
-keyed Rust refinement, mutation evidence, and independently replayed custody. The bounded receipt
-is evidence for some of those obligations, not a substitute for all of them.
+**Two later results have different scopes.** A [second calculation](audit/research/categorical-decoded-product-checks/README.md)
+matched 2,160 rational products on 20 count files. In one file the three sources had
+3, 3 and 4 observed labels and the target had 3. Seven distinct outcomes accounted for
+14 observations. A binary file had 40 observations. This extends the examples.
+The exhaustive comparison above still ends at five observations.
 
-## 9. Computational cost and estimator impact
+The [order and interval proof](audit/formal/sxpid3-count-intervals/README.md)
+starts with count bytes and 108 entries already in mathematical form. Acceptance implies
+that all 108 products and signs agree with the counts. Every interval contains the real
+mean with width at most $2^{-160}$ nats. The rule order determines each atom in seven
+passes. Start all values at zero. At each pass, start from the original cumulative mean.
+Subtract the sum over strict predecessors. Use their values from the **previous pass**.
+The proof uses the earlier inverse theorem. It does not check the report file reader,
+resource limits or compiled code. Independent replay of the full certificate remains open.
+
+## 9. Rust implementation and computational cost
+
+The default [Rust function](crates/pid-core/src/sxpid.rs)
+`discrete_sxpid_n_averaged_with_budget_and_cancellation`
+accepts two to four categorical source matrices and a target matrix with the same
+number of observations. It computes empirical atoms in nats. The caller supplies
+a resource budget and a cancellation token. Detected cancellation and budget
+violations return errors. Process allocation can fail outside those checks.
+The function does not certify intervals.
+
+For three sources let $K$ count distinct complete outcomes. For each query
+$z$, one scan per rule $\alpha$ could count $U_{\alpha,z}$ and $V_{\alpha,z}$
+together. Count $T_z$ in the first scan and reuse it. This reference calculation visits
+$18K^2$ rows. The general Rust function scans once for the target and twice
+per rule. Completed event scans visit $(1+2\times18)K^2=37K^2$ rows.
+These counts exclude building the table and inverting the lattice. They give
+no timings. Neither route fits a model or resamples the data.
 
 The factorization is an algebraic reuse result. Once the complete source marginal and source-event
 probabilities are available, changing only the target allocation requires no recomputation of the
@@ -1064,8 +1093,8 @@ categorical probability law or count table. Inferring a population categorical S
 sampled data still requires an explicitly specified estimator: the empirical plug-in law is one
 choice, and its bias, consistency regime, uncertainty, and dependence assumptions remain separate
 statistical questions. Moving to continuous variables requires a matching continuous estimand and
-estimation theory. Quantization changes the estimand and must be fitted and reported rather than
-treated as a transparent bridge.
+estimation theory. Quantization changes the estimand. Report the fixed bins or how the bins
+were fitted. Quantization must not be treated as a transparent bridge.
 
 Practical implementations should cache source-only event counts, use exact keys rather than array
 positions, preflight memory and projected integer size, and reserve exact products for validation
@@ -1131,7 +1160,7 @@ semantics and remain checked against exact fixtures in the domains for which agr
   canary result; it neither changes the mathematics nor proves that an in-scope script caused the
   damage.
 - The lexical Rust lane is not compiled numerical refinement.
-- Exact products classify sign and zero but do not enclose nonzero logarithm magnitude.
+- Products alone give signs. Section 8 describes the additional interval proof.
 - No binary64 correctness, portable logarithm, estimator calibration, confidence coverage,
   population PID, causal interpretation, or application decision is established.
 - Negative signed-net atoms are legitimate and must not be clamped.
@@ -1182,8 +1211,8 @@ python3 -I -S -B -O scripts/check-sxpid3-mgw-v5-program-a-semantic-bridge-v4-sel
 
 The production checker has no alternate-input option. The self-test copies canonical files into
 isolated temporary repository shapes, mutates those copies, and preserves the coordinated-reseal
-pass as a declared boundary. Passing these commands does not close independent source review,
-formal semantics, parsing, logarithm enclosure, or Rust refinement.
+pass as a declared boundary. These commands check the bridge. They do not run the separate interval proof in Section 8,
+verify the report file or establish agreement with compiled Rust.
 
 The underlying exact lanes and their hostile tests are:
 

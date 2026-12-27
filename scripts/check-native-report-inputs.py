@@ -12,14 +12,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 # Each pair is the builder's kind and the corresponding installed file stem.
 PROFILES = (
-    ("prefix-mgw-bias/publication-inputs-v3.json", 28,
-     "14063060af369b5f0c6c7f2b25c9f8ff7b3dd43b03d4cb4742f2344958008b06",
+    ("prefix-mgw-bias/publication-inputs-v4.json", 28,
+     "0773e267750c118e288bac911061d1aeb347afc8e61a160794371fae471ec407",
      {"full": "prefix-mgw-bias", "summary": "prefix-mgw-bias-summary"}),
-    ("mgw-derivative-notes/publication-inputs-v4.json", 11,
-     "157316281c0925d318f7406637ebf6bcfe0faac5c41fa77e851c428c83fc4691",
+    ("mgw-derivative-notes/publication-inputs-v5.json", 11,
+     "e343404f241e6dfbd0360c709935e1daace1d75ce64a17aff4f7808fcad9a9f5",
      {"gradient": "finite-prefix-mgw-gradient", "cusp": "support-change-mi-cusp"}),
-    ("embodied-sensor-utility/publication-inputs-v2.json", 23,
-     "5db07922eae4b94923d6b392e553ac8a33a37539508ca6ea152391d23b00faf3",
+    ("embodied-sensor-utility/publication-inputs-v3.json", 23,
+     "12174565742551a7980556f76d83c37dc756700bc01df0efeec66b49bd805b75",
      {"full": "embodied-sensor-utility", "overview": "embodied-sensor-overview"}),
 )
 NOTE = "audit/research/embodied-sensor-utility/PUBLICATION.md"
@@ -54,32 +54,32 @@ def compare(name, expected, raw):
 BASE = "audit/formal/latex/prefix-mgw-bias/"
 BUILDER = "scripts/build-prefix-mgw-bias-pdf.py"
 CONTROL = "scripts/check-prefix-mgw-bias-pdf-self-test.py"
-ROSTER = BASE + "controls/roster-v6.json"
-BUILD_SHA = "47e0b9f56426fe34b632c71c3ae17fa924e0525334f153df2de9ae88b92ccf4f"
-TEST_SHA = "9f30fd1757165907d0701d5b02ad48a2480a006ce1cc515508c46d88ec5c1185"
-ROSTER_SHA = "ebfdda4f9af219604e2090ca7a2638f24e6f41c96b6686c61eb330a6ecb15e4d"
+ROSTER = BASE + "controls/roster-v7.json"
+BUILD_SHA = "f285bc22458c32ebec8a4e96cb9e9d35a41db5db567e8e7fb2c3d00ac18e427b"
+TEST_SHA = "f8ce6687b1c97fb26ff2697326b856d6319330183f1614223c3ed404b7d404d8"
+ROSTER_SHA = "52191f70379bb30814a32ec8151d9db73a1cdba0a501a049fc2502381c85879b"
 REGISTRATIONS = (
-    (BASE + "controls/registration-v3.template.json",
-     "e1b2a94e5d84550799fa17910031aa4b0da84d3549e43711ff1fe6aacd3b2996",
+    (BASE + "controls/registration-v4.template.json",
+     "6a10ff4d9b3a82731af4a229d513172bbb6f309c956d7901cfd7cf4fc15c9603",
      {"builder_sha256": BUILD_SHA, "self_test_sha256": TEST_SHA,
-      "roster_sha256": ROSTER_SHA, "maximum_cases": 168}),
-    (BASE + "execution-full-v3.template.json",
-     "f95e3560140010a883af8f0ce70d364b6cbc43fba36511718cdf41cfef7985f9",
+      "roster_sha256": ROSTER_SHA, "maximum_cases": 172}),
+    (BASE + "execution-full-v4.template.json",
+     "24e3bf6d7cabdc747b526fdcd961bf17df58a98e6a2c877ae35d6f7b8ecccf68",
      {"kind": "full", "builder_sha256": BUILD_SHA, "manifest_sha256": PROFILES[0][2],
       "maximum_builds": 2, "maximum_commands": 44}),
-    (BASE + "execution-summary-v3.template.json",
-     "4e5c7c8547b257c6de30fa11ad0e4faec467a11f10dd03d4e3d09d33f84e091e",
+    (BASE + "execution-summary-v4.template.json",
+     "2ce55c15baa5deb1c5ec6678a40ca9bb67d962622994fd270913d318afd6f1c7",
      {"kind": "summary", "builder_sha256": BUILD_SHA, "manifest_sha256": PROFILES[0][2],
       "maximum_builds": 2, "maximum_commands": 38}),
 )
 OTHER_CHECKS = (
     ("mgw-derivative-notes-pdf", "mgw-derivative-notes", 95,
-     "d5fd80143d948486c36f20502b97cc22a0abcf7e0fe40cf3969445ebb90dc78a",
-     "fd04b2dcc3a0db931c522932046c24253353f545c5b823e9a68b2da639e52ddc",
+     "fc1f6590d408ca3743c564e893c52c4d96e5fd4a35d7b16e1e4cf750cd442db9",
+     "e4213c5354dc6096707c339316dc5c1ce62f5af6d18e967f42000c032427bd02",
      "fb61bb0110e9aa3a5d9969f160826031f67c1e2c7f26eaba1adff09605bccd38"),
     ("embodied-sensor-pdfs", "embodied-sensor-utility", 109,
-     "4b80e36853447d51a3f10b0afe11eee0ab5540f4bdd2382ad13ff36b1e36b7d4",
-     "85417ec23123e04d22d9ae5ca469cb5e4dfa5aff92b0afb65ff101f9d5e6932e",
+     "0182412125f2e5c3159acea751c68b9ba30881ccd747c4ce84b3c3bc15fffdf8",
+     "91bc62575ac49064e5f2df982e47662e5f8d01111ca5f828d06d2fced88a4b9f",
      "0bd963b6658552bd4e2904d263f6041c1ccad5bca8ffc9b88a52517a58b2c980"),
 )
 
@@ -108,7 +108,7 @@ def roster(name, digest, count):
 def bindings():
     pinned(BUILDER, BUILD_SHA, read(BUILDER))
     pinned(CONTROL, TEST_SHA, read(CONTROL))
-    roster(ROSTER, ROSTER_SHA, 168)
+    roster(ROSTER, ROSTER_SHA, 172)
     if len(REGISTRATIONS) != 3 or len(OTHER_CHECKS) != 2:
         raise ValueError("incomplete publication bindings")
     for name, digest, expected in REGISTRATIONS:
@@ -148,7 +148,7 @@ def binding_controls():
     for name, _, expected in REGISTRATIONS:
         actual = json.loads(read(name), object_pairs_hook=distinct)
         for key, value in (("builder_sha256", old_builder), ("manifest_sha256", old_manifest),
-                           ("self_test_sha256", old_test), ("maximum_cases", 168.0),
+                           ("self_test_sha256", old_test), ("maximum_cases", 172.0),
                            ("maximum_builds", 2.0), ("maximum_commands", True)):
             if key in expected:
                 reject(f"incorrect {key} in {name}", fields, name, expected, {**actual, key: value})
@@ -156,6 +156,24 @@ def binding_controls():
     if substitutions != 11:
         raise ValueError("incomplete registration controls")
     print("Rejected two obsolete source references and eleven incorrect registration fields")
+
+
+BIAS_TEXT = [
+    "01179c62d7bba500be0d0361a960aa0cfa25e528b53e1f0c5aa940ec39ec7634",
+    "3926e031ce9c0c35bba11853fe5c3ab79de587abc6ac7abd7f62a230c6ece530",
+    "5d4decdb94ec80ddddae4fa34949e74721adc498477292f8709a4416dbf8dab6",
+    "6721ce9554b275b3aaa338744a4c727c2f3e69b259f8c994867ee2cb4b9840fb",
+    "d79cc329f3d177a04f38bb7716cea16cf67621bd5a65bf44d54c4cbe3b796112",
+    "ce715823e82179b3267f3c57f56b3be03ac96f51f2466f03566b969af3176569",
+    "aa5c03b9f0628d1965994ff575298e17d51dc4cdd3f3e030279397ba2ae6e2e7",
+    "dc6ef09cec15b795eceb0e2e3d242f8704a0c065d04115b4188c1cb961afba9c",
+    "b8e4112534446f2a66f4302182f463959b7a314565332db2e23f067515bb8640",
+    "c0cc14ea6edcf7fd3f9eff5739ee646c6220a224551105df3e469be3258417a6",
+    "0d048b046b4b32ed4ddfd84df38a710e6aee5d93fca69d89247ee88b90a0a99a",
+    "8aeb649ae038914dd23e7f3dee257374388c5809d5eefb6d346c5f7558a4a778",
+    "24c0be1c8ed3bf36bfe5d1d8accdb25b0789297eee10e987bdeff4a42955a647",
+    "75208ce5e7ecd4967865d61d19ded7fc4cfd2fb056ac5b95908d4b5897467e41"
+]
 
 
 def reader_identity(reference, reader, navigation):
@@ -166,7 +184,7 @@ def reader_identity(reference, reader, navigation):
         "schema": "pid-rs/prefix-mgw-bias-pdf-navigation-v4", "pages": 14,
         "heading_count": 30, "numeric_tolerance_pt": 0.00001,
     }, navigation)
-    fields("bias extraction", {"reader": "pypdf 6.16.1"}, reader)
+    fields("bias extraction", {"reader": "pypdf 7.4.2"}, reader)
     pages = reader.get("pages")
     if type(pages) is not list or len(pages) != 14 or any(
             type(page) is not str or not page.strip() for page in pages):
@@ -192,6 +210,8 @@ def reader_identity(reference, reader, navigation):
         names.add(entry["name"])
     if len(names) != 30:
         raise ValueError("duplicate bias destination")
+    if [sha256(t.encode()).hexdigest() for t in pages] != BIAS_TEXT:
+        raise ValueError("wrong bias page text")
 
 
 def bias_controls():
@@ -199,17 +219,24 @@ def bias_controls():
     profile = json.loads(raw, object_pairs_hook=distinct)
     reference = sha256(read("output/pdf/prefix-mgw-bias.pdf")).hexdigest()
     keys = [BASE + name for name in (
-        "controls/full-reader-v4.json", "navigation-v4.json",
+        "controls/full-reader-v5.json", "navigation-v4.json",
         "controls/full-v4.layout.txt", "controls/full-v4.words.xhtml.txt",
     )]
     if any(key not in profile["files"] for key in keys):
         raise ValueError("missing bias reader input")
     reader, nav = (json.loads(read(key), object_pairs_hook=distinct) for key in keys[:2])
     reader_identity(reference, reader, nav)
+    if profile["outputs"]["full"]["observation"]["pypdf_text_sha256"] != BIAS_TEXT:
+        raise ValueError("bias page references differ")
+    reject("wrong bias page text", reader_identity, reference,
+           {**reader, "pages": ["one unrelated word", *reader["pages"][1:]]}, nav)
+    old = json.loads(read(BASE + "controls/full-reader-v4.json"), object_pairs_hook=distinct)
+    reject("incorrect reader in bias extraction", reader_identity, reference, old, nav)
+    reject("wrong bias page text", reader_identity, reference, {**old, "reader": reader["reader"]}, nav)
     # Each old pair is internally consistent. Neither describes the selected PDF.
     obsolete = 0
     for revision in ("-v2.", "-v3."):
-        old_reader, old_nav = (json.loads(read(key.replace("-v4.", revision)), object_pairs_hook=distinct)
+        old_reader, old_nav = (json.loads(read(key.replace("-v4.", revision).replace("-v5.", revision)), object_pairs_hook=distinct)
                                for key in keys[:2])
         if old_reader["pdf_sha256"] != old_nav["pdf_sha256"]:
             raise ValueError("inconsistent historical bias inputs")
@@ -236,7 +263,7 @@ def bias_controls():
            {**reader, "outline": [row, repeated, *reader["outline"][2:]]},
            {**nav, "headings": [nav["headings"][0], heading, *nav["headings"][2:]]})
     print("Bias paper, reader and navigation agree on file identity and 30 headings."
-          " Rejected 14 incorrect combinations.")
+          " Rejected 17 incorrect combinations.")
 
 
 def check():
@@ -276,7 +303,7 @@ TABLES = {
     "audit/formal/latex/prefix-mgw-bias/PUBLICATION.md": (
         "output/pdf/prefix-mgw-bias.pdf",
         "output/pdf/prefix-mgw-bias-summary.pdf",
-        "audit/formal/latex/prefix-mgw-bias/publication-inputs-v3.json",
+        "audit/formal/latex/prefix-mgw-bias/publication-inputs-v4.json",
     ),
     "audit/formal/lean-mgw-fixed-world/PUBLICATION.md": (
         "output/pdf/mgw-fixed-world-added-information.pdf",

@@ -3,7 +3,7 @@ function Pandoc(doc)
   if doc.blocks[1].t ~= "Header" or pandoc.utils.stringify(doc.blocks[1]) ~= "Mathematical results guide for December 2026" then
     error("unexpected current guide title")
   end
-  if pandoc.utils.stringify(doc.blocks[2]) ~= "Sepehr Mahmoudian · 20 December 2026" then
+  if pandoc.utils.stringify(doc.blocks[2]) ~= "Sepehr Mahmoudian · 26 December 2026" then
     error("unexpected current guide byline")
   end
   doc.blocks:remove(1)
@@ -13,6 +13,18 @@ function Pandoc(doc)
     HorizontalRule = function() return pandoc.RawBlock("latex", "\\clearpage") end,
     Image = function(image)
       local figures = {
+        ["audit/research/component-bounds/figures/component-precision.svg"] = "component-precision.pdf",
+        ["audit/research/recorded-imaging/figures/trace-forecast.svg"] = "trace-forecast.pdf",
+        ["audit/research/recorded-imaging/figures/stored-action.svg"] = "stored-action.pdf",
+        ["audit/research/recorded-imaging/figures/face-forecast.svg"] = "face-forecast.pdf",
+        ["audit/research/recorded-imaging/figures/contrast-bands.svg"] = "contrast-bands.pdf",
+        ["audit/research/partition-agreement/figures/renaming.svg"] = "renaming.pdf",
+        ["audit/research/partition-agreement/figures/robot-labels.svg"] = "robot-labels.pdf",
+        ["audit/research/categorical-decoded-inversion/figures/count-rules.svg"] = "count-rules.pdf",
+        ["audit/research/categorical-decoded-inversion/figures/middle-source.svg"] = "middle-source.pdf",
+        ["audit/research/categorical-decoded-inversion/figures/small-sign.svg"] = "small-sign.pdf",
+        ["audit/research/partition-agreement/figures/matching.svg"] = "matching.pdf",
+        ["audit/research/partition-agreement/figures/spike-agreement.svg"] = "spike-agreement.pdf",
         ["audit/research/symmetric-response/figures/symmetric-response.svg"] = "symmetric-response.pdf",
         ["audit/research/symmetric-response/figures/equal-information.svg"] = "equal-information.pdf",
         ["audit/research/symmetric-response/figures/contextual-cost.svg"] = "contextual-cost.pdf",
@@ -38,6 +50,11 @@ function Pandoc(doc)
       local target = figures[image.src]
       if not target then error("unregistered current-guide figure: " .. image.src) end
       local height = image.src:match("^audit/research/symmetric%-response/") and "0.40" or "0.25"
+      if target == "renaming.pdf" or target == "robot-labels.pdf" then height = "0.40" end
+      if target == "count-rules.pdf" or target == "middle-source.pdf" then height = "0.40" end
+      if target == "small-sign.pdf" then height = "0.40" end
+      if target == "trace-forecast.pdf" or target == "face-forecast.pdf" or
+         target == "stored-action.pdf" then height = "0.40" end
       return pandoc.RawInline("latex", "\\href{https://github.com/sepahead/pid-rs/blob/main/" ..
         image.src .. "}{\\includegraphics[width=0.94\\linewidth,height=" .. height .. "\\textheight,keepaspectratio]{" .. target .. "}}")
     end,

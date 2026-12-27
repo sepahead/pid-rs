@@ -33,7 +33,7 @@ EXPECTED_REVIEWED_SOURCE_RECORD = {
     ),
 }
 EXPECTED_STDOUT_SHA256 = (
-    "4457250e53e42b18bb8036288ac889e990432bb2ed754d2c7df97cb25d71030c"
+    "229b824be81402fc6d02093a61f47e4fb3a704940719ff144da75f031b3a6eb6"
 )
 EXPECTED_MAPPING_FIELDS = [
     "M1_domain_to_hermitian",
@@ -176,7 +176,7 @@ def main() -> int:
     )
     require(
         payload["workflow_section_sha256"]
-        == "51baaae7b09b19013ee9ecf24af9bae8d11af8abc29571aa7da346ec9025b253",
+        == "6b27e0bd421c3c165c12eb468341b75147f93a18edf51f038dae95e69766d846",
         "workflow section identity",
     )
     require(
@@ -214,6 +214,30 @@ def main() -> int:
             "SOURCE_RECORD.optimized_constant_exact_context.count:0",
             "$2-1/c_1^*=$ `0.672500703679...`",
             "$2-1/c_1^*=$ `0.6725008...`",
+        )
+        reject_source_mutation(
+            "free-dimension",
+            "MAPPING.M1_source",
+            "for every input $x$ in the exact PID domain",
+            "for a chosen input $x$ in the exact PID domain",
+        )
+        reject_source_mutation(
+            "separate-budgets",
+            "MAPPING.M8_source",
+            "bound the combined effect of all tail",
+            "bound the separate effects of each tail",
+        )
+        reject_source_mutation(
+            "column-sum-as-trace-norm",
+            "SOURCE_RECORD.trace_norm.count:0",
+            "The maximum absolute column sum would fail",
+            "The maximum absolute column sum would suffice",
+        )
+        reject_source_mutation(
+            "proof-reconstruction-without-statement",
+            "SOURCE_RECORD.reviewer_exposure.count:0",
+            "Y received the statement and tried to prove it",
+            "Y never received the statement and tried to prove it",
         )
         reject_source_mutation(
             "missing-M9",
@@ -274,7 +298,7 @@ def main() -> int:
         )
 
     print(
-        "OK: zeta-to-PID firewall rejected 5 mechanism/record overclaims and 8 "
+        "OK: zeta-to-PID firewall rejected 5 mechanism/record overclaims and 12 "
         "source/publication mutations at exact causal codes in normal and optimized modes"
     )
     return 0

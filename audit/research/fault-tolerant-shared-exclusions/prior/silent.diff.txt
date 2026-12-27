@@ -1,0 +1,11 @@
+--- before
++++ altered
+@@ -121,7 +121,7 @@
+             worst_identity = max(worst_identity, abs(direct - cumulative[index]),
+                                  abs(direct - down))
+             worst_cost = max(worst_cost, abs((mi - cumulative[index]) - not_below))
+-            informative_profile.append(informative(law, n, f))
++            informative_profile.append(float("nan"))
+             # C3: exact validity for every supported truth and every report within distance f.
+             for z, q in law.items():
+                 s, t = z[:n], z[n]

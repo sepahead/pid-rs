@@ -1,0 +1,150 @@
+BoxWrong.lean:21:2: error: Type mismatch
+  (posterior_prior P z a h).right.right
+has type
+  localNet P z a = Real.log (forecast P (↑a) z.1 z.2 / marginal P z.2)
+but is expected to have type
+  localNet P z a = Real.log (forecast P (↑a) z.1 z.2 * marginal P z.2)
+BoxWrong.lean:26:2: error: Type mismatch
+  (rename_local e f t P a z).right.right
+has type
+  atoms (localNet P z) a = atoms (localNet (transport P (outcomeIso e f t)) ((outcomeIso e f t) z)) (nodeMap e a)
+but is expected to have type
+  atoms (localNet P z) a = 1 + atoms (localNet (transport P (outcomeIso e f t)) ((outcomeIso e f t) z)) (nodeMap e a)
+BoxWrong.lean:30:2: error: Type mismatch
+  (rename_average e f t P a).right.right
+has type
+  meanAtom P a = meanAtom (transport P (outcomeIso e f t)) (nodeMap e a)
+but is expected to have type
+  meanAtom P a = -meanAtom (transport P (outcomeIso e f t)) (nodeMap e a)
+BoxWrong.lean:35:2: error: Type mismatch
+  local_nonneg P z a h
+has type
+  0 ≤ atoms (positivePart P z) a ∧ 0 ≤ atoms (negativePart P z) a
+but is expected to have type
+  0 ≤ atoms (positivePart P z) a ∧ 0 < atoms (negativePart P z) a
+BoxWrong.lean:40:2: error: Type mismatch
+  (local_criterion P z a h).right
+has type
+  atoms (negativePart P z) a = 0 ↔ ∃ i ∈ gaps a, (givenTarget P z h).cell i = 0
+but is expected to have type
+  atoms (negativePart P z) a = 0 ↔ ∃ i ∈ gaps a, (givenSource P z h).cell i = 0
+BoxWrong.lean:45:2: error: Type mismatch
+  local_transfer P z a h
+has type
+  0 < atoms (negativePart P z) a → 0 < atoms (positivePart P z) a
+but is expected to have type
+  0 ≤ atoms (negativePart P z) a → 0 < atoms (positivePart P z) a
+BoxWrong.lean:49:2: error: Type mismatch
+  mean_nonneg P a
+has type
+  0 ≤ meanPositive P a ∧ 0 ≤ meanNegative P a
+but is expected to have type
+  0 < meanPositive P a ∧ 0 ≤ meanNegative P a
+BoxWrong.lean:54:2: error: Type mismatch
+  (mean_criterion P a).left
+has type
+  meanPositive P a = 0 ↔
+    ∀ (x : ((i : Fin n) → σ i) × τ) (hx : 0 < P.mass x), ∃ i ∈ gaps a, (givenSource P x hx).cell i = 0
+but is expected to have type
+  meanPositive P a = 0 ↔
+    ∀ (x : ((i : Fin n) → σ i) × τ) (hx : 0 < P.mass x), ∃ i ∈ gaps a, (givenTarget P x hx).cell i = 0
+BoxWrong.lean:58:2: error: Type mismatch
+  mean_transfer P a
+has type
+  0 < meanNegative P a → 0 < meanPositive P a
+but is expected to have type
+  0 ≤ meanNegative P a → 0 < meanPositive P a
+BoxWrong.lean:64:2: error: Type mismatch
+  (negative_local j).left
+has type
+  atoms (localNet parityLaw (parity j)) eitherBit = Real.log (2 / 3)
+but is expected to have type
+  atoms (localNet parityLaw (parity j)) eitherBit = Real.log (3 / 2)
+BoxWrong.lean:67:46: error: Type mismatch
+  negative_mean.right
+has type
+  meanAtom parityLaw eitherBit < 0
+but is expected to have type
+  meanAtom parityLaw eitherBit > 0
+BoxWrong.lean:76:2: error: Type mismatch
+  localized p.cell p.total a
+has type
+  atoms (exclusions p.cell) a = ∑ d ∈ powerset (gaps a), (-1) ^ #d * -Real.log (eventSum p.cell a + ∑ x ∈ d, p.cell x)
+but is expected to have type
+  atoms (exclusions p.cell) a = ∑ d ∈ powerset (gaps a), 1 ^ #d * -Real.log (eventSum p.cell a + ∑ x ∈ d, p.cell x)
+BoxWrong.lean:83:2: error: Type mismatch
+  atom_integral p.cell p.total p.nonneg a (event_positive p.nonneg p.full a) l hl hs
+has type
+  atoms (exclusions p.cell) a =
+    nestedBox p.cell (fun y => ↑(#(gaps a) - 1).factorial / y ^ #(gaps a)) l (eventSum p.cell a)
+but is expected to have type
+  atoms (exclusions p.cell) a = nestedBox p.cell (fun y => ↑(#(gaps a)).factorial / y ^ #(gaps a)) l (eventSum p.cell a)
+BoxWrong.lean:87:2: error: Type mismatch
+  component_positive p.total p.nonneg p.full a
+has type
+  0 < atoms (exclusions p.cell) a ↔ ∀ i ∈ gaps a, 0 < p.cell i
+but is expected to have type
+  0 < atoms (exclusions p.cell) a ↔ ∀ i ∈ gaps a, 0 ≤ p.cell i
+BoxWrong.lean:92:2: error: Type mismatch
+  one_width_bound p.total p.nonneg p.full a i hi
+has type
+  atoms (exclusions p.cell) a ≤ Real.log (1 + p.cell i / eventSum p.cell a)
+but is expected to have type
+  atoms (exclusions p.cell) a ≤ Real.log (1 - p.cell i / eventSum p.cell a)
+BoxWrong.lean:98:2: error: Type mismatch
+  (rectangle_bounds p.total p.nonneg p.full a).right
+has type
+  atoms (exclusions p.cell) a ≤ (↑(#(gaps a) - 1).factorial * ∏ i ∈ gaps a, p.cell i) / eventSum p.cell a ^ #(gaps a)
+but is expected to have type
+  atoms (exclusions p.cell) a ≤
+    (↑(#(gaps a) - 1).factorial * ∏ i ∈ gaps a, p.cell i) / eventSum p.cell a ^ (#(gaps a) + 1)
+BoxWrong.lean:106:2: error: Type mismatch
+  (atom_intervals p.total p.nonneg p.full a).right.left
+has type
+  atoms (exclusions p.cell) a ≤
+    upperTwo (#(gaps a)) (↑(#(gaps a) - 1).factorial * ∏ i ∈ gaps a, p.cell i) (eventSum p.cell a)
+      (halfRange (gaps a) p.cell) (variance (gaps a) p.cell)
+but is expected to have type
+  let s := gaps a;
+  let C := ↑(#s - 1).factorial * ∏ i ∈ s, p.cell i;
+  atoms (exclusions p.cell) a ≤ upperTwo (#s + 1) C (eventSum p.cell a) (halfRange s p.cell) (variance s p.cell)
+BoxWrong.lean:119:2: error: Type mismatch
+  atom_envelope p.total p.nonneg p.full a h
+has type
+  have s := gaps a;
+  have k := #s;
+  have C := ↑(k - 1).factorial * ∏ i ∈ s, p.cell i;
+  have u := eventSum p.cell a;
+  have μ := halfRange s p.cell;
+  have v := variance s p.cell;
+  have m := centralFour s p.cell;
+  have h := min (C / u ^ k) (upperFour k C u μ v m);
+  atoms (exclusions p.cell) a ≤ h ∧ min h (upperTwo k C u μ v) = h
+but is expected to have type
+  let s := gaps a;
+  let k := #s;
+  let C := ↑(k - 1).factorial * ∏ i ∈ s, p.cell i;
+  let u := eventSum p.cell a;
+  let μ := halfRange s p.cell;
+  let v := variance s p.cell;
+  let m := centralFour s p.cell;
+  let b := min (C / u ^ k) (upperFour k C u μ v m);
+  atoms (exclusions p.cell) a ≤ b ∧ max b (upperTwo k C u μ v) = b
+BoxWrong.lean:125:46: error: Type mismatch
+  unique_threshold k hc
+has type
+  ∃! d, 0 < d ∧ comparison k c d = 0
+but is expected to have type
+  ∃! d, 0 < d ∧ comparison k c d = 1
+BoxWrong.lean:132:2: error: Type mismatch
+  endpoint_comparison hk hC hu hμ hv m
+has type
+  upperFour k C u μ v m ≤ upperTwo k C u μ v ↔ fourthFactor k μ v m * rate (k + 4) (μ / u) ≤ steps (k + 2) (μ / u)
+but is expected to have type
+  upperFour k C u μ v m ≤ upperTwo k C u μ v ↔ fourthFactor k μ v m * rate (k + 3) (μ / u) ≤ steps (k + 2) (μ / u)
+BoxWrong.lean:137:2: error: Type mismatch
+  fourth_support s w hw
+has type
+  centralFour s w ≤ variance s w * halfRange s w ^ 2
+but is expected to have type
+  centralFour s w ≥ variance s w * halfRange s w ^ 2

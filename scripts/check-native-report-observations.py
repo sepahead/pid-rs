@@ -89,6 +89,38 @@ def notes(pypdf):
     require(counts == [4, 52, 16], "incomplete sensor or derivative checks")
 
 
+def bias(pypdf):
+    m = read_script("build-prefix-mgw-bias-pdf")
+    profile = results["parse"](inputs["read"](m["NATIVE_PROFILE"]))
+    nav = results["parse"](inputs["read"](m["ASSETS"] + "navigation-v4.json"))
+    retained = results["parse"](inputs["read"](m["ASSETS"] + "controls/full-reader-v5.json"))
+    outputs = results["parse"](inputs["read"](m["MANIFEST"]))["outputs"]
+    require(set(outputs) == {"full", "summary"}, "incomplete bias edition list")
+    pages, checks = 0, 0
+    for kind, expected in outputs.items():
+        name = "bias " + kind
+        pdf = inputs["read"](expected["path"])
+        m["check_entry"](pdf, expected, name)
+        layout = extract("pdftotext", profile["tools"], pdf, "-layout")
+        box = extract("pdftotext", profile["tools"], pdf, "-bbox")
+        if kind == "full":
+            for suffix, raw in (("layout.txt", layout), ("words.xhtml.txt", box)):
+                require(raw == inputs["read"](m["ASSETS"] + "controls/full-v4." + suffix),
+                        "changed Poppler " + suffix)
+        actual = m["pdf_observation"](pypdf, pdf, kind, expected, nav, box, layout.decode())
+        reference = expected["observation"]
+        compare(actual, reference, name)
+        pages += actual["pages"]
+        if kind == "full":
+            m["retained_text"](retained["pages"], expected)
+            inputs["reader_identity"](sha256(pdf).hexdigest(), retained, nav)
+        for key in ("first_page_fit", "pages", "headings", "objects_observed", "https_uris",
+                    "pypdf_text_sha256", "poppler_bbox_sha256", "poppler_layout_sha256"):
+            reject(actual, {**reference, key: None}, name)
+            checks += 1
+    require(pages == 15 and checks == 16, "incomplete bias coverage")
+
+
 def coupling(m, pypdf):
     raw = inputs["read"](m["PDF"])
     inputs["compare"](m["PDF"], m["PDF_PIN"], raw)
@@ -116,10 +148,12 @@ if __name__ == "__main__":
     inputs["publication_tables"]()
     inputs["bindings"]()
     producer = read_script("build-source-coupling-compression-pdf")
-    producer["parser_identity"]()
+    admitted = producer["parser_identity"]()
     import pypdf
 
     notes(pypdf)
+    bias(pypdf)
     coupling(producer, pypdf)
-    print("Read four reports (52 pages) and the source-coupling PDF before and after a writer copy."
-          " Rejected 22 alterations. No native build ran.")
+    producer["recheck_parser"](admitted)
+    print("Read six reports (67 pages) and the source-coupling PDF before and after a writer copy."
+          " Rejected 38 alterations. No native build ran.")

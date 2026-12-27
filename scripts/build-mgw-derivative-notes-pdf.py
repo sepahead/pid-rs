@@ -21,13 +21,13 @@ import warnings
 from xml.sax.saxutils import escape
 
 ASSETS = "audit/formal/latex/mgw-derivative-notes/"
-MANIFEST = ASSETS + "publication-inputs-v4.json"
+MANIFEST = ASSETS + "publication-inputs-v5.json"
 RUNTIME = "audit/formal/lean-prefix-mgw-mean/replay-support/runtime.py"
 RUNTIME_SHA256 = "bd8a9f2272a20422863c9902ce2148d2957471bb958d13949fece923cb6a7f5d"
-NATIVE = "audit/formal/latex/prefix-mgw-bias/native-tools-v2.json"
-NATIVE_SHA256 = "7295bafe18f6f6b275f27b8de3b4e30b44c5a81974d5b2326f0ea49a9fed1aa4"
-READER = "audit/formal/latex/prefix-mgw-bias/reader-source-v2.json"
-READER_SHA256 = "5a0474ea26892b04b6ff1c931096ee115bdfdf68adc5945644a849bea064a378"
+NATIVE = "audit/formal/latex/prefix-mgw-bias/native-tools-v3.json"
+NATIVE_SHA256 = "b8642856f7d7e2d1f092fb65e7411876105c3f3beff68a4f9927aeaf9f6186a6"
+READER = "audit/formal/latex/prefix-mgw-bias/reader-source-v3.json"
+READER_SHA256 = "b4cb85d39685876bbbbaf4a1fe43e46732d66bf0f9f87bd2065b59c4a11550f1"
 KINDS = ("gradient", "cusp")
 SOURCES = {
     "gradient": "audit/research/finite-prefix-mgw-gradient/EXPOSITION.md",
@@ -291,8 +291,8 @@ def bounded_snapshot(runtime: ModuleType):
 
 def pinned_reader(source: Path, manifest: dict, snapshot: object, work: Path) -> ModuleType:
     source = direct_directory(source)
-    require(manifest["schema"] == "pid-rs/prefix-mgw-bias-pypdf-source-v2"
-            and manifest["version"] == "6.16.1" and len(manifest["files"]) == 58,
+    require(manifest["schema"] == "pid-rs/prefix-mgw-bias-pypdf-source-v3"
+            and manifest["version"] == "7.4.2" and len(manifest["files"]) == 61,
             "reader source profile differs")
     actual = {p.relative_to(source).as_posix() for p in source.rglob("*")
               if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc"}
@@ -312,7 +312,7 @@ def pinned_reader(source: Path, manifest: dict, snapshot: object, work: Path) ->
             "ambient PDF reader is already loaded")
     sys.path.insert(0, str(copied.parent))
     module = importlib.import_module("pypdf")
-    require(module.__version__ == "6.16.1"
+    require(module.__version__ == "7.4.2"
             and Path(module.__file__).resolve(strict=True) == copied / "__init__.py",
             "reader import identity differs")
     snapshot.verify()

@@ -1,0 +1,4932 @@
+{
+  "1": {
+    "1": {
+      "buttons": {
+        "btnL": 43,
+        "btnR": 49
+      },
+      "distinct_by_role": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "distinct_overall": 171,
+      "eligible": 90,
+      "events": 93,
+      "excluded": [
+        [
+          "IniFF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmFF",
+          "3273/1000",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniUF",
+          "6647/1000",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 7,
+        "DelSF": 9,
+        "DelUF": 5,
+        "ImmFF": 7,
+        "ImmSF": 7,
+        "ImmUF": 9,
+        "IniFF": 15,
+        "IniSF": 16,
+        "IniUF": 15
+      },
+      "next": {
+        "FF/FF": 11,
+        "FF/SF": 13,
+        "FF/UF": 4,
+        "SF/FF": 11,
+        "SF/SF": 15,
+        "SF/UF": 6,
+        "UF/FF": 7,
+        "UF/SF": 4,
+        "UF/UF": 18,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 11,
+        "FF/SF": 13,
+        "FF/UF": 4,
+        "SF/FF": 11,
+        "SF/SF": 15,
+        "SF/UF": 6,
+        "UF/FF": 7,
+        "UF/SF": 4,
+        "UF/UF": 19
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.75,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.9475
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "2": {
+      "buttons": {
+        "btnL": 35,
+        "btnR": 55
+      },
+      "distinct_by_role": [
+        89,
+        89,
+        89,
+        89
+      ],
+      "distinct_overall": 168,
+      "eligible": 89,
+      "events": 92,
+      "excluded": [
+        [
+          "IniUF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmUF",
+          "76/25",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniUF",
+          "3107/500",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 8,
+        "DelSF": 6,
+        "DelUF": 6,
+        "ImmFF": 7,
+        "ImmSF": 9,
+        "ImmUF": 7,
+        "IniFF": 16,
+        "IniSF": 16,
+        "IniUF": 14
+      },
+      "next": {
+        "FF/FF": 16,
+        "FF/SF": 8,
+        "FF/UF": 7,
+        "SF/FF": 8,
+        "SF/SF": 16,
+        "SF/UF": 6,
+        "UF/FF": 7,
+        "UF/SF": 7,
+        "UF/UF": 13,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 16,
+        "FF/SF": 8,
+        "FF/UF": 7,
+        "SF/FF": 8,
+        "SF/SF": 16,
+        "SF/UF": 6,
+        "UF/FF": 7,
+        "UF/SF": 7,
+        "UF/UF": 14
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.75,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.945
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "3": {
+      "buttons": {
+        "btnL": 22,
+        "btnR": 64
+      },
+      "distinct_by_role": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "distinct_overall": 171,
+      "eligible": 90,
+      "events": 93,
+      "excluded": [
+        [
+          "IniFF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmFF",
+          "3107/1000",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniUF",
+          "6431/1000",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 7,
+        "DelSF": 8,
+        "DelUF": 6,
+        "ImmFF": 7,
+        "ImmSF": 6,
+        "ImmUF": 10,
+        "IniFF": 15,
+        "IniSF": 16,
+        "IniUF": 15
+      },
+      "next": {
+        "FF/FF": 11,
+        "FF/SF": 10,
+        "FF/UF": 8,
+        "SF/FF": 11,
+        "SF/SF": 13,
+        "SF/UF": 5,
+        "UF/FF": 7,
+        "UF/SF": 7,
+        "UF/UF": 17,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 11,
+        "FF/SF": 10,
+        "FF/UF": 8,
+        "SF/FF": 11,
+        "SF/SF": 13,
+        "SF/UF": 5,
+        "UF/FF": 7,
+        "UF/SF": 7,
+        "UF/UF": 18
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.75,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.945
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "4": {
+      "buttons": {
+        "btnL": 22,
+        "btnR": 60
+      },
+      "distinct_by_role": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "distinct_overall": 171,
+      "eligible": 90,
+      "events": 93,
+      "excluded": [
+        [
+          "IniFF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmFF",
+          "319/100",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniFF",
+          "6397/1000",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 7,
+        "DelSF": 8,
+        "DelUF": 6,
+        "ImmFF": 7,
+        "ImmSF": 7,
+        "ImmUF": 9,
+        "IniFF": 14,
+        "IniSF": 16,
+        "IniUF": 16
+      },
+      "next": {
+        "FF/FF": 14,
+        "FF/SF": 6,
+        "FF/UF": 8,
+        "SF/FF": 6,
+        "SF/SF": 18,
+        "SF/UF": 6,
+        "UF/FF": 7,
+        "UF/SF": 7,
+        "UF/UF": 17,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 15,
+        "FF/SF": 6,
+        "FF/UF": 8,
+        "SF/FF": 6,
+        "SF/SF": 18,
+        "SF/UF": 6,
+        "UF/FF": 7,
+        "UF/SF": 7,
+        "UF/UF": 17
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.75,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.945
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "5": {
+      "buttons": {
+        "btnL": 15,
+        "btnR": 78
+      },
+      "distinct_by_role": [
+        91,
+        91,
+        91,
+        91
+      ],
+      "distinct_overall": 174,
+      "eligible": 91,
+      "events": 94,
+      "excluded": [
+        [
+          "IniSF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmSF",
+          "3257/1000",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniSF",
+          "6531/1000",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 7,
+        "DelSF": 6,
+        "DelUF": 9,
+        "ImmFF": 9,
+        "ImmSF": 8,
+        "ImmUF": 6,
+        "IniFF": 16,
+        "IniSF": 14,
+        "IniUF": 16
+      },
+      "next": {
+        "FF/FF": 16,
+        "FF/SF": 5,
+        "FF/UF": 10,
+        "SF/FF": 8,
+        "SF/SF": 14,
+        "SF/UF": 6,
+        "UF/FF": 8,
+        "UF/SF": 8,
+        "UF/UF": 15,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 16,
+        "FF/SF": 5,
+        "FF/UF": 10,
+        "SF/FF": 8,
+        "SF/SF": 15,
+        "SF/UF": 6,
+        "UF/FF": 8,
+        "UF/SF": 8,
+        "UF/UF": 15
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.75,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.9475
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "6": {
+      "buttons": {
+        "btnL": 14,
+        "btnR": 75
+      },
+      "distinct_by_role": [
+        89,
+        89,
+        89,
+        89
+      ],
+      "distinct_overall": 170,
+      "eligible": 89,
+      "events": 92,
+      "excluded": [
+        [
+          "IniUF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmUF",
+          "319/100",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniUF",
+          "6581/1000",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 4,
+        "DelSF": 9,
+        "DelUF": 7,
+        "ImmFF": 11,
+        "ImmSF": 5,
+        "ImmUF": 7,
+        "IniFF": 16,
+        "IniSF": 16,
+        "IniUF": 14
+      },
+      "next": {
+        "FF/FF": 12,
+        "FF/SF": 10,
+        "FF/UF": 8,
+        "SF/FF": 11,
+        "SF/SF": 13,
+        "SF/UF": 6,
+        "UF/FF": 8,
+        "UF/SF": 7,
+        "UF/UF": 13,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 12,
+        "FF/SF": 10,
+        "FF/UF": 8,
+        "SF/FF": 11,
+        "SF/SF": 13,
+        "SF/UF": 6,
+        "UF/FF": 8,
+        "UF/SF": 7,
+        "UF/UF": 14
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.75,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.945
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "7": {
+      "buttons": {
+        "btnL": 15,
+        "btnR": 77
+      },
+      "distinct_by_role": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "distinct_overall": 173,
+      "eligible": 90,
+      "events": 93,
+      "excluded": [
+        [
+          "IniFF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmFF",
+          "123/40",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniUF",
+          "3199/500",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 9,
+        "DelSF": 6,
+        "DelUF": 6,
+        "ImmFF": 4,
+        "ImmSF": 10,
+        "ImmUF": 9,
+        "IniFF": 15,
+        "IniSF": 16,
+        "IniUF": 15
+      },
+      "next": {
+        "FF/FF": 14,
+        "FF/SF": 7,
+        "FF/UF": 6,
+        "SF/FF": 7,
+        "SF/SF": 19,
+        "SF/UF": 6,
+        "UF/FF": 7,
+        "UF/SF": 6,
+        "UF/UF": 17,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 14,
+        "FF/SF": 7,
+        "FF/UF": 6,
+        "SF/FF": 7,
+        "SF/SF": 19,
+        "SF/UF": 6,
+        "UF/FF": 7,
+        "UF/SF": 6,
+        "UF/UF": 18
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.75,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.945
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "8": {
+      "buttons": {
+        "btnL": 1,
+        "btnR": 94
+      },
+      "distinct_by_role": [
+        92,
+        92,
+        92,
+        92
+      ],
+      "distinct_overall": 176,
+      "eligible": 92,
+      "events": 95,
+      "excluded": [
+        [
+          "IniSF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmSF",
+          "403/125",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniFF",
+          "1637/250",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 7,
+        "DelSF": 7,
+        "DelUF": 9,
+        "ImmFF": 9,
+        "ImmSF": 7,
+        "ImmUF": 7,
+        "IniFF": 15,
+        "IniSF": 15,
+        "IniUF": 16
+      },
+      "next": {
+        "FF/FF": 15,
+        "FF/SF": 6,
+        "FF/UF": 10,
+        "SF/FF": 9,
+        "SF/SF": 14,
+        "SF/UF": 6,
+        "UF/FF": 7,
+        "UF/SF": 8,
+        "UF/UF": 16,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 15,
+        "FF/SF": 7,
+        "FF/UF": 10,
+        "SF/FF": 9,
+        "SF/SF": 14,
+        "SF/UF": 6,
+        "UF/FF": 7,
+        "UF/SF": 8,
+        "UF/UF": 16
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.75,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.9475
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "9": {
+      "buttons": {
+        "btnL": 4,
+        "btnR": 89
+      },
+      "distinct_by_role": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "distinct_overall": 170,
+      "eligible": 90,
+      "events": 93,
+      "excluded": [
+        [
+          "IniSF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "IniFF",
+          "403/125",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "ImmFF",
+          "633/100",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 7,
+        "DelSF": 5,
+        "DelUF": 9,
+        "ImmFF": 7,
+        "ImmSF": 11,
+        "ImmUF": 5,
+        "IniFF": 15,
+        "IniSF": 15,
+        "IniUF": 16
+      },
+      "next": {
+        "FF/FF": 15,
+        "FF/SF": 8,
+        "FF/UF": 5,
+        "SF/FF": 6,
+        "SF/SF": 16,
+        "SF/UF": 9,
+        "UF/FF": 8,
+        "UF/SF": 6,
+        "UF/UF": 16,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 15,
+        "FF/SF": 9,
+        "FF/UF": 5,
+        "SF/FF": 6,
+        "SF/SF": 16,
+        "SF/UF": 9,
+        "UF/FF": 8,
+        "UF/SF": 6,
+        "UF/UF": 16
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.75,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.945
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "structural": {
+      "intercept": 530.0081176757812,
+      "orientation": "RAS",
+      "size": [
+        192,
+        256,
+        256
+      ],
+      "slope": 0.016174564138054848,
+      "spacing": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ],
+      "voxels": 12582912
+    }
+  },
+  "2": {
+    "1": {
+      "buttons": {
+        "btnL": 43,
+        "btnR": 50
+      },
+      "distinct_by_role": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "distinct_overall": 173,
+      "eligible": 90,
+      "events": 93,
+      "excluded": [
+        [
+          "IniUF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmUF",
+          "382/125",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniUF",
+          "1591/250",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 8,
+        "DelSF": 4,
+        "DelUF": 9,
+        "ImmFF": 6,
+        "ImmSF": 11,
+        "ImmUF": 6,
+        "IniFF": 16,
+        "IniSF": 16,
+        "IniUF": 14
+      },
+      "next": {
+        "FF/FF": 14,
+        "FF/SF": 8,
+        "FF/UF": 8,
+        "SF/FF": 8,
+        "SF/SF": 17,
+        "SF/UF": 5,
+        "UF/FF": 8,
+        "UF/SF": 6,
+        "UF/UF": 15,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 14,
+        "FF/SF": 8,
+        "FF/UF": 8,
+        "SF/FF": 8,
+        "SF/SF": 17,
+        "SF/UF": 5,
+        "UF/FF": 8,
+        "UF/SF": 6,
+        "UF/UF": 16
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.945
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "2": {
+      "buttons": {
+        "btnL": 37,
+        "btnR": 55
+      },
+      "distinct_by_role": [
+        89,
+        89,
+        89,
+        89
+      ],
+      "distinct_overall": 170,
+      "eligible": 89,
+      "events": 92,
+      "excluded": [
+        [
+          "IniUF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "IniSF",
+          "3123/1000",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniUF",
+          "3207/500",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 7,
+        "DelSF": 8,
+        "DelUF": 5,
+        "ImmFF": 8,
+        "ImmSF": 7,
+        "ImmUF": 9,
+        "IniFF": 16,
+        "IniSF": 15,
+        "IniUF": 14
+      },
+      "next": {
+        "FF/FF": 14,
+        "FF/SF": 11,
+        "FF/UF": 5,
+        "SF/FF": 10,
+        "SF/SF": 12,
+        "SF/UF": 8,
+        "UF/FF": 7,
+        "UF/SF": 7,
+        "UF/UF": 14,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 14,
+        "FF/SF": 11,
+        "FF/UF": 5,
+        "SF/FF": 10,
+        "SF/SF": 12,
+        "SF/UF": 8,
+        "UF/FF": 7,
+        "UF/SF": 7,
+        "UF/UF": 15
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.945
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "3": {
+      "buttons": {
+        "btnL": 44,
+        "btnR": 49
+      },
+      "distinct_by_role": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "distinct_overall": 172,
+      "eligible": 90,
+      "events": 93,
+      "excluded": [
+        [
+          "IniSF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "IniUF",
+          "1637/500",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "ImmUF",
+          "1303/200",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 9,
+        "DelSF": 9,
+        "DelUF": 3,
+        "ImmFF": 6,
+        "ImmSF": 7,
+        "ImmUF": 10,
+        "IniFF": 16,
+        "IniSF": 15,
+        "IniUF": 15
+      },
+      "next": {
+        "FF/FF": 14,
+        "FF/SF": 8,
+        "FF/UF": 8,
+        "SF/FF": 9,
+        "SF/SF": 16,
+        "SF/UF": 6,
+        "UF/FF": 7,
+        "UF/SF": 7,
+        "UF/UF": 14,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 14,
+        "FF/SF": 8,
+        "FF/UF": 8,
+        "SF/FF": 9,
+        "SF/SF": 16,
+        "SF/UF": 6,
+        "UF/FF": 8,
+        "UF/SF": 7,
+        "UF/UF": 14
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.9475
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "4": {
+      "buttons": {
+        "btnL": 47,
+        "btnR": 44
+      },
+      "distinct_by_role": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "distinct_overall": 171,
+      "eligible": 90,
+      "events": 93,
+      "excluded": [
+        [
+          "IniSF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmSF",
+          "299/100",
+          [
+            4,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniUF",
+          "6197/1000",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 10,
+        "DelSF": 7,
+        "DelUF": 4,
+        "ImmFF": 5,
+        "ImmSF": 6,
+        "ImmUF": 12,
+        "IniFF": 16,
+        "IniSF": 15,
+        "IniUF": 15
+      },
+      "next": {
+        "FF/FF": 13,
+        "FF/SF": 11,
+        "FF/UF": 7,
+        "SF/FF": 9,
+        "SF/SF": 13,
+        "SF/UF": 6,
+        "UF/FF": 9,
+        "UF/SF": 4,
+        "UF/UF": 17,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 13,
+        "FF/SF": 11,
+        "FF/UF": 7,
+        "SF/FF": 9,
+        "SF/SF": 13,
+        "SF/UF": 6,
+        "UF/FF": 9,
+        "UF/SF": 4,
+        "UF/UF": 18
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.945
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "5": {
+      "buttons": {
+        "btnL": 41,
+        "btnR": 50
+      },
+      "distinct_by_role": [
+        91,
+        91,
+        91,
+        91
+      ],
+      "distinct_overall": 174,
+      "eligible": 91,
+      "events": 94,
+      "excluded": [
+        [
+          "IniSF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "IniSF",
+          "1587/500",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniUF",
+          "3199/500",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 7,
+        "DelSF": 10,
+        "DelUF": 5,
+        "ImmFF": 9,
+        "ImmSF": 6,
+        "ImmUF": 9,
+        "IniFF": 16,
+        "IniSF": 14,
+        "IniUF": 15
+      },
+      "next": {
+        "FF/FF": 20,
+        "FF/SF": 8,
+        "FF/UF": 4,
+        "SF/FF": 8,
+        "SF/SF": 13,
+        "SF/UF": 9,
+        "UF/FF": 3,
+        "UF/SF": 9,
+        "UF/UF": 16,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 20,
+        "FF/SF": 8,
+        "FF/UF": 4,
+        "SF/FF": 8,
+        "SF/SF": 13,
+        "SF/UF": 9,
+        "UF/FF": 4,
+        "UF/SF": 9,
+        "UF/UF": 16
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.9475
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "6": {
+      "buttons": {
+        "btnL": 37,
+        "btnR": 54
+      },
+      "distinct_by_role": [
+        89,
+        89,
+        89,
+        89
+      ],
+      "distinct_overall": 169,
+      "eligible": 89,
+      "events": 92,
+      "excluded": [
+        [
+          "IniSF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmSF",
+          "781/250",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniSF",
+          "6231/1000",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 5,
+        "DelSF": 10,
+        "DelUF": 5,
+        "ImmFF": 10,
+        "ImmSF": 3,
+        "ImmUF": 10,
+        "IniFF": 16,
+        "IniSF": 14,
+        "IniUF": 16
+      },
+      "next": {
+        "FF/FF": 13,
+        "FF/SF": 13,
+        "FF/UF": 5,
+        "SF/FF": 7,
+        "SF/SF": 10,
+        "SF/UF": 9,
+        "UF/FF": 11,
+        "UF/SF": 4,
+        "UF/UF": 16,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 13,
+        "FF/SF": 13,
+        "FF/UF": 5,
+        "SF/FF": 7,
+        "SF/SF": 10,
+        "SF/UF": 10,
+        "UF/FF": 11,
+        "UF/SF": 4,
+        "UF/UF": 16
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.9475
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "7": {
+      "buttons": {
+        "btnL": 41,
+        "btnR": 51
+      },
+      "distinct_by_role": [
+        89,
+        89,
+        89,
+        89
+      ],
+      "distinct_overall": 169,
+      "eligible": 89,
+      "events": 92,
+      "excluded": [
+        [
+          "IniSF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "IniFF",
+          "2973/1000",
+          [
+            4,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "ImmFF",
+          "623/100",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 7,
+        "DelSF": 9,
+        "DelUF": 4,
+        "ImmFF": 7,
+        "ImmSF": 7,
+        "ImmUF": 9,
+        "IniFF": 15,
+        "IniSF": 15,
+        "IniUF": 16
+      },
+      "next": {
+        "FF/FF": 14,
+        "FF/SF": 8,
+        "FF/UF": 6,
+        "SF/FF": 9,
+        "SF/SF": 16,
+        "SF/UF": 6,
+        "UF/FF": 6,
+        "UF/SF": 6,
+        "UF/UF": 17,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 14,
+        "FF/SF": 9,
+        "FF/UF": 6,
+        "SF/FF": 9,
+        "SF/SF": 16,
+        "SF/UF": 6,
+        "UF/FF": 6,
+        "UF/SF": 6,
+        "UF/UF": 17
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.945
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "8": {
+      "buttons": {
+        "btnL": 25,
+        "btnR": 65
+      },
+      "distinct_by_role": [
+        92,
+        92,
+        92,
+        92
+      ],
+      "distinct_overall": 175,
+      "eligible": 92,
+      "events": 95,
+      "excluded": [
+        [
+          "IniSF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "IniFF",
+          "3207/1000",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "ImmFF",
+          "3307/500",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 7,
+        "DelSF": 5,
+        "DelUF": 11,
+        "ImmFF": 7,
+        "ImmSF": 11,
+        "ImmUF": 5,
+        "IniFF": 15,
+        "IniSF": 15,
+        "IniUF": 16
+      },
+      "next": {
+        "FF/FF": 16,
+        "FF/SF": 6,
+        "FF/UF": 6,
+        "SF/FF": 5,
+        "SF/SF": 17,
+        "SF/UF": 9,
+        "UF/FF": 7,
+        "UF/SF": 8,
+        "UF/UF": 17,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 17,
+        "FF/SF": 6,
+        "FF/UF": 6,
+        "SF/FF": 5,
+        "SF/SF": 17,
+        "SF/UF": 9,
+        "UF/FF": 7,
+        "UF/SF": 8,
+        "UF/UF": 17
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.9475
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "9": {
+      "buttons": {
+        "btnL": 30,
+        "btnR": 65
+      },
+      "distinct_by_role": [
+        92,
+        92,
+        92,
+        92
+      ],
+      "distinct_overall": 175,
+      "eligible": 92,
+      "events": 95,
+      "excluded": [
+        [
+          "IniFF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "IniFF",
+          "3157/1000",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "ImmFF",
+          "6431/1000",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 9,
+        "DelSF": 7,
+        "DelUF": 7,
+        "ImmFF": 6,
+        "ImmSF": 8,
+        "ImmUF": 9,
+        "IniFF": 14,
+        "IniSF": 16,
+        "IniUF": 16
+      },
+      "next": {
+        "FF/FF": 13,
+        "FF/SF": 9,
+        "FF/UF": 7,
+        "SF/FF": 6,
+        "SF/SF": 13,
+        "SF/UF": 11,
+        "UF/FF": 10,
+        "UF/SF": 8,
+        "UF/UF": 14,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 13,
+        "FF/SF": 10,
+        "FF/UF": 7,
+        "SF/FF": 6,
+        "SF/SF": 13,
+        "SF/UF": 11,
+        "UF/FF": 10,
+        "UF/SF": 8,
+        "UF/UF": 14
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.9475
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "structural": {
+      "intercept": 462.0070495605469,
+      "orientation": "RAS",
+      "size": [
+        192,
+        256,
+        256
+      ],
+      "slope": 0.014099336229264736,
+      "spacing": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ],
+      "voxels": 12582912
+    }
+  },
+  "3": {
+    "1": {
+      "buttons": {
+        "btnL": 51,
+        "btnR": 31
+      },
+      "distinct_by_role": [
+        89,
+        89,
+        89,
+        89
+      ],
+      "distinct_overall": 168,
+      "eligible": 89,
+      "events": 92,
+      "excluded": [
+        [
+          "IniUF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "IniFF",
+          "329/100",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniFF",
+          "6447/1000",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 6,
+        "DelSF": 5,
+        "DelUF": 9,
+        "ImmFF": 9,
+        "ImmSF": 10,
+        "ImmUF": 5,
+        "IniFF": 14,
+        "IniSF": 16,
+        "IniUF": 15
+      },
+      "next": {
+        "FF/FF": 13,
+        "FF/SF": 10,
+        "FF/UF": 6,
+        "SF/FF": 6,
+        "SF/SF": 17,
+        "SF/UF": 7,
+        "UF/FF": 9,
+        "UF/SF": 4,
+        "UF/UF": 16,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 14,
+        "FF/SF": 10,
+        "FF/UF": 6,
+        "SF/FF": 6,
+        "SF/SF": 17,
+        "SF/UF": 7,
+        "UF/FF": 9,
+        "UF/SF": 4,
+        "UF/UF": 16
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.9475
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "2": {
+      "buttons": {
+        "btnL": 38,
+        "btnR": 17
+      },
+      "distinct_by_role": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "distinct_overall": 171,
+      "eligible": 90,
+      "events": 93,
+      "excluded": [
+        [
+          "IniFF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmFF",
+          "3257/1000",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniUF",
+          "6481/1000",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 7,
+        "DelSF": 8,
+        "DelUF": 6,
+        "ImmFF": 8,
+        "ImmSF": 8,
+        "ImmUF": 7,
+        "IniFF": 15,
+        "IniSF": 16,
+        "IniUF": 15
+      },
+      "next": {
+        "FF/FF": 18,
+        "FF/SF": 8,
+        "FF/UF": 4,
+        "SF/FF": 7,
+        "SF/SF": 16,
+        "SF/UF": 9,
+        "UF/FF": 5,
+        "UF/SF": 8,
+        "UF/UF": 14,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 18,
+        "FF/SF": 8,
+        "FF/UF": 4,
+        "SF/FF": 7,
+        "SF/SF": 16,
+        "SF/UF": 9,
+        "UF/FF": 5,
+        "UF/SF": 8,
+        "UF/UF": 15
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.9475
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "3": {
+      "buttons": {
+        "btnL": 34,
+        "btnR": 44
+      },
+      "distinct_by_role": [
+        92,
+        92,
+        92,
+        92
+      ],
+      "distinct_overall": 174,
+      "eligible": 92,
+      "events": 95,
+      "excluded": [
+        [
+          "IniFF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmFF",
+          "157/50",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniSF",
+          "6247/1000",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 8,
+        "DelSF": 9,
+        "DelUF": 6,
+        "ImmFF": 7,
+        "ImmSF": 6,
+        "ImmUF": 10,
+        "IniFF": 15,
+        "IniSF": 15,
+        "IniUF": 16
+      },
+      "next": {
+        "FF/FF": 16,
+        "FF/SF": 6,
+        "FF/UF": 8,
+        "SF/FF": 8,
+        "SF/SF": 15,
+        "SF/UF": 7,
+        "UF/FF": 5,
+        "UF/SF": 9,
+        "UF/UF": 17,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 16,
+        "FF/SF": 6,
+        "FF/UF": 8,
+        "SF/FF": 9,
+        "SF/SF": 15,
+        "SF/UF": 7,
+        "UF/FF": 5,
+        "UF/SF": 9,
+        "UF/UF": 17
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.945
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "4": {
+      "buttons": {
+        "btnL": 47,
+        "btnR": 43
+      },
+      "distinct_by_role": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "distinct_overall": 170,
+      "eligible": 90,
+      "events": 93,
+      "excluded": [
+        [
+          "IniUF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmUF",
+          "76/25",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniUF",
+          "1591/250",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 6,
+        "DelSF": 8,
+        "DelUF": 7,
+        "ImmFF": 8,
+        "ImmSF": 8,
+        "ImmUF": 7,
+        "IniFF": 16,
+        "IniSF": 16,
+        "IniUF": 14
+      },
+      "next": {
+        "FF/FF": 13,
+        "FF/SF": 6,
+        "FF/UF": 11,
+        "SF/FF": 6,
+        "SF/SF": 19,
+        "SF/UF": 6,
+        "UF/FF": 10,
+        "UF/SF": 7,
+        "UF/UF": 11,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 13,
+        "FF/SF": 6,
+        "FF/UF": 11,
+        "SF/FF": 6,
+        "SF/SF": 19,
+        "SF/UF": 6,
+        "UF/FF": 11,
+        "UF/SF": 7,
+        "UF/UF": 11
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.945
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "5": {
+      "buttons": {
+        "btnL": 36,
+        "btnR": 56
+      },
+      "distinct_by_role": [
+        91,
+        91,
+        91,
+        91
+      ],
+      "distinct_overall": 173,
+      "eligible": 91,
+      "events": 94,
+      "excluded": [
+        [
+          "IniFF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmFF",
+          "3207/1000",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniUF",
+          "808/125",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 7,
+        "DelSF": 9,
+        "DelUF": 6,
+        "ImmFF": 8,
+        "ImmSF": 7,
+        "ImmUF": 8,
+        "IniFF": 15,
+        "IniSF": 16,
+        "IniUF": 15
+      },
+      "next": {
+        "FF/FF": 14,
+        "FF/SF": 9,
+        "FF/UF": 6,
+        "SF/FF": 9,
+        "SF/SF": 15,
+        "SF/UF": 8,
+        "UF/FF": 6,
+        "UF/SF": 8,
+        "UF/UF": 15,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 14,
+        "FF/SF": 9,
+        "FF/UF": 6,
+        "SF/FF": 9,
+        "SF/SF": 15,
+        "SF/UF": 8,
+        "UF/FF": 7,
+        "UF/SF": 8,
+        "UF/UF": 15
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.9475
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "6": {
+      "buttons": {
+        "btnL": 39,
+        "btnR": 53
+      },
+      "distinct_by_role": [
+        92,
+        92,
+        92,
+        92
+      ],
+      "distinct_overall": 173,
+      "eligible": 92,
+      "events": 95,
+      "excluded": [
+        [
+          "IniFF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmFF",
+          "1537/500",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniFF",
+          "1587/250",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 5,
+        "DelSF": 7,
+        "DelUF": 11,
+        "ImmFF": 10,
+        "ImmSF": 8,
+        "ImmUF": 5,
+        "IniFF": 14,
+        "IniSF": 16,
+        "IniUF": 16
+      },
+      "next": {
+        "FF/FF": 14,
+        "FF/SF": 7,
+        "FF/UF": 7,
+        "SF/FF": 7,
+        "SF/SF": 13,
+        "SF/UF": 11,
+        "UF/FF": 7,
+        "UF/SF": 11,
+        "UF/UF": 14,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 15,
+        "FF/SF": 7,
+        "FF/UF": 7,
+        "SF/FF": 7,
+        "SF/SF": 13,
+        "SF/UF": 11,
+        "UF/FF": 7,
+        "UF/SF": 11,
+        "UF/UF": 14
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.9475
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "7": {
+      "buttons": {
+        "btnL": 37,
+        "btnR": 51
+      },
+      "distinct_by_role": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "distinct_overall": 172,
+      "eligible": 90,
+      "events": 93,
+      "excluded": [
+        [
+          "IniFF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "IniSF",
+          "3107/1000",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "ImmSF",
+          "6481/1000",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 9,
+        "DelSF": 5,
+        "DelUF": 7,
+        "ImmFF": 6,
+        "ImmSF": 8,
+        "ImmUF": 9,
+        "IniFF": 15,
+        "IniSF": 15,
+        "IniUF": 16
+      },
+      "next": {
+        "FF/FF": 13,
+        "FF/SF": 8,
+        "FF/UF": 8,
+        "SF/FF": 7,
+        "SF/SF": 14,
+        "SF/UF": 7,
+        "UF/FF": 10,
+        "UF/SF": 5,
+        "UF/UF": 17,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 13,
+        "FF/SF": 8,
+        "FF/UF": 8,
+        "SF/FF": 7,
+        "SF/SF": 15,
+        "SF/UF": 7,
+        "UF/FF": 10,
+        "UF/SF": 5,
+        "UF/UF": 17
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.945
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "8": {
+      "buttons": {
+        "btnL": 30,
+        "btnR": 61
+      },
+      "distinct_by_role": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "distinct_overall": 170,
+      "eligible": 90,
+      "events": 93,
+      "excluded": [
+        [
+          "IniUF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmUF",
+          "76/25",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniFF",
+          "6297/1000",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 8,
+        "DelSF": 8,
+        "DelUF": 5,
+        "ImmFF": 8,
+        "ImmSF": 7,
+        "ImmUF": 8,
+        "IniFF": 15,
+        "IniSF": 16,
+        "IniUF": 15
+      },
+      "next": {
+        "FF/FF": 13,
+        "FF/SF": 10,
+        "FF/UF": 8,
+        "SF/FF": 8,
+        "SF/SF": 15,
+        "SF/UF": 7,
+        "UF/FF": 9,
+        "UF/SF": 6,
+        "UF/UF": 13,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 14,
+        "FF/SF": 10,
+        "FF/UF": 8,
+        "SF/FF": 8,
+        "SF/SF": 15,
+        "SF/UF": 7,
+        "UF/FF": 9,
+        "UF/SF": 6,
+        "UF/UF": 13
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.945
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "9": {
+      "buttons": {
+        "btnL": 29,
+        "btnR": 63
+      },
+      "distinct_by_role": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "distinct_overall": 171,
+      "eligible": 90,
+      "events": 93,
+      "excluded": [
+        [
+          "IniUF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmUF",
+          "3007/1000",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniFF",
+          "6247/1000",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 7,
+        "DelSF": 8,
+        "DelUF": 6,
+        "ImmFF": 9,
+        "ImmSF": 6,
+        "ImmUF": 8,
+        "IniFF": 15,
+        "IniSF": 16,
+        "IniUF": 15
+      },
+      "next": {
+        "FF/FF": 17,
+        "FF/SF": 5,
+        "FF/UF": 9,
+        "SF/FF": 9,
+        "SF/SF": 15,
+        "SF/UF": 5,
+        "UF/FF": 5,
+        "UF/SF": 10,
+        "UF/UF": 14,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 17,
+        "FF/SF": 5,
+        "FF/UF": 10,
+        "SF/FF": 9,
+        "SF/SF": 15,
+        "SF/UF": 5,
+        "UF/FF": 5,
+        "UF/SF": 10,
+        "UF/UF": 14
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.9475
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "structural": {
+      "intercept": 574.0087890625,
+      "orientation": "RAS",
+      "size": [
+        192,
+        256,
+        256
+      ],
+      "slope": 0.01751735806465149,
+      "spacing": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ],
+      "voxels": 12582912
+    }
+  },
+  "4": {
+    "1": {
+      "buttons": {
+        "btnL": 36,
+        "btnR": 58
+      },
+      "distinct_by_role": [
+        91,
+        91,
+        91,
+        91
+      ],
+      "distinct_overall": 174,
+      "eligible": 91,
+      "events": 94,
+      "excluded": [
+        [
+          "IniSF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "IniSF",
+          "81/25",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "ImmSF",
+          "3249/500",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 5,
+        "DelSF": 8,
+        "DelUF": 9,
+        "ImmFF": 11,
+        "ImmSF": 6,
+        "ImmUF": 6,
+        "IniFF": 16,
+        "IniSF": 14,
+        "IniUF": 16
+      },
+      "next": {
+        "FF/FF": 17,
+        "FF/SF": 9,
+        "FF/UF": 6,
+        "SF/FF": 6,
+        "SF/SF": 13,
+        "SF/UF": 9,
+        "UF/FF": 8,
+        "UF/SF": 6,
+        "UF/UF": 16,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 17,
+        "FF/SF": 9,
+        "FF/UF": 6,
+        "SF/FF": 7,
+        "SF/SF": 13,
+        "SF/UF": 9,
+        "UF/FF": 8,
+        "UF/SF": 6,
+        "UF/UF": 16
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.9475
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "2": {
+      "buttons": {
+        "btnL": 31,
+        "btnR": 63
+      },
+      "distinct_by_role": [
+        91,
+        91,
+        91,
+        91
+      ],
+      "distinct_overall": 173,
+      "eligible": 91,
+      "events": 94,
+      "excluded": [
+        [
+          "IniUF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmUF",
+          "3307/1000",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniSF",
+          "6581/1000",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 6,
+        "DelSF": 9,
+        "DelUF": 7,
+        "ImmFF": 9,
+        "ImmSF": 7,
+        "ImmUF": 7,
+        "IniFF": 16,
+        "IniSF": 15,
+        "IniUF": 15
+      },
+      "next": {
+        "FF/FF": 16,
+        "FF/SF": 5,
+        "FF/UF": 10,
+        "SF/FF": 9,
+        "SF/SF": 13,
+        "SF/UF": 8,
+        "UF/FF": 6,
+        "UF/SF": 13,
+        "UF/UF": 10,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 16,
+        "FF/SF": 5,
+        "FF/UF": 10,
+        "SF/FF": 9,
+        "SF/SF": 13,
+        "SF/UF": 9,
+        "UF/FF": 6,
+        "UF/SF": 13,
+        "UF/UF": 10
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.945
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "3": {
+      "buttons": {
+        "btnL": 23,
+        "btnR": 68
+      },
+      "distinct_by_role": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "distinct_overall": 172,
+      "eligible": 90,
+      "events": 93,
+      "excluded": [
+        [
+          "IniUF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "IniFF",
+          "329/100",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniFF",
+          "3207/500",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 9,
+        "DelSF": 3,
+        "DelUF": 9,
+        "ImmFF": 6,
+        "ImmSF": 12,
+        "ImmUF": 6,
+        "IniFF": 14,
+        "IniSF": 16,
+        "IniUF": 15
+      },
+      "next": {
+        "FF/FF": 12,
+        "FF/SF": 6,
+        "FF/UF": 11,
+        "SF/FF": 8,
+        "SF/SF": 17,
+        "SF/UF": 6,
+        "UF/FF": 9,
+        "UF/SF": 7,
+        "UF/UF": 13,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 12,
+        "FF/SF": 7,
+        "FF/UF": 11,
+        "SF/FF": 8,
+        "SF/SF": 17,
+        "SF/UF": 6,
+        "UF/FF": 9,
+        "UF/SF": 7,
+        "UF/UF": 13
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.945
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "4": {
+      "buttons": {
+        "btnL": 26,
+        "btnR": 65
+      },
+      "distinct_by_role": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "distinct_overall": 171,
+      "eligible": 90,
+      "events": 93,
+      "excluded": [
+        [
+          "IniSF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmSF",
+          "309/100",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniFF",
+          "6331/1000",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 6,
+        "DelSF": 9,
+        "DelUF": 6,
+        "ImmFF": 9,
+        "ImmSF": 4,
+        "ImmUF": 10,
+        "IniFF": 15,
+        "IniSF": 15,
+        "IniUF": 16
+      },
+      "next": {
+        "FF/FF": 13,
+        "FF/SF": 9,
+        "FF/UF": 7,
+        "SF/FF": 7,
+        "SF/SF": 12,
+        "SF/UF": 9,
+        "UF/FF": 9,
+        "UF/SF": 7,
+        "UF/UF": 16,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 14,
+        "FF/SF": 9,
+        "FF/UF": 7,
+        "SF/FF": 7,
+        "SF/SF": 12,
+        "SF/UF": 9,
+        "UF/FF": 9,
+        "UF/SF": 7,
+        "UF/UF": 16
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.9475
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "5": {
+      "buttons": {
+        "btnL": 30,
+        "btnR": 62
+      },
+      "distinct_by_role": [
+        91,
+        91,
+        91,
+        91
+      ],
+      "distinct_overall": 174,
+      "eligible": 91,
+      "events": 94,
+      "excluded": [
+        [
+          "IniSF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmSF",
+          "1587/500",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniSF",
+          "1313/200",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 4,
+        "DelSF": 10,
+        "DelUF": 8,
+        "ImmFF": 11,
+        "ImmSF": 5,
+        "ImmUF": 7,
+        "IniFF": 16,
+        "IniSF": 14,
+        "IniUF": 16
+      },
+      "next": {
+        "FF/FF": 15,
+        "FF/SF": 8,
+        "FF/UF": 8,
+        "SF/FF": 8,
+        "SF/SF": 13,
+        "SF/UF": 7,
+        "UF/FF": 8,
+        "UF/SF": 7,
+        "UF/UF": 16,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 15,
+        "FF/SF": 8,
+        "FF/UF": 8,
+        "SF/FF": 8,
+        "SF/SF": 14,
+        "SF/UF": 7,
+        "UF/FF": 8,
+        "UF/SF": 7,
+        "UF/UF": 16
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.945
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "6": {
+      "buttons": {
+        "btnL": 42,
+        "btnR": 52
+      },
+      "distinct_by_role": [
+        92,
+        92,
+        92,
+        92
+      ],
+      "distinct_overall": 175,
+      "eligible": 92,
+      "events": 95,
+      "excluded": [
+        [
+          "IniFF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmFF",
+          "3107/1000",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniUF",
+          "6297/1000",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 5,
+        "DelSF": 8,
+        "DelUF": 10,
+        "ImmFF": 10,
+        "ImmSF": 7,
+        "ImmUF": 6,
+        "IniFF": 15,
+        "IniSF": 16,
+        "IniUF": 15
+      },
+      "next": {
+        "FF/FF": 17,
+        "FF/SF": 4,
+        "FF/UF": 9,
+        "SF/FF": 5,
+        "SF/SF": 17,
+        "SF/UF": 8,
+        "UF/FF": 8,
+        "UF/SF": 9,
+        "UF/UF": 14,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 17,
+        "FF/SF": 4,
+        "FF/UF": 9,
+        "SF/FF": 5,
+        "SF/SF": 17,
+        "SF/UF": 8,
+        "UF/FF": 8,
+        "UF/SF": 10,
+        "UF/UF": 14
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.945
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "7": {
+      "buttons": {
+        "btnL": 43,
+        "btnR": 48
+      },
+      "distinct_by_role": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "distinct_overall": 171,
+      "eligible": 90,
+      "events": 93,
+      "excluded": [
+        [
+          "IniFF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "IniUF",
+          "3107/1000",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "ImmUF",
+          "783/125",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 6,
+        "DelSF": 6,
+        "DelUF": 9,
+        "ImmFF": 9,
+        "ImmSF": 9,
+        "ImmUF": 5,
+        "IniFF": 15,
+        "IniSF": 16,
+        "IniUF": 15
+      },
+      "next": {
+        "FF/FF": 15,
+        "FF/SF": 4,
+        "FF/UF": 10,
+        "SF/FF": 10,
+        "SF/SF": 15,
+        "SF/UF": 6,
+        "UF/FF": 5,
+        "UF/SF": 11,
+        "UF/UF": 13,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 15,
+        "FF/SF": 4,
+        "FF/UF": 10,
+        "SF/FF": 10,
+        "SF/SF": 15,
+        "SF/UF": 6,
+        "UF/FF": 5,
+        "UF/SF": 12,
+        "UF/UF": 13
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.9475
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "8": {
+      "buttons": {
+        "btnL": 56,
+        "btnR": 36
+      },
+      "distinct_by_role": [
+        91,
+        91,
+        91,
+        91
+      ],
+      "distinct_overall": 173,
+      "eligible": 91,
+      "events": 94,
+      "excluded": [
+        [
+          "IniUF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmUF",
+          "3107/1000",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniSF",
+          "3207/500",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 12,
+        "DelSF": 6,
+        "DelUF": 4,
+        "ImmFF": 3,
+        "ImmSF": 10,
+        "ImmUF": 10,
+        "IniFF": 16,
+        "IniSF": 15,
+        "IniUF": 15
+      },
+      "next": {
+        "FF/FF": 11,
+        "FF/SF": 11,
+        "FF/UF": 8,
+        "SF/FF": 11,
+        "SF/SF": 15,
+        "SF/UF": 5,
+        "UF/FF": 9,
+        "UF/SF": 4,
+        "UF/UF": 16,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 11,
+        "FF/SF": 11,
+        "FF/UF": 8,
+        "SF/FF": 11,
+        "SF/SF": 16,
+        "SF/UF": 5,
+        "UF/FF": 9,
+        "UF/SF": 4,
+        "UF/UF": 16
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.945
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "9": {
+      "buttons": {
+        "btnL": 43,
+        "btnR": 47
+      },
+      "distinct_by_role": [
+        89,
+        89,
+        89,
+        89
+      ],
+      "distinct_overall": 170,
+      "eligible": 89,
+      "events": 92,
+      "excluded": [
+        [
+          "IniSF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmSF",
+          "1587/500",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniFF",
+          "783/125",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 9,
+        "DelSF": 8,
+        "DelUF": 3,
+        "ImmFF": 5,
+        "ImmSF": 5,
+        "ImmUF": 13,
+        "IniFF": 15,
+        "IniSF": 15,
+        "IniUF": 16
+      },
+      "next": {
+        "FF/FF": 14,
+        "FF/SF": 7,
+        "FF/UF": 7,
+        "SF/FF": 8,
+        "SF/SF": 14,
+        "SF/UF": 6,
+        "UF/FF": 7,
+        "UF/SF": 7,
+        "UF/UF": 18,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 14,
+        "FF/SF": 7,
+        "FF/UF": 8,
+        "SF/FF": 8,
+        "SF/SF": 14,
+        "SF/UF": 6,
+        "UF/FF": 7,
+        "UF/SF": 7,
+        "UF/UF": 18
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.9000000953674316,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.945
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "structural": {
+      "intercept": 587.5089721679688,
+      "orientation": "RAS",
+      "size": [
+        192,
+        256,
+        256
+      ],
+      "slope": 0.017929350957274437,
+      "spacing": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ],
+      "voxels": 12582912
+    }
+  },
+  "5": {
+    "1": {
+      "buttons": {
+        "btnL": 40,
+        "btnR": 54
+      },
+      "distinct_by_role": [
+        91,
+        91,
+        91,
+        91
+      ],
+      "distinct_overall": 173,
+      "eligible": 91,
+      "events": 94,
+      "excluded": [
+        [
+          "IniUF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "IniFF",
+          "3039/1000",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniSF",
+          "6397/1000",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 7,
+        "DelSF": 8,
+        "DelUF": 7,
+        "ImmFF": 9,
+        "ImmSF": 6,
+        "ImmUF": 9,
+        "IniFF": 15,
+        "IniSF": 15,
+        "IniUF": 15
+      },
+      "next": {
+        "FF/FF": 16,
+        "FF/SF": 4,
+        "FF/UF": 10,
+        "SF/FF": 9,
+        "SF/SF": 14,
+        "SF/UF": 6,
+        "UF/FF": 6,
+        "UF/SF": 10,
+        "UF/UF": 15,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 16,
+        "FF/SF": 4,
+        "FF/UF": 10,
+        "SF/FF": 9,
+        "SF/SF": 15,
+        "SF/UF": 6,
+        "UF/FF": 6,
+        "UF/SF": 10,
+        "UF/UF": 15
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.75,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.9475
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "2": {
+      "buttons": {
+        "btnL": 43,
+        "btnR": 51
+      },
+      "distinct_by_role": [
+        93,
+        93,
+        93,
+        93
+      ],
+      "distinct_overall": 178,
+      "eligible": 93,
+      "events": 96,
+      "excluded": [
+        [
+          "IniFF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmFF",
+          "157/50",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniUF",
+          "1591/250",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 10,
+        "DelSF": 5,
+        "DelUF": 9,
+        "ImmFF": 5,
+        "ImmSF": 11,
+        "ImmUF": 7,
+        "IniFF": 15,
+        "IniSF": 16,
+        "IniUF": 15
+      },
+      "next": {
+        "FF/FF": 14,
+        "FF/SF": 7,
+        "FF/UF": 8,
+        "SF/FF": 11,
+        "SF/SF": 16,
+        "SF/UF": 5,
+        "UF/FF": 5,
+        "UF/SF": 8,
+        "UF/UF": 18,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 14,
+        "FF/SF": 7,
+        "FF/UF": 8,
+        "SF/FF": 11,
+        "SF/SF": 16,
+        "SF/UF": 5,
+        "UF/FF": 5,
+        "UF/SF": 9,
+        "UF/UF": 18
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.75,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.9475
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "3": {
+      "buttons": {
+        "btnL": 44,
+        "btnR": 50
+      },
+      "distinct_by_role": [
+        92,
+        92,
+        92,
+        92
+      ],
+      "distinct_overall": 176,
+      "eligible": 92,
+      "events": 95,
+      "excluded": [
+        [
+          "IniUF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "IniFF",
+          "319/100",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniUF",
+          "6397/1000",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 8,
+        "DelSF": 3,
+        "DelUF": 12,
+        "ImmFF": 8,
+        "ImmSF": 13,
+        "ImmUF": 3,
+        "IniFF": 15,
+        "IniSF": 16,
+        "IniUF": 14
+      },
+      "next": {
+        "FF/FF": 14,
+        "FF/SF": 10,
+        "FF/UF": 7,
+        "SF/FF": 5,
+        "SF/SF": 18,
+        "SF/UF": 8,
+        "UF/FF": 11,
+        "UF/SF": 4,
+        "UF/UF": 14,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 14,
+        "FF/SF": 10,
+        "FF/UF": 7,
+        "SF/FF": 5,
+        "SF/SF": 18,
+        "SF/UF": 8,
+        "UF/FF": 12,
+        "UF/SF": 4,
+        "UF/UF": 14
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.75,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.9475
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "4": {
+      "buttons": {
+        "btnL": 41,
+        "btnR": 51
+      },
+      "distinct_by_role": [
+        89,
+        89,
+        89,
+        89
+      ],
+      "distinct_overall": 170,
+      "eligible": 89,
+      "events": 92,
+      "excluded": [
+        [
+          "IniFF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmFF",
+          "3257/1000",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniSF",
+          "1343/200",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 6,
+        "DelSF": 8,
+        "DelUF": 6,
+        "ImmFF": 7,
+        "ImmSF": 7,
+        "ImmUF": 9,
+        "IniFF": 15,
+        "IniSF": 15,
+        "IniUF": 16
+      },
+      "next": {
+        "FF/FF": 13,
+        "FF/SF": 8,
+        "FF/UF": 6,
+        "SF/FF": 8,
+        "SF/SF": 12,
+        "SF/UF": 10,
+        "UF/FF": 6,
+        "UF/SF": 10,
+        "UF/UF": 15,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 13,
+        "FF/SF": 8,
+        "FF/UF": 6,
+        "SF/FF": 9,
+        "SF/SF": 12,
+        "SF/UF": 10,
+        "UF/FF": 6,
+        "UF/SF": 10,
+        "UF/UF": 15
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.75,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.9475
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "5": {
+      "buttons": {
+        "btnL": 34,
+        "btnR": 60
+      },
+      "distinct_by_role": [
+        91,
+        91,
+        91,
+        91
+      ],
+      "distinct_overall": 174,
+      "eligible": 91,
+      "events": 94,
+      "excluded": [
+        [
+          "IniSF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmSF",
+          "781/250",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniUF",
+          "1633/250",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 6,
+        "DelSF": 7,
+        "DelUF": 9,
+        "ImmFF": 10,
+        "ImmSF": 6,
+        "ImmUF": 7,
+        "IniFF": 16,
+        "IniSF": 15,
+        "IniUF": 15
+      },
+      "next": {
+        "FF/FF": 15,
+        "FF/SF": 7,
+        "FF/UF": 9,
+        "SF/FF": 8,
+        "SF/SF": 14,
+        "SF/UF": 6,
+        "UF/FF": 9,
+        "UF/SF": 7,
+        "UF/UF": 15,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 15,
+        "FF/SF": 7,
+        "FF/UF": 9,
+        "SF/FF": 8,
+        "SF/SF": 14,
+        "SF/UF": 6,
+        "UF/FF": 9,
+        "UF/SF": 7,
+        "UF/UF": 16
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.75,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.945
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "6": {
+      "buttons": {
+        "btnL": 40,
+        "btnR": 51
+      },
+      "distinct_by_role": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "distinct_overall": 172,
+      "eligible": 90,
+      "events": 93,
+      "excluded": [
+        [
+          "IniUF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmUF",
+          "3257/1000",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniSF",
+          "1313/200",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 6,
+        "DelSF": 6,
+        "DelUF": 9,
+        "ImmFF": 9,
+        "ImmSF": 8,
+        "ImmUF": 6,
+        "IniFF": 16,
+        "IniSF": 15,
+        "IniUF": 15
+      },
+      "next": {
+        "FF/FF": 14,
+        "FF/SF": 8,
+        "FF/UF": 8,
+        "SF/FF": 8,
+        "SF/SF": 13,
+        "SF/UF": 8,
+        "UF/FF": 8,
+        "UF/SF": 8,
+        "UF/UF": 14,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 14,
+        "FF/SF": 8,
+        "FF/UF": 8,
+        "SF/FF": 9,
+        "SF/SF": 13,
+        "SF/UF": 8,
+        "UF/FF": 8,
+        "UF/SF": 8,
+        "UF/UF": 14
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.75,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.9475
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "7": {
+      "buttons": {
+        "btnL": 44,
+        "btnR": 48
+      },
+      "distinct_by_role": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "distinct_overall": 172,
+      "eligible": 90,
+      "events": 93,
+      "excluded": [
+        [
+          "IniUF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "ImmUF",
+          "781/250",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniFF",
+          "1637/250",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 5,
+        "DelSF": 6,
+        "DelUF": 10,
+        "ImmFF": 10,
+        "ImmSF": 8,
+        "ImmUF": 5,
+        "IniFF": 15,
+        "IniSF": 16,
+        "IniUF": 15
+      },
+      "next": {
+        "FF/FF": 15,
+        "FF/SF": 8,
+        "FF/UF": 7,
+        "SF/FF": 7,
+        "SF/SF": 19,
+        "SF/UF": 3,
+        "UF/FF": 7,
+        "UF/SF": 3,
+        "UF/UF": 20,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 16,
+        "FF/SF": 8,
+        "FF/UF": 7,
+        "SF/FF": 7,
+        "SF/SF": 19,
+        "SF/UF": 3,
+        "UF/FF": 7,
+        "UF/SF": 3,
+        "UF/UF": 20
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.75,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.9475
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "8": {
+      "buttons": {
+        "btnL": 63,
+        "btnR": 27
+      },
+      "distinct_by_role": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "distinct_overall": 171,
+      "eligible": 90,
+      "events": 93,
+      "excluded": [
+        [
+          "IniUF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "IniSF",
+          "831/250",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "ImmSF",
+          "1637/250",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 8,
+        "DelSF": 6,
+        "DelUF": 7,
+        "ImmFF": 6,
+        "ImmSF": 9,
+        "ImmUF": 8,
+        "IniFF": 16,
+        "IniSF": 15,
+        "IniUF": 15
+      },
+      "next": {
+        "FF/FF": 16,
+        "FF/SF": 6,
+        "FF/UF": 8,
+        "SF/FF": 10,
+        "SF/SF": 16,
+        "SF/UF": 4,
+        "UF/FF": 4,
+        "UF/SF": 7,
+        "UF/UF": 18,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 16,
+        "FF/SF": 6,
+        "FF/UF": 8,
+        "SF/FF": 10,
+        "SF/SF": 17,
+        "SF/UF": 4,
+        "UF/FF": 4,
+        "UF/SF": 7,
+        "UF/UF": 18
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.75,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.9475
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "9": {
+      "buttons": {
+        "btnL": 56,
+        "btnR": 35
+      },
+      "distinct_by_role": [
+        91,
+        91,
+        91,
+        91
+      ],
+      "distinct_overall": 174,
+      "eligible": 91,
+      "events": 94,
+      "excluded": [
+        [
+          "IniFF",
+          "0",
+          [
+            3,
+            0,
+            -1,
+            -4
+          ]
+        ],
+        [
+          "IniFF",
+          "3241/1000",
+          [
+            5,
+            1,
+            0,
+            -3
+          ]
+        ],
+        [
+          "IniSF",
+          "1323/200",
+          [
+            6,
+            3,
+            2,
+            -1
+          ]
+        ]
+      ],
+      "intercept": 0.0,
+      "labels": {
+        "DelFF": 9,
+        "DelSF": 6,
+        "DelUF": 7,
+        "ImmFF": 7,
+        "ImmSF": 9,
+        "ImmUF": 8,
+        "IniFF": 14,
+        "IniSF": 15,
+        "IniUF": 16
+      },
+      "next": {
+        "FF/FF": 17,
+        "FF/SF": 11,
+        "FF/UF": 2,
+        "SF/FF": 4,
+        "SF/SF": 16,
+        "SF/UF": 9,
+        "UF/FF": 9,
+        "UF/SF": 2,
+        "UF/UF": 20,
+        "end": 1
+      },
+      "orientation": "LAS",
+      "previous": {
+        "FF/FF": 17,
+        "FF/SF": 11,
+        "FF/UF": 2,
+        "SF/FF": 4,
+        "SF/SF": 17,
+        "SF/UF": 9,
+        "UF/FF": 9,
+        "UF/SF": 2,
+        "UF/UF": 20
+      },
+      "same_affine": false,
+      "same_shape": false,
+      "size": [
+        64,
+        64,
+        33,
+        208
+      ],
+      "slope": 1.0,
+      "spacing": [
+        3.0,
+        3.0,
+        3.75,
+        2.0
+      ],
+      "timing": [
+        0,
+        1.9475
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ]
+    },
+    "structural": {
+      "intercept": 511.5078125,
+      "orientation": "RAS",
+      "size": [
+        192,
+        256,
+        256
+      ],
+      "slope": 0.015609979629516602,
+      "spacing": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "type": "<i2",
+      "units": [
+        "mm",
+        "sec"
+      ],
+      "voxels": 12582912
+    }
+  }
+}

@@ -1,0 +1,34 @@
+TaylorPair.lean:36:2: error: Type mismatch: After simplification, term
+  HasDerivAt.div_const (HasDerivAt.fun_add hl hr) 2
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ NormedField.toNormedDivisionRing.toAddCommGroup
+    (NormedAlgebra.toNormedSpace ℝ).toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun x => (kernel k (c + -x) + kernel k (c + x)) / 2) ((kernel (k + 1) (c + -x) + -kernel (k + 1) (c + x)) / 2) x
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (paired k c)
+    ((kernel (k + 1) (c + -x) + -kernel (k + 1) (c + x)) / 2) x
+TaylorPair.lean:44:2: error: Type mismatch: After simplification, term
+  HasDerivAt.div_const (HasDerivAt.fun_sub hl hr) 2
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ NormedField.toNormedDivisionRing.toAddCommGroup
+    (NormedAlgebra.toNormedSpace ℝ).toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun x => (kernel k (c - x) - kernel k (c + x)) / 2) ((kernel (k + 1) (c - x) + kernel (k + 1) (c + x)) / 2) x
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (offsetSlope k c)
+    ((kernel (k + 1) (c - x) + kernel (k + 1) (c + x)) / 2) x
+TaylorPair.lean:58:2: error: No goals to be solved
+TaylorPair.lean:96:6: error: unsolved goals
+k : ℕ
+c μ σ b d : ℝ
+hc : μ < c
+hq : ∀ x ∈ Set.Icc 0 μ, σ * paired (k + 2) c x ≤ b + d * x ^ 2 / 2
+x : ℝ
+hx : -μ ≤ x
+hy : x ≤ μ
+step : ∀ y ∈ Set.Icc 0 μ, σ * offsetSlope (k + 1) c y ≤ b * y + d * y ^ 3 / 6
+step' : ∀ y ∈ Set.Icc 0 μ, σ * paired k c y ≤ σ * kernel k c + b * y ^ 2 / 2 + d * y ^ 4 / 24
+hn : x ≤ 0
+he : σ * paired k c (-x) ≤ σ * kernel k c + b * (-x) ^ 2 / 2 + d * (-x) ^ 4 / 24
+⊢ kernel k (c + -x) = kernel k (c - x)

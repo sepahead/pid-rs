@@ -1,0 +1,8 @@
+XorAtoms.lean:104:9: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.134 = ?m.134
+but is expected to have type
+  True
+in the application
+  And.intro rfl

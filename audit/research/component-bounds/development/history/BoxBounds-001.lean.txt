@@ -1,0 +1,64 @@
+import BoxIntegral
+
+/- Bounds by the two corners of the box and by one selected width. -/
+set_option autoImplicit false
+open Finset MeasureTheory
+open scoped Classical Interval
+noncomputable section
+
+namespace PidOrder
+
+theorem kernel_positive {n : ℕ} (hn : 0 < n) {x : ℝ} (hx : 0 < x) :
+    0 < kernel n x := by
+  cases n with
+  | zero => omega
+  | succ k =>
+    rw [kernel]
+    exact div_pos (by exact_mod_cast Nat.factorial_pos k) (pow_pos hx _)
+
+theorem kernel_decreasing {n : ℕ} (hn : 0 < n) {x y : ℝ} (hx : 0 < x) (h : x ≤ y) :
+    kernel n y ≤ kernel n x := by
+  cases n with
+  | zero => omega
+  | succ k =>
+    simp only [kernel]
+    exact div_le_div_of_nonneg_left (Nat.cast_nonneg _) (pow_pos hx _)
+      (pow_le_pow_left₀ hx.le h _)
+
+variable {α : Type*}
+
+theorem shift_bounds (s : Finset α) (w : α → ℝ) (hw : ∀ i ∈ s, 0 ≤ w i)
+    (n : ℕ) (hn : 0 < n + s.card) {x : ℝ} (hx : 0 < x) :
+    (∏ i ∈ s, w i) * kernel (n+s.card) (x + ∑ i ∈ s, w i) ≤ shiftSum w s n x ∧
+    shiftSum w s n x ≤ (∏ i ∈ s, w i) * kernel (n+s.card) x := by
+  induction s using Finset.induction_on generalizing n x with
+  | empty => simp [shiftSum]
+  | @insert i s hi ih =>
+    have wi := hw i (mem_insert_self ..)
+    have ws : ∀ t ∈ s, 0 ≤ w t := fun t ht => hw t (mem_insert_of_mem ht)
+    have ps := prod_nonneg ws
+    have ss := sum_nonneg ws
+    have hp : 0 < n+1+s.card := by omega
+    have he : n+(insert i s).card = n+1+s.card := by rw [card_insert_of_notMem hi]; omega
+    rw [he, prod_insert hi, sum_insert hi, shift_insert _ _ _ _ hi,
+      ← integrate_shift s ws n hx wi]
+    let low := (∏ j ∈ s, w j) * kernel (n+1+s.card) (x+(w i+∑ j ∈ s, w j))
+    let high := (∏ j ∈ s, w j) * kernel (n+1+s.card) x
+    have h1 : ∀ y ∈ Set.Icc (0 : ℝ) (w i),
+        low ≤ shiftSum w s (n+1) (x+y) ∧ shiftSum w s (n+1) (x+y) ≤ high := by
+      intro y hy
+      have hxy := add_pos_of_pos_of_nonneg hx hy.1
+      obtain ⟨hl, hh⟩ := ih ws (n+1) hp hxy
+      constructor
+      · exact le_trans (mul_le_mul_of_nonneg_left
+          (kernel_decreasing hp (add_pos_of_pos_of_nonneg hxy ss) (by linarith [hy.2])) ps) hl
+      · exact le_trans hh (mul_le_mul_of_nonneg_left
+          (kernel_decreasing hp hx (le_add_of_nonneg_right hy.1)) ps)
+    have hint := integrable_shift s ws (n+1) hx wi
+    have hl := intervalIntegral.integral_mono_on wi
+      (intervalIntegrable_const (c := low)) hint (fun y hy => (h1 y hy).1)
+    have hh := intervalIntegral.integral_mono_on wi
+      hint (intervalIntegrable_const (c := high)) (fun y hy => (h1 y hy).2)
+    rw [intervalIntegral.integral_const, sub_zero, smul_eq_mul] at hl hh
+    simpa only [low, high, mul_assoc] using And.intro hl hh
+

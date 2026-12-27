@@ -1,0 +1,8 @@
+PartitionLimit.lean:25:32: error: unsolved goals
+p : Unit → Bool → ℝ := fun x x_1 => 1 / 2
+K : ℝ
+hK : log 4 < K
+σ : Equiv.Perm (Unit ⊕ Bool)
+g : 0 < K
+m : kept p σ ≤ 1 / 2
+⊢ 2 * (1 / 2 * log 2) = log 2

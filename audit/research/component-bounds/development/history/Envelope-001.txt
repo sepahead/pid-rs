@@ -1,0 +1,13 @@
+Envelope.lean:31:5: error: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Envelope.lean:47:48: error: Function expected at
+  pow_le_one₀ (LT.lt.le hx) (LT.lt.le hy)
+but this term has type
+  x ^ ?m.193 ≤ 1
+
+Note: Expected a function because this term is being applied to the argument
+  k

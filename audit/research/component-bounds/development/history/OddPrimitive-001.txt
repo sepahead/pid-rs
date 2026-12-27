@@ -1,0 +1,35 @@
+OddPrimitive.lean:27:2: error: ring failed, ring expressions not equal
+n : ℕ
+hn : 0 < n
+μ c x : ℝ
+hm : 0 < μ
+hc : μ < c
+hx : -μ ≤ x
+hy : x ≤ μ
+hs : (x * c⁻¹) ^ 2 = (μ * c⁻¹) ^ 2 * (x ^ 2 * (μ ^ 2)⁻¹)
+hl : ((c - x) ^ n)⁻¹ = (c ^ n)⁻¹ * (1 + x * c⁻¹) ^ n * (1 - (μ * c⁻¹) ^ 2 * (x ^ 2 * (μ ^ 2)⁻¹))⁻¹ ^ n
+hr : ((c + x) ^ n)⁻¹ = (c ^ n)⁻¹ * (1 - x * c⁻¹) ^ n * (1 - (μ * c⁻¹) ^ 2 * (x ^ 2 * (μ ^ 2)⁻¹))⁻¹ ^ n
+h1 :
+  (1 + x * c⁻¹) ^ n =
+    (evenOdd n ((μ * c⁻¹) ^ 2 * (x ^ 2 * (μ ^ 2)⁻¹))).1 + x * c⁻¹ * (evenOdd n ((μ * c⁻¹) ^ 2 * (x ^ 2 * (μ ^ 2)⁻¹))).2
+h2 :
+  (1 - x * c⁻¹) ^ n =
+    (evenOdd n ((μ * c⁻¹) ^ 2 * (x ^ 2 * (μ ^ 2)⁻¹))).1 - x * c⁻¹ * (evenOdd n ((μ * c⁻¹) ^ 2 * (x ^ 2 * (μ ^ 2)⁻¹))).2
+he : True
+hi : ↑n * (↑n)⁻¹ = 1
+⊢ ↑(n - 1).factorial * c⁻¹ * c⁻¹ ^ n * x * (evenOdd n ((μ * c⁻¹) ^ 2 * x ^ 2 * (μ ^ 2)⁻¹)).2 *
+            (1 - c⁻¹ ^ 2 * x ^ 2 * μ ^ 2 * μ⁻¹ ^ 2)⁻¹ ^ n *
+          ↑n *
+        (↑n)⁻¹ -
+      c⁻¹ * c⁻¹ ^ n * x * (evenOdd n ((μ * c⁻¹) ^ 2 * x ^ 2 * (μ ^ 2)⁻¹)).2 *
+            (1 - c⁻¹ ^ 2 * x ^ 2 * μ ^ 2 * μ⁻¹ ^ 2)⁻¹ ^ n *
+          ↑(n.succ - 1).factorial *
+        (↑n)⁻¹ =
+    0
+OddPrimitive.lean:24:37: error: This simp argument is unused:
+  Nat.cast_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.add_sub_cancel, he, div_eq_mul_inv] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

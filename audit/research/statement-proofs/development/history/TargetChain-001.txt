@@ -1,0 +1,35 @@
+TargetChain.lean:90:33: error: Type mismatch
+  Eq.symm (Fintype.sum_prod_type ?m.64)
+has type
+  ∑ x, ∑ y, ?m.64 (x, y) = ∑ x, ?m.64 x
+but is expected to have type
+  ∑ y, (firstLaw P).mass (x✝¹, y) = ∑ y, P.mass (x✝¹, y)
+TargetChain.lean:103:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  eventTargetMass ?Q ↑?a ?s ?t
+in the target expression
+  eventTargetMass P (↑a) s (t, u) = prior P t * ∑ r with mgwEvent (↑a) s r, (given P t).mass (r, u)
+
+n : ℕ
+σ : Fin n → Type u_1
+inst✝² : (i : Fin n) → Fintype (σ i)
+τ : Type u_2
+υ : Type u_3
+inst✝¹ : Fintype τ
+inst✝ : Fintype υ
+P : FiniteLaw σ (τ × υ)
+a : Node (Fin n)
+s : (i : Fin n) → σ i
+t : τ
+u : υ
+⊢ eventTargetMass P (↑a) s (t, u) = prior P t * ∑ r with mgwEvent (↑a) s r, (given P t).mass (r, u)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    a
+  has type
+    Node (Fin n)
+  but is expected to have type
+    { a // Finset.Nonempty a ∧ (∀ i ∈ a, i.Nonempty) ∧ minimal a }
+  in the application
+    ↑a

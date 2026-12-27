@@ -1,0 +1,87 @@
+[
+  [
+    "difference",
+    "a - negativePart",
+    "a + negativePart"
+  ],
+  [
+    "cost",
+    "¬b ≤",
+    "b ≤"
+  ],
+  [
+    "reconstruction",
+    "meanPositive P b -",
+    "meanPositive P b +"
+  ],
+  [
+    "sources",
+    "sourceMass P = sourceMass Q →",
+    ""
+  ],
+  [
+    "conditional",
+    "given L t",
+    "secondLaw L"
+  ],
+  [
+    "chain",
+    "prior L t * meanAtom",
+    "1 * meanAtom"
+  ],
+  [
+    "subset",
+    "with acceptsSet",
+    "with ¬acceptsSet"
+  ],
+  [
+    "total",
+    "coverage W f a",
+    "(1 - coverage W f a)"
+  ],
+  [
+    "increment",
+    "(∀ m, f m ⊆ g m) → ",
+    ""
+  ],
+  [
+    "removal",
+    "∧ ¬acceptsSet",
+    "∧ acceptsSet"
+  ],
+  [
+    "pool",
+    "pool P Z low",
+    "pool P Z high"
+  ],
+  [
+    "pair",
+    "(false,true) * atoms",
+    "(true,false) * atoms"
+  ],
+  [
+    "separate",
+    "separate U → ",
+    ""
+  ],
+  [
+    "copies",
+    "id id = 0 ∧",
+    "id id = Real.log 2 ∧"
+  ],
+  [
+    "support",
+    "constantGuess < 0",
+    "constantGuess ≥ 0"
+  ],
+  [
+    "reveal",
+    "id) = 0 ∧",
+    "id) > 0 ∧"
+  ],
+  [
+    "unused",
+    "true = 0 ∧",
+    "true = 1 ∧"
+  ]
+]

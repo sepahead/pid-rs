@@ -1,0 +1,23 @@
+"""Exact finite comparisons for two-bit instruments. No fitting on test rows."""
+
+def frequency(table, code):
+    """Likelihood under a forecast. The exact product fixes every comparison."""
+    need(len(code) == 4, "incomplete probability")
+    like = F(1)
+    loss = D(0)
+    square = F(0)
+    for (n, h), p in zip(table, code, strict=True):
+        if not n+h:
+            continue
+        need(p is not None and 0 <= p <= 1, "forecast range")
+        for weight, prob in ((n, 1-p), (h, p)):
+            if weight:
+                need(prob > 0, "zero observed probability")
+                like *= prob**weight
+                loss -= weight*ln(prob)
+                square += weight*(1-prob)**2
+    size = sum(map(sum, table))
+    return like, loss/size, square/size
+
+
+                need(exact[:3] == score(test, fitted(train,side))[:3], "structural forecast")

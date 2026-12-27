@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check discovery and report pairing from the index. Run after staging the guides."""
 from collections import Counter, defaultdict
+from hashlib import sha256
 from pathlib import Path, PurePosixPath
 import json
 import re
@@ -40,6 +41,8 @@ def required(paths):
     for name in paths:
         p = PurePosixPath(name)
         parts = p.parts
+        if parts[0] == "output" and p.suffix.lower() in {".md", ".markdown"}:
+            result.add(name)
         if p.name == README or (len(parts) == 1 and p.suffix.lower() in {".md", ".markdown", ".pdf"}
                                 and name != "CLAUDE.md"):
             result.add(name)
@@ -83,22 +86,106 @@ def registered(text):
     return result
 
 
-def labelled_links(node):
+def labelled_links(node, labels, headings, line=1, table=False):
     if isinstance(node, dict):
-        if node.get("t") == "Link":
-            require(PARSER["inline_text"](node["c"][1]).strip(), "empty link label")
+        line = PARSER["node_line"](node, line)
+        kind = node.get("t")
+        if kind == "Link":
+            text = PARSER["inline_text"](node["c"][1]).strip()
+            require(text, "empty link label")
+            labels[line].append((text, node["c"][2][0], table))
+        if kind == "Header":
+            headings[line] = PARSER["inline_text"](node["c"][2])
         for value in node.values():
-            labelled_links(value)
+            labelled_links(value, labels, headings, line, table or kind == "Table")
     elif isinstance(node, list):
         for value in node:
-            labelled_links(value)
+            labelled_links(value, labels, headings, line, table)
 
 
 def extract(pandoc, name, text):
     src = PurePosixPath(name)
     doc = PARSER["parse_markdown"](pandoc, src, text.encode())
-    labelled_links(doc)
-    return PARSER["extract_markdown"](src, doc)[0]
+    labels, headings = defaultdict(list), {}
+    labelled_links(doc, labels, headings)
+    return PARSER["extract_markdown"](src, doc)[0], labels, headings
+
+
+APPLICATIONS = MAP + "applications.json"
+ROUTES = "546dc3274ca5410c1ed4155aafbacf1c22cf5f8ff554391aeaf3063051a14e86"
+
+
+def check_applications(raw, topics, source, visible, headings):
+    require(sha256(raw.encode()).hexdigest() == ROUTES, "application register changed")
+    routes = json.loads(raw)
+    titles = {group + str(i): statement[1] for group, topic in topics.items()
+              for i, statement in enumerate(topic["statements"], 1)}
+    uses, links, order = routes["applications"], routes["links"], routes["order"]
+    require(len(uses) == 18 and set(uses) == set(routes["contribution"]) and
+            set(routes["explain"]) == set(order) and len(set(order)) == len(order) == 10 and
+            set(routes["return"]) == set(order) <= set(links) <= titles.keys() and
+            set(uses) == set(routes["decisions"]) and
+            {code for row in uses.values() for code in row} == set(links), "application coverage")
+    lines = [""] + source.splitlines()
+
+    def heading(title):
+        require(lines.count(title) == 1, "application heading " + title)
+        number = lines.index(title)
+        require(headings.get(number) == title.lstrip("# "), "hidden heading " + title)
+        return number
+
+    start = heading("## What worked in applications?")
+    table = heading("## Ten mathematical results and what they let us decide")
+    evidence = heading("### How to read the evidence")
+    end = heading("## Two shorter decision examples")
+    require(end < heading("## What pid-rs adds to shared exclusions"), "decision examples")
+    require(start < table < evidence < end, "application order")
+    seen = []
+    section = None
+    for i in range(start + 1, table):
+        if lines[i].startswith("### "):
+            name = heading(lines[i])
+            section = "#" + PARSER["github_slug"](headings[name])
+        if not (lines[i].startswith("| ") and "](" in lines[i]):
+            continue
+        row = visible.get(i, [])
+        require(row and all(cell[2] for cell in row), "hidden application row")
+        title, target, _ = row[0]
+        require(title in uses and [target, section] == routes["decisions"][title],
+                "application evidence " + title)
+        role = routes["contribution"][title]
+        require(lines[i].count(" | **" + role + "** ") == 1, "application role " + title)
+        seen.append(title)
+        got = [(match[1], url) for label, url, _ in row
+               if (match := re.match(r"^([A-J][1-9]\d*)\b", label))]
+        require(got == [(code, links[code]) for code in uses[title]], "application results " + title)
+    require(Counter(seen) == Counter(uses.keys()), "application rows")
+
+    ranks = [i for i in range(table + 1, evidence) if lines[i].startswith("| ") and "](" in lines[i]]
+    starts = [i for i in range(evidence + 1, end) if lines[i].startswith("### ")]
+    require(len(ranks) == len(starts) == len(order), "rank count")
+    for pos, (code, row, a, b) in enumerate(zip(order, ranks, starts, starts[1:] + [end], strict=True), 1):
+        heading(lines[a])
+        prefix = f"{pos}. "
+        question = headings[a].removeprefix(prefix)
+        require(lines[row].startswith(f"| {pos} | [") and headings[a].startswith(prefix) and
+                visible.get(row) == [(code + ". " + question, links[code], True)] and
+                links[code] == "#" + PARSER["github_slug"](headings[a]), "rank route " + code)
+        section_text = " ".join(" ".join(lines[a + 1:b]).split())
+        require(section_text.count(f"**{code}. {titles[code]}.**") == 1, "rank statement " + code)
+        first = [i for i in range(a + 1, b) if lines[i].startswith("**Explain first.**")]
+        require(len(first) == 1, "prerequisite paragraph " + code)
+        left = first[0]
+        right = next((i for i in range(left, b) if not lines[i].strip()), b)
+        actual = [link for i in range(left, right) for link in visible.get(i, [])]
+        expected = [(k, links[k] if k in order else MAP + "SCOPE.md#" + k.lower(), False)
+                    for k in routes["explain"][code]]
+        require(actual == expected, "prerequisite links " + code)
+        returns = [i for i in range(a + 1, b) if lines[i].startswith("**Application.**")]
+        require(len(returns) == 1 and len(visible.get(returns[0], [])) == 1 and
+                visible[returns[0]][0][1] == routes["return"][code] and
+                any(code in uses[key] and routes["decisions"][key][1] == routes["return"][code]
+                    for key in uses), "application return " + code)
 
 
 def validate(paths, data, pandoc):
@@ -114,8 +201,8 @@ def validate(paths, data, pandoc):
             require(any(name.startswith(group + "/" + folder + "/") for name in needed),
                     "no entry point for " + folder)
 
-    root = extract(pandoc, README, data[README])
-    index = extract(pandoc, INDEX, data[INDEX])
+    root, visible, headings = extract(pandoc, README, data[README])
+    index, index_labels, _ = extract(pandoc, INDEX, data[INDEX])
     require(any(x.target == INDEX and x.kind == "markdown-link" for x in root),
             "index detached")
     require(any(x.target == "assets/logo-dark.svg" and x.kind == "html-srcset" for x in root)
@@ -148,6 +235,16 @@ def validate(paths, data, pandoc):
                             "historical status")
                 counts[pdf] += 1
     require(counts == Counter(reports.keys()), "report rows differ")
+    for old in (True, False):
+        name = "Earlier" if old else "Current"
+        pdf = "output/pdf/mathematical-results-guide" + ("" if old else "-current") + ".pdf"
+        expected = f"| {name} mathematical results guide | [Source]({reports[pdf]}) | [PDF]({pdf}) |"
+        require(any(h == expected and (i > historical if old else i < historical)
+                    and lines[i] == [reports[pdf], pdf] for i, h in enumerate(history, 1)), "guide edition")
+    old_print = [(i, label) for i, entries in index_labels.items()
+                 for label, url, _ in entries if url == EARLIER]
+    require(len(old_print) == 1 and old_print[0][0] > historical and
+            old_print[0][1] == "earlier print, later rebuilt", "print edition")
     needed |= set(reports.values()) | set(reports)
     require(not needed - paths, "missing file " + str(sorted(needed - paths)))
     require(not needed - set(links), "missing route " + str(sorted(needed - set(links))))
@@ -156,6 +253,7 @@ def validate(paths, data, pandoc):
     total = sum(len(t["statements"]) for t in topics.values())
     require(data[README].count(f"map groups {total} selected") == 1 and
             data[MAP + README].count(f"each of {total} selected") == 1, "map totals")
+    check_applications(data[APPLICATIONS], topics, data[README], visible, headings)
     version = tomllib.loads(data["Cargo.toml"])["workspace"]["package"]["rust-version"]
     require(f"Rust {version} or later" in data[README] and f"(MSRV) is {version}." in data[README],
             "minimum Rust version")
@@ -208,7 +306,43 @@ def self_test(paths, data, pandoc):
     reject("report rows differ", INDEX, row, row + "\n" + row)
     reject("report rows differ", INDEX, row, "")
     reject("duplicate report", REGISTER, '"angular-unit-boundary"', '"angular-quadrature-grid"')
-    require(tests == 22, "wrong control total")
+    reject("missing route", add="output/new-result.md")
+    reject("missing route", add="output/unpublished/study.MARKDOWN")
+    reject("guide edition", INDEX, "Earlier mathematical results guide", "Current mathematical results guide")
+    reject("guide edition", INDEX, "Current mathematical results guide", "Earlier mathematical results guide")
+    reject("print edition", INDEX, "earlier print, later rebuilt", "current formal proof")
+    reject("application register", APPLICATIONS, '"G13"', '"G2"')
+    reject("application evidence", README, "[What must a sensor send?]", "[What can we predict?]")
+    app, = [v for v in data[README].splitlines() if v.startswith("| **3. [Did a simulator")]
+    reject("application rows", README, app + "\n", "")
+    reject("application rows", README, app, app + "\n" + app)
+    target = "[G2 limits disagreement after renaming](#1-can-we-recover-the-labels)"
+    for hidden in ("", "`" + target + "`", "<!-- " + target + " -->",
+                   target.replace("G2 ", "G1 "), target.replace("#1-can-we-recover-the-labels",
+                                                                 "#2-what-must-a-controller-retain")):
+        reject("application results", README, target, hidden)
+    reject("rank route", README, "| 1 | [G2. Can we recover", "| 1 | [G1. Can we recover")
+    reject("rank count", README, "### 2. What must a controller retain?", "## 2. What must a controller retain?")
+    reject("rank statement", README, "**G2. Sharp bound", "**G2. Loose bound")
+    reject("application return", README, "[simulation of spike delivery](#the-five-most-useful-results-in-order)",
+           "[simulation of spike delivery](#can-we-trust-the-numbers)")
+    reject("application role", README, " | **Error bound.** ", " | **Proof of failure.** ")
+    reject("prerequisite paragraph", README, "**Explain first.** Show an example",
+           "**To understand.** Show an example")
+    needed = "[A8](audit/research/result-map/SCOPE.md#a8)"
+    for hidden in ("", "`" + needed + "`", "<!-- " + needed + " -->",
+                   needed.replace("[A8]", "[A9]"), needed.replace("#a8", "#a9")):
+        reject("prerequisite links", README, needed, hidden)
+    reject("prerequisite links", README, "[C5](#4-can-we-check-a-reported-sign)",
+           "[C5](#2-what-must-a-controller-retain)")
+    mri, = [v for v in data[README].splitlines() if v.startswith("| [Can a brain scan retain")]
+    reject("application rows", README, mri + "\n", "")
+    reject("application role", README, " | **Guarantee from two means.** ",
+           " | **Found a better scanner.** ")
+    reject("application results", README, "[G2 bounds the best error]",
+           "[G1 bounds the best error]")
+    reject("application evidence", README, mri, mri.replace("quantitative/README.md", "README.md"))
+    require(tests == 52, "wrong control total")
     print(tests, "guide changes rejected for the expected reasons")
 
 
@@ -220,7 +354,7 @@ def main():
     entries = PARSER["read_index"](ROOT)
     paths = {str(p) for p in entries}
     data = {}
-    for key in (README, INDEX, REGISTER, "Cargo.toml", MAP + README, MAP + "topics.json"):
+    for key in (README, INDEX, REGISTER, APPLICATIONS, "Cargo.toml", MAP + README, MAP + "topics.json"):
         path = PurePosixPath(key)
         blob = PARSER["read_blob"](ROOT, entries[path])
         require(blob == PARSER["read_stable_worktree_file"](ROOT, path), "unstaged " + key)

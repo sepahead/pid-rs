@@ -9,6 +9,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import io
+import importlib.machinery
+import importlib.util
 import json
 import logging
 import math
@@ -632,10 +634,12 @@ PYTHON_PIN: dict = {
     "sha256": "6463bf4bc31d94a758f6bec34b28c89bcf5f56f73e7122dd7223cdffa93499fc"
 }
 PYPDF_PIN: dict = {
-    "files": 57,
-    "sha256": "658fbfc01516c9d8c3c08e5334919decdae4977150e78463488dce6468bb42fc",
-    "version": "6.16.1"
+    "files": 60,
+    "inventory_sha256": "b4cb85d39685876bbbbaf4a1fe43e46732d66bf0f9f87bd2065b59c4a11550f1",
+    "sha256": "9cdea7d48a2a9413366c2de6ab51dc9ad6c586aff3cc738ae5b9b12083d482c2",
+    "version": "7.4.2"
 }
+READER_PROFILE = "audit/formal/latex/prefix-mgw-bias/reader-source-v3.json"
 BODY_PIN: dict = {
     "bytes": 59183,
     "sha256": "5a2ed645129b40ee47aca136898f69f454d18f05b3095bbbd0f0452a49377a89"
@@ -1103,16 +1107,77 @@ def build_one(work: Path, sources: dict[str, bytes], tools: dict[str, str],
     return raw
 
 
-def parser_identity() -> None:
-    checked_file(Path(sys.executable).resolve(strict=True), PYTHON_PIN, tool=True)
-    import pypdf
-    require(pypdf.__version__ == "6.16.1", "pypdf version differs")
-    package = Path(pypdf.__file__).resolve().parent
-    roster = [{"path": str(p.relative_to(package)), "sha256": sha256(p.read_bytes())}
-              for p in sorted(package.rglob("*.py"))]
+def reader_sources(package: Path) -> None:
+    require(package.is_absolute() and package.resolve(strict=True) == package
+            and package.is_dir(), "indirect reader package")
+    raw = (ROOT / READER_PROFILE).read_bytes()
+    require(sha256(raw) == PYPDF_PIN["inventory_sha256"], "pypdf inventory differs")
+    inputs = json.loads(raw)
+    require(inputs["version"] == PYPDF_PIN["version"] and len(inputs["files"]) == 61,
+            "pypdf inventory version or count differs")
+    paths = sorted(package.rglob("*"))
+    require(not any(p.is_symlink() or p.name == "__pycache__"
+                    or not (p.is_dir() or p.is_file()) for p in paths),
+            "indirect or cached pypdf source")
+    inventory = {p.relative_to(package).as_posix(): p for p in paths if p.is_file()}
+    require(inventory.keys() == inputs["files"].keys(), "pypdf file list differs")
+    roster = []
+    for name, path in inventory.items():
+        data = path.read_bytes()
+        digest = sha256(data)
+        require({"bytes": len(data), "sha256": digest} == inputs["files"][name],
+                "pypdf source bytes differ")
+        if name.endswith(".py"):
+            roster.append({"path": name, "sha256": digest})
     require(len(roster) == PYPDF_PIN["files"] and
             sha256(json.dumps(roster, sort_keys=True, separators=(",", ":")).encode()) == PYPDF_PIN["sha256"],
             "pypdf source package differs")
+
+
+def reader_modules() -> dict:
+    checked_file(Path(sys.executable).resolve(strict=True), PYTHON_PIN, tool=True)
+    package = Path(sys.prefix) / "lib/python3.14/site-packages/pypdf"
+    reader_sources(package)
+    members = {n: m for n, m in tuple(sys.modules.items()) if n == "pypdf" or n.startswith("pypdf.")}
+    require("pypdf" in members and members["pypdf"].__version__ == PYPDF_PIN["version"],
+            "pypdf version differs")
+    for name, module in members.items():
+        relative = Path(*name.split(".")[1:])
+        target = (package / relative / "__init__.py" if hasattr(module, "__path__")
+                  else package / relative.with_suffix(".py"))
+        require(type(getattr(module, "__file__", None)) is str
+                and Path(module.__file__).resolve(strict=True) == target
+                and module.__spec__.origin == str(target)
+                and type(module.__loader__) is importlib.machinery.SourceFileLoader,
+                "pypdf import route differs")
+    return members
+
+
+def recheck_parser(admitted: dict) -> None:
+    observed = reader_modules()
+    require(admitted.keys() == observed.keys() and all(observed[n] is m for n, m in admitted.items()),
+            "pypdf module identity changed")
+
+
+def parser_identity() -> dict:
+    checked_file(Path(sys.executable).resolve(strict=True), PYTHON_PIN, tool=True)
+    require(sys.flags.isolated and sys.dont_write_bytecode and sys.pycache_prefix is None,
+            "requires isolated Python without a bytecode prefix or writes")
+    require(not any(s == "pypdf" or s.startswith("pypdf.") for s in sys.modules),
+            "ambient pypdf module")
+    package = Path(sys.prefix) / "lib/python3.14/site-packages/pypdf"
+    spec = importlib.util.find_spec("pypdf")
+    require(spec is not None and type(spec.loader) is importlib.machinery.SourceFileLoader
+            and spec.origin == str(package / "__init__.py")
+            and list(spec.submodule_search_locations or ()) == [str(package)],
+            "pypdf import origin differs")
+    reader_sources(package)
+    import pypdf
+    # These three modules first load when the selected stream is decoded.
+    for name in ("pypdf.filters", "pypdf._codecs._predictors", "pypdf._codecs._codecs"):
+        importlib.import_module(name)
+    require(pypdf is sys.modules["pypdf"], "pypdf import identity differs")
+    return reader_modules()
 
 
 def admitted_inputs(tex_root: Path) -> tuple[dict[str, bytes], dict[str, str]]:
@@ -1131,7 +1196,6 @@ def admitted_inputs(tex_root: Path) -> tuple[dict[str, bytes], dict[str, str]]:
     require(AUTHOR in sources[SOURCE].decode().splitlines()[2], "canonical source author differs")
     for path, pin in NATIVE_INPUTS.items():
         checked_file(tex_root / relative_path(path), pin, tool=True)
-    parser_identity()
     tools = {}
     for name, pin in TOOL_PINS.items():
         path = shutil.which(name)
@@ -1166,6 +1230,7 @@ def main() -> int:
         deadline_check(args.deadline, initial=True)
         tex_root = args.tex_root.resolve(strict=True)
         script = Path(__file__).read_bytes()
+        admitted = parser_identity()
         sources, tools = admitted_inputs(tex_root)
         committed = checked_file(ROOT / PDF, PDF_PIN)
         # Refuse before native work if the selected public artifact is semantically inadmissible.
@@ -1183,6 +1248,7 @@ def main() -> int:
         second = build_one(work / "second", sources, tools, tex_root, work, args.deadline)
         check_pdf_relation(first, second, committed)
         later_sources, later_tools = admitted_inputs(tex_root)
+        recheck_parser(admitted)
         require(later_sources == sources and later_tools == tools and Path(__file__).read_bytes() == script,
                 "publication input or controller changed during execution")
         checked_file(ROOT / PDF, PDF_PIN)

@@ -1,0 +1,2 @@
+39477 grid checks, 3924 local and 504 averaged component intervals, 252 exact signs.
+All six component methods and eight sign comparisons agree with the stored results.

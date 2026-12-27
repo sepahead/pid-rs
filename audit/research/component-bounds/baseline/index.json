@@ -1,0 +1,1206 @@
+{
+  "PidOrder.covered": [
+    "BoxOrder",
+    "def"
+  ],
+  "PidOrder.mem_covered": [
+    "BoxOrder",
+    "theorem"
+  ],
+  "PidOrder.covers_more": [
+    "BoxOrder",
+    "theorem"
+  ],
+  "PidOrder.full_covered": [
+    "BoxOrder",
+    "theorem"
+  ],
+  "PidOrder.empty_uncovered": [
+    "BoxOrder",
+    "theorem"
+  ],
+  "PidOrder.covered_order": [
+    "BoxOrder",
+    "theorem"
+  ],
+  "PidOrder.gaps": [
+    "BoxOrder",
+    "def"
+  ],
+  "PidOrder.mem_gaps": [
+    "BoxOrder",
+    "theorem"
+  ],
+  "PidOrder.extend_gap": [
+    "BoxOrder",
+    "theorem"
+  ],
+  "PidOrder.gaps_nonempty": [
+    "BoxOrder",
+    "theorem"
+  ],
+  "PidOrder.no_common_gap": [
+    "BoxOrder",
+    "theorem"
+  ],
+  "PidOrder.strict_cross": [
+    "BoxOrder",
+    "theorem"
+  ],
+  "PidOrder.firstSets": [
+    "BoxOrder",
+    "def"
+  ],
+  "PidOrder.below_first": [
+    "BoxOrder",
+    "theorem"
+  ],
+  "PidOrder.node_exists": [
+    "BoxOrder",
+    "theorem"
+  ],
+  "PidOrder.eventSum": [
+    "BoxOrder",
+    "def"
+  ],
+  "PidOrder.exclusions": [
+    "BoxOrder",
+    "def"
+  ],
+  "PidOrder.covered_add": [
+    "BoxOrder",
+    "theorem"
+  ],
+  "PidOrder.extended_sum": [
+    "BoxOrder",
+    "theorem"
+  ],
+  "PidOrder.coefficient": [
+    "BoxOrder",
+    "theorem"
+  ],
+  "PidOrder.localized": [
+    "BoxOrder",
+    "theorem"
+  ],
+  "PidOrder.kernel": [
+    "BoxIntegral",
+    "def"
+  ],
+  "PidOrder.kernel_slope": [
+    "BoxIntegral",
+    "theorem"
+  ],
+  "PidOrder.shiftSum": [
+    "BoxIntegral",
+    "def"
+  ],
+  "PidOrder.shift_insert": [
+    "BoxIntegral",
+    "theorem"
+  ],
+  "PidOrder.shift_slope": [
+    "BoxIntegral",
+    "theorem"
+  ],
+  "PidOrder.integrable_shift": [
+    "BoxIntegral",
+    "theorem"
+  ],
+  "PidOrder.integrate_shift": [
+    "BoxIntegral",
+    "theorem"
+  ],
+  "PidOrder.nestedBox": [
+    "BoxIntegral",
+    "def"
+  ],
+  "PidOrder.shift_integral": [
+    "BoxIntegral",
+    "theorem"
+  ],
+  "PidOrder.atom_integral": [
+    "BoxIntegral",
+    "theorem"
+  ],
+  "PidOrder.kernel_positive": [
+    "BoxBounds",
+    "theorem"
+  ],
+  "PidOrder.kernel_decreasing": [
+    "BoxBounds",
+    "theorem"
+  ],
+  "PidOrder.shift_bounds": [
+    "BoxBounds",
+    "theorem"
+  ],
+  "PidOrder.shift_nonneg": [
+    "BoxBounds",
+    "theorem"
+  ],
+  "PidOrder.shift_zero": [
+    "BoxBounds",
+    "theorem"
+  ],
+  "PidOrder.shift_singleton": [
+    "BoxBounds",
+    "theorem"
+  ],
+  "PidOrder.event_positive": [
+    "BoxBounds",
+    "theorem"
+  ],
+  "PidOrder.component_zero": [
+    "BoxBounds",
+    "theorem"
+  ],
+  "PidOrder.component_nonneg": [
+    "BoxBounds",
+    "theorem"
+  ],
+  "PidOrder.component_positive": [
+    "BoxBounds",
+    "theorem"
+  ],
+  "PidOrder.one_width_bound": [
+    "BoxBounds",
+    "theorem"
+  ],
+  "PidOrder.rectangle_bounds": [
+    "BoxBounds",
+    "theorem"
+  ],
+  "PidOrder.PatternLaw": [
+    "BoxSupport",
+    "structure"
+  ],
+  "PidOrder.transfer": [
+    "BoxSupport",
+    "theorem"
+  ],
+  "PidOrder.same": [
+    "BoxSupport",
+    "def"
+  ],
+  "PidOrder.covered_iff": [
+    "BoxSupport",
+    "theorem"
+  ],
+  "PidOrder.groupLaw": [
+    "BoxSupport",
+    "def"
+  ],
+  "PidOrder.grouped_event": [
+    "BoxSupport",
+    "theorem"
+  ],
+  "PidOrder.marginal_pos": [
+    "BoxSupport",
+    "theorem"
+  ],
+  "PidOrder.restricted": [
+    "BoxSupport",
+    "def"
+  ],
+  "PidOrder.restricted_total": [
+    "BoxSupport",
+    "theorem"
+  ],
+  "PidOrder.restricted_nonneg": [
+    "BoxSupport",
+    "theorem"
+  ],
+  "PidOrder.restricted_pos": [
+    "BoxSupport",
+    "theorem"
+  ],
+  "PidOrder.givenSource": [
+    "BoxSupport",
+    "def"
+  ],
+  "PidOrder.givenTarget": [
+    "BoxSupport",
+    "def"
+  ],
+  "PidOrder.informative": [
+    "BoxSupport",
+    "theorem"
+  ],
+  "PidOrder.misinformative": [
+    "BoxSupport",
+    "theorem"
+  ],
+  "PidOrder.conditional_support": [
+    "BoxSupport",
+    "theorem"
+  ],
+  "PidOrder.local_nonneg": [
+    "BoxSupport",
+    "theorem"
+  ],
+  "PidOrder.local_criterion": [
+    "BoxSupport",
+    "theorem"
+  ],
+  "PidOrder.local_transfer": [
+    "BoxSupport",
+    "theorem"
+  ],
+  "PidOrder.weighted_nonneg": [
+    "BoxSupport",
+    "theorem"
+  ],
+  "PidOrder.mean_nonneg": [
+    "BoxSupport",
+    "theorem"
+  ],
+  "PidOrder.mean_zero_iff": [
+    "BoxSupport",
+    "theorem"
+  ],
+  "PidOrder.mean_criterion": [
+    "BoxSupport",
+    "theorem"
+  ],
+  "PidOrder.mean_transfer": [
+    "BoxSupport",
+    "theorem"
+  ],
+  "PidOrder.atoms_equiv": [
+    "Relabel",
+    "theorem"
+  ],
+  "PidOrder.transport": [
+    "Relabel",
+    "def"
+  ],
+  "PidOrder.transport_row": [
+    "Relabel",
+    "theorem"
+  ],
+  "PidOrder.Respects": [
+    "Relabel",
+    "structure"
+  ],
+  "PidOrder.renamed_masses": [
+    "Relabel",
+    "theorem"
+  ],
+  "PidOrder.renamed_components": [
+    "Relabel",
+    "theorem"
+  ],
+  "PidOrder.renamed_means": [
+    "Relabel",
+    "theorem"
+  ],
+  "PidOrder.branchMap": [
+    "Permutation",
+    "def"
+  ],
+  "PidOrder.mem_branch": [
+    "Permutation",
+    "theorem"
+  ],
+  "PidOrder.unmap_branch": [
+    "Permutation",
+    "theorem"
+  ],
+  "PidOrder.nodeMap": [
+    "Permutation",
+    "def"
+  ],
+  "PidOrder.mem_nodeMap": [
+    "Permutation",
+    "theorem"
+  ],
+  "PidOrder.unmap_node": [
+    "Permutation",
+    "theorem"
+  ],
+  "PidOrder.nodeMap_mono": [
+    "Permutation",
+    "theorem"
+  ],
+  "PidOrder.nodeIso": [
+    "Permutation",
+    "def"
+  ],
+  "PidOrder.outcomeIso": [
+    "Permutation",
+    "def"
+  ],
+  "PidOrder.rename_values": [
+    "Permutation",
+    "theorem"
+  ],
+  "PidOrder.rename_local": [
+    "Permutation",
+    "theorem"
+  ],
+  "PidOrder.rename_average": [
+    "Permutation",
+    "theorem"
+  ],
+  "PidOrder.posterior_prior": [
+    "XorAtoms",
+    "theorem"
+  ],
+  "PidOrder.BitRow": [
+    "XorAtoms",
+    "abbrev"
+  ],
+  "PidOrder.parity": [
+    "XorAtoms",
+    "def"
+  ],
+  "PidOrder.parityLaw": [
+    "XorAtoms",
+    "def"
+  ],
+  "PidOrder.eitherBit": [
+    "XorAtoms",
+    "def"
+  ],
+  "PidOrder.either_contains": [
+    "XorAtoms",
+    "theorem"
+  ],
+  "PidOrder.either_low": [
+    "XorAtoms",
+    "theorem"
+  ],
+  "PidOrder.either_event": [
+    "XorAtoms",
+    "theorem"
+  ],
+  "PidOrder.parity_mean": [
+    "XorAtoms",
+    "theorem"
+  ],
+  "PidOrder.parity_filtered": [
+    "XorAtoms",
+    "theorem"
+  ],
+  "PidOrder.parity_supported": [
+    "XorAtoms",
+    "theorem"
+  ],
+  "PidOrder.parity_masses": [
+    "XorAtoms",
+    "theorem"
+  ],
+  "PidOrder.negative_local": [
+    "XorAtoms",
+    "theorem"
+  ],
+  "PidOrder.negative_mean": [
+    "XorAtoms",
+    "theorem"
+  ],
+  "PidOrder.upperTwo": [
+    "Switch",
+    "def"
+  ],
+  "PidOrder.upperFour": [
+    "Switch",
+    "def"
+  ],
+  "PidOrder.secondFactor": [
+    "Switch",
+    "def"
+  ],
+  "PidOrder.fourthFactor": [
+    "Switch",
+    "def"
+  ],
+  "PidOrder.rate": [
+    "Switch",
+    "def"
+  ],
+  "PidOrder.steps": [
+    "Switch",
+    "def"
+  ],
+  "PidOrder.comparison": [
+    "Switch",
+    "def"
+  ],
+  "PidOrder.steps_identity": [
+    "Switch",
+    "theorem"
+  ],
+  "PidOrder.comparison_identity": [
+    "Switch",
+    "theorem"
+  ],
+  "PidOrder.inv_shift": [
+    "Switch",
+    "theorem"
+  ],
+  "PidOrder.upperTwo_scaled": [
+    "Switch",
+    "theorem"
+  ],
+  "PidOrder.upperFour_scaled": [
+    "Switch",
+    "theorem"
+  ],
+  "PidOrder.endpoint_difference": [
+    "Switch",
+    "theorem"
+  ],
+  "PidOrder.multiplier_positive": [
+    "Switch",
+    "theorem"
+  ],
+  "PidOrder.endpoint_comparison": [
+    "Switch",
+    "theorem"
+  ],
+  "PidOrder.rate_deriv": [
+    "SwitchRate",
+    "theorem"
+  ],
+  "PidOrder.rate_strict": [
+    "SwitchRate",
+    "theorem"
+  ],
+  "PidOrder.steps_anti": [
+    "SwitchRate",
+    "theorem"
+  ],
+  "PidOrder.comparison_strict": [
+    "SwitchRate",
+    "theorem"
+  ],
+  "PidOrder.comparison_zero": [
+    "SwitchRate",
+    "theorem"
+  ],
+  "PidOrder.comparison_continuous": [
+    "SwitchRate",
+    "theorem"
+  ],
+  "PidOrder.comparison_positive": [
+    "SwitchRate",
+    "theorem"
+  ],
+  "PidOrder.unique_threshold": [
+    "SwitchRate",
+    "theorem"
+  ],
+  "PidOrder.threshold_sides": [
+    "SwitchRate",
+    "theorem"
+  ],
+  "PidOrder.moment_factors": [
+    "Envelope",
+    "theorem"
+  ],
+  "PidOrder.compare_factors": [
+    "Envelope",
+    "theorem"
+  ],
+  "PidOrder.cutoff_ineq": [
+    "Envelope",
+    "theorem"
+  ],
+  "PidOrder.cutoff_data": [
+    "Envelope",
+    "theorem"
+  ],
+  "PidOrder.compare_cutoff": [
+    "Envelope",
+    "theorem"
+  ],
+  "PidOrder.upperFour_strict": [
+    "Envelope",
+    "theorem"
+  ],
+  "PidOrder.two_redundant": [
+    "Envelope",
+    "theorem"
+  ],
+  "PidOrder.halfRange": [
+    "Moment",
+    "def"
+  ],
+  "PidOrder.variance": [
+    "Moment",
+    "def"
+  ],
+  "PidOrder.centralFour": [
+    "Moment",
+    "def"
+  ],
+  "PidOrder.fourth_sum_le": [
+    "Moment",
+    "theorem"
+  ],
+  "PidOrder.fourth_positive": [
+    "Moment",
+    "theorem"
+  ],
+  "PidOrder.fourth_one": [
+    "Moment",
+    "theorem"
+  ],
+  "PidOrder.fourth_support": [
+    "Moment",
+    "theorem"
+  ],
+  "PidOrder.valid_factors": [
+    "Moment",
+    "theorem"
+  ],
+  "PidOrder.upper_minimum": [
+    "Moment",
+    "theorem"
+  ],
+  "PidOrder.derivative_order": [
+    "TaylorPair",
+    "theorem"
+  ],
+  "PidOrder.paired": [
+    "TaylorPair",
+    "def"
+  ],
+  "PidOrder.offsetSlope": [
+    "TaylorPair",
+    "def"
+  ],
+  "PidOrder.paired_deriv": [
+    "TaylorPair",
+    "theorem"
+  ],
+  "PidOrder.offsetSlope_deriv": [
+    "TaylorPair",
+    "theorem"
+  ],
+  "PidOrder.paired_mono": [
+    "TaylorPair",
+    "theorem"
+  ],
+  "PidOrder.paired_zero": [
+    "TaylorPair",
+    "theorem"
+  ],
+  "PidOrder.twice_derivative": [
+    "TaylorPair",
+    "theorem"
+  ],
+  "PidOrder.majorant": [
+    "TaylorPolynomial",
+    "def"
+  ],
+  "PidOrder.primitive": [
+    "TaylorPolynomial",
+    "def"
+  ],
+  "PidOrder.primitive_deriv": [
+    "TaylorPolynomial",
+    "theorem"
+  ],
+  "PidOrder.polynomial_step": [
+    "TaylorPolynomial",
+    "theorem"
+  ],
+  "PidOrder.half_insert": [
+    "TaylorPolynomial",
+    "theorem"
+  ],
+  "PidOrder.variance_insert": [
+    "TaylorPolynomial",
+    "theorem"
+  ],
+  "PidOrder.fourth_insert": [
+    "TaylorPolynomial",
+    "theorem"
+  ],
+  "PidOrder.step_scaled": [
+    "TaylorPolynomial",
+    "theorem"
+  ],
+  "PidOrder.shiftPair": [
+    "TaylorShift",
+    "def"
+  ],
+  "PidOrder.shiftPrimitive": [
+    "TaylorShift",
+    "def"
+  ],
+  "PidOrder.shiftPrimitive_deriv": [
+    "TaylorShift",
+    "theorem"
+  ],
+  "PidOrder.shiftPrimitive_difference": [
+    "TaylorShift",
+    "theorem"
+  ],
+  "PidOrder.shift_majorant": [
+    "TaylorShift",
+    "theorem"
+  ],
+  "PidOrder.centered_majorant": [
+    "TaylorShift",
+    "theorem"
+  ],
+  "PidOrder.paired_second": [
+    "TaylorBounds",
+    "theorem"
+  ],
+  "PidOrder.paired_fourth": [
+    "TaylorBounds",
+    "theorem"
+  ],
+  "PidOrder.paired_lower": [
+    "TaylorBounds",
+    "theorem"
+  ],
+  "PidOrder.paired_upper": [
+    "TaylorBounds",
+    "theorem"
+  ],
+  "PidOrder.paired_cap": [
+    "TaylorBounds",
+    "theorem"
+  ],
+  "PidOrder.shift_second": [
+    "TaylorBounds",
+    "theorem"
+  ],
+  "PidOrder.shift_fourth": [
+    "TaylorBounds",
+    "theorem"
+  ],
+  "PidOrder.kernel_orders": [
+    "TaylorAtom",
+    "theorem"
+  ],
+  "PidOrder.second_formula": [
+    "TaylorAtom",
+    "theorem"
+  ],
+  "PidOrder.fourth_formula": [
+    "TaylorAtom",
+    "theorem"
+  ],
+  "PidOrder.atom_intervals": [
+    "TaylorAtom",
+    "theorem"
+  ],
+  "PidOrder.atom_envelope": [
+    "TaylorAtom",
+    "theorem"
+  ],
+  "PidOrder.differences": [
+    "Differences",
+    "def"
+  ],
+  "PidOrder.differences_nonneg": [
+    "Differences",
+    "theorem"
+  ],
+  "PidOrder.differences_const": [
+    "Differences",
+    "theorem"
+  ],
+  "PidOrder.differences_var": [
+    "Differences",
+    "theorem"
+  ],
+  "PidOrder.differences_add": [
+    "Differences",
+    "theorem"
+  ],
+  "PidOrder.differences_mul": [
+    "Differences",
+    "theorem"
+  ],
+  "PidOrder.differences_pow": [
+    "Differences",
+    "theorem"
+  ],
+  "PidOrder.pole_positive": [
+    "Differences",
+    "theorem"
+  ],
+  "PidOrder.differences_inverse": [
+    "Differences",
+    "theorem"
+  ],
+  "PidOrder.interpolate": [
+    "Quadratic",
+    "theorem"
+  ],
+  "PidOrder.rule": [
+    "Quadratic",
+    "def"
+  ],
+  "PidOrder.admissible": [
+    "Quadratic",
+    "def"
+  ],
+  "PidOrder.quadratic_bound": [
+    "Quadratic",
+    "theorem"
+  ],
+  "PidOrder.lowRule": [
+    "Quadratic",
+    "def"
+  ],
+  "PidOrder.highRule": [
+    "Quadratic",
+    "def"
+  ],
+  "PidOrder.interiorMoments": [
+    "Quadratic",
+    "def"
+  ],
+  "PidOrder.lower_valid": [
+    "Quadratic",
+    "theorem"
+  ],
+  "PidOrder.upper_valid": [
+    "Quadratic",
+    "theorem"
+  ],
+  "PidOrder.sq_sum_strict": [
+    "WidthDomain",
+    "theorem"
+  ],
+  "PidOrder.cross_upper": [
+    "WidthDomain",
+    "theorem"
+  ],
+  "PidOrder.widthMean": [
+    "WidthDomain",
+    "def"
+  ],
+  "PidOrder.widthSecond": [
+    "WidthDomain",
+    "def"
+  ],
+  "PidOrder.scaled_moments": [
+    "WidthDomain",
+    "theorem"
+  ],
+  "PidOrder.mixture_domain": [
+    "WidthDomain",
+    "theorem"
+  ],
+  "PidOrder.basic_domain": [
+    "WidthDomain",
+    "theorem"
+  ],
+  "PidOrder.evenOdd": [
+    "RationalPair",
+    "def"
+  ],
+  "PidOrder.power_pair": [
+    "RationalPair",
+    "theorem"
+  ],
+  "PidOrder.at_origin": [
+    "RationalPair",
+    "theorem"
+  ],
+  "PidOrder.evenOdd_differences": [
+    "RationalPair",
+    "theorem"
+  ],
+  "PidOrder.basicFunction": [
+    "RationalPair",
+    "def"
+  ],
+  "PidOrder.mixtureFunction": [
+    "RationalPair",
+    "def"
+  ],
+  "PidOrder.basic_differences": [
+    "RationalPair",
+    "theorem"
+  ],
+  "PidOrder.mixture_differences": [
+    "RationalPair",
+    "theorem"
+  ],
+  "PidOrder.origin_values": [
+    "RationalPair",
+    "theorem"
+  ],
+  "PidOrder.inverse_powers": [
+    "RationalPair",
+    "theorem"
+  ],
+  "PidOrder.scaled_square": [
+    "RationalPair",
+    "theorem"
+  ],
+  "PidOrder.basic_identity": [
+    "RationalPair",
+    "theorem"
+  ],
+  "PidOrder.normalized_interval": [
+    "Quadrature",
+    "theorem"
+  ],
+  "PidOrder.normalized_pole": [
+    "Quadrature",
+    "theorem"
+  ],
+  "PidOrder.quadratic_scale": [
+    "Quadrature",
+    "theorem"
+  ],
+  "PidOrder.centralScale": [
+    "Quadrature",
+    "def"
+  ],
+  "PidOrder.baseShape": [
+    "Quadrature",
+    "def"
+  ],
+  "PidOrder.mixShape": [
+    "Quadrature",
+    "def"
+  ],
+  "PidOrder.basic_rule": [
+    "Quadrature",
+    "theorem"
+  ],
+  "PidOrder.basic_interval": [
+    "Quadrature",
+    "theorem"
+  ],
+  "PidOrder.primitive_identity": [
+    "OddPrimitive",
+    "theorem"
+  ],
+  "PidOrder.secondPrimitive": [
+    "OddPrimitive",
+    "def"
+  ],
+  "PidOrder.secondPrimitive_deriv": [
+    "OddPrimitive",
+    "theorem"
+  ],
+  "PidOrder.secondPrimitive_even": [
+    "OddPrimitive",
+    "theorem"
+  ],
+  "PidOrder.primitive_odd": [
+    "OddPrimitive",
+    "theorem"
+  ],
+  "PidOrder.derivative_step": [
+    "OddPrimitive",
+    "theorem"
+  ],
+  "PidOrder.shiftPair_deriv": [
+    "OddPrimitive",
+    "theorem"
+  ],
+  "PidOrder.shiftPair_difference": [
+    "OddPrimitive",
+    "theorem"
+  ],
+  "PidOrder.shiftPair_even": [
+    "OddPrimitive",
+    "theorem"
+  ],
+  "PidOrder.shiftPrimitive_odd": [
+    "OddPrimitive",
+    "theorem"
+  ],
+  "PidOrder.odd_step": [
+    "OddShift",
+    "theorem"
+  ],
+  "PidOrder.odd_last": [
+    "OddShift",
+    "theorem"
+  ],
+  "PidOrder.primitive_scale": [
+    "OddBounds",
+    "theorem"
+  ],
+  "PidOrder.mix_rule": [
+    "OddBounds",
+    "theorem"
+  ],
+  "PidOrder.mixture_interval": [
+    "OddBounds",
+    "theorem"
+  ],
+  "PidOrder.quadratureEnds": [
+    "MomentApplication",
+    "def"
+  ],
+  "PidOrder.componentRange": [
+    "MomentApplication",
+    "def"
+  ],
+  "PidOrder.moment_atom": [
+    "MomentApplication",
+    "theorem"
+  ],
+  "PidOrder.moment_components": [
+    "MomentApplication",
+    "theorem"
+  ],
+  "PidOrder.netRange": [
+    "MomentApplication",
+    "def"
+  ],
+  "PidOrder.moment_net": [
+    "MomentApplication",
+    "theorem"
+  ],
+  "PidOrder.averageRange": [
+    "MixtureApplication",
+    "def"
+  ],
+  "PidOrder.weighted_range": [
+    "MixtureApplication",
+    "theorem"
+  ],
+  "PidOrder.moment_average": [
+    "MixtureApplication",
+    "theorem"
+  ],
+  "PidOrder.moment_sign": [
+    "MixtureApplication",
+    "theorem"
+  ],
+  "PidOrder.midpoint_relative": [
+    "MixtureApplication",
+    "theorem"
+  ],
+  "PidOrder.ratio1": [
+    "SmallWidth",
+    "def"
+  ],
+  "PidOrder.ratio2": [
+    "SmallWidth",
+    "def"
+  ],
+  "PidOrder.cubicPart": [
+    "SmallWidth",
+    "def"
+  ],
+  "PidOrder.ratio3": [
+    "SmallWidth",
+    "def"
+  ],
+  "PidOrder.one_ratio": [
+    "SmallWidth",
+    "theorem"
+  ],
+  "PidOrder.two_ratio": [
+    "SmallWidth",
+    "theorem"
+  ],
+  "PidOrder.cubic_product": [
+    "SmallWidth",
+    "theorem"
+  ],
+  "PidOrder.three_ratio": [
+    "SmallWidth",
+    "theorem"
+  ],
+  "PidOrder.widthRatio": [
+    "SmallWidth",
+    "def"
+  ],
+  "PidOrder.one_exact": [
+    "SmallWidth",
+    "theorem"
+  ],
+  "PidOrder.two_exact": [
+    "SmallWidth",
+    "theorem"
+  ],
+  "PidOrder.three_exact": [
+    "SmallWidth",
+    "theorem"
+  ],
+  "PidOrder.positiveDifferences": [
+    "PositiveDifference",
+    "def"
+  ],
+  "PidOrder.positive_inverse_product": [
+    "PositiveDifference",
+    "theorem"
+  ],
+  "PidOrder.basic_positive": [
+    "PositiveDifference",
+    "theorem"
+  ],
+  "PidOrder.interpolate_strict": [
+    "PositiveDifference",
+    "theorem"
+  ],
+  "PidOrder.strict_bound": [
+    "PositiveDifference",
+    "theorem"
+  ],
+  "PidOrder.derivative_strict": [
+    "StrictPrimitive",
+    "theorem"
+  ],
+  "PidOrder.interior_offset": [
+    "StrictPrimitive",
+    "theorem"
+  ],
+  "PidOrder.primitive_strict_scale": [
+    "StrictPrimitive",
+    "theorem"
+  ],
+  "PidOrder.paired_primitive": [
+    "StrictPrimitive",
+    "theorem"
+  ],
+  "PidOrder.integrated_strict": [
+    "StrictPrimitive",
+    "theorem"
+  ],
+  "PidOrder.compare_rules": [
+    "Mixture",
+    "theorem"
+  ],
+  "PidOrder.integrated_at": [
+    "Mixture",
+    "theorem"
+  ],
+  "PidOrder.mixture_stricter": [
+    "Mixture",
+    "theorem"
+  ],
+  "PidOrder.mixture_nested": [
+    "Mixture",
+    "theorem"
+  ],
+  "PidOrder.mixture_positive": [
+    "Nested",
+    "theorem"
+  ],
+  "PidOrder.strict_endpoints": [
+    "Nested",
+    "theorem"
+  ],
+  "PidOrder.smaller_range": [
+    "Nested",
+    "theorem"
+  ],
+  "PidOrder.halfOdd": [
+    "LogSeries",
+    "def"
+  ],
+  "PidOrder.halfError": [
+    "LogSeries",
+    "def"
+  ],
+  "PidOrder.oddCap": [
+    "LogSeries",
+    "def"
+  ],
+  "PidOrder.error_derivative": [
+    "LogSeries",
+    "theorem"
+  ],
+  "PidOrder.cap_derivative": [
+    "LogSeries",
+    "theorem"
+  ],
+  "PidOrder.odd_error": [
+    "LogSeries",
+    "theorem"
+  ],
+  "PidOrder.lower_first": [
+    "LogSeries",
+    "theorem"
+  ],
+  "PidOrder.widthBudget": [
+    "LogSeries",
+    "def"
+  ],
+  "PidOrder.odd_width": [
+    "LogSeries",
+    "theorem"
+  ],
+  "PidOrder.logOffset": [
+    "RangeReduction",
+    "def"
+  ],
+  "PidOrder.logStart": [
+    "RangeReduction",
+    "def"
+  ],
+  "PidOrder.logWidth": [
+    "RangeReduction",
+    "def"
+  ],
+  "PidOrder.logBand": [
+    "RangeReduction",
+    "def"
+  ],
+  "PidOrder.single_scale": [
+    "RangeReduction",
+    "theorem"
+  ],
+  "PidOrder.combine_band": [
+    "RangeReduction",
+    "theorem"
+  ],
+  "PidOrder.log_interval": [
+    "RangeReduction",
+    "theorem"
+  ],
+  "PidOrder.weighted_log": [
+    "RangeReduction",
+    "theorem"
+  ],
+  "PidOrder.log_relative": [
+    "RangeReduction",
+    "theorem"
+  ],
+  "PidOrder.scale_exists": [
+    "LogGuarantee",
+    "theorem"
+  ],
+  "PidOrder.percent_guarantee": [
+    "LogGuarantee",
+    "theorem"
+  ],
+  "PidOrder.ppm_guarantee": [
+    "LogGuarantee",
+    "theorem"
+  ],
+  "PidOrder.general_guarantee": [
+    "LogGuarantee",
+    "theorem"
+  ],
+  "PidOrder.certificateAtTwo": [
+    "LogGuarantee",
+    "def"
+  ],
+  "PidOrder.one_term": [
+    "LogGuarantee",
+    "theorem"
+  ],
+  "PidOrder.two_terms": [
+    "LogGuarantee",
+    "theorem"
+  ],
+  "PidOrder.three_terms": [
+    "LogGuarantee",
+    "theorem"
+  ],
+  "PidOrder.four_terms": [
+    "LogGuarantee",
+    "theorem"
+  ]
+}

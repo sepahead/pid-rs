@@ -1,0 +1,2 @@
+BoxBounds.lean:107:28: error(lean.unknownIdentifier): Unknown identifier `notMem_insert.mp`
+BoxBounds.lean:107:13: error: Tactic `rcases` failed: `x✝ : ?m.149` is not an inductive datatype

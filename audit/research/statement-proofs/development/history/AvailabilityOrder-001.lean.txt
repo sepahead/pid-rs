@@ -1,0 +1,103 @@
+import Components
+import Availability
+
+/- Full value and incremental value when the availability mask is
+   observed. The baseline observes the same mask as the new predictor. -/
+set_option autoImplicit false
+open Finset PidDecision
+open scoped Classical
+noncomputable section
+
+namespace PidOrder
+
+variable {ι : Type*} [Fintype ι] {σ : ι → Type*}
+variable {K : Type*} [Fintype K] {Y : Type*}
+variable (P : Law K) (T : K → Y) (X : ∀ i, K → σ i)
+
+def acceptsSet (a : Node ι) (m : Finset ι) : Prop := ∃ b ∈ a.val, b ⊆ m
+
+def picked (m : Finset ι) (hm : m.Nonempty) : Node ι := by
+  refine ⟨{m}, singleton_nonempty m, ?_, ?_⟩
+  · intro j hj
+    exact (mem_singleton.mp hj).symm ▸ hm
+  · intro i hi j hj _
+    exact (mem_singleton.mp hi).trans (mem_singleton.mp hj).symm
+
+theorem picked_iff (m : Finset ι) (hm : m.Nonempty) (a : Node ι) :
+    a ≤ picked m hm ↔ acceptsSet a m := by
+  change (∀ b ∈ ({m} : Finset (Finset ι)), ∃ c ∈ a.val, c ⊆ b) ↔ _
+  simp [acceptsSet]
+
+theorem empty_unavailable (a : Node ι) : ¬acceptsSet a ∅ := by
+  rintro ⟨b, hb, hi⟩
+  obtain ⟨i, h⟩ := a.property.2.1 b hb
+  exact notMem_empty i (hi h)
+
+theorem accepted_mono {a : Node ι} {m s : Finset ι} (h : m ⊆ s) (ha : acceptsSet a m) :
+    acceptsSet a s := by
+  obtain ⟨b, hb, hh⟩ := ha
+  exact ⟨b, hb, Subset.trans hh h⟩
+
+omit [Fintype ι] [Fintype K] in
+def readings (m : Finset ι) (k : K) : ∀ i, Option (σ i) :=
+  fun i => if i ∈ m then some (X i k) else none
+
+omit [Fintype ι] [Fintype K] in
+theorem readings_eq (m : Finset ι) (j k : K) :
+    readings X m j = readings X m k ↔ ∀ i ∈ m, X i j = X i k := by
+  constructor
+  · intro h i hi
+    have g := congrFun h i
+    simpa [readings, hi] using g
+  · intro h
+    funext i
+    by_cases hi : i ∈ m
+    · simp [readings, hi, h i hi]
+    · simp [readings, hi]
+
+def sameGroup (a : Node ι) (k j : K) : Prop := ∃ b ∈ a.val, ∀ i ∈ b, X i j = X i k
+
+def pool (a : Node ι) (k : K) : ℝ := ∑ j with sameGroup X a k j, P.p j
+
+def poolTarget (a : Node ι) (k : K) : ℝ :=
+  ∑ j with sameGroup X a k j ∧ T j = T k, P.p j
+
+def shared (a : Node ι) : ℝ :=
+  ∑ k, P.p k * Real.log (poolTarget P T X a k / (pool P X a k * weight P T (T k)))
+
+omit [Fintype ι] in
+theorem pool_support (a : Node ι) (k : K) (h : 0 < P.p k) :
+    0 < poolTarget P T X a k ∧ 0 < pool P X a k ∧ 0 < weight P T (T k) := by
+  obtain ⟨b, hb⟩ := a.property.1
+  have he : sameGroup X a k k := ⟨b, hb, fun _ _ => rfl⟩
+  exact ⟨h.trans_le (single_le_sum (fun j _ => P.nonneg j)
+      (mem_filter.mpr ⟨mem_univ _, he, rfl⟩)),
+    h.trans_le (single_le_sum (fun j _ => P.nonneg j) (mem_filter.mpr ⟨mem_univ _, he⟩)),
+    weight_pos P T k h⟩
+
+omit [Fintype ι] in
+theorem self_redundancy (m : Finset ι) (hm : m.Nonempty) :
+    shared P T X (picked m hm) = mi P T (readings X m) := by
+  have he (k j : K) :
+      sameGroup X (picked m hm) k j ↔ readings X m j = readings X m k := by
+    rw [readings_eq]
+    change (∃ b ∈ ({m} : Finset (Finset ι)), ∀ i ∈ b, X i j = X i k) ↔ _
+    simp
+  simp only [shared, poolTarget, pool, mi, joint, weight, sum_filter, he]
+
+omit [Fintype ι] in
+theorem empty_information : mi P T (readings X ∅) = 0 := by
+  rw [← constant_gain, sub_eq_zero]
+  apply risk_congr
+  intro j k _ _
+  simp [readings_eq]
+
+theorem subset_sum (m : Finset ι) :
+    mi P T (readings X m) = ∑ a with acceptsSet a m, atoms (shared P T X) a := by
+  rcases m.eq_empty_or_nonempty with h | h
+  · rw [h, empty_information]
+    simp [empty_unavailable]
+  · have hl : lower (picked m h) = univ.filter (fun a => acceptsSet a m) := by
+      ext a
+      simp only [mem_lower, picked_iff, mem_filter, mem_univ, true_and]
+    rw [← hl, reconstruct, self_redundancy]

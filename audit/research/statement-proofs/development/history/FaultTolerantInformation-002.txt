@@ -1,0 +1,4 @@
+FaultTolerantInformation.lean:6:0: warning: 
+'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic

@@ -6,7 +6,14 @@ The two reports connect categorical Makkeh–Gutknecht–Wibral shared exclusion
 
 ## Current references and retained prior observation
 
-The current [v2 input profile](../../formal/latex/embodied-sensor-utility/publication-inputs-v2.json) binds the PDF, generated TeX, figures and reader observations for both reports. The [19 November source and reproduction record](../../evidence/statistical-method-primary-sources-2026-11-19.md) identifies the added logarithmic-score source and the outcomes for the full paper and overview. The [SxPID3-purpose reproduction record](REPRODUCTION_SXPID3_PURPOSE.json) describes the preceding v1 selection and its rendered-page review. The [conditional-Bayes reproduction record](REPRODUCTION_CONDITIONAL_BAYES.json) retains the preceding revision's evidence. Earlier records do not check the changed pages. The dated [initial reproduction record](REPRODUCTION.json) and the table below describe the earlier report revision, before the finite-PMF proof was added. They are historical evidence. The proof package carries its own formal evidence; a PDF build does not establish a theorem.
+The current [v3 input profile](../../formal/latex/embodied-sensor-utility/publication-inputs-v3.json) binds the PDF, generated TeX, figures and reader observations for both reports. The [19 November source and reproduction record](../../evidence/statistical-method-primary-sources-2026-11-19.md) identifies the added logarithmic-score source and the outcomes for the full paper and overview. The [SxPID3-purpose reproduction record](REPRODUCTION_SXPID3_PURPOSE.json) describes the preceding v1 selection and its rendered-page review. The [conditional-Bayes reproduction record](REPRODUCTION_CONDITIONAL_BAYES.json) retains the preceding revision's evidence. Earlier records do not check the changed pages. The dated [initial reproduction record](REPRODUCTION.json) and the table below describe the earlier report revision, before the finite-PMF proof was added. They are historical evidence. The proof package carries its own formal evidence; a PDF build does not establish a theorem.
+
+The [earlier v2 inputs](../../formal/latex/embodied-sensor-utility/publication-inputs-v2.json)
+use the previous reader. The [reader comparison](../../evidence/pdf-reader-2026-12-22/README.md)
+explains the change to pypdf 7.4.2. The two PDF files keep their exact bytes.
+Extracted spaces change on 29 of the 34 pages. The new checks compare each
+page with the record for this version. All the older receipts retain their
+original limits.
 
 ### Three-source purpose clarification
 

@@ -1,0 +1,254 @@
+{
+  "applications": {
+    "Can a brain scan retain just one set of rank labels?": [
+      "G2"
+    ],
+    "Can a spare sensor repair a false reading?": [
+      "J1",
+      "J2"
+    ],
+    "Could a displayed tiny number be zero?": [
+      "C5",
+      "A13"
+    ],
+    "Did a simulator preserve the spike trains?": [
+      "G2"
+    ],
+    "Do repeated rows count as new trials?": [
+      "D6",
+      "D7"
+    ],
+    "Do two brain measurements beat each one alone?": [
+      "G3",
+      "G9"
+    ],
+    "Does audio help a simulated drone?": [
+      "G9"
+    ],
+    "Does pooling help with a parity target?": [
+      "G10"
+    ],
+    "Forecast the next calcium measurement": [
+      "G3",
+      "G4"
+    ],
+    "How should a controller handle faulty readings?": [
+      "J2",
+      "J3"
+    ],
+    "Neuron simulation by Shai and colleagues": [
+      "E2"
+    ],
+    "Robot wrist forces and torques": [
+      "C11",
+      "G8",
+      "E5"
+    ],
+    "Should a neuron or an alarm use a second signal?": [
+      "G1"
+    ],
+    "Should we add a sensor?": [
+      "G4",
+      "G3",
+      "G5"
+    ],
+    "Storing fewer sensor values": [
+      "F7",
+      "G3"
+    ],
+    "Two cameras and sound": [
+      "J5"
+    ],
+    "What must a sensor send?": [
+      "G13"
+    ],
+    "Which three sensors should we buy?": [
+      "G9"
+    ]
+  },
+  "contribution": {
+    "Can a brain scan retain just one set of rank labels?": "Guarantee from two means.",
+    "Can a spare sensor repair a false reading?": "Recovery condition.",
+    "Could a displayed tiny number be zero?": "Arithmetic guarantee.",
+    "Did a simulator preserve the spike trains?": "Error bound.",
+    "Do repeated rows count as new trials?": "Statistical guarantee.",
+    "Do two brain measurements beat each one alone?": "Forecast comparison.",
+    "Does audio help a simulated drone?": "Target comparison.",
+    "Does pooling help with a parity target?": "Sign theorem.",
+    "Forecast the next calcium measurement": "Forecast comparison.",
+    "How should a controller handle faulty readings?": "Rule tested.",
+    "Neuron simulation by Shai and colleagues": "Explanation.",
+    "Robot wrist forces and torques": "Exact signs.",
+    "Should a neuron or an alarm use a second signal?": "Sharp comparison.",
+    "Should we add a sensor?": "Explanation.",
+    "Storing fewer sensor values": "Lower bound.",
+    "Two cameras and sound": "Price calculation.",
+    "What must a sensor send?": "Storage test.",
+    "Which three sensors should we buy?": "Counterexample."
+  },
+  "decisions": {
+    "Can a brain scan retain just one set of rank labels?": [
+      "audit/research/recorded-imaging/quantitative/README.md",
+      "#other-recorded-data-and-simulations"
+    ],
+    "Can a spare sensor repair a false reading?": [
+      "audit/research/sensor-decisions/README.md#which-third-sensor-can-resolve-an-error",
+      "#what-the-mathematical-examples-establish"
+    ],
+    "Could a displayed tiny number be zero?": [
+      "audit/research/component-bounds/recount.json",
+      "#can-we-trust-the-numbers"
+    ],
+    "Did a simulator preserve the spike trains?": [
+      "audit/research/partition-agreement/README.md",
+      "#the-five-most-useful-results-in-order"
+    ],
+    "Do repeated rows count as new trials?": [
+      "audit/research/sensor-decisions/README.md#can-30000-observations-settle-the-sign",
+      "#can-we-trust-the-numbers"
+    ],
+    "Do two brain measurements beat each one alone?": [
+      "audit/research/recorded-imaging/README.md#classifying-pictures-from-human-recordings",
+      "#the-five-most-useful-results-in-order"
+    ],
+    "Does audio help a simulated drone?": [
+      "PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md",
+      "#what-the-mathematical-examples-establish"
+    ],
+    "Does pooling help with a parity target?": [
+      "MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#which-part-of-the-match-rule-sets-the-direction",
+      "#what-the-mathematical-examples-establish"
+    ],
+    "Forecast the next calcium measurement": [
+      "audit/research/recorded-imaging/README.md#one-larval-zebrafish",
+      "#other-recorded-data-and-simulations"
+    ],
+    "How should a controller handle faulty readings?": [
+      "audit/research/fault-tolerant-shared-exclusions/EXPOSITION.md",
+      "#the-five-most-useful-results-in-order"
+    ],
+    "Neuron simulation by Shai and colleagues": [
+      "audit/research/dendritic-stimulus-resolution/README.md",
+      "#other-recorded-data-and-simulations"
+    ],
+    "Robot wrist forces and torques": [
+      "audit/research/robot-wrist-slope-signs/EXPOSITION.md",
+      "#other-recorded-data-and-simulations"
+    ],
+    "Should a neuron or an alarm use a second signal?": [
+      "audit/research/symmetric-response/README.md",
+      "#what-the-mathematical-examples-establish"
+    ],
+    "Should we add a sensor?": [
+      "#occupancy-in-an-office",
+      "#the-five-most-useful-results-in-order"
+    ],
+    "Storing fewer sensor values": [
+      "audit/research/source-coupling-compression/EXPOSITION.md",
+      "#other-recorded-data-and-simulations"
+    ],
+    "Two cameras and sound": [
+      "audit/research/embodied-sensor-utility/OVERVIEW.md",
+      "#what-the-mathematical-examples-establish"
+    ],
+    "What must a sensor send?": [
+      "audit/research/sensor-decisions/README.md",
+      "#the-five-most-useful-results-in-order"
+    ],
+    "Which three sensors should we buy?": [
+      "PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md#42-when-can-greedy-selection-miss-the-best-sensors",
+      "#what-the-mathematical-examples-establish"
+    ]
+  },
+  "explain": {
+    "A13": [
+      "A9",
+      "A11",
+      "A12",
+      "C5"
+    ],
+    "C5": [
+      "C4",
+      "C1",
+      "C2",
+      "C11"
+    ],
+    "D6": [
+      "D4",
+      "D5",
+      "D7"
+    ],
+    "E2": [
+      "A2",
+      "E1",
+      "A9"
+    ],
+    "F7": [
+      "F6"
+    ],
+    "G1": [
+      "A2"
+    ],
+    "G10": [
+      "A1"
+    ],
+    "G13": [
+      "G11"
+    ],
+    "G2": [
+      "A8"
+    ],
+    "J2": [
+      "J1",
+      "J3",
+      "J4"
+    ]
+  },
+  "links": {
+    "A13": "#5-when-do-shorter-calculations-decide-the-sign",
+    "C11": "MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#exact-signs-from-a-supplied-two-source-count-table",
+    "C5": "#4-can-we-check-a-reported-sign",
+    "D6": "#10-what-if-a-rare-case-is-missing",
+    "D7": "MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#from-dependent-observations-to-a-bound-on-averaged-atoms",
+    "E2": "#6-what-does-an-extra-stimulus-bit-add",
+    "E5": "audit/research/categorical-third-source-budget-sharpness/README.md#a-copied-target-and-two-matched-tables",
+    "F7": "#9-did-recoding-change-the-explanation",
+    "G1": "#8-how-much-does-the-definition-matter",
+    "G10": "#3-can-the-matching-rule-predict-the-sign",
+    "G13": "#2-what-must-a-controller-retain",
+    "G2": "#1-can-we-recover-the-labels",
+    "G3": "MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#what-does-an-extra-observation-buy",
+    "G4": "MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#what-does-an-extra-observation-buy",
+    "G5": "#does-equal-synergy-imply-equal-value",
+    "G8": "audit/evidence/finite-target-copy-mgw-synergy.md",
+    "G9": "MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#what-does-an-extra-observation-buy",
+    "J1": "MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#a-missing-value-differs-from-a-wrong-value",
+    "J2": "#7-which-readings-could-be-genuine",
+    "J3": "MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#how-much-information-does-that-rule-cost",
+    "J5": "#is-a-backup-worth-buying"
+  },
+  "order": [
+    "G2",
+    "G13",
+    "G10",
+    "C5",
+    "A13",
+    "E2",
+    "J2",
+    "G1",
+    "F7",
+    "D6"
+  ],
+  "return": {
+    "A13": "#can-we-trust-the-numbers",
+    "C5": "#can-we-trust-the-numbers",
+    "D6": "#can-we-trust-the-numbers",
+    "E2": "#other-recorded-data-and-simulations",
+    "F7": "#other-recorded-data-and-simulations",
+    "G1": "#what-the-mathematical-examples-establish",
+    "G10": "#what-the-mathematical-examples-establish",
+    "G13": "#the-five-most-useful-results-in-order",
+    "G2": "#the-five-most-useful-results-in-order",
+    "J2": "#the-five-most-useful-results-in-order"
+  }
+}

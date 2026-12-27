@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "[component-bounds]/test.py", line 148, in <module>
+    main()
+    ~~~~^^
+  File "[component-bounds]/test.py", line 118, in main
+    changed = changes(source, old, wrong)
+  File "[component-bounds]/test.py", line 34, in changes
+    require(source.count(old) == 1, "mutation target " + old)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[component-bounds]/test.py", line 15, in require
+    raise ValueError(name)
+ValueError: mutation target m = 3*v*v - Q

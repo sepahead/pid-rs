@@ -1,0 +1,19 @@
+Switch.lean:89:34: error: Application type mismatch: The argument
+  multiplier_positive hk hC hu hμ hv
+has type
+  0 < C / u ^ k * secondFactor k μ v * (μ / u) ^ 3
+but is expected to have type
+  0 < comparison k (fourthFactor k μ v m) (μ / u)
+in the application
+  mul_le_mul_iff_right₀ (multiplier_positive hk hC hu hμ hv)
+Switch.lean:87:69: error: unsolved goals
+k : ℕ
+hk : 0 < k
+C u μ v : ℝ
+hC : 0 < C
+hu : 0 < u
+hμ : 0 < μ
+hv : 0 < v
+m : ℝ
+⊢ C / u ^ k * secondFactor k μ v * (μ / u) ^ 3 * comparison k (fourthFactor k μ v m) (μ / u) ≤ 0 ↔
+    fourthFactor k μ v m * rate (k + 4) (μ / u) ≤ steps (k + 2) (μ / u)

@@ -1,0 +1,64 @@
+import SwitchRate
+
+/- Even where second order wins a pairwise comparison,
+   it cannot improve a minimum that includes the rectangle. -/
+set_option autoImplicit false
+noncomputable section
+
+namespace PidOrder
+
+theorem moment_factors {k : ℕ} (hk : 0 < k) {μ v m : ℝ} (hμ : 0 < μ)
+    (hv : 0 < v) (hm : 0 ≤ m) (h1 : k = 1 → 5*m = 9*v^2) (h3 : m ≤ 3*v^2) :
+    0 ≤ fourthFactor k μ v m ∧ fourthFactor k μ v m ≤ secondFactor k μ v ∧
+    2*k*fourthFactor k μ v m ≤ (k+2:ℝ)*secondFactor k μ v := by
+  refine ⟨by unfold fourthFactor; positivity, ?_⟩
+  by_cases hn : k = 1
+  · have he := h1 hn
+    subst k
+    unfold fourthFactor secondFactor
+    norm_num
+    constructor <;> field_simp <;> nlinarith
+  have hk2 : 2 ≤ (k : ℝ) := by exact_mod_cast (show 2 ≤ k by omega)
+  have hc : 2*k*fourthFactor k μ v m ≤ (k+2:ℝ)*secondFactor k μ v := by
+    unfold fourthFactor secondFactor
+    field_simp
+    nlinarith [mul_le_mul_of_nonneg_left h3 (show (0:ℝ) ≤ k+3 by positivity),
+      mul_nonneg (sub_nonneg.mpr hk2) (sq_nonneg v)]
+  have he : 0 ≤ secondFactor k μ v := by unfold secondFactor; positivity
+  exact ⟨le_of_mul_le_mul_left (hc.trans (by nlinarith)) (by positivity), hc⟩
+
+theorem compare_factors {k : ℕ} {c B t : ℝ} (hk : 0 < k)
+    (h : c ≤ B) (h2 : 2*k*c ≤ (k+2:ℝ)*B)
+    (ht : 0 ≤ t) (ht' : t ≤ 1) : c*(1+t) ≤ (1+2*t/k)*B := by
+  have hk' : (0:ℝ) < k := by exact_mod_cast hk
+  have hf : 0 ≤ (1-t)*(B-c) := mul_nonneg (sub_nonneg.mpr ht') (sub_nonneg.mpr h)
+  have he : 0 ≤ t*((k+2:ℝ)*B - 2*k*c) := mul_nonneg ht (sub_nonneg.mpr h2)
+  field_simp
+  nlinarith [mul_nonneg hk'.le hf]
+
+theorem cutoff_ineq {k : ℕ} {x t : ℝ} (hk : 0 < k) (hx : 0 < x)
+    (hy : x < 1) (ht : 0 ≤ t) (ht' : t ≤ x^(k+1)) :
+    (1+2*t/k)*(1-x^k) < 1-x^(k+2) := by
+  have hk' : (0:ℝ) < k := by exact_mod_cast hk
+  have hi := one_add_mul_le_pow (show (-2 : ℝ) ≤ x-1 by linarith) k
+  have hu : 1-x^k ≤ k*(1-x) := by
+    rw [show 1+(x-1) = x by ring] at hi
+    linarith
+  have ha := mul_le_mul ht' hu (sub_nonneg.mpr (pow_le_one₀ (n := k) hx.le hy.le))
+    (by positivity)
+  have hb : 0 < (k : ℝ)*x^k*(1-x)^2 := by
+    have : 0 < 1-x := sub_pos.mpr hy
+    positivity
+  rw [pow_succ] at ha
+  rw [pow_add]
+  field_simp
+  linarith
+
+theorem cutoff_data {k : ℕ} {d : ℝ} (hd : 0 < d) :
+    0 < (1+d)⁻¹ ∧ (1+d)⁻¹ < 1 ∧ 0 < ((1+2*d)⁻¹)^(k+4) ∧
+    ((1+2*d)⁻¹)^(k+4) ≤ ((1+d)⁻¹)^(k+1) := by
+  have he : (1+d)⁻¹ < 1 := (inv_lt_one₀ (by linarith : 0 < 1+d)).mpr (by linarith)
+  refine ⟨by positivity, he, by positivity, ?_⟩
+  exact (pow_le_pow_left₀ (by positivity) (inv_anti₀ (by linarith : 0 < 1+d)
+    (by linarith : 1+d ≤ 1+2*d)) (k+4)).trans
+      (pow_le_pow_of_le_one (by positivity) he.le (by omega))

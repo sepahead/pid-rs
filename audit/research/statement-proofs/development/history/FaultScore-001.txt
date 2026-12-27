@@ -1,0 +1,86 @@
+FaultScore.lean:42:0: error: automatically included section variable(s) unused in theorem `PidOrder.finite_event_agrees`:
+  [(i : Fin n) → Fintype (σ i)]
+  [Fintype τ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(i : Fin n) → Fintype (σ i)] [Fintype τ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FaultScore.lean:79:10: error(lean.unknownIdentifier): Unknown identifier `sum_div`
+FaultScore.lean:113:0: error: automatically included section variable(s) unused in theorem `PidOrder.full_event`:
+  [(i : Fin n) → Fintype (σ i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(i : Fin n) → Fintype (σ i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FaultScore.lean:124:36: error: unsolved goals
+n : ℕ
+σ : Fin n → Type u_1
+inst✝¹ : (i : Fin n) → Fintype (σ i)
+τ : Type u_2
+inst✝ : Fintype τ
+P : FiniteLaw σ τ
+hn : 0 < n
+z x : Row σ τ
+⊢ x ∈ {x | x.1 = z.1 ∧ x.2 = z.2} ↔ x ∈ ↑{z}
+FaultScore.lean:127:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  {x | mgwEvent (↑(threshold 0 hn)) z.1 x.1 ∧ x.2 = z.2}
+in the target expression
+  ∑ z with mgwEvent (↑(threshold 0 hn)) z.1 z.1 ∧ z.2 = z.2, P.mass z = P.mass z
+
+case left
+n : ℕ
+σ : Fin n → Type u_1
+inst✝¹ : (i : Fin n) → Fintype (σ i)
+τ : Type u_2
+inst✝ : Fintype τ
+P : FiniteLaw σ τ
+hn : 0 < n
+z : Row σ τ
+he : {x | mgwEvent (↑(threshold 0 hn)) z.1 x.1 ∧ x.2 = z.2} = ↑{z}
+⊢ ∑ z with mgwEvent (↑(threshold 0 hn)) z.1 z.1 ∧ z.2 = z.2, P.mass z = P.mass z
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    threshold 0 hn
+  has type
+    Node (Fin n)
+  but is expected to have type
+    { a // Finset.Nonempty a ∧ (∀ i ∈ a, i.Nonempty) ∧ minimal a }
+  in the application
+    ↑(threshold 0 hn)
+FaultScore.lean:126:17: error: This simp argument is unused:
+  mem_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mem_univ, true_and, full_event, mem_singleton, Prod.ext_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FaultScore.lean:126:29: error: This simp argument is unused:
+  mem_univ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mem_filter, true_and, full_event, mem_singleton, Prod.ext_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FaultScore.lean:126:39: error: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mem_filter, mem_univ, full_event, mem_singleton, Prod.ext_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FaultScore.lean:126:61: error: This simp argument is unused:
+  mem_singleton
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mem_filter, mem_univ, true_and, full_event, Prod.ext_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FaultScore.lean:126:76: error: This simp argument is unused:
+  Prod.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mem_filter, mem_univ, true_and, full_event, mem_singleton]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

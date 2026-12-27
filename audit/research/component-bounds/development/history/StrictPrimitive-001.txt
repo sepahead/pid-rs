@@ -1,0 +1,8 @@
+StrictPrimitive.lean:85:35: error: Application type mismatch: The argument
+  hr
+has type
+  z < μ
+but is expected to have type
+  z ≤ μ
+in the application
+  basic_identity h0 hm hc hl hr

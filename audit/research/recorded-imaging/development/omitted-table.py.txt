@@ -1,0 +1,17 @@
+"""One-table omission control, separate from the run on the original evidence."""
+import sys,runpy
+path=sys.argv[1]
+obj=runpy.run_path("compare.py")
+original=obj["analyse"]
+calls=0
+def drop(entries, study):
+    global calls
+    scores, tables=original(entries, study)
+    calls+=1
+    if calls == 2:
+        del tables["e1rafirsttrain"]
+    return scores,tables
+obj["main"].__globals__["analyse"]=drop
+sys.argv=["compare.py","face-task","--rust",path]
+obj["main"]()
+if calls!=2: raise ValueError("missed attempt")

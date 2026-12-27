@@ -1,0 +1,30 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+PositiveDifference.lean:21:14: error: unsolved goals
+case succ
+t : ℝ
+ht : 0 < t
+ht' : t < 1
+n : ℕ
+ih : ∀ {f : ℝ → ℝ}, differences n f → (∀ x ∈ Set.Icc 0 1, 0 < f x) → positiveDifferences n fun x => f x * (1 - t * x)⁻¹
+f : ℝ → ℝ
+h : differences (n + 1) f
+hp : ∀ x ∈ Set.Icc 0 1, 0 < f x
+p : ℝ
+he : p ∈ Set.Icc 0 1
+g : ℝ → ℝ
+hg : differences n g
+hf : ∀ x ∈ Set.Icc 0 1, f x = f p + (x - p) * g x
+hu : 0 < 1 - t * p
+hc : 0 < t * f p * (1 - t * p)⁻¹
+x : ℝ
+hx : x ∈ Set.Icc 0 1
+hv : 0 < 1 - t * x
+⊢ f p * (1 - x * t)⁻¹ + x * g x * (1 - x * t)⁻¹ - p * g x * (1 - x * t)⁻¹ =
+    f p * x * t * (1 - x * t)⁻¹ * (1 - p * t)⁻¹ - f p * p * t * (1 - x * t)⁻¹ * (1 - p * t)⁻¹ + f p * (1 - p * t)⁻¹ +
+        x * g x * (1 - x * t)⁻¹ -
+      p * g x * (1 - x * t)⁻¹

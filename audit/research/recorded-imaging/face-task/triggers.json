@@ -1,0 +1,1211 @@
+{
+  "11": {
+    "buttons": {
+      "btnL": 44,
+      "btnR": 69
+    },
+    "edges": [],
+    "events": 146,
+    "first": 248600,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 14,
+      "DelSF": 11,
+      "DelUF": 10,
+      "ImmFF": 10,
+      "ImmSF": 14,
+      "ImmUF": 12,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "791fcb64cb570461ed94088d4b7fcdee620b59de5b71b40346ea8ef3d53b9274",
+    "plateau": [
+      902,
+      1118
+    ],
+    "sample_overlap": 13432,
+    "samples": 540100,
+    "spacing": [
+      3289,
+      3694
+    ]
+  },
+  "12": {
+    "buttons": {
+      "btnR": 71
+    },
+    "edges": [],
+    "events": 148,
+    "first": 68200,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 13,
+      "DelSF": 8,
+      "DelUF": 16,
+      "ImmFF": 11,
+      "ImmSF": 17,
+      "ImmUF": 8,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "d40ba43b504b520d5876b336e117fce7b1ab652a3150aa76ca560f8089a01f7e",
+    "plateau": [
+      905,
+      1119
+    ],
+    "sample_overlap": 10801,
+    "samples": 546700,
+    "spacing": [
+      3289,
+      3675
+    ]
+  },
+  "13": {
+    "buttons": {
+      "btnL": 2,
+      "btnR": 80
+    },
+    "edges": [],
+    "events": 150,
+    "first": 63800,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 12,
+      "DelSF": 14,
+      "DelUF": 13,
+      "ImmFF": 13,
+      "ImmSF": 11,
+      "ImmUF": 12,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "c125bce18b578f634d5775236c01056e180ad77ff93dce1d11d87bd4524fa6c7",
+    "plateau": [
+      903,
+      1119
+    ],
+    "sample_overlap": 12623,
+    "samples": 555500,
+    "spacing": [
+      3326,
+      3694
+    ]
+  },
+  "14": {
+    "buttons": {
+      "btnR": 90
+    },
+    "edges": [],
+    "events": 147,
+    "first": 47300,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 9,
+      "DelSF": 12,
+      "DelUF": 15,
+      "ImmFF": 14,
+      "ImmSF": 12,
+      "ImmUF": 10,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "61899d86485a30c8c2afc48f867857c0e5ce135dd7c8e804e0a95152a380ab98",
+    "plateau": [
+      897,
+      1119
+    ],
+    "sample_overlap": 15372,
+    "samples": 542300,
+    "spacing": [
+      3288,
+      3694
+    ]
+  },
+  "15": {
+    "buttons": {
+      "btnR": 101
+    },
+    "edges": [],
+    "events": 148,
+    "first": 77000,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 11,
+      "DelSF": 14,
+      "DelUF": 12,
+      "ImmFF": 13,
+      "ImmSF": 10,
+      "ImmUF": 13,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "317d37d2e6b81a98ab05b1973e3290e9cc4f7460f6aedfcc2c3ed4090fc74c20",
+    "plateau": [
+      898,
+      1119
+    ],
+    "sample_overlap": 16773,
+    "samples": 555500,
+    "spacing": [
+      3289,
+      3694
+    ]
+  },
+  "16": {
+    "buttons": {
+      "btnL": 41,
+      "btnR": 89
+    },
+    "edges": [],
+    "events": 148,
+    "first": 53900,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 8,
+      "DelSF": 15,
+      "DelUF": 14,
+      "ImmFF": 17,
+      "ImmSF": 9,
+      "ImmUF": 10,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "a65545266a151ed2f6979cbb6392d1ed8306f820a320db4d6ef2db30c2adcca7",
+    "plateau": [
+      903,
+      1119
+    ],
+    "sample_overlap": 19044,
+    "samples": 550000,
+    "spacing": [
+      3289,
+      3694
+    ]
+  },
+  "21": {
+    "buttons": {
+      "btnL": 69,
+      "btnR": 78
+    },
+    "edges": [],
+    "events": 147,
+    "first": 222200,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 10,
+      "DelSF": 14,
+      "DelUF": 12,
+      "ImmFF": 13,
+      "ImmSF": 11,
+      "ImmUF": 12,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "690ca53fd057293743c8fc95e2e269cba2d6f565be54c0d58972353da585e950",
+    "plateau": [
+      900,
+      1119
+    ],
+    "sample_overlap": 26202,
+    "samples": 543400,
+    "spacing": [
+      3290,
+      3712
+    ]
+  },
+  "22": {
+    "buttons": {
+      "btnL": 63,
+      "btnR": 84
+    },
+    "edges": [
+      [
+        181830,
+        16,
+        17,
+        "leading"
+      ],
+      [
+        483000,
+        2,
+        18,
+        "trailing"
+      ]
+    ],
+    "events": 147,
+    "first": 47300,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 12,
+      "DelSF": 10,
+      "DelUF": 14,
+      "ImmFF": 11,
+      "ImmSF": 15,
+      "ImmUF": 10,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "77fbabbb19b439ca240ea4143dd0a44232cfe805423e190616092354014b321c",
+    "plateau": [
+      900,
+      1120
+    ],
+    "sample_overlap": 25484,
+    "samples": 542300,
+    "spacing": [
+      3307,
+      3694
+    ]
+  },
+  "23": {
+    "buttons": {
+      "btnL": 69,
+      "btnR": 75
+    },
+    "edges": [
+      [
+        490011,
+        5,
+        13,
+        "trailing"
+      ]
+    ],
+    "events": 146,
+    "first": 35200,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 13,
+      "DelSF": 9,
+      "DelUF": 13,
+      "ImmFF": 12,
+      "ImmSF": 14,
+      "ImmUF": 10,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "a556e74d9a7515c7ef7cbd8cddbf5bfeb847f075575cc690756f3eea1f7badf9",
+    "plateau": [
+      899,
+      1118
+    ],
+    "sample_overlap": 26406,
+    "samples": 541200,
+    "spacing": [
+      3307,
+      3693
+    ]
+  },
+  "24": {
+    "buttons": {
+      "btnL": 61,
+      "btnR": 81
+    },
+    "edges": [
+      [
+        107164,
+        18,
+        19,
+        "leading"
+      ],
+      [
+        346367,
+        2,
+        14,
+        "trailing"
+      ]
+    ],
+    "events": 147,
+    "first": 79200,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 9,
+      "DelSF": 15,
+      "DelUF": 12,
+      "ImmFF": 15,
+      "ImmSF": 8,
+      "ImmUF": 13,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "6a0770cd0141294305a4c208bc326d093e7df08716837417d4dba3b89529cb45",
+    "plateau": [
+      898,
+      1118
+    ],
+    "sample_overlap": 22799,
+    "samples": 553300,
+    "spacing": [
+      3272,
+      3693
+    ]
+  },
+  "25": {
+    "buttons": {
+      "btnL": 71,
+      "btnR": 63
+    },
+    "edges": [],
+    "events": 148,
+    "first": 67100,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 11,
+      "DelSF": 16,
+      "DelUF": 10,
+      "ImmFF": 13,
+      "ImmSF": 8,
+      "ImmUF": 15,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "81446fb0493607f62ac6ae9606ca314ef719692341b648202ed5e0605736104e",
+    "plateau": [
+      898,
+      1119
+    ],
+    "sample_overlap": 20412,
+    "samples": 543400,
+    "spacing": [
+      3289,
+      3694
+    ]
+  },
+  "26": {
+    "buttons": {
+      "btnL": 80,
+      "btnR": 66
+    },
+    "edges": [
+      [
+        473888,
+        5,
+        13,
+        "trailing"
+      ]
+    ],
+    "events": 147,
+    "first": 28600,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 9,
+      "DelSF": 13,
+      "DelUF": 14,
+      "ImmFF": 15,
+      "ImmSF": 10,
+      "ImmUF": 11,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "0bf0bc9d6627ded4905f5dfc87e39128cf9639db8d38891aa3e6769444b35d2f",
+    "plateau": [
+      899,
+      1118
+    ],
+    "sample_overlap": 27571,
+    "samples": 539000,
+    "spacing": [
+      3289,
+      3712
+    ]
+  },
+  "31": {
+    "buttons": {
+      "btnL": 78,
+      "btnR": 66
+    },
+    "edges": [],
+    "events": 148,
+    "first": 423500,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 11,
+      "DelSF": 10,
+      "DelUF": 16,
+      "ImmFF": 14,
+      "ImmSF": 13,
+      "ImmUF": 9,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 1,
+    "onsets": "0cad11a988247eeb73512745f1e81daedf48481d0f5b04c29310023c1acebd9b",
+    "plateau": [
+      900,
+      1119
+    ],
+    "sample_overlap": 10005,
+    "samples": 556600,
+    "spacing": [
+      3289,
+      3712
+    ]
+  },
+  "32": {
+    "buttons": {
+      "btnL": 65,
+      "btnR": 63
+    },
+    "edges": [
+      [
+        538942,
+        12,
+        14,
+        "leading"
+      ]
+    ],
+    "events": 148,
+    "first": 70400,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 15,
+      "DelSF": 11,
+      "DelUF": 11,
+      "ImmFF": 10,
+      "ImmSF": 13,
+      "ImmUF": 13,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 3,
+    "onsets": "7ef9689d3432a8506f9c9dfff8adb088171813e69a9b752379f4e8eecf4ef1b0",
+    "plateau": [
+      900,
+      1118
+    ],
+    "sample_overlap": 6355,
+    "samples": 543400,
+    "spacing": [
+      3326,
+      3675
+    ]
+  },
+  "33": {
+    "buttons": {
+      "btnL": 49,
+      "btnR": 69
+    },
+    "edges": [
+      [
+        204988,
+        1,
+        7,
+        "trailing"
+      ]
+    ],
+    "events": 147,
+    "first": 44000,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 10,
+      "DelSF": 16,
+      "DelUF": 10,
+      "ImmFF": 14,
+      "ImmSF": 9,
+      "ImmUF": 13,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 3,
+    "onsets": "970d0be12644e6120e68684cc504c548ed7051c5aa1de691c97a8feeff9f442d",
+    "plateau": [
+      899,
+      1119
+    ],
+    "sample_overlap": 11197,
+    "samples": 554400,
+    "spacing": [
+      3271,
+      3675
+    ]
+  },
+  "34": {
+    "buttons": {
+      "btnL": 58,
+      "btnR": 64
+    },
+    "edges": [
+      [
+        241726,
+        1,
+        17,
+        "trailing"
+      ]
+    ],
+    "events": 149,
+    "first": 82500,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 14,
+      "DelSF": 13,
+      "DelUF": 11,
+      "ImmFF": 11,
+      "ImmSF": 12,
+      "ImmUF": 13,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 2,
+    "onsets": "6c97f85daebb499dd23e3df9c3ace02bdf28f6a1d1c6379bf4face9b90730257",
+    "plateau": [
+      900,
+      1117
+    ],
+    "sample_overlap": 10955,
+    "samples": 546700,
+    "spacing": [
+      3289,
+      3657
+    ]
+  },
+  "35": {
+    "buttons": {
+      "btnL": 101,
+      "btnR": 44
+    },
+    "edges": [],
+    "events": 148,
+    "first": 82500,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 15,
+      "DelSF": 11,
+      "DelUF": 11,
+      "ImmFF": 10,
+      "ImmSF": 13,
+      "ImmUF": 13,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "4859c185c88d49f5ea8de237c7718e6ae829828c8147de61cf8af20b0bc02296",
+    "plateau": [
+      899,
+      1119
+    ],
+    "sample_overlap": 12697,
+    "samples": 543400,
+    "spacing": [
+      3271,
+      3693
+    ]
+  },
+  "36": {
+    "buttons": {
+      "btnL": 100,
+      "btnR": 47
+    },
+    "edges": [],
+    "events": 149,
+    "first": 73700,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 10,
+      "DelSF": 17,
+      "DelUF": 11,
+      "ImmFF": 15,
+      "ImmSF": 7,
+      "ImmUF": 14,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "44fcadda754f565374132422250b125cce60a6e79e6fdf54988cc7724b5cea97",
+    "plateau": [
+      901,
+      1118
+    ],
+    "sample_overlap": 16873,
+    "samples": 551100,
+    "spacing": [
+      3308,
+      3693
+    ]
+  },
+  "41": {
+    "buttons": {
+      "btnL": 87,
+      "btnR": 59
+    },
+    "edges": [],
+    "events": 146,
+    "first": 24200,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 14,
+      "DelSF": 12,
+      "DelUF": 9,
+      "ImmFF": 9,
+      "ImmSF": 11,
+      "ImmUF": 16,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "0877e3911c7ba0a7df0045424259a45bf46460acfcc575342a5ce0665cb8a4f0",
+    "plateau": [
+      904,
+      1117
+    ],
+    "sample_overlap": 8767,
+    "samples": 546700,
+    "spacing": [
+      3308,
+      3694
+    ]
+  },
+  "42": {
+    "buttons": {
+      "btnL": 90,
+      "btnR": 56
+    },
+    "edges": [
+      [
+        81475,
+        4,
+        5,
+        "leading"
+      ]
+    ],
+    "events": 146,
+    "first": 183700,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 11,
+      "DelSF": 11,
+      "DelUF": 13,
+      "ImmFF": 12,
+      "ImmSF": 14,
+      "ImmUF": 10,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "6cecf32c2fddff2186f4e0f43272eb3784a583e4bf4e5aac8052a3c0cb8e3115",
+    "plateau": [
+      899,
+      1117
+    ],
+    "sample_overlap": 13367,
+    "samples": 536800,
+    "spacing": [
+      3289,
+      3676
+    ]
+  },
+  "43": {
+    "buttons": {
+      "btnL": 105,
+      "btnR": 44
+    },
+    "edges": [],
+    "events": 149,
+    "first": 39600,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 12,
+      "DelSF": 16,
+      "DelUF": 10,
+      "ImmFF": 13,
+      "ImmSF": 8,
+      "ImmUF": 15,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "587b4103ad7eea9d4c8dae3b310bb2925d8aefbd02c631cfe5924aba547b88a5",
+    "plateau": [
+      900,
+      1118
+    ],
+    "sample_overlap": 21129,
+    "samples": 546700,
+    "spacing": [
+      3289,
+      3694
+    ]
+  },
+  "44": {
+    "buttons": {
+      "btnL": 99,
+      "btnR": 49
+    },
+    "edges": [],
+    "events": 148,
+    "first": 50600,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 14,
+      "DelSF": 12,
+      "DelUF": 11,
+      "ImmFF": 10,
+      "ImmSF": 13,
+      "ImmUF": 13,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "48cbd5197497abc60a00a194e22bd98a8330f425449866584d9bd968568345c7",
+    "plateau": [
+      899,
+      1116
+    ],
+    "sample_overlap": 17223,
+    "samples": 543400,
+    "spacing": [
+      3307,
+      3712
+    ]
+  },
+  "45": {
+    "buttons": {
+      "btnL": 103,
+      "btnR": 45
+    },
+    "edges": [],
+    "events": 148,
+    "first": 63800,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 14,
+      "DelSF": 13,
+      "DelUF": 10,
+      "ImmFF": 11,
+      "ImmSF": 12,
+      "ImmUF": 13,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "85c3323422a5a803f94a57e32fdd7cbb538c428c34ad170b7075506d20d7f700",
+    "plateau": [
+      899,
+      1120
+    ],
+    "sample_overlap": 18089,
+    "samples": 548900,
+    "spacing": [
+      3307,
+      3675
+    ]
+  },
+  "46": {
+    "buttons": {
+      "btnL": 93,
+      "btnR": 54
+    },
+    "edges": [
+      [
+        503251,
+        8,
+        13,
+        "leading"
+      ]
+    ],
+    "events": 147,
+    "first": 41800,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 14,
+      "DelSF": 15,
+      "DelUF": 7,
+      "ImmFF": 9,
+      "ImmSF": 10,
+      "ImmUF": 17,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "2bc799148be62eb3dfe979d39a5e93bec894fb199eef5b820f7827cc5866092f",
+    "plateau": [
+      900,
+      1120
+    ],
+    "sample_overlap": 17313,
+    "samples": 546700,
+    "spacing": [
+      3289,
+      3694
+    ]
+  },
+  "51": {
+    "buttons": {
+      "btnL": 51,
+      "btnR": 96
+    },
+    "edges": [],
+    "events": 147,
+    "first": 141900,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 14,
+      "DelSF": 12,
+      "DelUF": 10,
+      "ImmFF": 10,
+      "ImmSF": 12,
+      "ImmUF": 14,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "d7ce00a6b560319adb18056e973153a56a5c5fcad7b72d75986a3ec3f09efc55",
+    "plateau": [
+      899,
+      1116
+    ],
+    "sample_overlap": 21709,
+    "samples": 540100,
+    "spacing": [
+      3289,
+      3694
+    ]
+  },
+  "52": {
+    "buttons": {
+      "btnL": 69,
+      "btnR": 80
+    },
+    "edges": [
+      [
+        159545,
+        1,
+        5,
+        "trailing"
+      ]
+    ],
+    "events": 148,
+    "first": 114400,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 15,
+      "DelSF": 10,
+      "DelUF": 12,
+      "ImmFF": 9,
+      "ImmSF": 14,
+      "ImmUF": 13,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "3961dc4c8965ca459121c790476ff9512de71856e54f543faec513463cbde0da",
+    "plateau": [
+      900,
+      1118
+    ],
+    "sample_overlap": 22642,
+    "samples": 554400,
+    "spacing": [
+      3271,
+      3731
+    ]
+  },
+  "53": {
+    "buttons": {
+      "btnL": 76,
+      "btnR": 71
+    },
+    "edges": [],
+    "events": 147,
+    "first": 40700,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 10,
+      "DelSF": 13,
+      "DelUF": 13,
+      "ImmFF": 14,
+      "ImmSF": 10,
+      "ImmUF": 12,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "6282ac0a3fc2b9397354a6d982c43844237a91ed6469361df1c79f40f2c51500",
+    "plateau": [
+      900,
+      1119
+    ],
+    "sample_overlap": 22132,
+    "samples": 546700,
+    "spacing": [
+      3289,
+      3657
+    ]
+  },
+  "54": {
+    "buttons": {
+      "btnL": 71,
+      "btnR": 75
+    },
+    "edges": [
+      [
+        144884,
+        16,
+        17,
+        "leading"
+      ],
+      [
+        243749,
+        7,
+        15,
+        "trailing"
+      ]
+    ],
+    "events": 146,
+    "first": 72600,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 11,
+      "DelSF": 12,
+      "DelUF": 12,
+      "ImmFF": 12,
+      "ImmSF": 12,
+      "ImmUF": 12,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "0f1497cdd6d5c789386fdb2fb5499865fbd72073b29bae5afaef6274e9592cda",
+    "plateau": [
+      898,
+      1117
+    ],
+    "sample_overlap": 24156,
+    "samples": 535700,
+    "spacing": [
+      3289,
+      3694
+    ]
+  },
+  "55": {
+    "buttons": {
+      "btnL": 52,
+      "btnR": 96
+    },
+    "edges": [],
+    "events": 148,
+    "first": 41800,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 13,
+      "DelSF": 14,
+      "DelUF": 10,
+      "ImmFF": 12,
+      "ImmSF": 11,
+      "ImmUF": 13,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "de81ae900d361dd6ec5c047b78d6effc4f570da008b6b49c97cfc71119c15e47",
+    "plateau": [
+      898,
+      1117
+    ],
+    "sample_overlap": 22708,
+    "samples": 550000,
+    "spacing": [
+      3326,
+      3694
+    ]
+  },
+  "56": {
+    "buttons": {
+      "btnL": 63,
+      "btnR": 84
+    },
+    "edges": [
+      [
+        300721,
+        12,
+        13,
+        "leading"
+      ]
+    ],
+    "events": 147,
+    "first": 55000,
+    "good": [
+      70,
+      102
+    ],
+    "labels": {
+      "DelFF": 14,
+      "DelSF": 10,
+      "DelUF": 12,
+      "ImmFF": 10,
+      "ImmSF": 13,
+      "ImmUF": 13,
+      "IniFF": 25,
+      "IniSF": 25,
+      "IniUF": 25
+    },
+    "max_error": "1/20",
+    "onset_overlap": 0,
+    "onsets": "81110cd97be1c745d87e1c5f4413f672fbcd1f3a1069718ec1a32869ccd5fc9d",
+    "plateau": [
+      899,
+      1119
+    ],
+    "sample_overlap": 21348,
+    "samples": 536800,
+    "spacing": [
+      3289,
+      3693
+    ]
+  }
+}

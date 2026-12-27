@@ -1,0 +1,87 @@
+{
+  "bounds.txt": {
+    "program": "component-bounds/replay.py",
+    "program_sha256": "07c41ea75f42851d1fa33fc0aa6306b478303cd6c1abbf04be61cbfc19c9e13c",
+    "runs": {
+      "-IBS": {
+        "elapsed_seconds": "406.20",
+        "exit": 0,
+        "max_resident_bytes": 3351117824
+      },
+      "-OIBS": {
+        "elapsed_seconds": "398.70",
+        "exit": 0,
+        "max_resident_bytes": 3349168128
+      }
+    },
+    "stdout_sha256": "527540b724bcec94005e0a425ba828c79a7ce12c3b99a9e0a32d26f0bb595b37"
+  },
+  "choices.txt": {
+    "program": "statement-proofs/smt/replay.py",
+    "program_sha256": "98bcffaba87dece922241ac59658e32cfef9e36e8af3e374a9cd47bc959155ef",
+    "runs": {
+      "-IBS": {
+        "elapsed_seconds": "0.67",
+        "exit": 0,
+        "max_resident_bytes": 55984128
+      },
+      "-OIBS": {
+        "elapsed_seconds": "0.66",
+        "exit": 0,
+        "max_resident_bytes": 56328192
+      }
+    },
+    "stdout_sha256": "7c86cebdda4f1af533f88f476830142c1321c3f8590178027130e4a3d9a82fa5"
+  },
+  "events.txt": {
+    "program": "statement-proofs/replay.py",
+    "program_sha256": "b6878c134cc26fd6ecb68e4a8ae4471ef8390b72e399728256b800cba054d1ef",
+    "runs": {
+      "-IBS": {
+        "elapsed_seconds": "187.32",
+        "exit": 0,
+        "max_resident_bytes": 2446655488
+      },
+      "-OIBS": {
+        "elapsed_seconds": "185.70",
+        "exit": 0,
+        "max_resident_bytes": 2446344192
+      }
+    },
+    "stdout_sha256": "358d1a39ad158a0d14371c2670c804a6f6ea6a0caba28c36b7391a8f1b1dd107"
+  },
+  "extension.txt": {
+    "program": "statement-proofs/extensions/replay.py",
+    "program_sha256": "b873638fb2a7daa2f7345d1115b3b6a392453e3e7c12c460d2ed2c155382fe78",
+    "runs": {
+      "-IBS": {
+        "elapsed_seconds": "197.72",
+        "exit": 0,
+        "max_resident_bytes": 2447638528
+      },
+      "-OIBS": {
+        "elapsed_seconds": "198.51",
+        "exit": 0,
+        "max_resident_bytes": 2447671296
+      }
+    },
+    "stdout_sha256": "2fff9bb1f5286ae4a74e3beee7dd6b32f7d5cada2e2efe7c8a5cd8ad02461cf9"
+  },
+  "intervals.txt": {
+    "program": "component-bounds/smt/replay.py",
+    "program_sha256": "45ddef8514d06b85d81edf1bd7677952119a9c11ca5da956d20a45c4c4755c5a",
+    "runs": {
+      "-IBS": {
+        "elapsed_seconds": "0.72",
+        "exit": 0,
+        "max_resident_bytes": 50282496
+      },
+      "-OIBS": {
+        "elapsed_seconds": "0.67",
+        "exit": 0,
+        "max_resident_bytes": 50151424
+      }
+    },
+    "stdout_sha256": "e3de8cd22193cdb01a042f00ce3a02eef18270b39bbb3deff4ed040c304d5c5b"
+  }
+}

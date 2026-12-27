@@ -1,0 +1,2 @@
+BoxOrder.lean:139:34: error: `if_neg` has been deprecated: Use `ite_eq_right` instead
+BoxOrder.lean:161:8: error: `if_neg` has been deprecated: Use `ite_eq_right` instead

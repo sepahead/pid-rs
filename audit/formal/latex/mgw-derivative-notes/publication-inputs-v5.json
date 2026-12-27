@@ -1,0 +1,612 @@
+{
+  "files": {
+    "audit/formal/latex/mgw-derivative-notes/layout/publication-filter.lua": {
+      "bytes": 4224,
+      "sha256": "739978e86af8ba521aba7b9586db174d490ebf28561376779b4c9cfa67baf25b"
+    },
+    "audit/formal/latex/mgw-derivative-notes/layout/report.latex": {
+      "bytes": 1937,
+      "sha256": "6de13191e9b4cc6939be7ce04b5e30b024f9df3e6ea95be9a2a3fe5d3b33cb92"
+    },
+    "audit/formal/latex/pid-rs-report-tables.sty": {
+      "bytes": 4051,
+      "sha256": "90da44cc2cecf922bc755a5337fa1cd4fbc9681b558d6d33620837de807550a6"
+    },
+    "audit/formal/latex/pid-rs-workflow-publication.sty": {
+      "bytes": 35034,
+      "sha256": "1e7792b6234e702b079c6bdf4ec1f8f86867b25fba2ddfc0abd704505cb21d8b"
+    },
+    "audit/formal/latex/prefix-mgw-bias/native-tools-v3.json": {
+      "bytes": 5012,
+      "sha256": "b8642856f7d7e2d1f092fb65e7411876105c3f3beff68a4f9927aeaf9f6186a6"
+    },
+    "audit/formal/latex/prefix-mgw-bias/reader-source-v3.json": {
+      "bytes": 9051,
+      "sha256": "b4cb85d39685876bbbbaf4a1fe43e46732d66bf0f9f87bd2065b59c4a11550f1"
+    },
+    "audit/formal/lean-prefix-mgw-mean/replay-support/runtime.py": {
+      "bytes": 27277,
+      "sha256": "bd8a9f2272a20422863c9902ce2148d2957471bb958d13949fece923cb6a7f5d"
+    },
+    "audit/research/finite-prefix-mgw-gradient/EXPOSITION.md": {
+      "bytes": 31606,
+      "sha256": "beb9182bd1b59ed525d03245d60575d5406663cdd6c28b473e3a167b8adec16a"
+    },
+    "audit/research/finite-prefix-mgw-gradient/figures/prefix-score-experiment.svg": {
+      "bytes": 6744,
+      "sha256": "fdb0e6449fc4da7fc50b8f4275d1e77d44b729a95ed3d6638c9c2b134137e9f7"
+    },
+    "audit/research/support-change-mi-cusp/EXPOSITION.md": {
+      "bytes": 10325,
+      "sha256": "b27f3f5daf941dfbe42a65d519b8f6e291900a47a0630b8b6d8d0e66bdbcad76"
+    },
+    "scripts/check-formal-pdf-log.sh": {
+      "bytes": 2417,
+      "sha256": "52d657dd13e0940ad73ed5240b2f335785e658d11fba90edc82b9cc4179f83da"
+    }
+  },
+  "outputs": {
+    "cusp": {
+      "figure_pdf": null,
+      "observation": {
+        "first_page_fit": true,
+        "font_rows": [
+          "XBNNGL+SourceSansPro-Semibold        CID Type 0C       Identity-H       yes yes yes     18  0",
+          "MPMXSW+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes     19  0",
+          "DRSCCK+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     20  0",
+          "JZWWPC+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     21  0",
+          "NTVPXS+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     23  0",
+          "LRAETU+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     24  0",
+          "VKGSRQ+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     32  0",
+          "GBBUVM+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     35  0",
+          "CURESZ+LMRoman10-Italic              CID Type 0C       Identity-H       yes yes yes     65  0"
+        ],
+        "geometry": [
+          [
+            595.276,
+            841.89
+          ],
+          [
+            595.276,
+            841.89
+          ],
+          [
+            595.276,
+            841.89
+          ],
+          [
+            595.276,
+            841.89
+          ],
+          [
+            595.276,
+            841.89
+          ]
+        ],
+        "gotos": [
+          "section*.1",
+          "section*.10",
+          "section*.11",
+          "section*.12",
+          "section*.13",
+          "section*.2",
+          "section*.4",
+          "section*.6"
+        ],
+        "headings": [
+          {
+            "level": 0,
+            "name": "section*.1",
+            "page": 1,
+            "title": "1. The stronger inference being tested",
+            "x": 70.866,
+            "y": 418.665
+          },
+          {
+            "level": 0,
+            "name": "section*.2",
+            "page": 2,
+            "title": "2. Construct the law and check every probability assumption",
+            "x": 70.866,
+            "y": 771.024
+          },
+          {
+            "level": 0,
+            "name": "section*.4",
+            "page": 2,
+            "title": "3. Compute the information objective from the finite PMF",
+            "x": 70.866,
+            "y": 369.434
+          },
+          {
+            "level": 0,
+            "name": "section*.6",
+            "page": 3,
+            "title": "4. Show the cusp, with both one-sided derivatives",
+            "x": 70.866,
+            "y": 771.024
+          },
+          {
+            "level": 0,
+            "name": "section*.10",
+            "page": 3,
+            "title": "5. Retain the failed quadratic attempt",
+            "x": 70.866,
+            "y": 322.561
+          },
+          {
+            "level": 0,
+            "name": "section*.11",
+            "page": 4,
+            "title": "6. Consequences for the finite-prefix derivative",
+            "x": 70.866,
+            "y": 713.941
+          },
+          {
+            "level": 0,
+            "name": "section*.12",
+            "page": 4,
+            "title": "7. Boundary and next justified action",
+            "x": 70.866,
+            "y": 326.477
+          },
+          {
+            "level": 0,
+            "name": "section*.13",
+            "page": 5,
+            "title": "References",
+            "x": 70.866,
+            "y": 771.024
+          }
+        ],
+        "https_uris": [
+          "https://arxiv.org/abs/2002.03356v5",
+          "https://doi.org/10.1103/PhysRevE.103.032149",
+          "https://github.com/sepahead/pid-rs/blob/main/SUPPORT_CHANGE_TOLERANT_AVERAGED_SXPID_CONTINUITY.md",
+          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
+          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-mean/EXPOSITION.current.md",
+          "https://github.com/sepahead/pid-rs/blob/main/audit/research/finite-prefix-mgw-gradient/EXPOSITION.md",
+          "https://github.com/sepahead/pid-rs/blob/main/audit/research/finite-prefix-mgw-gradient/EXPOSITION.md"
+        ],
+        "named_destinations": [
+          "AMS.3",
+          "AMS.5",
+          "AMS.7",
+          "AMS.8",
+          "AMS.9",
+          "Doc-Start",
+          "Item.1",
+          "Item.2",
+          "Item.3",
+          "page.1",
+          "page.2",
+          "page.3",
+          "page.4",
+          "page.5",
+          "section*.1",
+          "section*.10",
+          "section*.11",
+          "section*.12",
+          "section*.13",
+          "section*.2",
+          "section*.4",
+          "section*.6"
+        ],
+        "pages": 5,
+        "poppler_bbox_sha256": "fc8e0c5961340686a367f25fafca365f40e9a8724beeadecbaed4f143948a29e",
+        "poppler_layout_sha256": "1674e3341087b74e0ee0e98fd7636da8a52a9984eb878825228e07f29f6eeb9e",
+        "pypdf_text_sha256": [
+          "495715c76392f6b5492459be11b00028598ea2149e58e8f794ff7b1f7dbe070e",
+          "cbda221f07b36fe7265127e3e427064a72fdcc474471602f7660780c95d7da83",
+          "0238f56b132f25043fb4d132efa26d950605952ddc2ad38d081ec599f370432f",
+          "e2a63b4a833ffc9191fd91250b0888db1ee1b73958f0caaa450418c59e1db024",
+          "33ce5c9519b24b2bff7aa5e94e6865a2a432393f298ebb58cd5e9e348429aa6a"
+        ],
+        "root_keys": [
+          "/Lang",
+          "/Names",
+          "/OpenAction",
+          "/Outlines",
+          "/OutputIntents",
+          "/PageMode",
+          "/Pages",
+          "/Type",
+          "/ViewerPreferences"
+        ]
+      },
+      "pdf": {
+        "bytes": 78287,
+        "sha256": "39e5abb22f3863e6017139baa5f909d60609fa67301512c92319571694920d03"
+      },
+      "status": "reviewed-reference",
+      "tex": {
+        "bytes": 13285,
+        "sha256": "06bf3900b5aea642b793f351d850a76e6ebefbd3b9626097e387cb57dbe9c2fe"
+      }
+    },
+    "gradient": {
+      "figure_pdf": {
+        "bytes": 83827,
+        "sha256": "9daeea6f98f9f86515eecafa095a108fa3525e32210dd3ee793dd2601c0c74e6"
+      },
+      "observation": {
+        "first_page_fit": true,
+        "font_rows": [
+          "OFURXT+SourceSansPro-Semibold        CID Type 0C       Identity-H       yes yes yes     23  0",
+          "WRKKXX+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes     24  0",
+          "QWERRC+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     25  0",
+          "VNGUOM+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     26  0",
+          "PIZTFK+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     38  0",
+          "XOVSCV+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     39  0",
+          "FXAFAS+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     40  0",
+          "VDMVCL+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     51  0",
+          "VPMJCR+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     59  0",
+          "UDNOUO+SourceSansPro-Bold            Type 1C           WinAnsi          yes yes yes    105  0",
+          "AQGYCO+SourceSansPro-Regular         Type 1C           WinAnsi          yes yes yes    106  0",
+          "COQGDB+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes    107  0",
+          "MPEXYL+SourceSansPro-Semibold        Type 1C           WinAnsi          yes yes yes    108  0",
+          "CURESZ+LMRoman10-Italic              CID Type 0C       Identity-H       yes yes yes    175  0"
+        ],
+        "geometry": [
+          [
+            595.276,
+            841.89
+          ],
+          [
+            595.276,
+            841.89
+          ],
+          [
+            595.276,
+            841.89
+          ],
+          [
+            595.276,
+            841.89
+          ],
+          [
+            595.276,
+            841.89
+          ],
+          [
+            595.276,
+            841.89
+          ],
+          [
+            595.276,
+            841.89
+          ],
+          [
+            595.276,
+            841.89
+          ],
+          [
+            595.276,
+            841.89
+          ],
+          [
+            595.276,
+            841.89
+          ],
+          [
+            595.276,
+            841.89
+          ],
+          [
+            595.276,
+            841.89
+          ],
+          [
+            595.276,
+            841.89
+          ]
+        ],
+        "gotos": [
+          "section*.1",
+          "section*.13",
+          "section*.16",
+          "section*.2",
+          "section*.20",
+          "section*.26",
+          "section*.30",
+          "section*.32",
+          "section*.35",
+          "section*.40",
+          "section*.42",
+          "section*.43",
+          "section*.7",
+          "section*.9",
+          "subsection*.36",
+          "subsection*.37",
+          "subsection*.38",
+          "subsection*.39",
+          "subsection*.6"
+        ],
+        "headings": [
+          {
+            "level": 0,
+            "name": "section*.1",
+            "page": 2,
+            "title": "Reading map and evidence boundary",
+            "x": 70.866,
+            "y": 771.024
+          },
+          {
+            "level": 0,
+            "name": "section*.2",
+            "page": 2,
+            "title": "1. Fixed objects and local assumptions",
+            "x": 70.866,
+            "y": 442.086
+          },
+          {
+            "level": 1,
+            "name": "subsection*.6",
+            "page": 3,
+            "title": "A concrete candidate investigation",
+            "x": 70.866,
+            "y": 367.432
+          },
+          {
+            "level": 0,
+            "name": "section*.7",
+            "page": 4,
+            "title": "2. The actual finite-prefix experiment",
+            "x": 70.866,
+            "y": 527.332
+          },
+          {
+            "level": 0,
+            "name": "section*.9",
+            "page": 5,
+            "title": "3. Finite scalar calculus",
+            "x": 70.866,
+            "y": 771.024
+          },
+          {
+            "level": 0,
+            "name": "section*.13",
+            "page": 5,
+            "title": "4. From native increments to the exact cumulative remainder",
+            "x": 70.866,
+            "y": 292.621
+          },
+          {
+            "level": 0,
+            "name": "section*.16",
+            "page": 6,
+            "title": "5. Construct the whole inverse row",
+            "x": 70.866,
+            "y": 581.376
+          },
+          {
+            "level": 0,
+            "name": "section*.20",
+            "page": 7,
+            "title": "6. Differentiate and obtain the 2L bound",
+            "x": 70.866,
+            "y": 771.024
+          },
+          {
+            "level": 0,
+            "name": "section*.26",
+            "page": 8,
+            "title": "7. Score identity for the whole block",
+            "x": 70.866,
+            "y": 771.024
+          },
+          {
+            "level": 0,
+            "name": "section*.30",
+            "page": 8,
+            "title": "8. Second moment under IID complete rows",
+            "x": 70.866,
+            "y": 290.031
+          },
+          {
+            "level": 0,
+            "name": "section*.32",
+            "page": 10,
+            "title": "9. Finite latent laws and encoders",
+            "x": 70.866,
+            "y": 640.922
+          },
+          {
+            "level": 0,
+            "name": "section*.35",
+            "page": 11,
+            "title": "10. Worked checks and retained unsuccessful attacks",
+            "x": 70.866,
+            "y": 681.475
+          },
+          {
+            "level": 1,
+            "name": "subsection*.36",
+            "page": 11,
+            "title": "The anchor score cannot be omitted",
+            "x": 70.866,
+            "y": 629.105
+          },
+          {
+            "level": 1,
+            "name": "subsection*.37",
+            "page": 11,
+            "title": "Equal row marginals do not supply the IID second moment",
+            "x": 70.866,
+            "y": 423.458
+          },
+          {
+            "level": 1,
+            "name": "subsection*.38",
+            "page": 11,
+            "title": "Support changes require a separate argument",
+            "x": 70.866,
+            "y": 280.575
+          },
+          {
+            "level": 1,
+            "name": "subsection*.39",
+            "page": 11,
+            "title": "Target-term cancellation and invalid normalization",
+            "x": 70.866,
+            "y": 155.987
+          },
+          {
+            "level": 0,
+            "name": "section*.40",
+            "page": 12,
+            "title": "11. Bias, second moment and computational cost",
+            "x": 70.866,
+            "y": 713.941
+          },
+          {
+            "level": 0,
+            "name": "section*.42",
+            "page": 12,
+            "title": "12. Formal scope and next evaluation",
+            "x": 70.866,
+            "y": 257.519
+          },
+          {
+            "level": 0,
+            "name": "section*.43",
+            "page": 13,
+            "title": "References and provenance",
+            "x": 70.866,
+            "y": 629.406
+          }
+        ],
+        "https_uris": [
+          "https://arxiv.org/abs/2002.03356v5",
+          "https://arxiv.org/abs/2002.03356v5",
+          "https://doi.org/10.1103/PhysRevE.103.032149",
+          "https://doi.org/10.1103/PhysRevE.103.032149",
+          "https://github.com/sepahead/pid-rs/blob/main/PID_ALTERNATIVES_AND_INCREMENTAL_VALUE.md",
+          "https://github.com/sepahead/pid-rs/blob/main/PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md#9-ten-grounded-use-cases",
+          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
+          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
+          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
+          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/THEOREM_MAP.md",
+          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-gradient/THEOREM_MAP.md",
+          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-gradient/THEOREM_MAP.md",
+          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-mean/EXPOSITION.current.md",
+          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-mean/EXPOSITION.current.md",
+          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-mean/PUBLICATION.md",
+          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-mean/PUBLICATION.md",
+          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-mean/SOURCE_CORRESPONDENCE.md",
+          "https://github.com/sepahead/pid-rs/blob/main/audit/research/support-change-mi-cusp/EXPOSITION.md",
+          "https://github.com/sepahead/pid-rs/blob/main/audit/research/support-change-mi-cusp/EXPOSITION.md",
+          "https://github.com/sepahead/pid-rs/blob/main/audit/research/support-change-mi-cusp/EXPOSITION.md",
+          "https://proceedings.neurips.cc/paper/2015/file/de03beffeed9da5f3639a621bcab5dd4-Paper.pdf",
+          "https://proceedings.neurips.cc/paper/2015/file/de03beffeed9da5f3639a621bcab5dd4-Paper.pdf",
+          "https://proceedings.neurips.cc/paper/2015/file/de03beffeed9da5f3639a621bcab5dd4-Paper.pdf",
+          "https://proceedings.neurips.cc/paper/2015/file/de03beffeed9da5f3639a621bcab5dd4-Paper.pdf"
+        ],
+        "named_destinations": [
+          "AMS.10",
+          "AMS.11",
+          "AMS.12",
+          "AMS.14",
+          "AMS.15",
+          "AMS.17",
+          "AMS.18",
+          "AMS.19",
+          "AMS.21",
+          "AMS.22",
+          "AMS.23",
+          "AMS.24",
+          "AMS.25",
+          "AMS.27",
+          "AMS.28",
+          "AMS.3",
+          "AMS.31",
+          "AMS.33",
+          "AMS.34",
+          "AMS.4",
+          "AMS.41",
+          "AMS.5",
+          "AMS.8",
+          "Doc-Start",
+          "Item.1",
+          "Item.2",
+          "Item.3",
+          "Item.4",
+          "Item.5",
+          "figure.caption.29",
+          "none.1",
+          "page.1",
+          "page.10",
+          "page.11",
+          "page.12",
+          "page.13",
+          "page.2",
+          "page.3",
+          "page.4",
+          "page.5",
+          "page.6",
+          "page.7",
+          "page.8",
+          "page.9",
+          "section*.1",
+          "section*.13",
+          "section*.16",
+          "section*.2",
+          "section*.20",
+          "section*.26",
+          "section*.30",
+          "section*.32",
+          "section*.35",
+          "section*.40",
+          "section*.42",
+          "section*.43",
+          "section*.7",
+          "section*.9",
+          "subsection*.36",
+          "subsection*.37",
+          "subsection*.38",
+          "subsection*.39",
+          "subsection*.6"
+        ],
+        "pages": 13,
+        "poppler_bbox_sha256": "0d7dfe4856c59369f121563588e1f575a1591e1b58d813be9c2accd537506744",
+        "poppler_layout_sha256": "e5d8d9834ec58c0e4a9954e6ae8ff4c9a11f00c5cac4b430e52bd4a158baabd1",
+        "pypdf_text_sha256": [
+          "e3377f3f0f9757fa83fa073d438cfadcd19a622033bc01ffea688f41966fe533",
+          "772b88dd4df9ee8b04fc84b7b3fe116db404f498f1b5ca61fb676d213b064f3d",
+          "b60429c7fac9ee179d916c0ad1f8d4b328f4e4b9a77e8e5ad5f3e2dd33a2cd41",
+          "1e58276ef4a8ba0082d597dfa3022d2fbf01930cdae987a668bcd22343c29ed2",
+          "b29440ef2f9329849c1fbe96c6fa2c3130b43d6f49256e0902e7189d6ca4a2c1",
+          "5a5a207267abe1d6d5379a69c697528e6215118e6620bbb57a06a8239d215d71",
+          "5baa104468dd0887e28f1006099d961f9f1de3416914e02244c641b6b1aae042",
+          "89225c60a0f03674daff07d62a1d8bf541dceb6f98d4e7fd4ea7e3b620ca7523",
+          "f6071bae44d0f416cdfa3aca2fe4296fb948ea251d273f5a67c4c0587ab378b8",
+          "39f91b07a01eb1efe1971a357c12bddda4e8e9414e35cc17640faa7c3b092c7c",
+          "68eaf2443c452644dde5f0255731c1b398925d76f37b303e6a545696b87472ac",
+          "c4eaad6fbe471b540388c87763896ac6110d3949fff6a0409a60a20b26962e20",
+          "8723908e162bbcb7ddf2aea346cb051be17a512f32fb321aec16d138fc0b4bd4"
+        ],
+        "root_keys": [
+          "/Lang",
+          "/Names",
+          "/OpenAction",
+          "/Outlines",
+          "/OutputIntents",
+          "/PageMode",
+          "/Pages",
+          "/Type",
+          "/ViewerPreferences"
+        ]
+      },
+      "pdf": {
+        "bytes": 232733,
+        "sha256": "d68b028a6af83a14359d1bbb213744d6fb92b2fc3c760e6f076a84892216c690"
+      },
+      "status": "reviewed-reference",
+      "tex": {
+        "bytes": 36829,
+        "sha256": "92eec35db338014d466fce738004f4aef50965af35bbffaf3600f722734d4709"
+      }
+    }
+  },
+  "schema": "pid-rs/mgw-derivative-note-inputs-v1"
+}

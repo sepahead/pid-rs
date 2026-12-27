@@ -1,5 +1,216 @@
 # Review record: shared-exclusion redundancy as fault tolerance
 
+## Current review of the office and fault calculations
+
+Sepehr Mahmoudian · 26 December 2026
+
+**Decision.** For a controller with a limit on the number of fields that
+can be wrong, what observations are compatible with the report? Which
+fitted forecast loses less on this particular recording? The first answer
+is exact. It cannot settle the second. Read
+[Sections 7.1 to 7.9](EXPOSITION.md#7-experiment-recorded-office-sensors-with-injected-faults)
+before using the counts. The September review follows this update.
+The old note, checks and experimental files were visible at commit
+`9ccb3580bcafa63f6982a08f8669efddb6b0585a`. The [old inventory](prior/manifest-20260926.json.txt)
+is the one at that commit, including later additions to its September
+record. The date in its name refers to the first experiment.
+
+### Three passes and the decisions they changed
+
+**1. Definitions and derivation.** Use the categorical union at the
+observed query from [Makkeh, Gutknecht and Wibral, revision 5](https://arxiv.org/abs/2002.03356v5),
+equations 6, 13–15 and 17. See also the
+[source-failure interpretation of Milzman](https://arxiv.org/abs/2404.01470v1).
+For up to $f$ substitutions in $m$ fields, use the union over groups
+of size $m-f$. Assume $0\le f<m$. On the clean supported joint law
+the project identifies the matching set and sums the contributions
+left out. This is a set statement with a clean score. It does not say
+that reports have uniform probability within that set. An exact-change
+channel never returns an unchanged row when a field is selected. A stuck
+channel can. Training estimates and nonzero added counts define other
+forecasts. The distinction applies even with fault-free communications.
+
+**2. Challenge the assumption.** The three plans fix alternative
+calculations and refusal conditions. Two model critiques of each
+study addressed the numerical and application risks. In addition,
+separate critiques of the text and the printed tables challenged the
+attribution to smoothing before the last calculation. These critiques
+were written separately. The reviewers could see the original data,
+earlier code, results and the question. They shared a model family
+and workspace. The calculations have common inputs and some common
+code. None has independent custody, external review, a hidden evaluation
+sample or a human disposition. No selection among runs or comparison
+of model efficiency is claimed. The programs, not a vote, checked
+the comparisons.
+
+- **F26-1. Missing checks.** With five separate changes, the
+  [original program](prior/theory.py.txt) returned success in both
+  Python modes. See the [outputs and identities](prior/false-passes.json).
+  The word `rejected` in that inventory names the five alterations we
+  reject as evidence. Their observed old exit codes are zero. The
+  [skipped calculation](prior/skip.diff.txt),
+  [nonfinite value](prior/nan.diff.txt),
+  [incorrect example](prior/example.diff.txt),
+  [hidden nonfinite value](prior/silent.diff.txt) and
+  [reused report](prior/report.diff.txt) test distinct failure modes.
+  For the last two the output even matched the corresponding unaltered
+  December output. A maximum can ignore a nonfinite input. A loop
+  count cannot show that the loop visited the requested reports.
+  The [new program](python/theory_checks.py) requires finite terms
+  and residuals, exact case identities and complete coverage. It also
+  checks the analytic examples. In the first revision the empty sum
+  for the complement at $f=0$ produced the integer zero, rejected by a
+  floating-value check. Starting that sum at floating zero preserved
+  the test. The complete result then matched the unaltered December
+  run. The initial 20 rejection tests were followed by the
+  [21-case suite](python/test_theory_checks.py). Both modes rejected
+  all 21 cases with the intended diagnostics. The
+  [plan](THEORY-PLAN.md) and [control output](results/dense-controls.txt)
+  record the scope. Earlier iterations remain development evidence.
+- **F26-2. Draws, rates and support.** The [average plan](AVERAGE-PLAN.md)
+  replaces the 20 draws by the full conditional average, with multiplicity.
+  Both sets give 39 wins in 40 comparisons on four fields, and 40 in 40
+  on five. In the matched four-field comparisons with the two channel
+  rules, the largest difference in magnitude changes from about 0.080424
+  to 0.0810084 nats per row. The earlier threshold near 0.217903 moves
+  to about 0.219911 for one random replacement on the earlier recording
+  versus the subset mean. The example at 0.219 is selected after seeing
+  the crossings. It gives no estimate of a real fault rate. The
+  population theorem does not validate the fitted rule on new states.
+  Contrary to G4 in the September review, knowing that humidity ratio
+  was calculated from other readings cannot exclude an error in the
+  stored ratio alone. That test concerns a report field.
+- **F26-3. Which change mattered?** A draft treated five reversals as
+  evidence about the added count alone. One rule also changed the
+  forecast at zero training weight. The [separate plan](FALLBACK-PLAN.md)
+  crosses both choices in every case. The controlled comparisons give
+  three reversals from the added count and two from the fallback. The
+  original 9 of 16 count holds. The sign of the latter effect changes
+  between recordings. Replacing only the fallback when the weights are
+  positive must leave every forecast unchanged. A calculation using
+  only the unsupported counts confirms the measured contrast with
+  either added count. For example, 4,711 unoccupied and 869 occupied
+  assignments out of 39,008 give a change of about −0.035803 nats
+  per row on the later stuck-high case. The original two mean losses alone do not
+  identify the two effects.
+  The full table and the other two forecasts suffice here.
+- **F26-4. Earlier alternatives.** The [finite game](../../../output/RESEARCH_NOTES_2026_10_10.md)
+  had already considered a worst-case decision. Section 10.1 now
+  derives the saddle value for its specified four states and explains
+  how changing the reporting channel changes the question. It supplies
+  no minimax theorem for a fitted office forecast. The classical
+  sensor and quorum references in Section 11 concern different inputs
+  and loss assumptions.
+
+**3. Reconcile the records.** The checker covers 300 seeded laws,
+19,294 nodes, 11,821 occupied rows, 897 budgets and 597 adjacent
+comparisons. Across these laws the 613,270 checks test
+supported state and label pairs against all allowed reports at the
+specified thresholds. They do not enumerate all possible laws.
+The 60-system comparison uses different inputs. The raw three
+experiments and their intervals stay fixed. A separate recount using
+the same files and binary64 arithmetic agreed on the 40 means in
+Section 7.9 and on all 32 signs. Across the means and fallback
+contrasts the maximum observed difference was below $1.2\times10^{-15}$
+nats. Exact signs in Sections 7.8 and 7.9 use rational products on
+the stated four-field comparisons. Neither the displayed averages
+nor the break-even calculations are exact representations of real
+logarithms. The new [PDF](../../../output/pdf/fault-tolerant-shared-exclusions.pdf)
+includes the corrections. They affect the description and finite
+checks. They do not change the Lean statements or the original data.
+
+### Reproduce the December checks
+
+Use a separate environment. On macOS 26.5.1 arm64, Apple M4 Max,
+the runs used CPython 3.14.6 with NumPy 2.4.6. The PyPI arm64 wheels
+tagged `macosx_14_0` and `macosx_11_0` had SHA-256 values
+`d581b735e177fdcdce6fed8e7e8880a3fb6ee4e3653a3ac6af01c6f4c03effc5`
+and `38efbc8de75c7a0fc1ac190162d892787f3f47b57cc291231aafee36b80982b7`.
+The first used Accelerate. The second used OpenBLAS.
+Use the first for the December comparison. Supply `DATA` as the
+absolute path to the unmodified files from
+[UCI Occupancy Detection](https://doi.org/10.24432/C5X01N).
+Compare all hashes in [MANIFEST.json](MANIFEST.json). Run from this
+study directory. Set `OUT` to a new directory outside the sources.
+
+~~~sh
+set -eu
+mkdir "$OUT"
+export VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+for mode in IB OIB
+do
+  python3 -"$mode" python/theory_checks.py > "$OUT/dense-$mode"
+  cmp "$OUT/dense-$mode" results/dense-december.txt
+  python3 -"$mode" python/test_theory_checks.py > "$OUT/bad-$mode"
+  cmp "$OUT/bad-$mode" results/dense-controls.txt
+  python3 -"$mode" python/average.py "$DATA" > "$OUT/average-$mode"
+  cmp "$OUT/average-$mode" results/average.json
+  python3 -"$mode" python/fallback.py "$DATA" > "$OUT/fallback-$mode"
+  cmp "$OUT/fallback-$mode" results/fallback.json
+done
+~~~
+
+For the **older** byte comparison, use an export of the original
+commit above, including the pinned dependencies for
+[the Lean project](../../formal/lean). Use
+`bash run.sh "$DATA" "$OUT/original" --with-lean`. Compare with
+the [September receipt](results/reproduction-confirmation.txt).
+The December reruns on both wheels returned **1**. The first and
+third maxima were $1.554\times10^{-15}$ on the first wheel and
+$1.110\times10^{-15}$ and $1.332\times10^{-15}$ on the second.
+The September first and third were $1.110\times10^{-15}$ and
+$1.776\times10^{-15}$ nats. The middle maximum stayed at
+$6.661\times10^{-16}$. The change did not cross $10^{-12}$.
+The cause of the last digits is unresolved. The experiments, threshold
+check, reader controls and Lean output matched. Do not change the
+historical reference to force a success. The earlier and current
+predicates for the numerical comparison of theory values have the same
+tolerance. The December checker also checks coverage and the inputs
+of each comparison. See Section 12 for cost. These are offline checks.
+
+### Questions used in the review
+
+The project [review contract](../../../RESEARCH_READER_AND_VERIFICATION_CONTRACT.md)
+applies. These questions record coverage and limits. They do not measure
+the number of independent checks or reviewers.
+
+| Group | Five separate questions | Disposition |
+|---|---|---|
+| Identity | Which measure? Which version? Which union? Which order? Which units? | Categorical MGW revision 5, match once, event inclusion reverses the order, natural logs in nats. |
+| Domain | Which states? Which target? Which queries? Zero mass? Endpoints? | Ordered four-level reports, occupancy, true supported pair for the bound, explicit fallback, $0\le f<m$. |
+| Physics | Which measurements? Which derived field? Can failure leave a value unchanged? Shared changes? Persistent failures? | Four primary sensors. The ratio is secondary. Stuck high may leave a value unchanged. Multiple changes are allowed. Persistent faults are untested. |
+| Construction | Why this group? Why use PID? Why this PID? Which components? Which contribution is new here? | Surviving fields specify a union. It yields the clean MGW value with both components and the project cost identity. Direct counts give the forecast. |
+| Alternatives | Mutual information? Conditional information? Marginal coverage? Another PID? Explicit task loss? | The first two help with clean subsets. They need a model for corrupted reports. Alternative atom definitions need another proof. Measured loss decides the comparison. |
+| Decisions | Fixed predictor? Retrained removal? Bayesian update? Fisher design? No change? | The rules are trained once. No retrained deployment study or smooth parameter model. The channel model needs training weights. Keep the prior as a real comparator. |
+| Sampling | Which recording? Time overlap? Label source? Independence? Block selection? | Use all three UCI files in their stated roles. Repeated minutes and repeated injections are dependent. Report all three block lengths from version 3. |
+| Multiplicity | Number of comparisons? Reuse? Optional stopping? Rate selection? Confirmation? | Keep every condition and all variants. Counts describe visible data. No sequential inference, family-wide significance, new site or estimated fault rate. |
+| Arithmetic | Integer weights? Rounding? Reverse count? Label symmetry? Tie handling? | Forward and reverse counts match. A label-specific contrast checks the fallback. Preserve the earlier level rounding. Compare exact products for all four-field signs. A tie is no win. |
+| Integrity | Empty loop? Wrong identity? Missing report? Nonfinite value? Shared failure? | Intentional changes reproduced the old weakness. The new checker rejects the stated cases. Both implementations can share a wrong model or mislabeled data. |
+
+**Publication inspection.** The visual review covered hierarchy, typography,
+grid, vertical spacing and argument order. The earlier report supplies
+the motifs, their placement, restraint and palette. Section 7.9 uses
+numbers and labels independent of pattern and colour. Its table, worked
+calculation and interpretation fit on physical page 14. Check grayscale,
+search order, print size, A4 dimensions, embedded fonts, document actions,
+repeat builds, source and rendered file identities, local inputs and normal
+and enlarged views separately. In the 19-page preview a model reviewer
+inspected all pages at 84 dpi, pages 9 and 10 at 180 dpi, page 14 at 210
+dpi and its grayscale version at 160 dpi. It checked the 508 earlier
+table values and 24 counts and 40 means in the added table. It identified
+a resource correction. The second program retains 256 distributions at
+once. The final render differed on pages 7, 14, 18 and 19. These four
+pages were inspected again. Page 10 continues a table with one last row
+under its repeated heading. Both publication checks saw 19 pages, one
+form and 46 links. The exact rebuild matched. Ghostscript emitted no
+diagnostic. This review concerns the stated edition and programs.
+
+## Earlier review of 26 September 2026
+
+The original findings and recorded checks below retain their earlier
+scope. Read the corrections above before using G4, G6 or any count of
+pages and checks. The file names refer to the earlier version.
+
 **Sepehr Mahmoudian** · 26 September 2026
 
 This record belongs to the research note

@@ -1,0 +1,7 @@
+SourceOrder.lean:70:3: error: unexpected token 'matches'; expected identifier
+SourceOrder.lean:74:7: error: unexpected token 'matches'; expected term
+SourceOrder.lean:80:70: error: unexpected token 'matches'; expected term
+SourceOrder.lean:86:69: error: unexpected token 'matches'; expected term
+SourceOrder.lean:92:10: error: unexpected token 'matches'; expected ')', '↑', '↥', '⇑' or term
+SourceOrder.lean:98:29: error: unexpected token 'matches'; expected term
+SourceOrder.lean:106:9: error: unexpected token 'matches'; expected term

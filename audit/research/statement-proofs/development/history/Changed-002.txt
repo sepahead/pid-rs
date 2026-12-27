@@ -1,0 +1,130 @@
+Changed.lean:16:57: error: Type mismatch
+  before_iff a b
+has type
+  before a b ↔ ∀ (e : ι → Bool), accepts b e → accepts a e
+but is expected to have type
+  before a b ↔ ∀ (e : ι → Bool), accepts a e → accepts b e
+Changed.lean:20:29: error: Application type mismatch: The argument
+  ha
+has type
+  Finset.Nonempty a
+but is expected to have type
+  minimal a
+in the application
+  before_antisymm ha
+Changed.lean:23:62: error: Type mismatch
+  event_subset h z
+has type
+  matchEvent b z ⊆ matchEvent a z
+but is expected to have type
+  matchEvent a z ⊆ matchEvent b z
+Changed.lean:28:18: error: Application type mismatch: The argument
+  hd
+has type
+  d.Nonempty
+but is expected to have type
+  realizes ?m.24 ?m.25
+in the application
+  order_on_domain hd
+Changed.lean:38:58: error: Type mismatch
+  mgwEvent_iff_tolerates a r s
+has type
+  mgwEvent a r s ↔ Tolerates a (disagree r s)
+but is expected to have type
+  mgwEvent a r s ↔ ¬Tolerates a (disagree r s)
+Changed.lean:43:2: error: Type mismatch
+  mgwEvent_powersetCard_iff f hf r s
+has type
+  mgwEvent (powersetCard (n - f) univ) r s ↔ #(disagree r s) ≤ f
+but is expected to have type
+  mgwEvent (powersetCard (n - f) univ) r s ↔ #(disagree r s) < f
+Changed.lean:51:2: error: Type mismatch
+  forecast_valid_under_tolerated_faults P a r s t h hp
+has type
+  P.mass (s, t) ≤ eventTargetMass P a r t / eventMass P a r
+but is expected to have type
+  P.mass (s, t) < eventTargetMass P a r t / eventMass P a r
+Changed.lean:63:2: error: Type mismatch
+  local_gain P a z hp
+has type
+  localNet P z a = Real.log (forecast P (↑a) z.1 z.2) - Real.log (marginal P z.2)
+but is expected to have type
+  localNet P z a = Real.log (forecast P (↑a) z.1 z.2) + Real.log (marginal P z.2)
+Changed.lean:66:54: error: Type mismatch
+  score_identity P a
+has type
+  cumulative P a = entropy P - logLoss P a
+but is expected to have type
+  cumulative P a = entropy P + logLoss P a
+Changed.lean:69:60: error: Type mismatch
+  no_fault P hn
+has type
+  cumulative P (threshold 0 hn) = information P
+but is expected to have type
+  cumulative P (threshold 0 hn) = 0
+Changed.lean:75:2: error: Type mismatch
+  information_cost P f hf
+has type
+  information P - cumulative P (threshold f hf) = ∑ b with ¬b ≤ threshold f hf, meanAtom P b
+but is expected to have type
+  information P - cumulative P (threshold f hf) = ∑ b with b ≤ threshold f hf, ∑ w, P.mass w * atoms (localNet P w) b
+Changed.lean:86:80: error: Application type mismatch: The argument
+  hs
+has type
+  ∀ (y : Y), 0 < r y → 0 ≤ q y
+but is expected to have type
+  ∀ (y : Y), 0 < r y → 0 < q y
+in the application
+  gibbs r q hr hq hs
+Changed.lean:93:58: error: Type mismatch
+  decomposition P T A w hw
+has type
+  loss P T A w = conditional P T A + penalty P T A w
+but is expected to have type
+  loss P T A w = conditional P T A - penalty P T A w
+Changed.lean:97:33: error: Type mismatch
+  bayes P T A w hw
+has type
+  risk P T A ≤ loss P T A w
+but is expected to have type
+  risk P T A < loss P T A w
+Changed.lean:102:2: error: Type mismatch
+  conditional_gain P T A B
+has type
+  cmi P T A B = conditional P T A - conditional P T (both A B) ∧
+    cmi P T A B = mi P T (both A B) - mi P T A ∧ 0 ≤ cmi P T A B
+but is expected to have type
+  cmi P T A B = conditional P T A - conditional P T (both A B) ∧
+    cmi P T A B = mi P T (both A B) - mi P T A ∧ 0 < cmi P T A B
+Changed.lean:107:47: error: Application type mismatch: The argument
+  hf
+has type
+  ∀ (k : K), P.p k = 1 → B k = f (A k)
+but is expected to have type
+  ∀ (k : K), 0 < P.p k → B k = f (A k)
+in the application
+  deterministic P T A B f hf
+Changed.lean:112:69: error: Type mismatch
+  mask_gain P T U A B
+has type
+  saving P T U A B = U.p (false, true) * mi P T B + U.p (true, true) * cmi P T A B
+but is expected to have type
+  saving P T U A B = U.p (true, false) * mi P T B + U.p (true, true) * cmi P T A B
+Changed.lean:119:56: error: Type mismatch
+  weighted_atoms P T U A B x
+has type
+  saving P T U A B =
+    U.p (false, true) * x + (U.p (false, true) + U.p (true, true)) * uniqueTo P T B x +
+      U.p (true, true) * synergy P T A B x
+but is expected to have type
+  saving P T U A B =
+    U.p (false, true) * x + (U.p (false, true) + U.p (false, true)) * uniqueTo P T B x +
+      U.p (true, true) * synergy P T A B x
+Changed.lean:127:28: error: Application type mismatch: The argument
+  hi
+has type
+  U.p (false, true) ≤ 1
+but is expected to have type
+  separate U
+in the application
+  separate_gain P T U A B x hi

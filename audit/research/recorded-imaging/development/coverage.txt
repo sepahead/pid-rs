@@ -1,0 +1,39 @@
+15e2b1e3a40fe1f7a90bc223f1f783e5f79c57cc2b4bd46607cf2c92d217a158  direct.py
+cef77a1d8661c8f484e069ce70f567c9cce861abccf6dc4a1ae781987e9a8b30  compare.py
+fddc8ab4ec67037918a504c5e88f1d39a2a3690ba55a90c738bf032cf750811f  check.py
+zebrafish original 64
+z00 ('train', 'support') 8 8.0 ACCEPTED
+z00 ('codes', 0, 'recover_p') True 1 ACCEPTED
+z00 ('scores', 'first', 'ties') 0 False ACCEPTED
+z00 ('codes', 0, 'lookup', 0) True 1 ACCEPTED
+z00 ('one_bit', 'actions', 'pair0', 'flip') 0 False ACCEPTED
+zebrafish altered accepted 64
+face-task original 40
+e1ra ('train', 'support') 8 8.0 ACCEPTED
+e1ra ('codes', 0, 'recover_p') True 1 ACCEPTED
+e1ra ('scores', 'first', 'ties') 0 False ACCEPTED
+e1ra ('codes', 0, 'lookup', 0) True 1 ACCEPTED
+e1ra ('one_bit', 'actions', 'pair0', 'flip') 1 True ACCEPTED
+face-task altered accepted 40
+face-task 40 comparisons 179 tables 1195 occupied cells 79354735eae9117ea26412678bb8fda22e5e151f02534d71a33f33e213227f17
+After correction
+18dcf8e99b7bdfe5ddcc3ab88c8f9e49900ccc326f1eaddead89c4c980c2e950  direct.py
+604480fe0ce26f136bf66b7c1ae2aceed9427085e41b080029115687bfc248c2  compare.py
+30c9fdc0862ad5f48cdb606fed080d6344252dc86fc1fe7f38b560eee46e2115  check.py
+zebrafish original 64
+z00 ('train', 'support') 8 8.0 rejected result type
+z00 ('codes', 0, 'recover_p') True 1 rejected result type
+z00 ('scores', 'first', 'ties') 0 False rejected result type
+z00 ('codes', 0, 'lookup', 0) True 1 rejected result type
+z00 ('one_bit', 'actions', 'pair0', 'flip') 0 False rejected result type
+z00 altered rejected z00 result type
+face-task original 40
+e1ra ('train', 'support') 8 8.0 rejected result type
+e1ra ('codes', 0, 'recover_p') True 1 rejected result type
+e1ra ('scores', 'first', 'ties') 0 False rejected result type
+e1ra ('codes', 0, 'lookup', 0) True 1 rejected result type
+e1ra ('one_bit', 'actions', 'pair0', 'flip') 1 True rejected result type
+e1ra altered rejected e1ra result type
+ValueError: requested tables
+order differences [('e1ra', 'second', '-4E-60'), ('e2ra', 'second', '3E-60'), ('e5ra', 'second', '-4E-60'), ('f1ra', 'first', '4E-60'), ('f3ra', 'first', '-4E-60'), ('f4ra', 'first', '-4E-60'), ('f5ra', 'first', '4E-60')]
+imaging 105 rejections including seven Rust refusals

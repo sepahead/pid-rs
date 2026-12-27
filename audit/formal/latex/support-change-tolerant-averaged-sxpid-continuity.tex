@@ -65,7 +65,7 @@
   {Closed-simplex total-variation bounds, exact counterexamples,\\
    and a finite-sample transfer without a positive support-mass floor}}
 \author{Sepehr Mahmoudian}
-\date{24 July 2026}
+\date{24 July 2026. Revised 26 December 2026}
 
 \begin{document}
 \PidMakeTitle
@@ -76,12 +76,16 @@ then averaged with the same joint law.  Existing interior differentiability and 
 arguments do not by themselves control this average when cells enter or leave the support.
 This document gives a project-defined exact-real continuity theorem on a fixed finite ambient
 alphabet.  A pointwise overlap decomposition separates residual entropy from a common-overlap
-neighborhood load.  For an event that is a union of \(J\) equivalence neighborhoods, the load is at
-most \(J\) times total variation and yields the modulus
+neighborhood load. Let \(\eta\) be total variation distance and \(J\ge1\)
+the number of equivalence classes in the union for each query,
+counted before any duplicate classes are removed. The load is at most
+\(J\eta\). The common part of the change is thus at most
 \[
-  (1-\eta)\log\!\left(1+\frac{J\eta}{1-\eta}\right).
+  (1-\eta)\log\!\left(1+\frac{J\eta}{1-\eta}\right)
+  \quad (0<\eta<1).
 \]
-The construction is sharp for this decomposition and is realizable by a paper-semantic Sx event.
+It vanishes at both endpoints. A categorical example attains the
+bound for the sum of residual and common parts.
 Published nonnegativity of the informative and misinformative pointwise atoms sharpens the
 full-lattice M{\"o}bius transfer: component residuals use a maximum of two residual entropies,
 whereas signed net residuals require their sum.  Finite-alphabet entropy envelopes produce an
@@ -106,8 +110,23 @@ validity.
 
 \section{Status, scope, and provenance}
 
-The categorical Sx functional, redundancy lattice, and pointwise component-sign theorem are due to
-Makkeh, Gutknecht, and Wibral~\cite{makkeh2021,gutknecht2021}.  This document analyzes that
+A table can have zero observations of a possible outcome. How much could
+its presence change an average? If the bound below is smaller than the
+absolute initial value, the sign persists. The distance permitted by
+the experiment requires a separate argument. The support of a law is
+the set of outcomes with positive probability. The alphabet can include
+other outcomes. A matching row agrees with the query on every source
+in at least one group. Count it once.
+
+Cite Sepehr Mahmoudian, this title, 2026 and the exact commit or release.
+Use \texttt{CITATION.cff} for the software. Cite the defining papers
+separately.
+
+Williams and Beer~\cite{williams2010} give the redundancy lattice and
+inversion in Equations (5) and (6). Makkeh, Gutknecht and Wibral
+supply the categorical Sx functional and the sign theorem for its two
+components~\cite{makkeh2021}. Gutknecht, Wibral and Makkeh give a
+part-whole account of the order~\cite{gutknecht2021}. This document analyzes that
 paper-defined functional.  The support-change theorem and its validation artifacts are
 project-defined.  They do not define another PID measure and make no scientific-priority claim.
 
@@ -191,7 +210,8 @@ Define
 \end{equation}
 Equation~\eqref{eq:anchor} makes every displayed logarithm well-defined.
 
-For \(R>0\), define the overlap load
+For any nonnegative vector \(d\), define the overlap load. An empty
+sum has value zero, so this also defines the load at \(R=0\).
 \begin{equation}\label{eq:T}
   T_N(r,d)
   =
@@ -256,11 +276,11 @@ For \(d\in\{a,b\}\), let
   r_x\log\!\left(1+\frac{d(N_x)}{r(N_x)}\right).
 \end{equation}
 Then \(C_N=C_N(b)-C_N(a)\).  Both terms are nonnegative, so
-\begin{equation}
+\begin{equation}\label{eq:common-max}
   |C_N|\le\max\{C_N(a),C_N(b)\}.
 \end{equation}
-Jensen's inequality with weights \(r_x/R\) gives
-\begin{equation}
+For \(R>0\), Jensen's inequality with weights \(r_x/R\) gives
+\begin{equation}\label{eq:common-jensen}
   C_N(d)
   \le
   R\log\!\left(1+\frac{T_N(r,d)}R\right).
@@ -333,44 +353,70 @@ The exact function \(g_J\) is not monotone on all of \([0,1]\).  A proof that kn
 Equation~\eqref{eq:gJ}.  Equation~\eqref{eq:g-linear} is a safe monotone relaxation.
 \end{remark}
 
-\begin{proposition}[Paper-semantic equality witness]\label{prop:sharp}
-For every \(J\ge1\) and \(0\le\eta\le1\), there is a categorical Sx event for which
+\begin{proposition}[Equality for a categorical source event]\label{prop:sharp}
+For each integer \(J\ge1\) one fixed system of \(J\) sources and a constant
+target admits laws at every distance \(0\le\eta\le1\) with
 \begin{equation}
-  G_N(p)-G_N(q)=E(a)+g_J(\eta).
+  G_N(p)-G_N(q)=E(a)+g_J(\eta)=E_\vee+g_J(\eta).
 \end{equation}
+The equality is for the event bound in Corollary~\ref{cor:gJ}.
+The linear bound~\eqref{eq:g-linear} is strict at every positive distance.
 \end{proposition}
 
 \begin{proof}
-Use \(J\) sources and states
+Each source takes values in \(\{0,\ldots,J+1\}\). Omit the fixed target
+when writing the joint keys. Use the centre \(c=(0,\ldots,0)\), the donor
+\(z=(J+1,\ldots,J+1)\) and leaves \(\ell_j\) with zero in position \(j\)
+and value \(j\) in all other positions. Put
 \begin{equation}
-  z,\quad c,\quad\ell_1,\ldots,\ell_J.
+ D=\{z,c,\ell_1,\ldots,\ell_J\}.
 \end{equation}
-For source \(j\), make \(c\) and \(\ell_j\) share one categorical value.  Give every other
-state-coordinate pair a distinct value.  The singleton antichain has
+Assign zero mass off \(D\). The bottom node tests whether at least one
+source matches. Different leaves agree nowhere. Each leaf agrees with
+the centre in its zero position. Thus
 \begin{equation}
-  N_{\ell_j}=\{\ell_j,c\},
-  \qquad
-  N_z=\{z\},
-  \qquad
-  N_c=\{c,\ell_1,\ldots,\ell_J\}.
+ N_{\ell_j}\cap D=\{\ell_j,c\},\quad N_z\cap D=\{z\},\quad
+ N_c\cap D=D\setminus\{z\}.
 \end{equation}
-Let the target be constant and set
+Other Cartesian keys can match too, but they add no mass. Set
 \begin{equation}
-  r_{\ell_j}=\frac{1-\eta}{J},
-  \qquad
-  a_z=\eta,
-  \qquad
-  b_c=\eta.
+ r_{\ell_j}=R/J,\qquad a_z=\eta,\qquad b_c=\eta.
 \end{equation}
-The residual at \(z\) contributes \(E(a)=\eta\log(1/\eta)\).  The residual at \(c\) contributes
-zero.  Each leaf contributes its share of \(g_J\).  Direct summation proves the equality.
+All other entries of each vector vanish. Since \(a,b\) have disjoint
+supports, \(p=r+a\) and \(q=r+b\) have overlap \(r\) and distance \(\eta\).
+
+For \(J=1\), \(c=\ell_1\) is one key. Add the common and residual
+contributions there. On \((c,z)\) the laws are \((R,\eta)\) and
+\((1,0)\). The change in \(G_N\) is the binary entropy
+\(-\eta\log\eta-R\log R\). The earlier description did not specify
+this coincidence or the restriction to \(D\).
+
+For \(0<\eta<1\) and every \(J\), the two masses at a leaf event are
+\(R/J\) and \(R/J+\eta\). Hence \(T_N(r,a)=0\) and
+\(T_N(r,b)=J(R/J)\eta/(R/J)=J\eta\).
+The donor sees \(p(N_z)=\eta\) and the centre sees \(q(N_c)=1\).
+Thus \(U_{p,a}=-\eta\log\eta=E(a)=E(b)\) and \(U_{q,b}=0\).
+The \(J\) common terms sum to \(R\log((R/J+\eta)/(R/J))=g_J(\eta)\).
+At distance zero the laws agree. At distance one both are point masses,
+and both loads vanish. In either case both sides are zero.
+Finally \(\log(1+u)<u\) for \(u>0\) gives strictness in the interior,
+and \(g_J(1)=0<J\).
 \end{proof}
+
+For example, use \(J=2\), \(\eta=1/2\) and the order \((c,\ell_1,\ell_2,z)\).
+Then \(p=(0,1/4,1/4,1/2)\) and \(q=(1/2,1/4,1/4,0)\).
+The change is \(\tfrac12\log2+\tfrac12\log3=\tfrac12\log6\) nats.
+The overlap bound alone would miss the donor term \(\tfrac12\log2\).
 
 \section{Categorical shared-exclusions specialization}
 
 Specialize the generic finite set to \(X=\cZ\).
 
-Let \(\beta\) be a node of the full finite redundancy lattice.  For every ambient key
+A group \(u\) is a nonempty set of source indices. A node \(\beta\)
+of the redundancy lattice is a nonempty set of groups with none
+contained in another. Write \(\gamma\preceq\beta\) if each group in
+\(\beta\) contains a group in \(\gamma\). Use this order without adopting
+the Williams--Beer minimum measure. For every ambient key
 \(z=(s_1,\ldots,s_m,t)\in\cZ\), define
 \begin{equation}
   A_\beta(z)
@@ -382,9 +428,17 @@ Let \(\beta\) be a node of the full finite redundancy lattice.  For every ambien
   \qquad
   B_\beta(z)=A_\beta(z)\cap C(z).
 \end{equation}
-These are the finite-alphabet event semantics in Equations (15a)--(15b) and Appendix B
-of Makkeh, Gutknecht, and Wibral~\cite{makkeh2021}.  The notation makes the law-independent keyed
-event map explicit; it does not alter the paper-defined functional.
+Makkeh, Gutknecht and Wibral~\cite{makkeh2021} give the events and
+scores in Equations (4), (6)--(8) and (15a)--(15b) of the stated
+preprint. At a supported key \(z\), abbreviate \(A_\beta(z)\), \(B_\beta(z)\)
+and \(C(z)\) to \(A,B,C\) in the next display. In nats, the informative, misinformative and signed
+local cumulative values are
+\[
+ c_\beta^+(z;p)=-\log p(A),\qquad c_\beta^-(z;p)=\log\frac{p(C)}{p(B)},\qquad
+ c_\beta^\sx(z;p)=c_\beta^+(z;p)-c_\beta^-(z;p).
+\]
+Write \(I_\beta\) for the mean of each corresponding \(c_\beta\)
+with weights \(p_z\). Use the same definitions for \(q\).
 If \(J_\beta=|\beta|\), then \(A_\beta\) and \(B_\beta\) are unions of \(J_\beta\) equivalence
 neighborhoods.  The target event is one equivalence neighborhood.
 The event map is fixed on the complete alphabet, independently of the law.  Local logarithms and
@@ -431,13 +485,18 @@ The informative residual averages therefore differ by at most \(E_\vee\).  Treat
 misinformative expression in Equation~\eqref{eq:sx-as-G} as one local value gives the same
 \(E_\vee\), not two residual entropies.  Its common term has one \(B_\beta\) and one \(C\)
 contribution.  The signed net residual averages require \(E(a)+E(b)\); its common term has
-\(A_\beta\), \(B_\beta\), and \(C\) contributions.  Apply
-Corollary~\ref{cor:gJ} to each contribution.
+\(A_\beta\), \(B_\beta\), and \(C\) contributions. Equations~\eqref{eq:common-max}--\eqref{eq:common-jensen} and
+Lemma~\ref{lem:fractional-cover} bound each common contribution by \(g_J(\eta)\).
+Use \(J=J_\beta\) for \(A_\beta,B_\beta\) and \(J=1\) for \(C\).
 \end{proof}
 
 \section{Full-lattice atom transfer}
 
-Let \(M\) be the fixed M{\"o}bius inverse in the orientation
+For \(u\in\{+,-,\sx\}\), each cumulative sums the atoms at and
+below its node. Write \(Z_{\alpha\beta}=\Ind\{\beta\preceq\alpha\}\)
+for this sum matrix. Its inverse \(M=Z^{-1}\) gives the local atoms
+\(\pi^u_\alpha(z;p)=\sum_\beta M_{\alpha\beta}c_\beta^u(z;p)\)
+and their averages
 \begin{equation}
   \Pi_\alpha^u=\sum_\beta M_{\alpha\beta}I_\beta^u.
 \end{equation}
@@ -451,7 +510,9 @@ and
   s_\alpha=\sum_\beta M_{\alpha\beta}.
 \end{equation}
 
-Let \(\bot\) be the unique least node and \(Z\) the down-set zeta matrix.  Since
+The least node \(\bot\) contains all singleton groups. The vector
+\(e_\bot\) has one at that node and zero elsewhere. Its column in
+\(Z\) consists of ones. Since
 \begin{equation}
   Z e_\bot=\mathbf1,
 \end{equation}
@@ -462,8 +523,9 @@ we have
   s_\alpha=\Ind\{\alpha=\bot\}.
 \end{equation}
 
-Equation (19), M{\"o}bius inversion, and Theorem IV.3 of the defining paper~\cite{makkeh2021}
-give
+Makkeh, Gutknecht and Wibral~\cite{makkeh2021} give the sum in
+Equation (13) and the component form in Appendix A, Equation (A1).
+Their Theorem IV.3 gives
 \begin{equation}\label{eq:component-sign}
   \pi_\alpha^+(z;p)\ge0,
   \qquad
@@ -719,7 +781,7 @@ The rare-key pointwise atom is \(-\log\eta\).  Therefore no global linear modulu
 \end{counterexample}
 
 \begin{counterexample}[An active-face Fannes--Audenaert substitution fails]
-Use three sources, a constant target, the singleton antichain, and source states
+Use three sources, a constant target, all three singleton groups \(\{\{1\},\{2\},\{3\}\}\) and the states
 \begin{equation}
   000,\quad011,\quad202,\quad330,\quad444.
 \end{equation}
@@ -832,9 +894,12 @@ The copied-source path gives
   \frac{h_2(\eta)}{\eta\log(1/\eta)}
   =1.
 \end{equation}
-This gives one fixed system and atom with informative-component coefficient one.  The
-constant-target equality witness has identical informative and misinformative bottom atoms and
-gives one fixed-system misinformative witness with the same coefficient.
+This gives one fixed system and atom with informative-component coefficient one.  To obtain the misinformative coefficient, take the fixed \(J=2\)
+system of Proposition~\ref{prop:sharp}. The target event is certain.
+The two components at the bottom node each equal \(G_N\).
+Inversion leaves the bottom node unchanged. Their changes are both
+\(-\eta\log\eta+g_2(\eta)=-\eta\log\eta+O(\eta)\), whereas the net change
+is zero. This supplies the missing lower coefficient for that family.
 
 For the fixed two-source system in the signed-residual counterexample, the complete
 unique-\(S_1\) net atom is \(I(S_1;T)\).  With \(R=1-\eta\), direct evaluation gives
@@ -917,6 +982,38 @@ or a portable binary64 enclosure.
 The dependency-colored probability theorem has a separate premise: complete rows in each declared
 color must be mutually independent.  The code cannot infer that premise from a finite sample.
 
+\section{Rust implementation and computational cost}
+
+The theorem compares two laws. The default Rust code evaluates
+categorical shared exclusions on one empirical law. It supplies no
+public estimator of the bound. The general averaged function
+\texttt{discrete\_sxpid\_n\_averaged} in \texttt{pid-core}, under
+\texttt{stable::categorical}, accepts two to four source matrices and a
+target matrix. Their categorical rows must align. It fits no model
+and uses no resampling.
+
+Let \(n\) be the number of rows, \(w\) the total number of columns,
+\(k\le\min(n,K)\) the number of distinct joint rows and \(h\) the
+number of nodes on the full lattice. With fixed source count, sorting
+and the \((2h+1)k^2\) visits to occupied entries in the event scans
+give time \(O(wn\log(\max(2,n))+wk^2)\). The averaged route uses
+\(O(nw)\) space. Its resource check uses \(n\) before \(k\) is known.
+It can refuse a large table even if many rows repeat. The budget and
+cancellation variant supports cooperative stops. See
+\texttt{crates/pid-core/src/sxpid.rs} and the project cost report.
+There is no timing claim here.
+
+The original one-group fixture uses two sources. Its keys, in source
+then target order, are \((0,0,0),(0,1,0),(1,2,0)\).
+The event tests only the first source. The second keeps the first two
+keys distinct. This node differs from the two-source bottom node.
+The offline check \texttt{audit/research/result-map/support\_equality.py}
+also tests the one-source calculation. For each of one to eight groups
+and all multiples of \(1/16\) in \([0,1]\), it clears the common
+denominator \(16J\) and checks the products behind the logs using
+integers and rational numbers. The proof covers other distances.
+This test supplies no floating-point enclosure or sampling guarantee.
+
 \section{Release interpretation}
 
 The exact-real mathematical result supports this statement:
@@ -926,17 +1023,13 @@ continuous on a fixed finite closed simplex, including across support changes, w
 minimum cell-mass premise.
 \end{quote}
 
-It does not support these statements:
-\begin{itemize}[leftmargin=2em]
-  \item every pointwise atom has a finite support-boundary limit;
-  \item the functional is globally Lipschitz;
-  \item the result is independent of alphabet size;
-  \item a binary64 atom sign is certified;
-  \item a dependence coloring is valid because autocorrelation is small;
-  \item continuous PID2 is generally consistent;
-  \item full continuous PID3 is ready for scientific inference; or
-  \item a PID value can independently authorize an action.
-\end{itemize}
+The pointwise atoms can diverge. There is no global linear bound
+in general, and the alphabet size matters. A strict sign in binary64
+needs a separate numerical argument. Small autocorrelations do not
+prove independence within a color. These bounds give no consistency
+guarantee for continuous two-source PID. They do not validate the full
+continuous three-source estimator. A PID value alone cannot authorize
+an action.
 
 \begin{thebibliography}{9}
 
@@ -945,6 +1038,8 @@ A.~Makkeh, A.~J. Gutknecht, and M.~Wibral.
 \newblock Introducing a differentiable measure of pointwise shared information.
 \newblock \emph{Physical Review E}, 103:032149, 2021.
 \newblock \url{https://doi.org/10.1103/PhysRevE.103.032149}.
+
+\newblock Equation references use \url{https://arxiv.org/abs/2002.03356v5}.
 
 \bibitem{gutknecht2021}
 A.~J. Gutknecht, M.~Wibral, and A.~Makkeh.
@@ -958,6 +1053,11 @@ K.~M.~R. Audenaert.
 \newblock A sharp continuity estimate for the von Neumann entropy.
 \newblock \emph{Journal of Physics A}, 40:8127--8136, 2007.
 \newblock \url{https://doi.org/10.1088/1751-8113/40/28/S18}.
+
+\bibitem{williams2010}
+P.~L. Williams and R.~D. Beer.
+\newblock Nonnegative decomposition of multivariate information, 2010.
+\newblock \url{https://arxiv.org/abs/1004.2515v1}.
 
 \end{thebibliography}
 

@@ -1,0 +1,187 @@
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Data.Fintype.Prod
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+/- Scores use natural logs. A prediction must give positive probability
+   to each possible target. At unobserved values we extend the posterior
+   by the target marginal. No such extension enters a positive term. -/
+set_option autoImplicit false
+open Finset
+open scoped Classical
+noncomputable section
+
+namespace PidDecision
+
+variable {Y : Type*} [Fintype Y]
+
+structure Law (K : Type*) [Fintype K] where
+  p : K → ℝ
+  nonneg : ∀ k, 0 ≤ p k
+  total : ∑ k, p k = 1
+
+def distribution (r : Y → ℝ) : Prop := (∀ y, 0 ≤ r y) ∧ ∑ y, r y = 1
+
+def kl (r q : Y → ℝ) : ℝ := ∑ y, r y * Real.log (r y / q y)
+
+def gap (x y : ℝ) : ℝ := x * Real.log (x / y) - x + y
+
+theorem gap_strict {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y)
+    (hs : 0 < x → 0 < y) (hne : x ≠ y) : 0 < gap x y := by
+  rcases hx.eq_or_lt with he | hp
+  · subst x
+    simpa [gap] using lt_of_le_of_ne hy hne
+  · have hq := hs hp
+    have hu : y / x ≠ 1 := fun h => hne ((div_eq_one_iff_eq hp.ne').mp h).symm
+    have h := mul_lt_mul_of_pos_left
+      (Real.log_lt_sub_one_of_pos (div_pos hq hp) hu) hp
+    rw [mul_sub, mul_div_cancel₀ _ hp.ne', mul_one, Real.log_div hq.ne' hp.ne'] at h
+    rw [gap, Real.log_div hp.ne' hq.ne']
+    linarith
+
+theorem gap_self (x : ℝ) : gap x x = 0 := by simp [gap]
+
+theorem gibbs (r q : Y → ℝ) (hr : distribution r) (hq : distribution q)
+    (hs : ∀ y, 0 < r y → 0 < q y) :
+    0 ≤ kl r q ∧ (kl r q = 0 ↔
+      (∀ y, 0 < r y → q y = r y) ∧ (∀ y, r y = 0 → q y = 0)) := by
+  have he : kl r q = ∑ y, gap (r y) (q y) := by
+    simp only [kl, gap, sum_add_distrib, sum_sub_distrib, hr.2, hq.2, sub_add_cancel]
+  have hn : ∀ y, 0 ≤ gap (r y) (q y) := by
+    intro y
+    by_cases h : r y = q y
+    · rw [h, gap_self]
+    · exact (gap_strict (hr.1 y) (hq.1 y) (hs y) h).le
+  rw [he]
+  refine ⟨sum_nonneg (fun y _ => hn y), ?_⟩
+  have eq : ∑ y, gap (r y) (q y) = 0 ↔ q = r := by
+    constructor
+    · intro hz
+      ext y
+      by_contra hne
+      have hp := gap_strict (hr.1 y) (hq.1 y) (hs y) (Ne.symm hne)
+      have ht := hp.trans_le (single_le_sum (s := univ) (fun y _ => hn y) (mem_univ y))
+      exact ht.ne hz.symm
+    · rintro rfl
+      simp [gap_self]
+  rw [eq]
+  constructor
+  · rintro rfl
+    exact ⟨fun _ _ => rfl, fun _ h => h⟩
+  · rintro ⟨h, g⟩
+    ext y
+    rcases (hr.1 y).eq_or_lt with hz | hp
+    · exact (g y hz.symm).trans hz
+    · exact h y hp
+
+variable {K : Type*} [Fintype K] {O : Type*} [Fintype O] {V : Type*} [Fintype V]
+variable (P : Law K) (T : K → Y) (A : K → O) (B : K → V)
+
+def weight (o : O) : ℝ := ∑ k with A k = o, P.p k
+
+def joint (o : O) (y : Y) : ℝ := ∑ k with A k = o ∧ T k = y, P.p k
+
+def posterior (o : O) (y : Y) : ℝ :=
+  if 0 < weight P A o then joint P T A o y / weight P A o else weight P T y
+
+def admissible (q : O → Y → ℝ) : Prop :=
+  (∀ o, distribution (q o)) ∧ ∀ o y, 0 < joint P T A o y → 0 < q o y
+
+def loss (q : O → Y → ℝ) : ℝ := ∑ k, P.p k * (-Real.log (q (A k) (T k)))
+
+def risk : ℝ := loss P T A (posterior P T A)
+
+def surprise (p : Y → ℝ) : ℝ := ∑ y, p y * (-Real.log (p y))
+
+def conditional : ℝ := ∑ o, weight P A o * surprise (posterior P T A o)
+
+def penalty (q : O → Y → ℝ) : ℝ :=
+  ∑ o with 0 < weight P A o, weight P A o * kl (posterior P T A o) (q o)
+
+def both (k : K) := (A k, B k)
+
+def mi : ℝ := ∑ k, P.p k * Real.log
+  (joint P T A (A k) (T k) / (weight P A (A k) * weight P T (T k)))
+
+def cmi : ℝ := ∑ k, P.p k * Real.log
+  ((joint P T (both A B) (both A B k) (T k) * weight P A (A k)) /
+   (weight P (both A B) (both A B k) * joint P T A (A k) (T k)))
+
+omit [Fintype O] in
+theorem weight_nn (o : O) : 0 ≤ weight P A o :=
+  sum_nonneg fun k _ => P.nonneg k
+
+omit [Fintype O] [Fintype Y] in
+theorem joint_nn (o : O) (y : Y) : 0 ≤ joint P T A o y :=
+  sum_nonneg fun k _ => P.nonneg k
+
+omit [Fintype O] in
+theorem weight_pos (k : K) (hk : 0 < P.p k) : 0 < weight P A (A k) :=
+  hk.trans_le (single_le_sum (fun j _ => P.nonneg j) (mem_filter.mpr ⟨mem_univ _, rfl⟩))
+
+omit [Fintype O] [Fintype Y] in
+theorem joint_pos (k : K) (hk : 0 < P.p k) : 0 < joint P T A (A k) (T k) :=
+  hk.trans_le (single_le_sum (fun j _ => P.nonneg j)
+    (mem_filter.mpr ⟨mem_univ _, rfl, rfl⟩))
+
+theorem weight_dist : distribution (weight P A) := by
+  refine ⟨weight_nn P A, ?_⟩
+  simp only [weight, sum_filter]
+  rw [sum_comm]
+  simpa using P.total
+
+omit [Fintype O] in
+theorem sum_joint (o : O) : ∑ y, joint P T A o y = weight P A o := by
+  simp only [joint, weight, sum_filter]
+  rw [sum_comm]
+  refine sum_congr rfl ?_
+  intro k _
+  by_cases h : A k = o <;> simp [h]
+
+omit [Fintype O] in
+theorem joint_le (o : O) (y : Y) : joint P T A o y ≤ weight P A o := by
+  rw [← sum_joint P T A o]
+  exact single_le_sum (fun y _ => joint_nn P T A o y) (mem_univ y)
+
+omit [Fintype O] in
+theorem factor (o : O) (y : Y) :
+    joint P T A o y = weight P A o * posterior P T A o y := by
+  rcases (weight_nn P A o).eq_or_lt with hz | hp
+  · rw [← hz, zero_mul]
+    exact le_antisymm ((joint_le P T A o y).trans_eq hz.symm) (joint_nn P T A o y)
+  · rw [posterior, if_pos hp, mul_div_cancel₀ _ hp.ne']
+
+omit [Fintype O] [Fintype Y] in
+theorem posterior_pos (o : O) (y : Y) (h : 0 < joint P T A o y) :
+    0 < posterior P T A o y := by
+  unfold posterior
+  split
+  · exact div_pos h ‹_›
+  · have he : joint P T A o y ≤ weight P A o := by
+      exact sum_le_sum_of_subset_of_nonneg
+        (fun _ hx => mem_filter.mpr ⟨(mem_filter.mp hx).1, (mem_filter.mp hx).2.1⟩)
+        (fun k _ _ => P.nonneg k)
+    exact False.elim (by exact (not_lt.mpr (le_of_not_gt ‹¬0 < weight P A o›)) (h.trans_le he))
+
+omit [Fintype O] in
+theorem posterior_fit : admissible P T A (posterior P T A) := by
+  refine ⟨?_, posterior_pos P T A⟩
+  intro o
+  by_cases h : 0 < weight P A o
+  · refine ⟨fun y => by rw [posterior, if_pos h]; exact div_nonneg
+        (joint_nn P T A o y) h.le, ?_⟩
+    simp only [posterior, if_pos h, div_eq_mul_inv, ← sum_mul, sum_joint, mul_inv_cancel₀ h.ne']
+  · simpa only [posterior, if_neg h] using weight_dist P T
+
+theorem group (g : O → Y → ℝ) :
+    ∑ k, P.p k * g (A k) (T k) = ∑ o, ∑ y, joint P T A o y * g o y := by
+  simp only [joint, sum_mul, sum_filter]
+  conv_rhs => enter [2, o]; rw [sum_comm]
+  rw [sum_comm (s := (univ : Finset O))]
+  refine sum_congr rfl ?_
+  intro k _
+  rw [← sum_ite_eq (s := univ) (a := A k) (f := fun o => P.p k * g o (T k))]
+  refine sum_congr rfl ?_
+  intro o _
+  by_cases h : A k = o <;> simp [h]

@@ -1,0 +1,155 @@
+"""Verify every event before any feature calculation for the face task."""
+from collections import Counter
+import csv
+from fractions import Fraction as F
+import hashlib
+import json
+from pathlib import Path
+import sys
+import mne
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+CODES = {prefix+suffix:base+j for j,prefix in enumerate(("Ini","Imm","Del"))
+         for suffix,base in (("FF",5),("UF",13),("SF",17))}
+WINDOWS = ((181,269),(-110,0),(-220,-132),(-330,-220))
+OFFSETS = ((144,232),(-147,-37),(-257,-169),(-367,-257))
+
+
+def need(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def path(root, sub, run, mode, suffix):
+    person = f"sub-{sub:02d}"
+    folder = "meg" if mode == "meg" else "func"
+    name = f"{person}_ses-{mode}_task-facerecognition_run-{run:02d}_{suffix}"
+    return root / person / f"ses-{mode}" / folder / name
+
+
+def rows(table):
+    with table.open(encoding="utf-8-sig", newline="") as stream:
+        return list(csv.DictReader(stream, delimiter="\t"))
+
+
+def events(file, mode):
+    stimuli = []
+    buttons = Counter()
+    for row in rows(file):
+        name = row["trial_type"]
+        if name in ("btnL","btnR"):
+            buttons[name] += 1
+            if mode=="meg":
+                need(int(row["value"]) == {"btnL":256,"btnR":4096}[name],"button code")
+            continue
+        need(name in CODES, "unknown event")
+        code = CODES[name]
+        need(F(row["trigger" if mode=="mri" else "value"])==code,"stimulus code")
+        onset = F(row["onset"])
+        if mode=="meg":
+            point = int(row["sample"])
+            need(abs(1100*onset-point)<=F(1,2), "onset precision")
+        else:
+            point = None
+        image = row["stim_file"]
+        need(image not in ("","n/a") and image.endswith(".bmp"), "image identifier")
+        stimuli.append((point, code, name, image, onset))
+    need(len(stimuli)>0 and all(x[-1]<y[-1] for x,y in zip(stimuli,stimuli[1:])),
+         "stimulus order")
+    return stimuli,dict(buttons)
+
+
+def channels(raw, file):
+    norm = lambda s:s.replace(" ","")
+    labels = {norm(x):i for i,x in enumerate(raw.ch_names)}
+    need(len(labels)==len(raw.ch_names) and "STI101" in labels, "channel names")
+    meta = rows(file)
+    need(len(meta)==len({norm(x["name"]) for x in meta}), "channel duplicates")
+    types = raw.get_channel_types()
+    bad = set(map(norm,raw.info["bads"]))
+    picks = []
+    for kind,actual,unit,number in (("EEG","eeg","V",107),("MEGMAG","mag","T",112)):
+        selected = []
+        for line in meta:
+            if line["type"]!=kind:
+                continue
+            channel = norm(line["name"])
+            need(channel in labels and line["units"]==unit and
+                 float(line["sampling_frequency"])==1100, "table channels")
+            j = labels[channel]
+            need(types[j]==actual and raw.info["chs"][j]["unit"]==number,
+                 "calibrated channel units")
+            need(line["status"] in ("good","bad") and (channel in bad)==(line["status"]=="bad"),
+                 "bad channel metadata")
+            if line["status"]=="good":
+                need(channel not in ("EEG061","EEG062","EEG063","EEG064"), "auxiliary channel")
+                selected.append(j)
+        need(len(selected)>1 and set(selected)=={j for j,t in enumerate(types)
+             if t==actual and norm(raw.ch_names[j]) not in bad}, "channel membership")
+        picks.append(selected)
+    return picks, labels["STI101"]
+
+
+def align(raw_trigger, stimuli):
+    need(np.all(np.isfinite(raw_trigger)) and np.all(raw_trigger==np.trunc(raw_trigger)) and
+         raw_trigger.min()>=0 and raw_trigger.max()<65536, "digital values")
+    word = raw_trigger.astype(np.int64)
+    byte = word & 255
+    starts = np.flatnonzero((byte!=np.r_[0,byte[:-1]]) & (byte!=0))
+    need(set(map(int,byte[starts]))<=set(CODES.values()), "extra trigger")
+    transitions = [(int(k),int(byte[k])) for k in starts]
+    need(len(transitions)==len(stimuli)>0, "stimulus count")
+    need(transitions==[(i-37,c) for i,c,*_ in stimuli], "stimulus alignment")
+    # Independent route. Collect first appearances of each code as a binary line.
+    separate = []
+    for c in CODES.values():
+        hits = (word%256)==c
+        rising = np.flatnonzero(np.diff(hits.astype(np.int8),prepend=0)==1)
+        separate.extend((int(k),c) for k in rising)
+    need(sorted(separate)==transitions,"trigger onset comparison")
+    overlaps = 0
+    for (g,c),(s,_,*_) in zip(transitions,stimuli,strict=True):
+        need(g>0 and g+269<=len(byte) and g>=330, "trigger bounds")
+        need([(g+a,g+b) for a,b in WINDOWS]==[(s+a,s+b) for a,b in OFFSETS],
+             "sample bounds")
+        overlaps += int(word[g]!=c)
+    return transitions, overlaps, int(np.count_nonzero((byte!=0)&(byte!=word)))
+
+
+def scan(root, person, run):
+    def item(suffix):
+        return path(root,person,run,"meg",suffix)
+    raw = mne.io.read_raw_fif(item("meg.fif"),preload=False,verbose="ERROR")
+    try:
+        table,buttons = events(item("events.tsv"),"meg")
+        header = json.loads(item("meg.json").read_bytes())
+        need(raw.info["sfreq"]==header["SamplingFrequency"]==1100, "rate")
+        groups,trigger = channels(raw,item("channels.tsv"))
+        trans,overlap,points = align(raw.get_data(picks=[trigger])[0],table)
+        delays = [abs(event[-1]*1100-event[0]) for event in table]
+        return {"first":int(raw.first_samp),"samples":int(raw.n_times),
+                "good":[len(x) for x in groups], "events":len(table), "buttons":buttons,
+                "max_error":str(max(delays)), "onset_overlap":overlap,
+                "sample_overlap":points, "labels":dict(Counter(x[2] for x in table)),
+                "onsets":hashlib.sha256(str(trans).encode()).hexdigest()}
+    finally:
+        raw.close()
+
+
+def all_runs(root):
+    records = {}
+    for p in range(1,6):
+        for run in range(1,7):
+            try:
+                records[f"{p}{run}"] = scan(root,p,run)
+            except ValueError as ex:
+                raise ValueError(f"{p} run {run}: {ex}") from ex
+    need(len(records)==30, "run count")
+    return records
+
+
+if __name__=="__main__":
+    if len(sys.argv)!=2:
+        raise SystemExit("use a data directory")
+    print(json.dumps(all_runs(Path(sys.argv[1])),indent=2,sort_keys=True))

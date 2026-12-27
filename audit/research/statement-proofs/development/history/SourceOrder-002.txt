@@ -1,0 +1,6 @@
+SourceOrder.lean:99:23: error: Type mismatch
+  event_subset h z
+has type
+  matchEvent b z ⊆ matchEvent a z
+but is expected to have type
+  x✝¹ ∈ matchEvent b z → x✝¹ ∈ matchEvent a z

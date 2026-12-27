@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "[component-bounds]/recount.py", line 299, in <module>
+    main()
+    ~~~~^^
+  File "[component-bounds]/recount.py", line 293, in main
+    data = recount(read("analysis-normal.json.txt", REPORT), read("input-analysis.json.txt", INPUT),
+                   json.loads(path.read_bytes())["office"], forward["box"])
+  File "[component-bounds]/recount.py", line 240, in recount
+    check(first[0] == ratio == exact(previous, "exact_log_argument") and first[1] == values,
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          "independent local values")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[component-bounds]/recount.py", line 37, in check
+    raise ValueError(name)
+ValueError: independent local values

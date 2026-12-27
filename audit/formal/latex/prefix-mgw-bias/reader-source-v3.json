@@ -1,0 +1,251 @@
+{
+  "boundary": "The 61 files in the pypdf package of the 7.4.2 wheel include the empty py.typed marker. The three copying producers load a fresh private source copy in isolated Python. Check the installed reports and the exact builds separately. No general file safety or package authenticity claim.",
+  "files": {
+    "__init__.py": {
+      "bytes": 1494,
+      "sha256": "d7786f1b3cb2e52e28b1085f0ea150fa7f029baad252b29af7415c790871f7df"
+    },
+    "_cmap.py": {
+      "bytes": 24171,
+      "sha256": "ea4c43d7fe59082cf34c410a42b71e52dc454e211141d022a4f743005131a66c"
+    },
+    "_codecs/__init__.py": {
+      "bytes": 1532,
+      "sha256": "7436e82eeac5e26199f057a8b5b64876e045e906e720e5bd0b35ae7405b73cf9"
+    },
+    "_codecs/_codecs.py": {
+      "bytes": 10980,
+      "sha256": "5744ef86f7ef96e42cc02aa0582d508a8abf04aa020a367a60e12bf4a73bf95c"
+    },
+    "_codecs/_predictors.py": {
+      "bytes": 8142,
+      "sha256": "39932880113c9cb672a4f610a5d967d3b4115d6d5afe1220a8267b2535dc278f"
+    },
+    "_codecs/adobe_glyphs.py": {
+      "bytes": 577665,
+      "sha256": "69ac4e46ea50409ee46cb0c76e35a280b67aa60f06f7fe5ea832a2349c72923e"
+    },
+    "_codecs/core_font_metrics.py": {
+      "bytes": 114976,
+      "sha256": "dbb26cac9a39511246215ed90ce09427259f066e8b0567aaeefdce5b3a05f21f"
+    },
+    "_codecs/pdfdoc.py": {
+      "bytes": 4269,
+      "sha256": "c5f4af30562cbf1b9a490d14bbdbd90ca681d16bbce61d6e0a20758bdac07145"
+    },
+    "_codecs/std.py": {
+      "bytes": 2630,
+      "sha256": "0f240cb84a40184a52f6ecb58d67f87278fe92a4a13ce0228f9b08ed0d580fc1"
+    },
+    "_codecs/symbol.py": {
+      "bytes": 6668,
+      "sha256": "a65c125f9a8d5a4cd750fa4104621dc2ff75238b305f7176566c50f507ef4272"
+    },
+    "_codecs/zapfding.py": {
+      "bytes": 6695,
+      "sha256": "bb42160371dcf65235b4bdbeeadcddd2df733f281bc2ca103915484425b0c0ba"
+    },
+    "_configuration.py": {
+      "bytes": 12988,
+      "sha256": "671173c80bb86d6ac159e814c92a6db31659ffcc21d69268d43ef97d8974ae0e"
+    },
+    "_crypt_providers/__init__.py": {
+      "bytes": 2770,
+      "sha256": "c5441b160310bca31a38e4f7454756ddb4bc7d94a147c3c13b3eab7ac7f05855"
+    },
+    "_crypt_providers/_base.py": {
+      "bytes": 1735,
+      "sha256": "34505711d85bae0f64d353d57cd37f93b94401897606481720e8b9a1f53ff91f"
+    },
+    "_crypt_providers/_cryptography.py": {
+      "bytes": 8588,
+      "sha256": "9fb89b255f30a9898235067a3b2823496b22bd283ca67dcd7b2cd36fa1cb7bd8"
+    },
+    "_crypt_providers/_fallback.py": {
+      "bytes": 3648,
+      "sha256": "8ea49f2cd05a99bbbaebe38e0ab5067c0632470af4f55caed3bcdb934a456230"
+    },
+    "_crypt_providers/_pycryptodome.py": {
+      "bytes": 4536,
+      "sha256": "acfffab058d0f686dade05c01146851e6c6d23f427532f532660e79cb7d73297"
+    },
+    "_doc_common.py": {
+      "bytes": 71217,
+      "sha256": "ae26d25a6730a951e9949eff8cf5bc4008b1dfb25d9c18397b0ce436c884d9a7"
+    },
+    "_encryption.py": {
+      "bytes": 60201,
+      "sha256": "8c0598a2f4443ab927b38d93fa29a0dd3ef7a02f9bc77af453f66eda81591b6c"
+    },
+    "_page.py": {
+      "bytes": 109732,
+      "sha256": "fec00367a7f7616598172a238f9f3333d8c3e3c4229a5081a951e0db8fdcce16"
+    },
+    "_page_labels.py": {
+      "bytes": 25582,
+      "sha256": "0784e2c40c8ab8c98dcf19b0e0f8d6aa247f17cc9de4c753aeef79a5e8c4237e"
+    },
+    "_protocols.py": {
+      "bytes": 2317,
+      "sha256": "667fe51fd74906244560376e9fd8fd098338a80ed2c497deecf9435d23cc37b4"
+    },
+    "_reader.py": {
+      "bytes": 85583,
+      "sha256": "5eeba7171284b86a805132d86ce7e6605670b86301830052c51ae9d1bdbdede2"
+    },
+    "_text_extraction/__init__.py": {
+      "bytes": 13640,
+      "sha256": "02a9e92708e6175d9126e5270e7e31543fc80038b05152cdf42ea3fe62ed4318"
+    },
+    "_text_extraction/_layout_mode/__init__.py": {
+      "bytes": 348,
+      "sha256": "56adb80f37575f9af91995d319579011c9212ed332099acdf207db4a506efecc"
+    },
+    "_text_extraction/_layout_mode/_fixed_width_page.py": {
+      "bytes": 19899,
+      "sha256": "5106822028de74eafdbde2aa94146f72ec2bb831e81c0dcf70e1f364cfe5d5d7"
+    },
+    "_text_extraction/_layout_mode/_text_state_manager.py": {
+      "bytes": 9762,
+      "sha256": "a3af5ea2069bd4f4dc422b960bfe9f7ef0ae277d4e1503f9d7545a569045f429"
+    },
+    "_text_extraction/_layout_mode/_text_state_params.py": {
+      "bytes": 6577,
+      "sha256": "a0c26efbd27083cf3cadea7126d580430c3861dd29dd45a1886b332b990d9efb"
+    },
+    "_text_extraction/_text_extractor.py": {
+      "bytes": 22041,
+      "sha256": "5702ddadde6a1c80e31cf9241a8716827f3d2357c71c42854a5f5ef0016b0824"
+    },
+    "_utils.py": {
+      "bytes": 27654,
+      "sha256": "64c463193dbed5decbf6875f4c9cc39993b78a4c23dc91912547c5822f3dcba2"
+    },
+    "_version.py": {
+      "bytes": 22,
+      "sha256": "b0cda72713261a28f94520718c8ea72bf10182b1fc512fbfa9b7ce0c5b2e7be0"
+    },
+    "_writer.py": {
+      "bytes": 159114,
+      "sha256": "bcb384e0e6301a43c6692c12664802bd7de9c312a9c09b1486b9fb28f91adfdb"
+    },
+    "actions/__init__.py": {
+      "bytes": 391,
+      "sha256": "d8bdd81ef60846bab097640490991e4b63bd6b521eb0356ed696e24854299518"
+    },
+    "actions/_actions.py": {
+      "bytes": 7702,
+      "sha256": "669a3c3f08082d586031c3bd26331bac6a0914e1beb884d8c8d7b7a8da35a67a"
+    },
+    "annotations/__init__.py": {
+      "bytes": 990,
+      "sha256": "7f693ffa3027dfd082076ecac50fdef771a29e7ce40076d49e749e1899758f21"
+    },
+    "annotations/_base.py": {
+      "bytes": 961,
+      "sha256": "608453cd3764aa3f035164939b2d1fae47d3af88e87b91d41b344e5287f8a08a"
+    },
+    "annotations/_markup_annotations.py": {
+      "bytes": 11729,
+      "sha256": "7f15b4ad3c71e05978ae6566417cd815fe62b8d1498d4719e137258602110c45"
+    },
+    "annotations/_non_markup_annotations.py": {
+      "bytes": 3654,
+      "sha256": "3c515ef1b6916d0be44272cc928e43cd3ed5c37307f6cd5abd8d241da66c9806"
+    },
+    "constants.py": {
+      "bytes": 24619,
+      "sha256": "b82da514a3b07db9270f95b8f294d46177a6881bea1384daef0eb027813cafb9"
+    },
+    "errors.py": {
+      "bytes": 1947,
+      "sha256": "070d56f61c4eb03830ab053a628436974f89894c93aba979423542afe5b81850"
+    },
+    "filters.py": {
+      "bytes": 37377,
+      "sha256": "3b00570ad7475468c1dea7c5aca77435c0f1cb0452ea8773eb45c29d79fb3435"
+    },
+    "generic/__init__.py": {
+      "bytes": 3525,
+      "sha256": "3bbfbe5ca9a0e6fd1f3f7718960def531794e3c35ceec6b204cb03119eb546b5"
+    },
+    "generic/_appearance_stream.py": {
+      "bytes": 45663,
+      "sha256": "7e8f538bb157acff32ce71134aea94445741399673a442730ba123facfe1936e"
+    },
+    "generic/_base.py": {
+      "bytes": 32415,
+      "sha256": "fcc75940984a01e1bc042df62f850b7e027bd3c70ebfbde80eed12abf850b067"
+    },
+    "generic/_color.py": {
+      "bytes": 3188,
+      "sha256": "680a53bc88f1611150be3755f76b6e1dc9fd58b3eb17df233e1bcc6727a557f2"
+    },
+    "generic/_data_structures.py": {
+      "bytes": 86656,
+      "sha256": "7aad141461c8c830ec82d56922a8103e3b5ecdd43a3354f5f73410ee312fe936"
+    },
+    "generic/_files.py": {
+      "bytes": 19929,
+      "sha256": "5de6a67b8e78d2e1e663cd063b61beda7a33501da35fa596c6cd7099245a18ec"
+    },
+    "generic/_fit.py": {
+      "bytes": 5490,
+      "sha256": "1bf721b67435d40fdc2b7187ee56eff7b7aa6da2d7d66a2b6c2ff1ebac17d7ae"
+    },
+    "generic/_font.py": {
+      "bytes": 51921,
+      "sha256": "a09fa7c67a28bc75ec4ba81052a76c4777be2ae98fde60ff2fd17bff28054b40"
+    },
+    "generic/_image_inline.py": {
+      "bytes": 21608,
+      "sha256": "513b65fd094e97942791a01d75a297da87152b607962f2655ffd1bc7faa99f1b"
+    },
+    "generic/_image_xobject.py": {
+      "bytes": 40859,
+      "sha256": "658d47cd5542483a92302d6b05877b07102c1992789841912e3b49a04df6ce1b"
+    },
+    "generic/_link.py": {
+      "bytes": 7185,
+      "sha256": "9989b496b3fe7588a2c905c4b12a82df0c6702cdd9e5748f4181c38a87acd282"
+    },
+    "generic/_outline.py": {
+      "bytes": 796,
+      "sha256": "298a30b6ccb2ac056b4590b822d29e3c63132d0927274d239a1a626c39a7034f"
+    },
+    "generic/_rectangle.py": {
+      "bytes": 3956,
+      "sha256": "393006cf361f7cd918869193e3184edb15223c9c2cd306f05e609a51a1926824"
+    },
+    "generic/_utils.py": {
+      "bytes": 9883,
+      "sha256": "166d1435b681178427a9cfa72e778253c2f1a8762c4a983bdfdc7020a1d4a060"
+    },
+    "generic/_viewerpref.py": {
+      "bytes": 8372,
+      "sha256": "e309f6f47af1e9613752faf586bdc661fd716efd505bdbea08b0dde0ae5b9e65"
+    },
+    "pagerange.py": {
+      "bytes": 8623,
+      "sha256": "f2e5f3ca7b224a3032bca21b018a458b8ed8dfcf31e067061d22ef8d9562db62"
+    },
+    "papersizes.py": {
+      "bytes": 1413,
+      "sha256": "e93cf9b1f34dff724e51aa58f3753e95a928867a57600d2148440d98e54b14bf"
+    },
+    "py.typed": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "types.py": {
+      "bytes": 1699,
+      "sha256": "eb283ad86ea4e5206e8ded325cd7e0eaf4f6951b997e68dd72e86a949f4185a1"
+    },
+    "xmp.py": {
+      "bytes": 33032,
+      "sha256": "eb6bf0cab3a2b19fc4a7858658c2928a7decd3d39a7c366f349d8994df767ce4"
+    }
+  },
+  "schema": "pid-rs/prefix-mgw-bias-pypdf-source-v3",
+  "version": "7.4.2"
+}

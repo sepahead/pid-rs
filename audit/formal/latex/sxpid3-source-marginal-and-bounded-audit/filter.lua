@@ -24,7 +24,7 @@ function Header(element)
   end
   if semantic_title == "References" then
     references_started = true
-    return {pandoc.RawBlock("latex", "\\Needspace{22\\baselineskip}"), element}
+    return {pandoc.RawBlock("latex", "\\clearpage"), element}
   end
   if semantic_title == "The 18/108/166 crosswalk" then
     return {pandoc.RawBlock("latex", "\\Needspace{18\\baselineskip}"), element}

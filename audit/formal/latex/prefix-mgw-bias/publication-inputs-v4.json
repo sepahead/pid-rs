@@ -1,0 +1,483 @@
+{
+  "boundary": "Ten canonical files and 28 inputs in all. Both bias editions retain their exact PDF. The reader and its checks changed. The 43 bias and 48 mean proof inputs are unchanged.",
+  "canonical": {
+    "EXPOSITION.md": "audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
+    "SUMMARY.md": "audit/formal/lean-prefix-mgw-bias/SUMMARY.md",
+    "check-formal-pdf-log.sh": "scripts/check-formal-pdf-log.sh",
+    "figures/independence-horizon-one.svg": "audit/formal/lean-prefix-mgw-bias/figures/independence-horizon-one.svg",
+    "figures/overlapping-query-moment.svg": "audit/formal/lean-prefix-mgw-bias/figures/overlapping-query-moment.svg",
+    "figures/signed-tail-envelope.svg": "audit/formal/lean-prefix-mgw-bias/figures/signed-tail-envelope.svg",
+    "layout/pid-rs-report-tables.sty": "audit/formal/latex/pid-rs-report-tables.sty",
+    "layout/pid-rs-workflow-publication.sty": "audit/formal/latex/pid-rs-workflow-publication.sty",
+    "layout/publication-filter.lua": "audit/formal/latex/prefix-mgw-bias/layout/publication-filter.lua",
+    "layout/report.latex": "audit/formal/latex/prefix-mgw-bias/layout/report.latex"
+  },
+  "cross_toolchain_relation": "none; explicit status 2 refusal before any new work",
+  "discovery_artifact_adoption_sha256": "71e05f6d04969e57e84679e88c2b4a89f1311828b640c937afc0937b0000315b",
+  "files": {
+    "audit/formal/latex/pid-rs-report-tables.sty": {
+      "bytes": 4051,
+      "sha256": "90da44cc2cecf922bc755a5337fa1cd4fbc9681b558d6d33620837de807550a6"
+    },
+    "audit/formal/latex/pid-rs-workflow-publication.sty": {
+      "bytes": 35034,
+      "sha256": "1e7792b6234e702b079c6bdf4ec1f8f86867b25fba2ddfc0abd704505cb21d8b"
+    },
+    "audit/formal/latex/prefix-mgw-bias/controls/blocked-full-04.pdf": {
+      "bytes": 370299,
+      "sha256": "7c7ba1579f74b19f79250e1cc7b02fdf5afd69d8a343cd2591f1e54eae153bd9"
+    },
+    "audit/formal/latex/prefix-mgw-bias/controls/full-reader-v5.json": {
+      "bytes": 38155,
+      "sha256": "c91c80522ddc02d1b27dd81ef3d81d34566a7ba38e95a88aaad5e775e23184a5"
+    },
+    "audit/formal/latex/prefix-mgw-bias/controls/full-v4.layout.txt": {
+      "bytes": 45719,
+      "sha256": "88fdc2fb0cb29fc14f2a0013222e2d26e1f17f38076499a786a4db33b217f898"
+    },
+    "audit/formal/latex/prefix-mgw-bias/controls/full-v4.words.xhtml.txt": {
+      "bytes": 519941,
+      "sha256": "11365b9186442696f98007c19efdbd888d03a5519836e99b649a2e0f18e9b921"
+    },
+    "audit/formal/latex/prefix-mgw-bias/controls/roster-v7.json": {
+      "bytes": 5880,
+      "sha256": "52191f70379bb30814a32ec8151d9db73a1cdba0a501a049fc2502381c85879b"
+    },
+    "audit/formal/latex/prefix-mgw-bias/full.expected.tex": {
+      "bytes": 36155,
+      "sha256": "e493aa363c04b14a845422fdab5b24c1680bb09ff8af285507ea92825b2e9175"
+    },
+    "audit/formal/latex/prefix-mgw-bias/full.pandoc.expected.tex": {
+      "bytes": 35996,
+      "sha256": "8786a769608690d8bb589f7f2d06e1f87ff6036c3a91c48b2b0ff6635b8e747b"
+    },
+    "audit/formal/latex/prefix-mgw-bias/layout/publication-filter.lua": {
+      "bytes": 1492,
+      "sha256": "0c524ca512ae341329ab8300ba7755f5f0b01ebc127d378f60cd4dbe1ddafffa"
+    },
+    "audit/formal/latex/prefix-mgw-bias/layout/report.latex": {
+      "bytes": 2069,
+      "sha256": "43c9ca20723a6dd561cf2df929d443ca547d527d71398bbcce9d7632b5104bdd"
+    },
+    "audit/formal/latex/prefix-mgw-bias/native-tools-v3.json": {
+      "bytes": 5012,
+      "sha256": "b8642856f7d7e2d1f092fb65e7411876105c3f3beff68a4f9927aeaf9f6186a6"
+    },
+    "audit/formal/latex/prefix-mgw-bias/navigation-v4.json": {
+      "bytes": 19606,
+      "sha256": "efd4532b7c54b3c6e175927749f157aafa05653805f74e65d8dea7a35194ff5a"
+    },
+    "audit/formal/latex/prefix-mgw-bias/reader-source-v3.json": {
+      "bytes": 9051,
+      "sha256": "b4cb85d39685876bbbbaf4a1fe43e46732d66bf0f9f87bd2065b59c4a11550f1"
+    },
+    "audit/formal/latex/prefix-mgw-bias/render-svg/independence-horizon-one.svg": {
+      "bytes": 4428,
+      "sha256": "0bfd6ae24bbeff2f4d4005c0a69abd4475d93dc7338f55a0cd4da2f25369952e"
+    },
+    "audit/formal/latex/prefix-mgw-bias/render-svg/overlapping-query-moment.svg": {
+      "bytes": 4274,
+      "sha256": "e660d8a84c3967095286e1ac21c1affcf8f0399bb52de62a33698073ba53308c"
+    },
+    "audit/formal/latex/prefix-mgw-bias/render-svg/signed-tail-envelope.svg": {
+      "bytes": 5501,
+      "sha256": "427a402e148ae17f4865c30945a6cf3656fcf0ba9eca767329f564628a1a5823"
+    },
+    "audit/formal/latex/prefix-mgw-bias/summary.expected.tex": {
+      "bytes": 5178,
+      "sha256": "06e23aef29fc86fd0b60ad5d7eeb376fed11cd4d37959446cbc4ef3a8ce8cc8c"
+    },
+    "audit/formal/latex/prefix-mgw-bias/summary.pandoc.expected.tex": {
+      "bytes": 5172,
+      "sha256": "006c3f1202522a3b7c7d87a85e721ec72bef73237273f0a715cb875ca0956c1f"
+    },
+    "audit/formal/lean-prefix-mgw-bias/EXPOSITION.md": {
+      "bytes": 30331,
+      "sha256": "06e7dc1b6e682ea843a38657acf9285f28fc61f8959f4dc7cf32707fac9dcdff"
+    },
+    "audit/formal/lean-prefix-mgw-bias/SUMMARY.md": {
+      "bytes": 2881,
+      "sha256": "fda4d848992e959a475875c229166c53ecb58b74a5aa0dca7517bd7ef54cf2b9"
+    },
+    "audit/formal/lean-prefix-mgw-bias/figures/independence-horizon-one.svg": {
+      "bytes": 3973,
+      "sha256": "e95bf61f33fe5986fd51d79c84de438daba0c3400891a000c2fde016f97c481c"
+    },
+    "audit/formal/lean-prefix-mgw-bias/figures/overlapping-query-moment.svg": {
+      "bytes": 4161,
+      "sha256": "5f0af0a1132df0c6401b02c3ffc6fb39ddf11a633b6d620d3909844fea265f7e"
+    },
+    "audit/formal/lean-prefix-mgw-bias/figures/signed-tail-envelope.svg": {
+      "bytes": 3468,
+      "sha256": "3f638444bab4d95679bc52ddc5a4e5fe1e5367d494d05f588d4a11739a162a89"
+    },
+    "audit/formal/lean-prefix-mgw-mean/replay-support/runtime.py": {
+      "bytes": 27277,
+      "sha256": "bd8a9f2272a20422863c9902ce2148d2957471bb958d13949fece923cb6a7f5d"
+    },
+    "output/pdf/prefix-mgw-bias-summary.pdf": {
+      "bytes": 40729,
+      "sha256": "d30a1dc53e0a3fd421b3440341e3c75f0b0bc073475f1654751acd61f762057b"
+    },
+    "output/pdf/prefix-mgw-bias.pdf": {
+      "bytes": 393643,
+      "sha256": "96a056c12a7914cb8b94d4bd924d4e9d69c8a8d518060b266f95eb2e80e27e14"
+    },
+    "scripts/check-formal-pdf-log.sh": {
+      "bytes": 2417,
+      "sha256": "52d657dd13e0940ad73ed5240b2f335785e658d11fba90edc82b9cc4179f83da"
+    }
+  },
+  "historical_closed_production_manifest_sha256": "db6cef1c85fa58353b40b56da146d1b0165a3fe458592d2826ec8a09b69e3232",
+  "historical_corrected_private_producer_sha256": "5ab99a50b09f4d804373906041fc146ab48e9a1b320acf00ace701c642b6be77",
+  "historical_predecessor_package_manifest_sha256": "0a26c5ef0ea190ca03f680c493b6ef70d09240b8195bc1beda3e187f7abc5af4",
+  "outputs": {
+    "full": {
+      "bytes": 393643,
+      "https_uris": [
+        "https://arxiv.org/abs/2002.03356v5",
+        "https://doi.org/10.1103/PhysRevE.103.032149",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/THEOREM_MAP.md",
+        "https://dlmf.nist.gov/4.6.E1",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/THEOREM_MAP.md",
+        "https://arxiv.org/abs/2002.03356v5",
+        "https://doi.org/10.1103/PhysRevE.103.032149",
+        "https://doi.org/10.1103/PhysRevE.103.032149",
+        "https://dlmf.nist.gov/4.6.E1",
+        "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/SpecialFunctions/Log/Deriv.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/SpecialFunctions/Log/Deriv.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/SpecificLimits/Basic.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Algebra/InfiniteSum/NatInt.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Data/Nat/Choose/Basic.lean",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/THEOREM_MAP.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/formal/accepted_Contract.lean",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/formal/accepted_Candidate.lean"
+      ],
+      "observation": {
+        "first_page_fit": true,
+        "headings": [
+          {
+            "destination_name": "section*.1",
+            "destination_page": 1,
+            "destination_x": 70.866,
+            "destination_y_from_top": 421.228,
+            "level": 0,
+            "title": "1. The data and the question"
+          },
+          {
+            "destination_name": "section*.2",
+            "destination_page": 2,
+            "destination_x": 70.866,
+            "destination_y_from_top": 114.53099999999995,
+            "level": 0,
+            "title": "2. Events, atoms and supported averages"
+          },
+          {
+            "destination_name": "subsection*.3",
+            "destination_page": 2,
+            "destination_x": 70.866,
+            "destination_y_from_top": 166.90099999999995,
+            "level": 1,
+            "title": "A node has an OR between collections and an AND within each"
+          },
+          {
+            "destination_name": "subsection*.5",
+            "destination_page": 2,
+            "destination_x": 70.866,
+            "destination_y_from_top": 487.811,
+            "level": 1,
+            "title": "Lower cumulatives identify the atom families"
+          },
+          {
+            "destination_name": "section*.9",
+            "destination_page": 3,
+            "destination_x": 70.866,
+            "destination_y_from_top": 308.476,
+            "level": 0,
+            "title": "3. The actual finite-row statistic"
+          },
+          {
+            "destination_name": "subsection*.10",
+            "destination_page": 3,
+            "destination_x": 70.866,
+            "destination_y_from_top": 360.846,
+            "level": 1,
+            "title": "A prefix records joined mismatch patterns"
+          },
+          {
+            "destination_name": "subsection*.13",
+            "destination_page": 4,
+            "destination_x": 70.866,
+            "destination_y_from_top": 124.80700000000002,
+            "level": 1,
+            "title": "A fresh anchor and a fixed horizon define the experiment"
+          },
+          {
+            "destination_name": "section*.17",
+            "destination_page": 4,
+            "destination_x": 70.866,
+            "destination_y_from_top": 492.4,
+            "level": 0,
+            "title": "4. Why the increment envelopes are valid"
+          },
+          {
+            "destination_name": "subsection*.18",
+            "destination_page": 4,
+            "destination_x": 70.866,
+            "destination_y_from_top": 544.77,
+            "level": 1,
+            "title": "Nonnegative join coordinates give the positive envelope"
+          },
+          {
+            "destination_name": "subsection*.21",
+            "destination_page": 5,
+            "destination_x": 70.866,
+            "destination_y_from_top": 302.909,
+            "level": 1,
+            "title": "Conditioning and the binomial identity give the negative envelope"
+          },
+          {
+            "destination_name": "section*.24",
+            "destination_page": 6,
+            "destination_x": 70.866,
+            "destination_y_from_top": 114.53099999999995,
+            "level": 0,
+            "title": "5. Scalar logarithmic tails and atom tails"
+          },
+          {
+            "destination_name": "subsection*.25",
+            "destination_page": 6,
+            "destination_x": 70.866,
+            "destination_y_from_top": 166.90099999999995,
+            "level": 1,
+            "title": "A nonnegative tail has two useful envelopes"
+          },
+          {
+            "destination_name": "subsection*.28",
+            "destination_page": 6,
+            "destination_x": 70.866,
+            "destination_y_from_top": 451.466,
+            "level": 1,
+            "title": "The difference must be bounded before summing"
+          },
+          {
+            "destination_name": "subsection*.30",
+            "destination_page": 7,
+            "destination_x": 70.866,
+            "destination_y_from_top": 70.86599999999999,
+            "level": 1,
+            "title": "Actual component series identify the endpoints"
+          },
+          {
+            "destination_name": "section*.33",
+            "destination_page": 7,
+            "destination_x": 70.866,
+            "destination_y_from_top": 521.547,
+            "level": 0,
+            "title": "6. Five finite-bias conclusions"
+          },
+          {
+            "destination_name": "subsection*.34",
+            "destination_page": 7,
+            "destination_x": 70.866,
+            "destination_y_from_top": 574.048,
+            "level": 1,
+            "title": "The actual expectation and its signed error"
+          },
+          {
+            "destination_name": "subsection*.40",
+            "destination_page": 8,
+            "destination_x": 70.866,
+            "destination_y_from_top": 649.683,
+            "level": 1,
+            "title": "A partition identity and support-moment inequalities"
+          },
+          {
+            "destination_name": "subsection*.43",
+            "destination_page": 9,
+            "destination_x": 70.866,
+            "destination_y_from_top": 435.122,
+            "level": 1,
+            "title": "Projected-support and population-floor bounds"
+          },
+          {
+            "destination_name": "section*.47",
+            "destination_page": 10,
+            "destination_x": 70.866,
+            "destination_y_from_top": 70.86599999999999,
+            "level": 0,
+            "title": "7. Four hand derivations that explain the limits"
+          },
+          {
+            "destination_name": "subsection*.48",
+            "destination_page": 10,
+            "destination_x": 70.866,
+            "destination_y_from_top": 171.24400000000003,
+            "level": 1,
+            "title": "Copying source: a nonzero tail with an exact interpretation"
+          },
+          {
+            "destination_name": "subsection*.49",
+            "destination_page": 10,
+            "destination_x": 70.866,
+            "destination_y_from_top": 354.116,
+            "level": 1,
+            "title": "Constant sources: exact cancellation despite a large query moment"
+          },
+          {
+            "destination_name": "subsection*.50",
+            "destination_page": 10,
+            "destination_x": 70.866,
+            "destination_y_from_top": 522.871,
+            "level": 1,
+            "title": "Overlapping queries: an inverse moment need not be an integer"
+          },
+          {
+            "destination_name": "subsection*.52",
+            "destination_page": 11,
+            "destination_x": 70.866,
+            "destination_y_from_top": 388.29499999999996,
+            "level": 1,
+            "title": "Independence at horizon one: a positive finite mean when the atom is zero"
+          },
+          {
+            "destination_name": "section*.54",
+            "destination_page": 12,
+            "destination_x": 70.866,
+            "destination_y_from_top": 388.733,
+            "level": 0,
+            "title": "8. How to use a bound without changing its assumptions"
+          },
+          {
+            "destination_name": "subsection*.55",
+            "destination_page": 12,
+            "destination_x": 70.866,
+            "destination_y_from_top": 443.34999999999997,
+            "level": 1,
+            "title": "Plan a sufficient fixed horizon"
+          },
+          {
+            "destination_name": "subsection*.57",
+            "destination_page": 13,
+            "destination_x": 70.866,
+            "destination_y_from_top": 70.86599999999999,
+            "level": 1,
+            "title": "Population support is different from observed occupancy"
+          },
+          {
+            "destination_name": "subsection*.58",
+            "destination_page": 13,
+            "destination_x": 70.866,
+            "destination_y_from_top": 235.23000000000002,
+            "level": 1,
+            "title": "Projection can reduce alphabet growth, with limits"
+          },
+          {
+            "destination_name": "subsection*.59",
+            "destination_page": 13,
+            "destination_x": 70.866,
+            "destination_y_from_top": 405.83299999999997,
+            "level": 1,
+            "title": "Binning and fitted transformations change what is being estimated"
+          },
+          {
+            "destination_name": "section*.60",
+            "destination_page": 14,
+            "destination_x": 70.866,
+            "destination_y_from_top": 70.86599999999999,
+            "level": 0,
+            "title": "9. Scope, edge cases and proof status"
+          },
+          {
+            "destination_name": "section*.61",
+            "destination_page": 14,
+            "destination_x": 70.866,
+            "destination_y_from_top": 431.995,
+            "level": 0,
+            "title": "10. Primary and formal references"
+          }
+        ],
+        "https_uris": [
+          "https://arxiv.org/abs/2002.03356v5",
+          "https://doi.org/10.1103/PhysRevE.103.032149",
+          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/THEOREM_MAP.md",
+          "https://dlmf.nist.gov/4.6.E1",
+          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/THEOREM_MAP.md",
+          "https://arxiv.org/abs/2002.03356v5",
+          "https://doi.org/10.1103/PhysRevE.103.032149",
+          "https://doi.org/10.1103/PhysRevE.103.032149",
+          "https://dlmf.nist.gov/4.6.E1",
+          "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/SpecialFunctions/Log/Deriv.lean",
+          "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/SpecialFunctions/Log/Deriv.lean",
+          "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/SpecificLimits/Basic.lean",
+          "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Algebra/InfiniteSum/NatInt.lean",
+          "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Data/Nat/Choose/Basic.lean",
+          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/THEOREM_MAP.md",
+          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/formal/accepted_Contract.lean",
+          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/formal/accepted_Candidate.lean"
+        ],
+        "identifiers_checked": 8,
+        "objects_observed": 924,
+        "pages": 14,
+        "poppler_bbox_sha256": "11365b9186442696f98007c19efdbd888d03a5519836e99b649a2e0f18e9b921",
+        "poppler_layout_sha256": "88fdc2fb0cb29fc14f2a0013222e2d26e1f17f38076499a786a4db33b217f898",
+        "pypdf_text_sha256": [
+          "01179c62d7bba500be0d0361a960aa0cfa25e528b53e1f0c5aa940ec39ec7634",
+          "3926e031ce9c0c35bba11853fe5c3ab79de587abc6ac7abd7f62a230c6ece530",
+          "5d4decdb94ec80ddddae4fa34949e74721adc498477292f8709a4416dbf8dab6",
+          "6721ce9554b275b3aaa338744a4c727c2f3e69b259f8c994867ee2cb4b9840fb",
+          "d79cc329f3d177a04f38bb7716cea16cf67621bd5a65bf44d54c4cbe3b796112",
+          "ce715823e82179b3267f3c57f56b3be03ac96f51f2466f03566b969af3176569",
+          "aa5c03b9f0628d1965994ff575298e17d51dc4cdd3f3e030279397ba2ae6e2e7",
+          "dc6ef09cec15b795eceb0e2e3d242f8704a0c065d04115b4188c1cb961afba9c",
+          "b8e4112534446f2a66f4302182f463959b7a314565332db2e23f067515bb8640",
+          "c0cc14ea6edcf7fd3f9eff5739ee646c6220a224551105df3e469be3258417a6",
+          "0d048b046b4b32ed4ddfd84df38a710e6aee5d93fca69d89247ee88b90a0a99a",
+          "8aeb649ae038914dd23e7f3dee257374388c5809d5eefb6d346c5f7558a4a778",
+          "24c0be1c8ed3bf36bfe5d1d8accdb25b0789297eee10e987bdeff4a42955a647",
+          "75208ce5e7ecd4967865d61d19ded7fc4cfd2fb056ac5b95908d4b5897467e41"
+        ],
+        "scope": "Exact reviewed-artifact structural checks; no generic viewer safety or accessibility claim."
+      },
+      "pages": 14,
+      "path": "output/pdf/prefix-mgw-bias.pdf",
+      "sha256": "96a056c12a7914cb8b94d4bd924d4e9d69c8a8d518060b266f95eb2e80e27e14",
+      "status": "December design reference. Requires separate exact reproduction."
+    },
+    "summary": {
+      "bytes": 40729,
+      "https_uris": [
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/THEOREM_MAP.md",
+        "https://arxiv.org/abs/2002.03356v5"
+      ],
+      "observation": {
+        "first_page_fit": true,
+        "headings": [],
+        "https_uris": [
+          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
+          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
+          "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/THEOREM_MAP.md",
+          "https://arxiv.org/abs/2002.03356v5"
+        ],
+        "identifiers_checked": 0,
+        "objects_observed": 256,
+        "pages": 1,
+        "poppler_bbox_sha256": "7e220c13c02d9ae53e3bc9beff8c5a32898157a5bea8c104344861ee4416db11",
+        "poppler_layout_sha256": "9dae4af7a01b40bb37b5689865316e0608541f4fea7a5e0eaaf0da1089eb67d3",
+        "pypdf_text_sha256": [
+          "59173683ea84c9bede44b14b737ffc5bf69d5375ef46ad795fdb3e10651e4597"
+        ],
+        "scope": "Exact reviewed-artifact structural checks; no generic viewer safety or accessibility claim."
+      },
+      "pages": 1,
+      "path": "output/pdf/prefix-mgw-bias-summary.pdf",
+      "sha256": "d30a1dc53e0a3fd421b3440341e3c75f0b0bc073475f1654751acd61f762057b",
+      "status": "December design reference. Requires separate exact reproduction."
+    }
+  },
+  "predecessor_publication_manifest_sha256": "14063060af369b5f0c6c7f2b25c9f8ff7b3dd43b03d4cb4742f2344958008b06",
+  "schema": "pid-rs/prefix-mgw-bias-publication-inputs-v2",
+  "status": "reference_inputs_only"
+}

@@ -1,0 +1,6 @@
+PartitionCell.lean:66:33: error: Type mismatch
+  zero_lt_one
+has type
+  0 < 1
+but is expected to have type
+  1 ∈ Set.Ioi 0

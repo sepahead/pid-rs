@@ -1,0 +1,8 @@
+FaultScore.lean:86:21: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.112 = ?m.112
+but is expected to have type
+  univ = {z | mgwEvent a s z.1}
+in the application
+  sum_congr rfl

@@ -1,0 +1,4 @@
+Switch.lean:67:2: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Switch.lean:89:9: error(lean.unknownIdentifier): Unknown identifier `mul_nonpos_iff_of_pos_left`

@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "[component-bounds]/recount.py", line 302, in <module>
+    main()
+    ~~~~^^
+  File "[component-bounds]/recount.py", line 296, in main
+    data = recount(read("analysis-normal.json.txt", REPORT), read("input-analysis.json.txt", INPUT),
+                   json.loads(path.read_bytes())["office"], forward["box"])
+  File "[component-bounds]/recount.py", line 254, in recount
+    enclosure(prior["net"], subtract(intervals[0][-1][0], intervals[1][-1][0]),
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              subtract(references[0][-1], references[1][-1]), False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[component-bounds]/recount.py", line 69, in enclosure
+    check((exact(record, "lower"), exact(record, "upper")) == values, "prior interval")
+           ~~~~~^^^^^^^^^^^^^^^^^
+  File "[component-bounds]/recount.py", line 47, in exact
+    value = record[key]
+            ~~~~~~^^^^^
+TypeError: list indices must be integers or slices, not str

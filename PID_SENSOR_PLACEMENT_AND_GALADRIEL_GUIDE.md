@@ -2,13 +2,13 @@
 
 ## Current use, proposed research, and evidence gates
 
-**Document revision:** 21 December 2026\
+**Document revision:** 26 December 2026\
 **Ecosystem inspection date:** 30 August 2026\
 **Scope:** pid-rs, the inspected Galadriel revision and a proposed sensor placement study\
 **Status:** Galadriel computes PID offline. The placement study has no field results.
 
-The 10 September edition added the signed comparison in Section 8.4. This edition
-corrects the diagram exports and tests the greedy rule in Section 4.2.
+The 21 December edition corrected the diagrams and tested the greedy rule in Section 4.2.
+This edition explains why the four decisions in Section 8.4 depend on ties.
 “Current” refers to the inspected revision. The dates distinguish a change to this
 guide from a new test of Galadriel.
 
@@ -1618,9 +1618,11 @@ recording scores are:
 
 Brier score here averages the squared difference between predicted occupancy
 probability and observed label.
-Lower scores are better. Adding $\mathrm{CO}_2$ corrects four classifications but worsens
-both probability scores. No PID-guided learner or acquisition cost was evaluated. These recordings are
-now exposed development data, not untouched confirmation.
+Lower scores are better. Adding $\mathrm{CO}_2$ worsens both scores.
+Two pairs absent from training get probability $1/2$. Calling ties occupied
+reduces misses from 126 to 122. Both rules give 50 false alarms. All four
+gains are consecutive rows. Calling ties empty removes the gain. This
+comparison estimates no acquisition cost or benefit from PID training.
 
 On that same empirical law, adding $\mathrm{CO}_2$ lowers conditional entropy from
 0.033083487 to 0.031525474 nats, while the fitted predictor's conditional KL

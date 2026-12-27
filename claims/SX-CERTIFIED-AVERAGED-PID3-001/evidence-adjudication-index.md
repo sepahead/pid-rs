@@ -78,6 +78,30 @@ The project proves that the signed interval contains $(\ln Q)/N$ for positive ra
 
 ## Real empirical means from decoded products, 1 December 2026
 
-Six stock Lean declarations prove that all 108 decoded positive rational products have the specified count-weighted real means for the finite categorical model. The real expression counts source and target events at each occupied outcome. Its atom uses the same integer inverse as the product expression. The theorem covers signs, exact zeros and the difference of the component atoms. The five program decisions remain open. Independent paper correspondence, a second solver, an independently reconstructed real inverse, universal verification of submitted intervals and compiled refinement keep their separate requirements. [Statements, controls and full proof records](../../audit/formal/sxpid3-decoded-real-means/README.md) · [Recovered categorical studies](../../audit/research/categorical-studies-index.md)
+Six stock Lean declarations prove that all 108 decoded positive rational products have the specified count-weighted real means for the finite categorical model. The real expression counts source and target events at each occupied outcome. Its atom uses the same integer inverse as the product expression. The theorem covers signs, exact zeros and the difference of the component atoms. The five program decisions remain open. These six statements alone do not prove an inverse defined from the order or check submitted intervals. See the 12 December result below. [Statements, controls and full proof records](../../audit/formal/sxpid3-decoded-real-means/README.md) · [Recovered categorical studies](../../audit/research/categorical-studies-index.md)
 
 On 1 December, both fresh Ubuntu runs checked all six proofs. Each full declaration and its proof had the same identity as on macOS. Each run rejected the reversed sign. Both platforms used the same Lean and Mathlib revisions. [Two hosted checks and retained output](https://github.com/sepahead/pid-rs/actions/runs/46606711501)
+
+## Order and submitted intervals, 12 December 2026
+
+A later [Lean check](../../audit/formal/sxpid3-count-intervals/README.md)
+settles two questions left by the six statements above. Seven updates
+from the strict predecessor sets recover the atom means. The formula
+uses no inverse coefficients. The agreement proof uses the earlier
+inverse theorem. The rule list and event counts are common inputs.
+
+The [acceptance theorem](../../audit/formal/sxpid3-count-intervals/Report.lean)
+starts with the input count bytes and 108 **typed** items. Each item
+supplies a rational product, a sign and two rational endpoints.
+If the check succeeds, the count reader accepts. At every position the
+product and the sign are correct and the interval contains the real
+mean with width at most $2^{-160}$ nats. The
+[construction](../../audit/formal/sxpid3-count-intervals/Complete.lean)
+also gives a passing report for every accepted count input. See
+[the worked example and a format counterexample](../../audit/research/categorical-decoded-inversion/README.md).
+
+The report file reader, resource checks, an independent solver and
+agreement with the compiled implementation remain separate questions.
+The [41 proof components](../../audit/formal/sxpid3-count-intervals/DEPENDENCIES.md)
+give the scope of this argument. They do not change [decision 3](decision-v3.md).
+All five programs remain open.

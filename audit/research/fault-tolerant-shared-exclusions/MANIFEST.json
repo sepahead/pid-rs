@@ -28,13 +28,25 @@
     }
   },
   "files": {
+    "AVERAGE-PLAN.md": {
+      "bytes": 5767,
+      "sha256": "59997ac915083a020814d8198cc7abf21da56cf51cd61320f72b33cd1b7bfb53"
+    },
     "EXPOSITION.md": {
-      "bytes": 48114,
-      "sha256": "0d5b48a0dd4aa97b5535e80b6bc620f8b1fd952e366f695d20360fc2cc44db50"
+      "bytes": 67922,
+      "sha256": "5e1613aa250a83358a756897e90fbcaaa8718c3b5de222568d684063484000f1"
+    },
+    "FALLBACK-PLAN.md": {
+      "bytes": 3879,
+      "sha256": "f27c10dbd61b2314a19d8e6dd99a6808c6f823a4033a6b528819fb047b0843df"
     },
     "REVIEW.md": {
-      "bytes": 7921,
-      "sha256": "77cff20400a5eab07524f426ac3993390076955bd94f429d36da00752fff01dd"
+      "bytes": 21941,
+      "sha256": "cdc8b5f39002c54d9dd5dcbb99fc8872caf7f315a8562e708c13774c49fe1f1c"
+    },
+    "THEORY-PLAN.md": {
+      "bytes": 3940,
+      "sha256": "d24df19daf3a4ac82a9d9196191ba2dc715ffc6c4715db81a5e7959900666a6c"
     },
     "lean/AxiomReceipt.lean": {
       "bytes": 842,
@@ -43,6 +55,62 @@
     "lean/FaultTolerantInformation.lean": {
       "bytes": 9733,
       "sha256": "ade4c1a8d4f87ec5320db1749dbb5faf2baca7847c8f921d6948d00c72338a25"
+    },
+    "prior/example.diff.txt": {
+      "bytes": 538,
+      "sha256": "6aeec1e2fffdcd46442eb2ebbafd9f4ecdf72091938a6478e33379fcaf493c69"
+    },
+    "prior/example.out.txt": {
+      "bytes": 640,
+      "sha256": "4c0679fcd3fbea8dd97e09e191d7512edc5a427bcb53018b2742b1e9a6448028"
+    },
+    "prior/false-passes.json": {
+      "bytes": 3021,
+      "sha256": "d39927436d875d5d7cb30cbe2449405dd04ebe9d4c63f91c18f2989d6a4564f9"
+    },
+    "prior/manifest-20260926.json.txt": {
+      "bytes": 5785,
+      "sha256": "217a8d9b0e57618b1b4e96a5b6aaddc8c339a0296cbcdb15ecd5907899bbbf69"
+    },
+    "prior/nan.diff.txt": {
+      "bytes": 401,
+      "sha256": "6db1dac74c0aeb0d735de19f0851c2425575bf990f58df9270c340ff835f2959"
+    },
+    "prior/nan.out.txt": {
+      "bytes": 646,
+      "sha256": "dd62be7cc230d3fdcf5f919e8496bbb9c53df5f278a553d7750ae6a0267e6fea"
+    },
+    "prior/report.diff.txt": {
+      "bytes": 423,
+      "sha256": "12c334e320e6eada36d980133487a8a82eb237e6e55d3b202513d494456d9c16"
+    },
+    "prior/report.out.txt": {
+      "bytes": 646,
+      "sha256": "f32050387b3aaa389727e387d5cfc96292030396155ae6feea2841403ea117af"
+    },
+    "prior/silent.diff.txt": {
+      "bytes": 553,
+      "sha256": "791e524e02aed27f1d7bcbb8baabcbf14d516840eaa90e86ea9dca8358742246"
+    },
+    "prior/silent.out.txt": {
+      "bytes": 646,
+      "sha256": "f32050387b3aaa389727e387d5cfc96292030396155ae6feea2841403ea117af"
+    },
+    "prior/skip.diff.txt": {
+      "bytes": 326,
+      "sha256": "a1ae67029e4955692ac17e89c04c11897e46850fd358451af705f3dd306e0155"
+    },
+    "prior/skip.out.txt": {
+      "bytes": 641,
+      "sha256": "3f69ba9222775b3e0f357208ffdcbf0b2202937529090b2d786d86f10d6f59b9"
+    },
+    "prior/theory.py.txt": {
+      "bytes": 7912,
+      "sha256": "08a1415ff3132bfd84ce6d4392d789ba7518f7d420fee18f5941f023114bea7a"
+    },
+    "python/average.py": {
+      "bytes": 15620,
+      "sha256": "8472cb78e3d7cf552977a18dbe0b72ee85e126d58f2e18bc6f2a8f24118f3faf"
     },
     "python/check_lean.py": {
       "bytes": 4253,
@@ -60,6 +128,10 @@
       "bytes": 4012,
       "sha256": "b5292e45b94e4c46f36acd94ca786df3fc6bdc602e83b86634a09ba719dd1e02"
     },
+    "python/fallback.py": {
+      "bytes": 6157,
+      "sha256": "976888b2b6057b3c594d4db18a8e7826bbde2b4ce3019542de13fda32c6784c5"
+    },
     "python/fault_tolerant_experiment_v1.py": {
       "bytes": 11786,
       "sha256": "649caae76e25673b6b3d6ea028a92e5d8ac0c7d2258e941f63a9196872cd342f"
@@ -72,9 +144,17 @@
       "bytes": 20149,
       "sha256": "26f0e022ffc50972a7eacfaad3a054d2bdd2477e3b176b2f923a65606f46f464"
     },
+    "python/test_theory_checks.py": {
+      "bytes": 3980,
+      "sha256": "1daf0e8bf4a9c5e1530e7206c0dff54ae598c0f87078cc32745b3d53fda7c688"
+    },
     "python/theory_checks.py": {
-      "bytes": 7912,
-      "sha256": "08a1415ff3132bfd84ce6d4392d789ba7518f7d420fee18f5941f023114bea7a"
+      "bytes": 13755,
+      "sha256": "35272784ddc70e8f17cc7c91bfefe41a6249b34475abb9222223d6d80b50a3fa"
+    },
+    "results/average.json": {
+      "bytes": 39542,
+      "sha256": "4759be1b569371ca5276bc949dbd3e125fbf79555fcd3c61dd4331d84ee8833e"
     },
     "results/check_threshold_down_sets.txt": {
       "bytes": 778,
@@ -83,6 +163,14 @@
     "results/check_threshold_down_sets_self_test.txt": {
       "bytes": 54,
       "sha256": "2ce7458c66d3c917ad1072d5eaffbc1b7f221970531988583bf5572a6b7488a3"
+    },
+    "results/dense-controls.txt": {
+      "bytes": 69,
+      "sha256": "f03fc00e254327b67a9ff04d3264cf435a9fe0c9896ebb6760b07ec70c6f1184"
+    },
+    "results/dense-december.txt": {
+      "bytes": 646,
+      "sha256": "f32050387b3aaa389727e387d5cfc96292030396155ae6feea2841403ea117af"
     },
     "results/experiment-v1.json": {
       "bytes": 37765,
@@ -95,6 +183,10 @@
     "results/experiment-v3.json": {
       "bytes": 219515,
       "sha256": "7e8ea2ff025bd85dd955f777d81dd77d6deeb71bd31982e15fc91445081022be"
+    },
+    "results/fallback.json": {
+      "bytes": 4001,
+      "sha256": "c7c9407a039233b26556b9029838ccb220c5bf1d2c5d24839366918ed79808fd"
     },
     "results/lean-axioms.txt": {
       "bytes": 1157,
@@ -129,6 +221,28 @@
       "sha256": "5e036c26a0f4e1ceea83211a9129373b5eb3abe8726b10044a0c2aa8feadc670"
     },
     "scope": "Primary sources for Hamming coordinate distance and circular block resampling. The original study programs, recorded outputs and formal declarations retain their recorded identities."
+  },
+  "revision": {
+    "base": "9ccb3580bcafa63f6982a08f8669efddb6b0585a",
+    "current_checks": {
+      "IB": "passed",
+      "OIB": "passed",
+      "controls": 21,
+      "programs": [
+        "theory_checks.py",
+        "test_theory_checks.py",
+        "average.py",
+        "fallback.py"
+      ],
+      "reversals": {
+        "added_count": 3,
+        "fallback": 2
+      }
+    },
+    "date": "2026-12-26",
+    "earlier_command_status": "The December repetition returned 1 for two printed residuals with the macosx_14_0 arm64 wheel and one with macosx_11_0. Experiments, exact checks and Lean observations matched.",
+    "original_inventory": "prior/manifest-20260926.json.txt",
+    "scope": "The date and command at the root identify the earlier strict comparison. See REVIEW.md for the December comparisons and their limits."
   },
   "schema": "pid-rs.fault-tolerant-shared-exclusions-manifest.v1",
   "status": "development evidence on previously examined recordings; no confirmation, deployment or novelty claim"

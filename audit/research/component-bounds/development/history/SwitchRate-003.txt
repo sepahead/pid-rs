@@ -1,0 +1,7 @@
+SwitchRate.lean:62:14: error: `simp` made no progress
+SwitchRate.lean:74:50: error: Type mismatch
+  le_rfl
+has type
+  ?m.61 ≤ ?m.61
+but is expected to have type
+  0 ∈ Set.Ici 0

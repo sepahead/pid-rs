@@ -1,0 +1,5 @@
+SwitchRate.lean:51:2: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+SwitchRate.lean:61:10: error(lean.unknownIdentifier): Unknown constant `ContinuousAt.finsetSum`
+SwitchRate.lean:67:22: error(lean.unknownIdentifier): Unknown constant `Set.left_mem_Ici`

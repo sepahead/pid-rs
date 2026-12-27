@@ -1,0 +1,6 @@
+Omitted.lean:7:2: error: Type mismatch
+  bound p hp
+has type
+  ∑ i, ∑ j, p i j = 1 → ∃ σ, log 4 * (1 - kept p σ) ≤ means p
+but is expected to have type
+  ∃ σ, log 4 * (1 - kept p σ) ≤ means p

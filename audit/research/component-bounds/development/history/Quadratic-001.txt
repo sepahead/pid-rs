@@ -1,0 +1,34 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Quadratic.lean:72:2: error: unsolved goals
+case refine_1
+a b : ℝ
+left✝ : 0 < a
+ha : a < 1
+he : a ^ 2 < b
+hl : b < a
+hd : 0 < 1 - 2 * a + b
+hw : 0 < 1 - a
+⊢ 1 + a * b * (1 - a * 2 + b)⁻¹ + a * (1 - a * 2 + b)⁻¹ * 3 - a ^ 2 * (1 - a * 2 + b)⁻¹ * 2 - b * (1 - a * 2 + b)⁻¹ -
+      (1 - a * 2 + b)⁻¹ =
+    a
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Quadratic.lean:74:2: error: unsolved goals
+case refine_2
+a b : ℝ
+left✝ : 0 < a
+ha : a < 1
+he : a ^ 2 < b
+hl : b < a
+hd : 0 < 1 - 2 * a + b
+hw : 0 < 1 - a
+⊢ 1 - a * b * (1 - a * 2 + b)⁻¹ * 2 + a * (1 - a * 2 + b)⁻¹ * 2 + b ^ 2 * (1 - a * 2 + b)⁻¹ - (1 - a * 2 + b)⁻¹ = b

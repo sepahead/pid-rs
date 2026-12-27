@@ -1,0 +1,8 @@
+Decision.lean:318:27: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  fun a =>
+    @instDecidableAnd (both A B a = o) (T a = y) (instDecidableEqProd (both A B a) o)
+      (Classical.propDecidable (T a = y))
+inferred
+  fun a =>
+    @instDecidableAnd (both A B a = o) (T a = y) (Classical.propDecidable (both A B a = o))
+      (Classical.propDecidable (T a = y))

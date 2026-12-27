@@ -9,7 +9,7 @@ HEADER="$ROOT/audit/formal/latex/fault-tolerant-shared-exclusions/publication.te
 FILTER="$ROOT/audit/formal/latex/fault-tolerant-shared-exclusions/filter.lua"
 TAGPDF_OPENACTION_COMPAT="$ROOT/audit/formal/latex/mathematical-results-guide/tagpdf-openaction-compat.tex"
 CHECK_NAME="Fault-tolerance research note PDF check"
-EXPECTED_PAGES="15"
+EXPECTED_PAGES="19"
 MODE="${1:---exact}"
 
 if [[ $# -gt 1 || ( "$MODE" != "--exact" && "$MODE" != "--cross-toolchain" ) ]]; then
@@ -144,7 +144,7 @@ def dereference(value):
 def fail(message):
     raise SystemExit(f"fault-tolerance research note PDF object check failed: {message}")
 
-if pypdf.__version__ != "6.21.4":
+if pypdf.__version__ != "7.4.2":
     fail(f"unaudited pypdf version: {pypdf.__version__}")
 reader = PdfReader(path, strict=True)
 if len(reader.pages) != expected_pages:
@@ -202,6 +202,14 @@ allowed_action_kinds = {"/GoTo", "/GoToR", "/URI"}
 action_counts = {kind: 0 for kind in allowed_action_kinds}
 expected_repository_uris = {
     "https://github.com/sepahead/pid-rs/blob/main/CITATION.cff",
+    "https://github.com/sepahead/pid-rs/blob/main/output/RESEARCH_NOTES_2026_10_10.md",
+    "https://github.com/sepahead/pid-rs/blob/main/audit/research/fault-tolerant-shared-exclusions/FALLBACK-PLAN.md",
+    "https://github.com/sepahead/pid-rs/blob/main/audit/research/fault-tolerant-shared-exclusions/THEORY-PLAN.md",
+    "https://github.com/sepahead/pid-rs/blob/main/audit/research/fault-tolerant-shared-exclusions/python/fallback.py",
+    "https://github.com/sepahead/pid-rs/blob/main/audit/research/fault-tolerant-shared-exclusions/results/fallback.json",
+    "https://github.com/sepahead/pid-rs/blob/main/audit/research/fault-tolerant-shared-exclusions/python/test_theory_checks.py",
+    "https://github.com/sepahead/pid-rs/blob/main/audit/research/fault-tolerant-shared-exclusions/prior/false-passes.json",
+    "https://github.com/sepahead/pid-rs/blob/main/audit/research/fault-tolerant-shared-exclusions/results/dense-december.txt",
     "https://github.com/sepahead/pid-rs/blob/main/PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md",
     "https://github.com/sepahead/pid-rs/blob/main/audit/evidence/cross-implementation-reverification-2026-09-26.md",
     "https://github.com/sepahead/pid-rs/blob/main/audit/evidence/real-occupancy-sensors-example-2026-09-08.md",
@@ -221,6 +229,9 @@ expected_repository_uris = {
     "https://github.com/sepahead/pid-rs/blob/main/audit/research/fault-tolerant-shared-exclusions/results/reproduction-confirmation.txt",
     "https://github.com/sepahead/pid-rs/blob/main/audit/research/fault-tolerant-shared-exclusions/results/theory_checks.txt",
     "https://github.com/sepahead/pid-rs/blob/main/audit/research/fault-tolerant-shared-exclusions/run.sh",
+    "https://github.com/sepahead/pid-rs/blob/main/audit/research/fault-tolerant-shared-exclusions/AVERAGE-PLAN.md",
+    "https://github.com/sepahead/pid-rs/blob/main/audit/research/fault-tolerant-shared-exclusions/python/average.py",
+    "https://github.com/sepahead/pid-rs/blob/main/audit/research/fault-tolerant-shared-exclusions/results/average.json",
     'https://github.com/sepahead/pid-rs/blob/main/audit/research/fault-tolerant-shared-exclusions/python/check_threshold_down_sets_self_test.py',
 }
 observed_repository_uris = set()
@@ -228,6 +239,13 @@ expected_method_uris = {
     "https://doi.org/10.1002/j.1538-7305.1950.tb00463.x",
     "https://doi.org/10.1214/aos/1176347265",
     "https://purl.stanford.edu/xh812zd4638",
+    "https://arxiv.org/abs/2002.03356v5",
+    "https://arxiv.org/abs/2404.01470v1",
+    "https://doi.org/10.1007/s00446-010-0107-3",
+    "https://doi.org/10.1007/s004460050050",
+    "https://doi.org/10.1098/rspa.2021.0110",
+    "https://doi.org/10.1145/128733.128735",
+    "https://doi.org/10.24432/C5X01N",
 }
 observed_method_uris = set()
 form_xobjects = set()
@@ -267,8 +285,10 @@ for page_index, page in enumerate(reader.pages):
             if parsed.scheme == "https" and parsed.netloc:
                 if uri.startswith("https://github.com/sepahead/pid-rs/blob/main/"):
                     observed_repository_uris.add(uri)
-                if uri in expected_method_uris:
+                elif uri in expected_method_uris:
                     observed_method_uris.add(uri)
+                else:
+                    fail(f"page {page_index + 1} has an unlisted link: {uri}")
                 continue
             fail(f"page {page_index + 1} contains a non-HTTPS URI")
 if len(form_xobjects) != 1:
@@ -276,8 +296,8 @@ if len(form_xobjects) != 1:
 if observed_repository_uris != expected_repository_uris:
     fail(f"repository-navigation URI inventory changed: {sorted(observed_repository_uris)}")
 if observed_method_uris != expected_method_uris:
-    fail("Hamming, moving-block, or circular-block source link missing")
-expected_action_counts = {"/GoTo": 0, "/GoToR": 0, "/URI": 36}
+    fail("source or data link inventory changed")
+expected_action_counts = {"/GoTo": 0, "/GoToR": 0, "/URI": 46}
 if action_counts != expected_action_counts:
     fail(f"navigation inventory changed: {action_counts}")
 print(

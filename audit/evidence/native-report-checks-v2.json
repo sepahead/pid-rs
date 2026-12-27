@@ -1,0 +1,4679 @@
+{
+  "controls": {
+    "bias": [
+      [
+        "bytes-positive",
+        null
+      ],
+      [
+        "bytes-content-negative",
+        "pinned bytes changed"
+      ],
+      [
+        "bytes-size-negative",
+        "pinned bytes changed"
+      ],
+      [
+        "bytes-bool-size-negative",
+        "pinned bytes changed"
+      ],
+      [
+        "blocked-full-reference-rejected",
+        "pinned bytes changed"
+      ],
+      [
+        "relative-path-positive",
+        null
+      ],
+      [
+        "relative-path-negative-0",
+        "source path"
+      ],
+      [
+        "relative-path-negative-1",
+        "source path"
+      ],
+      [
+        "relative-path-negative-2",
+        "source path"
+      ],
+      [
+        "relative-path-negative-3",
+        "source path"
+      ],
+      [
+        "relative-path-negative-4",
+        "source path"
+      ],
+      [
+        "relative-path-negative-5",
+        "source path"
+      ],
+      [
+        "relative-path-negative-6",
+        "source path"
+      ],
+      [
+        "derived-tex-positive-full",
+        null
+      ],
+      [
+        "derived-tex-positive-summary",
+        null
+      ],
+      [
+        "derived-tex-summary-spacing-missing",
+        "summary paragraph-spacing boundary changed"
+      ],
+      [
+        "derived-tex-summary-spacing-duplicate",
+        "summary paragraph-spacing boundary changed"
+      ],
+      [
+        "derived-tex-float-boundary",
+        "float package boundary"
+      ],
+      [
+        "derived-tex-introducer-0",
+        "page-flow introducer"
+      ],
+      [
+        "derived-tex-introducer-1",
+        "page-flow introducer"
+      ],
+      [
+        "derived-tex-introducer-2",
+        "page-flow introducer"
+      ],
+      [
+        "derived-tex-figure-count",
+        "figure inventory"
+      ],
+      [
+        "derived-tex-package-order",
+        "package-order boundary"
+      ],
+      [
+        "derived-tex-identifier-0",
+        "protected identifier occurrence"
+      ],
+      [
+        "derived-tex-identifier-1",
+        "protected identifier occurrence"
+      ],
+      [
+        "derived-tex-identifier-2",
+        "protected identifier occurrence"
+      ],
+      [
+        "derived-tex-identifier-3",
+        "protected identifier occurrence"
+      ],
+      [
+        "derived-tex-identifier-4",
+        "protected identifier occurrence"
+      ],
+      [
+        "derived-tex-identifier-5",
+        "protected identifier occurrence"
+      ],
+      [
+        "derived-tex-identifier-6",
+        "protected identifier occurrence"
+      ],
+      [
+        "derived-tex-identifier-7",
+        "protected identifier occurrence"
+      ],
+      [
+        "derived-svg-positive-0",
+        null
+      ],
+      [
+        "derived-svg-positive-1",
+        null
+      ],
+      [
+        "derived-svg-positive-2",
+        null
+      ],
+      [
+        "derived-svg-nested-text",
+        "simple original SVG text"
+      ],
+      [
+        "navigation-positive",
+        null
+      ],
+      [
+        "navigation-page-00",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-00",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-01",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-01",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-02",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-02",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-03",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-03",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-04",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-04",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-05",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-05",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-06",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-06",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-07",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-07",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-08",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-08",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-09",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-09",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-10",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-10",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-11",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-11",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-12",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-12",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-13",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-13",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-14",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-14",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-15",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-15",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-16",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-16",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-17",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-17",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-18",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-18",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-19",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-19",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-20",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-20",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-21",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-21",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-22",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-22",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-23",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-23",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-24",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-24",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-25",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-25",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-26",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-26",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-27",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-27",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-28",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-28",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-page-29",
+        "heading identity/page changed"
+      ],
+      [
+        "navigation-coordinate-29",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-duplicate",
+        "heading destinations are not distinct"
+      ],
+      [
+        "navigation-missing",
+        "outline count changed"
+      ],
+      [
+        "navigation-nonfinite",
+        "heading destination coordinate changed"
+      ],
+      [
+        "navigation-visible-coordinate",
+        "visible heading coordinate changed"
+      ],
+      [
+        "identifier-pypdf-0",
+        "protected identifier is split, missing or duplicated"
+      ],
+      [
+        "identifier-poppler-0",
+        "protected identifier is split, missing or duplicated"
+      ],
+      [
+        "identifier-pypdf-1",
+        "protected identifier is split, missing or duplicated"
+      ],
+      [
+        "identifier-poppler-1",
+        "protected identifier is split, missing or duplicated"
+      ],
+      [
+        "identifier-pypdf-2",
+        "protected identifier is split, missing or duplicated"
+      ],
+      [
+        "identifier-poppler-2",
+        "protected identifier is split, missing or duplicated"
+      ],
+      [
+        "identifier-pypdf-3",
+        "protected identifier is split, missing or duplicated"
+      ],
+      [
+        "identifier-poppler-3",
+        "protected identifier is split, missing or duplicated"
+      ],
+      [
+        "identifier-pypdf-4",
+        "protected identifier is split, missing or duplicated"
+      ],
+      [
+        "identifier-poppler-4",
+        "protected identifier is split, missing or duplicated"
+      ],
+      [
+        "identifier-pypdf-5",
+        "protected identifier is split, missing or duplicated"
+      ],
+      [
+        "identifier-poppler-5",
+        "protected identifier is split, missing or duplicated"
+      ],
+      [
+        "identifier-pypdf-6",
+        "protected identifier is split, missing or duplicated"
+      ],
+      [
+        "identifier-poppler-6",
+        "protected identifier is split, missing or duplicated"
+      ],
+      [
+        "identifier-pypdf-7",
+        "protected identifier is split, missing or duplicated"
+      ],
+      [
+        "identifier-poppler-7",
+        "protected identifier is split, missing or duplicated"
+      ],
+      [
+        "registration-positive",
+        null
+      ],
+      [
+        "registration-negative-00-kind",
+        "command binding"
+      ],
+      [
+        "registration-negative-01-status",
+        "not admitted"
+      ],
+      [
+        "registration-negative-02-maximum_builds",
+        "production budget"
+      ],
+      [
+        "registration-negative-03-maximum_commands",
+        "production budget"
+      ],
+      [
+        "registration-negative-04-maximum_builds",
+        "production budget"
+      ],
+      [
+        "registration-negative-05-builder_sha256",
+        "source digest"
+      ],
+      [
+        "registration-negative-06-manifest_sha256",
+        "source digest"
+      ],
+      [
+        "registration-negative-07-root",
+        "command binding"
+      ],
+      [
+        "registration-negative-08-deadline_utc",
+        "chronology or deadline"
+      ],
+      [
+        "registration-negative-09-stage_deadline_utc",
+        "duration exceeds"
+      ],
+      [
+        "registration-negative-10-registered_utc",
+        "chronology or deadline"
+      ],
+      [
+        "registration-negative-11-optimization",
+        "optimization differs"
+      ],
+      [
+        "cross-refusal-full",
+        null
+      ],
+      [
+        "cross-refusal-summary",
+        null
+      ],
+      [
+        "reader-warning",
+        "reader emitted a diagnostic"
+      ],
+      [
+        "reader-logging",
+        "reader emitted a diagnostic"
+      ],
+      [
+        "final-result-write-positive",
+        null
+      ],
+      [
+        "final-result-write-expiry",
+        "final result persistence exceeded its registered deadline"
+      ],
+      [
+        "uri-action-positive",
+        null
+      ],
+      [
+        "uri-action-missing-type",
+        "PDF URI action changed"
+      ],
+      [
+        "uri-action-wrong-type",
+        "PDF URI action changed"
+      ],
+      [
+        "uri-action-extra-key",
+        "PDF URI action changed"
+      ],
+      [
+        "uri-action-wrong-scheme",
+        "PDF URI action changed"
+      ],
+      [
+        "uri-action-nonstring-uri",
+        "PDF URI action changed"
+      ],
+      [
+        "reader-source-copy-positive",
+        null
+      ],
+      [
+        "reader-v1-profile-substitution",
+        "native producer profile schema differs"
+      ],
+      [
+        "reader-profile-path-drift",
+        "reader source profile binding differs"
+      ],
+      [
+        "reader-profile-digest-drift",
+        "reader source profile binding differs"
+      ],
+      [
+        "reader-manifest-field-drift",
+        "reader source manifest fields differ"
+      ],
+      [
+        "reader-manifest-schema-drift",
+        "reader source manifest schema differs"
+      ],
+      [
+        "reader-manifest-version-real-v1",
+        "reader source manifest version differs"
+      ],
+      [
+        "reader-manifest-roster-count-drift",
+        "reader source manifest roster differs"
+      ],
+      [
+        "reader-source-missing",
+        "reader source inventory differs"
+      ],
+      [
+        "reader-source-extra",
+        "reader source inventory differs"
+      ],
+      [
+        "reader-source-byte-drift",
+        "pinned bytes changed: reader/_version.py"
+      ],
+      [
+        "reader-source-listed-symlink",
+        "noncanonical or symlink input"
+      ],
+      [
+        "reader-source-listed-hardlink",
+        "input must be a regular single-link file"
+      ],
+      [
+        "reader-file-hash-real-v1",
+        "pinned bytes changed: reader/_version.py"
+      ],
+      [
+        "reader-import-version-guard-real-v1",
+        "PDF reader version differs"
+      ],
+      [
+        "reader-import-origin-guard",
+        "PDF reader import route differs"
+      ],
+      [
+        "reader-preloaded-top-level-guard",
+        "ambient PDF reader was already loaded"
+      ],
+      [
+        "navigation-boolean-page",
+        "heading identity/page changed: destination_page"
+      ],
+      [
+        "navigation-floating-level",
+        "heading identity/page changed: level"
+      ],
+      [
+        "missing-identifiers",
+        "protected identifier inventory changed"
+      ],
+      [
+        "identifier-float-count",
+        "protected identifier count changed"
+      ],
+      [
+        "identifier-boolean-page",
+        "invalid identifier page index"
+      ],
+      [
+        "identifier-duplicate",
+        "protected identifier inventory changed"
+      ],
+      [
+        "navigation-truncated-reader",
+        "incomplete text extraction"
+      ],
+      [
+        "navigation-empty-poppler",
+        "incomplete text extraction"
+      ],
+      [
+        "navigation-empty-bbox",
+        "empty word inventory"
+      ],
+      [
+        "copied-input-drift",
+        "staged input changed: SUMMARY.md"
+      ],
+      [
+        "reader-manifest-real-v2",
+        "reader source manifest schema differs"
+      ],
+      [
+        "reader-source-files-real-v2",
+        "reader source inventory differs"
+      ],
+      [
+        "reader-preloaded-submodule-guard",
+        "ambient PDF reader was already loaded"
+      ],
+      [
+        "reader-text-nonempty-drift",
+        "retained page text differs"
+      ]
+    ],
+    "derivative": [
+      [
+        "discovery-gradient",
+        null
+      ],
+      [
+        "discovery-cusp",
+        null
+      ],
+      [
+        "unknown-kind",
+        "unknown publication kind"
+      ],
+      [
+        "exact-unbound-gradient",
+        "unbound reference"
+      ],
+      [
+        "exact-unbound-cusp",
+        "unbound reference"
+      ],
+      [
+        "wrong-manifest-schema",
+        "manifest schema"
+      ],
+      [
+        "extra-manifest-field",
+        "manifest schema"
+      ],
+      [
+        "missing-source",
+        "source inventory"
+      ],
+      [
+        "extra-source",
+        "source inventory"
+      ],
+      [
+        "invented-unbound-output",
+        "invented observations"
+      ],
+      [
+        "partial-reference",
+        "lacks actual observations"
+      ],
+      [
+        "pinned-bytes-positive",
+        null
+      ],
+      [
+        "changed-byte",
+        "pinned bytes differ"
+      ],
+      [
+        "changed-length",
+        "pinned bytes differ"
+      ],
+      [
+        "boolean-size",
+        "pinned bytes differ"
+      ],
+      [
+        "extra-entry-field",
+        "pinned bytes differ"
+      ],
+      [
+        "relative-path-positive",
+        null
+      ],
+      [
+        "relative-path-empty",
+        "path"
+      ],
+      [
+        "relative-path-dot",
+        "path"
+      ],
+      [
+        "relative-path-absolute",
+        "path"
+      ],
+      [
+        "relative-path-parent",
+        "path"
+      ],
+      [
+        "relative-path-embedded-parent",
+        "path"
+      ],
+      [
+        "relative-path-doubled-slash",
+        "path"
+      ],
+      [
+        "relative-path-dot-segment",
+        "path"
+      ],
+      [
+        "relative-path-backslash",
+        "path"
+      ],
+      [
+        "relative-path-newline",
+        "path"
+      ],
+      [
+        "tool-selector-positive",
+        null
+      ],
+      [
+        "tool-selector-unknown",
+        "selector"
+      ],
+      [
+        "tool-selector-relative",
+        "selector"
+      ],
+      [
+        "tool-selector-wrong-leaf",
+        "selector"
+      ],
+      [
+        "tool-selector-newline",
+        "selector"
+      ],
+      [
+        "tool-selector-search-separator",
+        "selector"
+      ],
+      [
+        "tool-selector-wrong-type",
+        "selector"
+      ],
+      [
+        "local-link-positive",
+        null
+      ],
+      [
+        "primary-link-positive",
+        null
+      ],
+      [
+        "link-http",
+        "not enumerated"
+      ],
+      [
+        "link-javascript",
+        "not enumerated"
+      ],
+      [
+        "link-unlisted-https",
+        "not enumerated"
+      ],
+      [
+        "link-absolute",
+        "not enumerated"
+      ],
+      [
+        "link-unlisted-parent",
+        "not enumerated"
+      ],
+      [
+        "link-unlisted-anchor",
+        "not enumerated"
+      ],
+      [
+        "literal-filter-wiring",
+        null
+      ],
+      [
+        "registration-positive",
+        null
+      ],
+      [
+        "registration-source",
+        "source binding"
+      ],
+      [
+        "registration-mode",
+        "source binding"
+      ],
+      [
+        "registration-boolean-mode",
+        "source binding"
+      ],
+      [
+        "registration-commands",
+        "command budget"
+      ],
+      [
+        "registration-deadline",
+        "chronology"
+      ],
+      [
+        "registration-renewed-window",
+        "chronology"
+      ],
+      [
+        "registration-monotonic-binding",
+        "source binding"
+      ],
+      [
+        "registration-monotonic-expired",
+        "monotonic endpoint"
+      ],
+      [
+        "bounded-input-positive",
+        null
+      ],
+      [
+        "bounded-input-size-refusal",
+        "regular file"
+      ],
+      [
+        "bounded-input-fifo-refusal",
+        "regular file"
+      ],
+      [
+        "cross-gradient-before-admission",
+        null
+      ],
+      [
+        "cross-cusp-before-admission",
+        null
+      ],
+      [
+        "reference-gradient-positive",
+        null
+      ],
+      [
+        "reference-cusp-positive",
+        null
+      ],
+      [
+        "typed-observation-positive",
+        null
+      ],
+      [
+        "typed-observation-page-count-float",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-first-page-fit-integer",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-nested-level-boolean",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-nested-page-float",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-nested-float-integer",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-list-tuple",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-missing-list-item",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-reordered-list",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-changed-string",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-null-integer",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-missing-key",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-extra-key",
+        "typed observation differ"
+      ],
+      [
+        "reference-pdf-byte-change",
+        "reference bytes"
+      ],
+      [
+        "typed-observation-nan",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-infinity",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-negative-infinity",
+        "typed observation differ"
+      ],
+      [
+        "observer-named-native-positive",
+        null
+      ],
+      [
+        "observer-named-text-subclass-positive",
+        null
+      ],
+      [
+        "observer-named-name-subclass-positive",
+        null
+      ],
+      [
+        "observer-named-unicode-positive",
+        null
+      ],
+      [
+        "observer-named-overridden-str-positive",
+        null
+      ],
+      [
+        "observer-named-projection-bypass",
+        "typed observation differ"
+      ],
+      [
+        "observer-named-bytes-refused",
+        "PDF reader text is not a string"
+      ],
+      [
+        "observer-named-integer-refused",
+        "PDF reader text is not a string"
+      ],
+      [
+        "observer-named-float-refused",
+        "PDF reader text is not a string"
+      ],
+      [
+        "observer-named-boolean-refused",
+        "PDF reader text is not a string"
+      ],
+      [
+        "observer-named-null-refused",
+        "PDF reader text is not a string"
+      ],
+      [
+        "observer-named-object-refused",
+        "PDF reader text is not a string"
+      ],
+      [
+        "reader-text-list-refused",
+        "PDF reader text is not a string"
+      ],
+      [
+        "reader-text-dictionary-refused",
+        "PDF reader text is not a string"
+      ],
+      [
+        "observer-expected-subclass-refused",
+        "typed observation differ"
+      ],
+      [
+        "observer-expected-integer-refused",
+        "typed observation differ"
+      ],
+      [
+        "observer-expected-tuple-refused",
+        "typed observation differ"
+      ],
+      [
+        "observer-expected-changed-text-refused",
+        "typed observation differ"
+      ],
+      [
+        "observer-reference-byte-change-refused",
+        "reference bytes"
+      ],
+      [
+        "observer-fresh-typed-equality-positive",
+        null
+      ]
+    ],
+    "embodied_sensor": [
+      [
+        "discovery-full",
+        null
+      ],
+      [
+        "discovery-overview",
+        null
+      ],
+      [
+        "unknown-kind",
+        "unknown publication kind"
+      ],
+      [
+        "exact-unbound-full",
+        "unbound reference"
+      ],
+      [
+        "exact-unbound-overview",
+        "unbound reference"
+      ],
+      [
+        "wrong-manifest-schema",
+        "manifest schema"
+      ],
+      [
+        "extra-manifest-field",
+        "manifest schema"
+      ],
+      [
+        "missing-source",
+        "source inventory"
+      ],
+      [
+        "extra-source",
+        "source inventory"
+      ],
+      [
+        "invented-unbound-output",
+        "invented observations"
+      ],
+      [
+        "partial-reference",
+        "lacks actual observations"
+      ],
+      [
+        "pinned-bytes-positive",
+        null
+      ],
+      [
+        "changed-byte",
+        "pinned bytes differ"
+      ],
+      [
+        "changed-length",
+        "pinned bytes differ"
+      ],
+      [
+        "boolean-size",
+        "pinned bytes differ"
+      ],
+      [
+        "extra-entry-field",
+        "pinned bytes differ"
+      ],
+      [
+        "relative-path-positive",
+        null
+      ],
+      [
+        "relative-path-empty",
+        "path"
+      ],
+      [
+        "relative-path-dot",
+        "path"
+      ],
+      [
+        "relative-path-absolute",
+        "path"
+      ],
+      [
+        "relative-path-parent",
+        "path"
+      ],
+      [
+        "relative-path-embedded-parent",
+        "path"
+      ],
+      [
+        "relative-path-doubled-slash",
+        "path"
+      ],
+      [
+        "relative-path-dot-segment",
+        "path"
+      ],
+      [
+        "relative-path-backslash",
+        "path"
+      ],
+      [
+        "relative-path-newline",
+        "path"
+      ],
+      [
+        "tool-selector-positive",
+        null
+      ],
+      [
+        "tool-selector-unknown",
+        "selector"
+      ],
+      [
+        "tool-selector-relative",
+        "selector"
+      ],
+      [
+        "tool-selector-wrong-leaf",
+        "selector"
+      ],
+      [
+        "tool-selector-newline",
+        "selector"
+      ],
+      [
+        "tool-selector-search-separator",
+        "selector"
+      ],
+      [
+        "tool-selector-wrong-type",
+        "selector"
+      ],
+      [
+        "local-link-positive",
+        null
+      ],
+      [
+        "primary-link-positive",
+        null
+      ],
+      [
+        "link-http",
+        "not enumerated"
+      ],
+      [
+        "link-javascript",
+        "not enumerated"
+      ],
+      [
+        "link-unlisted-https",
+        "not enumerated"
+      ],
+      [
+        "link-absolute",
+        "not enumerated"
+      ],
+      [
+        "link-unlisted-parent",
+        "not enumerated"
+      ],
+      [
+        "link-unlisted-anchor",
+        "not enumerated"
+      ],
+      [
+        "literal-filter-wiring",
+        null
+      ],
+      [
+        "registration-positive",
+        null
+      ],
+      [
+        "registration-source",
+        "source binding"
+      ],
+      [
+        "registration-mode",
+        "source binding"
+      ],
+      [
+        "registration-boolean-mode",
+        "source binding"
+      ],
+      [
+        "registration-commands",
+        "command budget"
+      ],
+      [
+        "registration-deadline",
+        "chronology"
+      ],
+      [
+        "registration-renewed-window",
+        "chronology"
+      ],
+      [
+        "registration-monotonic-binding",
+        "source binding"
+      ],
+      [
+        "registration-monotonic-expired",
+        "monotonic endpoint"
+      ],
+      [
+        "bounded-input-positive",
+        null
+      ],
+      [
+        "bounded-input-size-refusal",
+        "regular file"
+      ],
+      [
+        "bounded-input-fifo-refusal",
+        "regular file"
+      ],
+      [
+        "cross-full-before-admission",
+        null
+      ],
+      [
+        "cross-overview-before-admission",
+        null
+      ],
+      [
+        "reference-full-positive",
+        null
+      ],
+      [
+        "reference-overview-positive",
+        null
+      ],
+      [
+        "typed-observation-positive",
+        null
+      ],
+      [
+        "typed-observation-page-count-float",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-first-page-fit-integer",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-nested-level-boolean",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-nested-page-float",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-nested-float-integer",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-list-tuple",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-missing-list-item",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-reordered-list",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-changed-string",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-null-integer",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-missing-key",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-extra-key",
+        "typed observation differ"
+      ],
+      [
+        "reference-pdf-byte-change",
+        "reference bytes"
+      ],
+      [
+        "typed-observation-nan",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-infinity",
+        "typed observation differ"
+      ],
+      [
+        "typed-observation-negative-infinity",
+        "typed observation differ"
+      ],
+      [
+        "observer-named-native-positive",
+        null
+      ],
+      [
+        "observer-named-text-subclass-positive",
+        null
+      ],
+      [
+        "observer-named-name-subclass-positive",
+        null
+      ],
+      [
+        "observer-named-unicode-positive",
+        null
+      ],
+      [
+        "observer-named-overridden-str-positive",
+        null
+      ],
+      [
+        "observer-named-projection-bypass",
+        "typed observation differ"
+      ],
+      [
+        "observer-named-bytes-refused",
+        "PDF reader text is not a string"
+      ],
+      [
+        "observer-named-integer-refused",
+        "PDF reader text is not a string"
+      ],
+      [
+        "observer-named-float-refused",
+        "PDF reader text is not a string"
+      ],
+      [
+        "observer-named-boolean-refused",
+        "PDF reader text is not a string"
+      ],
+      [
+        "observer-named-null-refused",
+        "PDF reader text is not a string"
+      ],
+      [
+        "observer-named-object-refused",
+        "PDF reader text is not a string"
+      ],
+      [
+        "reader-text-list-refused",
+        "PDF reader text is not a string"
+      ],
+      [
+        "reader-text-dictionary-refused",
+        "PDF reader text is not a string"
+      ],
+      [
+        "observer-expected-subclass-refused",
+        "typed observation differ"
+      ],
+      [
+        "observer-expected-integer-refused",
+        "typed observation differ"
+      ],
+      [
+        "observer-expected-tuple-refused",
+        "typed observation differ"
+      ],
+      [
+        "observer-expected-changed-text-refused",
+        "typed observation differ"
+      ],
+      [
+        "observer-reference-byte-change-refused",
+        "reference bytes"
+      ],
+      [
+        "observer-fresh-typed-equality-positive",
+        null
+      ],
+      [
+        "https-full-pdf-link",
+        null
+      ],
+      [
+        "cost-section-anchor",
+        null
+      ],
+      [
+        "rust-link-src-lib.rs",
+        null
+      ],
+      [
+        "rust-link-src-sxpid.rs",
+        null
+      ],
+      [
+        "rust-link-benches-estimators.rs",
+        null
+      ],
+      [
+        "four-one-figure-shape",
+        null
+      ],
+      [
+        "missing-full-figure-reference",
+        "figure output differs"
+      ],
+      [
+        "extra-overview-figure-reference",
+        "figure output differs"
+      ],
+      [
+        "finite-native-command-counts",
+        null
+      ],
+      [
+        "observer-missing-open-action",
+        "opener must target"
+      ],
+      [
+        "observer-wrong-first-page",
+        "opener must target"
+      ],
+      [
+        "observer-additional-action",
+        "forbidden PDF action/file key"
+      ],
+      [
+        "observer-relative-external-pdf",
+        "unsupported annotation or outline action"
+      ],
+      [
+        "observer-unlisted-https",
+        "finite admitted action"
+      ]
+    ],
+    "source_coupling": [
+      [
+        "current inventory and dispatch wiring",
+        "positive",
+        null
+      ],
+      [
+        "actual exact fragment propagates every child failure and excludes inventory mode",
+        "positive",
+        null
+      ],
+      [
+        "actual cross fragment admits only status 2 refusal",
+        "positive",
+        null
+      ],
+      [
+        "actual missing prerequisite PYTHON",
+        "rejected",
+        null
+      ],
+      [
+        "actual missing prerequisite TEX_ROOT",
+        "rejected",
+        null
+      ],
+      [
+        "actual missing prerequisite WORK_DIR",
+        "rejected",
+        null
+      ],
+      [
+        "actual missing prerequisite DEADLINE",
+        "rejected",
+        null
+      ],
+      [
+        "actual missing prerequisite CONTROL_NORMAL",
+        "rejected",
+        null
+      ],
+      [
+        "actual missing prerequisite CONTROL_OPTIMIZED",
+        "rejected",
+        null
+      ],
+      [
+        "actual missing prerequisite CONTROL_DEADLINE",
+        "rejected",
+        null
+      ],
+      [
+        "missing exact invocation",
+        "rejected",
+        "source-coupling exact dispatch differs"
+      ],
+      [
+        "missing source inventory",
+        "rejected",
+        "source-coupling inventory differs"
+      ],
+      [
+        "missing PDF inventory",
+        "rejected",
+        "source-coupling inventory differs"
+      ],
+      [
+        "missing normal controls",
+        "rejected",
+        "source-coupling exact dispatch differs"
+      ],
+      [
+        "missing optimized controls",
+        "rejected",
+        "source-coupling exact dispatch differs"
+      ],
+      [
+        "wrong exact flag",
+        "rejected",
+        "source-coupling exact dispatch differs"
+      ],
+      [
+        "swallowed exact error",
+        "rejected",
+        "source-coupling exact dispatch differs"
+      ],
+      [
+        "hardcoded cross status",
+        "rejected",
+        "source-coupling cross refusal differs"
+      ],
+      [
+        "wrong refusal comparison",
+        "rejected",
+        "source-coupling cross refusal differs"
+      ],
+      [
+        "removed dispatch changes actual trace",
+        "rejected",
+        "exact dispatch call count differs"
+      ],
+      [
+        "swallowed build failure changes actual outcome",
+        "rejected",
+        "build failure was swallowed"
+      ],
+      [
+        "wrong mode changes actual call",
+        "rejected",
+        "exact dispatch call count differs"
+      ],
+      [
+        "wrong cross status comparison changes actual outcome",
+        "rejected",
+        "cross refusal dispatch differs"
+      ],
+      [
+        "real leaf cross refusal precedes parser/tools/inputs",
+        "rejected",
+        null
+      ],
+      [
+        "real leaf invalid mode 0",
+        "rejected",
+        null
+      ],
+      [
+        "real leaf invalid mode 1",
+        "rejected",
+        null
+      ],
+      [
+        "real leaf invalid mode 2",
+        "rejected",
+        null
+      ],
+      [
+        "real leaf invalid mode 3",
+        "rejected",
+        null
+      ],
+      [
+        "exact source fixture",
+        "positive",
+        null
+      ],
+      [
+        "real changed source",
+        "rejected",
+        "input digest differs: changed-source.md"
+      ],
+      [
+        "symbolic source",
+        "rejected",
+        "symbolic path: symbolic-source.md"
+      ],
+      [
+        "symbolic output",
+        "rejected",
+        "nonregular output"
+      ],
+      [
+        "boolean size",
+        "rejected",
+        "invalid pin size"
+      ],
+      [
+        "wrong size",
+        "rejected",
+        "input size differs: canonical-source.md"
+      ],
+      [
+        "wrong digest",
+        "rejected",
+        "input digest differs: canonical-source.md"
+      ],
+      [
+        "unsafe input ../outside",
+        "rejected",
+        "unsafe relative input"
+      ],
+      [
+        "unsafe input /absolute",
+        "rejected",
+        "unsafe relative input"
+      ],
+      [
+        "unsafe input a/../b",
+        "rejected",
+        "unsafe relative input"
+      ],
+      [
+        "unsafe input ./a",
+        "rejected",
+        "unsafe relative input"
+      ],
+      [
+        "spent work directory",
+        "rejected",
+        "work directory already exists"
+      ],
+      [
+        "expired deadline",
+        "rejected",
+        "deadline is expired or nonfinite"
+      ],
+      [
+        "infinite deadline",
+        "rejected",
+        "deadline is expired or nonfinite"
+      ],
+      [
+        "deadline extension",
+        "rejected",
+        "deadline exceeds admitted window"
+      ],
+      [
+        "fresh PDF builds differ",
+        "rejected",
+        "fresh PDF builds differ"
+      ],
+      [
+        "committed PDF differs",
+        "rejected",
+        "committed PDF differs from rebuilt bytes"
+      ],
+      [
+        "actual child nonzero",
+        "rejected",
+        "nonzero exited 7"
+      ],
+      [
+        "actual child stderr",
+        "rejected",
+        "stderr wrote stderr"
+      ],
+      [
+        "actual child overflow",
+        "rejected",
+        "overflow log budget exceeded; prefix retained"
+      ],
+      [
+        "actual child deadline",
+        "rejected",
+        "timeout timed out"
+      ],
+      [
+        "native log predicate: LaTeX Warning: bad reference",
+        "rejected",
+        null
+      ],
+      [
+        "native log predicate: Package microtype Warning: bad font",
+        "rejected",
+        null
+      ],
+      [
+        "native log predicate: Underfull \\vbox",
+        "rejected",
+        null
+      ],
+      [
+        "native log predicate: Overfull \\hbox",
+        "rejected",
+        null
+      ],
+      [
+        "native log predicate: Missing character: x",
+        "rejected",
+        null
+      ],
+      [
+        "native log predicate: ! Undefined control sequence.",
+        "rejected",
+        null
+      ],
+      [
+        "real selected PDF semantics",
+        "positive",
+        {
+          "actions": 46,
+          "fonts": 20,
+          "icc_sha256": "049e05b4b9f85e2b65d43e1bed89e301d157f14ba8dadefe3a92e12814d763da",
+          "marked_field_present": false,
+          "nodes": 3610,
+          "pages": 17,
+          "text_sha256": "7cc9d441e3ff7a96405a04fd03f9fdfd698c98ef68c6036c2517f583b77e0d7c"
+        }
+      ],
+      [
+        "clean writer round trip",
+        "positive",
+        {
+          "actions": 46,
+          "fonts": 20,
+          "icc_sha256": "049e05b4b9f85e2b65d43e1bed89e301d157f14ba8dadefe3a92e12814d763da",
+          "marked_field_present": false,
+          "nodes": 3602,
+          "pages": 17,
+          "text_sha256": "7cc9d441e3ff7a96405a04fd03f9fdfd698c98ef68c6036c2517f583b77e0d7c"
+        }
+      ],
+      [
+        "real PDF author",
+        "rejected",
+        "PDF author differs"
+      ],
+      [
+        "real PDF title",
+        "rejected",
+        "PDF title differs"
+      ],
+      [
+        "real PDF subject",
+        "rejected",
+        "PDF subject differs"
+      ],
+      [
+        "real PDF creator",
+        "rejected",
+        "PDF creator differs"
+      ],
+      [
+        "real PDF producer",
+        "rejected",
+        "PDF producer is present although the wrapper suppresses it"
+      ],
+      [
+        "real PDF open-action",
+        "rejected",
+        "unadmitted open action"
+      ],
+      [
+        "real PDF metadata-key",
+        "rejected",
+        "unexpected PDF metadata key"
+      ],
+      [
+        "real PDF page-count",
+        "rejected",
+        "PDF page count differs"
+      ],
+      [
+        "real PDF page-box",
+        "rejected",
+        "PDF page is not A4"
+      ],
+      [
+        "real PDF tagged",
+        "rejected",
+        "PDF tagging profile differs"
+      ],
+      [
+        "real PDF unicode",
+        "rejected",
+        "font has no ToUnicode"
+      ],
+      [
+        "real PDF embedding",
+        "rejected",
+        "font is not embedded"
+      ],
+      [
+        "real PDF javascript",
+        "rejected",
+        "forbidden PDF action or payload key"
+      ],
+      [
+        "real PDF aa",
+        "rejected",
+        "forbidden PDF action or payload key"
+      ],
+      [
+        "real PDF embeddedfiles",
+        "rejected",
+        "forbidden PDF action or payload key"
+      ],
+      [
+        "real PDF acroform",
+        "rejected",
+        "forbidden PDF action or payload key"
+      ],
+      [
+        "output intent absent",
+        "rejected",
+        "catalog output intent differs"
+      ],
+      [
+        "output intent second",
+        "rejected",
+        "catalog output intent differs"
+      ],
+      [
+        "output intent label",
+        "rejected",
+        "output intent fields differ"
+      ],
+      [
+        "output intent channels",
+        "rejected",
+        "RGB stream fields differ"
+      ],
+      [
+        "output intent payload",
+        "rejected",
+        "decoded RGB profile differs"
+      ],
+      [
+        "output intent action",
+        "rejected",
+        "misplaced output intent"
+      ],
+      [
+        "output intent imitation",
+        "rejected",
+        "misplaced output intent"
+      ],
+      [
+        "real PDF launch",
+        "rejected",
+        "unadmitted PDF action"
+      ],
+      [
+        "real PDF file-uri",
+        "rejected",
+        "private or file URI"
+      ],
+      [
+        "real PDF private-uri",
+        "rejected",
+        "private or file URI"
+      ],
+      [
+        "real PDF unknown-uri",
+        "rejected",
+        "unadmitted URI scheme or relative target"
+      ],
+      [
+        "real PDF broken-destination",
+        "rejected",
+        "unknown named destination"
+      ],
+      [
+        "real truncated PDF",
+        "rejected",
+        "EOF marker not found"
+      ]
+    ]
+  },
+  "observations": {
+    "bias_full": {
+      "first_page_fit": true,
+      "headings": [
+        {
+          "destination_name": "section*.1",
+          "destination_page": 1,
+          "destination_x": 70.866,
+          "destination_y_from_top": 421.228,
+          "level": 0,
+          "title": "1. The data and the question"
+        },
+        {
+          "destination_name": "section*.2",
+          "destination_page": 2,
+          "destination_x": 70.866,
+          "destination_y_from_top": 114.53099999999995,
+          "level": 0,
+          "title": "2. Events, atoms and supported averages"
+        },
+        {
+          "destination_name": "subsection*.3",
+          "destination_page": 2,
+          "destination_x": 70.866,
+          "destination_y_from_top": 166.90099999999995,
+          "level": 1,
+          "title": "A node has an OR between collections and an AND within each"
+        },
+        {
+          "destination_name": "subsection*.5",
+          "destination_page": 2,
+          "destination_x": 70.866,
+          "destination_y_from_top": 487.811,
+          "level": 1,
+          "title": "Lower cumulatives identify the atom families"
+        },
+        {
+          "destination_name": "section*.9",
+          "destination_page": 3,
+          "destination_x": 70.866,
+          "destination_y_from_top": 308.476,
+          "level": 0,
+          "title": "3. The actual finite-row statistic"
+        },
+        {
+          "destination_name": "subsection*.10",
+          "destination_page": 3,
+          "destination_x": 70.866,
+          "destination_y_from_top": 360.846,
+          "level": 1,
+          "title": "A prefix records joined mismatch patterns"
+        },
+        {
+          "destination_name": "subsection*.13",
+          "destination_page": 4,
+          "destination_x": 70.866,
+          "destination_y_from_top": 124.80700000000002,
+          "level": 1,
+          "title": "A fresh anchor and a fixed horizon define the experiment"
+        },
+        {
+          "destination_name": "section*.17",
+          "destination_page": 4,
+          "destination_x": 70.866,
+          "destination_y_from_top": 492.4,
+          "level": 0,
+          "title": "4. Why the increment envelopes are valid"
+        },
+        {
+          "destination_name": "subsection*.18",
+          "destination_page": 4,
+          "destination_x": 70.866,
+          "destination_y_from_top": 544.77,
+          "level": 1,
+          "title": "Nonnegative join coordinates give the positive envelope"
+        },
+        {
+          "destination_name": "subsection*.21",
+          "destination_page": 5,
+          "destination_x": 70.866,
+          "destination_y_from_top": 302.909,
+          "level": 1,
+          "title": "Conditioning and the binomial identity give the negative envelope"
+        },
+        {
+          "destination_name": "section*.24",
+          "destination_page": 6,
+          "destination_x": 70.866,
+          "destination_y_from_top": 114.53099999999995,
+          "level": 0,
+          "title": "5. Scalar logarithmic tails and atom tails"
+        },
+        {
+          "destination_name": "subsection*.25",
+          "destination_page": 6,
+          "destination_x": 70.866,
+          "destination_y_from_top": 166.90099999999995,
+          "level": 1,
+          "title": "A nonnegative tail has two useful envelopes"
+        },
+        {
+          "destination_name": "subsection*.28",
+          "destination_page": 6,
+          "destination_x": 70.866,
+          "destination_y_from_top": 451.466,
+          "level": 1,
+          "title": "The difference must be bounded before summing"
+        },
+        {
+          "destination_name": "subsection*.30",
+          "destination_page": 7,
+          "destination_x": 70.866,
+          "destination_y_from_top": 70.86599999999999,
+          "level": 1,
+          "title": "Actual component series identify the endpoints"
+        },
+        {
+          "destination_name": "section*.33",
+          "destination_page": 7,
+          "destination_x": 70.866,
+          "destination_y_from_top": 521.547,
+          "level": 0,
+          "title": "6. Five finite-bias conclusions"
+        },
+        {
+          "destination_name": "subsection*.34",
+          "destination_page": 7,
+          "destination_x": 70.866,
+          "destination_y_from_top": 574.048,
+          "level": 1,
+          "title": "The actual expectation and its signed error"
+        },
+        {
+          "destination_name": "subsection*.40",
+          "destination_page": 8,
+          "destination_x": 70.866,
+          "destination_y_from_top": 649.683,
+          "level": 1,
+          "title": "A partition identity and support-moment inequalities"
+        },
+        {
+          "destination_name": "subsection*.43",
+          "destination_page": 9,
+          "destination_x": 70.866,
+          "destination_y_from_top": 435.122,
+          "level": 1,
+          "title": "Projected-support and population-floor bounds"
+        },
+        {
+          "destination_name": "section*.47",
+          "destination_page": 10,
+          "destination_x": 70.866,
+          "destination_y_from_top": 70.86599999999999,
+          "level": 0,
+          "title": "7. Four hand derivations that explain the limits"
+        },
+        {
+          "destination_name": "subsection*.48",
+          "destination_page": 10,
+          "destination_x": 70.866,
+          "destination_y_from_top": 171.24400000000003,
+          "level": 1,
+          "title": "Copying source: a nonzero tail with an exact interpretation"
+        },
+        {
+          "destination_name": "subsection*.49",
+          "destination_page": 10,
+          "destination_x": 70.866,
+          "destination_y_from_top": 354.116,
+          "level": 1,
+          "title": "Constant sources: exact cancellation despite a large query moment"
+        },
+        {
+          "destination_name": "subsection*.50",
+          "destination_page": 10,
+          "destination_x": 70.866,
+          "destination_y_from_top": 522.871,
+          "level": 1,
+          "title": "Overlapping queries: an inverse moment need not be an integer"
+        },
+        {
+          "destination_name": "subsection*.52",
+          "destination_page": 11,
+          "destination_x": 70.866,
+          "destination_y_from_top": 388.29499999999996,
+          "level": 1,
+          "title": "Independence at horizon one: a positive finite mean when the atom is zero"
+        },
+        {
+          "destination_name": "section*.54",
+          "destination_page": 12,
+          "destination_x": 70.866,
+          "destination_y_from_top": 388.733,
+          "level": 0,
+          "title": "8. How to use a bound without changing its assumptions"
+        },
+        {
+          "destination_name": "subsection*.55",
+          "destination_page": 12,
+          "destination_x": 70.866,
+          "destination_y_from_top": 443.34999999999997,
+          "level": 1,
+          "title": "Plan a sufficient fixed horizon"
+        },
+        {
+          "destination_name": "subsection*.57",
+          "destination_page": 13,
+          "destination_x": 70.866,
+          "destination_y_from_top": 70.86599999999999,
+          "level": 1,
+          "title": "Population support is different from observed occupancy"
+        },
+        {
+          "destination_name": "subsection*.58",
+          "destination_page": 13,
+          "destination_x": 70.866,
+          "destination_y_from_top": 235.23000000000002,
+          "level": 1,
+          "title": "Projection can reduce alphabet growth, with limits"
+        },
+        {
+          "destination_name": "subsection*.59",
+          "destination_page": 13,
+          "destination_x": 70.866,
+          "destination_y_from_top": 405.83299999999997,
+          "level": 1,
+          "title": "Binning and fitted transformations change what is being estimated"
+        },
+        {
+          "destination_name": "section*.60",
+          "destination_page": 14,
+          "destination_x": 70.866,
+          "destination_y_from_top": 70.86599999999999,
+          "level": 0,
+          "title": "9. Scope, edge cases and proof status"
+        },
+        {
+          "destination_name": "section*.61",
+          "destination_page": 14,
+          "destination_x": 70.866,
+          "destination_y_from_top": 431.995,
+          "level": 0,
+          "title": "10. Primary and formal references"
+        }
+      ],
+      "https_uris": [
+        "https://arxiv.org/abs/2002.03356v5",
+        "https://doi.org/10.1103/PhysRevE.103.032149",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/THEOREM_MAP.md",
+        "https://dlmf.nist.gov/4.6.E1",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/THEOREM_MAP.md",
+        "https://arxiv.org/abs/2002.03356v5",
+        "https://doi.org/10.1103/PhysRevE.103.032149",
+        "https://doi.org/10.1103/PhysRevE.103.032149",
+        "https://dlmf.nist.gov/4.6.E1",
+        "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/SpecialFunctions/Log/Deriv.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/SpecialFunctions/Log/Deriv.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Analysis/SpecificLimits/Basic.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Topology/Algebra/InfiniteSum/NatInt.lean",
+        "https://github.com/leanprover-community/mathlib4/blob/db584cd6d46c92f209a44c0f1c829460d327499d/Mathlib/Data/Nat/Choose/Basic.lean",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/THEOREM_MAP.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/formal/accepted_Contract.lean",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/formal/accepted_Candidate.lean"
+      ],
+      "identifiers_checked": 8,
+      "objects_observed": 924,
+      "pages": 14,
+      "poppler_bbox_sha256": "11365b9186442696f98007c19efdbd888d03a5519836e99b649a2e0f18e9b921",
+      "poppler_layout_sha256": "88fdc2fb0cb29fc14f2a0013222e2d26e1f17f38076499a786a4db33b217f898",
+      "pypdf_text_sha256": [
+        "01179c62d7bba500be0d0361a960aa0cfa25e528b53e1f0c5aa940ec39ec7634",
+        "3926e031ce9c0c35bba11853fe5c3ab79de587abc6ac7abd7f62a230c6ece530",
+        "5d4decdb94ec80ddddae4fa34949e74721adc498477292f8709a4416dbf8dab6",
+        "6721ce9554b275b3aaa338744a4c727c2f3e69b259f8c994867ee2cb4b9840fb",
+        "d79cc329f3d177a04f38bb7716cea16cf67621bd5a65bf44d54c4cbe3b796112",
+        "ce715823e82179b3267f3c57f56b3be03ac96f51f2466f03566b969af3176569",
+        "aa5c03b9f0628d1965994ff575298e17d51dc4cdd3f3e030279397ba2ae6e2e7",
+        "dc6ef09cec15b795eceb0e2e3d242f8704a0c065d04115b4188c1cb961afba9c",
+        "b8e4112534446f2a66f4302182f463959b7a314565332db2e23f067515bb8640",
+        "c0cc14ea6edcf7fd3f9eff5739ee646c6220a224551105df3e469be3258417a6",
+        "0d048b046b4b32ed4ddfd84df38a710e6aee5d93fca69d89247ee88b90a0a99a",
+        "8aeb649ae038914dd23e7f3dee257374388c5809d5eefb6d346c5f7558a4a778",
+        "24c0be1c8ed3bf36bfe5d1d8accdb25b0789297eee10e987bdeff4a42955a647",
+        "75208ce5e7ecd4967865d61d19ded7fc4cfd2fb056ac5b95908d4b5897467e41"
+      ],
+      "scope": "Exact reviewed-artifact structural checks; no generic viewer safety or accessibility claim."
+    },
+    "bias_summary": {
+      "first_page_fit": true,
+      "headings": [],
+      "https_uris": [
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/THEOREM_MAP.md",
+        "https://arxiv.org/abs/2002.03356v5"
+      ],
+      "identifiers_checked": 0,
+      "objects_observed": 256,
+      "pages": 1,
+      "poppler_bbox_sha256": "7e220c13c02d9ae53e3bc9beff8c5a32898157a5bea8c104344861ee4416db11",
+      "poppler_layout_sha256": "9dae4af7a01b40bb37b5689865316e0608541f4fea7a5e0eaaf0da1089eb67d3",
+      "pypdf_text_sha256": [
+        "59173683ea84c9bede44b14b737ffc5bf69d5375ef46ad795fdb3e10651e4597"
+      ],
+      "scope": "Exact reviewed-artifact structural checks; no generic viewer safety or accessibility claim."
+    },
+    "derivative_cusp": {
+      "first_page_fit": true,
+      "font_rows": [
+        "XBNNGL+SourceSansPro-Semibold        CID Type 0C       Identity-H       yes yes yes     18  0",
+        "MPMXSW+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes     19  0",
+        "DRSCCK+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     20  0",
+        "JZWWPC+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     21  0",
+        "NTVPXS+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     23  0",
+        "LRAETU+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     24  0",
+        "VKGSRQ+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     32  0",
+        "GBBUVM+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     35  0",
+        "CURESZ+LMRoman10-Italic              CID Type 0C       Identity-H       yes yes yes     65  0"
+      ],
+      "geometry": [
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ]
+      ],
+      "gotos": [
+        "section*.1",
+        "section*.10",
+        "section*.11",
+        "section*.12",
+        "section*.13",
+        "section*.2",
+        "section*.4",
+        "section*.6"
+      ],
+      "headings": [
+        {
+          "level": 0,
+          "name": "section*.1",
+          "page": 1,
+          "title": "1. The stronger inference being tested",
+          "x": 70.866,
+          "y": 418.665
+        },
+        {
+          "level": 0,
+          "name": "section*.2",
+          "page": 2,
+          "title": "2. Construct the law and check every probability assumption",
+          "x": 70.866,
+          "y": 771.024
+        },
+        {
+          "level": 0,
+          "name": "section*.4",
+          "page": 2,
+          "title": "3. Compute the information objective from the finite PMF",
+          "x": 70.866,
+          "y": 369.434
+        },
+        {
+          "level": 0,
+          "name": "section*.6",
+          "page": 3,
+          "title": "4. Show the cusp, with both one-sided derivatives",
+          "x": 70.866,
+          "y": 771.024
+        },
+        {
+          "level": 0,
+          "name": "section*.10",
+          "page": 3,
+          "title": "5. Retain the failed quadratic attempt",
+          "x": 70.866,
+          "y": 322.561
+        },
+        {
+          "level": 0,
+          "name": "section*.11",
+          "page": 4,
+          "title": "6. Consequences for the finite-prefix derivative",
+          "x": 70.866,
+          "y": 713.941
+        },
+        {
+          "level": 0,
+          "name": "section*.12",
+          "page": 4,
+          "title": "7. Boundary and next justified action",
+          "x": 70.866,
+          "y": 326.477
+        },
+        {
+          "level": 0,
+          "name": "section*.13",
+          "page": 5,
+          "title": "References",
+          "x": 70.866,
+          "y": 771.024
+        }
+      ],
+      "https_uris": [
+        "https://arxiv.org/abs/2002.03356v5",
+        "https://doi.org/10.1103/PhysRevE.103.032149",
+        "https://github.com/sepahead/pid-rs/blob/main/SUPPORT_CHANGE_TOLERANT_AVERAGED_SXPID_CONTINUITY.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-mean/EXPOSITION.current.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/research/finite-prefix-mgw-gradient/EXPOSITION.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/research/finite-prefix-mgw-gradient/EXPOSITION.md"
+      ],
+      "named_destinations": [
+        "AMS.3",
+        "AMS.5",
+        "AMS.7",
+        "AMS.8",
+        "AMS.9",
+        "Doc-Start",
+        "Item.1",
+        "Item.2",
+        "Item.3",
+        "page.1",
+        "page.2",
+        "page.3",
+        "page.4",
+        "page.5",
+        "section*.1",
+        "section*.10",
+        "section*.11",
+        "section*.12",
+        "section*.13",
+        "section*.2",
+        "section*.4",
+        "section*.6"
+      ],
+      "pages": 5,
+      "poppler_bbox_sha256": "fc8e0c5961340686a367f25fafca365f40e9a8724beeadecbaed4f143948a29e",
+      "poppler_layout_sha256": "1674e3341087b74e0ee0e98fd7636da8a52a9984eb878825228e07f29f6eeb9e",
+      "pypdf_text_sha256": [
+        "495715c76392f6b5492459be11b00028598ea2149e58e8f794ff7b1f7dbe070e",
+        "cbda221f07b36fe7265127e3e427064a72fdcc474471602f7660780c95d7da83",
+        "0238f56b132f25043fb4d132efa26d950605952ddc2ad38d081ec599f370432f",
+        "e2a63b4a833ffc9191fd91250b0888db1ee1b73958f0caaa450418c59e1db024",
+        "33ce5c9519b24b2bff7aa5e94e6865a2a432393f298ebb58cd5e9e348429aa6a"
+      ],
+      "root_keys": [
+        "/Lang",
+        "/Names",
+        "/OpenAction",
+        "/Outlines",
+        "/OutputIntents",
+        "/PageMode",
+        "/Pages",
+        "/Type",
+        "/ViewerPreferences"
+      ]
+    },
+    "derivative_gradient": {
+      "first_page_fit": true,
+      "font_rows": [
+        "OFURXT+SourceSansPro-Semibold        CID Type 0C       Identity-H       yes yes yes     23  0",
+        "WRKKXX+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes     24  0",
+        "QWERRC+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     25  0",
+        "VNGUOM+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     26  0",
+        "PIZTFK+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     38  0",
+        "XOVSCV+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     39  0",
+        "FXAFAS+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     40  0",
+        "VDMVCL+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     51  0",
+        "VPMJCR+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     59  0",
+        "UDNOUO+SourceSansPro-Bold            Type 1C           WinAnsi          yes yes yes    105  0",
+        "AQGYCO+SourceSansPro-Regular         Type 1C           WinAnsi          yes yes yes    106  0",
+        "COQGDB+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes    107  0",
+        "MPEXYL+SourceSansPro-Semibold        Type 1C           WinAnsi          yes yes yes    108  0",
+        "CURESZ+LMRoman10-Italic              CID Type 0C       Identity-H       yes yes yes    175  0"
+      ],
+      "geometry": [
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ]
+      ],
+      "gotos": [
+        "section*.1",
+        "section*.13",
+        "section*.16",
+        "section*.2",
+        "section*.20",
+        "section*.26",
+        "section*.30",
+        "section*.32",
+        "section*.35",
+        "section*.40",
+        "section*.42",
+        "section*.43",
+        "section*.7",
+        "section*.9",
+        "subsection*.36",
+        "subsection*.37",
+        "subsection*.38",
+        "subsection*.39",
+        "subsection*.6"
+      ],
+      "headings": [
+        {
+          "level": 0,
+          "name": "section*.1",
+          "page": 2,
+          "title": "Reading map and evidence boundary",
+          "x": 70.866,
+          "y": 771.024
+        },
+        {
+          "level": 0,
+          "name": "section*.2",
+          "page": 2,
+          "title": "1. Fixed objects and local assumptions",
+          "x": 70.866,
+          "y": 442.086
+        },
+        {
+          "level": 1,
+          "name": "subsection*.6",
+          "page": 3,
+          "title": "A concrete candidate investigation",
+          "x": 70.866,
+          "y": 367.432
+        },
+        {
+          "level": 0,
+          "name": "section*.7",
+          "page": 4,
+          "title": "2. The actual finite-prefix experiment",
+          "x": 70.866,
+          "y": 527.332
+        },
+        {
+          "level": 0,
+          "name": "section*.9",
+          "page": 5,
+          "title": "3. Finite scalar calculus",
+          "x": 70.866,
+          "y": 771.024
+        },
+        {
+          "level": 0,
+          "name": "section*.13",
+          "page": 5,
+          "title": "4. From native increments to the exact cumulative remainder",
+          "x": 70.866,
+          "y": 292.621
+        },
+        {
+          "level": 0,
+          "name": "section*.16",
+          "page": 6,
+          "title": "5. Construct the whole inverse row",
+          "x": 70.866,
+          "y": 581.376
+        },
+        {
+          "level": 0,
+          "name": "section*.20",
+          "page": 7,
+          "title": "6. Differentiate and obtain the 2L bound",
+          "x": 70.866,
+          "y": 771.024
+        },
+        {
+          "level": 0,
+          "name": "section*.26",
+          "page": 8,
+          "title": "7. Score identity for the whole block",
+          "x": 70.866,
+          "y": 771.024
+        },
+        {
+          "level": 0,
+          "name": "section*.30",
+          "page": 8,
+          "title": "8. Second moment under IID complete rows",
+          "x": 70.866,
+          "y": 290.031
+        },
+        {
+          "level": 0,
+          "name": "section*.32",
+          "page": 10,
+          "title": "9. Finite latent laws and encoders",
+          "x": 70.866,
+          "y": 640.922
+        },
+        {
+          "level": 0,
+          "name": "section*.35",
+          "page": 11,
+          "title": "10. Worked checks and retained unsuccessful attacks",
+          "x": 70.866,
+          "y": 681.475
+        },
+        {
+          "level": 1,
+          "name": "subsection*.36",
+          "page": 11,
+          "title": "The anchor score cannot be omitted",
+          "x": 70.866,
+          "y": 629.105
+        },
+        {
+          "level": 1,
+          "name": "subsection*.37",
+          "page": 11,
+          "title": "Equal row marginals do not supply the IID second moment",
+          "x": 70.866,
+          "y": 423.458
+        },
+        {
+          "level": 1,
+          "name": "subsection*.38",
+          "page": 11,
+          "title": "Support changes require a separate argument",
+          "x": 70.866,
+          "y": 280.575
+        },
+        {
+          "level": 1,
+          "name": "subsection*.39",
+          "page": 11,
+          "title": "Target-term cancellation and invalid normalization",
+          "x": 70.866,
+          "y": 155.987
+        },
+        {
+          "level": 0,
+          "name": "section*.40",
+          "page": 12,
+          "title": "11. Bias, second moment and computational cost",
+          "x": 70.866,
+          "y": 713.941
+        },
+        {
+          "level": 0,
+          "name": "section*.42",
+          "page": 12,
+          "title": "12. Formal scope and next evaluation",
+          "x": 70.866,
+          "y": 257.519
+        },
+        {
+          "level": 0,
+          "name": "section*.43",
+          "page": 13,
+          "title": "References and provenance",
+          "x": 70.866,
+          "y": 629.406
+        }
+      ],
+      "https_uris": [
+        "https://arxiv.org/abs/2002.03356v5",
+        "https://arxiv.org/abs/2002.03356v5",
+        "https://doi.org/10.1103/PhysRevE.103.032149",
+        "https://doi.org/10.1103/PhysRevE.103.032149",
+        "https://github.com/sepahead/pid-rs/blob/main/PID_ALTERNATIVES_AND_INCREMENTAL_VALUE.md",
+        "https://github.com/sepahead/pid-rs/blob/main/PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md#9-ten-grounded-use-cases",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-bias/THEOREM_MAP.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-gradient/THEOREM_MAP.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-gradient/THEOREM_MAP.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-mean/EXPOSITION.current.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-mean/EXPOSITION.current.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-mean/PUBLICATION.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-mean/PUBLICATION.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-prefix-mgw-mean/SOURCE_CORRESPONDENCE.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/research/support-change-mi-cusp/EXPOSITION.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/research/support-change-mi-cusp/EXPOSITION.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/research/support-change-mi-cusp/EXPOSITION.md",
+        "https://proceedings.neurips.cc/paper/2015/file/de03beffeed9da5f3639a621bcab5dd4-Paper.pdf",
+        "https://proceedings.neurips.cc/paper/2015/file/de03beffeed9da5f3639a621bcab5dd4-Paper.pdf",
+        "https://proceedings.neurips.cc/paper/2015/file/de03beffeed9da5f3639a621bcab5dd4-Paper.pdf",
+        "https://proceedings.neurips.cc/paper/2015/file/de03beffeed9da5f3639a621bcab5dd4-Paper.pdf"
+      ],
+      "named_destinations": [
+        "AMS.10",
+        "AMS.11",
+        "AMS.12",
+        "AMS.14",
+        "AMS.15",
+        "AMS.17",
+        "AMS.18",
+        "AMS.19",
+        "AMS.21",
+        "AMS.22",
+        "AMS.23",
+        "AMS.24",
+        "AMS.25",
+        "AMS.27",
+        "AMS.28",
+        "AMS.3",
+        "AMS.31",
+        "AMS.33",
+        "AMS.34",
+        "AMS.4",
+        "AMS.41",
+        "AMS.5",
+        "AMS.8",
+        "Doc-Start",
+        "Item.1",
+        "Item.2",
+        "Item.3",
+        "Item.4",
+        "Item.5",
+        "figure.caption.29",
+        "none.1",
+        "page.1",
+        "page.10",
+        "page.11",
+        "page.12",
+        "page.13",
+        "page.2",
+        "page.3",
+        "page.4",
+        "page.5",
+        "page.6",
+        "page.7",
+        "page.8",
+        "page.9",
+        "section*.1",
+        "section*.13",
+        "section*.16",
+        "section*.2",
+        "section*.20",
+        "section*.26",
+        "section*.30",
+        "section*.32",
+        "section*.35",
+        "section*.40",
+        "section*.42",
+        "section*.43",
+        "section*.7",
+        "section*.9",
+        "subsection*.36",
+        "subsection*.37",
+        "subsection*.38",
+        "subsection*.39",
+        "subsection*.6"
+      ],
+      "pages": 13,
+      "poppler_bbox_sha256": "0d7dfe4856c59369f121563588e1f575a1591e1b58d813be9c2accd537506744",
+      "poppler_layout_sha256": "e5d8d9834ec58c0e4a9954e6ae8ff4c9a11f00c5cac4b430e52bd4a158baabd1",
+      "pypdf_text_sha256": [
+        "e3377f3f0f9757fa83fa073d438cfadcd19a622033bc01ffea688f41966fe533",
+        "772b88dd4df9ee8b04fc84b7b3fe116db404f498f1b5ca61fb676d213b064f3d",
+        "b60429c7fac9ee179d916c0ad1f8d4b328f4e4b9a77e8e5ad5f3e2dd33a2cd41",
+        "1e58276ef4a8ba0082d597dfa3022d2fbf01930cdae987a668bcd22343c29ed2",
+        "b29440ef2f9329849c1fbe96c6fa2c3130b43d6f49256e0902e7189d6ca4a2c1",
+        "5a5a207267abe1d6d5379a69c697528e6215118e6620bbb57a06a8239d215d71",
+        "5baa104468dd0887e28f1006099d961f9f1de3416914e02244c641b6b1aae042",
+        "89225c60a0f03674daff07d62a1d8bf541dceb6f98d4e7fd4ea7e3b620ca7523",
+        "f6071bae44d0f416cdfa3aca2fe4296fb948ea251d273f5a67c4c0587ab378b8",
+        "39f91b07a01eb1efe1971a357c12bddda4e8e9414e35cc17640faa7c3b092c7c",
+        "68eaf2443c452644dde5f0255731c1b398925d76f37b303e6a545696b87472ac",
+        "c4eaad6fbe471b540388c87763896ac6110d3949fff6a0409a60a20b26962e20",
+        "8723908e162bbcb7ddf2aea346cb051be17a512f32fb321aec16d138fc0b4bd4"
+      ],
+      "root_keys": [
+        "/Lang",
+        "/Names",
+        "/OpenAction",
+        "/Outlines",
+        "/OutputIntents",
+        "/PageMode",
+        "/Pages",
+        "/Type",
+        "/ViewerPreferences"
+      ]
+    },
+    "embodied_sensor_full": {
+      "first_page_fit": true,
+      "font_rows": [
+        "NEERHR+SourceSansPro-Semibold        CID Type 0C       Identity-H       yes yes yes     20  0",
+        "CSQZRL+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes     21  0",
+        "UFOQVA+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     22  0",
+        "KATMDG+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     23  0",
+        "VYBYQL+LMRoman10-Italic              CID Type 0C       Identity-H       yes yes yes     28  0",
+        "PAMASM+LMMono10-Regular              CID Type 0C       Identity-H       yes yes yes     31  0",
+        "GXXUZH+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     39  0",
+        "BZPFCH+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     40  0",
+        "RKSFIJ+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     42  0",
+        "VPMJCR+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     60  0",
+        "KDNMOI+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     74  0",
+        "MXTYOV+SourceSansPro-Bold            Type 1C           WinAnsi          yes yes yes     83  0",
+        "NUAKXB+SourceSansPro-Regular         Type 1C           WinAnsi          yes yes yes     84  0",
+        "HZOILC+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes     85  0",
+        "KXXNTT+SourceSansPro-Bold            CID Type 0C       Identity-H       yes yes yes     86  0",
+        "IVSZPL+SourceSansPro-Bold            Type 1C           WinAnsi          yes yes yes    122  0",
+        "STVLCY+SourceSansPro-Regular         Type 1C           WinAnsi          yes yes yes    123  0",
+        "GIOCCD+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes    124  0",
+        "MOAWQH+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes    125  0",
+        "NHJZOU+SourceSansPro-Bold            CID Type 0C       Identity-H       yes yes yes    126  0",
+        "VQHAYL+SourceSansPro-Bold            Type 1C           WinAnsi          yes yes yes    166  0",
+        "RKKAEK+SourceSansPro-Regular         Type 1C           WinAnsi          yes yes yes    167  0",
+        "BMZABT+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes    168  0",
+        "WFGEGQ+SourceSansPro-Bold            CID Type 0C       Identity-H       yes yes yes    169  0",
+        "UOTARH+SourceSansPro-Bold            Type 1C           WinAnsi          yes yes yes    220  0",
+        "NEJSRB+SourceSansPro-Regular         Type 1C           WinAnsi          yes yes yes    221  0",
+        "MPMCTI+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes    222  0",
+        "LMFKZZ+SourceSansPro-Bold            CID Type 0C       Identity-H       yes yes yes    223  0"
+      ],
+      "geometry": [
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ]
+      ],
+      "gotos": [
+        "section*.1",
+        "section*.10",
+        "section*.12",
+        "section*.14",
+        "section*.16",
+        "section*.18",
+        "section*.29",
+        "section*.3",
+        "section*.31",
+        "section*.33",
+        "section*.34",
+        "section*.35",
+        "section*.38",
+        "section*.6",
+        "subsection*.15",
+        "subsection*.17",
+        "subsection*.2",
+        "subsection*.20",
+        "subsection*.21",
+        "subsection*.22",
+        "subsection*.23",
+        "subsection*.24",
+        "subsection*.25",
+        "subsection*.26",
+        "subsection*.27",
+        "subsection*.28",
+        "subsection*.30",
+        "subsection*.32",
+        "subsection*.36",
+        "subsection*.37",
+        "subsection*.4",
+        "subsection*.5",
+        "subsection*.7",
+        "subsection*.8"
+      ],
+      "headings": [
+        {
+          "level": 0,
+          "name": "section*.1",
+          "page": 1,
+          "title": "1. The question and the named PID",
+          "x": 62.362,
+          "y": 345.898
+        },
+        {
+          "level": 1,
+          "name": "subsection*.2",
+          "page": 2,
+          "title": "Complete-data law and row meaning",
+          "x": 62.362,
+          "y": 779.528
+        },
+        {
+          "level": 0,
+          "name": "section*.3",
+          "page": 2,
+          "title": "2. Shared exclusions and signed atoms, from definitions",
+          "x": 62.362,
+          "y": 565.877
+        },
+        {
+          "level": 1,
+          "name": "subsection*.4",
+          "page": 3,
+          "title": "Entropy and the reconstruction link",
+          "x": 62.362,
+          "y": 779.528
+        },
+        {
+          "level": 1,
+          "name": "subsection*.5",
+          "page": 3,
+          "title": "Two sources",
+          "x": 62.362,
+          "y": 560.584
+        },
+        {
+          "level": 0,
+          "name": "section*.6",
+          "page": 3,
+          "title": "3. Why predictive log loss gives an information objective",
+          "x": 62.362,
+          "y": 320.126
+        },
+        {
+          "level": 1,
+          "name": "subsection*.7",
+          "page": 3,
+          "title": "The locally checked finite-law foundation",
+          "x": 62.362,
+          "y": 267.859
+        },
+        {
+          "level": 1,
+          "name": "subsection*.8",
+          "page": 5,
+          "title": "Conditional prediction and sensor information",
+          "x": 62.362,
+          "y": 304.939
+        },
+        {
+          "level": 0,
+          "name": "section*.10",
+          "page": 8,
+          "title": "4. Exactly which atoms matter when sensors are unavailable?",
+          "x": 62.362,
+          "y": 735.874
+        },
+        {
+          "level": 0,
+          "name": "section*.12",
+          "page": 9,
+          "title": "5. Same synergy, different value: a complete calculation",
+          "x": 62.362,
+          "y": 320.405
+        },
+        {
+          "level": 0,
+          "name": "section*.14",
+          "page": 11,
+          "title": "6. Natural occlusion changes the assumptions",
+          "x": 62.362,
+          "y": 779.528
+        },
+        {
+          "level": 1,
+          "name": "subsection*.15",
+          "page": 11,
+          "title": "Why separate independence checks are insufficient",
+          "x": 62.362,
+          "y": 424.994
+        },
+        {
+          "level": 0,
+          "name": "section*.16",
+          "page": 12,
+          "title": "7. Two to four sources: a useful limit of the objective",
+          "x": 62.362,
+          "y": 779.528
+        },
+        {
+          "level": 1,
+          "name": "subsection*.17",
+          "page": 12,
+          "title": "Why pursue a three-source MGW decomposition?",
+          "x": 62.362,
+          "y": 220.23
+        },
+        {
+          "level": 0,
+          "name": "section*.18",
+          "page": 13,
+          "title": "8. From recorded measurements to a valid row",
+          "x": 62.362,
+          "y": 344.462
+        },
+        {
+          "level": 1,
+          "name": "subsection*.20",
+          "page": 15,
+          "title": "Concrete source representation",
+          "x": 62.362,
+          "y": 779.528
+        },
+        {
+          "level": 1,
+          "name": "subsection*.21",
+          "page": 15,
+          "title": "Fit, evaluate and preserve the estimand",
+          "x": 62.362,
+          "y": 210.578
+        },
+        {
+          "level": 1,
+          "name": "subsection*.22",
+          "page": 16,
+          "title": "Exactly what enters PID for cameras and audio",
+          "x": 62.362,
+          "y": 679.714
+        },
+        {
+          "level": 1,
+          "name": "subsection*.23",
+          "page": 17,
+          "title": "An explicit illustrative row and fusion experiment",
+          "x": 62.362,
+          "y": 779.528
+        },
+        {
+          "level": 1,
+          "name": "subsection*.24",
+          "page": 18,
+          "title": "Where the offline analysis changes a decision",
+          "x": 62.362,
+          "y": 648.47
+        },
+        {
+          "level": 1,
+          "name": "subsection*.25",
+          "page": 19,
+          "title": "Label provenance is not statistical independence",
+          "x": 62.362,
+          "y": 779.528
+        },
+        {
+          "level": 1,
+          "name": "subsection*.26",
+          "page": 19,
+          "title": "Partial visibility and distorted observations",
+          "x": 62.362,
+          "y": 574.386
+        },
+        {
+          "level": 1,
+          "name": "subsection*.27",
+          "page": 20,
+          "title": "A complete preparation-to-decision sequence",
+          "x": 62.362,
+          "y": 498.458
+        },
+        {
+          "level": 1,
+          "name": "subsection*.28",
+          "page": 21,
+          "title": "Recorded measurements: information can increase while prediction gets worse",
+          "x": 62.362,
+          "y": 673.452
+        },
+        {
+          "level": 0,
+          "name": "section*.29",
+          "page": 22,
+          "title": "9. A falsifiable first study and its statistics",
+          "x": 62.362,
+          "y": 779.528
+        },
+        {
+          "level": 1,
+          "name": "subsection*.30",
+          "page": 22,
+          "title": "One conservative finite-sample rule",
+          "x": 62.362,
+          "y": 502.479
+        },
+        {
+          "level": 0,
+          "name": "section*.31",
+          "page": 23,
+          "title": "10. Learning, planning and physical intelligence",
+          "x": 62.362,
+          "y": 651.459
+        },
+        {
+          "level": 1,
+          "name": "subsection*.32",
+          "page": 24,
+          "title": "Training, placement and tuning: concrete follow-up studies",
+          "x": 62.362,
+          "y": 779.528
+        },
+        {
+          "level": 0,
+          "name": "section*.33",
+          "page": 25,
+          "title": "11. Comparison with established methods",
+          "x": 62.362,
+          "y": 779.528
+        },
+        {
+          "level": 0,
+          "name": "section*.34",
+          "page": 25,
+          "title": "12. Current project functions and the missing connections",
+          "x": 62.362,
+          "y": 351.637
+        },
+        {
+          "level": 0,
+          "name": "section*.35",
+          "page": 26,
+          "title": "13. Rust implementation and computational cost",
+          "x": 62.362,
+          "y": 492.934
+        },
+        {
+          "level": 1,
+          "name": "subsection*.36",
+          "page": 28,
+          "title": "Approximation and formal evidence",
+          "x": 62.362,
+          "y": 666.284
+        },
+        {
+          "level": 1,
+          "name": "subsection*.37",
+          "page": 28,
+          "title": "How verification supports the study",
+          "x": 62.362,
+          "y": 258.715
+        },
+        {
+          "level": 0,
+          "name": "section*.38",
+          "page": 29,
+          "title": "14. Findings and next acceptance criteria",
+          "x": 62.362,
+          "y": 433.741
+        }
+      ],
+      "https_uris": [
+        "https://arxiv.org/abs/1510.00831v1",
+        "https://arxiv.org/abs/1510.00831v1",
+        "https://arxiv.org/abs/1510.00831v1",
+        "https://arxiv.org/abs/2002.03356v5",
+        "https://arxiv.org/abs/2002.03356v5",
+        "https://arxiv.org/abs/2302.11813",
+        "https://arxiv.org/abs/2311.06373v3",
+        "https://doi.org/10.1080/01621459.1963.10500830",
+        "https://doi.org/10.1080/01621459.1963.10500830",
+        "https://doi.org/10.1103/PhysRevE.103.032149",
+        "https://doi.org/10.1103/PhysRevE.103.032149",
+        "https://doi.org/10.1111/j.2517-6161.1952.tb00104.x",
+        "https://doi.org/10.1198/016214506000001437",
+        "https://doi.org/10.1198/016214506000001437",
+        "https://doi.org/10.1198/016214506000001437",
+        "https://github.com/sepahead/pid-rs/blob/main/CITATION.cff",
+        "https://github.com/sepahead/pid-rs/blob/main/CITATION.cff",
+        "https://github.com/sepahead/pid-rs/blob/main/ECOSYSTEM_CAPABILITIES.md",
+        "https://github.com/sepahead/pid-rs/blob/main/MATHEMATICAL_RESULTS_GUIDE.md",
+        "https://github.com/sepahead/pid-rs/blob/main/MATHEMATICAL_RESULTS_GUIDE.md",
+        "https://github.com/sepahead/pid-rs/blob/main/MATHEMATICAL_RESULTS_GUIDE.md",
+        "https://github.com/sepahead/pid-rs/blob/main/MATHEMATICAL_RESULTS_GUIDE.md",
+        "https://github.com/sepahead/pid-rs/blob/main/PID_ALTERNATIVES_AND_INCREMENTAL_VALUE.md",
+        "https://github.com/sepahead/pid-rs/blob/main/PID_ALTERNATIVES_AND_INCREMENTAL_VALUE.md",
+        "https://github.com/sepahead/pid-rs/blob/main/PID_DISCOVERY_VERIFICATION_AND_DURABILITY_BLUEPRINT.md",
+        "https://github.com/sepahead/pid-rs/blob/main/PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/evidence/occupancy-fixed-predictor-loss-decomposition-2026-09-10.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/evidence/real-occupancy-sensors-example-2026-09-08.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/LEAN_4_33_FREEZE_AND_REPLAY.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-finite-logscore/PUBLICATION.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-finite-logscore/PUBLICATION.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-finite-logscore/PUBLICATION.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/research/finite-prefix-mgw-gradient/EXPOSITION.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/research/support-change-mi-cusp/EXPOSITION.md",
+        "https://github.com/sepahead/pid-rs/blob/main/crates/pid-core/benches/estimators.rs",
+        "https://github.com/sepahead/pid-rs/blob/main/crates/pid-core/src/lib.rs",
+        "https://github.com/sepahead/pid-rs/blob/main/crates/pid-core/src/sxpid.rs",
+        "https://github.com/sepahead/pid-rs/blob/main/crates/pid-core/src/sxpid.rs",
+        "https://github.com/sepahead/pid-rs/blob/main/scripts/check-primegaps-to-pid-transfer-ledger.py",
+        "https://proceedings.mlr.press/v270/skand25a.html",
+        "https://proceedings.mlr.press/v270/skand25a.html",
+        "https://proceedings.mlr.press/v305/almuzairee25a.html",
+        "https://proceedings.mlr.press/v305/almuzairee25a.html"
+      ],
+      "named_destinations": [
+        "Doc-Start",
+        "Item.1",
+        "Item.10",
+        "Item.11",
+        "Item.12",
+        "Item.13",
+        "Item.2",
+        "Item.3",
+        "Item.4",
+        "Item.5",
+        "Item.6",
+        "Item.7",
+        "Item.8",
+        "Item.9",
+        "figure.caption.11",
+        "figure.caption.13",
+        "figure.caption.19",
+        "figure.caption.9",
+        "none.1",
+        "none.2",
+        "none.3",
+        "none.4",
+        "none.5",
+        "none.6",
+        "none.7",
+        "none.8",
+        "none.9",
+        "page.1",
+        "page.10",
+        "page.11",
+        "page.12",
+        "page.13",
+        "page.14",
+        "page.15",
+        "page.16",
+        "page.17",
+        "page.18",
+        "page.19",
+        "page.2",
+        "page.20",
+        "page.21",
+        "page.22",
+        "page.23",
+        "page.24",
+        "page.25",
+        "page.26",
+        "page.27",
+        "page.28",
+        "page.29",
+        "page.3",
+        "page.4",
+        "page.5",
+        "page.6",
+        "page.7",
+        "page.8",
+        "page.9",
+        "section*.1",
+        "section*.10",
+        "section*.12",
+        "section*.14",
+        "section*.16",
+        "section*.18",
+        "section*.29",
+        "section*.3",
+        "section*.31",
+        "section*.33",
+        "section*.34",
+        "section*.35",
+        "section*.38",
+        "section*.6",
+        "subsection*.15",
+        "subsection*.17",
+        "subsection*.2",
+        "subsection*.20",
+        "subsection*.21",
+        "subsection*.22",
+        "subsection*.23",
+        "subsection*.24",
+        "subsection*.25",
+        "subsection*.26",
+        "subsection*.27",
+        "subsection*.28",
+        "subsection*.30",
+        "subsection*.32",
+        "subsection*.36",
+        "subsection*.37",
+        "subsection*.4",
+        "subsection*.5",
+        "subsection*.7",
+        "subsection*.8"
+      ],
+      "pages": 29,
+      "poppler_bbox_sha256": "b4b050563a785c36bd093ba3207b209199c7f0df0429ba40f4eb73da4c35ccf9",
+      "poppler_layout_sha256": "023d342e6d938300032f27286c10f96c3581f902e51b596bc83e18d9b33ccc14",
+      "pypdf_text_sha256": [
+        "9a9f6a153461cf002c325ddf622a4b7c9729cfba98af1e56ca4262d221eda409",
+        "5d2066d6ee98f818f290b1c775ab97df9caacbc46e46f9c41f29ecc258653de2",
+        "506f462ee8537eb67cffb0b72feda1d42b9a13d143fcd61cb064a80237ae8afc",
+        "9bc651d748942e7ecd9719153953d3039f847c9174b45db8bfed7ceb76c8b0e6",
+        "24eab2645c3c3462d91531248c2e5515c923d4a1edef4f483ceefa372c3d01ac",
+        "5f540439d53f00aeae1a7d57b9ac18ccf58f1b433e8fc307e2be20e9b06ccd4f",
+        "7eda4b78d5d58274aeab0b71dfe4c64647d6d7d3757136a348d748bd372ce4b3",
+        "7afa39aaddd5ceb546dd824211e04c11bd66ad190dd6cb6f358f2f6784ef446d",
+        "0c3f314e8fb69d4297a6164112fd6f54df8184a566421920d306bb93c1e2b356",
+        "15217cef9c96bf9835212cc9a4d7d649b0746031d17939d2c61c27c5f5fb8de2",
+        "85a9a4f5550cad0e37ebbc7cc161292d1c91dba5569f3c70d116ba6800881c42",
+        "ee62ffc58d3cfdf52887181ccaee828071a118f1a3ee16bf4e48e148f14fa5b0",
+        "2077a6a9fbb569ff3236e1c67e270c4bcb0e645729aa72ca819d1de439edbfaf",
+        "21ca50bc2dee744aa0f3ad1e983d1b841fab52b78647bb54f189b3b41489ef8d",
+        "e93fcfe348223c1c9fa069613f1b08d2eddf528c712c357548f396e0f7693ea8",
+        "1e2a131ffcd777b13d27c26b964ea2d49ec8a815a17e0792aead8e1ff342eae2",
+        "e0bd97c4fc41c399dcc4e3131dca5b6535dfa4bc50f4d27e455a03ae3bc7eadd",
+        "e090aa4953d646c3e8b4561b9dc866e2850575c1c9af3996edba62ce579f9580",
+        "a3e0701fce188318e8450a1eb578f4d36af347211dc0bdab52f54a7ea21a49b3",
+        "f8ab7a77218fa8ce6710034ea582883af5540e4f60a8580703f07d1ed5e15117",
+        "2506ab2162b01b9523d9fc049b892897ec51113892088e539476609e01bd7080",
+        "59df57bebfbc5fc871e3ab788e27364367c23353bfa597d9064a925d833473dc",
+        "c793c0067f7b3082a8f162fb6b45bd9a37f0d8005a416b904b474ab6fedd8e06",
+        "5e3c83c4147c5cbf108388cff275a51eb5bd28f272bca0d9abf25d56d59218df",
+        "415611abad7e04a426cb8f896ab3227e695e636efd25eb0bc93a9f863fc19574",
+        "560c4f3573aa6fc08f4df9fa15d368cfbc61da4b86a686935c57f160a1cbf59b",
+        "afabbb276fdf74b14bcb49e763293d5b1a05c2d9af4153a73c57aa83b625f069",
+        "450301c2b94a6be8da5af1a0f9b143ac7f2ef5691f1da05910a5706eb1fff303",
+        "78195f32e09ada56c32eb64261d47b2ce0b62a7cd1261fb1e5b066edb14a968d"
+      ],
+      "root_keys": [
+        "/Lang",
+        "/Names",
+        "/OpenAction",
+        "/Outlines",
+        "/OutputIntents",
+        "/PageMode",
+        "/Pages",
+        "/Type",
+        "/ViewerPreferences"
+      ]
+    },
+    "embodied_sensor_overview": {
+      "first_page_fit": true,
+      "font_rows": [
+        "QTAJFZ+SourceSansPro-Semibold        CID Type 0C       Identity-H       yes yes yes     20  0",
+        "KFAHXD+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes     21  0",
+        "EYODLN+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     22  0",
+        "GFGMOK+LMRoman10-Bold                CID Type 0C       Identity-H       yes yes yes     23  0",
+        "UMEWHN+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     25  0",
+        "EJTVBC+LatinModernMath-Regular       CID Type 0C       Identity-H       yes yes yes     26  0",
+        "MSBLHP+LMRoman10-Regular             CID Type 0C       Identity-H       yes yes yes     27  0",
+        "VQHAYL+SourceSansPro-Bold            Type 1C           WinAnsi          yes yes yes     36  0",
+        "RKKAEK+SourceSansPro-Regular         Type 1C           WinAnsi          yes yes yes     37  0",
+        "BMZABT+SourceSansPro-Regular         CID Type 0C       Identity-H       yes yes yes     38  0",
+        "WFGEGQ+SourceSansPro-Bold            CID Type 0C       Identity-H       yes yes yes     39  0",
+        "OPYHFL+LMRoman10-Italic              CID Type 0C       Identity-H       yes yes yes     90  0"
+      ],
+      "geometry": [
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ],
+        [
+          595.276,
+          841.89
+        ]
+      ],
+      "gotos": [
+        "section*.1",
+        "section*.4",
+        "section*.5",
+        "section*.6",
+        "section*.7",
+        "section*.8",
+        "subsection*.3"
+      ],
+      "headings": [
+        {
+          "level": 0,
+          "name": "section*.1",
+          "page": 1,
+          "title": "The practical finding",
+          "x": 62.362,
+          "y": 496.588
+        },
+        {
+          "level": 1,
+          "name": "subsection*.3",
+          "page": 2,
+          "title": "Why three-source MGW still matters",
+          "x": 62.362,
+          "y": 342.463
+        },
+        {
+          "level": 0,
+          "name": "section*.4",
+          "page": 3,
+          "title": "What exists and what it supports",
+          "x": 62.362,
+          "y": 779.528
+        },
+        {
+          "level": 0,
+          "name": "section*.5",
+          "page": 3,
+          "title": "Rust implementation and computational cost",
+          "x": 62.362,
+          "y": 487.374
+        },
+        {
+          "level": 0,
+          "name": "section*.6",
+          "page": 3,
+          "title": "The ecosystem connection",
+          "x": 62.362,
+          "y": 302.35
+        },
+        {
+          "level": 0,
+          "name": "section*.7",
+          "page": 4,
+          "title": "Where the offline report is useful",
+          "x": 62.362,
+          "y": 779.528
+        },
+        {
+          "level": 0,
+          "name": "section*.8",
+          "page": 5,
+          "title": "How practical value will be tested",
+          "x": 62.362,
+          "y": 779.528
+        }
+      ],
+      "https_uris": [
+        "https://arxiv.org/abs/2002.03356v5",
+        "https://github.com/sepahead/pid-rs/blob/main/CITATION.cff",
+        "https://github.com/sepahead/pid-rs/blob/main/MATHEMATICAL_RESULTS_GUIDE.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-finite-logscore/PUBLICATION.md",
+        "https://github.com/sepahead/pid-rs/blob/main/audit/research/embodied-sensor-utility/EXPOSITION.md#13-rust-implementation-and-computational-cost",
+        "https://github.com/sepahead/pid-rs/blob/main/crates/pid-core/src/lib.rs",
+        "https://github.com/sepahead/pid-rs/blob/main/output/pdf/embodied-sensor-utility.pdf",
+        "https://proceedings.mlr.press/v270/skand25a.html",
+        "https://proceedings.mlr.press/v305/almuzairee25a.html",
+        "https://proceedings.mlr.press/v305/almuzairee25a.html"
+      ],
+      "named_destinations": [
+        "Doc-Start",
+        "figure.caption.2",
+        "none.1",
+        "none.2",
+        "page.1",
+        "page.2",
+        "page.3",
+        "page.4",
+        "page.5",
+        "section*.1",
+        "section*.4",
+        "section*.5",
+        "section*.6",
+        "section*.7",
+        "section*.8",
+        "subsection*.3"
+      ],
+      "pages": 5,
+      "poppler_bbox_sha256": "76a2c59e5ae842d0907bdc03b8a2744dbc5d590374deb3924113e3e64117f6d5",
+      "poppler_layout_sha256": "1ee8b6d1ceb26f836f6c6ced59b26376f236f1920e26f8492cd7a1c0c3cd9458",
+      "pypdf_text_sha256": [
+        "fbf6ac4d74e8b02552fc3733b52256519bcf6b410f9c76a94cf8894c5d6a3425",
+        "61f690b3fa775a65ae42cb087b4111fef40286d71c4359be6113c33e49a2015b",
+        "a655ee109176e3c105ec8ae71e8588bb6807150b758669230c5ddbaceb698b5d",
+        "bd34774fcc1b9174ce2c70832495763197368d6472004c8bc4e94866a98ff192",
+        "17b925eac100502510c0bd8108e0be8e4c4a3f61024a72609ff1ca7194de2efd"
+      ],
+      "root_keys": [
+        "/Lang",
+        "/Names",
+        "/OpenAction",
+        "/Outlines",
+        "/OutputIntents",
+        "/PageMode",
+        "/Pages",
+        "/Type",
+        "/ViewerPreferences"
+      ]
+    }
+  },
+  "production": {
+    "bias_full": [
+      [
+        "pandoc-version",
+        "pandoc",
+        "--version"
+      ],
+      [
+        "lualatex-version",
+        "lualatex",
+        "--version"
+      ],
+      [
+        "rsvg-convert-version",
+        "rsvg-convert",
+        "--version"
+      ],
+      [
+        "format-before",
+        "kpsewhich",
+        "--engine=luahbtex",
+        "--progname=lualatex",
+        "--must-exist",
+        "--format=fmt",
+        "lualatex.fmt"
+      ],
+      [
+        "font-SourceSansPro-Regular.otf",
+        "kpsewhich",
+        "--must-exist",
+        "SourceSansPro-Regular.otf"
+      ],
+      [
+        "font-SourceSansPro-Semibold.otf",
+        "kpsewhich",
+        "--must-exist",
+        "SourceSansPro-Semibold.otf"
+      ],
+      [
+        "font-SourceSansPro-Bold.otf",
+        "kpsewhich",
+        "--must-exist",
+        "SourceSansPro-Bold.otf"
+      ],
+      [
+        "font-latinmodern-math.otf",
+        "kpsewhich",
+        "--must-exist",
+        "latinmodern-math.otf"
+      ],
+      [
+        "font-lmroman10-regular.otf",
+        "kpsewhich",
+        "--must-exist",
+        "lmroman10-regular.otf"
+      ],
+      [
+        "font-cache",
+        "fc-cache",
+        "-f"
+      ],
+      [
+        "svg-independence-horizon-one",
+        "rsvg-convert",
+        "--format=pdf",
+        "--keep-aspect-ratio",
+        "--output=@work/build/figures/independence-horizon-one.pdf",
+        "@work/build/render-svg/independence-horizon-one.svg"
+      ],
+      [
+        "svg-overlapping-query-moment",
+        "rsvg-convert",
+        "--format=pdf",
+        "--keep-aspect-ratio",
+        "--output=@work/build/figures/overlapping-query-moment.pdf",
+        "@work/build/render-svg/overlapping-query-moment.svg"
+      ],
+      [
+        "svg-signed-tail-envelope",
+        "rsvg-convert",
+        "--format=pdf",
+        "--keep-aspect-ratio",
+        "--output=@work/build/figures/signed-tail-envelope.pdf",
+        "@work/build/render-svg/signed-tail-envelope.svg"
+      ],
+      [
+        "pandoc-report",
+        "pandoc",
+        "EXPOSITION.md",
+        "--from=markdown+tex_math_dollars+implicit_figures",
+        "--to=latex",
+        "--standalone",
+        "--wrap=none",
+        "--template=layout/report.latex",
+        "--lua-filter=layout/publication-filter.lua",
+        "--output=report.tex"
+      ],
+      [
+        "lualatex-1",
+        "lualatex",
+        "-no-shell-escape",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "report.tex"
+      ],
+      [
+        "lualatex-2",
+        "lualatex",
+        "-no-shell-escape",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "report.tex"
+      ],
+      [
+        "strict-final-log",
+        "bash",
+        "@work/build/check-formal-pdf-log.sh",
+        "@work/build/report.log"
+      ],
+      [
+        "pdfinfo",
+        "pdfinfo",
+        "@work/build/report.pdf"
+      ],
+      [
+        "pdffonts",
+        "pdffonts",
+        "@work/build/report.pdf"
+      ],
+      [
+        "pdftotext-layout",
+        "pdftotext",
+        "-layout",
+        "@work/build/report.pdf",
+        "@work/build/report.layout.txt"
+      ],
+      [
+        "pdftotext-bbox",
+        "pdftotext",
+        "-bbox",
+        "@work/build/report.pdf",
+        "@work/build/words.xhtml"
+      ],
+      [
+        "format-after",
+        "kpsewhich",
+        "--engine=luahbtex",
+        "--progname=lualatex",
+        "--must-exist",
+        "--format=fmt",
+        "lualatex.fmt"
+      ]
+    ],
+    "bias_summary": [
+      [
+        "pandoc-version",
+        "pandoc",
+        "--version"
+      ],
+      [
+        "lualatex-version",
+        "lualatex",
+        "--version"
+      ],
+      [
+        "rsvg-convert-version",
+        "rsvg-convert",
+        "--version"
+      ],
+      [
+        "format-before",
+        "kpsewhich",
+        "--engine=luahbtex",
+        "--progname=lualatex",
+        "--must-exist",
+        "--format=fmt",
+        "lualatex.fmt"
+      ],
+      [
+        "font-SourceSansPro-Regular.otf",
+        "kpsewhich",
+        "--must-exist",
+        "SourceSansPro-Regular.otf"
+      ],
+      [
+        "font-SourceSansPro-Semibold.otf",
+        "kpsewhich",
+        "--must-exist",
+        "SourceSansPro-Semibold.otf"
+      ],
+      [
+        "font-SourceSansPro-Bold.otf",
+        "kpsewhich",
+        "--must-exist",
+        "SourceSansPro-Bold.otf"
+      ],
+      [
+        "font-latinmodern-math.otf",
+        "kpsewhich",
+        "--must-exist",
+        "latinmodern-math.otf"
+      ],
+      [
+        "font-lmroman10-regular.otf",
+        "kpsewhich",
+        "--must-exist",
+        "lmroman10-regular.otf"
+      ],
+      [
+        "font-cache",
+        "fc-cache",
+        "-f"
+      ],
+      [
+        "pandoc-report",
+        "pandoc",
+        "SUMMARY.md",
+        "--from=markdown+tex_math_dollars+implicit_figures",
+        "--to=latex",
+        "--standalone",
+        "--wrap=none",
+        "--template=layout/report.latex",
+        "--lua-filter=layout/publication-filter.lua",
+        "--output=report.tex"
+      ],
+      [
+        "lualatex-1",
+        "lualatex",
+        "-no-shell-escape",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "report.tex"
+      ],
+      [
+        "lualatex-2",
+        "lualatex",
+        "-no-shell-escape",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "report.tex"
+      ],
+      [
+        "strict-final-log",
+        "bash",
+        "@work/build/check-formal-pdf-log.sh",
+        "@work/build/report.log"
+      ],
+      [
+        "pdfinfo",
+        "pdfinfo",
+        "@work/build/report.pdf"
+      ],
+      [
+        "pdffonts",
+        "pdffonts",
+        "@work/build/report.pdf"
+      ],
+      [
+        "pdftotext-layout",
+        "pdftotext",
+        "-layout",
+        "@work/build/report.pdf",
+        "@work/build/report.layout.txt"
+      ],
+      [
+        "pdftotext-bbox",
+        "pdftotext",
+        "-bbox",
+        "@work/build/report.pdf",
+        "@work/build/words.xhtml"
+      ],
+      [
+        "format-after",
+        "kpsewhich",
+        "--engine=luahbtex",
+        "--progname=lualatex",
+        "--must-exist",
+        "--format=fmt",
+        "lualatex.fmt"
+      ]
+    ],
+    "derivative_cusp": [
+      [
+        "pandoc-version",
+        "pandoc",
+        "--version"
+      ],
+      [
+        "lualatex-version",
+        "lualatex",
+        "--version"
+      ],
+      [
+        "format-before",
+        "kpsewhich",
+        "--engine=luahbtex",
+        "--progname=lualatex",
+        "--must-exist",
+        "--format=fmt",
+        "lualatex.fmt"
+      ],
+      [
+        "font-SourceSansPro-Bold.otf",
+        "kpsewhich",
+        "--must-exist",
+        "SourceSansPro-Bold.otf"
+      ],
+      [
+        "font-SourceSansPro-Regular.otf",
+        "kpsewhich",
+        "--must-exist",
+        "SourceSansPro-Regular.otf"
+      ],
+      [
+        "font-SourceSansPro-Semibold.otf",
+        "kpsewhich",
+        "--must-exist",
+        "SourceSansPro-Semibold.otf"
+      ],
+      [
+        "font-latinmodern-math.otf",
+        "kpsewhich",
+        "--must-exist",
+        "latinmodern-math.otf"
+      ],
+      [
+        "font-lmroman10-regular.otf",
+        "kpsewhich",
+        "--must-exist",
+        "lmroman10-regular.otf"
+      ],
+      [
+        "font-cache",
+        "fc-cache",
+        "-f"
+      ],
+      [
+        "pandoc-report",
+        "pandoc",
+        "EXPOSITION.md",
+        "--from=markdown+tex_math_dollars+tex_math_single_backslash+implicit_figures",
+        "--to=latex",
+        "--standalone",
+        "--wrap=none",
+        "--template=layout/report.latex",
+        "--lua-filter=layout/publication-filter.lua",
+        "--metadata=publication-kind:cusp",
+        "--metadata=title:Zero cell tangents with a support-changing mutual-information cusp",
+        "--output=report.tex"
+      ],
+      [
+        "lualatex-1",
+        "lualatex",
+        "-no-shell-escape",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "report.tex"
+      ],
+      [
+        "lualatex-2",
+        "lualatex",
+        "-no-shell-escape",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "report.tex"
+      ],
+      [
+        "strict-log",
+        "bash",
+        "@work/build/check-formal-pdf-log.sh",
+        "@work/build/report.log"
+      ],
+      [
+        "pdfinfo",
+        "pdfinfo",
+        "report.pdf"
+      ],
+      [
+        "pdffonts",
+        "pdffonts",
+        "report.pdf"
+      ],
+      [
+        "text-layout",
+        "pdftotext",
+        "-layout",
+        "report.pdf",
+        "report.layout.txt"
+      ],
+      [
+        "text-bbox",
+        "pdftotext",
+        "-bbox",
+        "report.pdf",
+        "words.xhtml"
+      ],
+      [
+        "format-after",
+        "kpsewhich",
+        "--engine=luahbtex",
+        "--progname=lualatex",
+        "--must-exist",
+        "--format=fmt",
+        "lualatex.fmt"
+      ]
+    ],
+    "derivative_gradient": [
+      [
+        "pandoc-version",
+        "pandoc",
+        "--version"
+      ],
+      [
+        "lualatex-version",
+        "lualatex",
+        "--version"
+      ],
+      [
+        "rsvg-version",
+        "rsvg-convert",
+        "--version"
+      ],
+      [
+        "format-before",
+        "kpsewhich",
+        "--engine=luahbtex",
+        "--progname=lualatex",
+        "--must-exist",
+        "--format=fmt",
+        "lualatex.fmt"
+      ],
+      [
+        "font-SourceSansPro-Bold.otf",
+        "kpsewhich",
+        "--must-exist",
+        "SourceSansPro-Bold.otf"
+      ],
+      [
+        "font-SourceSansPro-Regular.otf",
+        "kpsewhich",
+        "--must-exist",
+        "SourceSansPro-Regular.otf"
+      ],
+      [
+        "font-SourceSansPro-Semibold.otf",
+        "kpsewhich",
+        "--must-exist",
+        "SourceSansPro-Semibold.otf"
+      ],
+      [
+        "font-latinmodern-math.otf",
+        "kpsewhich",
+        "--must-exist",
+        "latinmodern-math.otf"
+      ],
+      [
+        "font-lmroman10-regular.otf",
+        "kpsewhich",
+        "--must-exist",
+        "lmroman10-regular.otf"
+      ],
+      [
+        "font-cache",
+        "fc-cache",
+        "-f"
+      ],
+      [
+        "svg-experiment",
+        "rsvg-convert",
+        "--format=pdf",
+        "--keep-aspect-ratio",
+        "--output=figures/prefix-score-experiment.pdf",
+        "figures/prefix-score-experiment.svg"
+      ],
+      [
+        "pandoc-report",
+        "pandoc",
+        "EXPOSITION.md",
+        "--from=markdown+tex_math_dollars+tex_math_single_backslash+implicit_figures",
+        "--to=latex",
+        "--standalone",
+        "--wrap=none",
+        "--template=layout/report.latex",
+        "--lua-filter=layout/publication-filter.lua",
+        "--metadata=publication-kind:gradient",
+        "--metadata=title:Finite-prefix MGW derivatives: a score identity, truncation bound and second moment",
+        "--output=report.tex"
+      ],
+      [
+        "lualatex-1",
+        "lualatex",
+        "-no-shell-escape",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "report.tex"
+      ],
+      [
+        "lualatex-2",
+        "lualatex",
+        "-no-shell-escape",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "report.tex"
+      ],
+      [
+        "strict-log",
+        "bash",
+        "@work/build/check-formal-pdf-log.sh",
+        "@work/build/report.log"
+      ],
+      [
+        "pdfinfo",
+        "pdfinfo",
+        "report.pdf"
+      ],
+      [
+        "pdffonts",
+        "pdffonts",
+        "report.pdf"
+      ],
+      [
+        "text-layout",
+        "pdftotext",
+        "-layout",
+        "report.pdf",
+        "report.layout.txt"
+      ],
+      [
+        "text-bbox",
+        "pdftotext",
+        "-bbox",
+        "report.pdf",
+        "words.xhtml"
+      ],
+      [
+        "format-after",
+        "kpsewhich",
+        "--engine=luahbtex",
+        "--progname=lualatex",
+        "--must-exist",
+        "--format=fmt",
+        "lualatex.fmt"
+      ]
+    ],
+    "embodied_sensor_full": [
+      [
+        "pandoc-version",
+        "pandoc",
+        "--version"
+      ],
+      [
+        "lualatex-version",
+        "lualatex",
+        "--version"
+      ],
+      [
+        "rsvg-version",
+        "rsvg-convert",
+        "--version"
+      ],
+      [
+        "format-before",
+        "kpsewhich",
+        "--engine=luahbtex",
+        "--progname=lualatex",
+        "--must-exist",
+        "--format=fmt",
+        "lualatex.fmt"
+      ],
+      [
+        "font-SourceSansPro-Bold.otf",
+        "kpsewhich",
+        "--must-exist",
+        "SourceSansPro-Bold.otf"
+      ],
+      [
+        "font-SourceSansPro-Regular.otf",
+        "kpsewhich",
+        "--must-exist",
+        "SourceSansPro-Regular.otf"
+      ],
+      [
+        "font-SourceSansPro-RegularIt.otf",
+        "kpsewhich",
+        "--must-exist",
+        "SourceSansPro-RegularIt.otf"
+      ],
+      [
+        "font-SourceSansPro-Semibold.otf",
+        "kpsewhich",
+        "--must-exist",
+        "SourceSansPro-Semibold.otf"
+      ],
+      [
+        "font-SourceSansPro-SemiboldIt.otf",
+        "kpsewhich",
+        "--must-exist",
+        "SourceSansPro-SemiboldIt.otf"
+      ],
+      [
+        "font-latinmodern-math.otf",
+        "kpsewhich",
+        "--must-exist",
+        "latinmodern-math.otf"
+      ],
+      [
+        "font-lmmono10-italic.otf",
+        "kpsewhich",
+        "--must-exist",
+        "lmmono10-italic.otf"
+      ],
+      [
+        "font-lmmono10-regular.otf",
+        "kpsewhich",
+        "--must-exist",
+        "lmmono10-regular.otf"
+      ],
+      [
+        "font-lmmonolt10-bold.otf",
+        "kpsewhich",
+        "--must-exist",
+        "lmmonolt10-bold.otf"
+      ],
+      [
+        "font-lmmonolt10-boldoblique.otf",
+        "kpsewhich",
+        "--must-exist",
+        "lmmonolt10-boldoblique.otf"
+      ],
+      [
+        "font-lmroman10-bold.otf",
+        "kpsewhich",
+        "--must-exist",
+        "lmroman10-bold.otf"
+      ],
+      [
+        "font-lmroman10-bolditalic.otf",
+        "kpsewhich",
+        "--must-exist",
+        "lmroman10-bolditalic.otf"
+      ],
+      [
+        "font-lmroman10-italic.otf",
+        "kpsewhich",
+        "--must-exist",
+        "lmroman10-italic.otf"
+      ],
+      [
+        "font-lmroman10-regular.otf",
+        "kpsewhich",
+        "--must-exist",
+        "lmroman10-regular.otf"
+      ],
+      [
+        "font-lmroman12-bold.otf",
+        "kpsewhich",
+        "--must-exist",
+        "lmroman12-bold.otf"
+      ],
+      [
+        "font-lmroman12-regular.otf",
+        "kpsewhich",
+        "--must-exist",
+        "lmroman12-regular.otf"
+      ],
+      [
+        "font-cache",
+        "fc-cache",
+        "-f"
+      ],
+      [
+        "svg-sensor-data-to-evidence",
+        "rsvg-convert",
+        "--format=pdf",
+        "--keep-aspect-ratio",
+        "--output=figures/sensor-data-to-evidence.pdf",
+        "figures/sensor-data-to-evidence.svg"
+      ],
+      [
+        "svg-signed-atoms-and-sensor-value",
+        "rsvg-convert",
+        "--format=pdf",
+        "--keep-aspect-ratio",
+        "--output=figures/signed-atoms-and-sensor-value.pdf",
+        "figures/signed-atoms-and-sensor-value.svg"
+      ],
+      [
+        "svg-availability-weighted-gain",
+        "rsvg-convert",
+        "--format=pdf",
+        "--keep-aspect-ratio",
+        "--output=figures/availability-weighted-gain.pdf",
+        "figures/availability-weighted-gain.svg"
+      ],
+      [
+        "svg-loss-gap",
+        "rsvg-convert",
+        "--format=pdf",
+        "--keep-aspect-ratio",
+        "--output=figures/loss-gap.pdf",
+        "figures/loss-gap.svg"
+      ],
+      [
+        "pandoc-report",
+        "pandoc",
+        "EXPOSITION.md",
+        "--from=markdown+tex_math_dollars+tex_math_single_backslash+implicit_figures",
+        "--to=latex",
+        "--standalone",
+        "--wrap=none",
+        "--template=layout/report.latex",
+        "--lua-filter=layout/publication-filter.lua",
+        "--metadata=publication-kind:full",
+        "--metadata=title:Sensor information for embodied agents",
+        "--output=report.tex"
+      ],
+      [
+        "lualatex-1",
+        "lualatex",
+        "-no-shell-escape",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "report.tex"
+      ],
+      [
+        "lualatex-2",
+        "lualatex",
+        "-no-shell-escape",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "report.tex"
+      ],
+      [
+        "strict-log",
+        "bash",
+        "@work/build/check-formal-pdf-log.sh",
+        "@work/build/report.log"
+      ],
+      [
+        "pdfinfo",
+        "pdfinfo",
+        "report.pdf"
+      ],
+      [
+        "pdffonts",
+        "pdffonts",
+        "report.pdf"
+      ],
+      [
+        "text-layout",
+        "pdftotext",
+        "-layout",
+        "report.pdf",
+        "report.layout.txt"
+      ],
+      [
+        "text-bbox",
+        "pdftotext",
+        "-bbox",
+        "report.pdf",
+        "words.xhtml"
+      ],
+      [
+        "format-after",
+        "kpsewhich",
+        "--engine=luahbtex",
+        "--progname=lualatex",
+        "--must-exist",
+        "--format=fmt",
+        "lualatex.fmt"
+      ]
+    ],
+    "embodied_sensor_overview": [
+      [
+        "pandoc-version",
+        "pandoc",
+        "--version"
+      ],
+      [
+        "lualatex-version",
+        "lualatex",
+        "--version"
+      ],
+      [
+        "rsvg-version",
+        "rsvg-convert",
+        "--version"
+      ],
+      [
+        "format-before",
+        "kpsewhich",
+        "--engine=luahbtex",
+        "--progname=lualatex",
+        "--must-exist",
+        "--format=fmt",
+        "lualatex.fmt"
+      ],
+      [
+        "font-SourceSansPro-Bold.otf",
+        "kpsewhich",
+        "--must-exist",
+        "SourceSansPro-Bold.otf"
+      ],
+      [
+        "font-SourceSansPro-Regular.otf",
+        "kpsewhich",
+        "--must-exist",
+        "SourceSansPro-Regular.otf"
+      ],
+      [
+        "font-SourceSansPro-RegularIt.otf",
+        "kpsewhich",
+        "--must-exist",
+        "SourceSansPro-RegularIt.otf"
+      ],
+      [
+        "font-SourceSansPro-Semibold.otf",
+        "kpsewhich",
+        "--must-exist",
+        "SourceSansPro-Semibold.otf"
+      ],
+      [
+        "font-SourceSansPro-SemiboldIt.otf",
+        "kpsewhich",
+        "--must-exist",
+        "SourceSansPro-SemiboldIt.otf"
+      ],
+      [
+        "font-latinmodern-math.otf",
+        "kpsewhich",
+        "--must-exist",
+        "latinmodern-math.otf"
+      ],
+      [
+        "font-lmmono10-italic.otf",
+        "kpsewhich",
+        "--must-exist",
+        "lmmono10-italic.otf"
+      ],
+      [
+        "font-lmmono10-regular.otf",
+        "kpsewhich",
+        "--must-exist",
+        "lmmono10-regular.otf"
+      ],
+      [
+        "font-lmmonolt10-bold.otf",
+        "kpsewhich",
+        "--must-exist",
+        "lmmonolt10-bold.otf"
+      ],
+      [
+        "font-lmmonolt10-boldoblique.otf",
+        "kpsewhich",
+        "--must-exist",
+        "lmmonolt10-boldoblique.otf"
+      ],
+      [
+        "font-lmroman10-bold.otf",
+        "kpsewhich",
+        "--must-exist",
+        "lmroman10-bold.otf"
+      ],
+      [
+        "font-lmroman10-bolditalic.otf",
+        "kpsewhich",
+        "--must-exist",
+        "lmroman10-bolditalic.otf"
+      ],
+      [
+        "font-lmroman10-italic.otf",
+        "kpsewhich",
+        "--must-exist",
+        "lmroman10-italic.otf"
+      ],
+      [
+        "font-lmroman10-regular.otf",
+        "kpsewhich",
+        "--must-exist",
+        "lmroman10-regular.otf"
+      ],
+      [
+        "font-lmroman12-bold.otf",
+        "kpsewhich",
+        "--must-exist",
+        "lmroman12-bold.otf"
+      ],
+      [
+        "font-lmroman12-regular.otf",
+        "kpsewhich",
+        "--must-exist",
+        "lmroman12-regular.otf"
+      ],
+      [
+        "font-cache",
+        "fc-cache",
+        "-f"
+      ],
+      [
+        "svg-signed-atoms-and-sensor-value",
+        "rsvg-convert",
+        "--format=pdf",
+        "--keep-aspect-ratio",
+        "--output=figures/signed-atoms-and-sensor-value.pdf",
+        "figures/signed-atoms-and-sensor-value.svg"
+      ],
+      [
+        "pandoc-report",
+        "pandoc",
+        "EXPOSITION.md",
+        "--from=markdown+tex_math_dollars+tex_math_single_backslash+implicit_figures",
+        "--to=latex",
+        "--standalone",
+        "--wrap=none",
+        "--template=layout/report.latex",
+        "--lua-filter=layout/publication-filter.lua",
+        "--metadata=publication-kind:overview",
+        "--metadata=title:Wibral-line PID for physical intelligence",
+        "--output=report.tex"
+      ],
+      [
+        "lualatex-1",
+        "lualatex",
+        "-no-shell-escape",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "report.tex"
+      ],
+      [
+        "lualatex-2",
+        "lualatex",
+        "-no-shell-escape",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-file-line-error",
+        "report.tex"
+      ],
+      [
+        "strict-log",
+        "bash",
+        "@work/build/check-formal-pdf-log.sh",
+        "@work/build/report.log"
+      ],
+      [
+        "pdfinfo",
+        "pdfinfo",
+        "report.pdf"
+      ],
+      [
+        "pdffonts",
+        "pdffonts",
+        "report.pdf"
+      ],
+      [
+        "text-layout",
+        "pdftotext",
+        "-layout",
+        "report.pdf",
+        "report.layout.txt"
+      ],
+      [
+        "text-bbox",
+        "pdftotext",
+        "-bbox",
+        "report.pdf",
+        "words.xhtml"
+      ],
+      [
+        "format-after",
+        "kpsewhich",
+        "--engine=luahbtex",
+        "--progname=lualatex",
+        "--must-exist",
+        "--format=fmt",
+        "lualatex.fmt"
+      ]
+    ]
+  },
+  "reader": {
+    "files": 60,
+    "inventory_sha256": "b4cb85d39685876bbbbaf4a1fe43e46732d66bf0f9f87bd2065b59c4a11550f1",
+    "sha256": "9cdea7d48a2a9413366c2de6ab51dc9ad6c586aff3cc738ae5b9b12083d482c2",
+    "version": "7.4.2"
+  },
+  "source_coupling": {
+    "build": [
+      [
+        "pandoc",
+        "pandoc",
+        "--from",
+        "markdown+tex_math_single_backslash",
+        "--to",
+        "latex",
+        "--lua-filter=report-filter.lua",
+        "body.md",
+        "--output=body.tex"
+      ],
+      [
+        "tex-1",
+        "lualatex",
+        "--no-shell-escape",
+        "--interaction=nonstopmode",
+        "--halt-on-error",
+        "--recorder",
+        "--jobname=source-coupling-compression",
+        "--fmt=lualatex",
+        "publication.tex"
+      ],
+      [
+        "tex-2",
+        "lualatex",
+        "--no-shell-escape",
+        "--interaction=nonstopmode",
+        "--halt-on-error",
+        "--recorder",
+        "--jobname=source-coupling-compression",
+        "--fmt=lualatex",
+        "publication.tex"
+      ],
+      [
+        "pdfinfo",
+        "pdfinfo",
+        "@work/source-coupling-compression.pdf"
+      ],
+      [
+        "pdffonts",
+        "pdffonts",
+        "@work/source-coupling-compression.pdf"
+      ],
+      [
+        "pdftotext",
+        "pdftotext",
+        "-layout",
+        "@work/source-coupling-compression.pdf",
+        "@work/extracted.txt"
+      ]
+    ],
+    "versions": [
+      [
+        "version-pandoc",
+        "pandoc",
+        "--version"
+      ],
+      [
+        "version-lualatex",
+        "lualatex",
+        "--version"
+      ],
+      [
+        "version-pdfinfo",
+        "pdfinfo",
+        "-v"
+      ],
+      [
+        "version-pdffonts",
+        "pdffonts",
+        "-v"
+      ],
+      [
+        "version-pdftotext",
+        "pdftotext",
+        "-v"
+      ]
+    ]
+  }
+}

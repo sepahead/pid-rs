@@ -1,42 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 342" width="940" height="342" role="img" aria-labelledby="title description">
-<title id="title">The same source counts give two different signed results</title>
-<desc id="description">Three observations with unchanged source values are assigned either a constant target or a target that the second source reveals. Matching sources one and two gives signed cumulative products one and twenty-seven fourths.</desc>
-<rect width="940" height="342" fill="#ffffff"/>
-<text x="16" y="33" text-anchor="start" font-family="DejaVu Sans" font-size="30" font-weight="700" fill="#1f3f60">Three observations, two target assignments</text>
-<text x="16" y="63" text-anchor="start" font-family="DejaVu Sans" font-size="20" font-weight="400" fill="#2c3e50">Matching rule: sources 1 and 2 both match their values in the observation.</text>
-<path d="M 16 79 L 924 79" fill="none" stroke="#1f6968" stroke-width="2"/>
-<text x="16" y="111" text-anchor="start" font-family="DejaVu Sans" font-size="23" font-weight="700" fill="#1f6968">Observed values and counts</text>
-<text x="464" y="111" text-anchor="start" font-family="DejaVu Sans" font-size="23" font-weight="700" fill="#1f6968">Product over all three observations</text>
-<text x="16" y="146" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="600" fill="#1f3f60">Sources</text>
-<text x="156" y="146" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="600" fill="#1f3f60">Count</text>
-<text x="252" y="146" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="600" fill="#1f3f60">Target A</text>
-<text x="352" y="146" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="600" fill="#1f3f60">Target B</text>
-<text x="16" y="180" text-anchor="start" font-family="DejaVu Sans" font-size="23" font-weight="400" fill="#2c3e50">0 0 0</text>
-<text x="185" y="180" text-anchor="middle" font-family="DejaVu Sans" font-size="23" font-weight="400" fill="#2c3e50">2</text>
-<text x="288" y="180" text-anchor="middle" font-family="DejaVu Sans" font-size="23" font-weight="400" fill="#2c3e50">0</text>
-<text x="386" y="180" text-anchor="middle" font-family="DejaVu Sans" font-size="23" font-weight="400" fill="#2c3e50">0</text>
-<text x="16" y="216" text-anchor="start" font-family="DejaVu Sans" font-size="23" font-weight="400" fill="#2c3e50">0 1 0</text>
-<text x="185" y="216" text-anchor="middle" font-family="DejaVu Sans" font-size="23" font-weight="400" fill="#2c3e50">1</text>
-<text x="288" y="216" text-anchor="middle" font-family="DejaVu Sans" font-size="23" font-weight="400" fill="#2c3e50">0</text>
-<text x="386" y="216" text-anchor="middle" font-family="DejaVu Sans" font-size="23" font-weight="400" fill="#2c3e50">1</text>
-<path d="M 440 100 L 440 236" fill="none" stroke="#d2e0e2" stroke-width="1.5"/>
-<text x="472" y="146" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="600" fill="#1f3f60">Component</text>
-<text x="786" y="146" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="600" fill="#1f3f60">A</text>
-<text x="881" y="146" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="600" fill="#1f3f60">B</text>
-<text x="472" y="177" text-anchor="start" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="#2c3e50">Informative</text>
-<text x="786" y="177" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="600" fill="#1f3f60">27/4</text>
-<text x="881" y="177" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="600" fill="#1f3f60">27/4</text>
-<text x="472" y="205" text-anchor="start" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="#2c3e50">Misinformative</text>
-<text x="786" y="205" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="600" fill="#1f3f60">27/4</text>
-<text x="881" y="205" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="600" fill="#1f3f60">1</text>
-<text x="472" y="233" text-anchor="start" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="#2c3e50">Signed quotient</text>
-<text x="786" y="233" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="600" fill="#1f3f60">1</text>
-<text x="881" y="233" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="600" fill="#1f3f60">27/4</text>
-<path d="M 16 252 L 924 252" fill="none" stroke="#1f6968" stroke-width="2"/>
-<text x="16" y="284" text-anchor="start" font-family="DejaVu Sans" font-size="22" font-weight="700" fill="#1f3f60">Mean signed information</text>
-<text x="16" y="315" text-anchor="start" font-family="DejaVu Sans" font-size="18" font-weight="400" fill="#2c3e50">Take the natural logarithm of the signed product and divide by 3.</text>
-<text x="665" y="287" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#1f6968">A</text>
-<text x="688" y="287" text-anchor="start" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="#2c3e50">0 nats</text>
-<text x="776" y="287" text-anchor="start" font-family="DejaVu Sans" font-size="19" font-weight="700" fill="#1f6968">B</text>
-<text x="799" y="287" text-anchor="start" font-family="DejaVu Sans" font-size="21" font-weight="400" fill="#2c3e50">0.6365 nats</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="431pt" height="175pt" viewBox="0 0 431 175" role="img" aria-labelledby="figure-title figure-description">
+  <title id="figure-title">SAME SOURCES, TWO TARGETS</title>
+  <desc id="figure-description">Require both sources 1 and 2 to match. The cumulative mean changes when the target copies source 2. The atom at this rule is zero in both files.</desc>
+  <!-- generated by generate.py -->
+  <g font-family="Source Sans Pro, Latin Modern Math">
+    <rect x="14.00" y="11.00" width="2.40" height="9.00" fill="#B28218"/>
+    <text x="21.00" y="18.50" font-size="7.3" fill="#916400" text-anchor="start" xml:space="preserve" font-weight="700" letter-spacing="0.6">SAME SOURCES, TWO TARGETS</text>
+    <text x="14.00" y="35.00" font-size="11" fill="#1F3F60" text-anchor="start" xml:space="preserve" font-weight="700">A row must match the query on both sources 1 and 2.</text>
+    <rect x="14.00" y="42.00" width="403.00" height="1.00" fill="#1F6968"/>
+    <text x="14.00" y="56.00" font-size="9" fill="#1F6968" text-anchor="start" xml:space="preserve" font-weight="700">Three source values and two targets</text>
+    <text x="216.00" y="56.00" font-size="9" fill="#1F6968" text-anchor="start" xml:space="preserve" font-weight="700">Cumulative products</text>
+    <text x="42.00" y="71.00" font-size="8" fill="#1F3F60" text-anchor="middle" xml:space="preserve" font-weight="700">Sources</text>
+    <text x="91.00" y="71.00" font-size="8" fill="#1F3F60" text-anchor="middle" xml:space="preserve" font-weight="700">Count</text>
+    <text x="134.00" y="71.00" font-size="8" fill="#1F3F60" text-anchor="middle" xml:space="preserve" font-weight="700">Target A</text>
+    <text x="176.00" y="71.00" font-size="8" fill="#1F3F60" text-anchor="middle" xml:space="preserve" font-weight="700">Target B</text>
+    <text x="42.00" y="89.00" font-size="10.2" fill="#2C3E50" text-anchor="middle" xml:space="preserve">0   0   0</text>
+    <text x="91.00" y="89.00" font-size="10.2" fill="#2C3E50" text-anchor="middle" xml:space="preserve">2</text>
+    <text x="134.00" y="89.00" font-size="10.2" fill="#2C3E50" text-anchor="middle" xml:space="preserve">0</text>
+    <text x="176.00" y="89.00" font-size="10.2" fill="#2C3E50" text-anchor="middle" xml:space="preserve">0</text>
+    <text x="42.00" y="108.00" font-size="10.2" fill="#2C3E50" text-anchor="middle" xml:space="preserve">0   1   0</text>
+    <text x="91.00" y="108.00" font-size="10.2" fill="#2C3E50" text-anchor="middle" xml:space="preserve">1</text>
+    <text x="134.00" y="108.00" font-size="10.2" fill="#2C3E50" text-anchor="middle" xml:space="preserve">0</text>
+    <text x="176.00" y="108.00" font-size="10.2" fill="#2C3E50" text-anchor="middle" xml:space="preserve">1</text>
+    <rect x="204.00" y="49.00" width="0.70" height="65.00" fill="#D2E0E2"/>
+    <text x="345.00" y="69.00" font-size="8" fill="#1F3F60" text-anchor="middle" xml:space="preserve" font-weight="700">File A</text>
+    <text x="397.00" y="69.00" font-size="8" fill="#1F3F60" text-anchor="middle" xml:space="preserve" font-weight="700">File B</text>
+    <text x="216.00" y="82.00" font-size="9.2" fill="#2C3E50" text-anchor="start" xml:space="preserve">Informative</text>
+    <text x="345.00" y="82.00" font-size="9.3" fill="#1F3F60" text-anchor="middle" xml:space="preserve" font-weight="700">27 / 4</text>
+    <text x="397.00" y="82.00" font-size="9.3" fill="#1F3F60" text-anchor="middle" xml:space="preserve" font-weight="700">27 / 4</text>
+    <text x="216.00" y="96.00" font-size="9.2" fill="#2C3E50" text-anchor="start" xml:space="preserve">Misinformative</text>
+    <text x="345.00" y="96.00" font-size="9.3" fill="#1F3F60" text-anchor="middle" xml:space="preserve" font-weight="700">27 / 4</text>
+    <text x="397.00" y="96.00" font-size="9.3" fill="#1F3F60" text-anchor="middle" xml:space="preserve" font-weight="700">1</text>
+    <text x="216.00" y="110.00" font-size="9.2" fill="#2C3E50" text-anchor="start" xml:space="preserve">Signed quotient</text>
+    <text x="345.00" y="110.00" font-size="9.3" fill="#1F3F60" text-anchor="middle" xml:space="preserve" font-weight="700">1</text>
+    <text x="397.00" y="110.00" font-size="9.3" fill="#1F3F60" text-anchor="middle" xml:space="preserve" font-weight="700">27 / 4</text>
+    <rect x="14.00" y="118.00" width="403.00" height="0.80" fill="#1F6968"/>
+    <text x="14.00" y="132.00" font-size="9.6" fill="#1F6968" text-anchor="start" xml:space="preserve" font-weight="700">Signed cumulative mean</text>
+    <text x="223.00" y="132.00" font-size="9.6" fill="#1F6968" text-anchor="start" xml:space="preserve" font-weight="700">A     0 nats</text>
+    <text x="325.00" y="132.00" font-size="9.6" fill="#1F6968" text-anchor="start" xml:space="preserve" font-weight="700">B     0.6365 nats</text>
+    <text x="14.00" y="146.00" font-size="9.6" fill="#743E37" text-anchor="start" xml:space="preserve" font-weight="700">Signed atom at this rule</text>
+    <text x="223.00" y="146.00" font-size="9.6" fill="#743E37" text-anchor="start" xml:space="preserve" font-weight="700">A     0 nats</text>
+    <text x="325.00" y="146.00" font-size="9.6" fill="#743E37" text-anchor="start" xml:space="preserve" font-weight="700">B     0 nats</text>
+    <rect x="14.00" y="157.00" width="403.00" height="0.70" fill="#D2E0E2"/>
+    <text x="14.00" y="167.00" font-size="6.4" fill="#596A73" text-anchor="start" xml:space="preserve">Examples A and B. Divide each natural log by 3. For the atom, remove lower contributions before taking the mean.</text>
+  </g>
 </svg>

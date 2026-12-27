@@ -1,0 +1,1 @@
+categorical PID: ResourceLimitExceeded { operation: "discrete_sxpid2", resource: "bytes", requested: 2256004800, limit: 1073741824 }

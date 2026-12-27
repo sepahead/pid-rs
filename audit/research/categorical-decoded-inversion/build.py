@@ -2,6 +2,7 @@
 
 import argparse
 from pathlib import Path
+from xml.sax.saxutils import escape
 import os
 import re
 import shutil
@@ -15,7 +16,7 @@ TEX_PATH = Path("audit/formal/latex/categorical-decoded-inversion")
 LATEX = Path("audit/formal/latex")
 ENV = dict(
     os.environ,
-    SOURCE_DATE_EPOCH="1795651200",
+    SOURCE_DATE_EPOCH="1798243200",
     TZ="UTC",
     LC_ALL="C",
     max_print_line="800",
@@ -29,13 +30,15 @@ def latex_body():
         .read_text(encoding="utf-8")
         .split("<!-- body -->\n", 1)[1]
     )
-    image_line = re.findall(
-        r"^!\[.*?\]\(figures/count-products\.svg\)$", source, re.MULTILINE
-    )
-    if len(image_line) != 1:
-        raise ValueError("expected one count-product figure")
-    figure = r"\par\smallskip\noindent\makebox[\linewidth][c]{\includegraphics[width=0.94\linewidth]{count-products.pdf}}\par"
-    source = source.replace(image_line[0], figure)
+    for name in ("count-products", "count-rules", "middle-source", "small-sign"):
+        lines = re.findall(r"^!\[.*?\]\(figures/" + name + r"\.svg\)$", source, re.MULTILINE)
+        if len(lines) != 1:
+            raise ValueError("expected one " + name + " figure")
+        figure = (r"\par\smallskip\noindent\makebox[\linewidth][c]{\includegraphics[width=0.94\linewidth]{"
+                  + name + r".pdf}}\par")
+        source = source.replace(lines[0], figure)
+    if re.search(r"^!\[", source, re.MULTILINE):
+        raise ValueError("unregistered illustration")
 
     fragments = []
     for page in source.split("<!-- page -->"):
@@ -62,6 +65,29 @@ def latex_body():
     return ("\n\n\\clearpage\n\n".join(fragments) + "\n").encode()
 
 
+def render(work, names=("count-rules", "middle-source", "small-sign"), source_dir=STUDY / "figures"):
+    """Use only the two supplied font files for the additional diagrams."""
+    folder = work / "figure-fonts"
+    folder.mkdir()
+    for face in ("SourceSansPro-Regular.otf", "SourceSansPro-Semibold.otf"):
+        shutil.copyfile(work / "fonts" / face, folder / face)
+    cfg = work / "figure-fonts.conf"
+    cfg.write_text(
+        '<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">'
+        f'<fontconfig><dir>{escape(str(folder))}</dir>'
+        f'<cachedir>{escape(str(work / "font-cache"))}</cachedir></fontconfig>',
+        encoding="utf-8",
+    )
+    sheet = work / "figure-font.css"
+    sheet.write_text('text { font-family: "Source Sans Pro"; }\n', encoding="utf-8")
+    env = {**ENV, "FONTCONFIG_FILE": str(cfg), "PANGOCAIRO_BACKEND": "fc"}
+    for name in names:
+        source = (source_dir / (name + ".svg")).resolve(strict=True)
+        subprocess.run(["rsvg-convert", "--format=pdf", "--stylesheet", str(sheet),
+                        "--output", str(work / (name + ".pdf")), str(source)],
+                       cwd=work, env=env, check=True, timeout=60)
+
+
 def build(output, assets):
     tex = ROOT / TEX_PATH
     body = latex_body()
@@ -79,6 +105,7 @@ def build(output, assets):
         shutil.copyfile(
             STUDY / "figures/count-products.pdf", work / "count-products.pdf"
         )
+        render(work)
         before = None
         for run in range(3):
             proc = subprocess.run(

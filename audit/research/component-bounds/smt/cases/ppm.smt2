@@ -1,0 +1,8 @@
+(set-logic QF_NRA)
+(declare-const z Real)
+(assert (>= z 0))
+(assert (<= (* 3 z) 1))
+(check-sat)
+(assert (not (<= (* z z z z z z z z z z z) (* 2 (/ 1 250000) z 11 (- 1 (* z z))))))
+(check-sat)
+(exit)

@@ -1,0 +1,637 @@
+[
+  {
+    "id": "Applications-001",
+    "stage": "replayed source",
+    "source": "80e40481e8a3d15833f001e9238c0aa0297251e52a2cf7e326d320a265c8fc54",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Applications.olean",
+      "Applications.lean"
+    ],
+    "status": 0,
+    "elapsed": 1.881,
+    "bytes": 2206351360
+  },
+  {
+    "id": "Availability-001",
+    "stage": "development error",
+    "source": "3a6fc48d9c1f5a685b25fe8f0c5a052497c0155d77bdf7e37a5057c1b57cba10",
+    "diagnostic": "4eb45f5ddf5b713ad406d88b514e9d24d8ef0c3f5186bc92b7b3d87d4f8514b6",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Availability.olean",
+      "Availability.lean"
+    ],
+    "status": 1,
+    "elapsed": 1.173,
+    "bytes": 2176663552
+  },
+  {
+    "id": "Availability-002",
+    "stage": "development error",
+    "source": "8a74efc31953cb077c072607f94cd871a505e5474d2b3ae797676dbbd3d08a2f",
+    "diagnostic": "7cf1d9c5709191468e7bfcabb2d7c6ae77c53a2131845db48b5f00403128bea9",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Availability.olean",
+      "Availability.lean"
+    ],
+    "status": 1,
+    "elapsed": 1.214,
+    "bytes": 2180202496
+  },
+  {
+    "id": "Availability-003",
+    "stage": "development error",
+    "source": "7da82dc1db8cc44fbee6d9662d42cc84cb1fab026ec12e15c97e2e61a4fd2b56",
+    "diagnostic": "82a553462a35db73909f7a398d64af536408e5ff70145ba29c2f675c613c933f",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Availability.olean",
+      "Availability.lean"
+    ],
+    "status": 1,
+    "elapsed": 1.436,
+    "bytes": 2198913024
+  },
+  {
+    "id": "Availability-004",
+    "stage": "replayed source",
+    "source": "1ed48407be2d7e19d273ecf0c20497522d8d4b925debcb6ef674ed2b30c72851",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Availability.olean",
+      "Availability.lean"
+    ],
+    "status": 0,
+    "elapsed": 1.291,
+    "bytes": 2225307648
+  },
+  {
+    "id": "AvailabilityOrder-001",
+    "stage": "development error",
+    "source": "a8ebe07ca56b52d7e21fafd112177ab3afd7e29aface18d201d0981fbb54b29f",
+    "diagnostic": "884f0cee6ec539a94e66a82a90817e8a32ef543d6e3dc0148710aba4d91766c5",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "AvailabilityOrder.olean",
+      "AvailabilityOrder.lean"
+    ],
+    "status": 1,
+    "elapsed": 1.73,
+    "bytes": 2210775040
+  },
+  {
+    "id": "AvailabilityOrder-002",
+    "stage": "development error",
+    "source": "f232f061a394bb9a5c3322136d4649d85fc25907d290989563d089b10c257927",
+    "diagnostic": "df8a291537d2fdc16aca5f6ed6a500477678e416a3c30f325b835b26a53bb4a8",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "AvailabilityOrder.olean",
+      "AvailabilityOrder.lean"
+    ],
+    "status": 1,
+    "elapsed": 1.86,
+    "bytes": 2224734208
+  },
+  {
+    "id": "AvailabilityOrder-003",
+    "stage": "replayed source",
+    "source": "ef25967456bf6336a578c8f1dac6001bb6e7a5fc90b3b6f628a5b4c209dd9c96",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "AvailabilityOrder.olean",
+      "AvailabilityOrder.lean"
+    ],
+    "status": 0,
+    "elapsed": 1.791,
+    "bytes": 2254536704
+  },
+  {
+    "id": "Changed-001",
+    "stage": "not launched",
+    "detail": "Missing development directory. No Lean launch. No credit."
+  },
+  {
+    "id": "Changed-002",
+    "stage": "expected type error",
+    "source": "f93493cbc7355bf32c7a3339d054984a8379d08839d0ac916a45648c5a797772",
+    "diagnostic": "4a7a2f0681afe0bd68b0250477a7931798f028132284c656837ba75c7446b88e",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Changed.olean",
+      "Changed.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.399,
+    "bytes": 2198011904
+  },
+  {
+    "id": "Checks-001",
+    "stage": "replayed source",
+    "source": "a87b3cd308f669f31a6c21d4c8b9fd58b830b98e0a62f3f514471ce227355b2e",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Checks.olean",
+      "Checks.lean"
+    ],
+    "status": 0,
+    "elapsed": 1.735,
+    "bytes": 2203516928
+  },
+  {
+    "id": "Components-001",
+    "stage": "replayed source",
+    "source": "5cfb25e81b60c1d59b348bfef511775a93206e04d0f773d0f285d60ee5a5a97d",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Components.olean",
+      "Components.lean"
+    ],
+    "status": 0,
+    "elapsed": 1.912,
+    "bytes": 2245902336
+  },
+  {
+    "id": "Decision-001",
+    "stage": "development error",
+    "source": "6fb78dfd7a8f53477dd665cdbef8f1827cfaeeefaf44364df1f294487a55ffdf",
+    "diagnostic": "aceeb0bc2a926569358d682177ad3149c6023eb8d4e2bb139021cdc0d4babf34",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Decision.olean",
+      "Decision.lean"
+    ],
+    "status": 1,
+    "elapsed": 9.957,
+    "bytes": 2196881408
+  },
+  {
+    "id": "Decision-002",
+    "stage": "earlier successful step",
+    "source": "facb55f342014d02ec7d5c6646dfb9db48d7932bf4567da2e226dfccd4ecb2b1",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Decision.olean",
+      "Decision.lean"
+    ],
+    "status": 0,
+    "elapsed": 1.363,
+    "bytes": 2228011008
+  },
+  {
+    "id": "Decision-003",
+    "stage": "earlier successful step",
+    "source": "c2630054f57726611aaf3dd1bdf78702a89079c4ce8b7515a6f2ec983f1ef3fd",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Decision.olean",
+      "Decision.lean"
+    ],
+    "status": 0,
+    "elapsed": 1.323,
+    "bytes": 2242953216
+  },
+  {
+    "id": "Decision-004",
+    "stage": "development error",
+    "source": "4f8824fe37573cacdebad136305c990ed7aee6912629ac2de94f18681718ae8b",
+    "diagnostic": "735002f38ca594ef4d3d980926b3d61a6255610f4d51e342d0143fe7384bdb4c",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Decision.olean",
+      "Decision.lean"
+    ],
+    "status": 1,
+    "elapsed": 1.316,
+    "bytes": 2215526400
+  },
+  {
+    "id": "Decision-005",
+    "stage": "replayed source",
+    "source": "b4b44e922c51a74c0db09cb281aa67a99236c3426fa4e37c1fe35f4983eae49e",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Decision.olean",
+      "Decision.lean"
+    ],
+    "status": 0,
+    "elapsed": 1.319,
+    "bytes": 2246623232
+  },
+  {
+    "id": "ExtWrong-001",
+    "stage": "not launched",
+    "detail": "Missing development output directory. No source was read and no compiler ran."
+  },
+  {
+    "id": "ExtWrong-002",
+    "stage": "expected type error",
+    "source": "dbf6794ba8f29b3edf9f0fa5de4d254a6d114e84328bad25d1d1196303e75915",
+    "diagnostic": "f28ad0d6b7da585dd0669b882b22750608e2e22a517af6c766b2a32725748a91",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "ExtWrong.olean",
+      "ExtWrong.lean"
+    ],
+    "status": 1,
+    "elapsed": 3.966,
+    "bytes": 2199076864
+  },
+  {
+    "id": "FaultScore-001",
+    "stage": "development error",
+    "source": "dbb787399fe1ebade263e3ec40fa80686ccf7542b57585e2be1b30cb9c982939",
+    "diagnostic": "b027f1d541b52caa86c39a652770465bf9ce87d6e416a858ca2d2d888dc86f79",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "FaultScore.olean",
+      "FaultScore.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.343,
+    "bytes": 2216951808
+  },
+  {
+    "id": "FaultScore-002",
+    "stage": "development error",
+    "source": "32857ae3c7a8af1b57044f3e8d26b9041d6fbd6b3bf98ee8b50b8a7b8ce40c37",
+    "diagnostic": "37f6552408fc3428851cbdcec93abbef6c2547e3d7aef4f96f2b073244846aff",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "FaultScore.olean",
+      "FaultScore.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.088,
+    "bytes": 2219900928
+  },
+  {
+    "id": "FaultScore-003",
+    "stage": "replayed source",
+    "source": "b2b3de5717fbe746f7acc7fb4c8b55335d0edf5d4f613f85556642d8901714ca",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "FaultScore.olean",
+      "FaultScore.lean"
+    ],
+    "status": 0,
+    "elapsed": 9.479,
+    "bytes": 2252455936
+  },
+  {
+    "id": "FaultTolerantInformation-001",
+    "stage": "development error",
+    "source": "ade4c1a8d4f87ec5320db1749dbb5faf2baca7847c8f921d6948d00c72338a25",
+    "diagnostic": "7c6ef882130efcbcdd764e262f134c41ac526125921e2d600c4cb5c7cd4defdd",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "FaultTolerantInformation.olean",
+      "FaultTolerantInformation.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.718,
+    "bytes": 359563264,
+    "published_diagnostic": "961c59fd59f46a22f4d75434e169c57dd8e74f8d523e77abaa168c94a26a9077"
+  },
+  {
+    "id": "FaultTolerantInformation-002",
+    "stage": "earlier successful step",
+    "source": "ade4c1a8d4f87ec5320db1749dbb5faf2baca7847c8f921d6948d00c72338a25",
+    "diagnostic": "42c6e26268ecabcfee7548fc4dbb57e6fd07c4cf4592a0e81ecdfa02e4372c9a",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "FaultTolerantInformation.olean",
+      "FaultTolerantInformation.lean"
+    ],
+    "status": 0,
+    "elapsed": 3.501,
+    "bytes": 1566425088
+  },
+  {
+    "id": "FaultTolerantInformation-003",
+    "stage": "replayed source",
+    "source": "f5d902bb0b7d19c1853498b15b9c390e83eceff7017b5cf3698f7b84e51ddde5",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "FaultTolerantInformation.olean",
+      "FaultTolerantInformation.lean"
+    ],
+    "status": 0,
+    "elapsed": 1.311,
+    "bytes": 1568178176
+  },
+  {
+    "id": "MaskChecks-001",
+    "stage": "development error",
+    "source": "f9c6d503e6c445ee78aeab8fa30fe86d17474d6541da3ea9cf5beb0bdc5d4421",
+    "diagnostic": "6a4b2e6e00b2343ddcab0bdda5eedb9b28b64036b472ee52fa8a9457f86076ab",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "MaskChecks.olean",
+      "MaskChecks.lean"
+    ],
+    "status": 1,
+    "elapsed": 1.985,
+    "bytes": 2223685632
+  },
+  {
+    "id": "MaskChecks-002",
+    "stage": "development error",
+    "source": "bfc37f78f2abf88453ad415cf4108629f8994b0854659cb58115b00a8c5a3f5b",
+    "diagnostic": "c4213c58507f2c31f828625d9a45b725e7ac093643a00a1541017766da066574",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "MaskChecks.olean",
+      "MaskChecks.lean"
+    ],
+    "status": 1,
+    "elapsed": 1.867,
+    "bytes": 2231173120
+  },
+  {
+    "id": "MaskChecks-003",
+    "stage": "earlier successful step",
+    "source": "17e4f767b0fd4b590ddf89b231ca2130edb6bbec40dd8493880ae6de7bd597f0",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "MaskChecks.olean",
+      "MaskChecks.lean"
+    ],
+    "status": 0,
+    "elapsed": 1.909,
+    "bytes": 2261712896
+  },
+  {
+    "id": "MaskChecks-004",
+    "stage": "replayed source",
+    "source": "b9b4905b803bf026c68528c7bad15d7be82630fb1525d3099b50a432dc54cf20",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "MaskChecks.olean",
+      "MaskChecks.lean"
+    ],
+    "status": 0,
+    "elapsed": 1.993,
+    "bytes": 2265759744
+  },
+  {
+    "id": "OrderSum-001",
+    "stage": "replayed source",
+    "source": "2a2759189ff0e4ec6e33d7ca956812313774c70271eb9896344b071e95a10d7f",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "OrderSum.olean",
+      "OrderSum.lean"
+    ],
+    "status": 0,
+    "elapsed": 5.047,
+    "bytes": 1979482112
+  },
+  {
+    "id": "PairOrder-001",
+    "stage": "development error",
+    "source": "4b7f18b32c4f59a66acff31d94f015833d1d06ac7e687de0567f87f9b7d06019",
+    "diagnostic": "e15d64385c4d6c2a639534a08f0a29c6f728808fcc6acfa68f9b2fd7d9579fd5",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "PairOrder.olean",
+      "PairOrder.lean"
+    ],
+    "status": 1,
+    "elapsed": 1.947,
+    "bytes": 2235154432
+  },
+  {
+    "id": "PairOrder-002",
+    "stage": "earlier successful step",
+    "source": "abcca70fef5148494ba43cff92791c2e57b5aa29ea72c799d2b4f0a58fe4557c",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "PairOrder.olean",
+      "PairOrder.lean"
+    ],
+    "status": 0,
+    "elapsed": 1.88,
+    "bytes": 2256338944
+  },
+  {
+    "id": "PairOrder-003",
+    "stage": "earlier successful step",
+    "source": "1226518ba6f79f655cfb9c5af616385e083a29b98e792e7f15311ab3f42a37a1",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "PairOrder.olean",
+      "PairOrder.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.012,
+    "bytes": 2265989120
+  },
+  {
+    "id": "PairOrder-004",
+    "stage": "replayed source",
+    "source": "58f4015d0bb02cae7d625581eeb0c81bb49bcc6ee9a6fcc49a5dbf3383166776",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "PairOrder.olean",
+      "PairOrder.lean"
+    ],
+    "status": 0,
+    "elapsed": 1.949,
+    "bytes": 2279997440
+  },
+  {
+    "id": "SourceOrder-001",
+    "stage": "development error",
+    "source": "d79d0c84fcdec90d936ef594add8639ec567d96446bfc75e867e6ac6eec05d0b",
+    "diagnostic": "93d6c580c4d1afe1a2e74f8d4d7187ce5c874e15fa70d27127dca70f848cd995",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "SourceOrder.olean",
+      "SourceOrder.lean"
+    ],
+    "status": 1,
+    "elapsed": 1.108,
+    "bytes": 1957101568
+  },
+  {
+    "id": "SourceOrder-002",
+    "stage": "development error",
+    "source": "93ef6e6541554bbc2aa218013af6ef378ab88c47e359fd1ff3fd66d9d9e3315d",
+    "diagnostic": "e0d88ee4ba0520f2cf994a03195b5ca7e1bb9617432434e1df9a9f84c38249df",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "SourceOrder.olean",
+      "SourceOrder.lean"
+    ],
+    "status": 1,
+    "elapsed": 1.102,
+    "bytes": 1961525248
+  },
+  {
+    "id": "SourceOrder-003",
+    "stage": "earlier successful step",
+    "source": "e8b805f1eeabc3622a00531febe2902ecc96b03c2ed0efc3fec7b4efedc334c5",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "SourceOrder.olean",
+      "SourceOrder.lean"
+    ],
+    "status": 0,
+    "elapsed": 1.12,
+    "bytes": 1986396160
+  },
+  {
+    "id": "SourceOrder-004",
+    "stage": "replayed source",
+    "source": "7862dcfe6e9046c56d0b49aa2bef36edbae2c8f95d02f5b99fb7f7a812565be2",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "SourceOrder.olean",
+      "SourceOrder.lean"
+    ],
+    "status": 0,
+    "elapsed": 1.142,
+    "bytes": 1988198400
+  },
+  {
+    "id": "TargetChain-001",
+    "stage": "development error",
+    "source": "4c77cd86959a778f98a472b6397813ecda96751f118ce7a63e2c1c12354200cb",
+    "diagnostic": "fa77050b21b3232238c09588f4320675985301e53f76ee161839ef144eeea757",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "TargetChain.olean",
+      "TargetChain.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.211,
+    "bytes": 2218868736
+  },
+  {
+    "id": "TargetChain-002",
+    "stage": "earlier successful step",
+    "source": "e4c57cf524d93c737b7d34f28dced44fe348a8129c86d19fb03b20b44e16e99d",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "TargetChain.olean",
+      "TargetChain.lean"
+    ],
+    "status": 0,
+    "elapsed": 1.947,
+    "bytes": 2253406208
+  },
+  {
+    "id": "TargetChain-003",
+    "stage": "replayed source",
+    "source": "b72161ed097b50775a03bc03171d5516b9e212d1704952fc8d8d5e5f93dd87d5",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "TargetChain.olean",
+      "TargetChain.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.155,
+    "bytes": 2256830464
+  }
+]

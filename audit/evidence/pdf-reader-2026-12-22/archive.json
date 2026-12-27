@@ -1,0 +1,694 @@
+{
+ "PID_DISCOVERY_VERIFICATION_AND_DURABILITY_BLUEPRINT.pdf": [
+  "2787726c7ccf7ad0fa077267df87930969ff2ecef1eed6b44734a55c8a31e7b1",
+  31
+ ],
+ "audit/archive/angular-relative-bound-20261005/relative-error.pdf": [
+  "5752880f70f3affbd59dda780946de3ce0e60d611a11464fc4b736065bdbe761",
+  8
+ ],
+ "audit/archive/application-screen-20261001/draft.pdf": [
+  "ef80abc34f23dea661724306c9090c186eb346ba2dba4639529975a09b780973",
+  4
+ ],
+ "audit/archive/application-screen-20261001/rejected-glyph.pdf": [
+  "b403c2923862e239cef90c6f2d0ed4dfe811289299ff05a703668372d4ddfd13",
+  4
+ ],
+ "audit/archive/mgw-minimal-meet-20261001/draft.pdf": [
+  "e92a3785c9d19cfe5d8c0ff7d7c0accf087884bf7832eee16cb992538e0e952e",
+  4
+ ],
+ "audit/archive/shared-exclusions-audit-20260930/draft.pdf": [
+  "c883cd1071eeccb57835e176cdbaafa4886bd53f1e0136ec871bbede897ed77e",
+  7
+ ],
+ "audit/archive/shared-exclusions-audit-20260930/repeat-draft.pdf": [
+  "4f1eb82d70420a962ddc38ccf91ebdcff01f91486cb7567b8004523b4213d913",
+  7
+ ],
+ "audit/archive/shared-exclusions-research-findings-20261001/application-before-layout-correction.pdf": [
+  "747339c802381e61aa9621a1a7577454a47b13d7e76cf42fea66683ba998a0c5",
+  8
+ ],
+ "audit/archive/shared-exclusions-research-findings-20261001/application-requirements.pdf": [
+  "de4c0581a8d0bceea0e9eed5f6b9f6ecf72d3778814994d5c7d6c05e791139f1",
+  8
+ ],
+ "audit/archive/shared-exclusions-research-findings-20261001/progress-draft.pdf": [
+  "6d9e30be9525ed7e5d5b03ac1884cece2c2ebfd3a88f8ba0571b35ebc422f1a6",
+  3
+ ],
+ "audit/archive/shared-exclusions-research-findings-20261001/progress-repeat.pdf": [
+  "85d1a03a7590d52779957009c0366a0a267ac27b17e1c109e939efb0e40380ca",
+  3
+ ],
+ "audit/archive/shared-exclusions-research-findings-20261001/source-redundancy.pdf": [
+  "35ec6e6b8d2db09b6244d67a05e2c6adadbe49df6abeda7b6cf07cbcc70bf9b0",
+  6
+ ],
+ "audit/archive/shared-exclusions-research-findings-20261001/stock-verifier-audit.pdf": [
+  "20651f48d7b2959cdbd86d9b5f006b198a56ce459eed1bc38eb3e76751735254",
+  3
+ ],
+ "audit/evidence/external-model-pid-rs-deep-audit-2026-08-12.pdf": [
+  "f1e5bd727dca62086d42e525b402d52385b0ebcc506e59c9ef236198be6c07f8",
+  29
+ ],
+ "audit/evidence/mathematical-results-guide-pandoc-3.1.3-texlive-2023-font-alpha.pdf": [
+  "08b0ae8b8c7094cd2a5165563a4e3bd00b22e1d6fdeb658393268cd06525e443",
+  16
+ ],
+ "audit/evidence/mathematical-results-guide-pandoc-3.10.2-ubuntu-24.04-texlive-2023-hosted-raw-v2.pdf": [
+  "b879555d87f696be870483326e2e3158c1f95330d51291d80017c016830907b6",
+  23
+ ],
+ "audit/evidence/mathematical-results-guide-pandoc-3.10.2-ubuntu-24.04-texlive-2023-hosted-raw-v3.pdf": [
+  "d202d8314d1c9adcb7195414f239eb2e99db6c7c693df147e7ac960ffaf90a24",
+  24
+ ],
+ "audit/evidence/mathematical-results-guide-pandoc-3.10.2-ubuntu-24.04-texlive-2023-hosted-raw-v4.pdf": [
+  "1b1ec340538111b479bbff4bc6f9c686e92ff14a8624a39b4e9e02b0d46a06ce",
+  28
+ ],
+ "audit/evidence/mathematical-results-guide-pandoc-3.10.2-ubuntu-24.04-texlive-2023-hosted-raw-v5.pdf": [
+  "09610708ae87e43b754a015480755b88e4cc2e299d5f1b427fb87c664dc27e64",
+  28
+ ],
+ "audit/evidence/mathematical-results-guide-pandoc-3.10.2-ubuntu-24.04-texlive-2023-hosted-raw.pdf": [
+  "408705cbcc2caf2a0d04a766f10a8bbec3cddfe1eca2fa302984181ed54241bd",
+  16
+ ],
+ "audit/evidence/mathematical-results-guide-profile-migration-2026-09-05/b5-local-v2.pdf": [
+  "db24c4008061f9646f4af60e5aa129ae0462e0e9dbf149a0b63d336339de0938",
+  23
+ ],
+ "audit/evidence/prefix-mgw-mean-formal-verification-2026-09-08/publication-prototype/attempt-02/prefix-mgw-mean.pdf": [
+  "d218edd41fca015ca50e6eaefd7959d7ddfb485f0fb8ba682a733691f391b78d",
+  8
+ ],
+ "audit/evidence/prefix-mgw-mean-formal-verification-2026-09-08/publication-prototype/attempt-03/prefix-mgw-mean.pdf": [
+  "5aeb6a01aed9af5b604f616fd10b597792f00707f24a7ddf142d1aedd2872c6e",
+  9
+ ],
+ "audit/evidence/prefix-mgw-mean-formal-verification-2026-09-08/publication-prototype/attempt-04/prefix-mgw-mean.pdf": [
+  "b4382567d21f1f353230daad6fcdfb7538a8ecafaaa509ec93ca8c78ecdae01e",
+  9
+ ],
+ "audit/formal/figures/post-publication-custody/state.pdf": [
+  "64111b9122599a69a2f324323de7b6af1db056f163199c54840836f4db414d00",
+  1
+ ],
+ "audit/formal/latex/embodied-sensor-utility/figures/availability-weighted-gain.pdf": [
+  "5d6f39ed6e691240d8c4b4b3445da6a79ba7d7b6b332e52bfad42878276127cd",
+  1
+ ],
+ "audit/formal/latex/embodied-sensor-utility/figures/loss-gap.pdf": [
+  "ddafaaddcb542b5b1cef75c53e1aa5b9b9ba0da5083f647d50495fdfc1f65036",
+  1
+ ],
+ "audit/formal/latex/embodied-sensor-utility/figures/sensor-data-to-evidence.pdf": [
+  "5ceffd86575d9da2e852410899b6132e96ad3000777e6fe0908f8fa3424d9557",
+  1
+ ],
+ "audit/formal/latex/embodied-sensor-utility/figures/signed-atoms-and-sensor-value.pdf": [
+  "1831d005e21a64c90e6ca0939585a7be819f7fd1e5f6f23e0c38368b1c194e6f",
+  1
+ ],
+ "audit/formal/latex/figures/dependency-colored-sxpid/width-three-color-chain.pdf": [
+  "4e4f46f662d4b9a24ad36bbf61da5d52c493606802fa4bcf262df11d9e308cde",
+  1
+ ],
+ "audit/formal/latex/figures/ksg-m1a-composite-v4-process/c4-r4-acyclic-custody.pdf": [
+  "9111ff1ae77c011d9b75999852136880746f3e33b137ade877bee80f6e354499",
+  1
+ ],
+ "audit/formal/latex/figures/ksg-m1a-composite-v5-boundary/c4-failure-c5-r5.pdf": [
+  "2b7f97c1491b8ab05a6223e958c9dfd2e74e2d1a41c7973d4098ae7cafd4d2d3",
+  1
+ ],
+ "audit/formal/latex/figures/ksg-m1a-composite-v6-boundary/c5-failure-c6-r6.pdf": [
+  "20484c4321daf9b742fe0bf12092a10bbebb10b5ea6441cf5bef57f9dca913e5",
+  1
+ ],
+ "audit/formal/latex/figures/ksg-m1a-composite-v7-boundary/c6-failure-c7-r7.pdf": [
+  "545a1e278038fa0bc82809dbf1bf5407fba6ca0fe032839b69477a1064e96482",
+  1
+ ],
+ "audit/formal/latex/figures/mathematical-results-guide/common-radius-small-ball-bridge.pdf": [
+  "bdd7694af0170f65367098d7feb7e316fd6c1e68d673fd6a433453b9908281ed",
+  1
+ ],
+ "audit/formal/latex/figures/mathematical-results-guide/result-evidence-map.pdf": [
+  "154ffaa4342fb85096e7d585a59fc81c565d7205a128902d7ede141541617acc",
+  1
+ ],
+ "audit/formal/latex/figures/mathematical-results-guide/semantic-firewall.pdf": [
+  "7d873332c3eb890d35457cd66d3dea9574d164d90826c6911e77019d9490dc61",
+  1
+ ],
+ "audit/formal/latex/figures/mathematical-workflow/four-object-assurance-chain.pdf": [
+  "f794cb966c4e2e9029d093a3e572f86068a428f70a9b67ff484c821f32b20f24",
+  1
+ ],
+ "audit/formal/latex/figures/mathematical-workflow/invalidation-publication-state-machine.pdf": [
+  "3a7ca079704d5f20f7f157a2a1f4b8f268ebc1ec50fd2efc90dd15d4bd962be7",
+  1
+ ],
+ "audit/formal/latex/figures/mathematical-workflow/obligation-dag-minimal-cuts.pdf": [
+  "9e003510ccd712b64b04a59cbb8ab2cbc0df52ea8c911659d7cc3469307cde59",
+  1
+ ],
+ "audit/formal/latex/figures/mathematical-workflow/shared-oracle-correlated-routes.pdf": [
+  "dab9010266897c497227a74d8f13abb4e707ffec1b5afa67138ba4a85cabebe6",
+  1
+ ],
+ "audit/formal/latex/figures/mgw-fixed-world/mgw-matched-comparison.pdf": [
+  "7aea252a79c2b4a904c1afc84c8ca4b678402f2a68654892b04da250dac3ec1c",
+  1
+ ],
+ "audit/formal/latex/figures/mgw-fixed-world/observation-maps.pdf": [
+  "7dd7cc5399171a340f19f371d86816ffd9045f8489b5463b74fc567aae26bce1",
+  1
+ ],
+ "audit/formal/latex/figures/mgw-fixed-world/shared-exclusion-events.pdf": [
+  "21df701675231780c89f5d56b4455224badba6c8b4bc5e443f55db97b42c5ea7",
+  1
+ ],
+ "audit/formal/latex/figures/numerical-assurance/quantizer-cardinality.pdf": [
+  "5d184a10244bc1dfb6a932ca23ee04ff560ddf45e88499057159654e692d136d",
+  1
+ ],
+ "audit/formal/latex/figures/numerical-assurance/represented-sum-boundary.pdf": [
+  "1d13ac9eb2ee2d8058ea1aedb19140590ec329b9a9d75b28b7db5a32a1cd5b97",
+  1
+ ],
+ "audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/current-versus-proposed.pdf": [
+  "8c88a96ab19dc4a90c3c56bf5a7f93fd4149e6b4bbcfa98dd4bd02f6f3767909",
+  1
+ ],
+ "audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/measurement-to-estimand.pdf": [
+  "22369695760fa74b315f18a301f3dc04cdd8cc39211edf83f356d280d488f89c",
+  1
+ ],
+ "audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/placement-evidence-funnel.pdf": [
+  "e8ac9a5d64dc005a2d2b40c08b7d866bbd5d7c35c54118df48855bc9c12e5d6e",
+  1
+ ],
+ "audit/formal/latex/figures/real-occupancy-sensors/or-event-pooling.pdf": [
+  "80234db39412ff0d32715f90b70d6cda1216f102810d36e13bb1892a5f9bd7dd",
+  1
+ ],
+ "audit/formal/latex/figures/real-occupancy-sensors/recording-roles.pdf": [
+  "832953f75c7091b10e930c46d2b3de8f05f0d2c82fa10b3aac0002bfc201c693",
+  1
+ ],
+ "audit/formal/latex/figures/real-occupancy-sensors/signed-cancellation.pdf": [
+  "5ae5a52dedf8fa43f53b74ffdcdcca2d65f4708dc6ff7281db75618711a7f6df",
+  1
+ ],
+ "audit/formal/latex/figures/sxpid3-source-marginal-and-bounded-audit/audit-coordinate-crosswalk.pdf": [
+  "6cfa13f06f20b6240abb3b28e4aca60611b410fa88c9eb7a0074f2985bf1aa02",
+  1
+ ],
+ "audit/formal/latex/figures/sxpid3-source-marginal-and-bounded-audit/source-cylinder-factorization.pdf": [
+  "8578c1f911e56e91ff34849ea7ea19194fa7ae67c221db2e45b4b1c13aef639d",
+  1
+ ],
+ "audit/formal/latex/mgw-derivative-notes/figures/prefix-score-experiment.pdf": [
+  "9daeea6f98f9f86515eecafa095a108fa3525e32210dd3ee793dd2601c0c74e6",
+  1
+ ],
+ "audit/formal/latex/prefix-mgw-bias/controls/blocked-full-04.pdf": [
+  "7c7ba1579f74b19f79250e1cc7b02fdf5afd69d8a343cd2591f1e54eae153bd9",
+  14
+ ],
+ "audit/formal/latex/prefix-mgw-mean/retained-rank.pdf": [
+  "c1b3c18fddc2e37719226f0894a9a8c378b757dd5d614787fb0d0ab318f6f894",
+  1
+ ],
+ "audit/research/angular-four-moment-radius/figures/radius-bracket.pdf": [
+  "27bd44b69818941742ea0c93a8f2245c58af3f76339d727bb01ac458efa92fdc",
+  1
+ ],
+ "audit/research/angular-quadrature-grid/figures/angular-grid-coverage.pdf": [
+  "127561d79247dfa38a6abb1abd75ef5be44085924609fc53bd2d72c7ac8d42b6",
+  1
+ ],
+ "audit/research/angular-ray-monotonicity/figures/angular-ray-thresholds.pdf": [
+  "060dfbef9b34069cfe7b1f6a43ce257d69878664636eab978ec01c905fbd70e8",
+  1
+ ],
+ "audit/research/angular-truncation-extremum/figures/angular-truncation-directions.pdf": [
+  "fbc34a929d070789630cdb46e03fe14b6496b672369d927e046884c876f0ce15",
+  1
+ ],
+ "audit/research/angular-unit-boundary/figures/angular-boundary-decisions.pdf": [
+  "a7fd4fafb4417018198bbcca4b4111afb3325fd6fa4f596a6115650b13d93d65",
+  1
+ ],
+ "audit/research/categorical-agreement-and-test-size/figures/query-agreement.pdf": [
+  "f25a152c7ee8f583e2a6d68c9a3477249bb182c88971a4ae32af567c1d0a630d",
+  1
+ ],
+ "audit/research/categorical-agreement-and-test-size/noisy-parity/figures/counts-and-implications.pdf": [
+  "8313a39444f884170962c6d78308eb780c4aa9737f1b67feba48cb3949a0d6c6",
+  1
+ ],
+ "audit/research/categorical-count-order/figures/count-order-chains.pdf": [
+  "fc51e47bd2f91f2c3fe0fb0f8de916e22fe66da269c097bc40856faa4d13d38a",
+  1
+ ],
+ "audit/research/categorical-counted-events/figures/counted-event-example.pdf": [
+  "a75fa04c9346c53ea9fbdba0f05847593d16162d639600bcf4375be483ea8974",
+  1
+ ],
+ "audit/research/categorical-decoded-inversion/figures/count-products.pdf": [
+  "794fd58c6e8800fd19e13b2ed23529eab14b3d0d8f4159acb0cb64c38c5c88df",
+  1
+ ],
+ "audit/research/categorical-decoded-product-checks/figures/negative-atom.pdf": [
+  "ab56320f734892ed77d8041ad9af8bc17c29d83b3f9ecd1cff51cd69cf00896d",
+  1
+ ],
+ "audit/research/categorical-state-arrays/figures/state-array-bytes.pdf": [
+  "c9fb4ed52e5175bffb833353d89ee53a60d58ddc81eed0b7944713c24c57f85d",
+  1
+ ],
+ "audit/research/categorical-state-token/figures/quoted-token-boundaries.pdf": [
+  "eedb96823fe028f906aa5707e21827e5e5b14ad41517a0ebd86a0966dede491f",
+  1
+ ],
+ "audit/research/categorical-target-replacement/figures/replacement-thresholds.pdf": [
+  "13fb48536ad1b4c880b0c5a1acb0bad76f7b0a32ea8496a7c802f3936d6bd279",
+  1
+ ],
+ "audit/research/categorical-third-source-budget-sharpness/figures/copy-target-counts.pdf": [
+  "7751772127e735764a20df1f3a6e15e233516e75f1da1a030f048d69cdb1aa44",
+  1
+ ],
+ "audit/research/categorical-third-source-budget-sharpness/figures/positive-budget-gap.pdf": [
+  "ddf9ca572ef3d283c6963138b2eb13584c79460edd9c5c16248ba2836fcf37e6",
+  1
+ ],
+ "audit/research/categorical-whole-count-input/figures/count-input-boundaries.pdf": [
+  "41c0da83b57a5b7bd69b61c9642352ad9634a8b8b440aea44e0d9b080f7996a7",
+  1
+ ],
+ "audit/research/dendritic-stimulus-resolution/figures/five-contributions.pdf": [
+  "58386ec6d1ff5474fd7ec7c4933b48bcdc6ebb82679a8776018ffc64f8b54128",
+  1
+ ],
+ "audit/research/dendritic-stimulus-resolution/figures/prediction-gain.pdf": [
+  "0fd99c984fcf5fe6728f82e10a3b92558a5df4ab6bdb9c3b82e3de6ba78b922d",
+  1
+ ],
+ "audit/research/dendritic-stimulus-resolution/figures/stimulus-settings.pdf": [
+  "54fd6fac117c472a911450accb3a0ab0e8387c105f469541053f5391b1743d62",
+  1
+ ],
+ "audit/research/independent-categorical-order/figures/product-source-counts.pdf": [
+  "c1348c4f5a583ccafa15b3e78a89b2466b64bbfd22c1d413d5211bae02265341",
+  1
+ ],
+ "audit/research/independent-label-shared-exclusions/figures/label-gap.pdf": [
+  "a9197aed5c5b7b596677aee506bad325eba0cd7ddae6e5a4e5b6f6f7d05893f0",
+  1
+ ],
+ "audit/research/nested-categorical-sources/figures/partitions-and-margin.pdf": [
+  "7d043db03063cd9ecb727bd95444cc7933555bfdbb1b157fc1304ddf39cfc0d8",
+  1
+ ],
+ "audit/research/recorded-light-and-motion/figures/measured-light-and-motion.pdf": [
+  "a18b27ed9dac5d7e7b57d87ad3106d59463bc141b98a6be78d6cdf64744b04b1",
+  1
+ ],
+ "audit/research/robot-wrist-copied-target/figures/force-copy-atoms.pdf": [
+  "d83da486784e141d853c8ffcbf13d7a319ff28f3e33471d44ee51bd64389081a",
+  1
+ ],
+ "audit/research/robot-wrist-slope-signs/figures/information-and-decisions.pdf": [
+  "5fbabe229689f03092627926ead2f0de6e9265a50178410bd146c0f9a5f6d627",
+  1
+ ],
+ "audit/research/signed-log-certificate-enclosure/figures/intervals.pdf": [
+  "81052129c7e2ea31df57fdeb589f65677930847f662334f48d12f8c5e1a69386",
+  1
+ ],
+ "audit/research/signed-log-certificate-enclosure/figures/remainder-bounds.pdf": [
+  "4a7f82ef7d67336586329a5d507107d7a67622703183cba9ddf2bea46c0e7943",
+  1
+ ],
+ "audit/research/signed-motion-marginal-envelopes/figures/motion-groups.pdf": [
+  "bec5565b57f322383495cb2cf84e2ea3c69dda686b3a2d4a9b86d3eaffba0d32",
+  1
+ ],
+ "audit/research/source-coupling-compression/evidence/negative/before-copyedit.pdf": [
+  "30b06761e9d570d15fb7ca8569581f85d38471468cd62f5fbcbab6aca4f12df5",
+  11
+ ],
+ "audit/research/source-coupling-compression/evidence/negative/layout-first.pdf": [
+  "4c540301975529c34c07d47c8609b3f4b64701fade2a5949bb34ece9d1e0af1c",
+  11
+ ],
+ "audit/research/source-coupling-compression/figures/allocation-comparison.pdf": [
+  "f5f14e96d13a5818f6f28ee12b70c7d33a119b75f8621fb2ef69be6aac132738",
+  1
+ ],
+ "audit/research/source-coupling-compression/figures/office-recoding.pdf": [
+  "075f6400e982d5d9f2743b5213fd87c4e1d006b0f79c7a9742a7591e7d544207",
+  1
+ ],
+ "audit/research/source-coupling-compression/figures/prediction-comparison-v2.pdf": [
+  "4dbbddfe957b8dfb858c5217b39e73ef5b6d18372e1c421236d9549874af9236",
+  1
+ ],
+ "audit/research/strict-neighbour-count-geometry/figures/counts-and-distances.pdf": [
+  "c02d2465a4691e179f30598a68178a8d4f4a905d5743a3fbd301c62937997b34",
+  1
+ ],
+ "audit/review-packets/2026-07-25/certified-sxpid2-executable-assurance.pdf": [
+  "2374e56785900391e35aec86ae501e8187de0ec7fd3ed40d0329a593cbdad54f",
+  29
+ ],
+ "audit/review-packets/2026-07-25/dependency-colored-sxpid-concentration.pdf": [
+  "a901d2be01bf5354d0df8bf854f254dc6f8dbc0cadd2e8d0a30d10c61a9a7dc5",
+  28
+ ],
+ "audit/review-packets/2026-07-25/ecosystem-compatibility-audit.pdf": [
+  "5a5f7f2cd34099d8bedbbf5c1b543f99706c751d839502e5ab6194f65b6dab63",
+  18
+ ],
+ "audit/review-packets/2026-07-25/exact-log-product-sxpid2-assurance.pdf": [
+  "c9f8973f71ee5d17a339d9547cfb3c3ed1dcb5be3b1e3881b4536359c2179779",
+  8
+ ],
+ "audit/review-packets/2026-07-25/finite-alphabet-plugin-convergence.pdf": [
+  "31aafd2cd6c0c4eb93d7ff054d1bbd6d9829bf0629d1abc947bc932bc1f4d4ab",
+  19
+ ],
+ "audit/review-packets/2026-07-25/formal-tool-adoption-audit.pdf": [
+  "d32a0f99ce5c1ad9753fdb683aa4f175a117ea97966d3f46b890ebb7c2e8caa0",
+  20
+ ],
+ "audit/review-packets/2026-07-25/foundational-shared-exclusions-pid-audit.pdf": [
+  "b796eefbb091b11faf873edf886f466b0de83e8cc654425f967eb24cc8036f99",
+  16
+ ],
+ "audit/review-packets/2026-07-25/mathematical-problem-solving-workflow.pdf": [
+  "87c75bdfc00fac762f65ef8c39992d911a1dfe39cdc13d35543e96265b38b1d8",
+  32
+ ],
+ "audit/review-packets/2026-07-25/support-change-tolerant-averaged-sxpid-continuity.pdf": [
+  "82a0cf8de939243e82e8c027ac7289d03b0099c16010572ac14e7d3f02789851",
+  12
+ ],
+ "output/pdf/angular-four-moment-radius.pdf": [
+  "556e5ef768a9a03df5dbc14c1accdce3f57fe7d27f46ffe6118dedb2d6f0afc8",
+  6
+ ],
+ "output/pdf/angular-quadrature-grid.pdf": [
+  "b3de2fad9e9924e11e6639e31b05c92c7198dccbf01723d6a33c1f64d8744855",
+  5
+ ],
+ "output/pdf/angular-ray-monotonicity.pdf": [
+  "28c010c5f3d25478a0274a7ee3e42043ecdc5099b70511de575f898ba0760837",
+  11
+ ],
+ "output/pdf/angular-relative-bound-20261005/relative-error.pdf": [
+  "07e1b413130ca4b6d2f3d74c2e673d40b9ee0059713a2f99915f9af620999bc5",
+  8
+ ],
+ "output/pdf/angular-truncation-extremum.pdf": [
+  "87f4d2b75555fac3a6efec2c93bdf29c50152c61a9f88a9ad4d3b4dcab517b1e",
+  8
+ ],
+ "output/pdf/angular-unit-boundary.pdf": [
+  "f38ad2b948bb9b7dfbbd8eb1b40b53c2147c04161b8ed22f624e2a6490eb7fdf",
+  9
+ ],
+ "output/pdf/canonical-count-tables.pdf": [
+  "2de5dbc9301864347cf0aff66d1570261ce459cc613d7399351681d8f4156690",
+  4
+ ],
+ "output/pdf/categorical-agreement-and-test-size.pdf": [
+  "1ad84f5c2a3bc9ed25e39456ad4a87b5f5ef1a15843c22db746500b5655c543c",
+  7
+ ],
+ "output/pdf/categorical-agreement-noisy-parity.pdf": [
+  "b9cab7b1eca46e6fb863bc31278129c159d7476704ff758d4b903cc0fb32e642",
+  4
+ ],
+ "output/pdf/categorical-count-order.pdf": [
+  "5cae830ce4d1f34cd840c52e3afd7b4da99b43374146e3bd54adf94b9c73ccd9",
+  11
+ ],
+ "output/pdf/categorical-counted-events.pdf": [
+  "69df8d4389b19c2232ae9a6a4f3a5563a7aa7dbfeb8a4075de4e7f11b2d0ba23",
+  8
+ ],
+ "output/pdf/categorical-decoded-inversion.pdf": [
+  "53cd2b9998637109e482265bc96b2f099526ca709ca0680f08cd67b7d19561a8",
+  7
+ ],
+ "output/pdf/categorical-decoded-product-checks.pdf": [
+  "fbb40f387899c5a7666a14733f4d5e3cdee107245a503b2c51aa2cf85fc7bbd0",
+  4
+ ],
+ "output/pdf/categorical-state-arrays.pdf": [
+  "705906f06ff8351e33bc1905b60d81e7c82ac59badf0f58d7619f384ef493d9d",
+  5
+ ],
+ "output/pdf/categorical-state-token.pdf": [
+  "ad459fccb97008baa08d656e0a07e3447c6800fbe859d1e12c5e364266ecff48",
+  5
+ ],
+ "output/pdf/categorical-target-replacement.pdf": [
+  "d6545fca0c24bcd594fae5228e1de0bdeead742cf5afead59329fae18d72876e",
+  8
+ ],
+ "output/pdf/categorical-third-source-budget-sharpness.pdf": [
+  "c1a61bcaa3fdaf52e16f3352435a3eff160267f824940907f05dccaa365420e2",
+  11
+ ],
+ "output/pdf/categorical-whole-count-input.pdf": [
+  "b0f01e96c2a36e1c9b6f8c7ba4a55c30a5df1092a3cdd5d6a133183e581e015f",
+  6
+ ],
+ "output/pdf/certified-sxpid2-executable-assurance.pdf": [
+  "324a4aea0a4698c45e6e1470aa9d43a3344f9019128cdaa448225514e90e634f",
+  31
+ ],
+ "output/pdf/cross-implementation-reverification.pdf": [
+  "f3f90a72a56d96331988fdc7ced97976e426b8d5eb8f21fab73b61d6f8584672",
+  25
+ ],
+ "output/pdf/dendritic-stimulus-resolution.pdf": [
+  "a7071b2926a6e9ad82a82fb13fcd5d84a31500442b4cd70ea67a201a839bfc9a",
+  11
+ ],
+ "output/pdf/dependency-colored-sxpid-concentration.pdf": [
+  "5fffa92b3df8b3d69523e7482fc23504994b48a4f78bd102ae28299905580414",
+  35
+ ],
+ "output/pdf/ecosystem-compatibility-audit.pdf": [
+  "eaf1f94636eef82f6497a528c2740c3c584232160760f9fe7931dff82c6874ee",
+  17
+ ],
+ "output/pdf/embodied-sensor-overview.pdf": [
+  "aece23a95a2a216e81536d64a003370327f4256369ca62d19abc0b1f7ee98dde",
+  5
+ ],
+ "output/pdf/embodied-sensor-utility.pdf": [
+  "b932fda901def30ae3ad700a36b96dc9dc1cc9831b6613837fd024adde2401d7",
+  29
+ ],
+ "output/pdf/exact-log-product-sxpid2-assurance.pdf": [
+  "602eab8f67faa5aab1d23b6bdf1f8259dcc68daeedfcc53748e15ee17fc88dd7",
+  15
+ ],
+ "output/pdf/fault-tolerant-shared-exclusions.pdf": [
+  "92afeb039c95df69afe545861fcdd6d0cecfd9a2d8e055bb4188e62ede697ad7",
+  15
+ ],
+ "output/pdf/finite-alphabet-plugin-convergence.pdf": [
+  "f50565345de7fbb4dcb0713fc2b1324eb5cc00392b5bf21cfa33c157ff930a81",
+  23
+ ],
+ "output/pdf/finite-copy-bootstrap-coverage.pdf": [
+  "b2b109582ca7ec805c6d0f5450a2ba7420a71fdee0cedf1f3ff1470da8c669ab",
+  4
+ ],
+ "output/pdf/finite-prefix-mgw-gradient.pdf": [
+  "d68b028a6af83a14359d1bbb213744d6fb92b2fc3c760e6f076a84892216c690",
+  13
+ ],
+ "output/pdf/finite-target-copy-mgw-synergy.pdf": [
+  "aef9c4f42e79d44b38affe3d92b587bb48aeafbbea24e59356a979f3080471ed",
+  13
+ ],
+ "output/pdf/formal-tool-adoption-audit.pdf": [
+  "04e8e0803803dd4255eaec606077d19b6801c207b5400a7ea6e98ee559351c4d",
+  22
+ ],
+ "output/pdf/foundational-shared-exclusions-pid-audit.pdf": [
+  "ec3c140d911d1507bcb423f00fcbde6e8ed8345cfc56aabee29675c01fa6c7c6",
+  18
+ ],
+ "output/pdf/independent-categorical-order.pdf": [
+  "83edec2133475320eddc2f5826faafd0997f3c5d87f0460b7da34c264fba9009",
+  12
+ ],
+ "output/pdf/independent-label-shared-exclusions.pdf": [
+  "4c9fe506be619b376ab354c49c84b26a563b58930329e8e82aba1a12273d914b",
+  7
+ ],
+ "output/pdf/ksg-m1a-composite-v4-process.pdf": [
+  "1683a6cf84646edc1a5f2258cf858ea9af707b3bf5712b6820c9fdb7436424d0",
+  9
+ ],
+ "output/pdf/ksg-m1a-composite-v5-boundary.pdf": [
+  "17d0fe7473f1f74f431af02d68f8a1c70e6e03a23648e2aaea056fb086950360",
+  4
+ ],
+ "output/pdf/ksg-m1a-composite-v6-boundary.pdf": [
+  "bd38024b800d1368b6a6490982c138e714cb96b75dbf6d0ec4ab52eedf6f8718",
+  4
+ ],
+ "output/pdf/ksg-m1a-composite-v7-boundary.pdf": [
+  "81baddebb149c1f36693f7050405458b53037cf5374170b36cf985ef724b0bdd",
+  5
+ ],
+ "output/pdf/mathematical-foundations-reader.pdf": [
+  "dbae4984af7a3fb1cb5210295b892d8689f75796ce0d37caa68e1721dfd68697",
+  28
+ ],
+ "output/pdf/mathematical-problem-solving-workflow.pdf": [
+  "94754850d9de050adc6ce623eeccf211e983d3b6250885eb5d9d766c6b8922bd",
+  87
+ ],
+ "output/pdf/mathematical-results-guide-current.pdf": [
+  "c1b01266a006342283907940ba91db02feebad21965e9c23b6b259db8bd99fe5",
+  86
+ ],
+ "output/pdf/mathematical-results-guide.pdf": [
+  "166dd75fc3f60b6f30feee8cbba46076bba28abc5aaaf3d33f8b1475e6ab15f1",
+  28
+ ],
+ "output/pdf/mgw-fixed-world-added-information.pdf": [
+  "2f20d8eb73a797503ddc0fb60e51b1fa305de339515157e2c46ecaeb180fc6e4",
+  9
+ ],
+ "output/pdf/nested-categorical-sources.pdf": [
+  "7d9ea559b888353b4923692047125bbf04db9c865663207bd0f06fba50188f4b",
+  10
+ ],
+ "output/pdf/normalized-shannon-arithmetic.pdf": [
+  "926336c659b8bae2eb21e097f0a8700d03759468558f90851a53d54eb42bf3c0",
+  5
+ ],
+ "output/pdf/numerical-assurance.pdf": [
+  "96e637b569e2cb0816ed443db8869b012d4bc8817e8432cddc5c3ec8b7d1e672",
+  23
+ ],
+ "output/pdf/pid-sensor-placement-and-galadriel-guide.pdf": [
+  "6eff233a3e46668a687345359bda7df5ada13d23fadb2c5e03e2a85ab74e7a5d",
+  49
+ ],
+ "output/pdf/pid2-represented-coordinate-assurance.pdf": [
+  "f80b6cc1e097c7e62b453d7bd1efa6a4f444b4e3f0af25966ae016f470ac5495",
+  19
+ ],
+ "output/pdf/post-publication-custody-2026-09-02.pdf": [
+  "a723a6f111df77f5767d163ac1406e5183977a84c054d70926222e07a82ac518",
+  6
+ ],
+ "output/pdf/prefix-mgw-bias-summary.pdf": [
+  "d30a1dc53e0a3fd421b3440341e3c75f0b0bc073475f1654751acd61f762057b",
+  1
+ ],
+ "output/pdf/prefix-mgw-bias.pdf": [
+  "96a056c12a7914cb8b94d4bd924d4e9d69c8a8d518060b266f95eb2e80e27e14",
+  14
+ ],
+ "output/pdf/prefix-mgw-mean.pdf": [
+  "5691d453a8f5e6a5ec06c1a7d76374f7846d0cbed56a6679519d12a589e88a39",
+  9
+ ],
+ "output/pdf/recorded-light-and-motion.pdf": [
+  "d726306e22b0a6d87b8fc7e1fff59851ebf4b87d6f79958cc1bb268335568798",
+  6
+ ],
+ "output/pdf/recorded-office-sensors.pdf": [
+  "6ff49c1c0c9b72f7ae1992bf51c2cf5f8fd9a4885027fad038073da2f2ae1840",
+  13
+ ],
+ "output/pdf/research-reader-contract-v2-draft/FAILED_UNQUALIFIED_DRAFT.pdf": [
+  "558a7aa3cae511677fdad7b940f10d46adcfdf637457a882b3bb04006e71934f",
+  5
+ ],
+ "output/pdf/robot-wrist-copied-target.pdf": [
+  "afdd99aa21ff7c13f50092b37a4ee9c34313acd705a2f89a73acb94c081dcc26",
+  6
+ ],
+ "output/pdf/robot-wrist-slope-signs.pdf": [
+  "dab226aa63fedab6c5a81999634b1932c7b83eaf42da7350f0f57fdd1d8ee951",
+  9
+ ],
+ "output/pdf/signed-log-certificate-enclosure.pdf": [
+  "76613f2c713c7ec5809d01cd14ba23bbe2e346cb41ef3f7317c2df6236d3b15a",
+  17
+ ],
+ "output/pdf/signed-motion-marginal-envelopes.pdf": [
+  "318b0e13801bbea600ee2157a42fa6ee3db42a6ee1aa61c26c0fb0d745a0e2a0",
+  8
+ ],
+ "output/pdf/source-coupling-compression.pdf": [
+  "95a4705e6f8ec213f71986b239767ea5c6bc99c539a259b73c6774389ac4b05a",
+  17
+ ],
+ "output/pdf/stopped-prefix-probability.pdf": [
+  "04ca91e122ce516f3dd56bd74c3a92dd6b9daff8977b5bd79701f194f2a22357",
+  9
+ ],
+ "output/pdf/strict-neighbour-count-geometry.pdf": [
+  "d691b34355f90c5d28bec58324c7286aa217e0a06bbfe8d71a04efac3afce653",
+  10
+ ],
+ "output/pdf/support-change-mi-cusp.pdf": [
+  "39e5abb22f3863e6017139baa5f909d60609fa67301512c92319571694920d03",
+  5
+ ],
+ "output/pdf/support-change-tolerant-averaged-sxpid-continuity.pdf": [
+  "997bab972e056ed66585635fda751a7c933340cc89fdb3f5884dec33e84b4f83",
+  12
+ ],
+ "output/pdf/sxpid3-source-marginal-and-bounded-audit.pdf": [
+  "df850fe1a9d87eb345c342f3330f8fe964dd193e6b9d89e129b27017f85ce4d8",
+  23
+ ],
+ "output/pdf/three-source-alphabet-counts.pdf": [
+  "5b096bac2c793285f92f66c75622d715afbf1bebfbbed21d4d731d6b4eea106a",
+  6
+ ],
+ "output/pdf/three-source-six-certificate-observations.pdf": [
+  "23558ea544286d8134f374551195de98201495caf89b59bc59a6fa3921648728",
+  10
+ ],
+ "output/pdf/three-source-supported-states.pdf": [
+  "33e490b6e2658558ee3a4839b88947d133f7afd1f0ecd7a7415883db1fc6458e",
+  8
+ ],
+ "output/pdf/three-source-w02.pdf": [
+  "a7d2590442d25d01b9eaf5dc5e40ee6846aa73575ae30a5305e5c2c38dcd6b43",
+  4
+ ],
+ "output/pdf/two-source-sxpid-count-atom-bridge.pdf": [
+  "81810546dba3718a04ace6b9d605bcef9c700a19acda9a59c04d9342df8ea7b5",
+  13
+ ],
+ "output/pdf/two-source-synergy-bound-example.pdf": [
+  "d2fdcc9d38968658fc1a4ea8cf9c2d8bc85de386d891398469f7b0161124c8b2",
+  4
+ ]
+}

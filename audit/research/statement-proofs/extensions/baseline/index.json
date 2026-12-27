@@ -1,0 +1,410 @@
+{
+  "PidOrder.positivePart": [
+    "Components",
+    "def"
+  ],
+  "PidOrder.negativePart": [
+    "Components",
+    "def"
+  ],
+  "PidOrder.signedDifference": [
+    "Components",
+    "def"
+  ],
+  "PidOrder.meanPositive": [
+    "Components",
+    "def"
+  ],
+  "PidOrder.meanNegative": [
+    "Components",
+    "def"
+  ],
+  "PidOrder.difference": [
+    "Components",
+    "theorem"
+  ],
+  "PidOrder.local_atom": [
+    "Components",
+    "theorem"
+  ],
+  "PidOrder.weighted_atom": [
+    "Components",
+    "theorem"
+  ],
+  "PidOrder.mean_atom": [
+    "Components",
+    "theorem"
+  ],
+  "PidOrder.component_cost": [
+    "Components",
+    "theorem"
+  ],
+  "PidOrder.local_components": [
+    "Components",
+    "theorem"
+  ],
+  "PidOrder.mean_components": [
+    "Components",
+    "theorem"
+  ],
+  "PidOrder.joint_identity": [
+    "Components",
+    "theorem"
+  ],
+  "PidOrder.full_sum": [
+    "Components",
+    "theorem"
+  ],
+  "PidOrder.source_expectation": [
+    "Components",
+    "theorem"
+  ],
+  "PidOrder.source_event": [
+    "Components",
+    "theorem"
+  ],
+  "PidOrder.sourceFunctional": [
+    "Components",
+    "def"
+  ],
+  "PidOrder.source_factor": [
+    "Components",
+    "theorem"
+  ],
+  "PidOrder.source_atom": [
+    "Components",
+    "theorem"
+  ],
+  "PidOrder.same_sources": [
+    "Components",
+    "theorem"
+  ],
+  "PidOrder.byTarget": [
+    "TargetChain",
+    "theorem"
+  ],
+  "PidOrder.numerator": [
+    "TargetChain",
+    "def"
+  ],
+  "PidOrder.byTargetEvent": [
+    "TargetChain",
+    "theorem"
+  ],
+  "PidOrder.bySourceEvent": [
+    "TargetChain",
+    "theorem"
+  ],
+  "PidOrder.firstLaw": [
+    "TargetChain",
+    "def"
+  ],
+  "PidOrder.secondLaw": [
+    "TargetChain",
+    "def"
+  ],
+  "PidOrder.prior": [
+    "TargetChain",
+    "def"
+  ],
+  "PidOrder.prior_eq": [
+    "TargetChain",
+    "theorem"
+  ],
+  "PidOrder.prior_nn": [
+    "TargetChain",
+    "theorem"
+  ],
+  "PidOrder.prior_bound": [
+    "TargetChain",
+    "theorem"
+  ],
+  "PidOrder.given": [
+    "TargetChain",
+    "def"
+  ],
+  "PidOrder.conditional_product": [
+    "TargetChain",
+    "theorem"
+  ],
+  "PidOrder.first_event": [
+    "TargetChain",
+    "theorem"
+  ],
+  "PidOrder.split_event": [
+    "TargetChain",
+    "theorem"
+  ],
+  "PidOrder.split_joint": [
+    "TargetChain",
+    "theorem"
+  ],
+  "PidOrder.split_marginal": [
+    "TargetChain",
+    "theorem"
+  ],
+  "PidOrder.supported_log": [
+    "TargetChain",
+    "theorem"
+  ],
+  "PidOrder.chain_local": [
+    "TargetChain",
+    "theorem"
+  ],
+  "PidOrder.chain_at_atom": [
+    "TargetChain",
+    "theorem"
+  ],
+  "PidOrder.chain_weighted": [
+    "TargetChain",
+    "theorem"
+  ],
+  "PidOrder.chain": [
+    "TargetChain",
+    "theorem"
+  ],
+  "PidOrder.acceptsSet": [
+    "AvailabilityOrder",
+    "def"
+  ],
+  "PidOrder.picked": [
+    "AvailabilityOrder",
+    "def"
+  ],
+  "PidOrder.picked_iff": [
+    "AvailabilityOrder",
+    "theorem"
+  ],
+  "PidOrder.empty_unavailable": [
+    "AvailabilityOrder",
+    "theorem"
+  ],
+  "PidOrder.accepted_mono": [
+    "AvailabilityOrder",
+    "theorem"
+  ],
+  "PidOrder.readings": [
+    "AvailabilityOrder",
+    "def"
+  ],
+  "PidOrder.readings_eq": [
+    "AvailabilityOrder",
+    "theorem"
+  ],
+  "PidOrder.sameGroup": [
+    "AvailabilityOrder",
+    "def"
+  ],
+  "PidOrder.pool": [
+    "AvailabilityOrder",
+    "def"
+  ],
+  "PidOrder.poolTarget": [
+    "AvailabilityOrder",
+    "def"
+  ],
+  "PidOrder.shared": [
+    "AvailabilityOrder",
+    "def"
+  ],
+  "PidOrder.pool_support": [
+    "AvailabilityOrder",
+    "theorem"
+  ],
+  "PidOrder.self_redundancy": [
+    "AvailabilityOrder",
+    "theorem"
+  ],
+  "PidOrder.empty_information": [
+    "AvailabilityOrder",
+    "theorem"
+  ],
+  "PidOrder.subset_sum": [
+    "AvailabilityOrder",
+    "theorem"
+  ],
+  "PidOrder.availableRisk": [
+    "AvailabilityOrder",
+    "def"
+  ],
+  "PidOrder.totalValue": [
+    "AvailabilityOrder",
+    "def"
+  ],
+  "PidOrder.increment": [
+    "AvailabilityOrder",
+    "def"
+  ],
+  "PidOrder.coverage": [
+    "AvailabilityOrder",
+    "def"
+  ],
+  "PidOrder.additional": [
+    "AvailabilityOrder",
+    "def"
+  ],
+  "PidOrder.total_information": [
+    "AvailabilityOrder",
+    "theorem"
+  ],
+  "PidOrder.total_atoms": [
+    "AvailabilityOrder",
+    "theorem"
+  ],
+  "PidOrder.weight_change": [
+    "AvailabilityOrder",
+    "theorem"
+  ],
+  "PidOrder.weight_range": [
+    "AvailabilityOrder",
+    "theorem"
+  ],
+  "PidOrder.incremental_atoms": [
+    "AvailabilityOrder",
+    "theorem"
+  ],
+  "PidOrder.one_more": [
+    "AvailabilityOrder",
+    "theorem"
+  ],
+  "PidOrder.low": [
+    "PairOrder",
+    "def"
+  ],
+  "PidOrder.left": [
+    "PairOrder",
+    "def"
+  ],
+  "PidOrder.right": [
+    "PairOrder",
+    "def"
+  ],
+  "PidOrder.high": [
+    "PairOrder",
+    "def"
+  ],
+  "PidOrder.nodes_two": [
+    "PairOrder",
+    "theorem"
+  ],
+  "PidOrder.order_two": [
+    "PairOrder",
+    "theorem"
+  ],
+  "PidOrder.same_two": [
+    "PairOrder",
+    "theorem"
+  ],
+  "PidOrder.pair_lower": [
+    "PairOrder",
+    "theorem"
+  ],
+  "PidOrder.pair_distinct": [
+    "PairOrder",
+    "theorem"
+  ],
+  "PidOrder.pair_events": [
+    "PairOrder",
+    "theorem"
+  ],
+  "PidOrder.pair_pool": [
+    "PairOrder",
+    "theorem"
+  ],
+  "PidOrder.pair_low": [
+    "PairOrder",
+    "theorem"
+  ],
+  "PidOrder.from_observation": [
+    "PairOrder",
+    "theorem"
+  ],
+  "PidOrder.pair_cumulatives": [
+    "PairOrder",
+    "theorem"
+  ],
+  "PidOrder.four_lower_sums": [
+    "PairOrder",
+    "theorem"
+  ],
+  "PidOrder.pair_atoms": [
+    "PairOrder",
+    "theorem"
+  ],
+  "PidOrder.pair_increment": [
+    "PairOrder",
+    "theorem"
+  ],
+  "PidOrder.pair_separate": [
+    "PairOrder",
+    "theorem"
+  ],
+  "PidOrder.fair": [
+    "MaskChecks",
+    "def"
+  ],
+  "PidOrder.allHere": [
+    "MaskChecks",
+    "def"
+  ],
+  "PidOrder.together": [
+    "MaskChecks",
+    "def"
+  ],
+  "PidOrder.fair_information": [
+    "MaskChecks",
+    "theorem"
+  ],
+  "PidOrder.always_copies": [
+    "MaskChecks",
+    "theorem"
+  ],
+  "PidOrder.tied_masks": [
+    "MaskChecks",
+    "theorem"
+  ],
+  "PidOrder.independent_masks": [
+    "MaskChecks",
+    "theorem"
+  ],
+  "PidOrder.constantGuess": [
+    "MaskChecks",
+    "def"
+  ],
+  "PidOrder.excluded_prediction": [
+    "MaskChecks",
+    "theorem"
+  ],
+  "PidOrder.pairBits": [
+    "MaskChecks",
+    "def"
+  ],
+  "PidOrder.xorTarget": [
+    "MaskChecks",
+    "def"
+  ],
+  "PidOrder.xor_low": [
+    "MaskChecks",
+    "theorem"
+  ],
+  "PidOrder.xor_ratio": [
+    "MaskChecks",
+    "theorem"
+  ],
+  "PidOrder.reveal": [
+    "MaskChecks",
+    "def"
+  ],
+  "PidOrder.reveal_target": [
+    "MaskChecks",
+    "theorem"
+  ],
+  "PidOrder.repeated_target": [
+    "MaskChecks",
+    "theorem"
+  ],
+  "PidOrder.unused_symbol": [
+    "MaskChecks",
+    "theorem"
+  ]
+}

@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "BoxBounds-001",
+    "stage": "earlier successful step",
+    "source": "b7be1559967713a433d4c53b46f4522bfbe5a0dd010fd77f30407495e96baa10",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "BoxBounds.olean",
+      "BoxBounds.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.077,
+    "bytes": 2779168768
+  },
+  {
+    "id": "BoxBounds-002",
+    "stage": "development error",
+    "source": "6fe5633601076b9cc470b1dad37c35baac8f45a3655d271e7f690f1799560ee0",
+    "diagnostic": "def428368507f3116db3c8d3e9d04fcbb645d095fe3dc1785d3c30ddc9c89e68",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "BoxBounds.olean",
+      "BoxBounds.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.264,
+    "bytes": 2742452224
+  },
+  {
+    "id": "BoxBounds-003",
+    "stage": "replayed source",
+    "source": "ad8a8f33d7dabaf9778f3fb74bd0802ac31215e9413e0f9a3f11fa6041b2ad01",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "BoxBounds.olean",
+      "BoxBounds.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.259,
+    "bytes": 2794045440
+  },
+  {
+    "id": "BoxChecks-001",
+    "stage": "earlier successful step",
+    "source": "752e798e6b31a6115e5d262a1ce3c6f90991b0332862f6d9619324a98138f3af",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "BoxChecks.olean",
+      "BoxChecks.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.128,
+    "bytes": 2721021952
+  },
+  {
+    "id": "BoxChecks-002",
+    "stage": "earlier successful step",
+    "source": "ceb1995659eb17500830796bd1e56238a810d1456a00b28bae0507f4db4a8618",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "BoxChecks.olean",
+      "BoxChecks.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.255,
+    "bytes": 2730754048
+  },
+  {
+    "id": "BoxChecks-003",
+    "stage": "replayed source",
+    "source": "6ff19cca42aa70eb609f6fb573b59bbb8ff1aebc9ae2df09cabe87d578582bf1",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "BoxChecks.olean",
+      "BoxChecks.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.222,
+    "bytes": 2731474944
+  },
+  {
+    "id": "BoxIntegral-001",
+    "stage": "development error",
+    "source": "c8d029092fe5354328d9e75bc57db1c45e39d7d4d6dd48d4813c837e643c7896",
+    "diagnostic": "0f2856dca81f1f7d5043259d9e96f596d2890f2e79144e9a548a6271e759e36c",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "BoxIntegral.olean",
+      "BoxIntegral.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.33,
+    "bytes": 2741846016
+  },
+  {
+    "id": "BoxIntegral-002",
+    "stage": "development error",
+    "source": "16c495e8d5691123c6dbdb586bd06681f02e47f6235e452009735fea24496a28",
+    "diagnostic": "ea3c9b6f2a65007a2fc01191ff3216b59026eefa848ca5e611f0d3f3143db6bd",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "BoxIntegral.olean",
+      "BoxIntegral.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.322,
+    "bytes": 2750218240
+  },
+  {
+    "id": "BoxIntegral-003",
+    "stage": "development error",
+    "source": "448631ba6b0ce3e7dd0c5b9c3f7b00bccea2749ea198cb8383bcc84c2633031d",
+    "diagnostic": "7a9678aa030f42e8edf8b1e3976932c1994f95cfa1795eff2c9461b28e8d17c5",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "BoxIntegral.olean",
+      "BoxIntegral.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.321,
+    "bytes": 2755166208
+  },
+  {
+    "id": "BoxIntegral-004",
+    "stage": "replayed source",
+    "source": "4f31821f4d65a51772af5679a3f2e62d1d782de8a5853484f1b62e24676d327f",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "BoxIntegral.olean",
+      "BoxIntegral.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.489,
+    "bytes": 2801631232
+  },
+  {
+    "id": "BoxOrder-001",
+    "stage": "earlier successful step",
+    "source": "1f44a2d1042b95e3ef0bb16d6664332fca08e0131ad8434dffb3d6bc31ad4ff7",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "BoxOrder.olean",
+      "BoxOrder.lean"
+    ],
+    "status": 0,
+    "elapsed": 8.735,
+    "bytes": 2237595648
+  },
+  {
+    "id": "BoxOrder-002",
+    "stage": "development error",
+    "source": "0b12861c335e36862b624f76b0daf1132212e6d90f6eea96a088fbfba259de64",
+    "diagnostic": "d964b1a50d565d39515afa558c9cfca44021a1071e80a15d440171dd7a5db927",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "BoxOrder.olean",
+      "BoxOrder.lean"
+    ],
+    "status": 1,
+    "elapsed": 1.89,
+    "bytes": 2217803776
+  },
+  {
+    "id": "BoxOrder-003",
+    "stage": "replayed source",
+    "source": "2efd6416c5e028fae25a95848166b38d1a29a9d36973824d1054900d47dff821",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "BoxOrder.olean",
+      "BoxOrder.lean"
+    ],
+    "status": 0,
+    "elapsed": 1.875,
+    "bytes": 2247704576
+  },
+  {
+    "id": "BoxSupport-001",
+    "stage": "earlier successful step",
+    "source": "ee7625856acb0f12e53cc92ddf655867adbbb0addb92c4e1dd0a91bc21edcfcc",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "BoxSupport.olean",
+      "BoxSupport.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.483,
+    "bytes": 2786983936
+  },
+  {
+    "id": "BoxSupport-002",
+    "stage": "replayed source",
+    "source": "45fffc42159e679cece28b4ba836aaace70db6c3d79df0d66edc59287cf84049",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "BoxSupport.olean",
+      "BoxSupport.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.51,
+    "bytes": 2790178816
+  },
+  {
+    "id": "BoxWrong-001",
+    "stage": "expected type error",
+    "source": "05481e82c481e876ffa835b1091a6907974058225a74aadbd0e2add8ad92554c",
+    "diagnostic": "fc4d98eb25ccd7b471a19455f0991e7e991ebbeb8788b02309866352aea558c5",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "BoxWrong.olean",
+      "BoxWrong.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.254,
+    "bytes": 2718531584
+  },
+  {
+    "id": "BoxWrong-002",
+    "stage": "malformed mutation, excluded",
+    "source": "bff616a5acf2129cf4bbeebf2bedebea22b0f6859aae4bdfcbc2f44c87f2ac1c",
+    "diagnostic": "8dfcf0a00ea7a02399d1c0bf750babb071e610130c459a66303f04a4bbd2b8d5",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "BoxWrong.olean",
+      "BoxWrong.lean"
+    ],
+    "status": 1,
+    "elapsed": 3.235,
+    "bytes": 2724151296
+  },
+  {
+    "id": "BoxWrong-003",
+    "stage": "expected type error",
+    "source": "07002bf7cc152aca6aeb71cf103d63b621af6fbc070e79c1a6fd969ed46d48c2",
+    "diagnostic": "27be232b2136ff2f0dfdc512eb65a4c374e6459f2366f3699d85b90be80d26a9",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "BoxWrong.olean",
+      "BoxWrong.lean"
+    ],
+    "status": 1,
+    "elapsed": 3.007,
+    "bytes": 2721366016
+  },
+  {
+    "id": "Differences-001",
+    "stage": "development error",
+    "source": "9a5cfa8055be80ee6aa652999d8fd7c7ac25196b11c0bd3a11b8d8e0db6d4c6d",
+    "diagnostic": "602da47e7e21f8a41268538fe73c7c40523e094f1f2afca956a0a0aba6588471",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Differences.olean",
+      "Differences.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.039,
+    "bytes": 2730475520
+  },
+  {
+    "id": "Differences-002",
+    "stage": "replayed source",
+    "source": "f7c98bf1297400628654b97bc559f841185e016b6742386a89df1bdc46e53491",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Differences.olean",
+      "Differences.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.182,
+    "bytes": 2782969856
+  },
+  {
+    "id": "Envelope-001",
+    "stage": "development error",
+    "source": "af58bca81d91e781e58e72e6e69a9dfa08d4740d34e769f4b2f78424c70b85cc",
+    "diagnostic": "5b77f7badb5dd0a184f6c4ffecdf6893c74a01cb36d7fb5b09d29613cf04067d",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Envelope.olean",
+      "Envelope.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.121,
+    "bytes": 2328657920
+  },
+  {
+    "id": "Envelope-002",
+    "stage": "development error",
+    "source": "195502c8844159230ec85c3047ef425241b9f9ceeb02b611a28c3eff4cff35d1",
+    "diagnostic": "213e53a59d4330d254e984fae52695ce590612885a02a46147bc25b25514684e",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Envelope.olean",
+      "Envelope.lean"
+    ],
+    "status": 1,
+    "elapsed": 1.996,
+    "bytes": 2321547264
+  },
+  {
+    "id": "Envelope-003",
+    "stage": "replayed source",
+    "source": "cebae369d3e03d2f4f2dd56de5ebab93ee440fae13b8f25cf880111851a7d2b7",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Envelope.olean",
+      "Envelope.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.229,
+    "bytes": 2375319552
+  },
+  {
+    "id": "LogGuarantee-001",
+    "stage": "replayed source",
+    "source": "e95c2e78bd4c8cefdca33478d4a0cc19a7373cabb05ff413e2169805f2566c7b",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "LogGuarantee.olean",
+      "LogGuarantee.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.175,
+    "bytes": 2790621184
+  },
+  {
+    "id": "LogSeries-001",
+    "stage": "replayed source",
+    "source": "0bac85db559dbc5efab11cd1401562536da24924f670dd71fb8d4a5b1754ebe4",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "LogSeries.olean",
+      "LogSeries.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.785,
+    "bytes": 2806906880
+  },
+  {
+    "id": "Mixture-001",
+    "stage": "replayed source",
+    "source": "ff1995ef1178de5c04edc7b22bf1485d0bbe81bb0dff4db60269ba0ede5325b4",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Mixture.olean",
+      "Mixture.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.418,
+    "bytes": 2792472576
+  },
+  {
+    "id": "MixtureApplication-001",
+    "stage": "replayed source",
+    "source": "03c1f3cdb643ed9d90f60922e5d621618f1e06469fa45bfa8c8ea89c3d2af37a",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "MixtureApplication.olean",
+      "MixtureApplication.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.27,
+    "bytes": 2785886208
+  },
+  {
+    "id": "Moment-001",
+    "stage": "replayed source",
+    "source": "e428fa438cefd46a14579f6d5bba2adf663b23f6704fbddeaf1107073963f9de",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Moment.olean",
+      "Moment.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.869,
+    "bytes": 2802679808
+  },
+  {
+    "id": "MomentApplication-001",
+    "stage": "development error",
+    "source": "c60b221d7be8d02502662bc240e4ef18a461bf89aac8a15d664e5fbc7362336e",
+    "diagnostic": "0afbb9f6d5c7b933d822e2af4bb3762a574d586889d2d4c08cd0b1f064e087fe",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "MomentApplication.olean",
+      "MomentApplication.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.225,
+    "bytes": 2722381824
+  },
+  {
+    "id": "MomentApplication-002",
+    "stage": "replayed source",
+    "source": "776baad0ccfc1e0d0dace33e0233cc0c7db72636f42f2b1da242dae0699e5cea",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "MomentApplication.olean",
+      "MomentApplication.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.308,
+    "bytes": 2774335488
+  },
+  {
+    "id": "Nested-001",
+    "stage": "development error",
+    "source": "01ab162df33b4fd98520d905ccb11a48f67900597aa968939aaa40c42ae035f1",
+    "diagnostic": "ea071514f2570a17ce47263defb7beba12fb8cd3a4edd77bae1e724e89586815",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Nested.olean",
+      "Nested.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.254,
+    "bytes": 2742009856
+  },
+  {
+    "id": "Nested-002",
+    "stage": "replayed source",
+    "source": "6889ac294783f6b5cf4360d383569b4f754f7a91cacd039ea3a021ca68b8fea7",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Nested.olean",
+      "Nested.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.282,
+    "bytes": 2797486080
+  },
+  {
+    "id": "OddBounds-001",
+    "stage": "replayed source",
+    "source": "88b3134a0db1f58ad316b466260b3e35eb70ead96dd214b234e2630a64c3cb07",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "OddBounds.olean",
+      "OddBounds.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.04,
+    "bytes": 2786459648
+  },
+  {
+    "id": "OddPrimitive-001",
+    "stage": "development error",
+    "source": "f2925cbc7a5bb74a0b632555333995864277fb1a7b2fc12cb00b2467375c2ad2",
+    "diagnostic": "a5eb4e9f20af97c5bc12e4b9f8af05ed481cd10ff073a8fd27a4469697b4766d",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "OddPrimitive.olean",
+      "OddPrimitive.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.133,
+    "bytes": 2772762624
+  },
+  {
+    "id": "OddPrimitive-002",
+    "stage": "development error",
+    "source": "642a7e6ff2b28640461c1d41d33c7bd88b5d6eb97f88508d867c60755cd3fa44",
+    "diagnostic": "4d06821c5a9b444d4f9b91efda5f83262b3eae769286f30089dc31defedc59e0",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "OddPrimitive.olean",
+      "OddPrimitive.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.079,
+    "bytes": 2774728704
+  },
+  {
+    "id": "OddPrimitive-003",
+    "stage": "replayed source",
+    "source": "9dde8b19925217ee8c2e910631739b543d0f62377ea6975a97ec005ceef19c1d",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "OddPrimitive.olean",
+      "OddPrimitive.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.199,
+    "bytes": 2828451840
+  },
+  {
+    "id": "OddShift-001",
+    "stage": "replayed source",
+    "source": "152a4e86f9f8f319bafcaf130cfe9845389cf041877eed5aa3084f383eadaaee",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "OddShift.olean",
+      "OddShift.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.295,
+    "bytes": 2794389504
+  },
+  {
+    "id": "Permutation-001",
+    "stage": "replayed source",
+    "source": "cef4feeeb40fe6f926900c66aa39c3f9c8aa8bf13566131631642fa4420bce18",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Permutation.olean",
+      "Permutation.lean"
+    ],
+    "status": 0,
+    "elapsed": 1.79,
+    "bytes": 2239660032
+  },
+  {
+    "id": "PositiveDifference-001",
+    "stage": "development error",
+    "source": "695ab1d48aa1ab2f0b656152b60a4d0504046df9f8e6fea78bbcff028adbe74e",
+    "diagnostic": "015fd1e750ff15af1f54c7cbba97406778af3acba4dbf28fd7b6f40d8942608a",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "PositiveDifference.olean",
+      "PositiveDifference.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.144,
+    "bytes": 2752774144
+  },
+  {
+    "id": "PositiveDifference-002",
+    "stage": "replayed source",
+    "source": "bb5da8cf778523f585d59d405b40c45446619eae04b0005f74a0eaca5197748f",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "PositiveDifference.olean",
+      "PositiveDifference.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.212,
+    "bytes": 2802679808
+  },
+  {
+    "id": "Quadratic-001",
+    "stage": "development error",
+    "source": "243f4ca1af15b71d13a028bcc659b75949323a1da461c790c6d0f4afb6e41057",
+    "diagnostic": "13b9848d7e975537c450875562bc642d0e0eeac6e55d7bf78b368b5c72468ee8",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Quadratic.olean",
+      "Quadratic.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.317,
+    "bytes": 2749710336
+  },
+  {
+    "id": "Quadratic-002",
+    "stage": "development error",
+    "source": "1f4627b0add316eb832d3c7de17a1922bd5123f7f1bc6f6b6c64490854d140f5",
+    "diagnostic": "13b9848d7e975537c450875562bc642d0e0eeac6e55d7bf78b368b5c72468ee8",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Quadratic.olean",
+      "Quadratic.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.276,
+    "bytes": 2750119936
+  },
+  {
+    "id": "Quadratic-003",
+    "stage": "replayed source",
+    "source": "54dd4e37c1e1cbd4616ebe5599d856a3a86e6301b508372999c7329c1e622e6a",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Quadratic.olean",
+      "Quadratic.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.185,
+    "bytes": 2799190016
+  },
+  {
+    "id": "Quadrature-001",
+    "stage": "replayed source",
+    "source": "845b5f725549286ff7dc7155763cc1787a0f9db02178a51054becc021a7a0b1e",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Quadrature.olean",
+      "Quadrature.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.024,
+    "bytes": 2790637568
+  },
+  {
+    "id": "RangeReduction-001",
+    "stage": "replayed source",
+    "source": "4c8b2a794914e2e7f89bc1c989dd80b2a87f29f7f45e294bb9bd22829c86edf5",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "RangeReduction.olean",
+      "RangeReduction.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.366,
+    "bytes": 2799583232
+  },
+  {
+    "id": "RationalPair-001",
+    "stage": "development error",
+    "source": "057d1d8874f57bf73606cbdffbffa2fda0f3bf178e730f25c0d6b1c2c8955fe3",
+    "diagnostic": "dc86a5cfb52a229c7877492b3187c62e37114c903fb644811e26b55c30781e4a",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "RationalPair.olean",
+      "RationalPair.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.075,
+    "bytes": 2752921600
+  },
+  {
+    "id": "RationalPair-002",
+    "stage": "replayed source",
+    "source": "d991ae0ae61de776c80c00b4c4080232badcf4e0ae24be238461f9fbd3cc69d7",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "RationalPair.olean",
+      "RationalPair.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.106,
+    "bytes": 2805776384
+  },
+  {
+    "id": "Relabel-001",
+    "stage": "development error",
+    "source": "f8d78031bb41d8d6cb304a373b223fcf151526ca088f7356d86b263eeec5e543",
+    "diagnostic": "0ecfdd872611812b8e39e75926283dbe4aff35d190b3604e7a8218ed89de0ea3",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Relabel.olean",
+      "Relabel.lean"
+    ],
+    "status": 1,
+    "elapsed": 1.722,
+    "bytes": 2210693120
+  },
+  {
+    "id": "Relabel-002",
+    "stage": "replayed source",
+    "source": "c7185f0669eef508e702d3649e846d4cc66b326dd735437932189984fd4e1dd7",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Relabel.olean",
+      "Relabel.lean"
+    ],
+    "status": 0,
+    "elapsed": 1.762,
+    "bytes": 2241134592
+  },
+  {
+    "id": "SmallWidth-001",
+    "stage": "development error",
+    "source": "057b585e31a2a79def75355cfc247325539a812eb749e4d3e370df2bc384594d",
+    "diagnostic": "ef0fecfdb808236d1b6d66c9ae9e85e521a6dff95e85d30453e628d605d33685",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "SmallWidth.olean",
+      "SmallWidth.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.373,
+    "bytes": 2759032832
+  },
+  {
+    "id": "SmallWidth-002",
+    "stage": "earlier successful step",
+    "source": "63b741dc2e5ca8fa46f3177c9fe8d446f55b5dc76c06b18f710258240589e7a6",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "SmallWidth.olean",
+      "SmallWidth.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.389,
+    "bytes": 2811510784
+  },
+  {
+    "id": "SmallWidth-003",
+    "stage": "replayed source",
+    "source": "42e7171203681c63bfeee017cf62a3b3e9177cba95259ff722a5b33aba7abb5f",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "SmallWidth.olean",
+      "SmallWidth.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.699,
+    "bytes": 2834579456
+  },
+  {
+    "id": "StrictPrimitive-001",
+    "stage": "development error",
+    "source": "eb19fbdcd48696625d5cfd9a9412cc0807ab64056e3d5bd78f03e3ec86e6b550",
+    "diagnostic": "5fa66f993428ddf06483e4f67e53c09b8a8c6b73dc73fd4eb25d963b0369bb80",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "StrictPrimitive.olean",
+      "StrictPrimitive.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.453,
+    "bytes": 2745188352
+  },
+  {
+    "id": "StrictPrimitive-002",
+    "stage": "replayed source",
+    "source": "a076756426ca0db5cf5f306fceacaccc35587a4d6e22fe84a6cfca30c195fd67",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "StrictPrimitive.olean",
+      "StrictPrimitive.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.503,
+    "bytes": 2798731264
+  },
+  {
+    "id": "Switch-001",
+    "stage": "development error",
+    "source": "30e61b4da290ae0a61d4d771666c98e1ce2a06542f47e6f7b1f03ce7393a15eb",
+    "diagnostic": "7754e66acc459ac18dc5d22380221c94cfbe8c81a371ae87a9fa8719cbcd23fa",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Switch.olean",
+      "Switch.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.169,
+    "bytes": 2366586880
+  },
+  {
+    "id": "Switch-002",
+    "stage": "development error",
+    "source": "fc005b1e88289df02837df7b8793f67ea9d0fe9a17419954fd1da0639227c5b0",
+    "diagnostic": "0e1e5ba8ac68a1733c585d183a58985d6e040ade8d59c2ab981279b35b946d1c",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Switch.olean",
+      "Switch.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.216,
+    "bytes": 2363244544
+  },
+  {
+    "id": "Switch-003",
+    "stage": "replayed source",
+    "source": "6bcc3131d4ba416cea92be4569a8ca725ca3e1327d3640342b882eadbaa47f78",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Switch.olean",
+      "Switch.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.276,
+    "bytes": 2401271808
+  },
+  {
+    "id": "SwitchRate-001",
+    "stage": "development error",
+    "source": "74ed1c84a3cb2e736186588510f2c8b2430fb8403a8b9147509a6d262e84add2",
+    "diagnostic": "7a083adbd15d8864eaf038426e56df671942b884d51df1cde1242624c5e6fbaa",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "SwitchRate.olean",
+      "SwitchRate.lean"
+    ],
+    "status": 1,
+    "elapsed": 1.816,
+    "bytes": 2325200896
+  },
+  {
+    "id": "SwitchRate-002",
+    "stage": "development error",
+    "source": "e7761207ac862731599dad2ef220930a72f9050df9b3510cf447d0147de7be22",
+    "diagnostic": "29924dee98f0aed35942599fad146b971725953031e782b3184598bb3047a17e",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "SwitchRate.olean",
+      "SwitchRate.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.025,
+    "bytes": 2326970368
+  },
+  {
+    "id": "SwitchRate-003",
+    "stage": "development error",
+    "source": "e8ca92e2c08ef53d444c1bc02a0fec5f89606f6c72279711ef20dedbe72d62fa",
+    "diagnostic": "43181e43bb7de1e0996ffc169aa3239c339c0640f1aead00edf7212129fc57db",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "SwitchRate.olean",
+      "SwitchRate.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.976,
+    "bytes": 2329362432
+  },
+  {
+    "id": "SwitchRate-004",
+    "stage": "replayed source",
+    "source": "536c68767e50fef9ae4dbd2f25ca137cc92cd76cecb4357820759d7bc00c40a7",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "SwitchRate.olean",
+      "SwitchRate.lean"
+    ],
+    "status": 0,
+    "elapsed": 1.954,
+    "bytes": 2367488000
+  },
+  {
+    "id": "TaylorAtom-001",
+    "stage": "development error",
+    "source": "3bc3725cd89291835f823d555bf914e62a856d8469f7d8f377e5720a4db07be9",
+    "diagnostic": "3731ba9fb0a3bac314bac6ed169e68f09b5e921ef4a4826119b20de3efcd6d94",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "TaylorAtom.olean",
+      "TaylorAtom.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.295,
+    "bytes": 2740174848
+  },
+  {
+    "id": "TaylorAtom-002",
+    "stage": "replayed source",
+    "source": "89fb372d6337845c5c86b6ea01d0e197b8924be40931e96bb9bd986fde28fdc4",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "TaylorAtom.olean",
+      "TaylorAtom.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.308,
+    "bytes": 2785345536
+  },
+  {
+    "id": "TaylorBounds-001",
+    "stage": "replayed source",
+    "source": "c81552a3faf78fc81423775d89d1a34bd5b034371f6f95fad2184484149ddf9f",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "TaylorBounds.olean",
+      "TaylorBounds.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.252,
+    "bytes": 2793963520
+  },
+  {
+    "id": "TaylorPair-001",
+    "stage": "development error",
+    "source": "9a1c319661bf08114cc69b608ad6e6efc20d01d86e58e4a01375004795604019",
+    "diagnostic": "a3bac76257ff03c254b1a112c4dc2edec3cd27cdfc4bbb65792fad3c1ab0f4fe",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "TaylorPair.olean",
+      "TaylorPair.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.332,
+    "bytes": 2755051520
+  },
+  {
+    "id": "TaylorPair-002",
+    "stage": "development error",
+    "source": "873912959d2e39bba68634f560aa895d2102c2e2a4600cc1667ed005f5369cad",
+    "diagnostic": "2acea39699a849044b2d2cab938b561959854995e6529991f0668676780cc55e",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "TaylorPair.olean",
+      "TaylorPair.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.488,
+    "bytes": 2755739648
+  },
+  {
+    "id": "TaylorPair-003",
+    "stage": "replayed source",
+    "source": "1d31e787bc66d2ae5a86bff96bcf39a2e6a4f58587c7e4e25d57b5a34acd5b74",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "TaylorPair.olean",
+      "TaylorPair.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.431,
+    "bytes": 2807005184
+  },
+  {
+    "id": "TaylorPolynomial-001",
+    "stage": "development error",
+    "source": "0709f158da77c84828e77ef16a94b9c0762ab826e1ea5dcea8db7883243a2c3b",
+    "diagnostic": "db01601d496ebf9d5c7248e86fc25b6957038d43985f1edb2896f96907ad1c72",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "TaylorPolynomial.olean",
+      "TaylorPolynomial.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.348,
+    "bytes": 2743877632
+  },
+  {
+    "id": "TaylorPolynomial-002",
+    "stage": "replayed source",
+    "source": "c97b6c2b55d98f51cbfb735088a84bc60ef8d87d51468174dd83ab8f735e0bc2",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "TaylorPolynomial.olean",
+      "TaylorPolynomial.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.221,
+    "bytes": 2795782144
+  },
+  {
+    "id": "TaylorShift-001",
+    "stage": "replayed source",
+    "source": "9a243fb1837cd3187b0f53752aebb1ef8cfe8d32046e534d3129a8c0e22465b5",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "TaylorShift.olean",
+      "TaylorShift.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.485,
+    "bytes": 2796027904
+  },
+  {
+    "id": "WidthDomain-001",
+    "stage": "replayed source",
+    "source": "875d1d82aae9291c5623991ad3e990baeb11354f713535ddb54652f52d4f70df",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "WidthDomain.olean",
+      "WidthDomain.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.24,
+    "bytes": 2803023872
+  },
+  {
+    "id": "XorAtoms-001",
+    "stage": "development error",
+    "source": "ff1880a090b9d9c5dc1aa5313b034159664eb6e78da52a820d4dbfbd6cf64884",
+    "diagnostic": "e371648e80782ef9eaa9dff76c05c6dc9062068f37f91fb9dd36e0ac331f9c72",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "XorAtoms.olean",
+      "XorAtoms.lean"
+    ],
+    "status": 1,
+    "elapsed": 2.158,
+    "bytes": 2226257920
+  },
+  {
+    "id": "XorAtoms-002",
+    "stage": "development error",
+    "source": "abd3d72f427eddb8565ff7d5e2bdbdc4cea98793a2bde015b74524d18e56f1b8",
+    "diagnostic": "7d2f209d2db70c6351ab7933e7fb0ff9518400c4a51e24e69cc79aa9ffe69f45",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "XorAtoms.olean",
+      "XorAtoms.lean"
+    ],
+    "status": 1,
+    "elapsed": 1.969,
+    "bytes": 2226339840
+  },
+  {
+    "id": "XorAtoms-003",
+    "stage": "development error",
+    "source": "0db99b38278ec987f3b0339a140551029d3a273423621f845d59c1cc2f9c47a3",
+    "diagnostic": "e251cb0ad7daf4dcb0428fabeaef8fe65df838d502cf3ef54b5ee113042c894b",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "XorAtoms.olean",
+      "XorAtoms.lean"
+    ],
+    "status": 1,
+    "elapsed": 1.984,
+    "bytes": 2228862976
+  },
+  {
+    "id": "XorAtoms-004",
+    "stage": "replayed source",
+    "source": "b55a4b474d261e030fde7fa1eafd0591f5bc3bbc0f45e730f36d95fe7b6987a8",
+    "diagnostic": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "argv": [
+      "lean",
+      "-DwarningAsError=true",
+      "-o",
+      "XorAtoms.olean",
+      "XorAtoms.lean"
+    ],
+    "status": 0,
+    "elapsed": 2.016,
+    "bytes": 2255618048
+  }
+]

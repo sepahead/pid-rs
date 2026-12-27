@@ -1,0 +1,88 @@
+Availability.lean:30:69: error: unsolved goals
+K : Type u_1
+M : Type u_2
+O : Type u_4
+A : M → K → O
+m j : M
+k l : K
+⊢ j = m → (A j l = A m k ↔ A m l = A m k)
+Availability.lean:46:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x ∈ ?m.39, ∑ y ∈ ?m.40, ?m.41 x y
+in the target expression
+  ∑ z with revealed A z = revealed A (m, k) ∧ T z.2 = y, W.p z.1 * P.p z.2 =
+    W.p m * ∑ a, if A m a = A m k ∧ T a = y then P.p a else 0
+
+K : Type u_1
+inst✝¹ : Fintype K
+M : Type u_2
+inst✝ : Fintype M
+Y : Type u_3
+O : Type u_4
+P : Law K
+W : Law M
+T : K → Y
+A : M → K → O
+m : M
+k : K
+y : Y
+⊢ ∑ z with revealed A z = revealed A (m, k) ∧ T z.2 = y, W.p z.1 * P.p z.2 =
+    W.p m * ∑ a, if A m a = A m k ∧ T a = y then P.p a else 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    fun a => instDecidableAnd
+  has type
+    (a : M × K) → Decidable (revealed A a = revealed A (m, k) ∧ answer T a = y)
+  but is expected to have type
+    DecidablePred fun k_1 => revealed A k_1 = revealed A (m, k) ∧ T k_1.2 = y
+  in the application
+    @filter (M × K) (fun k_1 => revealed A k_1 = revealed A (m, k) ∧ T k_1.2 = y) fun a => instDecidableAnd
+Availability.lean:45:32: error: This simp argument is unused:
+  Fintype.sum_prod_type
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [joint, sum_filter, revealed_eq, independent, answer]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Availability.lean:45:55: error: This simp argument is unused:
+  revealed_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [joint, sum_filter, Fintype.sum_prod_type, independent, answer]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Availability.lean:127:8: error: typeclass instance problem is stuck
+  AddCommMagma ?m.79
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `AddCommMagma` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+Availability.lean:125:71: error: This simp argument is unused:
+  when_absent
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fintype.sum_bool, ← mul_sub, when_both, when_second_only, sub_self, mul_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Availability.lean:126:4: error: This simp argument is unused:
+  sub_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fintype.sum_bool, ← mul_sub, when_both, when_second_only, when_absent, mul_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Availability.lean:126:14: error: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fintype.sum_bool, ← mul_sub, when_both, when_second_only, when_absent, sub_self, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Availability.lean:126:24: error: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fintype.sum_bool, ← mul_sub, when_both, when_second_only, when_absent, sub_self, mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -1,0 +1,70 @@
+PairOrder.lean:36:42: error: unsolved goals
+case refine_1.inl
+⊢ ⟨{{false}, {true}}, low._proof_1⟩ ≤ ⟨{{false}, {true}}, low._proof_1⟩
+
+case refine_1.inr.inl
+⊢ ⟨{{false}}, ⋯⟩ ≤ ⟨{{false}, {true}}, low._proof_1⟩ ↔ ⟨{{false}}, ⋯⟩ = ⟨{{false}, {true}}, low._proof_1⟩
+
+case refine_1.inr.inr.inl
+⊢ ⟨{{true}}, ⋯⟩ ≤ ⟨{{false}, {true}}, low._proof_1⟩ ↔ ⟨{{true}}, ⋯⟩ = ⟨{{false}, {true}}, low._proof_1⟩
+
+case refine_1.inr.inr.inr
+⊢ ⟨{{false, true}}, ⋯⟩ ≤ ⟨{{false}, {true}}, low._proof_1⟩ ↔ ⟨{{false, true}}, ⋯⟩ = ⟨{{false}, {true}}, low._proof_1⟩
+
+case refine_2.inl
+⊢ ⟨{{false}, {true}}, low._proof_1⟩ ≤ ⟨{{false}}, ⋯⟩
+
+case refine_2.inr.inl
+⊢ ⟨{{false}}, ⋯⟩ ≤ ⟨{{false}}, ⋯⟩
+
+case refine_2.inr.inr.inl
+⊢ ⟨{{true}}, ⋯⟩ ≤ ⟨{{false}}, ⋯⟩ ↔ ⟨{{true}}, ⋯⟩ = ⟨{{false}, {true}}, low._proof_1⟩ ∨ ⟨{{true}}, ⋯⟩ = ⟨{{false}}, ⋯⟩
+
+case refine_2.inr.inr.inr
+⊢ ⟨{{false, true}}, ⋯⟩ ≤ ⟨{{false}}, ⋯⟩ ↔
+    ⟨{{false, true}}, ⋯⟩ = ⟨{{false}, {true}}, low._proof_1⟩ ∨ ⟨{{false, true}}, ⋯⟩ = ⟨{{false}}, ⋯⟩
+
+case refine_3.inl
+⊢ ⟨{{false}, {true}}, low._proof_1⟩ ≤ ⟨{{true}}, ⋯⟩
+
+case refine_3.inr.inl
+⊢ ⟨{{false}}, ⋯⟩ ≤ ⟨{{true}}, ⋯⟩ ↔ ⟨{{false}}, ⋯⟩ = ⟨{{false}, {true}}, low._proof_1⟩ ∨ ⟨{{false}}, ⋯⟩ = ⟨{{true}}, ⋯⟩
+
+case refine_3.inr.inr.inl
+⊢ ⟨{{true}}, ⋯⟩ ≤ ⟨{{true}}, ⋯⟩
+
+case refine_3.inr.inr.inr
+⊢ ⟨{{false, true}}, ⋯⟩ ≤ ⟨{{true}}, ⋯⟩ ↔
+    ⟨{{false, true}}, ⋯⟩ = ⟨{{false}, {true}}, low._proof_1⟩ ∨ ⟨{{false, true}}, ⋯⟩ = ⟨{{true}}, ⋯⟩
+
+case refine_4.inl
+⊢ ⟨{{false}, {true}}, low._proof_1⟩ ≤ ⟨{{false, true}}, ⋯⟩
+
+case refine_4.inr.inl
+⊢ ⟨{{false}}, ⋯⟩ ≤ ⟨{{false, true}}, ⋯⟩
+
+case refine_4.inr.inr.inl
+⊢ ⟨{{true}}, ⋯⟩ ≤ ⟨{{false, true}}, ⋯⟩
+
+case refine_4.inr.inr.inr
+⊢ ⟨{{false, true}}, ⋯⟩ ≤ ⟨{{false, true}}, ⋯⟩
+PairOrder.lean:39:10: error: This simp argument is unused:
+  show ∀ x y : Node Bool, x ≤ y ↔ before x.val y.val from fun _ _ => Iff.rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [before, low, left, right, high, picked]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PairOrder.lean:40:6: error: This simp argument is unused:
+  before
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [show ∀ x y : Node Bool, x ≤ y ↔ before x.val y.val from fun _ _ => Iff.rfl, low, left, right, high,
+    picked]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PairOrder.lean:43:89: error: unsolved goals
+⊢ ⟨{{false}, {true}}, low._proof_1⟩ ≠ ⟨{{false}}, ⋯⟩ ∧
+    ⟨{{false}, {true}}, low._proof_1⟩ ≠ ⟨{{true}}, ⋯⟩ ∧
+      ⟨{{false}, {true}}, low._proof_1⟩ ≠ ⟨{{false, true}}, ⋯⟩ ∧
+        ⟨{{false}}, ⋯⟩ ≠ ⟨{{true}}, ⋯⟩ ∧ ⟨{{false}}, ⋯⟩ ≠ ⟨{{false, true}}, ⋯⟩ ∧ ⟨{{true}}, ⋯⟩ ≠ ⟨{{false, true}}, ⋯⟩

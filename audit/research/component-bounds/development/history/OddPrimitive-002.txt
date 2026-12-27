@@ -1,0 +1,7 @@
+OddPrimitive.lean:24:31: error: This simp argument is unused:
+  Nat.add_sub_cancel
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.succ_sub_one, he, Nat.cast_mul, div_eq_mul_inv] at hl hr h1 h2 ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

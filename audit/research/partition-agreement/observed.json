@@ -1,0 +1,4814 @@
+{
+ "runs": {
+  "20261025-1-each": {
+   "bins": {
+    "D": 0.0,
+    "VI": 0.0,
+    "VI_bound": 0.0,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0,
+    "bound": 0.0,
+    "cells": [
+     1883120,
+     0,
+     0,
+     116880
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883120,
+     "identity": 0,
+     "reversed": 2000000,
+     "silent": 116880
+    },
+    "false_rate": 0.0,
+    "first": 0.0,
+    "miss_rate": 0.0,
+    "second": 0.0
+   },
+   "ids": [
+    "33048927f45809e31d5ce3444fdfeb4adf1ac6d4ef82b88a8237fc25cd0d01c9",
+    "33048927f45809e31d5ce3444fdfeb4adf1ac6d4ef82b88a8237fc25cd0d01c9"
+   ],
+   "observed": [
+    116880,
+    116880,
+    0,
+    0,
+    0,
+    0,
+    1000
+   ],
+   "train": {
+    "D": 0.0,
+    "best": 0.0,
+    "bound": 0.0,
+    "conditional_bound": 0.0,
+    "groups": 1000,
+    "literal": 0.0
+   }
+  },
+  "20261025-1-list": {
+   "bins": {
+    "D": 0.0,
+    "VI": 0.0,
+    "VI_bound": 0.0,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0,
+    "bound": 0.0,
+    "cells": [
+     1883120,
+     0,
+     0,
+     116880
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883120,
+     "identity": 0,
+     "reversed": 2000000,
+     "silent": 116880
+    },
+    "false_rate": 0.0,
+    "first": 0.0,
+    "miss_rate": 0.0,
+    "second": 0.0
+   },
+   "ids": [
+    "33048927f45809e31d5ce3444fdfeb4adf1ac6d4ef82b88a8237fc25cd0d01c9",
+    "33048927f45809e31d5ce3444fdfeb4adf1ac6d4ef82b88a8237fc25cd0d01c9"
+   ],
+   "observed": [
+    116880,
+    116880,
+    0,
+    0,
+    0,
+    0,
+    1000
+   ],
+   "train": {
+    "D": 0.0,
+    "best": 0.0,
+    "bound": 0.0,
+    "conditional_bound": 0.0,
+    "groups": 1000,
+    "literal": 0.0
+   }
+  },
+  "20261025-2-each": {
+   "bins": {
+    "D": 0.2322359766328579,
+    "VI": 0.3286575107271997,
+    "VI_bound": 0.23707628043852114,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.054813,
+    "bound": 0.16752284590211464,
+    "cells": [
+     1828307,
+     54817,
+     54809,
+     62067
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883124,
+     "identity": 109626,
+     "reversed": 1890374,
+     "silent": 116876
+    },
+    "false_rate": 0.029109607227139584,
+    "first": 0.11611242924145392,
+    "miss_rate": 0.4689499982887847,
+    "second": 0.11612354739140397
+   },
+   "ids": [
+    "6fe624606506c9c1f5be7cadf6614ae6b6289ead334b5b36267b55df5f0bbd43",
+    "5ccba456b1b03f305842f8dc351532a3b5a50552cb42aa307ee00dc3618bdfb0"
+   ],
+   "observed": [
+    116876,
+    116884,
+    58065,
+    58073,
+    18540,
+    18548,
+    500
+   ],
+   "train": {
+    "D": 0.6931471805599453,
+    "best": 0.5,
+    "bound": 0.5,
+    "conditional_bound": 0.5,
+    "groups": 500,
+    "literal": 0.5
+   }
+  },
+  "20261025-2-list": {
+   "bins": {
+    "D": 0.2322359766328579,
+    "VI": 0.3286575107271997,
+    "VI_bound": 0.23707628043852114,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.054813,
+    "bound": 0.16752284590211464,
+    "cells": [
+     1828307,
+     54817,
+     54809,
+     62067
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883124,
+     "identity": 109626,
+     "reversed": 1890374,
+     "silent": 116876
+    },
+    "false_rate": 0.029109607227139584,
+    "first": 0.11611242924145392,
+    "miss_rate": 0.4689499982887847,
+    "second": 0.11612354739140397
+   },
+   "ids": [
+    "6fe624606506c9c1f5be7cadf6614ae6b6289ead334b5b36267b55df5f0bbd43",
+    "5ccba456b1b03f305842f8dc351532a3b5a50552cb42aa307ee00dc3618bdfb0"
+   ],
+   "observed": [
+    116876,
+    116884,
+    58065,
+    58073,
+    18540,
+    18548,
+    500
+   ],
+   "train": {
+    "D": 0.6931471805599453,
+    "best": 0.5,
+    "bound": 0.5,
+    "conditional_bound": 0.5,
+    "groups": 500,
+    "literal": 0.5
+   }
+  },
+  "20261025-4-each": {
+   "bins": {
+    "D": 0.32544775621138966,
+    "VI": 0.4078574091150555,
+    "VI_bound": 0.2942069307600559,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.081755,
+    "bound": 0.2347609319773061,
+    "cells": [
+     1801372,
+     81770,
+     81740,
+     35118
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883142,
+     "identity": 163510,
+     "reversed": 1836490,
+     "silent": 116858
+    },
+    "false_rate": 0.043422110494057274,
+    "first": 0.16270303109744835,
+    "miss_rate": 0.699481421896661,
+    "second": 0.16274472511394128
+   },
+   "ids": [
+    "f4ec679e627c7e629b97b40a6132265cb82549e55e013eec9759538e00fa3c84",
+    "bd9a49ab09e0e2a83f842b534f22296085b53f79a5dbd9affcc53d4246a68b3a"
+   ],
+   "observed": [
+    116858,
+    116888,
+    87025,
+    87055,
+    32046,
+    32076,
+    250
+   ],
+   "train": {
+    "D": 1.3862943611198906,
+    "best": 0.75,
+    "bound": 1.0,
+    "conditional_bound": 0.75,
+    "groups": 250,
+    "literal": 0.75
+   }
+  },
+  "20261025-4-list": {
+   "bins": {
+    "D": 0.32544775621138966,
+    "VI": 0.4078574091150555,
+    "VI_bound": 0.2942069307600559,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.081755,
+    "bound": 0.2347609319773061,
+    "cells": [
+     1801372,
+     81770,
+     81740,
+     35118
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883142,
+     "identity": 163510,
+     "reversed": 1836490,
+     "silent": 116858
+    },
+    "false_rate": 0.043422110494057274,
+    "first": 0.16270303109744835,
+    "miss_rate": 0.699481421896661,
+    "second": 0.16274472511394128
+   },
+   "ids": [
+    "f4ec679e627c7e629b97b40a6132265cb82549e55e013eec9759538e00fa3c84",
+    "bd9a49ab09e0e2a83f842b534f22296085b53f79a5dbd9affcc53d4246a68b3a"
+   ],
+   "observed": [
+    116858,
+    116888,
+    87025,
+    87055,
+    32046,
+    32076,
+    250
+   ],
+   "train": {
+    "D": 1.3862943611198906,
+    "best": 0.75,
+    "bound": 1.0,
+    "conditional_bound": 0.75,
+    "groups": 250,
+    "literal": 0.75
+   }
+  },
+  "20261025-8-each": {
+   "bins": {
+    "D": 0.3697772411413407,
+    "VI": 0.43393693706105374,
+    "VI_bound": 0.3130193335782642,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.095823,
+    "bound": 0.2667378960141073,
+    "cells": [
+     1787242,
+     95880,
+     95766,
+     21112
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883122,
+     "identity": 191646,
+     "reversed": 1808354,
+     "silent": 116878
+    },
+    "false_rate": 0.05091544785733479,
+    "first": 0.18480941799160253,
+    "miss_rate": 0.8193672034086825,
+    "second": 0.1849678231497382
+   },
+   "ids": [
+    "4cad7908e94ac15126259e0ff0bfff18e038fa415bad62cf9ebca20fb956e3e3",
+    "5c729612a214e1a6b99e99ccf846856d213e9a98b4c89ecfd7d3339edd1f7d3a"
+   ],
+   "observed": [
+    116878,
+    116992,
+    101584,
+    101698,
+    50273,
+    50387,
+    125
+   ],
+   "train": {
+    "D": 2.0794415416798357,
+    "best": 0.875,
+    "bound": 1.5,
+    "conditional_bound": 0.875,
+    "groups": 125,
+    "literal": 0.875
+   }
+  },
+  "20261025-8-list": {
+   "bins": {
+    "D": 0.3697772411413407,
+    "VI": 0.43393693706105374,
+    "VI_bound": 0.3130193335782642,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.095823,
+    "bound": 0.2667378960141073,
+    "cells": [
+     1787242,
+     95880,
+     95766,
+     21112
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883122,
+     "identity": 191646,
+     "reversed": 1808354,
+     "silent": 116878
+    },
+    "false_rate": 0.05091544785733479,
+    "first": 0.18480941799160253,
+    "miss_rate": 0.8193672034086825,
+    "second": 0.1849678231497382
+   },
+   "ids": [
+    "4cad7908e94ac15126259e0ff0bfff18e038fa415bad62cf9ebca20fb956e3e3",
+    "5c729612a214e1a6b99e99ccf846856d213e9a98b4c89ecfd7d3339edd1f7d3a"
+   ],
+   "observed": [
+    116878,
+    116992,
+    101584,
+    101698,
+    50273,
+    50387,
+    125
+   ],
+   "train": {
+    "D": 2.0794415416798357,
+    "best": 0.875,
+    "bound": 1.5,
+    "conditional_bound": 0.875,
+    "groups": 125,
+    "literal": 0.875
+   }
+  },
+  "20261026-1-each": {
+   "bins": {
+    "D": 0.0,
+    "VI": 0.0,
+    "VI_bound": 0.0,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0,
+    "bound": 0.0,
+    "cells": [
+     1883108,
+     0,
+     0,
+     116892
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883108,
+     "identity": 0,
+     "reversed": 2000000,
+     "silent": 116892
+    },
+    "false_rate": 0.0,
+    "first": 0.0,
+    "miss_rate": 0.0,
+    "second": 0.0
+   },
+   "ids": [
+    "af50e26881aaaa2ce0e205c683f947b32b05a6477c259d6f06a6e2a8b5fe5f79",
+    "af50e26881aaaa2ce0e205c683f947b32b05a6477c259d6f06a6e2a8b5fe5f79"
+   ],
+   "observed": [
+    116892,
+    116892,
+    0,
+    0,
+    0,
+    0,
+    1000
+   ],
+   "train": {
+    "D": 0.0,
+    "best": 0.0,
+    "bound": 0.0,
+    "conditional_bound": 0.0,
+    "groups": 1000,
+    "literal": 0.0
+   }
+  },
+  "20261026-1-list": {
+   "bins": {
+    "D": 0.0,
+    "VI": 0.0,
+    "VI_bound": 0.0,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0,
+    "bound": 0.0,
+    "cells": [
+     1883108,
+     0,
+     0,
+     116892
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883108,
+     "identity": 0,
+     "reversed": 2000000,
+     "silent": 116892
+    },
+    "false_rate": 0.0,
+    "first": 0.0,
+    "miss_rate": 0.0,
+    "second": 0.0
+   },
+   "ids": [
+    "af50e26881aaaa2ce0e205c683f947b32b05a6477c259d6f06a6e2a8b5fe5f79",
+    "af50e26881aaaa2ce0e205c683f947b32b05a6477c259d6f06a6e2a8b5fe5f79"
+   ],
+   "observed": [
+    116892,
+    116892,
+    0,
+    0,
+    0,
+    0,
+    1000
+   ],
+   "train": {
+    "D": 0.0,
+    "best": 0.0,
+    "bound": 0.0,
+    "conditional_bound": 0.0,
+    "groups": 1000,
+    "literal": 0.0
+   }
+  },
+  "20261026-2-each": {
+   "bins": {
+    "D": 0.23221450459621112,
+    "VI": 0.32871479689546224,
+    "VI_bound": 0.2371176036739531,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.054813,
+    "bound": 0.1675073571017206,
+    "cells": [
+     1828212,
+     54826,
+     54800,
+     62162
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883038,
+     "identity": 109626,
+     "reversed": 1890374,
+     "silent": 116962
+    },
+    "false_rate": 0.029115716199035812,
+    "first": 0.11608919091339695,
+    "miss_rate": 0.4685282399411775,
+    "second": 0.11612531368281417
+   },
+   "ids": [
+    "ce7cf3a32656236d56f5d597cdb41b008e3b96180863cb35485bb26707095d94",
+    "013e5ae1f33165a70c0483cc8f540932e1e9a0c171101bad55bc4ba5439a053b"
+   ],
+   "observed": [
+    116962,
+    116988,
+    58058,
+    58084,
+    18559,
+    18585,
+    500
+   ],
+   "train": {
+    "D": 0.6931471805599453,
+    "best": 0.5,
+    "bound": 0.5,
+    "conditional_bound": 0.5,
+    "groups": 500,
+    "literal": 0.5
+   }
+  },
+  "20261026-2-list": {
+   "bins": {
+    "D": 0.23221450459621112,
+    "VI": 0.32871479689546224,
+    "VI_bound": 0.2371176036739531,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.054813,
+    "bound": 0.1675073571017206,
+    "cells": [
+     1828212,
+     54826,
+     54800,
+     62162
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883038,
+     "identity": 109626,
+     "reversed": 1890374,
+     "silent": 116962
+    },
+    "false_rate": 0.029115716199035812,
+    "first": 0.11608919091339695,
+    "miss_rate": 0.4685282399411775,
+    "second": 0.11612531368281417
+   },
+   "ids": [
+    "ce7cf3a32656236d56f5d597cdb41b008e3b96180863cb35485bb26707095d94",
+    "013e5ae1f33165a70c0483cc8f540932e1e9a0c171101bad55bc4ba5439a053b"
+   ],
+   "observed": [
+    116962,
+    116988,
+    58058,
+    58084,
+    18559,
+    18585,
+    500
+   ],
+   "train": {
+    "D": 0.6931471805599453,
+    "best": 0.5,
+    "bound": 0.5,
+    "conditional_bound": 0.5,
+    "groups": 500,
+    "literal": 0.5
+   }
+  },
+  "20261026-4-each": {
+   "bins": {
+    "D": 0.3261753303981766,
+    "VI": 0.4080858956714754,
+    "VI_bound": 0.2943717489709842,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.081963,
+    "bound": 0.23528576581288427,
+    "cells": [
+     1801368,
+     81922,
+     82004,
+     34706
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883290,
+     "identity": 163926,
+     "reversed": 1836074,
+     "silent": 116710
+    },
+    "false_rate": 0.0434994079509794,
+    "first": 0.16314468505634244,
+    "miss_rate": 0.7026304515465684,
+    "second": 0.16303064534183417
+   },
+   "ids": [
+    "b47e195f4cb47e47a72bd0951edefd39db9914804ae86566d9436d7fbfcd0133",
+    "30a7f780966b4c698e2b0c278b3025769ac12fd38491b6e34f8517c4fabbcc00"
+   ],
+   "observed": [
+    116710,
+    116628,
+    86972,
+    86890,
+    32525,
+    32443,
+    250
+   ],
+   "train": {
+    "D": 1.3862943611198906,
+    "best": 0.75,
+    "bound": 1.0,
+    "conditional_bound": 0.75,
+    "groups": 250,
+    "literal": 0.75
+   }
+  },
+  "20261026-4-list": {
+   "bins": {
+    "D": 0.3261753303981766,
+    "VI": 0.4080858956714754,
+    "VI_bound": 0.2943717489709842,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.081963,
+    "bound": 0.23528576581288427,
+    "cells": [
+     1801368,
+     81922,
+     82004,
+     34706
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883290,
+     "identity": 163926,
+     "reversed": 1836074,
+     "silent": 116710
+    },
+    "false_rate": 0.0434994079509794,
+    "first": 0.16314468505634244,
+    "miss_rate": 0.7026304515465684,
+    "second": 0.16303064534183417
+   },
+   "ids": [
+    "b47e195f4cb47e47a72bd0951edefd39db9914804ae86566d9436d7fbfcd0133",
+    "30a7f780966b4c698e2b0c278b3025769ac12fd38491b6e34f8517c4fabbcc00"
+   ],
+   "observed": [
+    116710,
+    116628,
+    86972,
+    86890,
+    32525,
+    32443,
+    250
+   ],
+   "train": {
+    "D": 1.3862943611198906,
+    "best": 0.75,
+    "bound": 1.0,
+    "conditional_bound": 0.75,
+    "groups": 250,
+    "literal": 0.75
+   }
+  },
+  "20261026-8-each": {
+   "bins": {
+    "D": 0.3695609917961362,
+    "VI": 0.43367246764379697,
+    "VI_bound": 0.31282855921989267,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.0957445,
+    "bound": 0.2665819050851463,
+    "cells": [
+     1787413,
+     95734,
+     95755,
+     21098
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883147,
+     "identity": 191489,
+     "reversed": 1808511,
+     "silent": 116853
+    },
+    "false_rate": 0.05083724212714143,
+    "first": 0.18479509025911978,
+    "miss_rate": 0.8194483667513885,
+    "second": 0.18476590153701644
+   },
+   "ids": [
+    "9a14ba9f4ae2fb0db164813427f8129b4b0e5ff2fe5e79ca4968062b7f499f54",
+    "8b9fadb042d03e03789bce65c3742e40b72143b2b089694b0990661739026ea9"
+   ],
+   "observed": [
+    116853,
+    116832,
+    101591,
+    101570,
+    50522,
+    50501,
+    125
+   ],
+   "train": {
+    "D": 2.0794415416798357,
+    "best": 0.875,
+    "bound": 1.5,
+    "conditional_bound": 0.875,
+    "groups": 125,
+    "literal": 0.875
+   }
+  },
+  "20261026-8-list": {
+   "bins": {
+    "D": 0.3695609917961362,
+    "VI": 0.43367246764379697,
+    "VI_bound": 0.31282855921989267,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.0957445,
+    "bound": 0.2665819050851463,
+    "cells": [
+     1787413,
+     95734,
+     95755,
+     21098
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883147,
+     "identity": 191489,
+     "reversed": 1808511,
+     "silent": 116853
+    },
+    "false_rate": 0.05083724212714143,
+    "first": 0.18479509025911978,
+    "miss_rate": 0.8194483667513885,
+    "second": 0.18476590153701644
+   },
+   "ids": [
+    "9a14ba9f4ae2fb0db164813427f8129b4b0e5ff2fe5e79ca4968062b7f499f54",
+    "8b9fadb042d03e03789bce65c3742e40b72143b2b089694b0990661739026ea9"
+   ],
+   "observed": [
+    116853,
+    116832,
+    101591,
+    101570,
+    50522,
+    50501,
+    125
+   ],
+   "train": {
+    "D": 2.0794415416798357,
+    "best": 0.875,
+    "bound": 1.5,
+    "conditional_bound": 0.875,
+    "groups": 125,
+    "literal": 0.875
+   }
+  },
+  "20261027-1-each": {
+   "bins": {
+    "D": 0.0,
+    "VI": 0.0,
+    "VI_bound": 0.0,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0,
+    "bound": 0.0,
+    "cells": [
+     1883149,
+     0,
+     0,
+     116851
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883149,
+     "identity": 0,
+     "reversed": 2000000,
+     "silent": 116851
+    },
+    "false_rate": 0.0,
+    "first": 0.0,
+    "miss_rate": 0.0,
+    "second": 0.0
+   },
+   "ids": [
+    "6d0ecef2636381efc81abe8115e557dfac6708fdd83ff3b6145fda5c21222230",
+    "6d0ecef2636381efc81abe8115e557dfac6708fdd83ff3b6145fda5c21222230"
+   ],
+   "observed": [
+    116851,
+    116851,
+    0,
+    0,
+    0,
+    0,
+    1000
+   ],
+   "train": {
+    "D": 0.0,
+    "best": 0.0,
+    "bound": 0.0,
+    "conditional_bound": 0.0,
+    "groups": 1000,
+    "literal": 0.0
+   }
+  },
+  "20261027-1-list": {
+   "bins": {
+    "D": 0.0,
+    "VI": 0.0,
+    "VI_bound": 0.0,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0,
+    "bound": 0.0,
+    "cells": [
+     1883149,
+     0,
+     0,
+     116851
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883149,
+     "identity": 0,
+     "reversed": 2000000,
+     "silent": 116851
+    },
+    "false_rate": 0.0,
+    "first": 0.0,
+    "miss_rate": 0.0,
+    "second": 0.0
+   },
+   "ids": [
+    "6d0ecef2636381efc81abe8115e557dfac6708fdd83ff3b6145fda5c21222230",
+    "6d0ecef2636381efc81abe8115e557dfac6708fdd83ff3b6145fda5c21222230"
+   ],
+   "observed": [
+    116851,
+    116851,
+    0,
+    0,
+    0,
+    0,
+    1000
+   ],
+   "train": {
+    "D": 0.0,
+    "best": 0.0,
+    "bound": 0.0,
+    "conditional_bound": 0.0,
+    "groups": 1000,
+    "literal": 0.0
+   }
+  },
+  "20261027-2-each": {
+   "bins": {
+    "D": 0.2311370735896877,
+    "VI": 0.32761742390338755,
+    "VI_bound": 0.23632601638711728,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.054518,
+    "bound": 0.16673015491671495,
+    "cells": [
+     1828546,
+     54512,
+     54524,
+     62418
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883058,
+     "identity": 109036,
+     "reversed": 1890964,
+     "silent": 116942
+    },
+    "false_rate": 0.028948656918692892,
+    "first": 0.11557687388106463,
+    "miss_rate": 0.4662482256161174,
+    "second": 0.11556019970862307
+   },
+   "ids": [
+    "2213c87a72c720e73e4980809aa525351e35e4f865d88288592cb0afeb93fcd2",
+    "aa6c8652ea50453fecd36b9c60ddff614bd0eacded8fa51795ccd4e3e4eb4d03"
+   ],
+   "observed": [
+    116942,
+    116930,
+    58101,
+    58089,
+    18400,
+    18388,
+    500
+   ],
+   "train": {
+    "D": 0.6931471805599453,
+    "best": 0.5,
+    "bound": 0.5,
+    "conditional_bound": 0.5,
+    "groups": 500,
+    "literal": 0.5
+   }
+  },
+  "20261027-2-list": {
+   "bins": {
+    "D": 0.2311370735896877,
+    "VI": 0.32761742390338755,
+    "VI_bound": 0.23632601638711728,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.054518,
+    "bound": 0.16673015491671495,
+    "cells": [
+     1828546,
+     54512,
+     54524,
+     62418
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883058,
+     "identity": 109036,
+     "reversed": 1890964,
+     "silent": 116942
+    },
+    "false_rate": 0.028948656918692892,
+    "first": 0.11557687388106463,
+    "miss_rate": 0.4662482256161174,
+    "second": 0.11556019970862307
+   },
+   "ids": [
+    "2213c87a72c720e73e4980809aa525351e35e4f865d88288592cb0afeb93fcd2",
+    "aa6c8652ea50453fecd36b9c60ddff614bd0eacded8fa51795ccd4e3e4eb4d03"
+   ],
+   "observed": [
+    116942,
+    116930,
+    58101,
+    58089,
+    18400,
+    18388,
+    500
+   ],
+   "train": {
+    "D": 0.6931471805599453,
+    "best": 0.5,
+    "bound": 0.5,
+    "conditional_bound": 0.5,
+    "groups": 500,
+    "literal": 0.5
+   }
+  },
+  "20261027-4-each": {
+   "bins": {
+    "D": 0.32611707746829777,
+    "VI": 0.40819997838461997,
+    "VI_bound": 0.2944540422532366,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.081954,
+    "bound": 0.23524374520635755,
+    "cells": [
+     1801262,
+     81942,
+     81966,
+     34830
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883204,
+     "identity": 163908,
+     "reversed": 1836092,
+     "silent": 116796
+    },
+    "false_rate": 0.04351201463038524,
+    "first": 0.16307522119510706,
+    "miss_rate": 0.701787732456591,
+    "second": 0.16304185627319068
+   },
+   "ids": [
+    "d8738f6721d1a4d32e6998ff90aae8cceb056cf63402aae8a81c6c10aee39c0c",
+    "792a672c235cb5b379491145bd9c7a0efbbaa39f8b95b0f54a07e6fc2cc16234"
+   ],
+   "observed": [
+    116796,
+    116772,
+    87016,
+    86992,
+    32227,
+    32203,
+    250
+   ],
+   "train": {
+    "D": 1.3862943611198906,
+    "best": 0.75,
+    "bound": 1.0,
+    "conditional_bound": 0.75,
+    "groups": 250,
+    "literal": 0.75
+   }
+  },
+  "20261027-4-list": {
+   "bins": {
+    "D": 0.32611707746829777,
+    "VI": 0.40819997838461997,
+    "VI_bound": 0.2944540422532366,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.081954,
+    "bound": 0.23524374520635755,
+    "cells": [
+     1801262,
+     81942,
+     81966,
+     34830
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883204,
+     "identity": 163908,
+     "reversed": 1836092,
+     "silent": 116796
+    },
+    "false_rate": 0.04351201463038524,
+    "first": 0.16307522119510706,
+    "miss_rate": 0.701787732456591,
+    "second": 0.16304185627319068
+   },
+   "ids": [
+    "d8738f6721d1a4d32e6998ff90aae8cceb056cf63402aae8a81c6c10aee39c0c",
+    "792a672c235cb5b379491145bd9c7a0efbbaa39f8b95b0f54a07e6fc2cc16234"
+   ],
+   "observed": [
+    116796,
+    116772,
+    87016,
+    86992,
+    32227,
+    32203,
+    250
+   ],
+   "train": {
+    "D": 1.3862943611198906,
+    "best": 0.75,
+    "bound": 1.0,
+    "conditional_bound": 0.75,
+    "groups": 250,
+    "literal": 0.75
+   }
+  },
+  "20261027-8-each": {
+   "bins": {
+    "D": 0.3697661133779041,
+    "VI": 0.43368978506940375,
+    "VI_bound": 0.3128410511019146,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.095808,
+    "bound": 0.2667298690295442,
+    "cells": [
+     1787393,
+     95793,
+     95823,
+     20991
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883186,
+     "identity": 191616,
+     "reversed": 1808384,
+     "silent": 116814
+    },
+    "false_rate": 0.05086751919353691,
+    "first": 0.18490390874216364,
+    "miss_rate": 0.8203040731419179,
+    "second": 0.18486220463574043
+   },
+   "ids": [
+    "8fdf50994b67ab996a64f3e69f902990a1e67b639c51ff35ec5f28bb1b6bf58d",
+    "abeafc02318dc7330c3e351bdeb1a80b1fc82c8006913150c4f56e8451eaf674"
+   ],
+   "observed": [
+    116814,
+    116784,
+    101526,
+    101496,
+    49979,
+    49949,
+    125
+   ],
+   "train": {
+    "D": 2.0794415416798357,
+    "best": 0.875,
+    "bound": 1.5,
+    "conditional_bound": 0.875,
+    "groups": 125,
+    "literal": 0.875
+   }
+  },
+  "20261027-8-list": {
+   "bins": {
+    "D": 0.3697661133779041,
+    "VI": 0.43368978506940375,
+    "VI_bound": 0.3128410511019146,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.095808,
+    "bound": 0.2667298690295442,
+    "cells": [
+     1787393,
+     95793,
+     95823,
+     20991
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883186,
+     "identity": 191616,
+     "reversed": 1808384,
+     "silent": 116814
+    },
+    "false_rate": 0.05086751919353691,
+    "first": 0.18490390874216364,
+    "miss_rate": 0.8203040731419179,
+    "second": 0.18486220463574043
+   },
+   "ids": [
+    "8fdf50994b67ab996a64f3e69f902990a1e67b639c51ff35ec5f28bb1b6bf58d",
+    "abeafc02318dc7330c3e351bdeb1a80b1fc82c8006913150c4f56e8451eaf674"
+   ],
+   "observed": [
+    116814,
+    116784,
+    101526,
+    101496,
+    49979,
+    49949,
+    125
+   ],
+   "train": {
+    "D": 2.0794415416798357,
+    "best": 0.875,
+    "bound": 1.5,
+    "conditional_bound": 0.875,
+    "groups": 125,
+    "literal": 0.875
+   }
+  },
+  "20261028-1-each": {
+   "bins": {
+    "D": 0.0,
+    "VI": 0.0,
+    "VI_bound": 0.0,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0,
+    "bound": 0.0,
+    "cells": [
+     1883148,
+     0,
+     0,
+     116852
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883148,
+     "identity": 0,
+     "reversed": 2000000,
+     "silent": 116852
+    },
+    "false_rate": 0.0,
+    "first": 0.0,
+    "miss_rate": 0.0,
+    "second": 0.0
+   },
+   "ids": [
+    "c9eaa8b9fb403f7583482ea7224a84ed4fdae94827246d6558b0379a395bbfe4",
+    "c9eaa8b9fb403f7583482ea7224a84ed4fdae94827246d6558b0379a395bbfe4"
+   ],
+   "observed": [
+    116852,
+    116852,
+    0,
+    0,
+    0,
+    0,
+    1000
+   ],
+   "train": {
+    "D": 0.0,
+    "best": 0.0,
+    "bound": 0.0,
+    "conditional_bound": 0.0,
+    "groups": 1000,
+    "literal": 0.0
+   }
+  },
+  "20261028-1-list": {
+   "bins": {
+    "D": 0.0,
+    "VI": 0.0,
+    "VI_bound": 0.0,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0,
+    "bound": 0.0,
+    "cells": [
+     1883148,
+     0,
+     0,
+     116852
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883148,
+     "identity": 0,
+     "reversed": 2000000,
+     "silent": 116852
+    },
+    "false_rate": 0.0,
+    "first": 0.0,
+    "miss_rate": 0.0,
+    "second": 0.0
+   },
+   "ids": [
+    "c9eaa8b9fb403f7583482ea7224a84ed4fdae94827246d6558b0379a395bbfe4",
+    "c9eaa8b9fb403f7583482ea7224a84ed4fdae94827246d6558b0379a395bbfe4"
+   ],
+   "observed": [
+    116852,
+    116852,
+    0,
+    0,
+    0,
+    0,
+    1000
+   ],
+   "train": {
+    "D": 0.0,
+    "best": 0.0,
+    "bound": 0.0,
+    "conditional_bound": 0.0,
+    "groups": 1000,
+    "literal": 0.0
+   }
+  },
+  "20261028-2-each": {
+   "bins": {
+    "D": 0.23162425240044876,
+    "VI": 0.327995192005755,
+    "VI_bound": 0.23659851847106306,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0546425,
+    "bound": 0.1670815801438705,
+    "cells": [
+     1828548,
+     54627,
+     54658,
+     62167
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883175,
+     "identity": 109285,
+     "reversed": 1890715,
+     "silent": 116825
+    },
+    "false_rate": 0.02900792544505954,
+    "first": 0.11583367258198819,
+    "miss_rate": 0.4678621870318853,
+    "second": 0.11579057981846058
+   },
+   "ids": [
+    "c948e4a3fde3cd6db6ea737b7f8f58fd9453654efc5bd763df8319ed49341207",
+    "b33576eb780591fa8be0f42584aa9e2d0734e2dfe1588141e238d7d7a6a598dc"
+   ],
+   "observed": [
+    116825,
+    116794,
+    58076,
+    58045,
+    18295,
+    18264,
+    500
+   ],
+   "train": {
+    "D": 0.6931471805599453,
+    "best": 0.5,
+    "bound": 0.5,
+    "conditional_bound": 0.5,
+    "groups": 500,
+    "literal": 0.5
+   }
+  },
+  "20261028-2-list": {
+   "bins": {
+    "D": 0.23162425240044876,
+    "VI": 0.327995192005755,
+    "VI_bound": 0.23659851847106306,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0546425,
+    "bound": 0.1670815801438705,
+    "cells": [
+     1828548,
+     54627,
+     54658,
+     62167
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883175,
+     "identity": 109285,
+     "reversed": 1890715,
+     "silent": 116825
+    },
+    "false_rate": 0.02900792544505954,
+    "first": 0.11583367258198819,
+    "miss_rate": 0.4678621870318853,
+    "second": 0.11579057981846058
+   },
+   "ids": [
+    "c948e4a3fde3cd6db6ea737b7f8f58fd9453654efc5bd763df8319ed49341207",
+    "b33576eb780591fa8be0f42584aa9e2d0734e2dfe1588141e238d7d7a6a598dc"
+   ],
+   "observed": [
+    116825,
+    116794,
+    58076,
+    58045,
+    18295,
+    18264,
+    500
+   ],
+   "train": {
+    "D": 0.6931471805599453,
+    "best": 0.5,
+    "bound": 0.5,
+    "conditional_bound": 0.5,
+    "groups": 500,
+    "literal": 0.5
+   }
+  },
+  "20261028-4-each": {
+   "bins": {
+    "D": 0.32672357937645935,
+    "VI": 0.40866397808106825,
+    "VI_bound": 0.2947887472837566,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.0821435,
+    "bound": 0.23568124385395475,
+    "cells": [
+     1801037,
+     82120,
+     82167,
+     34676
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883157,
+     "identity": 164287,
+     "reversed": 1835713,
+     "silent": 116843
+    },
+    "false_rate": 0.04360762273140264,
+    "first": 0.163394455714944,
+    "miss_rate": 0.7032256960194448,
+    "second": 0.16332912366151536
+   },
+   "ids": [
+    "80db8f1d22fb199220739eb3733f720c2fb5dca241abdce1cbdd1ce260342480",
+    "24c5027d58dbfd762a8f587854d251a1ed9786c758737748594635eafeceffa0"
+   ],
+   "observed": [
+    116843,
+    116796,
+    87097,
+    87050,
+    32161,
+    32114,
+    250
+   ],
+   "train": {
+    "D": 1.3862943611198906,
+    "best": 0.75,
+    "bound": 1.0,
+    "conditional_bound": 0.75,
+    "groups": 250,
+    "literal": 0.75
+   }
+  },
+  "20261028-4-list": {
+   "bins": {
+    "D": 0.32672357937645935,
+    "VI": 0.40866397808106825,
+    "VI_bound": 0.2947887472837566,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.0821435,
+    "bound": 0.23568124385395475,
+    "cells": [
+     1801037,
+     82120,
+     82167,
+     34676
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883157,
+     "identity": 164287,
+     "reversed": 1835713,
+     "silent": 116843
+    },
+    "false_rate": 0.04360762273140264,
+    "first": 0.163394455714944,
+    "miss_rate": 0.7032256960194448,
+    "second": 0.16332912366151536
+   },
+   "ids": [
+    "80db8f1d22fb199220739eb3733f720c2fb5dca241abdce1cbdd1ce260342480",
+    "24c5027d58dbfd762a8f587854d251a1ed9786c758737748594635eafeceffa0"
+   ],
+   "observed": [
+    116843,
+    116796,
+    87097,
+    87050,
+    32161,
+    32114,
+    250
+   ],
+   "train": {
+    "D": 1.3862943611198906,
+    "best": 0.75,
+    "bound": 1.0,
+    "conditional_bound": 0.75,
+    "groups": 250,
+    "literal": 0.75
+   }
+  },
+  "20261028-8-each": {
+   "bins": {
+    "D": 0.369806683489294,
+    "VI": 0.4338197975609849,
+    "VI_bound": 0.31293483529034344,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.0958265,
+    "bound": 0.2667591341787995,
+    "cells": [
+     1787312,
+     95869,
+     95784,
+     21035
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883181,
+     "identity": 191653,
+     "reversed": 1808347,
+     "silent": 116819
+    },
+    "false_rate": 0.05090801149756715,
+    "first": 0.18484427300005551,
+    "miss_rate": 0.8199351132949263,
+    "second": 0.18496241048923853
+   },
+   "ids": [
+    "09bb2ce0a7cbf25de48cb30604c9a6e7dfd46d2329b6b813a0a33ccce83ce2a6",
+    "605afeefa5ca19db4a32417ea949152eec85849ca6fa966f298825fb7c98b220"
+   ],
+   "observed": [
+    116819,
+    116904,
+    101530,
+    101615,
+    50024,
+    50109,
+    125
+   ],
+   "train": {
+    "D": 2.0794415416798357,
+    "best": 0.875,
+    "bound": 1.5,
+    "conditional_bound": 0.875,
+    "groups": 125,
+    "literal": 0.875
+   }
+  },
+  "20261028-8-list": {
+   "bins": {
+    "D": 0.369806683489294,
+    "VI": 0.4338197975609849,
+    "VI_bound": 0.31293483529034344,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.0958265,
+    "bound": 0.2667591341787995,
+    "cells": [
+     1787312,
+     95869,
+     95784,
+     21035
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883181,
+     "identity": 191653,
+     "reversed": 1808347,
+     "silent": 116819
+    },
+    "false_rate": 0.05090801149756715,
+    "first": 0.18484427300005551,
+    "miss_rate": 0.8199351132949263,
+    "second": 0.18496241048923853
+   },
+   "ids": [
+    "09bb2ce0a7cbf25de48cb30604c9a6e7dfd46d2329b6b813a0a33ccce83ce2a6",
+    "605afeefa5ca19db4a32417ea949152eec85849ca6fa966f298825fb7c98b220"
+   ],
+   "observed": [
+    116819,
+    116904,
+    101530,
+    101615,
+    50024,
+    50109,
+    125
+   ],
+   "train": {
+    "D": 2.0794415416798357,
+    "best": 0.875,
+    "bound": 1.5,
+    "conditional_bound": 0.875,
+    "groups": 125,
+    "literal": 0.875
+   }
+  },
+  "20261029-1-each": {
+   "bins": {
+    "D": 0.0,
+    "VI": 0.0,
+    "VI_bound": 0.0,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0,
+    "bound": 0.0,
+    "cells": [
+     1883160,
+     0,
+     0,
+     116840
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883160,
+     "identity": 0,
+     "reversed": 2000000,
+     "silent": 116840
+    },
+    "false_rate": 0.0,
+    "first": 0.0,
+    "miss_rate": 0.0,
+    "second": 0.0
+   },
+   "ids": [
+    "0225d4989938259482b79f8b711228bfa86fe2c83ec7683357390c85092984a1",
+    "0225d4989938259482b79f8b711228bfa86fe2c83ec7683357390c85092984a1"
+   ],
+   "observed": [
+    116840,
+    116840,
+    0,
+    0,
+    0,
+    0,
+    1000
+   ],
+   "train": {
+    "D": 0.0,
+    "best": 0.0,
+    "bound": 0.0,
+    "conditional_bound": 0.0,
+    "groups": 1000,
+    "literal": 0.0
+   }
+  },
+  "20261029-1-list": {
+   "bins": {
+    "D": 0.0,
+    "VI": 0.0,
+    "VI_bound": 0.0,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0,
+    "bound": 0.0,
+    "cells": [
+     1883160,
+     0,
+     0,
+     116840
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883160,
+     "identity": 0,
+     "reversed": 2000000,
+     "silent": 116840
+    },
+    "false_rate": 0.0,
+    "first": 0.0,
+    "miss_rate": 0.0,
+    "second": 0.0
+   },
+   "ids": [
+    "0225d4989938259482b79f8b711228bfa86fe2c83ec7683357390c85092984a1",
+    "0225d4989938259482b79f8b711228bfa86fe2c83ec7683357390c85092984a1"
+   ],
+   "observed": [
+    116840,
+    116840,
+    0,
+    0,
+    0,
+    0,
+    1000
+   ],
+   "train": {
+    "D": 0.0,
+    "best": 0.0,
+    "bound": 0.0,
+    "conditional_bound": 0.0,
+    "groups": 1000,
+    "literal": 0.0
+   }
+  },
+  "20261029-2-each": {
+   "bins": {
+    "D": 0.23178135409407274,
+    "VI": 0.3282221740494678,
+    "VI_bound": 0.2367622514054807,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0546905,
+    "bound": 0.1671949050610238,
+    "cells": [
+     1828413,
+     54678,
+     54703,
+     62206
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883091,
+     "identity": 109381,
+     "reversed": 1890619,
+     "silent": 116909
+    },
+    "false_rate": 0.029036302547248115,
+    "first": 0.11590804821932775,
+    "miss_rate": 0.4679109392775578,
+    "second": 0.115873305874745
+   },
+   "ids": [
+    "f8755e74118c803fa2c9588ed9a66274ac6404c2df14b76760d6793551bbc05b",
+    "dcddc9ae5259cac0dbeddd3e712c1a7a33f73f2992aa7e1b4e7f53b881ce2aa6"
+   ],
+   "observed": [
+    116909,
+    116884,
+    58077,
+    58052,
+    18499,
+    18474,
+    500
+   ],
+   "train": {
+    "D": 0.6931471805599453,
+    "best": 0.5,
+    "bound": 0.5,
+    "conditional_bound": 0.5,
+    "groups": 500,
+    "literal": 0.5
+   }
+  },
+  "20261029-2-list": {
+   "bins": {
+    "D": 0.23178135409407274,
+    "VI": 0.3282221740494678,
+    "VI_bound": 0.2367622514054807,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0546905,
+    "bound": 0.1671949050610238,
+    "cells": [
+     1828413,
+     54678,
+     54703,
+     62206
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883091,
+     "identity": 109381,
+     "reversed": 1890619,
+     "silent": 116909
+    },
+    "false_rate": 0.029036302547248115,
+    "first": 0.11590804821932775,
+    "miss_rate": 0.4679109392775578,
+    "second": 0.115873305874745
+   },
+   "ids": [
+    "f8755e74118c803fa2c9588ed9a66274ac6404c2df14b76760d6793551bbc05b",
+    "dcddc9ae5259cac0dbeddd3e712c1a7a33f73f2992aa7e1b4e7f53b881ce2aa6"
+   ],
+   "observed": [
+    116909,
+    116884,
+    58077,
+    58052,
+    18499,
+    18474,
+    500
+   ],
+   "train": {
+    "D": 0.6931471805599453,
+    "best": 0.5,
+    "bound": 0.5,
+    "conditional_bound": 0.5,
+    "groups": 500,
+    "literal": 0.5
+   }
+  },
+  "20261029-4-each": {
+   "bins": {
+    "D": 0.3267717864275158,
+    "VI": 0.40882053357614834,
+    "VI_bound": 0.2949016782019446,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.0821655,
+    "bound": 0.2357160178907023,
+    "cells": [
+     1800923,
+     82174,
+     82157,
+     34746
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883097,
+     "identity": 164331,
+     "reversed": 1835669,
+     "silent": 116903
+    },
+    "false_rate": 0.04363768834000585,
+    "first": 0.16337408139577717,
+    "miss_rate": 0.7027792272225691,
+    "second": 0.16339770503173862
+   },
+   "ids": [
+    "732bff90ea97381faf1641af009548e3d8abd6e868b93781eb48bc45cae3e849",
+    "a774c875eeaa1816193308e28eee5019c4af9c2983c72e1129ecc240c7a1c80e"
+   ],
+   "observed": [
+    116903,
+    116920,
+    87077,
+    87094,
+    32170,
+    32187,
+    250
+   ],
+   "train": {
+    "D": 1.3862943611198906,
+    "best": 0.75,
+    "bound": 1.0,
+    "conditional_bound": 0.75,
+    "groups": 250,
+    "literal": 0.75
+   }
+  },
+  "20261029-4-list": {
+   "bins": {
+    "D": 0.3267717864275158,
+    "VI": 0.40882053357614834,
+    "VI_bound": 0.2949016782019446,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.0821655,
+    "bound": 0.2357160178907023,
+    "cells": [
+     1800923,
+     82174,
+     82157,
+     34746
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883097,
+     "identity": 164331,
+     "reversed": 1835669,
+     "silent": 116903
+    },
+    "false_rate": 0.04363768834000585,
+    "first": 0.16337408139577717,
+    "miss_rate": 0.7027792272225691,
+    "second": 0.16339770503173862
+   },
+   "ids": [
+    "732bff90ea97381faf1641af009548e3d8abd6e868b93781eb48bc45cae3e849",
+    "a774c875eeaa1816193308e28eee5019c4af9c2983c72e1129ecc240c7a1c80e"
+   ],
+   "observed": [
+    116903,
+    116920,
+    87077,
+    87094,
+    32170,
+    32187,
+    250
+   ],
+   "train": {
+    "D": 1.3862943611198906,
+    "best": 0.75,
+    "bound": 1.0,
+    "conditional_bound": 0.75,
+    "groups": 250,
+    "literal": 0.75
+   }
+  },
+  "20261029-8-each": {
+   "bins": {
+    "D": 0.3700269491018895,
+    "VI": 0.43403623024678983,
+    "VI_bound": 0.313090958471592,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.095904,
+    "bound": 0.26691802223228445,
+    "cells": [
+     1787170,
+     95882,
+     95926,
+     21022
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883052,
+     "identity": 191808,
+     "reversed": 1808192,
+     "silent": 116948
+    },
+    "false_rate": 0.05091840267820538,
+    "first": 0.1850440448662883,
+    "miss_rate": 0.8202448951670828,
+    "second": 0.1849829042356012
+   },
+   "ids": [
+    "0f52e366f732679f8ac40dede6c24e9e39ff076f506ba9d389de15854fe153a6",
+    "6ff6967d88d3361d51f619ca605840594e0d471c364f97ea437ee9879278ea06"
+   ],
+   "observed": [
+    116948,
+    116904,
+    101677,
+    101633,
+    49905,
+    49861,
+    125
+   ],
+   "train": {
+    "D": 2.0794415416798357,
+    "best": 0.875,
+    "bound": 1.5,
+    "conditional_bound": 0.875,
+    "groups": 125,
+    "literal": 0.875
+   }
+  },
+  "20261029-8-list": {
+   "bins": {
+    "D": 0.3700269491018895,
+    "VI": 0.43403623024678983,
+    "VI_bound": 0.313090958471592,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.095904,
+    "bound": 0.26691802223228445,
+    "cells": [
+     1787170,
+     95882,
+     95926,
+     21022
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883052,
+     "identity": 191808,
+     "reversed": 1808192,
+     "silent": 116948
+    },
+    "false_rate": 0.05091840267820538,
+    "first": 0.1850440448662883,
+    "miss_rate": 0.8202448951670828,
+    "second": 0.1849829042356012
+   },
+   "ids": [
+    "0f52e366f732679f8ac40dede6c24e9e39ff076f506ba9d389de15854fe153a6",
+    "6ff6967d88d3361d51f619ca605840594e0d471c364f97ea437ee9879278ea06"
+   ],
+   "observed": [
+    116948,
+    116904,
+    101677,
+    101633,
+    49905,
+    49861,
+    125
+   ],
+   "train": {
+    "D": 2.0794415416798357,
+    "best": 0.875,
+    "bound": 1.5,
+    "conditional_bound": 0.875,
+    "groups": 125,
+    "literal": 0.875
+   }
+  },
+  "20261030-1-each": {
+   "bins": {
+    "D": 0.0,
+    "VI": 0.0,
+    "VI_bound": 0.0,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0,
+    "bound": 0.0,
+    "cells": [
+     1883108,
+     0,
+     0,
+     116892
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883108,
+     "identity": 0,
+     "reversed": 2000000,
+     "silent": 116892
+    },
+    "false_rate": 0.0,
+    "first": 0.0,
+    "miss_rate": 0.0,
+    "second": 0.0
+   },
+   "ids": [
+    "b64bd1ad6f64d44ff71b052a3058dd5c0996bda355c1e712ef0d7e34b69d58b0",
+    "b64bd1ad6f64d44ff71b052a3058dd5c0996bda355c1e712ef0d7e34b69d58b0"
+   ],
+   "observed": [
+    116892,
+    116892,
+    0,
+    0,
+    0,
+    0,
+    1000
+   ],
+   "train": {
+    "D": 0.0,
+    "best": 0.0,
+    "bound": 0.0,
+    "conditional_bound": 0.0,
+    "groups": 1000,
+    "literal": 0.0
+   }
+  },
+  "20261030-1-list": {
+   "bins": {
+    "D": 0.0,
+    "VI": 0.0,
+    "VI_bound": 0.0,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0,
+    "bound": 0.0,
+    "cells": [
+     1883108,
+     0,
+     0,
+     116892
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883108,
+     "identity": 0,
+     "reversed": 2000000,
+     "silent": 116892
+    },
+    "false_rate": 0.0,
+    "first": 0.0,
+    "miss_rate": 0.0,
+    "second": 0.0
+   },
+   "ids": [
+    "b64bd1ad6f64d44ff71b052a3058dd5c0996bda355c1e712ef0d7e34b69d58b0",
+    "b64bd1ad6f64d44ff71b052a3058dd5c0996bda355c1e712ef0d7e34b69d58b0"
+   ],
+   "observed": [
+    116892,
+    116892,
+    0,
+    0,
+    0,
+    0,
+    1000
+   ],
+   "train": {
+    "D": 0.0,
+    "best": 0.0,
+    "bound": 0.0,
+    "conditional_bound": 0.0,
+    "groups": 1000,
+    "literal": 0.0
+   }
+  },
+  "20261030-2-each": {
+   "bins": {
+    "D": 0.2321707364738208,
+    "VI": 0.3284885442406299,
+    "VI_bound": 0.2369543968823958,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0547875,
+    "bound": 0.16747578507515984,
+    "cells": [
+     1828459,
+     54766,
+     54809,
+     61966
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883225,
+     "identity": 109575,
+     "reversed": 1890425,
+     "silent": 116775
+    },
+    "false_rate": 0.029080964834260377,
+    "first": 0.11611526062817133,
+    "miss_rate": 0.4693555983729394,
+    "second": 0.11605547584564947
+   },
+   "ids": [
+    "159c44b6153b27bd9ae43c33467f1a73aa96fe574ad4d27e27df793773baa0eb",
+    "fa1ccc2e6d17c6994be03482ea18c9435d63e950f719f1abf94be848a2b41862"
+   ],
+   "observed": [
+    116775,
+    116732,
+    58081,
+    58038,
+    18443,
+    18400,
+    500
+   ],
+   "train": {
+    "D": 0.6931471805599453,
+    "best": 0.5,
+    "bound": 0.5,
+    "conditional_bound": 0.5,
+    "groups": 500,
+    "literal": 0.5
+   }
+  },
+  "20261030-2-list": {
+   "bins": {
+    "D": 0.2321707364738208,
+    "VI": 0.3284885442406299,
+    "VI_bound": 0.2369543968823958,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0547875,
+    "bound": 0.16747578507515984,
+    "cells": [
+     1828459,
+     54766,
+     54809,
+     61966
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883225,
+     "identity": 109575,
+     "reversed": 1890425,
+     "silent": 116775
+    },
+    "false_rate": 0.029080964834260377,
+    "first": 0.11611526062817133,
+    "miss_rate": 0.4693555983729394,
+    "second": 0.11605547584564947
+   },
+   "ids": [
+    "159c44b6153b27bd9ae43c33467f1a73aa96fe574ad4d27e27df793773baa0eb",
+    "fa1ccc2e6d17c6994be03482ea18c9435d63e950f719f1abf94be848a2b41862"
+   ],
+   "observed": [
+    116775,
+    116732,
+    58081,
+    58038,
+    18443,
+    18400,
+    500
+   ],
+   "train": {
+    "D": 0.6931471805599453,
+    "best": 0.5,
+    "bound": 0.5,
+    "conditional_bound": 0.5,
+    "groups": 500,
+    "literal": 0.5
+   }
+  },
+  "20261030-4-each": {
+   "bins": {
+    "D": 0.3260939154662724,
+    "VI": 0.4082810587290249,
+    "VI_bound": 0.2945125293586299,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.0819525,
+    "bound": 0.23522703735362804,
+    "cells": [
+     1801191,
+     81940,
+     81965,
+     34904
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883131,
+     "identity": 163905,
+     "reversed": 1836095,
+     "silent": 116869
+    },
+    "false_rate": 0.04351263932249005,
+    "first": 0.1630643311771957,
+    "miss_rate": 0.7013408174965132,
+    "second": 0.16302958428907668
+   },
+   "ids": [
+    "2a067fe68b9ea0fb2df53e623f5e8fa718a65dec3fe48be53570334f0b5a82e2",
+    "67cbc4ba27587077223d959eb09c6587803b323318215b69ebf3ea382426d676"
+   ],
+   "observed": [
+    116869,
+    116844,
+    87046,
+    87021,
+    32407,
+    32382,
+    250
+   ],
+   "train": {
+    "D": 1.3862943611198906,
+    "best": 0.75,
+    "bound": 1.0,
+    "conditional_bound": 0.75,
+    "groups": 250,
+    "literal": 0.75
+   }
+  },
+  "20261030-4-list": {
+   "bins": {
+    "D": 0.3260939154662724,
+    "VI": 0.4082810587290249,
+    "VI_bound": 0.2945125293586299,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.0819525,
+    "bound": 0.23522703735362804,
+    "cells": [
+     1801191,
+     81940,
+     81965,
+     34904
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883131,
+     "identity": 163905,
+     "reversed": 1836095,
+     "silent": 116869
+    },
+    "false_rate": 0.04351263932249005,
+    "first": 0.1630643311771957,
+    "miss_rate": 0.7013408174965132,
+    "second": 0.16302958428907668
+   },
+   "ids": [
+    "2a067fe68b9ea0fb2df53e623f5e8fa718a65dec3fe48be53570334f0b5a82e2",
+    "67cbc4ba27587077223d959eb09c6587803b323318215b69ebf3ea382426d676"
+   ],
+   "observed": [
+    116869,
+    116844,
+    87046,
+    87021,
+    32407,
+    32382,
+    250
+   ],
+   "train": {
+    "D": 1.3862943611198906,
+    "best": 0.75,
+    "bound": 1.0,
+    "conditional_bound": 0.75,
+    "groups": 250,
+    "literal": 0.75
+   }
+  },
+  "20261030-8-each": {
+   "bins": {
+    "D": 0.3699877460618446,
+    "VI": 0.43364082786223024,
+    "VI_bound": 0.31280573594191213,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.0958735,
+    "bound": 0.2668897432165542,
+    "cells": [
+     1787412,
+     95839,
+     95908,
+     20841
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883251,
+     "identity": 191747,
+     "reversed": 1808253,
+     "silent": 116749
+    },
+    "false_rate": 0.05089018935872064,
+    "first": 0.18504184601179857,
+    "miss_rate": 0.8214888350221415,
+    "second": 0.184945900050046
+   },
+   "ids": [
+    "101eaf6d25cf4da3236fbff0f1eb686788517065fc123e6cde59d53ff1b95aa7",
+    "03c781b3f85631a1d4270970880f67602a5f80e594c6b4d1cd24715fb26b5518"
+   ],
+   "observed": [
+    116749,
+    116680,
+    101507,
+    101438,
+    50313,
+    50244,
+    125
+   ],
+   "train": {
+    "D": 2.0794415416798357,
+    "best": 0.875,
+    "bound": 1.5,
+    "conditional_bound": 0.875,
+    "groups": 125,
+    "literal": 0.875
+   }
+  },
+  "20261030-8-list": {
+   "bins": {
+    "D": 0.3699877460618446,
+    "VI": 0.43364082786223024,
+    "VI_bound": 0.31280573594191213,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.0958735,
+    "bound": 0.2668897432165542,
+    "cells": [
+     1787412,
+     95839,
+     95908,
+     20841
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883251,
+     "identity": 191747,
+     "reversed": 1808253,
+     "silent": 116749
+    },
+    "false_rate": 0.05089018935872064,
+    "first": 0.18504184601179857,
+    "miss_rate": 0.8214888350221415,
+    "second": 0.184945900050046
+   },
+   "ids": [
+    "101eaf6d25cf4da3236fbff0f1eb686788517065fc123e6cde59d53ff1b95aa7",
+    "03c781b3f85631a1d4270970880f67602a5f80e594c6b4d1cd24715fb26b5518"
+   ],
+   "observed": [
+    116749,
+    116680,
+    101507,
+    101438,
+    50313,
+    50244,
+    125
+   ],
+   "train": {
+    "D": 2.0794415416798357,
+    "best": 0.875,
+    "bound": 1.5,
+    "conditional_bound": 0.875,
+    "groups": 125,
+    "literal": 0.875
+   }
+  },
+  "20261031-1-each": {
+   "bins": {
+    "D": 0.0,
+    "VI": 0.0,
+    "VI_bound": 0.0,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0,
+    "bound": 0.0,
+    "cells": [
+     1883179,
+     0,
+     0,
+     116821
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883179,
+     "identity": 0,
+     "reversed": 2000000,
+     "silent": 116821
+    },
+    "false_rate": 0.0,
+    "first": 0.0,
+    "miss_rate": 0.0,
+    "second": 0.0
+   },
+   "ids": [
+    "00b4ee32dd5b8ee2756c555b77fb3ef33b030937b5cd296b7fb5db6b80677f1b",
+    "00b4ee32dd5b8ee2756c555b77fb3ef33b030937b5cd296b7fb5db6b80677f1b"
+   ],
+   "observed": [
+    116821,
+    116821,
+    0,
+    0,
+    0,
+    0,
+    1000
+   ],
+   "train": {
+    "D": 0.0,
+    "best": 0.0,
+    "bound": 0.0,
+    "conditional_bound": 0.0,
+    "groups": 1000,
+    "literal": 0.0
+   }
+  },
+  "20261031-1-list": {
+   "bins": {
+    "D": 0.0,
+    "VI": 0.0,
+    "VI_bound": 0.0,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0,
+    "bound": 0.0,
+    "cells": [
+     1883179,
+     0,
+     0,
+     116821
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883179,
+     "identity": 0,
+     "reversed": 2000000,
+     "silent": 116821
+    },
+    "false_rate": 0.0,
+    "first": 0.0,
+    "miss_rate": 0.0,
+    "second": 0.0
+   },
+   "ids": [
+    "00b4ee32dd5b8ee2756c555b77fb3ef33b030937b5cd296b7fb5db6b80677f1b",
+    "00b4ee32dd5b8ee2756c555b77fb3ef33b030937b5cd296b7fb5db6b80677f1b"
+   ],
+   "observed": [
+    116821,
+    116821,
+    0,
+    0,
+    0,
+    0,
+    1000
+   ],
+   "train": {
+    "D": 0.0,
+    "best": 0.0,
+    "bound": 0.0,
+    "conditional_bound": 0.0,
+    "groups": 1000,
+    "literal": 0.0
+   }
+  },
+  "20261031-2-each": {
+   "bins": {
+    "D": 0.23141843020114058,
+    "VI": 0.3278304389730234,
+    "VI_bound": 0.2364796742794164,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0545895,
+    "bound": 0.16693311081074713,
+    "cells": [
+     1828554,
+     54577,
+     54602,
+     62267
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883131,
+     "identity": 109179,
+     "reversed": 1890821,
+     "silent": 116869
+    },
+    "false_rate": 0.0289820517000676,
+    "first": 0.11572658854462978,
+    "miss_rate": 0.4672068726522859,
+    "second": 0.11569184165651081
+   },
+   "ids": [
+    "9498adfa6875080a2df79d08bc071535868ea76e3f0aec95822b25886005435e",
+    "a7ec5f2866b0c1650852a226980bc0357b27f7260d3ec1165dd206756ccdc330"
+   ],
+   "observed": [
+    116869,
+    116844,
+    58053,
+    58028,
+    18579,
+    18554,
+    500
+   ],
+   "train": {
+    "D": 0.6931471805599453,
+    "best": 0.5,
+    "bound": 0.5,
+    "conditional_bound": 0.5,
+    "groups": 500,
+    "literal": 0.5
+   }
+  },
+  "20261031-2-list": {
+   "bins": {
+    "D": 0.23141843020114058,
+    "VI": 0.3278304389730234,
+    "VI_bound": 0.2364796742794164,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0545895,
+    "bound": 0.16693311081074713,
+    "cells": [
+     1828554,
+     54577,
+     54602,
+     62267
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883131,
+     "identity": 109179,
+     "reversed": 1890821,
+     "silent": 116869
+    },
+    "false_rate": 0.0289820517000676,
+    "first": 0.11572658854462978,
+    "miss_rate": 0.4672068726522859,
+    "second": 0.11569184165651081
+   },
+   "ids": [
+    "9498adfa6875080a2df79d08bc071535868ea76e3f0aec95822b25886005435e",
+    "a7ec5f2866b0c1650852a226980bc0357b27f7260d3ec1165dd206756ccdc330"
+   ],
+   "observed": [
+    116869,
+    116844,
+    58053,
+    58028,
+    18579,
+    18554,
+    500
+   ],
+   "train": {
+    "D": 0.6931471805599453,
+    "best": 0.5,
+    "bound": 0.5,
+    "conditional_bound": 0.5,
+    "groups": 500,
+    "literal": 0.5
+   }
+  },
+  "20261031-4-each": {
+   "bins": {
+    "D": 0.32660989772514903,
+    "VI": 0.40861219889602884,
+    "VI_bound": 0.2947513964970178,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.08211,
+    "bound": 0.23559923987666204,
+    "cells": [
+     1801051,
+     82103,
+     82117,
+     34729
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883154,
+     "identity": 164220,
+     "reversed": 1835780,
+     "silent": 116846
+    },
+    "false_rate": 0.04359866479321394,
+    "first": 0.1633146785479549,
+    "miss_rate": 0.7027797271622478,
+    "second": 0.16329521917719414
+   },
+   "ids": [
+    "b92c654266b86c39c608671ad03921791778f7cc433ad7a17a6dd30fa9ac2370",
+    "fe8a025bebd6fa125f93d9c31bce7d364808198830538e82f223c5047897917d"
+   ],
+   "observed": [
+    116846,
+    116832,
+    87076,
+    87062,
+    32234,
+    32220,
+    250
+   ],
+   "train": {
+    "D": 1.3862943611198906,
+    "best": 0.75,
+    "bound": 1.0,
+    "conditional_bound": 0.75,
+    "groups": 250,
+    "literal": 0.75
+   }
+  },
+  "20261031-4-list": {
+   "bins": {
+    "D": 0.32660989772514903,
+    "VI": 0.40861219889602884,
+    "VI_bound": 0.2947513964970178,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.08211,
+    "bound": 0.23559923987666204,
+    "cells": [
+     1801051,
+     82103,
+     82117,
+     34729
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883154,
+     "identity": 164220,
+     "reversed": 1835780,
+     "silent": 116846
+    },
+    "false_rate": 0.04359866479321394,
+    "first": 0.1633146785479549,
+    "miss_rate": 0.7027797271622478,
+    "second": 0.16329521917719414
+   },
+   "ids": [
+    "b92c654266b86c39c608671ad03921791778f7cc433ad7a17a6dd30fa9ac2370",
+    "fe8a025bebd6fa125f93d9c31bce7d364808198830538e82f223c5047897917d"
+   ],
+   "observed": [
+    116846,
+    116832,
+    87076,
+    87062,
+    32234,
+    32220,
+    250
+   ],
+   "train": {
+    "D": 1.3862943611198906,
+    "best": 0.75,
+    "bound": 1.0,
+    "conditional_bound": 0.75,
+    "groups": 250,
+    "literal": 0.75
+   }
+  },
+  "20261031-8-each": {
+   "bins": {
+    "D": 0.3695202558943816,
+    "VI": 0.43359672918065745,
+    "VI_bound": 0.3127739254673047,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.0957285,
+    "bound": 0.2665525203434225,
+    "cells": [
+     1787461,
+     95710,
+     95747,
+     21082
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883171,
+     "identity": 191457,
+     "reversed": 1808543,
+     "silent": 116829
+    },
+    "false_rate": 0.05082384977253791,
+    "first": 0.184785844512304,
+    "miss_rate": 0.8195482286076231,
+    "second": 0.18473441138207758
+   },
+   "ids": [
+    "c42412893695a2bcc738813f546c30b3c32fc44057f506bf64bf2437357d4d80",
+    "396eb2c5a3057ad02c0e0e00c3f2ce680dc8231341e0f8e97ce2e41322b60dbd"
+   ],
+   "observed": [
+    116829,
+    116792,
+    101577,
+    101540,
+    49864,
+    49827,
+    125
+   ],
+   "train": {
+    "D": 2.0794415416798357,
+    "best": 0.875,
+    "bound": 1.5,
+    "conditional_bound": 0.875,
+    "groups": 125,
+    "literal": 0.875
+   }
+  },
+  "20261031-8-list": {
+   "bins": {
+    "D": 0.3695202558943816,
+    "VI": 0.43359672918065745,
+    "VI_bound": 0.3127739254673047,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.0957285,
+    "bound": 0.2665525203434225,
+    "cells": [
+     1787461,
+     95710,
+     95747,
+     21082
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883171,
+     "identity": 191457,
+     "reversed": 1808543,
+     "silent": 116829
+    },
+    "false_rate": 0.05082384977253791,
+    "first": 0.184785844512304,
+    "miss_rate": 0.8195482286076231,
+    "second": 0.18473441138207758
+   },
+   "ids": [
+    "c42412893695a2bcc738813f546c30b3c32fc44057f506bf64bf2437357d4d80",
+    "396eb2c5a3057ad02c0e0e00c3f2ce680dc8231341e0f8e97ce2e41322b60dbd"
+   ],
+   "observed": [
+    116829,
+    116792,
+    101577,
+    101540,
+    49864,
+    49827,
+    125
+   ],
+   "train": {
+    "D": 2.0794415416798357,
+    "best": 0.875,
+    "bound": 1.5,
+    "conditional_bound": 0.875,
+    "groups": 125,
+    "literal": 0.875
+   }
+  },
+  "20261032-1-each": {
+   "bins": {
+    "D": 0.0,
+    "VI": 0.0,
+    "VI_bound": 0.0,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0,
+    "bound": 0.0,
+    "cells": [
+     1883208,
+     0,
+     0,
+     116792
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883208,
+     "identity": 0,
+     "reversed": 2000000,
+     "silent": 116792
+    },
+    "false_rate": 0.0,
+    "first": 0.0,
+    "miss_rate": 0.0,
+    "second": 0.0
+   },
+   "ids": [
+    "bde634bae2c2ccdf832027b0923a30ce88ef692362b5db313e17d09af8a1c148",
+    "bde634bae2c2ccdf832027b0923a30ce88ef692362b5db313e17d09af8a1c148"
+   ],
+   "observed": [
+    116792,
+    116792,
+    0,
+    0,
+    0,
+    0,
+    1000
+   ],
+   "train": {
+    "D": 0.0,
+    "best": 0.0,
+    "bound": 0.0,
+    "conditional_bound": 0.0,
+    "groups": 1000,
+    "literal": 0.0
+   }
+  },
+  "20261032-1-list": {
+   "bins": {
+    "D": 0.0,
+    "VI": 0.0,
+    "VI_bound": 0.0,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0,
+    "bound": 0.0,
+    "cells": [
+     1883208,
+     0,
+     0,
+     116792
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883208,
+     "identity": 0,
+     "reversed": 2000000,
+     "silent": 116792
+    },
+    "false_rate": 0.0,
+    "first": 0.0,
+    "miss_rate": 0.0,
+    "second": 0.0
+   },
+   "ids": [
+    "bde634bae2c2ccdf832027b0923a30ce88ef692362b5db313e17d09af8a1c148",
+    "bde634bae2c2ccdf832027b0923a30ce88ef692362b5db313e17d09af8a1c148"
+   ],
+   "observed": [
+    116792,
+    116792,
+    0,
+    0,
+    0,
+    0,
+    1000
+   ],
+   "train": {
+    "D": 0.0,
+    "best": 0.0,
+    "bound": 0.0,
+    "conditional_bound": 0.0,
+    "groups": 1000,
+    "literal": 0.0
+   }
+  },
+  "20261032-2-each": {
+   "bins": {
+    "D": 0.2318323112745205,
+    "VI": 0.3282477802296089,
+    "VI_bound": 0.23678072236003353,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0547025,
+    "bound": 0.16723166289678862,
+    "cells": [
+     1828431,
+     54692,
+     54713,
+     62164
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883123,
+     "identity": 109405,
+     "reversed": 1890595,
+     "silent": 116877
+    },
+    "false_rate": 0.029043243590567373,
+    "first": 0.11593074885313857,
+    "miss_rate": 0.46812460963234853,
+    "second": 0.11590156242138193
+   },
+   "ids": [
+    "0afbaf783255524ef0a879d63a3d216594faff7a77ed19be8d0e352c0ebb7d59",
+    "28b54c2053d1ae64dc259428bc8e9f042f609d7b08d134ccf1fc5091392954eb"
+   ],
+   "observed": [
+    116877,
+    116856,
+    58070,
+    58049,
+    18364,
+    18343,
+    500
+   ],
+   "train": {
+    "D": 0.6931471805599453,
+    "best": 0.5,
+    "bound": 0.5,
+    "conditional_bound": 0.5,
+    "groups": 500,
+    "literal": 0.5
+   }
+  },
+  "20261032-2-list": {
+   "bins": {
+    "D": 0.2318323112745205,
+    "VI": 0.3282477802296089,
+    "VI_bound": 0.23678072236003353,
+    "best": [
+     "identity"
+    ],
+    "best_permutation": 0.0547025,
+    "bound": 0.16723166289678862,
+    "cells": [
+     1828431,
+     54692,
+     54713,
+     62164
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883123,
+     "identity": 109405,
+     "reversed": 1890595,
+     "silent": 116877
+    },
+    "false_rate": 0.029043243590567373,
+    "first": 0.11593074885313857,
+    "miss_rate": 0.46812460963234853,
+    "second": 0.11590156242138193
+   },
+   "ids": [
+    "0afbaf783255524ef0a879d63a3d216594faff7a77ed19be8d0e352c0ebb7d59",
+    "28b54c2053d1ae64dc259428bc8e9f042f609d7b08d134ccf1fc5091392954eb"
+   ],
+   "observed": [
+    116877,
+    116856,
+    58070,
+    58049,
+    18364,
+    18343,
+    500
+   ],
+   "train": {
+    "D": 0.6931471805599453,
+    "best": 0.5,
+    "bound": 0.5,
+    "conditional_bound": 0.5,
+    "groups": 500,
+    "literal": 0.5
+   }
+  },
+  "20261032-4-each": {
+   "bins": {
+    "D": 0.32717399163950034,
+    "VI": 0.40895007121636784,
+    "VI_bound": 0.29499511985752114,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.082281,
+    "bound": 0.23600614762307717,
+    "cells": [
+     1800916,
+     82286,
+     82276,
+     34522
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883202,
+     "identity": 164562,
+     "reversed": 1835438,
+     "silent": 116798
+    },
+    "false_rate": 0.04369472844655008,
+    "first": 0.16358004522627828,
+    "miss_rate": 0.7044298703744927,
+    "second": 0.16359394641322209
+   },
+   "ids": [
+    "268fc37544f190d98c7b60e7957f4deded334d64f13451388e1685ef3ebe81de",
+    "777fb7532df750458dfd09f6b41213c1309b91f6248e735e0fc6b777d160be88"
+   ],
+   "observed": [
+    116798,
+    116808,
+    87044,
+    87054,
+    32566,
+    32576,
+    250
+   ],
+   "train": {
+    "D": 1.3862943611198906,
+    "best": 0.75,
+    "bound": 1.0,
+    "conditional_bound": 0.75,
+    "groups": 250,
+    "literal": 0.75
+   }
+  },
+  "20261032-4-list": {
+   "bins": {
+    "D": 0.32717399163950034,
+    "VI": 0.40895007121636784,
+    "VI_bound": 0.29499511985752114,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.082281,
+    "bound": 0.23600614762307717,
+    "cells": [
+     1800916,
+     82286,
+     82276,
+     34522
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883202,
+     "identity": 164562,
+     "reversed": 1835438,
+     "silent": 116798
+    },
+    "false_rate": 0.04369472844655008,
+    "first": 0.16358004522627828,
+    "miss_rate": 0.7044298703744927,
+    "second": 0.16359394641322209
+   },
+   "ids": [
+    "268fc37544f190d98c7b60e7957f4deded334d64f13451388e1685ef3ebe81de",
+    "777fb7532df750458dfd09f6b41213c1309b91f6248e735e0fc6b777d160be88"
+   ],
+   "observed": [
+    116798,
+    116808,
+    87044,
+    87054,
+    32566,
+    32576,
+    250
+   ],
+   "train": {
+    "D": 1.3862943611198906,
+    "best": 0.75,
+    "bound": 1.0,
+    "conditional_bound": 0.75,
+    "groups": 250,
+    "literal": 0.75
+   }
+  },
+  "20261032-8-each": {
+   "bins": {
+    "D": 0.36864818859940784,
+    "VI": 0.43313066136370376,
+    "VI_bound": 0.3124377286031862,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.0954405,
+    "bound": 0.2659234567625325,
+    "cells": [
+     1787783,
+     95424,
+     95457,
+     21336
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883207,
+     "identity": 190881,
+     "reversed": 1809119,
+     "silent": 116793
+    },
+    "false_rate": 0.05067100961285722,
+    "first": 0.18434703324623156,
+    "miss_rate": 0.8173178187048882,
+    "second": 0.1843011553531763
+   },
+   "ids": [
+    "4962891f895b47fb50c492dadc76a22d6377de2ccdc383a35f9d2a7445018fe5",
+    "64d21c2f9024e39d4575061a9a34d72fc125423ce7412946237402fbb564b84c"
+   ],
+   "observed": [
+    116793,
+    116760,
+    101494,
+    101461,
+    50327,
+    50294,
+    125
+   ],
+   "train": {
+    "D": 2.0794415416798357,
+    "best": 0.875,
+    "bound": 1.5,
+    "conditional_bound": 0.875,
+    "groups": 125,
+    "literal": 0.875
+   }
+  },
+  "20261032-8-list": {
+   "bins": {
+    "D": 0.36864818859940784,
+    "VI": 0.43313066136370376,
+    "VI_bound": 0.3124377286031862,
+    "best": [
+     "silent"
+    ],
+    "best_permutation": 0.0954405,
+    "bound": 0.2659234567625325,
+    "cells": [
+     1787783,
+     95424,
+     95457,
+     21336
+    ],
+    "duplicates": [
+     0,
+     0
+    ],
+    "errors": {
+     "active": 1883207,
+     "identity": 190881,
+     "reversed": 1809119,
+     "silent": 116793
+    },
+    "false_rate": 0.05067100961285722,
+    "first": 0.18434703324623156,
+    "miss_rate": 0.8173178187048882,
+    "second": 0.1843011553531763
+   },
+   "ids": [
+    "4962891f895b47fb50c492dadc76a22d6377de2ccdc383a35f9d2a7445018fe5",
+    "64d21c2f9024e39d4575061a9a34d72fc125423ce7412946237402fbb564b84c"
+   ],
+   "observed": [
+    116793,
+    116760,
+    101494,
+    101461,
+    50327,
+    50294,
+    125
+   ],
+   "train": {
+    "D": 2.0794415416798357,
+    "best": 0.875,
+    "bound": 1.5,
+    "conditional_bound": 0.875,
+    "groups": 125,
+    "literal": 0.875
+   }
+  }
+ },
+ "summary": {
+  "1-each": {
+   "D": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "VI": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "VI_bound": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "best_permutation": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bound": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cells0": [
+    1883147.5,
+    35.229857466967665,
+    1883148.5,
+    1883108,
+    1883208
+   ],
+   "cells1": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    0
+   ],
+   "cells2": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    0
+   ],
+   "cells3": [
+    116852.5,
+    35.229857466967665,
+    116851.5,
+    116792,
+    116892
+   ],
+   "count_active": [
+    1883147.5,
+    35.229857466967665,
+    1883148.5,
+    1883108,
+    1883208
+   ],
+   "count_identity": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    0
+   ],
+   "count_reversed": [
+    2000000.0,
+    0.0,
+    2000000.0,
+    2000000,
+    2000000
+   ],
+   "count_silent": [
+    116852.5,
+    35.229857466967665,
+    116851.5,
+    116792,
+    116892
+   ],
+   "duplicates0": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    0
+   ],
+   "duplicates1": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    0
+   ],
+   "false_rate": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "miss_rate": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "second": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "train_D": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "train_best": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "train_bound": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "train_conditional_bound": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "train_groups": [
+    1000.0,
+    0.0,
+    1000.0,
+    1000,
+    1000
+   ],
+   "train_literal": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "1-list": {
+   "D": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "VI": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "VI_bound": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "best_permutation": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "bound": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "cells0": [
+    1883147.5,
+    35.229857466967665,
+    1883148.5,
+    1883108,
+    1883208
+   ],
+   "cells1": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    0
+   ],
+   "cells2": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    0
+   ],
+   "cells3": [
+    116852.5,
+    35.229857466967665,
+    116851.5,
+    116792,
+    116892
+   ],
+   "count_active": [
+    1883147.5,
+    35.229857466967665,
+    1883148.5,
+    1883108,
+    1883208
+   ],
+   "count_identity": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    0
+   ],
+   "count_reversed": [
+    2000000.0,
+    0.0,
+    2000000.0,
+    2000000,
+    2000000
+   ],
+   "count_silent": [
+    116852.5,
+    35.229857466967665,
+    116851.5,
+    116792,
+    116892
+   ],
+   "duplicates0": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    0
+   ],
+   "duplicates1": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    0
+   ],
+   "false_rate": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "first": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "miss_rate": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "second": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "train_D": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "train_best": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "train_bound": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "train_conditional_bound": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "train_groups": [
+    1000.0,
+    0.0,
+    1000.0,
+    1000,
+    1000
+   ],
+   "train_literal": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "2-each": {
+   "D": [
+    0.231801829907845,
+    0.0003994021019162306,
+    0.23180683268429664,
+    0.2311370735896877,
+    0.2322359766328579
+   ],
+   "VI": [
+    0.3282217326280668,
+    0.0003917912062787749,
+    0.3282349771395383,
+    0.32761742390338755,
+    0.32871479689546224
+   ],
+   "VI_bound": [
+    0.23676193298724763,
+    0.0002826176151811455,
+    0.23677148688275712,
+    0.23632601638711728,
+    0.2371176036739531
+   ],
+   "best_permutation": [
+    0.0546945625,
+    0.00010803089422541684,
+    0.0546965,
+    0.054518,
+    0.054813
+   ],
+   "bound": [
+    0.1672096752385175,
+    0.0002881077158775848,
+    0.16721328397890622,
+    0.16673015491671495,
+    0.16752284590211464
+   ],
+   "cells0": [
+    1828433.75,
+    123.30421149104588,
+    1828445.0,
+    1828212,
+    1828554
+   ],
+   "cells1": [
+    54686.875,
+    112.68976059455066,
+    54685.0,
+    54512,
+    54826
+   ],
+   "cells2": [
+    54702.25,
+    104.36440279821741,
+    54708.0,
+    54524,
+    54809
+   ],
+   "cells3": [
+    62177.125,
+    133.16846205357442,
+    62165.5,
+    61966,
+    62418
+   ],
+   "count_active": [
+    1883120.625,
+    60.476530276510694,
+    1883123.5,
+    1883038,
+    1883225
+   ],
+   "count_identity": [
+    109389.125,
+    216.0617884508305,
+    109393.0,
+    109036,
+    109626
+   ],
+   "count_reversed": [
+    1890610.875,
+    216.0617884508305,
+    1890607.0,
+    1890374,
+    1890964
+   ],
+   "count_silent": [
+    116879.375,
+    60.476530276510694,
+    116876.5,
+    116775,
+    116962
+   ],
+   "duplicates0": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    0
+   ],
+   "duplicates1": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    0
+   ],
+   "false_rate": [
+    0.029040558557758913,
+    5.977130665807343e-05,
+    0.029039773068907745,
+    0.028948656918692892,
+    0.029115716199035812
+   ],
+   "first": [
+    0.11591160160789639,
+    0.00019496203209371342,
+    0.11591939853623316,
+    0.11557687388106463,
+    0.11611526062817133
+   ],
+   "miss_rate": [
+    0.4680233338516371,
+    0.0009823471638641113,
+    0.4680177744549532,
+    0.4662482256161174,
+    0.4693555983729394
+   ],
+   "second": [
+    0.11589022829994862,
+    0.00020550650635091524,
+    0.11588743414806346,
+    0.11556019970862307,
+    0.11612531368281417
+   ],
+   "train_D": [
+    0.6931471805599453,
+    0.0,
+    0.6931471805599453,
+    0.6931471805599453,
+    0.6931471805599453
+   ],
+   "train_best": [
+    0.5,
+    0.0,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "train_bound": [
+    0.5,
+    0.0,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "train_conditional_bound": [
+    0.5,
+    0.0,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "train_groups": [
+    500.0,
+    0.0,
+    500.0,
+    500,
+    500
+   ],
+   "train_literal": [
+    0.5,
+    0.0,
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "2-list": {
+   "D": [
+    0.231801829907845,
+    0.0003994021019162306,
+    0.23180683268429664,
+    0.2311370735896877,
+    0.2322359766328579
+   ],
+   "VI": [
+    0.3282217326280668,
+    0.0003917912062787749,
+    0.3282349771395383,
+    0.32761742390338755,
+    0.32871479689546224
+   ],
+   "VI_bound": [
+    0.23676193298724763,
+    0.0002826176151811455,
+    0.23677148688275712,
+    0.23632601638711728,
+    0.2371176036739531
+   ],
+   "best_permutation": [
+    0.0546945625,
+    0.00010803089422541684,
+    0.0546965,
+    0.054518,
+    0.054813
+   ],
+   "bound": [
+    0.1672096752385175,
+    0.0002881077158775848,
+    0.16721328397890622,
+    0.16673015491671495,
+    0.16752284590211464
+   ],
+   "cells0": [
+    1828433.75,
+    123.30421149104588,
+    1828445.0,
+    1828212,
+    1828554
+   ],
+   "cells1": [
+    54686.875,
+    112.68976059455066,
+    54685.0,
+    54512,
+    54826
+   ],
+   "cells2": [
+    54702.25,
+    104.36440279821741,
+    54708.0,
+    54524,
+    54809
+   ],
+   "cells3": [
+    62177.125,
+    133.16846205357442,
+    62165.5,
+    61966,
+    62418
+   ],
+   "count_active": [
+    1883120.625,
+    60.476530276510694,
+    1883123.5,
+    1883038,
+    1883225
+   ],
+   "count_identity": [
+    109389.125,
+    216.0617884508305,
+    109393.0,
+    109036,
+    109626
+   ],
+   "count_reversed": [
+    1890610.875,
+    216.0617884508305,
+    1890607.0,
+    1890374,
+    1890964
+   ],
+   "count_silent": [
+    116879.375,
+    60.476530276510694,
+    116876.5,
+    116775,
+    116962
+   ],
+   "duplicates0": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    0
+   ],
+   "duplicates1": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    0
+   ],
+   "false_rate": [
+    0.029040558557758913,
+    5.977130665807343e-05,
+    0.029039773068907745,
+    0.028948656918692892,
+    0.029115716199035812
+   ],
+   "first": [
+    0.11591160160789639,
+    0.00019496203209371342,
+    0.11591939853623316,
+    0.11557687388106463,
+    0.11611526062817133
+   ],
+   "miss_rate": [
+    0.4680233338516371,
+    0.0009823471638641113,
+    0.4680177744549532,
+    0.4662482256161174,
+    0.4693555983729394
+   ],
+   "second": [
+    0.11589022829994862,
+    0.00020550650635091524,
+    0.11588743414806346,
+    0.11556019970862307,
+    0.11612531368281417
+   ],
+   "train_D": [
+    0.6931471805599453,
+    0.0,
+    0.6931471805599453,
+    0.6931471805599453,
+    0.6931471805599453
+   ],
+   "train_best": [
+    0.5,
+    0.0,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "train_bound": [
+    0.5,
+    0.0,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "train_conditional_bound": [
+    0.5,
+    0.0,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "train_groups": [
+    500.0,
+    0.0,
+    500.0,
+    500,
+    500
+   ],
+   "train_literal": [
+    0.5,
+    0.0,
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "4-each": {
+   "D": [
+    0.32638916683909514,
+    0.0005366679710764132,
+    0.3263926140616628,
+    0.32544775621138966,
+    0.32717399163950034
+   ],
+   "VI": [
+    0.40843389045872364,
+    0.00038399650205772287,
+    0.4084466288125269,
+    0.4078574091150555,
+    0.40895007121636784
+   ],
+   "VI_bound": [
+    0.29462277414789334,
+    0.0002769949246186868,
+    0.2946319629278239,
+    0.2942069307600559,
+    0.29499511985752114
+   ],
+   "best_permutation": [
+    0.0820405625,
+    0.000165463512917936,
+    0.0820365,
+    0.081755,
+    0.082281
+   ],
+   "bound": [
+    0.23544001619932153,
+    0.0003871241102379462,
+    0.23544250284477314,
+    0.2347609319773061,
+    0.23600614762307717
+   ],
+   "cells0": [
+    1801140.0,
+    184.8118734590085,
+    1801121.0,
+    1800916,
+    1801372
+   ],
+   "cells1": [
+    82032.125,
+    166.80736323247672,
+    82022.5,
+    81770,
+    82286
+   ],
+   "cells2": [
+    82049.0,
+    166.1290376269517,
+    82060.5,
+    81740,
+    82276
+   ],
+   "cells3": [
+    34778.875,
+    176.7657348017426,
+    34737.5,
+    34522,
+    35118
+   ],
+   "count_active": [
+    1883172.125,
+    59.284875209208536,
+    1883155.5,
+    1883097,
+    1883290
+   ],
+   "count_identity": [
+    164081.125,
+    330.92702583586527,
+    164073.0,
+    163510,
+    164562
+   ],
+   "count_reversed": [
+    1835918.875,
+    330.92702583586527,
+    1835927.0,
+    1835438,
+    1836490
+   ],
+   "count_silent": [
+    116827.875,
+    59.284875209208536,
+    116844.5,
+    116710,
+    116903
+   ],
+   "duplicates0": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    0
+   ],
+   "duplicates1": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    0
+   ],
+   "false_rate": [
+    0.04356060958863556,
+    8.878359903371783e-05,
+    0.043555652057851994,
+    0.043422110494057274,
+    0.04369472844655008
+   ],
+   "first": [
+    0.16320631617638098,
+    0.00026976110088698045,
+    0.16322968180214867,
+    0.16270303109744835,
+    0.16358004522627828
+   ],
+   "miss_rate": [
+    0.702306868021886,
+    0.001468172348586961,
+    0.7027048393845687,
+    0.699481421896661,
+    0.7044298703744927
+   ],
+   "second": [
+    0.16318285066271412,
+    0.00026930467200766826,
+    0.1631685377251924,
+    0.16274472511394128,
+    0.16359394641322209
+   ],
+   "train_D": [
+    1.3862943611198906,
+    0.0,
+    1.3862943611198906,
+    1.3862943611198906,
+    1.3862943611198906
+   ],
+   "train_best": [
+    0.75,
+    0.0,
+    0.75,
+    0.75,
+    0.75
+   ],
+   "train_bound": [
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "train_conditional_bound": [
+    0.75,
+    0.0,
+    0.75,
+    0.75,
+    0.75
+   ],
+   "train_groups": [
+    250.0,
+    0.0,
+    250.0,
+    250,
+    250
+   ],
+   "train_literal": [
+    0.75,
+    0.0,
+    0.75,
+    0.75,
+    0.75
+   ]
+  },
+  "4-list": {
+   "D": [
+    0.32638916683909514,
+    0.0005366679710764132,
+    0.3263926140616628,
+    0.32544775621138966,
+    0.32717399163950034
+   ],
+   "VI": [
+    0.40843389045872364,
+    0.00038399650205772287,
+    0.4084466288125269,
+    0.4078574091150555,
+    0.40895007121636784
+   ],
+   "VI_bound": [
+    0.29462277414789334,
+    0.0002769949246186868,
+    0.2946319629278239,
+    0.2942069307600559,
+    0.29499511985752114
+   ],
+   "best_permutation": [
+    0.0820405625,
+    0.000165463512917936,
+    0.0820365,
+    0.081755,
+    0.082281
+   ],
+   "bound": [
+    0.23544001619932153,
+    0.0003871241102379462,
+    0.23544250284477314,
+    0.2347609319773061,
+    0.23600614762307717
+   ],
+   "cells0": [
+    1801140.0,
+    184.8118734590085,
+    1801121.0,
+    1800916,
+    1801372
+   ],
+   "cells1": [
+    82032.125,
+    166.80736323247672,
+    82022.5,
+    81770,
+    82286
+   ],
+   "cells2": [
+    82049.0,
+    166.1290376269517,
+    82060.5,
+    81740,
+    82276
+   ],
+   "cells3": [
+    34778.875,
+    176.7657348017426,
+    34737.5,
+    34522,
+    35118
+   ],
+   "count_active": [
+    1883172.125,
+    59.284875209208536,
+    1883155.5,
+    1883097,
+    1883290
+   ],
+   "count_identity": [
+    164081.125,
+    330.92702583586527,
+    164073.0,
+    163510,
+    164562
+   ],
+   "count_reversed": [
+    1835918.875,
+    330.92702583586527,
+    1835927.0,
+    1835438,
+    1836490
+   ],
+   "count_silent": [
+    116827.875,
+    59.284875209208536,
+    116844.5,
+    116710,
+    116903
+   ],
+   "duplicates0": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    0
+   ],
+   "duplicates1": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    0
+   ],
+   "false_rate": [
+    0.04356060958863556,
+    8.878359903371783e-05,
+    0.043555652057851994,
+    0.043422110494057274,
+    0.04369472844655008
+   ],
+   "first": [
+    0.16320631617638098,
+    0.00026976110088698045,
+    0.16322968180214867,
+    0.16270303109744835,
+    0.16358004522627828
+   ],
+   "miss_rate": [
+    0.702306868021886,
+    0.001468172348586961,
+    0.7027048393845687,
+    0.699481421896661,
+    0.7044298703744927
+   ],
+   "second": [
+    0.16318285066271412,
+    0.00026930467200766826,
+    0.1631685377251924,
+    0.16274472511394128,
+    0.16359394641322209
+   ],
+   "train_D": [
+    1.3862943611198906,
+    0.0,
+    1.3862943611198906,
+    1.3862943611198906,
+    1.3862943611198906
+   ],
+   "train_best": [
+    0.75,
+    0.0,
+    0.75,
+    0.75,
+    0.75
+   ],
+   "train_bound": [
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "train_conditional_bound": [
+    0.75,
+    0.0,
+    0.75,
+    0.75,
+    0.75
+   ],
+   "train_groups": [
+    250.0,
+    0.0,
+    250.0,
+    250,
+    250
+   ],
+   "train_literal": [
+    0.75,
+    0.0,
+    0.75,
+    0.75,
+    0.75
+   ]
+  },
+  "8-each": {
+   "D": [
+    0.3696367711827748,
+    0.000437095516026766,
+    0.3697716772596224,
+    0.36864818859940784,
+    0.3700269491018895
+   ],
+   "VI": [
+    0.43369042949857756,
+    0.000273073436390813,
+    0.4336811263566004,
+    0.43313066136370376,
+    0.43403623024678983
+   ],
+   "VI_bound": [
+    0.31284151595930126,
+    0.00019698084623976349,
+    0.3128348051609037,
+    0.3124377286031862,
+    0.313090958471592
+   ],
+   "best_permutation": [
+    0.0957685625,
+    0.0001449333436692308,
+    0.0958155,
+    0.0954405,
+    0.095904
+   ],
+   "bound": [
+    0.26663656835779886,
+    0.00031529776668331967,
+    0.2667338825218257,
+    0.2659234567625325,
+    0.26691802223228445
+   ],
+   "cells0": [
+    1787398.25,
+    183.75274536335894,
+    1787402.5,
+    1787170,
+    1787783
+   ],
+   "cells1": [
+    95766.375,
+    153.17677696047792,
+    95816.0,
+    95424,
+    95882
+   ],
+   "cells2": [
+    95770.75,
+    143.9838780657652,
+    95775.0,
+    95457,
+    95926
+   ],
+   "cells3": [
+    21064.625,
+    139.09291601556956,
+    21058.5,
+    20841,
+    21336
+   ],
+   "count_active": [
+    1883164.625,
+    59.562542160081016,
+    1883176.0,
+    1883052,
+    1883251
+   ],
+   "count_identity": [
+    191537.125,
+    289.8666873384581,
+    191631.0,
+    190881,
+    191808
+   ],
+   "count_reversed": [
+    1808462.875,
+    289.8666873384581,
+    1808369.0,
+    1808192,
+    1809119
+   ],
+   "count_silent": [
+    116835.375,
+    59.562542160081016,
+    116824.0,
+    116749,
+    116948
+   ],
+   "duplicates0": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    0
+   ],
+   "duplicates1": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    0
+   ],
+   "false_rate": [
+    0.05085395901223768,
+    8.194820240725192e-05,
+    0.050878854276128774,
+    0.05067100961285722,
+    0.05091840267820538
+   ],
+   "first": [
+    0.1848214323286955,
+    0.00021798486830930573,
+    0.184826845495829,
+    0.18434703324623156,
+    0.1850440448662883
+   ],
+   "miss_rate": [
+    0.8197068167623314,
+    0.0011825243879769862,
+    0.8197416709512747,
+    0.8173178187048882,
+    0.8214888350221415
+   ],
+   "second": [
+    0.18481533885407933,
+    0.00022852955026253822,
+    0.1849040523428932,
+    0.1843011553531763,
+    0.1849829042356012
+   ],
+   "train_D": [
+    2.0794415416798357,
+    0.0,
+    2.0794415416798357,
+    2.0794415416798357,
+    2.0794415416798357
+   ],
+   "train_best": [
+    0.875,
+    0.0,
+    0.875,
+    0.875,
+    0.875
+   ],
+   "train_bound": [
+    1.5,
+    0.0,
+    1.5,
+    1.5,
+    1.5
+   ],
+   "train_conditional_bound": [
+    0.875,
+    0.0,
+    0.875,
+    0.875,
+    0.875
+   ],
+   "train_groups": [
+    125.0,
+    0.0,
+    125.0,
+    125,
+    125
+   ],
+   "train_literal": [
+    0.875,
+    0.0,
+    0.875,
+    0.875,
+    0.875
+   ]
+  },
+  "8-list": {
+   "D": [
+    0.3696367711827748,
+    0.000437095516026766,
+    0.3697716772596224,
+    0.36864818859940784,
+    0.3700269491018895
+   ],
+   "VI": [
+    0.43369042949857756,
+    0.000273073436390813,
+    0.4336811263566004,
+    0.43313066136370376,
+    0.43403623024678983
+   ],
+   "VI_bound": [
+    0.31284151595930126,
+    0.00019698084623976349,
+    0.3128348051609037,
+    0.3124377286031862,
+    0.313090958471592
+   ],
+   "best_permutation": [
+    0.0957685625,
+    0.0001449333436692308,
+    0.0958155,
+    0.0954405,
+    0.095904
+   ],
+   "bound": [
+    0.26663656835779886,
+    0.00031529776668331967,
+    0.2667338825218257,
+    0.2659234567625325,
+    0.26691802223228445
+   ],
+   "cells0": [
+    1787398.25,
+    183.75274536335894,
+    1787402.5,
+    1787170,
+    1787783
+   ],
+   "cells1": [
+    95766.375,
+    153.17677696047792,
+    95816.0,
+    95424,
+    95882
+   ],
+   "cells2": [
+    95770.75,
+    143.9838780657652,
+    95775.0,
+    95457,
+    95926
+   ],
+   "cells3": [
+    21064.625,
+    139.09291601556956,
+    21058.5,
+    20841,
+    21336
+   ],
+   "count_active": [
+    1883164.625,
+    59.562542160081016,
+    1883176.0,
+    1883052,
+    1883251
+   ],
+   "count_identity": [
+    191537.125,
+    289.8666873384581,
+    191631.0,
+    190881,
+    191808
+   ],
+   "count_reversed": [
+    1808462.875,
+    289.8666873384581,
+    1808369.0,
+    1808192,
+    1809119
+   ],
+   "count_silent": [
+    116835.375,
+    59.562542160081016,
+    116824.0,
+    116749,
+    116948
+   ],
+   "duplicates0": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    0
+   ],
+   "duplicates1": [
+    0.0,
+    0.0,
+    0.0,
+    0,
+    0
+   ],
+   "false_rate": [
+    0.05085395901223768,
+    8.194820240725192e-05,
+    0.050878854276128774,
+    0.05067100961285722,
+    0.05091840267820538
+   ],
+   "first": [
+    0.1848214323286955,
+    0.00021798486830930573,
+    0.184826845495829,
+    0.18434703324623156,
+    0.1850440448662883
+   ],
+   "miss_rate": [
+    0.8197068167623314,
+    0.0011825243879769862,
+    0.8197416709512747,
+    0.8173178187048882,
+    0.8214888350221415
+   ],
+   "second": [
+    0.18481533885407933,
+    0.00022852955026253822,
+    0.1849040523428932,
+    0.1843011553531763,
+    0.1849829042356012
+   ],
+   "train_D": [
+    2.0794415416798357,
+    0.0,
+    2.0794415416798357,
+    2.0794415416798357,
+    2.0794415416798357
+   ],
+   "train_best": [
+    0.875,
+    0.0,
+    0.875,
+    0.875,
+    0.875
+   ],
+   "train_bound": [
+    1.5,
+    0.0,
+    1.5,
+    1.5,
+    1.5
+   ],
+   "train_conditional_bound": [
+    0.875,
+    0.0,
+    0.875,
+    0.875,
+    0.875
+   ],
+   "train_groups": [
+    125.0,
+    0.0,
+    125.0,
+    125,
+    125
+   ],
+   "train_literal": [
+    0.875,
+    0.0,
+    0.875,
+    0.875,
+    0.875
+   ]
+  }
+ }
+}

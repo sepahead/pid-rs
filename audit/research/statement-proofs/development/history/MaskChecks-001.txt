@@ -1,0 +1,22 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+MaskChecks.lean:28:57: error: unsolved goals
+⊢ ↑(#({x ∈ {true, false} | x = false})) * Real.log (↑(#({x ∈ {true, false} | x = false})) * (1 / 2)) * (-1 / 2) +
+          ↑(#({x ∈ {true, false} | x = true})) * Real.log (↑(#({x ∈ {true, false} | x = true})) * (1 / 2)) * (-1 / 2) +
+        Real.log
+            (if {x ∈ {true, false} | x = false}.Nonempty then 1 else ↑(#({x ∈ {true, false} | x = false})) * (1 / 2)) *
+          (1 / 2) +
+      Real.log (if {x ∈ {true, false} | x = true}.Nonempty then 1 else ↑(#({x ∈ {true, false} | x = true})) * (1 / 2)) *
+        (1 / 2) =
+    Real.log 2
+MaskChecks.lean:73:27: error: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [constantGuess]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

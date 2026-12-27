@@ -1,0 +1,49 @@
+Nested.lean:55:2: error: ring failed, ring expressions not equal up to an additive constant
+a b : ℝ
+f : ℝ → ℝ
+hf : positiveDifferences 3 f
+A B D : ℝ
+hb : ∀ x ∈ Set.Icc 0 1, 1 * f x ≤ A + B * x + D * x ^ 2
+hs : ∀ x ∈ Set.Ioo 0 1, x ≠ (a - b) / (1 - a) → 1 * f x < A + B * x + D * x ^ 2
+he :
+  A + B * a + D * b =
+    1 * ((1 - a) ^ 2 / (1 - 2 * a + b) * f ((a - b) / (1 - a)) + (1 - (1 - a) ^ 2 / (1 - 2 * a + b)) * f 1)
+hl : admissible a b (-1) (b / a) 0 (a ^ 2 / b)
+ha : 0 < a
+hu : a < 1
+hr : a ^ 2 < b
+ht : b < a
+hx : 0 < b
+hp : b / a ∈ Set.Ioo 0 1
+hn : b / a ≠ (a - b) / (1 - a)
+hd :
+  a ^ 2 / b * (1 * f (b / a)) + (1 - a ^ 2 / b) * (1 * f 0) <
+    a ^ 2 / b * (A + B * (b / a) + D * (b / a) ^ 2) + (1 - a ^ 2 / b) * (A + B * 0 + D * 0 ^ 2)
+hg : a ^ 2 / b * (b / a) + (1 - a ^ 2 / b) * 0 = a
+hj : a ^ 2 / b * (b / a) ^ 2 + (1 - a ^ 2 / b) * 0 ^ 2 = b
+⊢ a * (1 - a * 2 + b)⁻¹ * f ((a - b) / (1 - a)) * 4 - a * (1 - a * 2 + b)⁻¹ * f 1 * 4 + a ^ 2 * b * b⁻¹ * B * a⁻¹ * 2 +
+                  a ^ 2 * b ^ 2 * b⁻¹ * a⁻¹ ^ 2 * D * 2 -
+                a ^ 2 * (1 - a * 2 + b)⁻¹ * f ((a - b) / (1 - a)) * 2 +
+              a ^ 2 * (1 - a * 2 + b)⁻¹ * f 1 * 2 +
+            A * 2 -
+          (1 - a * 2 + b)⁻¹ * f ((a - b) / (1 - a)) * 2 +
+        (1 - a * 2 + b)⁻¹ * f 1 * 2 -
+      f 1 * 2 ≤
+    0
+Nested.lean:67:23: error: Application type mismatch: The argument
+  h
+has type
+  p.cell i = 0
+but is expected to have type
+  0 = p.cell i
+in the application
+  LT.lt.ne (hw i hi) h
+Nested.lean:78:77: error: `if_false` has been deprecated: Use `ite_false` instead
+Nested.lean:79:4: error: This simp argument is unused:
+  and_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [componentRange, ite_eq_right hn, Bool.false_eq_true, false_and, if_false, true_and, ite_eq_left hk,
+    quadratureEnds]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -6,7 +6,10 @@ The gradient paper has eleven locally accepted formal theorem families; the cusp
 remains open. The [theorem map](../../lean-prefix-mgw-gradient/THEOREM_MAP.md) defines that boundary.
 This document describes artifact production, which adds no mathematical acceptance.
 
-The [current version-4 input profile](publication-inputs-v4.json) binds eleven source files and the selected 13-page [gradient PDF](../../../../output/pdf/finite-prefix-mgw-gradient.pdf) and 5-page [cusp PDF](../../../../output/pdf/support-change-mi-cusp.pdf). Both authored manuscripts, first-page bylines, expected TeX metadata and PDF Author fields credit Sepehr Mahmoudian. The current adapter selects v4. This authorship successor preserves the mathematical bodies and the already corrected anchor-score bracket; its selected references do not by themselves establish fresh exact reproduction, a new whole-paper visual review or hosted completion.
+The [current version-5 input profile](publication-inputs-v5.json) binds eleven source files and the selected 13-page [gradient PDF](../../../../output/pdf/finite-prefix-mgw-gradient.pdf) and 5-page [cusp PDF](../../../../output/pdf/support-change-mi-cusp.pdf). Both authored manuscripts, first-page bylines, expected TeX metadata and PDF Author fields credit Sepehr Mahmoudian. The current adapter selects v5. It replaces the pypdf 6.16.1
+inputs of [version 4](publication-inputs-v4.json) with pypdf 7.4.2.
+See the [reader comparison](../../../evidence/pdf-reader-2026-12-22/README.md)
+for changes in extracted spaces. The earlier authorship revision preserves the mathematical bodies and the already corrected anchor-score bracket; its selected references do not by themselves establish fresh exact reproduction, a new whole-paper visual review or hosted completion.
 
 The [version-3 input profile](publication-inputs-v3.json) remains historical evidence for the gradient diagram's bronze-bracket correction, which marks only the anchor score. The manuscript equations, diagram text and cusp references were unchanged by that correction. The [bracket correction record](ANCHOR_BRACKET_CORRECTION.json) separates its native discovery and visual review from later exact checks, aggregate checks and publication. The bracket and authorship successors change no equation, assumption, theorem scope or application claim.
 
@@ -26,8 +29,8 @@ or application result follows from the adapter.
 
 The [two-kind adapter](../../../../scripts/build-mgw-derivative-notes-pdf.py) uses the unchanged
 [reviewed runtime](../../lean-prefix-mgw-mean/replay-support/runtime.py), the existing
-[native tool profile](../prefix-mgw-bias/native-tools-v2.json) and
-[pypdf 6.16.1 source inventory](../prefix-mgw-bias/reader-source-v2.json).
+[native tool profile](../prefix-mgw-bias/native-tools-v3.json) and
+[pypdf 7.4.2 source inventory](../prefix-mgw-bias/reader-source-v3.json).
 The reader is copied from a declared existing source directory into a fresh private package before
 import. The profiles remain their existing objects and do not claim prior production of these notes.
 

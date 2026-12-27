@@ -1,9 +1,25 @@
 # Binary allocation: proof routes and application limits
 
-Sepehr Mahmoudian - 13 October 2026
+Sepehr Mahmoudian · 13 October 2026 · Corrected 26 December 2026
 
-Use the [main report's definitions](BINARY_SXPID_ALLOCATION_BOUND_2026_10_13.md).
-Hand arguments only; formal/numerical/application/PDF acceptance pending.
+**What must the reduced problem preserve?** We want to know how much
+the four average signed information contributions change in total
+when one binary sensor is replaced by a constant. Keep the original
+target. The sum of the four absolute changes is $D$ in nats. Write
+$X$ for the retained bit, $C$ for the replaced bit, $T$ for the finite
+target and $h=H(C)$ for the entropy of $C$. Divide by $h$ only when
+$h>0$. Use the categorical shared exclusions of Makkeh, Gutknecht
+and Wibral (MGW). The [main proof](BINARY_SXPID_ALLOCATION_BOUND_2026_10_13.md)
+defines the components and derives the current upper bound.
+
+For the supremum, four target labels suffice. Seven have a different
+use. They preserve six specified averages and therefore preserve the
+change in every atom. Neither argument tells a controller how to
+encode an existing target. These are written project arguments with
+model-assisted review. See the [corrections and arithmetic checks](../audit/research/result-map/binary/REVIEW.md)
+and the [worked PDF](pdf/mathematical-results-guide-current.pdf).
+Cite this title with the Git revision and cite the [software](../CITATION.cff)
+separately.
 
 ## 1. A uniform rare-source boundary bound
 
@@ -48,7 +64,7 @@ $$
 Uniform over conditional laws and finite targets; this handles the boundary
 missed by compactness. Not every rare source attains three.
 
-## 2. Seven target labels suffice for optimization
+## 2. Seven target labels preserve the change vector
 
 This existence reduction is NOT a target encoder.
 Let $z=(z_{00},z_{01},z_{10},z_{11})$ be a four-cell probability vector,
@@ -63,17 +79,30 @@ mix posteriors $z_t=P_t$. Means of the six coordinates determine prior $P$,
 $H(C\mid T),H(C\mid X,T),M$, hence $b_T,d_T,L,R,S,D,h$.
 
 For more than seven weights, $(1,\phi(z_t))$ in seven-dimensional space
-are linearly dependent. Nonzero coefficients $\alpha_t$ satisfy
+are linearly dependent. There are coefficients $\alpha_t$, not all zero, with
 $\sum_t\alpha_t=0$ and $\sum_t\alpha_t\phi(z_t)=0$.
 Both signs occur. Set $\lambda=\min_{\alpha_t>0}w_t/\alpha_t$ and
 $w'_t=w_t-\lambda\alpha_t$. Weights stay nonnegative, sum to one,
 preserve all needed means and eliminate at least one target.
 Repeat to obtain at most seven labels.
 
-The new law preserves $D/h$, NOT necessarily original $(X,T)$, target labels
-or rational counts. It is not deterministic coarsening.
-Each collapse comparison preserves its OWN $(X,T)$ marginal.
-This is a proof parameterization, not a deployment transform.
+The change vector is $(R,-R,b_T-R,S)$. It is unchanged, as are $D$
+and, when $h>0$, $D/h$. The individual vectors before and after the
+replacement can change. They include $I(X;T)$, which was not among the
+constraints. The reduction can also change the joint law of $(X,T)$,
+the target labels and the counts. In each new problem, replacing $C$
+still preserves that problem's own $(X,T)$ law.
+
+For the supremum only, keep the same prior and vary the weights of
+the existing conditional tables. There are four cell constraints
+including normalisation. The change vector is affine in the weights.
+The sum of its absolute values is convex. With more than four positive
+weights choose a nonzero dependence among the corresponding four-cell
+columns. The coefficients sum to zero. Move along that dependence in
+each direction until a weight becomes zero. The starting vector of
+weights is a convex combination of the two ends. At least one end gives
+$D$ as large. Iterate. This argument need not preserve the three
+conditional averages. See the [later reduction](BINARY_SXPID_ALLOCATION_BOUND_2026_10_13.md#9-later-analysis-30-october-2026).
 
 ## 3. Compactness supplies another gap below four
 
@@ -81,8 +110,19 @@ Entropy extends continuously to zero cells.
 For an OR term, the anchor mass satisfies $s\le u$.
 At the only singular boundary $u\downarrow0$,
 $0\le s\ln(1/u)\le u\ln(1/u)\to0$.
-Thus $F$, its conditional mixture and $D$ are continuous on the closed
-four-cell simplex.
+Thus $F$ is continuous on the closed simplex of four-cell probability
+vectors. To evaluate the conditional averages and $D$ we must also
+specify the mixture. The weights and conditional probability vectors
+range over a product of closed simplexes. The prior is their weighted
+sum. All means in section 2 are continuous functions of these inputs,
+including a zero-weight table. Subtraction and absolute values preserve
+continuity.
+
+**Why the prior alone is insufficient.** Let $X,C$ be independent
+fair bits. A constant target gives $D=0$. Copy $X$ to the target
+without changing either source. Now $D=4\ln(4/3)$ by section 6
+of the main report. A function of the prior alone could not give
+both results.
 
 With seven posteriors, their nonnegative weights and a prior rare mass
 $m\in[\delta,1/2]$, where $\delta>0$, the parameter set is compact.
@@ -138,7 +178,7 @@ subsets, with no branch containing another. Events OR together branch-wise
 equality ANDs. Order $\alpha\preceq\gamma$ means each branch of $\gamma$
 contains a branch of $\alpha$; cumulatives satisfy
 $F_\gamma^\pm=\sum_{\alpha\preceq\gamma}\Pi_\alpha^\pm$.
-Assume [MGW v5 Theorem IV.3](https://arxiv.org/html/2002.03356v5)
+Assume [MGW v5 Theorem IV.3](https://arxiv.org/pdf/2002.03356v5)
 full-carrier component positivity; it is not re-proved here.
 
 Set $a_0=\{\{j\}\}$, $g_0=\{\{j\},\mathcal I\setminus\{j\}\}$.

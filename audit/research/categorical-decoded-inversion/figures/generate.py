@@ -2,10 +2,11 @@
 import argparse
 from fractions import Fraction
 import hashlib
-from html import escape
+import runpy
 import json
 import math
-import os
+import shutil
+import tempfile
 from pathlib import Path
 import subprocess
 import sys
@@ -15,52 +16,56 @@ PANEL = "ed77061160bf1c33825aad4d8307b9b7579cb9f8b151e82de00ff97d5d11d5f3"
 
 
 def draw(panel):
+    library = runpy.run_path(str(STUDY.parent / "symmetric-response/figures/draw.py"))
     examples = [panel["uneven"], panel["revealing"]]
-    first_records = examples[0]["source_1_and_2"]
-    second_records = examples[1]["source_1_and_2"]
-    result = [
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 342" width="940" height="342" role="img" aria-labelledby="title description">',
-        '<title id="title">The same source counts give two different signed results</title>',
-        '<desc id="description">Three observations with unchanged source values are assigned either a constant target or a target that the second source reveals. Matching sources one and two gives signed cumulative products one and twenty-seven fourths.</desc>',
-        '<rect width="940" height="342" fill="#ffffff"/>',
-    ]
-    def text(x, y, words, size=21, color="#2c3e50", weight=400, align="start"):
-        result.append(f'<text x="{x}" y="{y}" text-anchor="{align}" font-family="DejaVu Sans" '
-                      f'font-size="{size}" font-weight="{weight}" fill="{color}">{escape(str(words))}</text>')
-    def line(x1,y1,x2,y2,color="#d2e0e2",width=1.5):
-        result.append(f'<path d="M {x1} {y1} L {x2} {y2}" fill="none" stroke="{color}" stroke-width="{width}"/>')
-    text(16,33,"Three observations, two target assignments",30,"#1f3f60",700)
-    text(16,63,"Matching rule: sources 1 and 2 both match their values in the observation.",20)
-    line(16,79,924,79,"#1f6968",2)
-    text(16,111,"Observed values and counts",23,"#1f6968",700)
-    text(464,111,"Product over all three observations",23,"#1f6968",700)
-    for x,word in ((16,"Sources"),(156,"Count"),(252,"Target A"),(352,"Target B")):
-        text(x,146,word,19,"#1f3f60",600)
-    for i,(one,two) in enumerate(zip(first_records,second_records,strict=True)):
-        y=180+36*i
-        text(16,y," ".join(one["key"][:3]),23)
-        text(185,y,one["count"],23,align="middle")
-        text(288,y,one["key"][3],23,align="middle")
-        text(386,y,two["key"][3],23,align="middle")
-    line(440,100,440,236)
-    text(472,146,"Component",19,"#1f3f60",600)
-    text(786,146,"A",19,"#1f3f60",600,"middle")
-    text(881,146,"B",19,"#1f3f60",600,"middle")
-    for j,(index,label) in enumerate(((2,"Informative"),(20,"Misinformative"),(38,"Signed quotient"))):
-        y=177+28*j
-        text(472,y,label,21)
-        for x,ex in zip((786,881),examples):
-            text(x,y,ex["products"][index],21,"#1f3f60",600,"middle")
-    line(16,252,924,252,"#1f6968",2)
-    text(16,284,"Mean signed information",22,"#1f3f60",700)
-    text(16,315,"Take the natural logarithm of the signed product and divide by 3.",18)
-    values=[math.log(Fraction(ex["products"][38]))/ex["N"] for ex in examples]
-    text(665,287,"A",19,"#1f6968",700)
-    text(688,287,f"{values[0]:.0f} nats",21)
-    text(776,287,"B",19,"#1f6968",700)
-    text(799,287,f"{values[1]:.4f} nats",21)
-    result.append("</svg>")
-    return ("\n".join(result)+"\n").encode()
+    records = [example["source_1_and_2"] for example in examples]
+    navy, teal, ink, rule, wine = (library[k] for k in ("NAVY", "TEAL", "INK", "RULE", "WINE"))
+    total = sum(row["count"] for row in records[0])
+    if not all(ex["N"] == total for ex in examples):
+        raise ValueError("the two totals differ")
+    canvas = library["Canvas"](
+        175, "SAME SOURCES, TWO TARGETS",
+        "Require both sources 1 and 2 to match. The cumulative mean changes when the target "
+        "copies source 2. The atom at this rule is zero in both files.",
+    )
+    text, box = canvas.text, canvas.box
+    text(14, 35, "A row must match the query on both sources 1 and 2.", 11, navy, bold=True)
+    box(14, 42, 403, 1, teal)
+    text(14, 56, "Three source values and two targets", 9, teal, bold=True)
+    text(216, 56, "Cumulative products", 9, teal, bold=True)
+    for x, label in ((42, "Sources"), (91, "Count"), (134, "Target A"), (176, "Target B")):
+        text(x, 71, label, 8, navy, "middle", bold=True)
+    for i, (left, right) in enumerate(zip(*records, strict=True)):
+        if (left["key"][:3], left["count"]) != (right["key"][:3], right["count"]):
+            raise ValueError("source counts differ")
+        for x, value in ((42, "   ".join(left["key"][:3])), (91, left["count"]),
+                         (134, left["key"][3]), (176, right["key"][3])):
+            text(x, 89 + 19*i, value, 10.2, ink, "middle")
+    box(204, 49, .7, 65, rule)
+    for x, label in ((345, "File A"), (397, "File B")):
+        text(x, 69, label, 8, navy, "middle", bold=True)
+    # Position 3 of 18 is the conjunction. Blocks of 18 are ordered
+    # informative, misinformative and signed, first cumulative and then atomic.
+    position, block = 3 - 1, 18
+    signed = 2*block + position
+    for i, label in enumerate(("Informative", "Misinformative", "Signed quotient")):
+        y = 82 + 14*i
+        text(216, y, label, 9.2, ink)
+        for x, ex in zip((345, 397), examples, strict=True):
+            ratio = ex["products"][i*block + position].replace("/", " / ")
+            text(x, y, ratio, 9.3, navy, "middle", bold=True)
+    box(14, 118, 403, .8, teal)
+    for i, (label, index, color) in enumerate((("Signed cumulative mean", signed, teal),
+                                               ("Signed atom at this rule", signed + 3*block, wine))):
+        y = 132 + 14*i
+        text(14, y, label, 9.6, color, bold=True)
+        for x, ex, name in zip((223, 325), examples, ("A", "B"), strict=True):
+            p = Fraction(ex["products"][index])
+            value = "0" if p == 1 else f"{math.log(p)/total:.4f}"
+            text(x, y, f"{name}     {value} nats", 9.6, color, bold=True)
+    footer = (f"Examples A and B. Divide each natural log by {total}. For the atom, remove lower "
+              "contributions before taking the mean.")
+    return canvas.finish(footer).replace("generated by draw.py", "generated by generate.py").encode()
 
 
 def main():
@@ -76,9 +81,13 @@ def main():
     args.output.mkdir(parents=True,exist_ok=True)
     svg=args.output/"count-products.svg"
     svg.write_bytes(draw(json.loads(data)))
-    env={**os.environ,"SOURCE_DATE_EPOCH":"1795651200","TZ":"UTC","LC_ALL":"C"}
-    subprocess.run(["rsvg-convert","-f","pdf","-o",str(args.output/"count-products.pdf"),str(svg)],
-                   env=env,check=True)
+    build = runpy.run_path(str(STUDY / "build.py"))
+    with tempfile.TemporaryDirectory(prefix="count-product-figure-") as directory:
+        work = Path(directory)
+        faces = build["ROOT"] / build["LATEX"] / "source-coupling-compression/fonts"
+        shutil.copytree(faces, work / "fonts")
+        build["render"](work, ("count-products",), args.output)
+        shutil.copyfile(work / "count-products.pdf", args.output / "count-products.pdf")
 
 
 if __name__=="__main__":

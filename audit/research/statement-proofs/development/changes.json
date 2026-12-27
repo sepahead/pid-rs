@@ -1,0 +1,97 @@
+[
+  [
+    "A4",
+    "accepts b e → accepts a e",
+    "accepts a e → accepts b e"
+  ],
+  [
+    "A5",
+    "ha : minimal a",
+    "ha : a.Nonempty"
+  ],
+  [
+    "A6",
+    "matchEvent b z ⊆ matchEvent a z",
+    "matchEvent a z ⊆ matchEvent b z"
+  ],
+  [
+    "A7",
+    "hd : realizes z d",
+    "hd : d.Nonempty"
+  ],
+  [
+    "J1",
+    "↔ Tolerates",
+    "↔ ¬Tolerates"
+  ],
+  [
+    "J2",
+    ".card ≤ f",
+    ".card < f"
+  ],
+  [
+    "J4",
+    "P.mass (s, t) ≤",
+    "P.mass (s, t) <"
+  ],
+  [
+    "J3-local",
+    "z.2) - Real.log",
+    "z.2) + Real.log"
+  ],
+  [
+    "J3-score",
+    "entropy P - logLoss",
+    "entropy P + logLoss"
+  ],
+  [
+    "J3-full",
+    "= information P",
+    "= 0"
+  ],
+  [
+    "J3-cost",
+    "with ¬b ≤",
+    "with b ≤"
+  ],
+  [
+    "A1",
+    "0 < r y → 0 < q y",
+    "0 < r y → 0 ≤ q y"
+  ],
+  [
+    "G3",
+    "conditional P T A + penalty",
+    "conditional P T A - penalty"
+  ],
+  [
+    "G3-minimum",
+    "≤ loss P T A w",
+    "< loss P T A w"
+  ],
+  [
+    "G4",
+    "0 ≤ cmi",
+    "0 < cmi"
+  ],
+  [
+    "G9",
+    "0 < P.p k →",
+    "P.p k = 1 →"
+  ],
+  [
+    "J5",
+    "(false, true)",
+    "(true, false)"
+  ],
+  [
+    "J5-atoms",
+    "(true, true)) * uniqueTo",
+    "(false, true)) * uniqueTo"
+  ],
+  [
+    "J5-independent",
+    "hi : separate U",
+    "hi : U.p (false, true) ≤ 1"
+  ]
+]

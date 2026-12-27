@@ -1,0 +1,44 @@
+import AvailabilityOrder
+
+/- Verify every level of the two-source order. The first coordinate
+   is indexed by false and the second by true. -/
+set_option autoImplicit false
+open Finset PidDecision
+open scoped Classical
+noncomputable section
+
+namespace PidOrder
+
+def low : Node Bool :=
+  ⟨{{false}, {true}}, by simp, by simp, by simp [minimal]⟩
+
+def left : Node Bool := picked {false} (by simp)
+
+def right : Node Bool := picked {true} (by simp)
+
+def high : Node Bool := picked {false, true} (by simp)
+
+theorem nodes_two (b : Node Bool) : b = low ∨ b = left ∨ b = right ∨ b = high := by
+  have he : ∀ a ∈ (univ : Finset Bool).powerset.powerset, a.Nonempty →
+      (∀ j ∈ a, j.Nonempty) → (∀ i ∈ a, ∀ j ∈ a, i ⊆ j → i = j) →
+      a = {{false}, {true}} ∨ a = {{false}} ∨ a = {{true}} ∨ a = {{false,true}} := by
+    decide
+  have hb : b.val ∈ (univ : Finset Bool).powerset.powerset :=
+    mem_powerset.mpr (fun _ _ => mem_powerset.mpr (subset_univ _))
+  rcases he _ hb b.property.1 b.property.2.1 b.property.2.2 with h | h | h | h
+  · exact Or.inl (Subtype.ext h)
+  · exact Or.inr (Or.inl (Subtype.ext h))
+  · exact Or.inr (Or.inr (Or.inl (Subtype.ext h)))
+  · exact Or.inr (Or.inr (Or.inr (Subtype.ext h)))
+
+theorem pair_lower :
+    lower low = {low} ∧ lower left = {low,left} ∧ lower right = {low,right} ∧
+    lower high = {low,left,right,high} := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> ext x <;> rcases nodes_two x with rfl | rfl | rfl | rfl <;>
+    simp only [mem_lower, mem_insert, mem_singleton] <;>
+    simp [show ∀ x y : Node Bool, x ≤ y ↔ before x.val y.val from fun _ _ => Iff.rfl,
+      before, low, left, right, high, picked]
+
+theorem pair_distinct :
+    low ≠ left ∧ low ≠ right ∧ low ≠ high ∧ left ≠ right ∧ left ≠ high ∧ right ≠ high := by
+  simp [low, left, right, high, picked]

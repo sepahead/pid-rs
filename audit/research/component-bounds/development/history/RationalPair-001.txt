@@ -1,0 +1,20 @@
+RationalPair.lean:26:42: error: Type mismatch
+  (1, n)
+has type
+  ℕ × ℕ
+but is expected to have type
+  ℝ × ℝ
+RationalPair.lean:61:40: error(lean.unknownIdentifier): Unknown identifier `at_origin`
+RationalPair.lean:59:59: error: unsolved goals
+k : ℕ
+hk : 1 < k
+t : ℝ
+hn : 0 < ↑(k - 1)
+⊢ (evenOdd k 0).1 = 1 ∧ (evenOdd (k - 1) 0).2 * (↑(k - 1))⁻¹ = 1
+RationalPair.lean:61:51: error: This simp argument is unused:
+  hn.ne'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [basicFunction, mixtureFunction, at_origin]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

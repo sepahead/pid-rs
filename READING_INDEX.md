@@ -10,9 +10,23 @@ Each table pairs an installed report with the input listed by the [publication c
 
 ## Where to start
 
+Choose an [application](README.md#what-worked-in-applications) or one of
+[ten results](README.md#ten-mathematical-results-and-what-they-let-us-decide).
+The [ranking criteria](audit/research/result-map/RANKING.md) explain the order.
+The [evidence by statement](audit/research/result-map/SCOPE.md) gives the limits
+of each check. Use the [worked formal examples](audit/research/result-map/USES.md)
+to compare the statements that passed with the changes that failed.
+
+- [Can we recover the spike labels?](audit/research/partition-agreement/README.md)
+- [Which forecasts helped on recordings of brain activity?](audit/research/recorded-imaging/README.md)
+- [Can a contrast label replace a relaxation-time label in 7 tesla brain scans?](audit/research/recorded-imaging/quantitative/README.md) · [What if the acquisition changes?](audit/research/recorded-imaging/quantitative/transfer/README.md)
+- [How can we certify the sign of a very small number?](audit/research/component-bounds/README.md)
+- [Which assumptions did the formal proofs use?](audit/research/statement-proofs/README.md)
+- [Did the PDF reader change the mathematical text?](audit/evidence/pdf-reader-2026-12-22/README.md)
+
 | Question or record | Input | Report |
 |---|---|---|
-| Which proofs, examples and counterexamples answer my question? | [Source](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) | [PDF](output/pdf/mathematical-results-guide-current.pdf) |
+| Current mathematical results guide | [Source](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) | [PDF](output/pdf/mathematical-results-guide-current.pdf) |
 | Which events are matched and which values are averaged? | [Source](MATHEMATICAL_FOUNDATIONS_2026_11.md) | [PDF](output/pdf/mathematical-foundations-reader.pdf) |
 | Which definitions and assumptions underlie categorical shared exclusions? | [TeX](audit/formal/latex/foundational-shared-exclusions-pid-audit.tex) | [PDF](output/pdf/foundational-shared-exclusions-pid-audit.pdf) |
 | Which estimator outputs and input refusals have a second calculation? | [Source](audit/evidence/cross-implementation-reverification-2026-09-26.md) | [PDF](output/pdf/cross-implementation-reverification.pdf) |
@@ -135,6 +149,8 @@ Use the [assurance registry](audit/evidence/assurance-registry.json) and [limits
 
 ## Software and reproduction
 
+- [Start a review](AGENTS.md) · [Required checks and maintainer reference](MAINTAINER_REFERENCE.md)
+
 - [Workspace](Cargo.toml) · [Rust estimators](crates/pid-core/README.md) · [Public modules](crates/pid-core/src/lib.rs) · [Python](crates/pid-python/README.md) · [Run log](crates/pid-runlog/README.md)
 - [Categorical example](crates/pid-core/examples/discrete_sxpid.rs) · [Continuous example](crates/pid-core/examples/ksg_and_pid.rs) · [Office example](crates/pid-core/examples/occupancy_sensors.rs)
 - [Diagnostic sweep](crates/pid-core/src/bin/exp0.rs) · [Replay program](crates/pid-runlog/src/bin/replay.rs) · [Timing workloads](crates/pid-core/benches/estimators.rs) · [Sample-size note](audit/evidence/heuristic-sketch-sample-size.md) · [Fitted centres](crates/pid-core/tests/centered_moments.rs)
@@ -165,8 +181,14 @@ Use the [assurance registry](audit/evidence/assurance-registry.json) and [limits
 | Historical KSG boundary, version 6 | [TeX](audit/formal/latex/ksg-m1a-composite-v6-boundary.tex) | [PDF](output/pdf/ksg-m1a-composite-v6-boundary.pdf) |
 | Historical KSG boundary, version 7 | [TeX](audit/formal/latex/ksg-m1a-composite-v7-boundary.tex) | [PDF](output/pdf/ksg-m1a-composite-v7-boundary.pdf) |
 
+**October work.** Read the [research notes](output/RESEARCH_NOTES_2026_10_10.md)
+for small examples and rejected approaches. The [binary allocation problem](output/BINARY_SXPID_ALLOCATION_BOUND_2026_10_13.md)
+and [competing bounds](output/BINARY_SXPID_BOUND_ALTERNATIVES_2026_10_13.md)
+give more detail on the open best coefficient. See the current guide for the
+difference between keeping all four changes and keeping or increasing their sum of absolute values. The [eleven examples](audit/research/result-map/binary/REVIEW.md) attain the reported decimals. The displayed search results cannot establish exact optimality.
+
 **Review history.** The [July inventory](audit/review-packets/2026-07-25/README.md) and later records describe the evidence available at specific revisions. Distinguish a [memory limit](audit/evidence/three-source-original-proof-attempt-2026-11-20/README.md), [call agreement](audit/evidence/three-original-reachable-attempt-2026-11-21/README.md) and the [first Linux host result](audit/evidence/w03-host-origin-2026-11-25/README.md). For artificial tests see the [failed assertion test](audit/evidence/synthetic-assertion-route-attempt-2026-11-20/README.md), [output comparison](audit/evidence/synthetic-assertion-transport-2026-11-20/README.md), [first index test](audit/evidence/index-family-control-attempt-2026-11-21/README.md) and [later memory failure](audit/evidence/index-family-observer-v4-attempt-2026-11-21/README.md).
 
 Read the [source and edition comparison](audit/evidence/placement-and-editions-2026-12-21.md) for the placement example, September receipt, November foundations and October angular supplement. The angular note records its status at the time of writing. Its later deposit preserves the calculation. It has no new formal or estimator verification.
 
-The earlier KSG procedures are closed. Use the [current decision](claims/KSG-INTEGER-HARMONIC-001/revision-index.md). Read the [5 October record](RESEARCH_RESULTS_2026_10_05.md) and [archived angular note](audit/archive/angular-relative-bound-20261005/ARCHIVE.md) with the [earlier print](output/pdf/angular-relative-bound-20261005/relative-error.pdf). See the [failed draft and reasons for rejection](output/pdf/research-reader-contract-v2-draft/STATUS.md). The [current reader contract](RESEARCH_READER_AND_VERIFICATION_CONTRACT.md) governs new work.
+The earlier KSG procedures are closed. Use the [current decision](claims/KSG-INTEGER-HARMONIC-001/revision-index.md). Read the [5 October record](RESEARCH_RESULTS_2026_10_05.md) and [archived angular note](audit/archive/angular-relative-bound-20261005/ARCHIVE.md) with the [earlier print, later rebuilt](output/pdf/angular-relative-bound-20261005/relative-error.pdf). See the [failed draft and reasons for rejection](output/pdf/research-reader-contract-v2-draft/STATUS.md). The [current reader contract](RESEARCH_READER_AND_VERIFICATION_CONTRACT.md) governs new work.

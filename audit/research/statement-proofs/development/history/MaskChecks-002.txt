@@ -1,0 +1,10 @@
+MaskChecks.lean:31:2: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+MaskChecks.lean:98:65: error: unsolved goals
+hl : pool (independent fair fair) pairBits low (false, false) = 3 / 4
+ht : poolTarget (independent fair fair) xorTarget pairBits low (false, false) = 1 / 4
+hy : weight (independent fair fair) xorTarget false = 1 / 2
+hh : pool (independent fair fair) pairBits high (false, false) = 1 / 4
+hv : poolTarget (independent fair fair) xorTarget pairBits high (false, false) = 1 / 4
+⊢ True ∧ True ∧ True

@@ -1,0 +1,79 @@
+import MixtureApplication
+
+/- With at most three axes, the same summaries determine the exact
+   logarithm argument. No numerical evaluation of a real logarithm. -/
+set_option autoImplicit false
+open Finset
+noncomputable section
+
+namespace PidOrder
+
+def ratio1 (r J : ℝ) : ℝ := 1+J/(1-r)
+def ratio2 (r J : ℝ) : ℝ := 1+J/((1-r)*(1+r))
+def cubicPart (r J a : ℝ) : ℝ := (1-r)*(1+r)^2+2*r^2*(1-3*a)*(1+r)-J/2
+def ratio3 (r J a : ℝ) : ℝ := 1+J/((1-r)*cubicPart r J a)
+
+theorem one_ratio {u x : ℝ} (hu : 0 < u) (hx : 0 < x) :
+    let c := u+x/2
+    ratio1 ((x/2)/c) (x/c) = (u+x)/u := by
+  dsimp only [ratio1]
+  have he : 1-x/2/(u+x/2) = u/(u+x/2) := by field_simp; ring
+  rw [he]
+  field_simp
+
+theorem two_ratio {u x y : ℝ} (hu : 0 < u) (hx : 0 < x) (hy : 0 < y) :
+    let μ := (x+y)/2
+    let c := u+μ
+    ratio2 (μ/c) (x*y/c^2) = (u+x)*(u+y)/(u*(u+x+y)) := by
+  let μ := (x+y)/2
+  let c := u+μ
+  have hc : 0 < c := by unfold c μ; positivity
+  have hs : 1-μ/c = u/c := by field_simp; unfold c; ring
+  have ht : 1+μ/c = (u+x+y)/c := by
+    have he : c+μ = u+x+y := by unfold c μ; ring
+    field_simp
+    linarith
+  dsimp only [ratio2]
+  rw [hs,ht]
+  field_simp
+  ring
+
+theorem cubic_product {u x y z : ℝ} (hu : 0 < u) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) :
+    let μ := (x+y+z)/2
+    let c := u+μ
+    let J := 2*x*y*z/c^3
+    let a := ((x^2+y^2+z^2)/12)/μ^2
+    cubicPart (μ/c) J a = (u+x+y)*(u+x+z)*(u+y+z)/c^3 := by
+  let μ := (x+y+z)/2
+  let c := u+μ
+  have hm : 0 < μ := by unfold μ; positivity
+  have hc : 0 < c := by unfold c; positivity
+  have he : 2*(μ/c)^2*(1-3*((x^2+y^2+z^2)/12/μ^2)) = (x*y+x*z+y*z)/c^2 := by
+    field_simp
+    unfold μ
+    ring
+  dsimp only [cubicPart]
+  rw [he]
+  change (1-μ/c)*(1+μ/c)^2+(x*y+x*z+y*z)/c^2*(1+μ/c)-2*x*y*z/c^3/2 =
+    (u+x+y)*(u+x+z)*(u+y+z)/c^3
+  field_simp
+  unfold c μ
+  ring
+
+theorem three_ratio {u x y z : ℝ} (hu : 0 < u) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) :
+    let μ := (x+y+z)/2
+    let c := u+μ
+    let J := 2*x*y*z/c^3
+    let a := ((x^2+y^2+z^2)/12)/μ^2
+    ratio3 (μ/c) J a = (u+x)*(u+y)*(u+z)*(u+x+y+z) /
+      (u*(u+x+y)*(u+x+z)*(u+y+z)) := by
+  let μ := (x+y+z)/2
+  let c := u+μ
+  have hc : 0 < c := by unfold c μ; positivity
+  have hs : 1-μ/c = u/c := by field_simp; unfold c; ring
+  dsimp only [ratio3]
+  rw [cubic_product hu hx hy hz, hs]
+  change 1 + (2*x*y*z/c^3)/(u/c*((u+x+y)*(u+x+z)*(u+y+z)/c^3)) = _
+  field_simp
+  unfold c μ
+  ring

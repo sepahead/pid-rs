@@ -1,0 +1,120 @@
+ExtWrong.lean:16:64: error: Type mismatch
+  difference P z a
+has type
+  0 < P.mass z → localNet P z a = positivePart P z a - negativePart P z a
+but is expected to have type
+  0 < P.mass z → localNet P z a = positivePart P z a + negativePart P z a
+ExtWrong.lean:22:2: error: Type mismatch
+  component_cost P f hf
+has type
+  information P - cumulative P (threshold f hf) = ∑ b with ¬b ≤ threshold f hf, (meanPositive P b - meanNegative P b)
+but is expected to have type
+  information P - cumulative P (threshold f hf) = ∑ b with b ≤ threshold f hf, (meanPositive P b - meanNegative P b)
+ExtWrong.lean:26:2: error: Type mismatch
+  full_sum P
+has type
+  0 < n → ∑ b, (meanPositive P b - meanNegative P b) = information P
+but is expected to have type
+  0 < n → ∑ b, (meanPositive P b + meanNegative P b) = information P
+ExtWrong.lean:32:2: error: Type mismatch
+  same_sources P a Q
+has type
+  sourceMass P = sourceMass Q →
+    ∑ x, P.mass x * positivePart P x a = ∑ x, Q.mass x * positivePart Q x a ∧ meanPositive P a = meanPositive Q a
+but is expected to have type
+  ∑ x, P.mass x * positivePart P x a = ∑ x, Q.mass x * positivePart Q x a ∧ meanPositive P a = meanPositive Q a
+ExtWrong.lean:38:2: error: Type mismatch
+  chain_local L a s t u
+has type
+  0 < L.mass (s, t, u) → localNet L (s, t, u) a = localNet (firstLaw L) (s, t) a + localNet (given L t) (s, u) a
+but is expected to have type
+  0 < L.mass (s, t, u) → localNet L (s, t, u) a = localNet (firstLaw L) (s, t) a + localNet (secondLaw L) (s, u) a
+ExtWrong.lean:42:58: error: Type mismatch
+  chain L a
+has type
+  meanAtom L a = meanAtom (firstLaw L) a + ∑ t with 0 < prior L t, prior L t * meanAtom (given L t) a
+but is expected to have type
+  meanAtom L a = meanAtom (firstLaw L) a + ∑ t with 0 < prior L t, 1 * meanAtom (given L t) a
+ExtWrong.lean:55:2: error: Type mismatch
+  subset_sum P T X m
+has type
+  mi P T (readings X m) = ∑ a with acceptsSet a m, atoms (shared P T X) a
+but is expected to have type
+  mi P T (readings X m) = ∑ a with ¬acceptsSet a m, atoms (shared P T X) a
+ExtWrong.lean:59:2: error: Type mismatch
+  total_atoms P T X W f
+has type
+  totalValue P T X W f = ∑ a, coverage W f a * atoms (shared P T X) a
+but is expected to have type
+  totalValue P T X W f = ∑ a, (1 - coverage W f a) * atoms (shared P T X) a
+ExtWrong.lean:64:2: error: Type mismatch
+  incremental_atoms P T X W f g
+has type
+  (∀ (m : M), f m ⊆ g m) → increment P T X W f g = ∑ a, additional W f g a * atoms (shared P T X) a
+but is expected to have type
+  increment P T X W f g = ∑ a, additional W f g a * atoms (shared P T X) a
+ExtWrong.lean:69:32: error: Type mismatch
+  one_more P T X W g i
+has type
+  increment P T X W (fun m => (g m).erase i) g =
+    ∑ a, (∑ m with acceptsSet a (g m) ∧ ¬acceptsSet a ((g m).erase i), W.p m) * atoms (shared P T X) a
+but is expected to have type
+  increment P T X W (fun m => (g m).erase i) g =
+    ∑ a, (∑ m with acceptsSet a (g m) ∧ acceptsSet a ((g m).erase i), W.p m) * atoms (shared P T X) a
+ExtWrong.lean:77:2: error: Type mismatch
+  pair_pool P T Z k
+has type
+  pool P Z low k = eitherMass P (Z false) (Z true) k ∧ poolTarget P T Z low k = eitherTarget P T (Z false) (Z true) k
+but is expected to have type
+  pool P Z high k = eitherMass P (Z false) (Z true) k ∧ poolTarget P T Z low k = eitherTarget P T (Z false) (Z true) k
+ExtWrong.lean:83:51: error: Type mismatch
+  pair_increment P T Z U
+has type
+  saving P T U (Z false) (Z true) =
+    U.p (false, true) * atoms (shared P T Z) low + (U.p (false, true) + U.p (true, true)) * atoms (shared P T Z) right +
+      U.p (true, true) * atoms (shared P T Z) high
+but is expected to have type
+  saving P T U (Z false) (Z true) =
+    U.p (true, false) * atoms (shared P T Z) low + (U.p (false, true) + U.p (true, true)) * atoms (shared P T Z) right +
+      U.p (true, true) * atoms (shared P T Z) high
+ExtWrong.lean:89:2: error: Type mismatch
+  pair_separate P T Z U
+has type
+  separate U →
+    saving P T U (Z false) (Z true) =
+      weight U Prod.snd true *
+        ((1 - weight U Prod.fst true) * atoms (shared P T Z) low + atoms (shared P T Z) right +
+          weight U Prod.fst true * atoms (shared P T Z) high)
+but is expected to have type
+  saving P T U (Z false) (Z true) =
+    weight U Prod.snd true *
+      ((1 - weight U Prod.fst true) * atoms (shared P T Z) low + atoms (shared P T Z) right +
+        weight U Prod.fst true * atoms (shared P T Z) high)
+ExtWrong.lean:95:2: error: Type mismatch
+  always_copies
+has type
+  saving fair id allHere id id = 0 ∧ mi fair id (both id id) = Real.log 2
+but is expected to have type
+  saving fair id allHere id id = Real.log 2 ∧ mi fair id (both id id) = Real.log 2
+ExtWrong.lean:100:2: error: Type mismatch
+  excluded_prediction
+has type
+  distribution fair.p ∧
+    distribution constantGuess ∧ (¬∀ (y : Bool), 0 < fair.p y → 0 < constantGuess y) ∧ kl fair.p constantGuess < 0
+but is expected to have type
+  distribution fair.p ∧
+    distribution constantGuess ∧ (¬∀ (y : Bool), 0 < fair.p y → 0 < constantGuess y) ∧ kl fair.p constantGuess ≥ 0
+ExtWrong.lean:104:59: error: Type mismatch
+  reveal_target
+has type
+  risk fair id reveal - risk fair id (both reveal id) = 0 ∧ weight fair reveal (false, true) * mi fair id id > 0
+but is expected to have type
+  risk fair id reveal - risk fair id (both reveal id) > 0 ∧ weight fair reveal (false, true) * mi fair id id > 0
+ExtWrong.lean:109:65: error: Type mismatch
+  unused_symbol
+has type
+  weight fair (fun x => false) true = 0 ∧
+    posterior fair id (fun x => false) true = weight fair id ∧ (risk fair id fun x => false) = surprise (weight fair id)
+but is expected to have type
+  weight fair (fun x => false) true = 1 ∧
+    posterior fair id (fun x => false) true = weight fair id ∧ (risk fair id fun x => false) = surprise (weight fair id)

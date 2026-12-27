@@ -1,10 +1,12 @@
 \section{Which part of the calculation can be checked exactly?}\label{which-part-of-the-calculation-can-be-checked-exactly}
 
-Three categorical sources and one target produce one joint outcome per observation. A categorical variable takes one of a set of labels. A count file stores each distinct observed combination once and gives the number of observations with that combination. Can these counts determine the arguments of all 108 logarithms in the specified three-source decomposition?
+Three categorical sources and one target produce one joint outcome per observation. A categorical variable takes one of a set of labels. A count file stores each distinct observed combination once and gives the number of observations with that combination. Can these counts determine the arguments of all 108 logarithms in this partial information decomposition (PID) with three sources?
 
 They can for every file that the mathematical reader accepts. The 108 positions name 18 rules for matching sources, three information components and two stages of the calculation. Multiplying the contributions assigned to each lower rule, including the current rule once, recovers the original cumulative product. A reader can thus check the order, signs and weights before evaluating a floating-point logarithm. \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/stock/contract/JoinProof.template}{Seven formal statements}
 
-A \textbf{source rule} lists alternative groups of sources. It accepts an observation when every source in at least one group agrees with the query. Each group is nonempty. No group contains another. A \textbf{cumulative} value includes contributions from lower rules. An \textbf{atom} is the contribution assigned to one rule after accounting for those lower contributions. The \textbf{informative} component measures how much the source match restricts the whole sample. The \textbf{misinformative} component measures how much it restricts the observations with the given target. Subtracting the second information value from the first gives signed information. The finite categorical measure is due to Makkeh, Gutknecht and Wibral. Möbius inversion on a partially ordered set is classical. This study proves a project-specific connection between an input reader and rational products. \href{https://arxiv.org/abs/2002.03356v5}{Defining paper, sections II--IV} · \href{https://doi.org/10.1007/BF00531932}{Rota, 1964}
+A \textbf{source rule} lists alternative groups of sources. It accepts an observation when every source in at least one group agrees with the query. Each group is nonempty. No group contains another. A \textbf{cumulative} value includes contributions from lower rules. An \textbf{atom} is the contribution assigned to one rule after accounting for those lower contributions. The \textbf{informative} component measures how much the source match restricts the whole sample. The \textbf{misinformative} component measures how much it restricts the observations with the given target. Subtracting the second information value from the first gives signed information. This report treats categorical shared exclusions. The measure is due to Makkeh, Gutknecht and Wibral. Möbius inversion on a partially ordered set is classical. This study proves a project-specific connection between an input reader and rational products. \href{https://arxiv.org/abs/2002.03356v5}{Defining paper, sections II--IV} · \href{https://doi.org/10.1007/BF00531932}{Rota, 1964}
+
+\textbf{Which files count?} The mathematical reader takes 1 to 1,024 distinct rows in strictly increasing order of their three source states and then the target. Each state is a list of 1 to 64 strings. Each string contains 1 to 128 basic Latin letters, decimal digits, dots, underscores, colons or hyphens. Compare the lists in dictionary order by character code. Each positive count has at most 4,096 decimal digits, with no leading zero. The sum must be below \(2^{8192}\). The complete file, with fixed field order, exact spelling and one final line feed, takes at most 4,194,304 bytes. \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/stock/prerequisite/WholeModel.lean}{Exact format} · \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/examples/negative.json}{Example}
 
 \clearpage
 
@@ -20,7 +22,7 @@ Suppose that the source triple 000 occurs twice and 010 occurs once. In file A t
 
 Let \(N\) denote the number of observations, \(U\) the number that match the source rule, \(T\) the number with the query target, and \(V\) the number satisfying both conditions. The informative factor is \(N/U\). Multiplying it once per observation gives \((3/2)^2(3/1)=27/4\) in both files. File A has \(T=N\) and \(V=U\) at both outcomes. The misinformative product is also \(27/4\), so the signed quotient is one. In file B, \(T=V\) at both outcomes. The misinformative product is one and the signed quotient is \(27/4\).
 
-Taking the natural logarithm of each signed product and dividing by three gives the respective empirical means, zero and about 0.6365 nats. The natural logarithm explains why multiplication of factors represents addition of the corresponding information values. \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/examples/uneven.json}{File A} · \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/examples/revealing.json}{File B} · \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/examples/checked.json}{All exact values in four worked files}
+Taking the natural logarithm of each signed cumulative product and dividing by three gives the respective empirical means, zero and about 0.6365 nats. Logarithms turn multiplication into addition. In file B, source 2 alone already carries this mean. Requiring both sources adds zero after the lower contributions are removed. Page 11 shows the division. \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/examples/uneven.json}{File A} · \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/examples/revealing.json}{File B} · \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/examples/checked.json}{All exact values in four worked files}
 
 \clearpage
 
@@ -72,7 +74,7 @@ The stable default-feature averaged categorical function accepts two to four cat
 
 Let \(K\) count distinct observed joint outcomes, \(N\) observations and \(D\) categorical columns. For the fixed 18 rules, a direct scan visits \(O(18K^2)\) pairs of outcomes, with up to \(O(D)\) comparisons per pair. Counted input avoids expanding all \(N\) observations. The 18-node inversion uses a fixed number of rational products and divisions. Integer operand sizes grow with the counts. The input grammar admits 1 to 1,024 distinct joint outcomes, at most four mebibytes (one mebibyte is \(2^{20}\) bytes) including the final line feed, and at most 8,192 binary digits in the positive total. There is no fitting or resampling.
 
-A separate finite reader recovered 2,160 rational products on 20 inputs, compared 648 reported quantities on six archived outputs, and rejected eight malformed files. The four worked files in this study were read by separate integer arithmetic and checked against 432 original Lean fixture values. These inputs share the formal definitions. The original rational proof stops at the argument of the logarithm. Page seven gives the later exact-real theorem. Certificate serialization, floating-point logarithm evaluation in Rust and Python, and outward rounding for all outputs remain open. A sensor decision still needs a target, a test distribution and application loss. \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/examples/independent-finite.json}{Twenty-input result} · \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/examples/check.py}{Worked comparison} · \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/REPLAY.md}{Reproduction commands}
+A separate finite reader recovered 2,160 rational products on 20 inputs, compared 648 reported quantities on six archived outputs, and rejected eight malformed files. The four worked files in this study were read by separate integer arithmetic and checked against 432 original Lean fixture values. These inputs share the formal definitions. The rational proof stops at the argument of the logarithm. Pages 7 and 8 give the later results on real means and rational intervals. Neither covers report file parsing or floating-point logarithms in Rust and Python. A sensor decision still needs a target, a test distribution and application loss. \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/examples/independent-finite.json}{Twenty-input result} · \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/examples/check.py}{Worked comparison} · \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/REPLAY.md}{Reproduction commands}
 
 AI-assisted work proposed proof bodies and reviewed them under a fixed mathematical predicate. The native kernel and exact arithmetic checks supply the evidence. In the two selected joined runs, peak resident process-group memory was about 1.014 and 1.016 billion bytes. These are proof-checking measurements on the retained Apple Silicon installation. No estimator latency was measured. Cite Sepehr Mahmoudian, \emph{Exact information products from a three-source count file} (2026), with the repository commit or release. \href{https://github.com/sepahead/pid-rs/blob/main/CITATION.cff}{Software citation}
 
@@ -89,4 +91,179 @@ Let \(z\) run over the occupied source and target combinations, \(c_z\) be the c
 
 For outcomes 1011, 1101 and 1110, each observed once, the last bit gives the target. Accept a match on source 2 or 3. Source counts are \(2,2,3\), target counts \(2,2,1\), and intersection counts \(1,1,1\). The informative atom product is \(9/4\) and the misinformative atom product is \(4\). The only strict lower rule accepts a match on constant source 1, so it contributes a factor of one. The signed atom has mean \(\ln(9/16)/3<0\) nats. This supplies a regression check on the direction of subtraction. \href{https://github.com/sepahead/pid-rs/blob/main/audit/formal/sxpid3-decoded-real-means/FixedSourceControls.lean}{Input controls}
 
-Both calculations of the atom use the same verified inverse. A separate real inverse built recursively from the order, a second solver, universal checks on reported intervals, and correspondence with compiled Rust remain open. The earlier type-only run and the first observer\textquotesingle s failure on abbreviated names retain their recorded outcomes. \href{https://github.com/sepahead/pid-rs/blob/main/audit/formal/sxpid3-decoded-real-means/observed/statements-and-axioms.txt}{Proof terms and named assumptions}
+The two calculations above use the same inverse. On 12 December a further proof added a recursion and checked intervals for typed reports. Page 8 gives its exact scope. The earlier type-only run and the first observer\textquotesingle s failure on abbreviated names retain their recorded outcomes. \href{https://github.com/sepahead/pid-rs/blob/main/audit/formal/sxpid3-decoded-real-means/observed/statements-and-axioms.txt}{Proof terms and named assumptions}
+
+\clearpage
+
+\section{Does the submitted interval contain the value?}\label{does-the-submitted-interval-contain-the-value}
+
+\textbf{A second formula.} Start each atom mean at zero. Write \(v_i\) for the cumulative mean at rule \(i\) and \(a_i(k)\) for the value after \(k\) passes. With \(j\prec i\) for a strictly lower rule, update all 18 values at once.
+
+\[
+  a_i(0)=0,\qquad a_i(k+1)=v_i-\sum_{j\prec i}a_j(k).
+\]
+
+A rule accepts between one and seven of the eight agreement patterns. A strictly lower rule accepts more. Rules that accept seven stabilize on pass one. By induction the rules that accept at least \(8-k\) stabilize by pass \(k\), for \(1\le k\le7\). The resulting sums recover every cumulative mean. This gives a unique answer by the same induction. The formula uses only the order. The proof of agreement uses the earlier inverse theorem. Both calculations share the rule list and event counts. \href{https://github.com/sepahead/pid-rs/blob/main/audit/formal/sxpid3-count-intervals/Additive.lean}{Recursion} · \href{https://github.com/sepahead/pid-rs/blob/main/audit/formal/sxpid3-count-intervals/Decoded.lean}{Agreement}
+
+\textbf{What acceptance proves.} Give the checker the count bytes and 108 entries already in mathematical form. Each entry supplies a rational product, a sign and two rational endpoints. At each position the checker reconstructs the product \(Q\) and compares it with one. It requires the submitted interval to contain one entire computed interval on a grid with step \(2^{-p}\) nats. Each entry may use its own \(p\) from 256, 384, 512, 768, 1024, 1536 or 2048. Overlap alone can miss the value.
+
+If the check succeeds, the count reader accepts. All 108 products and signs are correct. Every interval contains \(\ln(Q)/N\) and has width at most \(2^{-160}\) nats. Outward rounding takes at most two grid steps in width here. Thus the 256-bit calculation itself supplies a passing interval since \(2\cdot2^{-256}<2^{-160}\). For \(Q=9/16\), write \(\ln Q=\ln(9/8)-\ln 2\). Subtract the \textbf{upper} bound for \(\ln 2\) at the lower end. \href{https://github.com/sepahead/pid-rs/blob/main/audit/formal/sxpid3-count-intervals/README.md}{Proof and width calculation} · \href{https://github.com/sepahead/pid-rs/blob/main/audit/formal/sxpid3-count-intervals/Report.lean}{Exact implication}
+
+At \(Q=1\) the computed endpoints are zero. The interval \([0,2^{-160}/3]\) passes with sign zero. Its upper endpoint has no finite binary expansion. Thus this result cannot validate the serialized report. A separate solver and proof of agreement with compiled Rust also remain open.
+
+\clearpage
+
+\section{Why 168 is a different count}\label{why-168-is-a-different-count}
+
+Give each source one bit. It is 1 if that source agrees with the query. A rule is \textbf{monotone} when adding a matching source cannot change yes to no. For three sources there are eight patterns of matches, hence \(2^8=256\) possible tables of answers. Test each change of a single 0 to a 1. Successive changes cover all inclusions. Exactly 20 tables pass. With four sources, 168 of \(2^{16}\) tables pass.
+
+\par
+
+\smallskip\noindent\makebox[\linewidth][c]{\includegraphics[width=0.94\linewidth]{count-rules.pdf}}
+
+\par
+
+\textbf{Count a second way.} Fix the fourth bit first at zero, then at one. The two remaining tables must each be monotone. Each yes in the first must also be a yes in the second. These conditions suffice because every single-bit change is now covered. There are 129 such ordered pairs of nonconstant three-source rules. Add 20 pairs with first table always no and 20 with second table always yes. One pair occurs twice. Thus \(129+20+20-1=168\). Exclude the two constant answers to get 166 rules. \href{https://arxiv.org/abs/2008.09535v2}{Gutknecht, Wibral and Makkeh, definition 1 and page 7}
+
+\clearpage
+
+\section{How to read one of the 108 positions}\label{how-to-read-one-of-the-108-positions}
+
+An admissible rule accepts the pattern in which all sources match. It rejects the pattern in which none match. Every accepted pattern contains a \textbf{minimal} accepted set of matches. To find one, remove sources as long as acceptance survives. Conversely, every pattern containing such a set passes by monotonicity. This gives exactly one family of alternative groups per rule. No group contains another. Minimal means that removing any member fails within that group. The groups need not have the same size. For example, accept source 1 alone or the pair 2 and 3 together.
+
+\textbf{Position key.} For three sources there are \(20-2=18\) rules. Give sources 1, 2 and 3 the numbers 1, 2 and 4. Add within a group. Thus group 3 needs sources 1 and 2, whereas group 4 needs only source 3. Semicolons separate rules below. A comma within parentheses means that either group suffices. Read left to right, then top to bottom. Start the rule index \(i\) at zero.
+
+\[
+\begin{gathered}
+ 1\,;\ 2\,;\ 3\,;\ 4\,;\ 5\,;\ 6\,;\ 7\\
+ (1,2)\,;\ (1,4)\,;\ (1,6)\,;\ (2,4)\,;\ (2,5)\,;\ (3,4)\\
+ (3,5)\,;\ (3,6)\,;\ (5,6)\,;\ (1,2,4)\,;\ (3,5,6)
+\end{gathered}
+\]
+
+\textbf{Check 129 by hand.} For each rule count the rules that accept all its minimal patterns. Acceptance then extends to every larger pattern. For rule 1 the permitted choices are \(1,(1,2),(1,4),(1,6),(1,2,4)\). Applying the test in the order above gives
+
+\[
+ \begin{aligned}
+ &(5+5+13+5+13+13+18)\\
+ &\quad +(2+2+4+2+4+4)+(10+10+10+1+8)=129 .
+ \end{aligned}
+\]
+
+Choose a stage \(s\), zero for cumulative and one for atom. Choose a component \(b\), zero for informative, one for misinformative and two for signed. The position is \(54s+18b+i\), from 0 to 107. For source 2 alone the signed positions are 37 and 91. For sources 1 and 2 together they are 38 and 92. \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/stock/prerequisite/RegistryData.lean}{Exact order} · \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/stock/prerequisite/A2Model.lean}{Position calculation}
+
+\textbf{How many values must we supply?} The 36 cumulative component values determine the remaining entries. They too come from a single table and may satisfy further constraints. Only 18 entries are signed atoms. Four sources would give \(166\times3\times2=996\) entries in the same format. The three-source proof does not cover that larger report.
+
+\clearpage
+
+\section{When does the cumulative value equal the atom?}\label{when-does-the-cumulative-value-equal-the-atom}
+
+Take the ordered triples 000 twice and 010 once. The middle source gives the target. For every rule in the figure all alternative groups contain source 2. Thus each selects the two copies together or the single remaining row. The cumulative signed product is \((3/2)^2\,3=27/4\). The other 13 rules each allow at least one group of constant sources. They always match, so their cumulative products are one.
+
+\par
+
+\smallskip\noindent\makebox[\linewidth][c]{\includegraphics[width=0.94\linewidth]{middle-source.pdf}}
+
+\par
+
+\textbf{Start with the least restrictive rules.} A rule below another accepts every pattern it accepts. Below any always-matching rule the products are again one. Their atom products therefore stay one by successive division. Each of the five displayed rules includes the contribution from source 2 alone. This is the lowest displayed rule. Its product stays \(27/4\). For each of the other four, dividing once by that product leaves one. The two routes to the top do not count source 2 twice.
+
+\textbf{Correction.} At source 2 alone the two signed means coincide. An earlier guide implied otherwise. For sources 1 and 2 together the cumulative mean is about 0.6365 nats and the atom is zero. \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/examples/revealing.json}{Exact input} · \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/checks/FILES.md}{Test of the labels and products}
+
+\clearpage
+
+\section{Why seven passes are sufficient for three sources}\label{why-seven-passes-are-sufficient-for-three-sources}
+
+For \(n\) sources, a nonconstant monotone rule accepts from 1 through \(2^n-1\) patterns. Moving to a strictly lower rule adds at least one pattern. Let \(h\) be \(2^n\) minus the number accepted. A strictly lower rule has smaller \(h\). This order uses all possible patterns. Looking only at the patterns present in a file can merge the five rules of the example.
+
+Let \(v_i\) be a cumulative mean at rule \(i\). Use the same component throughout. Let \(k\) count completed passes. Set all starting atom values \(a_i^{(0)}\) to zero. At each pass \(k+1\), read only the results of pass \(k\).
+
+\[
+ a_i^{(k+1)}=v_i-\sum_{j\prec i}a_j^{(k)} .
+\]
+
+Here \(j\prec i\) denotes a strictly lower rule. The first pass is correct when \(h=1\) because there is no such rule. If all entries through height \(k\) are correct, every term subtracted at height \(k+1\) is correct. Previously correct entries stay correct. Thus \(2^n-1\) passes suffice. To work with products start at one and divide by every strictly lower atom product. Taking a logarithm and dividing by the positive total count gives the same recursion.
+
+\textbf{Can the last pass matter?} For each rule in turn, set just its cumulative input to one and the others to zero. This tests each column of the linear map. It need not describe a physical distribution. The exact integer comparison gives the following differences at the top rule when only the bottom input is one. The sign is the earlier answer minus the final answer.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rrrr@{}}
+\toprule\noalign{}
+Sources & Final pass & Difference & Nonzero entries in the inverse \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2 & 3 & \(-2\) & 9 \\
+3 & 7 & \(-48\) & 65 \\
+4 & 15 & \(-1{,}680{,}384\) & 1,417 \\
+\end{longtable}
+}
+
+This tests simultaneous updates. A calculation that finishes lower rules first can use them immediately. \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/checks/reference.py}{Both inverse identities and finite checks}
+
+\clearpage
+
+\section{Does the software return the correct label and sign?}\label{does-the-software-return-the-correct-label-and-sign}
+
+\textbf{First check exact values.} One wrong label can leave a numerical comparison unchanged. On the file where source 2 gives the target, swap the labels at positions 37 and 38. Both products are \(27/4\). The full entries differ. Lean checked the four literal input files against all \(4\times108=432\) labelled products. It confirmed the inequality after the swap and rejected the attempted use of the original equality. Adding one newline to any of the four accepted files gives a rejected input. These are finite checks in addition to the general result for the mathematical reader.
+
+\textbf{Then test finite precision.} For one, two or three observations there are 1, 2 or 5 ways to group equal labels in one ordered column. For three observations, all can match, all can differ or one of three pairs can match. With \(n\) source columns and one target, this gives \(1+2^{n+1}+5^{n+1}\) tables up to renaming within columns.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+Sources
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Tables
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Signed mean atoms exactly zero
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Returned as nonzero
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2 & 134 & 347 & 48 \\
+3 & 642 plus 4 examples & 10,243 & 1,172 \\
+4 & 3,158 & 515,627 & 13,164 \\
+\end{longtable}
+}
+
+Use the general Rust calculation once per table. For four sources, 8,202 of the 13,164 residuals were negative and 4,962 were positive. The largest magnitude was below \(8.33\times10^{-17}\) nats. No mathematically nonzero signed atom had the wrong sign on these inputs. Atoms with very small true magnitudes can occur on larger tables. Do not force small numbers to zero. Compare exact products when the sign matters.
+
+\textbf{Size of the test.} Count one term per occupied row and one per table for the mean. This gives 502, 2,515 and 12,502 terms for two, three and four sources. At each rule, test three components for the atom and for the cumulative value rebuilt by addition. Repeat the first two cases with the specialised routines. Each build gives
+
+\[
+6[2(4\cdot502+18\cdot2515)+166\cdot12502]=13{,}019{,}328
+\]
+
+comparisons, including repeated data. The largest absolute difference from the rounded reference was below \(2.23\times10^{-16}\) nats.
+
+\textbf{Limits.} The tolerance of \(10^{-12}\) nats tests numerical agreement. It cannot certify exact zeros. These computations use categorical observations and do not test sampling accuracy or a continuous estimator. \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/checks/PLAN.md}{Plan} · \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/checks/REVIEW.md}{Results and replay}
+
+\clearpage
+
+\section{Can one small-number cutoff preserve the right sign?}\label{can-one-small-number-cutoff-preserve-the-right-sign}
+
+Take a signed mean atom in nats. A simple rule would set it to zero if its magnitude is below a common cutoff. Compare these two different count tables. Both use categorical shared exclusions.
+
+\textbf{A. A true zero.} Take source triples 000, 001 and 010 once each. The target is always zero. The informative and misinformative factors coincide for every match. Subtracting lower terms preserves that equality. Require sources 2 and 3 both to match. The \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/checks/residue.json}{Rust calculation} subtracted two rounded values near 0.095894 and returned about \(-4.16\times10^{-17}\) nats.
+
+\textbf{B. A negative mean.} Start with triples 101, 110 and 111 once each, with targets 1, 1 and 0. Put \(m=10^{17}\). Add triple 122 with target 0 on \(m\) observations and target 1 on \(2m\) observations. Now \(N=3(1+m)\). Match source 2 \textbf{or} 3. The only lower rule also accepts source 1. It always matches and gives signed product one.
+
+For each query divide its target fraction among matches by its fraction overall. For the first two queries this is \((1/2)/(2/3)=3/4\) each. For the third and the two new queries the fractions coincide. The atom product is \((3/4)^2=9/16\). The exact mean is \(\ln(9/16)/N\). Its magnitude is less than \(3\times10^{-18}\) nats. To check this, integrate \(1/t\) from \(t=1\) to \(16/9\). The integrand stays strictly below one after the first endpoint. Thus \(\ln(16/9)<7/9\). Divide by \(N\).
+
+\par
+
+\smallskip\noindent\makebox[\linewidth][c]{\includegraphics[width=0.94\linewidth]{small-sign.pdf}}
+
+\par
+
+The second value comes from counts. We did not run Rust on the expanded table. Check the product against one before rounding. A negative mean alone says nothing about statistical significance. \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/checks/SMALL.md}{Calculation and adverse cases} · \href{https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/checks/small.py}{Replay}

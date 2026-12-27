@@ -1,0 +1,24 @@
+PairOrder.lean:67:2: error: unsolved goals
+case left
+K : Type u_1
+inst✝ : Fintype K
+Y : Type u_2
+σ : Bool → Type u_3
+P : Law K
+T : K → Y
+X : (i : Bool) → K → σ i
+k : K
+⊢ (∑ a, if X false a = X false k ∨ X true a = X true k then P.p a else 0) =
+    ∑ a, if X false a = X false k ∧ X true a = X true k then P.p a else 0
+PairOrder.lean:68:2: error: unsolved goals
+case right
+K : Type u_1
+inst✝ : Fintype K
+Y : Type u_2
+σ : Bool → Type u_3
+P : Law K
+T : K → Y
+X : (i : Bool) → K → σ i
+k : K
+⊢ (∑ a, if (X false a = X false k ∨ X true a = X true k) ∧ T a = T k then P.p a else 0) =
+    ∑ a, if (X false a = X false k ∧ X true a = X true k) ∧ T a = T k then P.p a else 0

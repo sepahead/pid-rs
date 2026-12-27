@@ -1,0 +1,44 @@
+Differences.lean:49:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  f x
+in the target expression
+  (fun x => f x + h x) x = (fun x => f x + h x) p + (x - p) * (g x + j x)
+
+case succ
+n : ℕ
+ih : ∀ {f h : ℝ → ℝ}, differences n f → differences n h → differences n fun x => f x + h x
+f h : ℝ → ℝ
+hf : differences (n + 1) f
+hh : differences (n + 1) h
+p : ℝ
+hp : p ∈ Set.Icc 0 1
+g : ℝ → ℝ
+hg : differences n g
+he : ∀ x ∈ Set.Icc 0 1, f x = f p + (x - p) * g x
+j : ℝ → ℝ
+hj : differences n j
+hj' : ∀ x ∈ Set.Icc 0 1, h x = h p + (x - p) * j x
+x : ℝ
+hx : x ∈ Set.Icc 0 1
+⊢ (fun x => f x + h x) x = (fun x => f x + h x) p + (x - p) * (g x + j x)
+Differences.lean:64:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  f x
+in the target expression
+  (fun x => f x * h x) x = (fun x => f x * h x) p + (x - p) * (g x * h x + f p * j x)
+
+case succ
+n : ℕ
+ih : ∀ {f h : ℝ → ℝ}, differences n f → differences n h → differences n fun x => f x * h x
+f h : ℝ → ℝ
+hf : differences (n + 1) f
+hh : differences (n + 1) h
+p : ℝ
+hp : p ∈ Set.Icc 0 1
+g : ℝ → ℝ
+hg : differences n g
+he : ∀ x ∈ Set.Icc 0 1, f x = f p + (x - p) * g x
+j : ℝ → ℝ
+hj : differences n j
+hj' : ∀ x ∈ Set.Icc 0 1, h x = h p + (x - p) * j x
+x : ℝ
+hx : x ∈ Set.Icc 0 1
+⊢ (fun x => f x * h x) x = (fun x => f x * h x) p + (x - p) * (g x * h x + f p * j x)

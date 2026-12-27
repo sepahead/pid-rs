@@ -5,57 +5,77 @@
       [
         "lemma",
         "Gibbs inequality",
-        "P"
+        "P,L"
       ],
       [
         "proposition",
         "What holds for every finite distribution",
-        "P,R"
+        "P,R,L"
       ],
       [
         "proposition",
         "Target chain rule",
-        "P"
+        "P,L"
       ],
       [
         "theorem",
         "Order reverses implication",
-        "P,R"
+        "P,R,L"
       ],
       [
         "lemma",
         "Antisymmetry on antichains",
-        "R"
+        "R,L"
       ],
       [
         "proposition",
         "Events shrink up the lattice",
-        "R"
+        "R,L"
       ],
       [
         "theorem",
         "Recovering the order from events",
-        "R"
+        "R,L"
       ],
       [
         "proposition",
         "Source-marginal factorisation",
-        "P,R"
+        "P,R,L"
       ],
       [
         "theorem",
         "Localised inverse and box integral",
-        "P,R,E"
+        "P,R,L,E"
       ],
       [
         "corollary",
         "Positive misinformative atoms require positive informative atoms",
-        "R"
+        "R,L"
       ],
       [
         "corollary",
         "Elementary bounds",
-        "R"
+        "R,L"
+      ],
+      [
+        "theorem",
+        "Choosing the upper endpoint",
+        "R,L,E"
+      ],
+      [
+        "theorem",
+        "Tighter bounds from two moments",
+        "R,L,E"
+      ],
+      [
+        "proposition",
+        "Exact ratios for up to three widths",
+        "R,L,E"
+      ],
+      [
+        "corollary",
+        "Relative error after range reduction",
+        "R,L,E"
       ]
     ]
   },
@@ -330,7 +350,7 @@
     ]
   },
   "G": {
-    "topic": "Prediction",
+    "topic": "Prediction and matching",
     "statements": [
       [
         "theorem",
@@ -339,13 +359,18 @@
       ],
       [
         "theorem",
+        "Sharp bound on disagreement after relabelling",
+        "R,B,L,E"
+      ],
+      [
+        "theorem",
         "Log-score decomposition",
-        "P,R"
+        "P,R,L"
       ],
       [
         "theorem",
         "Information equals Bayes-risk reduction",
-        "P,R"
+        "P,R,L"
       ],
       [
         "proposition",
@@ -370,7 +395,7 @@
       [
         "proposition",
         "Ideal gain is conditional information",
-        "P"
+        "P,L"
       ],
       [
         "theorem",
@@ -490,27 +515,27 @@
       [
         "theorem",
         "MGW events are fault-consistency sets",
-        "R"
+        "R,L"
       ],
       [
         "corollary",
         "Threshold antichains give Hamming balls",
-        "R"
+        "R,L"
       ],
       [
         "proposition",
         "Information value and its cost",
-        "R"
+        "R,L"
       ],
       [
         "theorem",
         "Validity under tolerated faults",
-        "R"
+        "R,L"
       ],
       [
         "proposition",
         "Availability-weighted gain",
-        "R"
+        "R,L"
       ]
     ]
   }

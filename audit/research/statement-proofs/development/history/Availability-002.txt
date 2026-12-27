@@ -1,0 +1,7 @@
+Availability.lean:47:8: error: Function expected at
+  sum_filter ?m.29 ?m.31
+but this term has type
+  ∑ a ∈ ?m.27 with ?m.29 a, ?m.31 a = ∑ a ∈ ?m.27, if ?m.29 a then ?m.31 a else 0
+
+Note: Expected a function because this term is being applied to the argument
+  _

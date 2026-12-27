@@ -1,6 +1,6 @@
 # Cross-implementation re-verification of pid-rs estimators and mathematical results
 
-**Sepehr Mahmoudian** · 26 September 2026 · Revised 25 November 2026
+**Sepehr Mahmoudian** · 26 September 2026 · Revised 26 December 2026
 
 Cite this report as: Sepehr Mahmoudian (2026). *Cross-implementation re-verification of pid-rs
 estimators and mathematical results.* pid-rs repository report. Include the exact repository commit
@@ -14,7 +14,7 @@ published definitions, and compares it with pid-rs. It also re-derives several r
 checks one finite categorical bound, and records one defect and one citation error that
 the review found. The original implementation checks ran on commit `d1f401a` and again on commit `0e96b2b`, which
 contains the two fixes below. Section 14.7 records later defects found in two evidence checkers;
-those defects do not change the retained estimator outputs. Section 14.8 records a later correction to the test of 17 changed inputs. Section 6.2 distinguishes the original decimal test from two later integer checks of exact equality.
+those defects do not change the retained estimator outputs. Section 14.8 records a later correction to the test of 17 changed inputs. The December revision distinguishes possible and positive-mass keys in Sections 2.3 and 8.4, corrects the two total masses in Section 6.3, separates rounding steps in Section 7.2 and states the rank and threshold assumptions in Sections 8.1 and 8.3. Section 6.2 distinguishes the original decimal test from two later integer checks of exact equality.
 
 A diagnostic recorded on 27 September 2026 at commit
 `676dcb60d3762ae81672087d5ecddd7023440130` is reported separately in Section 4.5. It compares
@@ -186,7 +186,7 @@ $$
 \pi^u_\alpha(z)=\sum_\beta M_{\alpha\beta}\,i^u_\beta(z),
 $$
 
-and the averaged atoms are $\Pi^u_\alpha=\sum_z p(z)\,\pi^u_\alpha(z)$. Equivalently, every
+and the averaged atoms are $\Pi^u_\alpha=\sum_{z:p(z)>0} p(z)\,\pi^u_\alpha(z)$. Equivalently, every
 cumulative term is the sum of the atoms at or below its node:
 
 $$
@@ -207,10 +207,11 @@ the redundancy node $\alpha=\{\{1\},\{2\}\}$.
    likely source pairs. Hence $p(\mathfrak a_\alpha(z))=3/4$.
 2. $\mathfrak t(z)=\{y: y_T=0\}$ contains $(0,0,0)$ and $(1,1,0)$. Hence
    $p(\mathfrak t(z))=1/2$.
-3. Only $(0,0,0)$ lies in both events. Hence $p(\mathfrak t(z)\cap\mathfrak a_\alpha(z))=1/4$.
+3. Three keys lie in both events. Only $(0,0,0)$ has positive probability.
+   The keys $(0,1,0)$ and $(1,0,0)$ violate the XOR rule. Hence $p(\mathfrak t(z)\cap\mathfrak a_\alpha(z))=1/4$.
 4. Therefore $i^{\mathrm{sx}}_\alpha(z)=\log\frac{1/4}{(1/2)(3/4)}=\log\frac23$.
 
-Every realization gives the same value by symmetry. So the averaged redundancy is
+Every supported realization gives the same value by symmetry. So the averaged redundancy is
 $\log(2/3)\approx-0.405$ nats. Each single source has $I(S_i;T)=0$, so each unique atom is
 $0-\log(2/3)=\log(3/2)$. The synergy atom is $\log 2-0-0+\log(2/3)=\log(4/3)$. The four atoms sum
 to $\log\left(\frac23\cdot\frac94\cdot\frac43\right)=\log 2=I(S_1,S_2;T)$.
@@ -224,7 +225,7 @@ I_{\mathrm{spec}}(S_a;t)=\sum_{s_a:\,p(s_a,t)>0} p(s_a\mid t)\log\frac{p(t\mid s
 $$
 
 The Williams–Beer redundancy of an antichain is
-$I_{\min}(\alpha)=\sum_t p(t)\min_{a\in\alpha}I_{\mathrm{spec}}(S_a;t)$. Its atoms follow from the
+$I_{\min}(\alpha)=\sum_{t:p(t)>0} p(t)\min_{a\in\alpha}I_{\mathrm{spec}}(S_a;t)$. Its atoms follow from the
 same Möbius inversion. It is a different measure from shared exclusions; the two must not be
 pooled.
 
@@ -610,12 +611,14 @@ It reported a largest ratio of $1.000000000000407$ for $\delta\ge10^{-7}$ and a 
 trial with $\delta<10^{-7}$. An earlier draft of this report explained the second value as rounding
 noise in the logarithms. That explanation was wrong.
 
+The column headed “High-precision ratio” uses the decimal log calculation labelled “exact ratio” in the old output. Its input weights are exact rational representations of the stored numbers.
+
 The diagnostic [`python/archive/diagnose_one_lambda_binary64_v1.py`](cross-implementation-reverification-2026-09-26/python/archive/diagnose_one_lambda_binary64_v1.py)
 replays the retired test and converts its binary64 arrays to exact rationals. Six trials had
 $0<\delta<10^{-7}$. The third column gives the mass of each cell that changed, divided by
 $p_{\min}$:
 
-| Trial | Donor and receiver cells | Changed-cell mass$/p_{\min}$ | $(\sum q-\sum p)/\delta$ | Exact ratio | Binary64 ratio |
+| Trial | Donor and receiver cells | Changed-cell mass$/p_{\min}$ | $(\sum q-\sum p)/\delta$ | High-precision ratio | Binary64 ratio |
 |---:|---|---:|---:|---:|---:|
 | 197 | the same one cell | 2.55 | $-1$ | $0.78$ | $0.75$ |
 | 660 | the same one cell | 1.00 | $+1$ | $1.77$ | $2.00$ |
@@ -624,23 +627,27 @@ $p_{\min}$:
 | 2980 | the same one cell | 1.00 | $-1$ | $2.00$ | $0.00$ |
 | 3958 | the same one cell | 1.00 | $-1$ | $2.00$ | $0.00$ |
 
-In five trials the only donor was also the only receiver. The intended moves cancelled, and
-$q-p$ is a rounding residue in one cell. So $\sum q-\sum p=\pm\delta$, and $q$ is not a probability
-law. The premise $\sum_z\Delta(z)=0$ of Section 6.1 fails. Without it, adding or removing mass
-$\delta$ in one cell of mass $m$ changes a cumulative term by at most about $\delta/m$, while
-$\Lambda\approx\delta/(2p_{\min})$. The ratio is therefore at most about $2p_{\min}/m$. It lies
-between 1.77 and 2.00 when the changed cell is the $p_{\min}$ cell, and it is
-$0.78\approx2/2.55$ in trial 197. In trial 2264 the donor
-and receiver sets were the same two cells, and the moves nearly cancelled. The net transfer of
-$3.4\times10^{-8}$ from one cell to the other left $q$ a law to within $7.6\times10^{-19}$, and the
-trial obeys the bound. The binary64 ratios are unreliable in this regime: the binary64 value of
-$\Lambda$ was $2.2\times10^{-16}$ in the five one-cell trials, although the exact values lie between
-$6.2\times10^{-17}$ and $2.0\times10^{-16}$.
+In five trials the only donor was also the only receiver. The intended
+moves cancelled. Rounding changed one cell, so $\sum q-\sum p=\pm\delta$.
+The premise $\sum_z\Delta(z)=0$ of Section 6.1 fails. Neither array sums
+to one in exact arithmetic. For a small change $\delta$ in just one cell
+of mass $m$, the leading log change at that cell can reach $\delta/m$.
+Dividing by $\Lambda\approx\delta/(2p_{\min})$ gives $2p_{\min}/m$.
+In trial 197 this is about $2/2.55=0.78$.
+
+In trial 2264 the same two cells gave and received mass. A transfer of
+about $3.4\times10^{-8}$ remained. The exact sums of the stored numbers
+are $1+387/2^{65}$ for $p$ and $1+359/2^{65}$ for $q$.
+The earlier $7.6\times10^{-19}$ is the absolute gap between those sums.
+The error of the second sum from one is about $9.73\times10^{-18}$.
+The reported ratio is below one, but these arrays do not meet the
+theorem's premises. The binary64 ratios are unreliable in this regime: the binary64 value of
+$\Lambda$ was $2.2\times10^{-16}$ in the five one-cell trials, although high-precision evaluation gives
+approximately $6.18\times10^{-17}$ to $1.97\times10^{-16}$.
 
 The excess $4\times10^{-13}$ in the largest ratio for $\delta\ge10^{-7}$ has a related cause. In
 that trial (number 1009), the binary64 construction of $q$ removed $2.4\times10^{-17}$ more mass than
-it added. Measured against the mass actually removed, the exact ratio is 1 in all 30 printed
-decimal places. The integer laws in Section 6.2 preserve total mass and support. Its cross products decide the inequalities exactly. The retired test, its output
+it added. Measured against the mass actually removed, the ratio rounds to one at 30 decimal places. This comparison uses decimal logarithms. The integer distributions in Section 6.2 preserve total mass and support. Their cross products decide the inequalities exactly. The retired test, its output
 and the diagnostic output remain as negative evidence.
 
 ## 7. Percentile indices: defect and fix
@@ -670,7 +677,11 @@ last step needs $\alpha<1$. $\square$
 ### 7.2 The binary64 defect
 
 The code evaluated $\ell$ and $h$ with two separate binary64 expressions. The two roundings can
-disagree. For $\alpha=0.29$ and $B=200$, the computed product $\mathrm{fl}(0.145\cdot200)$ is
+disagree. Let $\mathrm{fl}$ round to nearest binary64 with ties to even.
+For $\alpha=0.29$ and $B=200$ the input to the multiplication is
+$\mathrm{fl}(0.29)/2=\mathrm{fl}(0.145)$, slightly below $29/200$.
+Rounding the exact decimal product alone would give 29.
+The computed product $\mathrm{fl}(\mathrm{fl}(0.145)\cdot200)$ is
 $28.999999999999996$, so $\ell=28$. The upper expression rounds to the integer 171, so $h=170$
 and $B-1-h=29$. The summary therefore dropped 28 values below and 29 above.
 
@@ -731,25 +742,40 @@ guarantee.
 
 ## 8. Re-derived results
 
-Each item below was re-derived step by step. No gap was found.
+The September review missed a rank error and some domain restrictions.
+The steps below include the corrections. The normalization and continuity
+bound remain valid under the stated assumptions.
 
 ### 8.1 Why Levina–Bickel needs $k-2$ and $k\ge3$
 
-*Assumption.* Near a query point, the sample behaves like a homogeneous Poisson process with
-intensity $\lambda>0$ in an $m$-dimensional space. This is Levina and Bickel's local
-approximation.
+*Assumption.* Fix a query. Suppose the other observations follow a
+homogeneous Poisson process of intensity $\lambda>0$ on Euclidean space
+of integer dimension $m\ge1$. Use $k\ge2$ neighbours. This exact model
+idealizes the local approximation of Levina and Bickel.
 
 Let $T_1<\cdots<T_k$ be the distances to the $k$ nearest neighbours, and let $c$ be the volume of
 the unit ball. The quantities $U_j=c\lambda T_j^m$ are the first $k$ arrival times of a unit-rate
-Poisson process on $(0,\infty)$. Given $U_k$, the values $U_1,\ldots,U_{k-1}$ are the order
-statistics of $k-1$ independent uniform variables on $(0,U_k)$. Hence $V_j=U_j/U_k$ are, as an
-unordered set, independent uniform variables on $(0,1)$, and
+Poisson process on $(0,\infty)$. A ball of radius $t$ has expected count
+$c\lambda t^m$ and disjoint shells have independent counts. The ordered
+arrival times have density $e^{-u_k}$ on $0<u_1<\cdots<u_k$ because the
+waiting times are independent exponentials of rate one. The first
+$k-1$ times range over a region of volume $u_k^{k-1}/(k-1)!$ by symmetry
+of permutations. Conditional on $U_k=u_k$, their joint density is the
+reciprocal of that volume. These are sorted independent uniform draws
+from $(0,u_k)$. Write $V_j=U_j/U_k$ for $1\le j<k$. Then
 
 $$
 \log\frac{T_k}{T_j}=\frac1m\log\frac{U_k}{U_j}=\frac1m\left(-\log V_j\right).
 $$
 
-Each $-\log V_j$ is exponential with mean 1. Therefore
+When $k>2$ a fixed rank need not be uniform.
+For $k=3$, $V_1$ is the smaller of two draws. Both must exceed $1/2$
+for $V_1>1/2$, so this probability is $1/4$. The earlier text
+incorrectly treated each rank as uniform.
+
+Sorting does preserve the sum. For an unsorted uniform draw $W$ and
+$x\ge0$, $\Pr(-\log W>x)=\Pr(W<e^{-x})=e^{-x}$. The negative logs
+before sorting are independent exponentials of rate one. Thus
 $S=\sum_{j=1}^{k-1}\log(T_k/T_j)$ has the gamma law with shape $k-1$ and rate $m$. For $k\ge3$,
 
 $$
@@ -761,16 +787,20 @@ $$
 
 So $(k-1)/S$ has mean $m(k-1)/(k-2)$, which is $12.5\%$ high at $k=10$, and $(k-2)/S$ has mean
 $m$. For $k=2$, $S$ is exponential and $\mathbb E[1/S]$ diverges at $s=0$. This explains the
-requirement $k\ge3$. The mean of the local estimates over sample points is unbiased under the same
-approximation by linearity of expectation, although the local estimates are dependent.
+requirement $k\ge3$. If each query has this marginal model with the same $m$, linearity of
+expectation gives the same mean for a fixed average of local estimates.
+It requires no independence between queries. Finite, bounded samples
+need not have these marginal distributions.
 
-Levina and Bickel state the normalization in Section 3, below their Equation (8): “One could
-divide by k − 2 rather than k − 1 to make the estimator asymptotically unbiased, as we show
-below.” Their Equation (9) averages the local estimates arithmetically. They also average over a
-range of $k$; pid-rs uses one $k$. Reviewer observation: their Section 3.1 writes
-$m^{-1}\log(T_k/T_j)$ for the standard exponential variables. The derivation above gives
-$m\log(T_k/T_j)$. Their conclusion $\mathbb E\,U^{-1}=1/(k-2)$ holds with $U=mS$. This observation
-has not been confirmed by the authors.
+Levina and Bickel discuss $k-2$ below Equation (8) and arithmetic
+averaging in Equation (9). They also average over several choices of $k$.
+Each pid-rs call here uses one $k$. Section 3.1 of the conference paper
+prints $m^{-1}\log(T_k/T_j)$ in its order-statistic argument. The
+calculation above gives $m\log(T_k/T_j)$, ordered from largest to
+smallest. Their inverse moment follows with $U=mS$. This reading
+has no author confirmation. The exact mean depends on the ideal model.
+At $k=3$ it is finite but the second moment diverges, since the
+integrand for $\mathbb E[1/S^2]$ behaves as $1/s$ near zero.
 
 ### 8.2 Simultaneous $L^1$ radius for the empirical law
 
@@ -797,7 +827,9 @@ repository's radius $\lVert\hat P_n-P\rVert_1\le B_n=Kt_n$.
 Rows of different colors may be dependent. All rows have the same law $P$. Color $a$ has $n_a$ of
 the first $n$ rows. Only colors with $n_a>0$ enter below.
 
-Fix a cell set $A$ and let $Y=\sum_i\mathbf 1\{Z_i\in A\}$ with $Y_a$ the part from color $a$. For
+Fix $n\ge1$, an alphabet of $K\ge1$ cells and a cell set $A$.
+Write $Z_i$ for row $i$ and use a real number $s>0$.
+Let $Y=\sum_i\mathbf 1\{Z_i\in A\}$ with $Y_a$ the part from color $a$. For
 positive weights $w_a$ with $\sum_aw_a=1$, Hölder's inequality with exponents $1/w_a$ gives
 
 $$
@@ -808,8 +840,11 @@ $$
 This is the fractional-coloring argument of Janson (2004). The second step is Hoeffding's lemma for
 the $n_a$ independent indicators of color $a$. By the Cauchy–Schwarz inequality,
 $\sum_a n_a/w_a\ge(\sum_a\sqrt{n_a})^2$ when $\sum_aw_a=1$, with equality at $w_a\propto\sqrt{n_a}$.
-The smallest value is therefore $V_n=\left(\sum_a\sqrt{n_a}\right)^2$. The Chernoff bound with
-$s=4t/V_n$ then gives $\Pr(Y-\mathbb EY\ge t)\le e^{-2t^2/V_n}$. Put $t=n\varepsilon/2$. Because
+The smallest value is therefore $V_n=\left(\sum_a\sqrt{n_a}\right)^2$. For $t>0$ the Chernoff bound with
+$s=4t/V_n$ then gives $\Pr(Y-\mathbb EY\ge t)\le e^{-2t^2/V_n}$. Put $t=n\varepsilon/2$ for $\varepsilon>0$.
+The empty and full sets give zero difference and cannot attain this
+threshold. At $\varepsilon=0$ they cannot be dropped. For instance,
+$K=1$ would give $1\le0$. Because
 $\lVert\hat P_n-P\rVert_1=2\max_A(\hat P_n(A)-P(A))$, a union bound over the $2^K-2$ nontrivial
 sets $A$ gives the repository's bound
 
@@ -817,7 +852,10 @@ $$
 \Pr\left(\lVert\hat P_n-P\rVert_1\ge\varepsilon\right)\le(2^K-2)\,e^{-n^2\varepsilon^2/(2V_n)}.
 $$
 
-With one color, $V_n=n$ and this is the bound of Weissman et al. (2003).
+With one color, $V_n=n$. The result then follows also from
+Weissman et al. (2003, Theorem 2.1, Equation (8)), by replacing
+their distribution-dependent factor $\varphi(\pi_P)$ by its
+lower bound two. Their exponent can be stronger.
 
 ### 8.4 Support-change continuity
 
@@ -840,21 +878,49 @@ The key steps were re-derived:
    $U_{p,a}=-\sum_{x:a_x>0}a_x\log p(N_x)$ collects the residual cells.
 2. The residual bound $0\le U_{p,a}\le E(a)$. It uses $a_x\le p(N_x)\le1$, which holds because
    $x\in N_x$.
-3. Jensen's inequality for the concave logarithm with weights $r_x/R$, which bounds the overlap
-   term by $R\log\bigl(1+T_N(r,d)/R\bigr)$.
-4. The load bound $T_N(r,d)\le J\eta$. It bounds $d(N_x)$ by the sum over the $J$ classes and
-   $r(N_x)$ from below by one class, and then sums each class once.
+3. For $R>0$ and $d=a,b$, Jensen's inequality with weights $r_x/R$
+   bounds the sum of $r_x\log(1+d(N_x)/r(N_x))$ on $r_x>0$ by
+   $R\log(1+T_N(r,d)/R)$. Both sums are nonnegative. Subtract the
+   sum for $a$ from that for $b$ to obtain $C_N$. Its absolute value
+   is at most the larger bound. With no overlap both sums are empty.
+4. For a nonnegative vector $d$ the load is at most $J\sum_x d_x$.
+   Use $d(N_x)\le\sum_j d([x]_j)$ and $r(N_x)\ge r([x]_j)$ for each
+   class $[x]_j$. Summing the resulting fractions with weights $r_x$
+   counts the mass of each class with positive overlap once for each
+   relation. For either residue $\sum_x d_x=\eta$, so the bound is
+   $J\eta$. The formula for $g_J$ has value zero at both endpoints
+   by continuity.
 5. The pointwise sign facts $0\le\pi^\pm_\alpha(z)\le-\log p_z$ on the full lattice.
 
-The equality witness was recomputed. It uses $J$ sources, a constant target, and the masses
-$r_{\ell_j}=(1-\eta)/J$, $a_z=\eta$ and $b_c=\eta$, with neighborhoods $N_{\ell_j}=\{\ell_j,c\}$,
-$N_z=\{z\}$ and $N_c=\{c,\ell_1,\ldots,\ell_J\}$. Then
-$G_N(p)=-\eta\log\eta-(1-\eta)\log\frac{1-\eta}{J}$ and
-$G_N(q)=-(1-\eta)\log\left(\frac{1-\eta}{J}+\eta\right)$, so
+**Correction of the equality example, 26 December.** In the original check the
+two probabilities were right. The sets were written without their restriction
+to the listed outcomes. The one-source description also used two names for
+one outcome. Here is the full construction. Fix a positive integer $J$, a
+constant target and $J$ sources with values from zero to $J+1$. List the
+centre $c$ of all zeros, the donor $z$ with all entries $J+1$ and one leaf
+$\ell_j$ for each source $j$. Leaf $j$ has zero in position $j$ and value $j$
+in every other position. Give all unlisted outcomes zero probability. Test
+whether any one source matches. Among listed outcomes a leaf matches itself
+and the centre. The donor matches only itself. The centre matches every leaf
+and itself.
+
+Give each leaf common mass $R/J$ with $R=1-\eta$. Put the remaining mass
+$\eta$ at $z$ under $p$ and at $c$ under $q$. For $J=1$, the centre and leaf
+are one key. On $(c,z)$ the laws are $(R,\eta)$ and $(1,0)$. For every $J$
+and $0<\eta<1$, the two masses at a leaf event are $R/J$ and $R/J+\eta$.
+The donor sees mass $\eta$ under $p$. The centre sees mass one under $q$.
+Hence
 
 $$
-G_N(p)-G_N(q)=-\eta\log\eta+(1-\eta)\log\left(1+\frac{J\eta}{1-\eta}\right)=E(a)+g_J(\eta).
+G_N(p)-G_N(q)=-\eta\log\eta+R\log\left(1+\frac{J\eta}{R}\right)=E(a)+g_J(\eta).
 $$
+
+The laws agree at distance zero. At distance one they are point masses,
+and both loads vanish. The change is zero at both endpoints. Equality
+here concerns the residual plus the logarithmic term. The linear cap
+$J\eta$ strictly exceeds $g_J(\eta)$ for positive distance. The earlier
+one-group fixture used a second source outside the test to distinguish
+the centre and leaf. Its numerical result stands.
 
 The monotone envelopes of Section 8 of that document were also checked. For $0<\eta\le\varepsilon\le1$
 and $A\ge1$,
@@ -865,8 +931,10 @@ $$
 $$
 
 because $\log(A/\varepsilon)\ge0$ and $x\log(1/x)\le1/e$ for $0<x\le1$, applied with
-$x=\eta/\varepsilon$. This envelope is slightly sharper than the one used in that document, and
-both are valid.
+$x=\eta/\varepsilon$. This upper bound saves $(1-1/e)\varepsilon$ at each positive radius.
+It need not increase with $\varepsilon$. For $A=1$ its left derivative at
+one is $1/e-1<0$. Use the original bound with $+\varepsilon$ for a
+nondecreasing function of the radius.
 
 ### 8.5 Other checked items
 
@@ -902,7 +970,7 @@ normalization as the “MacKay–Ghahramani correction”. The catalog linked Ma
 (2005) as the implementation basis for a “k minus 2 finite-sample correction”.
 
 **Primary sources.** Levina and Bickel (2004), Section 3, below their Equation (8), state the
-normalization; Section 8.1 quotes the sentence. The MacKay–Ghahramani note recommends a different
+normalization. Section 8.1 derives it under the homogeneous Poisson model. The MacKay–Ghahramani note recommends a different
 combination rule: “Rather than averaging the estimators, we think you should average their
 inverses.” pid-rs uses the arithmetic mean of the $(k-2)$-normalized local estimates. It follows
 Levina and Bickel and does not use the MacKay–Ghahramani combination rule. The retrieved bytes
@@ -978,7 +1046,7 @@ that decision.
 
 The November local-bound check uses integer weights for each occupied cell. Its largest possible input shape has three sources and a target, each with three values, giving 81 joint cells. The largest antichain list here contains 18 families. For each occupied row and family, the direct route sums weights across the joint cells and uses three integer comparisons. With $J$ joint cells, $s$ occupied rows and $F$ families, these sums use $O(sFJ)$ additions per law. The direct program caches event membership for the finite alphabet shapes. The second program encloses logarithms only for the candidate maxima left after rational screening. These are offline Python checks of fixed laws. They add no Rust runtime entry point or sampling guarantee. No timing is claimed for this panel.
 
-**Estimands and APIs.** The checks exercise these public functions:
+**Estimands and APIs.** Code checks and numerical comparisons cover different functions.
 
 - Default features, empirical plug-in laws: `discrete_sxpid2`, `discrete_sxpid3` and
   `discrete_sxpid_n` in `pid_core::stable::categorical`; `imin_pid2` and `imin_pid3` in
@@ -988,8 +1056,11 @@ The November local-bound check uses integer weights for each occupied cell. Its 
   `incomplete_pid3_diagnostic` in `pid_core::experimental::continuous`.
 - Feature `research-mixed-dimension-pid3`: the research function `pid3_isx` in
   `pid_core::experimental::mixed_dimension_pid3`.
-- Feature `experimental-pipelines`: `block_bootstrap`, `block_bootstrap_paired`,
-  `bootstrap_rows_stats` and `bootstrap_quantized_sxpid2`, which use the fixed percentile indices.
+- Feature `experimental-pipelines`, module `pid_core::experimental::pipelines`.
+  The four functions `block_bootstrap`, `block_bootstrap_paired`,
+  `bootstrap_rows_stats` and `bootstrap_quantized_sxpid2` use the corrected indices.
+- No feature required. Section 9 checks the source of
+  `pid_core::diagnostics::intrinsic_dimension_report`.
 
 All continuous inputs declare the absolute-continuity support contract explicitly.
 
@@ -1153,19 +1224,27 @@ soundness bug fixed on 28 July 2026, and the repository retains its upstream reg
 For the three prefix-MGW packages, model-review sessions checked the contract-to-target match and
 the quoted values and figures; the judges enforce the alias-to-target match.
 
-For the target-copy family, the target is $T=(S_1,B)$. Let $a$, $c$ and $j$ be the masses of the
-events $S_1=s_1$, $S_2=s_2$ and $S_1=s_1\wedge S_2=s_2$ at an anchor. Because $T=t$ implies
-$S_1=s_1$, the four local MGW terms are $\log(1/a)$, $\log\frac{r}{c\,p}$, $\log\frac{r}{j\,p}$ and
-$\log\frac{1}{a+c-j}$, where $r$ is the mass of $S_2=s_2\wedge T=t$ and $p$ the mass of $T=t$.
-The masses $r$ and $p$ cancel in the synergy:
+The target-copy family has $T=(S_1,B)$ for a finite variable $B$. Fix
+$S_1=s_1,S_2=s_2,T=t$ with **positive joint probability**. Let $a,c$ be
+the two source probabilities, $j$ the probability of the source pair,
+$h$ the probability of $T=t$ and $r$ the probability of $S_2=s_2,T=t$.
+All are positive. Since $T=t$ implies $S_1=s_1$, the union of
+the source matches has probability $a+c-j$ and includes the target event.
+The local MGW terms for source one, source two, the pair and the union
+are $\log(1/a)$, $\log(r/(ch))$, $\log(r/(jh))$ and $\log(1/(a+c-j))$.
+Subtract both single terms from the pair term and add the union term.
+The local synergy in nats is
 
 $$
-s=\log\frac{ac}{j\,(a+c-j)} .
+s=\log\frac{ac}{j(a+c-j)} .
 $$
 
-Since $j\le\min(a,c)$, $ac-j(a+c-j)=(a-j)(c-j)\ge0$, so $s\ge0$. Since
-$a+c-j\ge\max(a,c)$, $s\le\log\frac{\min(a,c)}{j}$. Averaging the two upper bounds over the
-source law gives $\min\{H(S_1\mid S_2),H(S_2\mid S_1)\}$. These are the Lean targets.
+Since $j\le\min(a,c)$, $ac-j(a+c-j)=(a-j)(c-j)\ge0$, so $s\ge0$.
+Since $a+c-j\ge\max(a,c)$, $s$ is at most both $\log(c/j)$ and
+$\log(a/j)$. Their separate means are the conditional entropies
+$H(S_1\mid S_2)$ and $H(S_2\mid S_1)$. Their minimum bounds the
+mean synergy. These are the Lean targets. With identical fair source
+bits the pair $(0,1)$ has $j=0$. No local ratio is needed there.
 
 ### 14.4 Why the satisfiable-background test matters
 

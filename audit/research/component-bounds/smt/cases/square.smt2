@@ -1,0 +1,8 @@
+(set-logic QF_NRA)
+(declare-const u Real)
+(declare-const x Real)
+(declare-const y Real)
+(check-sat)
+(assert (not (= (- (* (+ u x) (+ u y)) (* u (+ u x y))) (* x y))))
+(check-sat)
+(exit)

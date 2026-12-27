@@ -26,7 +26,11 @@ BEGIN = b"\\begin{markdown}\n"
 END = b"\\end{markdown}"
 
 MAPPING_REQUIREMENTS: Final[tuple[tuple[str, str], ...]] = (
-    ("M1_domain_to_hermitian", "define $F:D\\to\\mathrm{Herm}(d(x))$"),
+    (
+        "M1_domain_to_hermitian",
+        "for every input $x$ in the exact PID domain $D$, "
+        "specify a positive integer $d(x)$ and a matrix $F(x)\\in\\mathrm{Herm}(d(x))$.",
+    ),
     ("M2_decomposition", "prove $F(x)=P(x)+Q(x)+E(x)$"),
     ("M3_positive_semidefinite_part", "prove $P(x)\\succeq0$"),
     (
@@ -47,7 +51,8 @@ MAPPING_REQUIREMENTS: Final[tuple[tuple[str, str], ...]] = (
     ),
     (
         "M8_error_budget",
-        "enclose every tail, approximation, representation, and numerical error",
+        "bound the combined effect of all tail, approximation, representation and numerical "
+        "errors strictly below the decision margin.",
     ),
     (
         "M9_transport_to_claimed_pid_object",
@@ -78,7 +83,7 @@ SECTION_HEADING: Final[str] = (
 )
 SECTION_END: Final[str] = "\n## AI model operating protocol\n"
 EXPECTED_SECTION_SHA256: Final[str] = (
-    "51baaae7b09b19013ee9ecf24af9bae8d11af8abc29571aa7da346ec9025b253"
+    "6b27e0bd421c3c165c12eb468341b75147f93a18edf51f038dae95e69766d846"
 )
 WORKFLOW_SENTINELS: Final[tuple[str, ...]] = (
     "Split by zero ordinate as $G=A+E$",
@@ -341,6 +346,7 @@ def check_workflow(workflow_path: Path, tex_path: Path) -> None:
     ordered_anchors = (
         ("reviewed_paper_pdf_sha256", f"SHA-256 `{PAPER_SHA256}`"),
         ("multiplicity_denominator", "Write $N(T,2T)$ for all nontrivial zeros"),
+        ("trace_norm", "The maximum absolute column sum would fail"),
         (
             "G_equals_A_plus_E",
             "Split by zero ordinate as $G=A+E$, where $A$ is the contribution",
@@ -363,6 +369,7 @@ def check_workflow(workflow_path: Path, tex_path: Path) -> None:
             "pid_target",
             "The direct pid-rs comparison target was the accepted bounded claim",
         ),
+        ("reviewer_exposure", "Y received the statement and tried to prove it"),
         ("transfer_audit", "#### Thirty-four-lens PID transfer audit"),
         ("mapping_firewall", "A future PID use must close every item below"),
         (

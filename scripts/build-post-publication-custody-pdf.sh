@@ -195,9 +195,9 @@ import pypdf
 from pypdf import PdfReader
 from pypdf.generic import ArrayObject, DictionaryObject, IndirectObject
 
-if pypdf.__version__ != "6.21.4":
+if pypdf.__version__ != "7.4.2":
     raise SystemExit(
-        f"post-publication PDF audit requires pypdf 6.21.4; observed {pypdf.__version__}"
+        f"post-publication PDF audit requires pypdf 7.4.2; observed {pypdf.__version__}"
     )
 
 expected = {

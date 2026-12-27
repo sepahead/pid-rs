@@ -1,0 +1,12 @@
+SwitchRate.lean:37:29: error: failed to prove positivity/nonnegativity/nonzeroness
+SwitchRate.lean:43:8: error(lean.unknownIdentifier): Unknown identifier `sub_lt_sub_of_lt_of_le`
+SwitchRate.lean:49:6: error: not a positivity goal
+SwitchRate.lean:59:10: error(lean.unknownIdentifier): Unknown identifier `continuousAt_finsetSum`
+SwitchRate.lean:65:21: error: Application type mismatch: The argument
+  le_refl 0
+has type
+  0 ≤ 0
+but is expected to have type
+  0 ∈ Set.Ici 0
+in the application
+  steps_anti (k + 2) (le_refl 0)

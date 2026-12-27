@@ -155,7 +155,7 @@ def dereference(value):
 def fail(message):
     raise SystemExit(f"numerical assurance PDF object check failed: {message}")
 
-if pypdf.__version__ != "6.21.4":
+if pypdf.__version__ != "7.4.2":
     fail(f"unaudited pypdf version: {pypdf.__version__}")
 reader = PdfReader(path, strict=True)
 if len(reader.pages) != 23:

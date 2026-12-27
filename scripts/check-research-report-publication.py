@@ -90,8 +90,8 @@ REPORTS = {
         'Independent distributions that test source-event inclusion', '12', 4,
         'Sepehr Mahmoudian 26 November 2026, revised 21 December 2026'),
     'categorical-decoded-inversion': (
-        'Exact information products from a three-source count file', '7', 4,
-        'Sepehr Mahmoudian 26 November 2026; revised 1 December 2026'),
+        'Exact information products from a three-source count file', '14', 4,
+        'Sepehr Mahmoudian 26 November 2026; revised 26 December 2026'),
     'categorical-decoded-product-checks': (
         'Two calculations of the three-source categorical products', '4', 4,
         'Sepehr Mahmoudian 26 November 2026'),

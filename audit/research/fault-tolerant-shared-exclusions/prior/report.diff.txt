@@ -1,0 +1,10 @@
+--- before
++++ altered
+@@ -128,6 +128,7 @@
+                 for r in itertools.product(*[range(k) for k in alphabet[:n]]):
+                     if sum(r[i] != s[i] for i in range(n)) > f:
+                         continue
++                    r = s
+                     members = ball(law, n, r, f)
+                     pb = sum(law[y] for y in members)
+                     pbt = sum(law[y] for y in members if y[n] == t)

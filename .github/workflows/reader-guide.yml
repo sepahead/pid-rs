@@ -80,6 +80,9 @@ jobs:
             python $opt -I -S -B scripts/check-reader-examples.py
             python $opt -I -S -B audit/research/result-map/check.py --self-test
             python $opt -I -S -B audit/research/result-map/counts.py --self-test
+            python $opt -I -S -B audit/research/statement-proofs/records.py --self-test
+            python $opt -I -S -B audit/research/recorded-imaging/printed.py
+            python $opt -I -S -B audit/research/result-map/guide.py
             python $opt -I -S -B audit/research/result-map/register.py
             python $opt -I -S -B audit/research/symmetric-response/check.py
             python $opt -I -S -B scripts/build-current-mathematical-results-guide.py --check-committed
@@ -97,8 +100,92 @@ jobs:
             python $opt -I -S -B scripts/check-reader-rust.py
           done
 
+  applications:
+    name: Finite tables and recorded imaging with two fresh Rust profiles
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.13"
+      - uses: dtolnay/rust-toolchain@4be7066ada62dd38de10e7b70166bc74ed198c30
+        with:
+          toolchain: stable
+      - name: Execute each study on this checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          for opt in '' -O; do
+            python $opt -I -S -B scripts/check-study-clients.py
+          done
+
+  solver:
+    name: Finite checks with Z3 and cvc5
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7
+        with:
+          persist-credentials: false
+      - name: Fetch the two release archives and check the extracted programs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir "$RUNNER_TEMP/solvers"
+          cd "$RUNNER_TEMP/solvers"
+          curl --fail --location --retry 4 --proto '=https' --tlsv1.2 --output z3.whl \
+            https://github.com/Z3Prover/z3/releases/download/z3-4.16.0/z3_solver-4.16.0.0-py3-none-manylinux_2_27_x86_64.whl
+          curl --fail --location --retry 4 --proto '=https' --tlsv1.2 --output cvc5.zip \
+            https://github.com/cvc5/cvc5/releases/download/cvc5-1.4.2/cvc5-Linux-x86_64-static.zip
+          printf '%s  %s\n' afae2551f795670f0522cfce82132d129c408a2694adff71eb01ba0f2ece44f9 z3.whl \
+            7eb18f8c814c36a46c5a7d003983e9cfbc4b0a9828d6dd596239291bd4cc61d8 cvc5.zip | sha256sum --check --strict
+          unzip -p z3.whl z3_solver-4.16.0.0.data/data/bin/z3 > z3
+          unzip -p cvc5.zip cvc5-Linux-x86_64-static/bin/cvc5 > cvc5
+          printf '%s  %s\n' a06c2a851d58c5f5a7c1e5de188fd0e1b1135e778112aee83ffd1a433685516b z3 \
+            6aecddf466552b83bb5883756c7955e0c9d5ddcc6d7f45b48c2f6e06a741b102 cvc5 | sha256sum --check --strict
+          chmod 700 z3 cvc5
+      - name: Check the fixed assertions and counterexamples in both solvers
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/solvers"
+          for opt in '' -O; do
+            log="$dir/finite${opt}.log"
+            python3 $opt -I -S -B audit/research/statement-proofs/smt/replay.py \
+              --execute "$dir/z3" "$dir/cvc5" | tee "$log"
+            grep -Fxq '2 solvers, 28 cases each, satisfiable premises, 16 unsatisfiable negations, 12 counterexamples per solver' "$log"
+          done
+          cmp "$dir/finite.log" "$dir/finite-O.log"
+          for opt in '' -O; do
+            log="$dir/components${opt}.log"
+            python3 $opt -I -S -B audit/research/component-bounds/smt/replay.py \
+              --execute "$dir/z3" "$dir/cvc5" | tee "$log"
+            grep -Fxq '2 solvers, 32 cases each, satisfiable premises, 20 unsatisfiable negations, 12 counterexamples per solver' "$log"
+          done
+          cmp "$dir/components.log" "$dir/components-O.log"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.15.0"
+      - name: Recompute every component interval and sign
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd audit/research/component-bounds
+          for opt in '' -O; do
+            python $opt -I -S -B compare.py
+            python $opt -I -S -B recount.py > "$RUNNER_TEMP/recount${opt}.json"
+            cmp recount.json "$RUNNER_TEMP/recount${opt}.json"
+            python $opt -I -S -B test.py | tee "$RUNNER_TEMP/test${opt}.txt"
+            grep -Fxq '52 rejected changes. Each failed at the expected input, formula or recorded position.' "$RUNNER_TEMP/test${opt}.txt"
+          done
+
   proof:
-    name: Stock finite-alphabet and symmetric-response checks
+    name: Finite alphabets, symmetric responses, matching, decisions, delivery and component bounds
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
@@ -119,7 +206,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           mkdir "$RUNNER_TEMP/response-results"
           {
-            git rev-parse HEAD HEAD^{tree}
+            git rev-parse HEAD 'HEAD^{tree}'
             uname -a
             python3 --version
             getconf _NPROCESSORS_ONLN
@@ -164,12 +251,29 @@ jobs:
             Mathlib.Tactic.Linarith
             Mathlib.Tactic.Positivity
             Mathlib.Tactic.Ring
+            Mathlib.Analysis.Convex.Birkhoff
+            Mathlib.Analysis.Convex.SpecificFunctions.Basic
+            Mathlib.Tactic.GCongr
+            Mathlib.Algebra.Order.Field.Basic
+            Mathlib.Basic.Real.Basic
+            Mathlib.Data.Fintype.Prod
+            Mathlib.Data.Fintype.Powerset
+            Mathlib.Analysis.SpecialFunctions.Log.Basic
+            Mathlib.LinearAlgebra.FiniteDimensional.Basic
+            Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+            Mathlib.Analysis.Calculus.Deriv.Inv
+            Mathlib.Analysis.Calculus.Deriv.Pow
+            Mathlib.Data.Nat.Choose.Sum
+            Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+            Mathlib.Tactic.FinCases
+            Mathlib.Tactic.LinearCombination
+            Mathlib.Tactic.NormNum
           )
           lake exe cache get --cache-from=master "${modules[@]}"
           for name in "${modules[@]}"; do
             test -s ".lake/build/lib/lean/${name//./\/}.olean"
           done
-      - name: Rebuild both proofs and recheck safe constants with the stock kernel
+      - name: Rebuild the proof groups and recheck safe constants with the stock kernel
         shell: bash
         run: |
           set -euo pipefail
@@ -177,4 +281,28 @@ jobs:
             python3 $opt -I -S -B audit/research/symmetric-response/replay.py \
               --lean-bin "$RUNNER_TEMP/lean-4.34.1-linux/bin" \
               --mathlib "$RUNNER_TEMP/response-mathlib"
+            log="$RUNNER_TEMP/response-results/partition${opt}.log"
+            python3 $opt -I -S -B audit/research/partition-agreement/replay.py \
+              --execute "$RUNNER_TEMP/lean-4.34.1-linux/bin" \
+              "$RUNNER_TEMP/response-mathlib" | tee "$log"
+            grep -Fxq '15 named theorems, two rejected substitutions, extra axiom rejected, fresh kernel replay' "$log"
+            log="$RUNNER_TEMP/response-results/first${opt}.log"
+            python3 $opt -I -S -B audit/research/statement-proofs/replay.py \
+              --execute "$RUNNER_TEMP/lean-4.34.1-linux/bin" \
+              "$RUNNER_TEMP/response-mathlib" | tee "$log"
+            grep -Fxq '98 named theorems, 19 applications and 19 refusals, extra axiom rejected, fresh kernel replay' "$log"
+            log="$RUNNER_TEMP/response-results/subsets${opt}.log"
+            python3 $opt -I -S -B audit/research/statement-proofs/extensions/replay.py \
+              --execute "$RUNNER_TEMP/lean-4.34.1-linux/bin" \
+              "$RUNNER_TEMP/response-mathlib" | tee "$log"
+            grep -Fxq '68 further named theorems, 17 applications and 17 refusals, both event changes rejected, fresh kernel replay' "$log"
+            log="$RUNNER_TEMP/response-results/components${opt}.log"
+            python3 $opt -I -S -B audit/research/component-bounds/replay.py \
+              --execute "$RUNNER_TEMP/lean-4.34.1-linux/bin" \
+              "$RUNNER_TEMP/response-mathlib" | tee "$log"
+            grep -Fxq '227 named theorems, 43 applications and 43 refusals, fresh component kernel replay' "$log"
           done
+          cmp "$RUNNER_TEMP/response-results/components.log" "$RUNNER_TEMP/response-results/components-O.log"
+          cmp "$RUNNER_TEMP/response-results/first.log" "$RUNNER_TEMP/response-results/first-O.log"
+          cmp "$RUNNER_TEMP/response-results/subsets.log" "$RUNNER_TEMP/response-results/subsets-O.log"
+          cmp "$RUNNER_TEMP/response-results/partition.log" "$RUNNER_TEMP/response-results/partition-O.log"

@@ -66,8 +66,8 @@ for path in \
 done
 python3 -I -B -c \
   'import pypdf, sys; sys.exit(getattr(pypdf, "__version__", None) != sys.argv[1])' \
-  "6.21.4" >/dev/null 2>&1 || {
-  echo "$CHECK_NAME: exact Python package pypdf==6.21.4 is required" >&2
+  "7.4.2" >/dev/null 2>&1 || {
+  echo "$CHECK_NAME: exact Python package pypdf==7.4.2 is required" >&2
   exit 2
 }
 python3 -I -B "$FIGURE_ASSET_CHECK"
@@ -259,6 +259,7 @@ https://doi.org/10.1098/rspa.2021.0110
 https://doi.org/10.1103/PhysRevE.103.032149
 https://doi.org/10.1103/PhysRevE.110.014115
 https://doi.org/10.3390/e16042161
+https://github.com/sepahead/pid-rs/blob/main/CITATION.cff
 https://github.com/sepahead/pid-rs/blob/main/SUPPORT_CHANGE_TOLERANT_AVERAGED_SXPID_CONTINUITY.md
 https://github.com/sepahead/pid-rs/blob/main/audit/archive/sxpid3-s1-historical-checkers-v1/DISPOSITION.md
 https://github.com/sepahead/pid-rs/blob/main/audit/evidence/sxpid3-bounded-keyed-scalar-audit-expressions-receipt-v1-2026-08-26.json
@@ -266,10 +267,13 @@ https://github.com/sepahead/pid-rs/blob/main/audit/evidence/sxpid3-mgw-v5-progra
 https://github.com/sepahead/pid-rs/blob/main/audit/evidence/sxpid3-pdf-checkout-integrity-incident-2026-09-04.md
 https://github.com/sepahead/pid-rs/blob/main/audit/formal/TWO_SOURCE_SXPID_COUNT_ATOM_BRIDGE.md
 https://github.com/sepahead/pid-rs/blob/main/audit/formal/lean-sxpid3-informative-invariance/PidSxPid3InformativeInvariance.lean
+https://github.com/sepahead/pid-rs/blob/main/audit/formal/sxpid3-count-intervals/README.md
+https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-product-checks/README.md
 https://github.com/sepahead/pid-rs/blob/main/claims/SX-CERTIFIED-AVERAGED-PID3-001/decision-v3.md
 https://github.com/sepahead/pid-rs/blob/main/claims/SX-CERTIFIED-AVERAGED-PID3-001/evidence-adjudication-index.md
 https://github.com/sepahead/pid-rs/blob/main/claims/SX-CERTIFIED-AVERAGED-PID3-001/failures/python-status-type-coercion.md
 https://github.com/sepahead/pid-rs/blob/main/claims/SX-CERTIFIED-AVERAGED-PID3-001/source-correspondence-v4.md
+https://github.com/sepahead/pid-rs/blob/main/crates/pid-core/src/sxpid.rs
 https://oeis.org/A000372
 EOF
   if ! cmp -s "$expected_urls" "$observed_urls"; then

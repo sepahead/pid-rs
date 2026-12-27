@@ -61,7 +61,7 @@ q(y\mid x)=\frac{M(x,y)+1}{M(x)+2}.
 $$
 
 The two predictions sum to one and are strictly positive. A context absent from
-training predicts $1/2$ for each label. Of the 16 possible light and CO₂ bin pairs, six are absent from training. Two of these six occur in both test recordings, (2, 1) and (3, 1). Together they account for 25 earlier minutes and four later minutes. This is a specified smoothing rule; no
+training predicts $1/2$ for each label. Of the 16 possible light and CO₂ bin pairs, six are absent from training. Two of these six occur in both test recordings, (2, 1) and (3, 1). Together they account for 25 earlier rows and four later rows. This is a specified smoothing rule; no
 Gaussian prior or population model is required for the calculation. If read as
 a Bayesian posterior mean, it would have its own Bernoulli/Beta model assumptions;
 that interpretation is not used here.
@@ -139,7 +139,7 @@ contains the complete binary64 values and residuals.
 The later empirical CMI is $J\approx0.001558012$ nats. The extra discrepancy is
 $D_1-D_0\approx0.004876981$ nats. The difference is larger than $J$.
 With the original counts, the mean log-loss gain $G=J+D_0-D_1$ rounds to
-$-0.003318968$ nats per recorded minute. Subtracting the two printed inputs gives
+$-0.003318968$ nats per row. Subtracting the two printed inputs gives
 $0.001558012-0.004876981=-0.003318969$ nats. Rounding the inputs before
 subtraction changes the last digit. The [count-based rounding check](occupancy-fixed-predictor-loss-decomposition-2026-09-10/check_rounding.py)
 bounds the loss gain for all three recordings. Its [outward bounds](occupancy-fixed-predictor-loss-decomposition-2026-09-10/rounding-by-count.json)
@@ -153,7 +153,7 @@ additional classifications. The result illustrates why accuracy, probability
 quality, added information and a signed synergy coordinate should be reported
 separately.
 
-For example, the later recording contains two occupied minutes with light bin 2 and carbon dioxide bin 1. The training counts give occupancy probability $1/3$ for light alone and $1/2$ for both readings. These minutes contribute $(2/9752)\ln(3/2)$ nats to the mean gain. The mean gain over the whole recording is negative.
+For example, the later recording contains two occupied rows with light bin 2 and carbon dioxide bin 1. The training counts give occupancy probability $1/3$ for light alone and $1/2$ for both readings. These rows contribute $(2/9752)\ln(3/2)$ nats to the mean gain. The mean gain over the whole recording is negative.
 
 A separate recording-specific calculation uses the signed categorical partial information decomposition of Makkeh, Gutknecht and Wibral. Replace every carbon dioxide label by a constant and keep every light reading and occupancy label. The sum of the four absolute changes in the mean signed contributions is 0.911417033 nats to nine decimal places. The same calculation using the four contributions already rounded to nine decimal places gives 0.911417034 nats. [Defining method, version 5](https://arxiv.org/abs/2002.03356v5) · [Observed table and contributions](real-occupancy-sensors-example-2026-09-08.md) · [Original calculation from printed inputs](../archive/retained-worktree-fragments-20261113/payload/shared-pending-v1/output/ALLOCATION_STABILITY_OCCUPANCY_EXAMPLE_2026_10_12.md.txt)
 
@@ -172,8 +172,8 @@ forecast divided by the light-only forecast. It weights each bound by the cell c
 by the recording length. The 256-bit outward rounding uses the
 [project's scalar rational-logarithm routine](../research/signed-log-certificate-enclosure/grid/fixed/arithmetic.py).
 The result for the later recording lies between −0.0033189684189505 and
-−0.0033189684189504 nats per minute. The interval bounds numerical error on these counts.
-The one-minute target observations can be dependent. This check gives no sampling interval.
+−0.0033189684189504 nats per row. The interval bounds numerical error on these counts.
+The observations can be dependent. Each row has equal weight. The 9,751 later gaps comprise 1,951 of 59 seconds, 5,849 of 60 seconds and 1,951 of 61 seconds. This check gives no sampling interval.
 
 The [calculator source](occupancy-fixed-predictor-loss-decomposition-2026-09-10/calculate.py)
 is publication tooling. It imports no pid-rs implementation. It shares the

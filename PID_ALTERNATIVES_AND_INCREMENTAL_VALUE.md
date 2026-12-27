@@ -130,7 +130,7 @@ The later recording's descriptive empirical values are:
 | Light-only Brier score | 0.011556 |
 | Light-plus-CO₂ Brier score | 0.011683 |
 
-Values are rounded here; the [retained JSON](audit/evidence/real-occupancy-sensors-example-2026-09-08/descriptive-comparisons.json) contains full values, counts and predictor rules. Adding CO₂ corrected four classifications but worsened both probability scores. The positive synergy is nearly cancelled in CMI, and the fitted pair model does not realize even that small empirical information increment as a better log score. The finite cross-entropy identity explains why these observations are compatible. It does not establish population calibration or a causal reason for the model errors.
+Values are rounded here; the [retained JSON](audit/evidence/real-occupancy-sensors-example-2026-09-08/descriptive-comparisons.json) contains full values, counts and predictor rules. Adding CO₂ worsened both probability scores. With ties called occupied it corrected four classifications. Both unseen pairs received probability one half. Calling ties empty removed all four corrections. The positive synergy is nearly cancelled in CMI, and the fitted pair model does not realize even that small empirical information increment as a better log score. The finite cross-entropy identity explains why these observations are compatible. It does not establish population calibration or a causal reason for the model errors.
 
 The [count-based loss decomposition](audit/evidence/occupancy-fixed-predictor-loss-decomposition-2026-09-10.md) reconstructs the original training-only add-one probability predictors and evaluates the two KL terms on each recorded empirical law. It uses exact count ratios until logarithmic evaluation. The values below are in nats per row; $G$ is baseline loss minus augmented loss.
 
@@ -141,10 +141,10 @@ The [count-based loss decomposition](audit/evidence/occupancy-fixed-predictor-lo
 | Later evaluation | 9,752 | 0.001558012 | 0.014359564 | 0.019236545 | −0.003318968 |
 
 On the later recording, conditional entropy falls from about $0.033083487$ to
-$0.031525474$ nats per minute. The mean extra loss from the fitted probabilities
-increases by about $0.004876981$ nats per minute. The exact relation is
+$0.031525474$ nats per row. The mean extra loss from the fitted probabilities
+increases by about $0.004876981$ nats per row. The exact relation is
 $G=I(C;Y\mid H)+D_0-D_1$. Evaluation on the original counts gives
-$G\approx-0.003318968$ nats per minute. Substitution of the three rounded table
+$G\approx-0.003318968$ nats per row. Substitution of the three rounded table
 entries gives $0.001558012+0.014359564-0.019236545=-0.003318969$.
 The [bounds on the gain](audit/evidence/occupancy-fixed-predictor-loss-decomposition-2026-09-10/rounding-by-count.json)
 show which digit to print.

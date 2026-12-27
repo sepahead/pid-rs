@@ -26,11 +26,11 @@ import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
 
 ASSETS = "audit/formal/latex/prefix-mgw-bias/"
-MANIFEST = ASSETS + "publication-inputs-v3.json"
-MANIFEST_SHA256 = "14063060af369b5f0c6c7f2b25c9f8ff7b3dd43b03d4cb4742f2344958008b06"
-NATIVE_PROFILE = ASSETS + "native-tools-v2.json"
-READER_MANIFEST = ASSETS + "reader-source-v2.json"
-EXPECTED_READER_VERSION = "6.16.1"
+MANIFEST = ASSETS + "publication-inputs-v4.json"
+MANIFEST_SHA256 = "0773e267750c118e288bac911061d1aeb347afc8e61a160794371fae471ec407"
+NATIVE_PROFILE = ASSETS + "native-tools-v3.json"
+READER_MANIFEST = ASSETS + "reader-source-v3.json"
+EXPECTED_READER_VERSION = "7.4.2"
 RUNTIME = "audit/formal/lean-prefix-mgw-mean/replay-support/runtime.py"
 RUNTIME_SHA256 = "bd8a9f2272a20422863c9902ce2148d2957471bb958d13949fece923cb6a7f5d"
 KINDS = ("full", "summary")
@@ -191,7 +191,7 @@ def check_entry(raw: bytes, expected: dict, label: str) -> None:
 
 def admit_native_profile(profile: dict) -> None:
     require(type(profile) is dict
-            and profile.get("schema") == "pid-rs/prefix-mgw-bias-native-tools-v2",
+            and profile.get("schema") == "pid-rs/prefix-mgw-bias-native-tools-v3",
             "native producer profile schema differs")
     require(os.uname().sysname == profile["platform"]["system"]
             and os.uname().machine == profile["platform"]["machine"]
@@ -208,13 +208,13 @@ def admit_reader_source_profile(profile: dict, reader_manifest_raw: bytes,
     require(type(reader_manifest) is dict
             and set(reader_manifest) == {"boundary", "files", "schema", "version"},
             "reader source manifest fields differ")
-    require(reader_manifest["schema"] == "pid-rs/prefix-mgw-bias-pypdf-source-v2",
+    require(reader_manifest["schema"] == "pid-rs/prefix-mgw-bias-pypdf-source-v3",
             "reader source manifest schema differs")
     require(reader_manifest["version"] == EXPECTED_READER_VERSION,
             "reader source manifest version differs")
     require(type(reader_manifest["boundary"]) is str
             and type(reader_manifest["files"]) is dict
-            and len(reader_manifest["files"]) == 58,
+            and len(reader_manifest["files"]) == 61,
             "reader source manifest roster differs")
     return reader_manifest
 
@@ -265,7 +265,8 @@ def admit_imported_reader(reader_module: ModuleType, reader_copy: Path) -> None:
 
 
 def import_pinned_reader(reader_copy: Path) -> ModuleType:
-    require("pypdf" not in sys.modules, "ambient PDF reader was already loaded")
+    require(not any(name == "pypdf" or name.startswith("pypdf.") for name in sys.modules),
+            "ambient PDF reader was already loaded")
     sys.path.insert(0, str(reader_copy.parent))
     reader_module = importlib.import_module("pypdf")
     admit_imported_reader(reader_module, reader_copy)
@@ -396,6 +397,13 @@ def check_copies(build: Path, canonical: dict, inputs: dict) -> int:
         require(read_direct(build / local) == inputs[source], "staged input changed: " + local)
         checked += 1
     return checked
+
+
+def retained_text(pages, expected):
+    require(type(pages) is list and len(pages) == expected["pages"]
+            and all(type(text) is str and text.strip() for text in pages)
+            and [digest(text.encode()) for text in pages]
+            == expected["observation"]["pypdf_text_sha256"], "retained page text differs")
 
 
 def check_navigation(rows: list[dict], expected: dict, bbox: bytes,
@@ -572,7 +580,11 @@ def pdf_observation(reader_module: ModuleType, raw: bytes, kind: str,
                     "internal GoTo inventory changed")
         else:
             require(not rows and not gotos, "summary outline inventory changed")
+    require(all(type(text) is str and text.strip() for text in texts), "empty bias page")
     return {"pages": len(texts), "headings": rows, "https_uris": uris,
+            "pypdf_text_sha256": [digest(t.encode()) for t in texts],
+            "poppler_layout_sha256": digest(layout.encode()),
+            "poppler_bbox_sha256": digest(bbox),
             "identifiers_checked": checked,
             "first_page_fit": first_page_fit, "objects_observed": objects,
             "scope": "Exact reviewed-artifact structural checks; no generic viewer safety or accessibility claim."}
@@ -773,6 +785,9 @@ def main() -> int:
                                           read_direct(build / "words.xhtml"),
                                           read_direct(build / "report.layout.txt").decode())
             record(build / "PDF_STRUCTURE.json", observation)
+            require(json.dumps(observation, sort_keys=True, allow_nan=False)
+                    == json.dumps(expected["observation"], sort_keys=True, allow_nan=False),
+                    "bias reader observation differs")
             require(format_input("format-after") == selected_format, "format selection changed")
             require(read_direct(build / "report.pdf") == pdf, "produced PDF changed during checks")
             snapshot.verify()

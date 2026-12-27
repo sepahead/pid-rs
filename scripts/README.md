@@ -1930,7 +1930,9 @@ publication give same-toolchain reproducibility. The builder accepts only an abs
 destination in an existing nonsymbolic directory.
 
 `check-cross-implementation-reverification-pdf.sh` validates the Markdown math, rebuilds the PDF
-and checks all 25 A4 pages. The November 2026 edition explains why each of the 17 changed
+and checks all 26 A4 pages. The December revision distinguishes an ordered
+neighbour from an unordered draw and a difference between two totals from
+an error relative to one. The report explains why each of the 17 changed
 inputs failed. Its current reproduction tests the original categorical and continuous data in
 ordinary and optimized Python before it checks each refusal. Its pinned pypdf object gate requires the source-derived trailer ID,
 `en-US` language, a marked structure tree, a bounded first-page `GoTo`, HTTPS-only external links,
@@ -2550,9 +2552,10 @@ root-PDF cases reject both omission from the index and relative/local URI action
 repository navigation must use canonical GitHub `blob/main` URLs while the Markdown source keeps
 portable repository-relative links.
 
-The shared PDF checks use the pypdf 6.21.4 wheel from the [requirements](../audit/formal/requirements-pdf.txt).
-The comparison covers 57 project reports and distinguishes the shared checks from four native
-producers that still require their original 6.16.1 source. [November dependency record](../audit/evidence/pdf-validation-dependency-2026-11-26.md) · [September custody record](../audit/evidence/pdf-parser-dependency-update-2026-09-12.md)
+The shared PDF checks use the pypdf 7.4.2 wheel from the [requirements](../audit/formal/requirements-pdf.txt).
+The [December comparison](../audit/evidence/pdf-reader-2026-12-22/README.md) covers the 173 PDFs in the earlier checkout.
+The four native producers of seven PDFs also use 7.4.2. They check their own source inventories.
+The earlier records describe the earlier releases. [November dependency record](../audit/evidence/pdf-validation-dependency-2026-11-26.md) · [September custody record](../audit/evidence/pdf-parser-dependency-update-2026-09-12.md)
 The result proves deterministic repository-path resolution for the staged snapshot. It does not
 probe time-varying external reachability, and a `main` URL remains mutable navigation rather than
 commit- or digest-bound provenance. The current TeX producer puts an exact `/Limits` pair on each
@@ -2804,7 +2807,7 @@ enables no debug API, tracing, subprocess, or `--luadebug` route.
 **Local exact result (13 September 2026):** the marker-termination successor passed the complete
 exact workflow gate with TeX Live 2024 and Markdown 3.4.2. It completed the 430-control workflow
 suite, ran the 23-control parser source suite in ordinary and optimized Python, and produced two
-isolated report builds that converged in four passes each. The result matches the committed
+isolated report builds that converged in four passes each. The result matched the then committed
 87-page PDF, all four SVG/PDF pairs, and the dual-render receipt. The exact marker, loader/module FLS, input-closure,
 convergence, page, text, navigation, and raster predicates all remained unchanged. This is local
 execution evidence for the named profile. The Ubuntu profile, full formal-PDF aggregate, hosted
@@ -3164,7 +3167,8 @@ artifact-retention and rendering gate: it does not instantiate the citation-edge
 proofs, prove any PID claim, establish semantic correctness from visual structure, authenticate the
 toolchain, or turn correlated checks of the same bytes into independent evidence.
 
-The November printing corrects page 73 of the October protocol edition. The **hat** and
+The November printing corrected page 73 of the October protocol edition.
+The comparison now appears on pages 76–77. The **hat** and
 **tilde** systems have total mutual information of 3 and 2 bits. Total mutual information
 measures how much all sources together reduce uncertainty about the target. Both systems
 have the same **descriptor vector**. This vector lists the joint entropy of each group of
@@ -3178,20 +3182,20 @@ vectors differ. If one function calculates the atom vector from the descriptor v
 every system, the two atom vectors must agree here. A common list of component labels gives
 no such guarantee. [Foundational study](../FOUNDATIONAL_SHARED_EXCLUSIONS_PID_AUDIT.md)
 
-The November review covers all 87 pages in color and grayscale at 120 dots per inch. The
-October observations cover 166 images whose bytes match the November images. The reviewer
-inspected the other eight images on pages 6, 10, 12 and 73. At 300 dots per inch, the reviewer
-inspected all four figures and the corrected paragraph in both modes. The ten high-resolution
-records identify the full images used for magnification. [November receipt](../audit/evidence/mathematical-workflow-visual-receipt-2026-11-20.md)
-· [November records](../audit/evidence/mathematical-workflow-visual-review-2026-11-20/actual-views.json)
+The 26 December printing has 91 pages. The [review](../audit/evidence/mathematical-workflow-visual-receipt-2026-12-26.md)
+and [observations](../audit/evidence/mathematical-workflow-visual-review-2026-12-26/actual-views.json)
+cover each page in color and grayscale at 120 dots per inch. None of the 182 images has
+the same bytes at the same position in the [previous printing](../audit/evidence/mathematical-workflow-visual-review-2026-12-20/actual-views.json).
+Sitting I groups two concurrent model reviews. Sitting J records the twelve full-page images at
+300 dots per inch. They cover all four figures and both pages of the comparison in each mode.
+The arrowheads meet at a shared destination on pages 10 and 12. The text gives the destinations
+and the state names. The review does not certify the proofs or a physical print.
 
-The checker compares each reused observation with the original October record, including
-the time, finding and image digest. An image digest identifies the image file by its bytes.
-Sessions A and B belong to October. Sessions C and D belong to November. The reviewers
-supplied the observation times. [October receipt](../audit/evidence/mathematical-workflow-visual-receipt-2026-10-28.md)
-· [October records](../audit/evidence/mathematical-workflow-visual-review-2026-10-28/actual-views.json)
-
-Both checker modes render the ten high-resolution images again and check their dimensions.
+The checker preserves the earlier times and superseded observations. Only the new views
+supply current coverage. See the [October](../audit/evidence/mathematical-workflow-visual-receipt-2026-10-28.md),
+[November](../audit/evidence/mathematical-workflow-visual-receipt-2026-11-20.md) and
+[20 December](../audit/evidence/mathematical-workflow-visual-receipt-2026-12-20.md) records
+for earlier printings. Both modes render the twelve detail images and check their size.
 Exact mode also compares the image digests. The test program defines 588 controls in
 exact mode and 586 in cross-toolchain mode. Of these, 162 and 160 examine the visual records.
 
@@ -3271,7 +3275,7 @@ inertia while changing trace and squared Frobenius norm. It also exercises a nin
 firewall and exact local reviewed-source-record fields, requires the canonical Markdown/TeX
 enclosure and its publication sentinels, and reports `ABSTAIN_NO_PID_MAPPING_SUBMITTED`. The source
 record is not a retained elaborated Challenge signature, trusted-statement digest, or external
-comparator replay. The companion self-test rejects five mechanism/record overclaims and eight
+comparator replay. The companion self-test rejects five mechanism/record overclaims and twelve
 source/publication mutations at exact causal codes in normal and optimized modes.
 
 ```text
@@ -3361,20 +3365,21 @@ Its [publication contract](../audit/formal/latex/prefix-mgw-bias/PUBLICATION.md)
 `build-prefix-mgw-bias-pdf.py --kind full|summary --exact --check`, the isolated pinned Python,
 fresh external registration, raw registration hash and work directory. Each call makes two builds;
 the full and summary references have fourteen pages and one page. The current reader profile
-copies and checks the declared pypdf 6.16.1 source before importing it. Retained v1 inputs describe
-the predecessor; they are not the current reader profile.
+copies and checks the 61 files in the declared pypdf 7.4.2 source before importing it.
+The retained versions 1 to 3 document their own input sets.
 
 On 12 September 2026, [mean reproduction](../audit/formal/lean-prefix-mgw-mean/CURRENT_REPRODUCTION.md)
 passed 232 inert control cases and four exact builds; [bias reproduction](../audit/formal/latex/prefix-mgw-bias/CURRENT_REPRODUCTION.md)
 passed 316 inert cases and eight exact builds across full and summary for the predecessor v2
-bias profile. The current [authored v3 profile](../audit/formal/latex/prefix-mgw-bias/publication-inputs-v3.json)
-uses the reviewed v3 control and production templates; its source bindings do not inherit those
-historical execution results. These local artifact results add no theorem, hosted replay,
+bias profile. The [current version 4](../audit/formal/latex/prefix-mgw-bias/publication-inputs-v4.json)
+uses version 4 control and production templates. It needs its own execution records. These local artifact results add no theorem, hosted replay,
 confidence guarantee or Rust refinement. Original proof manifests,
 failed attempts and superseded publication inputs remain preserved.
 
 The [18 December record](../audit/evidence/verification-readers-2026-12-18.md)
 covers the corrected reports, the 168 bias cases and the earlier failures.
+The [current 172 cases](../audit/formal/latex/prefix-mgw-bias/controls/CONTROLS.md)
+also test the reader files, imports and page text.
 The aggregate runs `check-native-report-results.py before` after the variable
 guards. It checks all four Python selectors, the twelve registrations and all
 fifteen fresh output locations. The `after` phase binds each case outcome,
@@ -3382,7 +3387,7 @@ the command records, the streams and the fourteen PDF copies. Its inputs
 are the original environment and the files produced by those commands.
 Run `python3 -I -S -B scripts/check-native-report-results.py self-test`
 and repeat with `-O` to test the reader without launching a producer.
-See the [expected cases and command arguments](../audit/evidence/native-report-checks-v1.json).
+See the [expected cases and command arguments](../audit/evidence/native-report-checks-v2.json).
 A substituted command that exits zero supplies no evidence.
 
 The exact aggregate requires thirteen externally supplied bias values, listed in the publication
@@ -3395,7 +3400,7 @@ with status 2; no Linux reproduction relation is claimed.
 
 The [embodied-sensor report and overview](../audit/research/embodied-sensor-utility/PUBLICATION.md)
 use `build-embodied-sensor-pdfs.py --kind full|overview` and the source profile in
-`audit/formal/latex/embodied-sensor-utility/publication-inputs-v2.json`. The [source revision](../audit/evidence/statistical-method-primary-sources-2026-11-19.md) records the full paper's logarithmic-score citation and the overview replay. The v1 profile retains the preceding source and output identities. Their authored sources
+`audit/formal/latex/embodied-sensor-utility/publication-inputs-v3.json`. The [source revision](../audit/evidence/statistical-method-primary-sources-2026-11-19.md) records the full paper's logarithmic-score citation and the overview replay. The v1 profile retains the preceding source and output identities. Their authored sources
 include citation guidance. The publication disposition records adoption, reproduction and visual
 review separately. These reports give handwritten finite-law application derivations and a proposed
 sensor experiment; PDF checks add no Lean theorem, estimator calibration or consumer qualification.
@@ -3420,7 +3425,7 @@ It also rejects the obsolete publication note. Reproduction requires the separat
 registered native builds and controls. They read the fresh PDFs with both tools.
 
 Before starting the clocks on the native machine, use the Python executable selected
-for the source-coupling paper. It must have the recorded pypdf 6.16.1 sources. Put
+for the source-coupling paper. It must have the recorded pypdf 7.4.2 sources. Put
 the selected Poppler programs first on the path. Run both commands from the root.
 
 ```sh
@@ -3428,10 +3433,10 @@ the selected Poppler programs first on the path. Run both commands from the root
 "$PID_RS_SOURCE_COUPLING_PYTHON" -O -I -B scripts/check-native-report-observations.py
 ```
 
-This [comparison](check-native-report-observations.py) reads 52 pages in four installed
-sensor and derivative reports. It checks every field, including the coordinates
+This [comparison](check-native-report-observations.py) reads 67 pages in six installed
+bias, sensor and derivative reports. It checks every field, including the coordinates
 of words. It also reads the source-coupling report and an in-memory copy from
-the PDF writer. It rejects 22 changes, including [obsolete observations](../audit/evidence/reader-guide-2026-12-20.md#what-changed-in-the-installed-files).
+the PDF writer. It rejects 38 changes, including [obsolete observations](../audit/evidence/reader-guide-2026-12-20.md#what-changed-in-the-installed-files).
 The check shares the producers' readers. The complete registered run must still
 build both copies, check the fresh output and inspect all results.
 
@@ -3596,7 +3601,7 @@ Input/tool hashes are checked before and after execution. Selected TeX inputs an
 pypdf package are pinned; these observations are not a complete native loader or filesystem
 isolation claim. Visual inspection and the staged publication-link gate remain separate.
 
-Use an existing admitted interpreter with pypdf 6.16.1. No installation is performed. Supply
+Use an existing admitted interpreter with pypdf 7.4.2. No installation is performed. Supply
 an original finite monotonic deadline, no more than 600 seconds ahead, and an absent absolute
 work path under an existing canonical parent. The controller caps each child at 45 seconds,
 each retained stream at 512 KiB, each native output file at 2 MiB and its polled work tree at
@@ -3660,7 +3665,7 @@ route requires `PID_RS_MGW_TARGET_COPY_TEX_ROOT`. The controller and eleven disp
 are checked in both Python modes by `check-finite-target-copy-mgw-pdf-self-test.py`; the actual
 native build is separate. See its [publication record](../audit/formal/lean-mgw-target-copy/PUBLICATION.md)
 for reproduction commands and the retained predecessor limitations.
-For the 87-page mathematical
+For the 91-page mathematical
 workflow, that relation requires strict-UTF-8, terminal-form-feed page partitions; byte-identical
 default Poppler extraction; exact per-page layout-token order after collapsing only ASCII space,
 tab, and line-feed runs, with exactly two admitted complete diagram profiles on each of pages 10
@@ -3671,7 +3676,7 @@ same-renderer color/grayscale raster predicates. The 77-token page 10 profiles a
 and `Figure 4:` markers. Both sides must independently match an admitted whole profile, even when
 the input token sequences are identical. Prefix prose, captions, suffix prose and every other
 page retain exact token order. The profiles come from retained macOS/Ubuntu extractions of the
-committed PDF and the source-bound native Ubuntu build reviewed on September 8; an unlisted order
+then committed PDF and the source-bound native Ubuntu build reviewed on September 8; an unlisted order
 requires new retained evidence and a separate review. CI uses cross-toolchain mode because an
 unpinned runner TeX installation cannot defensibly promise byte identity with the maintainer
 toolchain.
@@ -4365,6 +4370,14 @@ before reporting a fresh verification. The recount gives no proof credit.
 The [response study](../audit/research/symmetric-response/README.md#repeat-the-checks)
 gives the commands for the compiled comparisons and the two supplementary
 stock Lean replays. The read-only path above checks the records only.
+The [guide reader](build-current-mathematical-results-guide.py) compares
+all 240 pages and the source and printed link destinations. Two versions
+of Poppler place the same text in different orders on three pages.
+The [recorded readings](../audit/evidence/guide-extraction-2026-12-27.md)
+apply to one PDF digest. A new reading needs a separate review of the
+printed text and any affected equations. Reordering every page or
+ignoring a misplaced mathematical operator can conceal an error.
+
 Run the [publication checks](current_guide.py) after the last update of the
 current Lean freeze file. A late change to that file invalidated a previous
 edition even though the report text had stayed the same.

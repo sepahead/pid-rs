@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "[component-bounds]/compare.py", line 601, in <module>
+    main()
+    ~~~~^^
+  File "[component-bounds]/compare.py", line 590, in main
+    report = compute()
+  File "[component-bounds]/compare.py", line 582, in compute
+    examples = example_checks()
+  File "[component-bounds]/compare.py", line 543, in example_checks
+    example = box(3, widths)
+  File "[component-bounds]/compare.py", line 286, in box
+    return enclosed(u_count, widths)
+  File "[component-bounds]/compare.py", line 307, in enclosed
+    second, paired, (rect, _raw, difference) = taylor(u, k, mu, v, m, factor, j)
+                                               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[component-bounds]/compare.py", line 277, in taylor
+    need(u4 - u2 == rect*b*d*comparison, "switch identity")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "[component-bounds]/compare.py", line 39, in need
+    raise ValueError(message)
+ValueError: switch identity

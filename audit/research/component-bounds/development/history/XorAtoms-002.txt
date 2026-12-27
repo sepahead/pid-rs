@@ -1,0 +1,43 @@
+XorAtoms.lean:34:8: error: Unused tactic linter: `norm_num` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+XorAtoms.lean:103:7: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  eventTargetMass parityLaw (↑eitherBit) (parity k).1 (parity k).2
+in the target expression
+  Real.log
+        (eventTargetMass parityLaw (↑eitherBit) (parity k).1 (parity k).2 /
+          (marginal parityLaw (parity k).2 * eventMass parityLaw (↑eitherBit) (parity k).1)) =
+      Real.log (2 / 3) ∧
+    Real.log
+        (eventTargetMass parityLaw (↑eitherBit) (parity k).1 (parity k).2 /
+          (marginal parityLaw (parity k).2 * eventMass parityLaw (↑eitherBit) (parity k).1)) <
+      0
+
+k : Bool × Bool
+he : lower eitherBit = {eitherBit}
+hs : atoms (localNet parityLaw (parity k)) eitherBit = localNet parityLaw (parity k) eitherBit
+ha : eventMass parityLaw (↑eitherBit) (parity k).1 = 3 / 4
+hb : eventTargetMass parityLaw (↑eitherBit) (parity k).1 (parity k).2 = 1 / 4
+hc : marginal parityLaw (parity k).2 = 1 / 2
+⊢ Real.log
+        (eventTargetMass parityLaw (↑eitherBit) (parity k).1 (parity k).2 /
+          (marginal parityLaw (parity k).2 * eventMass parityLaw (↑eitherBit) (parity k).1)) =
+      Real.log (2 / 3) ∧
+    Real.log
+        (eventTargetMass parityLaw (↑eitherBit) (parity k).1 (parity k).2 /
+          (marginal parityLaw (parity k).2 * eventMass parityLaw (↑eitherBit) (parity k).1)) <
+      0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    eitherBit
+  has type
+    Node (Fin 2)
+  but is expected to have type
+    { a // Finset.Nonempty a ∧ (∀ i ∈ a, i.Nonempty) ∧ minimal a }
+  in the application
+    ↑eitherBit
+XorAtoms.lean:113:8: error: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

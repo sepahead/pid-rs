@@ -1,0 +1,109 @@
+import Components
+
+/- Chain rule for a pair-valued target. The last atom uses the
+   conditional source law. The order of nodes stays fixed. -/
+set_option autoImplicit false
+open Finset FaultTolerantInformation
+open scoped Classical
+noncomputable section
+
+namespace PidOrder
+
+variable {n : ℕ} {σ : Fin n → Type*} [∀ i, Fintype (σ i)]
+variable {τ υ : Type*} [Fintype τ] [Fintype υ]
+
+section Tables
+variable (Q : FiniteLaw σ τ) (a : Node (Fin n)) (s : ∀ i, σ i) (t : τ)
+
+theorem byTarget : marginal Q t = ∑ r, Q.mass (r, t) := by
+  simp only [marginal, sum_filter, Fintype.sum_prod_type]
+  exact sum_congr rfl fun r _ => by simp
+
+theorem byTargetEvent :
+    eventTargetMass Q a.val s t = ∑ r with mgwEvent a.val s r, Q.mass (r, t) := by
+  simp only [eventTargetMass, sum_filter, Fintype.sum_prod_type]
+  refine sum_congr rfl ?_
+  intro r _
+  by_cases h : mgwEvent a.val s r <;> simp [h]
+
+theorem bySourceEvent :
+    eventMass Q a.val s = ∑ r with mgwEvent a.val s r, ∑ y, Q.mass (r, y) := by
+  simp only [eventMass, sum_filter, Fintype.sum_prod_type]
+  refine sum_congr rfl ?_
+  intro r _
+  by_cases h : mgwEvent a.val s r <;> simp [h]
+end Tables
+
+variable (P : FiniteLaw σ (τ × υ))
+
+def firstLaw : FiniteLaw σ τ where
+  mass x := ∑ u, P.mass (x.1, x.2, u)
+  nonneg _ := sum_nonneg fun _ _ => P.nonneg _
+  total := by simpa only [Fintype.sum_prod_type] using P.total
+
+def secondLaw : FiniteLaw σ υ where
+  mass x := ∑ t, P.mass (x.1, t, x.2)
+  nonneg _ := sum_nonneg fun _ _ => P.nonneg _
+  total := by
+    have h := P.total
+    simp only [Fintype.sum_prod_type] at h ⊢
+    rw [← h]
+    exact sum_congr rfl fun _ _ => sum_comm
+
+def prior (t : τ) : ℝ := marginal (firstLaw P) t
+
+theorem prior_eq (t : τ) : prior P t = ∑ r, ∑ u, P.mass (r, t, u) := by
+  rw [prior, byTarget]
+  rfl
+
+theorem prior_nn (t : τ) : 0 ≤ prior P t := by
+  rw [prior_eq]
+  exact sum_nonneg fun _ _ => sum_nonneg fun _ _ => P.nonneg _
+
+theorem prior_bound (s : ∀ i, σ i) (t : τ) (u : υ) :
+    P.mass (s, t, u) ≤ prior P t := by
+  rw [prior_eq]
+  exact le_trans (single_le_sum (f := fun v => P.mass (s,t,v)) (fun v _ => P.nonneg _)
+      (mem_univ u))
+    (single_le_sum (fun r _ => sum_nonneg fun v _ => P.nonneg (r, t, v)) (mem_univ s))
+
+/-- The extension at a null value integrates to zero. -/
+def given (t : τ) : FiniteLaw σ υ :=
+  if h : 0 < prior P t then
+    { mass := fun x => P.mass (x.1, t, x.2) / prior P t
+      nonneg := fun _ => div_nonneg (P.nonneg _) h.le
+      total := by
+        simp only [Fintype.sum_prod_type, div_eq_mul_inv, ← sum_mul]
+        rw [← prior_eq, mul_inv_cancel₀ h.ne'] }
+  else secondLaw P
+
+theorem conditional_product (s : ∀ i, σ i) (t : τ) (u : υ) :
+    P.mass (s,t,u) = prior P t * (given P t).mass (s,u) := by
+  rcases (prior_nn P t).eq_or_lt with hz | hp
+  · rw [← hz, zero_mul]
+    exact le_antisymm ((prior_bound P s t u).trans_eq hz.symm) (P.nonneg _)
+  · simp [given, hp, mul_div_cancel₀ _ hp.ne']
+
+theorem first_event (a : Node (Fin n)) (s : ∀ i, σ i) :
+    eventMass (firstLaw P) a.val s = eventMass P a.val s := by
+  rw [bySourceEvent, bySourceEvent]
+  exact sum_congr rfl fun _ _ => (Fintype.sum_prod_type _).symm
+
+theorem split_event (a : Node (Fin n)) (s : ∀ i, σ i) (t : τ) :
+    eventTargetMass (firstLaw P) a.val s t = prior P t * eventMass (given P t) a.val s := by
+  rw [byTargetEvent, bySourceEvent, mul_sum]
+  refine sum_congr rfl ?_
+  intro r _
+  rw [mul_sum]
+  exact sum_congr rfl fun u _ => conditional_product P r t u
+
+theorem split_joint (a : Node (Fin n)) (s : ∀ i, σ i) (t : τ) (u : υ) :
+    eventTargetMass P a.val s (t,u) =
+    prior P t * eventTargetMass (given P t) a.val s u := by
+  rw [byTargetEvent, byTargetEvent, mul_sum]
+  exact sum_congr rfl fun r _ => conditional_product P r t u
+
+theorem split_marginal (t : τ) (u : υ) :
+    marginal P (t,u) = prior P t * marginal (given P t) u := by
+  rw [byTarget, byTarget, mul_sum]
+  exact sum_congr rfl fun r _ => conditional_product P r t u

@@ -1,0 +1,18 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+TaylorPolynomial.lean:18:65: error: unsolved goals
+case e'_8
+a b d v m x : ℝ
+⊢ primitive a b d v m = fun i =>
+    a * i + b * v * i * (1 / 2) + b * i ^ 3 * (1 / 6) + v * d * i ^ 3 * (1 / 12) + d * m * i * (1 / 24) +
+      d * i ^ 5 * (1 / 120)
+
+case e'_9
+a b d v m x : ℝ
+⊢ majorant a b d v m x =
+    (a + b * v / 2 + d * m / 24) * 1 + (b / 2 + d * v / 4) * (↑3 * x ^ (3 - 1) * 1) / 3 +
+      d * (↑5 * x ^ (5 - 1) * 1) / 120

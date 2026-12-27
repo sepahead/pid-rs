@@ -1,0 +1,10 @@
+BoxIntegral.lean:134:74: error: Application type mismatch: The argument
+  h
+has type
+  shiftSum p (@List.toFinset (Finset ι) (fun a b => Classical.propDecidable (a = b)) l) 0 (eventSum p a) =
+    nestedBox p (fun y => ↑(#(gaps a) - 1).factorial / y ^ #(gaps a)) l (eventSum p a)
+but is expected to have type
+  shiftSum p (@List.toFinset (Finset ι) (fun a b => a.decidableEq b) l) 0 (eventSum p a) =
+    nestedBox p (fun y => ↑(#(gaps a) - 1).factorial / y ^ #(gaps a)) l (eventSum p a)
+in the application
+  Eq.trans (congrArg (fun s => shiftSum p s 0 (eventSum p a)) (Eq.symm hs)) h

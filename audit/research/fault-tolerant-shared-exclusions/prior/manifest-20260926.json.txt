@@ -1,0 +1,135 @@
+{
+  "author": "Sepehr Mahmoudian",
+  "checker_correction": {
+    "date": "2026-09-26",
+    "historical_commit": "b86342c030f11d3035c594605af62d60afa18f9b",
+    "status": "Focused normal/optimized correction checks passed; original scientific outputs unchanged. Full reproduction/publication checks recorded separately."
+  },
+  "command": "audit/research/fault-tolerant-shared-exclusions/run.sh <uci-data-dir> <fresh-work-dir> --with-lean",
+  "date": "2026-09-26",
+  "environment": {
+    "lean": "leanprover/lean4:v4.33.0 with the pinned Mathlib of audit/formal/lean",
+    "numpy": "2.4.6",
+    "os": "macOS 26.5.1 arm64 (Apple M4 Max)",
+    "python": "3.14.6"
+  },
+  "evidence_classes": [
+    "formal proof bounded to the encoded Lean statements",
+    "execution evidence bounded to the listed inputs",
+    "model review"
+  ],
+  "external_inputs": {
+    "pid_rs_discrete_dump": "audit/evidence/cross-implementation-reverification-2026-09-26/inputs/discrete_dump.json",
+    "uci_occupancy_detection": {
+      "datatest.txt": "1b92c7c1b2838963464fa891a610cf3c5db4becb7189189b29b330107a584c7f",
+      "datatest2.txt": "d026d1bd5aeccd4aff4f3b3710d48e40613bd5fc370db7e61bbdcaa50d985095",
+      "datatraining.txt": "b2c4d0ce2b9e4e453c476f7125ef31aeec2d1f5c7f5572d0e80de3df6521ab56",
+      "doi": "10.24432/C5X01N"
+    }
+  },
+  "files": {
+    "EXPOSITION.md": {
+      "bytes": 48114,
+      "sha256": "0d5b48a0dd4aa97b5535e80b6bc620f8b1fd952e366f695d20360fc2cc44db50"
+    },
+    "REVIEW.md": {
+      "bytes": 7921,
+      "sha256": "77cff20400a5eab07524f426ac3993390076955bd94f429d36da00752fff01dd"
+    },
+    "lean/AxiomReceipt.lean": {
+      "bytes": 842,
+      "sha256": "1f94572cf95e0cb001023ce5ea4470007296cf46ab94c544a994e4ee2d8a228b"
+    },
+    "lean/FaultTolerantInformation.lean": {
+      "bytes": 9733,
+      "sha256": "ade4c1a8d4f87ec5320db1749dbb5faf2baca7847c8f921d6948d00c72338a25"
+    },
+    "python/check_lean.py": {
+      "bytes": 4253,
+      "sha256": "e6d1723b2ea6f8a47edf121b6b8a628da9367b836bc5533471c27be6aea3765a"
+    },
+    "python/check_lean_receipt_self_test.py": {
+      "bytes": 2607,
+      "sha256": "0ac1b5da0328698f18f667c7b4031aba35b7b0f988b18f11248dbff6c2af0fbd"
+    },
+    "python/check_threshold_down_sets.py": {
+      "bytes": 6393,
+      "sha256": "ca12ab60f14cde9267022e52de6c95f0705f79b47b2ee1e3d8b22a6d2ec2b379"
+    },
+    "python/check_threshold_down_sets_self_test.py": {
+      "bytes": 4012,
+      "sha256": "b5292e45b94e4c46f36acd94ca786df3fc6bdc602e83b86634a09ba719dd1e02"
+    },
+    "python/fault_tolerant_experiment_v1.py": {
+      "bytes": 11786,
+      "sha256": "649caae76e25673b6b3d6ea028a92e5d8ac0c7d2258e941f63a9196872cd342f"
+    },
+    "python/fault_tolerant_experiment_v2.py": {
+      "bytes": 14583,
+      "sha256": "1937483880f7ed5c4d2b7ba60fd59bd0c6965cc57233ce3c23fa187378c0890b"
+    },
+    "python/fault_tolerant_experiment_v3.py": {
+      "bytes": 20149,
+      "sha256": "26f0e022ffc50972a7eacfaad3a054d2bdd2477e3b176b2f923a65606f46f464"
+    },
+    "python/theory_checks.py": {
+      "bytes": 7912,
+      "sha256": "08a1415ff3132bfd84ce6d4392d789ba7518f7d420fee18f5941f023114bea7a"
+    },
+    "results/check_threshold_down_sets.txt": {
+      "bytes": 778,
+      "sha256": "4a621e9739c2d5578b010548c31bb6ebe59542f0a7abe3ed914642ae99a924be"
+    },
+    "results/check_threshold_down_sets_self_test.txt": {
+      "bytes": 54,
+      "sha256": "2ce7458c66d3c917ad1072d5eaffbc1b7f221970531988583bf5572a6b7488a3"
+    },
+    "results/experiment-v1.json": {
+      "bytes": 37765,
+      "sha256": "651b0688d855a393fbd8fe492aab1a48eef9067baf747e5261c2dde26fe92cb7"
+    },
+    "results/experiment-v2.json": {
+      "bytes": 48204,
+      "sha256": "ebbc83706ed2ee3b1dc07b8754a1b7d6d4a435d18caa7d394163b43b3e6fe4fb"
+    },
+    "results/experiment-v3.json": {
+      "bytes": 219515,
+      "sha256": "7e8ea2ff025bd85dd955f777d81dd77d6deeb71bd31982e15fc91445081022be"
+    },
+    "results/lean-axioms.txt": {
+      "bytes": 1157,
+      "sha256": "0acf7a5714ca528cad28b239954f0abeb979ef1459644e083ee4164a23f7386d"
+    },
+    "results/reproduction-confirmation.txt": {
+      "bytes": 517,
+      "sha256": "d0f17fd99ece80a26501d8b74ff26559278900ea8937e999449d3e7071406b8d"
+    },
+    "results/theory_checks.txt": {
+      "bytes": 646,
+      "sha256": "d86a4261ae82d0675b519f07dd5d3e2e9a65415cdc4c105382eb52b2ed24b466"
+    },
+    "run.sh": {
+      "bytes": 3143,
+      "sha256": "e11dea878d48c9be81105ecbc537c7997daa07c5e5ee96876867f44b1c30d605"
+    }
+  },
+  "lean_receipt_reader_revision": {
+    "date": "2026-11-19",
+    "prior_reader_sha256": "0eec7f33b6bba984a0a832bc667e508cde7ac1cac930a55826b944aeb8ffe092",
+    "prior_source_commit": "15d9bd89b4b41303fd18addb68b1e9d1995132eb",
+    "status": "The old and revised standalone readers emitted the original report for all twelve unchanged theorems using the stock 4.33.0 release. Synthetic reader controls exercise roster, version, output grammar and axiom checks.",
+    "unchanged_results_sha256": "0acf7a5714ca528cad28b239954f0abeb979ef1459644e083ee4164a23f7386d"
+  },
+  "note": "audit/research/fault-tolerant-shared-exclusions/EXPOSITION.md",
+  "publication_citation_revision": {
+    "date": "2026-11-19",
+    "previous_commit": "c10708015a0205f2719f90885a06ebe71988e7d0",
+    "previous_exposition": {
+      "bytes": 47463,
+      "sha256": "5e036c26a0f4e1ceea83211a9129373b5eb3abe8726b10044a0c2aa8feadc670"
+    },
+    "scope": "Primary sources for Hamming coordinate distance and circular block resampling. The original study programs, recorded outputs and formal declarations retain their recorded identities."
+  },
+  "schema": "pid-rs.fault-tolerant-shared-exclusions-manifest.v1",
+  "status": "development evidence on previously examined recordings; no confirmation, deployment or novelty claim"
+}

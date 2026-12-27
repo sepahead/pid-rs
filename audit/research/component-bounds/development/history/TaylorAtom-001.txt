@@ -1,0 +1,86 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+TaylorAtom.lean:32:55: error: unsolved goals
+k : ℕ
+hk : 0 < k
+P u μ v m : ℝ
+⊢ P * ↑(k - 1).factorial * (u + μ)⁻¹ ^ k +
+                        P * ↑(k - 1).factorial * ↑k *
+                              (u * μ * (u + μ) ^ k * 2 + u ^ 2 * (u + μ) ^ k + μ ^ 2 * (u + μ) ^ k)⁻¹ *
+                            v *
+                          (1 / 2) +
+                      P * ↑(k - 1).factorial * ↑k * u⁻¹ ^ 4 * u⁻¹ ^ k * m * (1 / 8) +
+                    P * ↑(k - 1).factorial * ↑k *
+                          (u * μ ^ 3 * (u + μ * 2) ^ k * 32 + u ^ 2 * μ ^ 2 * (u + μ * 2) ^ k * 24 +
+                                  u ^ 3 * μ * (u + μ * 2) ^ k * 8 +
+                                u ^ 4 * (u + μ * 2) ^ k +
+                              μ ^ 4 * (u + μ * 2) ^ k * 16)⁻¹ *
+                        m *
+                      (1 / 8) +
+                  P * ↑(k - 1).factorial * ↑k ^ 2 *
+                        (u * μ * (u + μ) ^ k * 2 + u ^ 2 * (u + μ) ^ k + μ ^ 2 * (u + μ) ^ k)⁻¹ *
+                      v *
+                    (1 / 2) +
+                P * ↑(k - 1).factorial * ↑k ^ 2 * u⁻¹ ^ 4 * u⁻¹ ^ k * m * (11 / 48) +
+              P * ↑(k - 1).factorial * ↑k ^ 2 *
+                    (u * μ ^ 3 * (u + μ * 2) ^ k * 32 + u ^ 2 * μ ^ 2 * (u + μ * 2) ^ k * 24 +
+                            u ^ 3 * μ * (u + μ * 2) ^ k * 8 +
+                          u ^ 4 * (u + μ * 2) ^ k +
+                        μ ^ 4 * (u + μ * 2) ^ k * 16)⁻¹ *
+                  m *
+                (11 / 48) +
+            P * ↑(k - 1).factorial * ↑k ^ 3 * u⁻¹ ^ 4 * u⁻¹ ^ k * m * (1 / 8) +
+          P * ↑(k - 1).factorial * ↑k ^ 3 *
+                (u * μ ^ 3 * (u + μ * 2) ^ k * 32 + u ^ 2 * μ ^ 2 * (u + μ * 2) ^ k * 24 +
+                        u ^ 3 * μ * (u + μ * 2) ^ k * 8 +
+                      u ^ 4 * (u + μ * 2) ^ k +
+                    μ ^ 4 * (u + μ * 2) ^ k * 16)⁻¹ *
+              m *
+            (1 / 8) +
+        P * ↑(k - 1).factorial * ↑k ^ 4 * u⁻¹ ^ 4 * u⁻¹ ^ k * m * (1 / 48) +
+      P * ↑(k - 1).factorial * ↑k ^ 4 *
+            (u * μ ^ 3 * (u + μ * 2) ^ k * 32 + u ^ 2 * μ ^ 2 * (u + μ * 2) ^ k * 24 + u ^ 3 * μ * (u + μ * 2) ^ k * 8 +
+                  u ^ 4 * (u + μ * 2) ^ k +
+                μ ^ 4 * (u + μ * 2) ^ k * 16)⁻¹ *
+          m *
+        (1 / 48) =
+    P * ↑(k - 1).factorial * (u + μ)⁻¹ ^ k +
+                        P * ↑(k - 1).factorial * ↑k * v *
+                          (u * μ * (u + μ) ^ k * 4 + u ^ 2 * (u + μ) ^ k * 2 + μ ^ 2 * (u + μ) ^ k * 2)⁻¹ +
+                      P * ↑(k - 1).factorial * ↑k * u⁻¹ ^ 4 * u⁻¹ ^ k * m * (1 / 8) +
+                    P * ↑(k - 1).factorial * ↑k *
+                          (u * μ ^ 3 * (u + μ * 2) ^ k * 32 + u ^ 2 * μ ^ 2 * (u + μ * 2) ^ k * 24 +
+                                  u ^ 3 * μ * (u + μ * 2) ^ k * 8 +
+                                u ^ 4 * (u + μ * 2) ^ k +
+                              μ ^ 4 * (u + μ * 2) ^ k * 16)⁻¹ *
+                        m *
+                      (1 / 8) +
+                  P * ↑(k - 1).factorial * ↑k ^ 2 * v *
+                    (u * μ * (u + μ) ^ k * 4 + u ^ 2 * (u + μ) ^ k * 2 + μ ^ 2 * (u + μ) ^ k * 2)⁻¹ +
+                P * ↑(k - 1).factorial * ↑k ^ 2 * u⁻¹ ^ 4 * u⁻¹ ^ k * m * (11 / 48) +
+              P * ↑(k - 1).factorial * ↑k ^ 2 *
+                    (u * μ ^ 3 * (u + μ * 2) ^ k * 32 + u ^ 2 * μ ^ 2 * (u + μ * 2) ^ k * 24 +
+                            u ^ 3 * μ * (u + μ * 2) ^ k * 8 +
+                          u ^ 4 * (u + μ * 2) ^ k +
+                        μ ^ 4 * (u + μ * 2) ^ k * 16)⁻¹ *
+                  m *
+                (11 / 48) +
+            P * ↑(k - 1).factorial * ↑k ^ 3 * u⁻¹ ^ 4 * u⁻¹ ^ k * m * (1 / 8) +
+          P * ↑(k - 1).factorial * ↑k ^ 3 *
+                (u * μ ^ 3 * (u + μ * 2) ^ k * 32 + u ^ 2 * μ ^ 2 * (u + μ * 2) ^ k * 24 +
+                        u ^ 3 * μ * (u + μ * 2) ^ k * 8 +
+                      u ^ 4 * (u + μ * 2) ^ k +
+                    μ ^ 4 * (u + μ * 2) ^ k * 16)⁻¹ *
+              m *
+            (1 / 8) +
+        P * ↑(k - 1).factorial * ↑k ^ 4 * u⁻¹ ^ 4 * u⁻¹ ^ k * m * (1 / 48) +
+      P * ↑(k - 1).factorial * ↑k ^ 4 *
+            (u * μ ^ 3 * (u + μ * 2) ^ k * 32 + u ^ 2 * μ ^ 2 * (u + μ * 2) ^ k * 24 + u ^ 3 * μ * (u + μ * 2) ^ k * 8 +
+                  u ^ 4 * (u + μ * 2) ^ k +
+                μ ^ 4 * (u + μ * 2) ^ k * 16)⁻¹ *
+          m *
+        (1 / 48)

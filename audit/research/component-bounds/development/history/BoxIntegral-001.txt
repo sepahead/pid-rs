@@ -1,0 +1,14 @@
+BoxIntegral.lean:37:4: error: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+BoxIntegral.lean:65:2: error: Type mismatch: After simplification, term
+  HasDerivAt.fun_sum hs
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun y => ∑ x ∈ s.powerset, (-1) ^ #x * kernel n (y + ∑ i ∈ x, w i))
+    (∑ x_1 ∈ s.powerset, -((-1) ^ #x_1 * kernel (n + 1) (x + ∑ i ∈ x_1, w i))) x
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (shiftSum w s n)
+    (∑ x_1 ∈ s.powerset, -((-1) ^ #x_1 * kernel (n + 1) (x + ∑ i ∈ x_1, w i))) x

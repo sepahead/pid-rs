@@ -255,7 +255,7 @@ was challenged. They do not measure correctness.
 | Bayesian design, Fisher information, selection, provenance, independent evidence | No prior, likelihood or estimated parameter is specified. Sources, reviewer exposure and adverse cases appear above. |
 
 For the revised [12-page report](../../../output/pdf/independent-categorical-order.pdf)
-and [guide page 31](../../../output/pdf/mathematical-results-guide-current.pdf),
+and the argument now on [guide page 38](../../../output/pdf/mathematical-results-guide-current.pdf) (then page 31),
 the review retained the page hierarchy, typography, grid, spacing and narrative
 order. It checked the existing motif source, coherence, restraint and palette.
 Neither pattern nor colour carries the answer. Shapes, positions and printed

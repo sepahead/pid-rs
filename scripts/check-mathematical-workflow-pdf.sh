@@ -27,9 +27,9 @@ SOURCE="audit/formal/latex/mathematical-problem-solving-workflow.tex"
 MARKDOWN="MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md"
 COMMITTED="output/pdf/mathematical-problem-solving-workflow.pdf"
 RENDERING_RECEIPT="output/pdf/mathematical-problem-solving-workflow.rendering-receipt.tsv"
-VISUAL_RECEIPT="audit/evidence/mathematical-workflow-visual-receipt-2026-12-20.md"
-VISUAL_RECORDS="audit/evidence/mathematical-workflow-visual-review-2026-12-20/actual-views.json"
-PRIOR_VISUAL_RECORDS="audit/evidence/mathematical-workflow-visual-review-2026-12-13/actual-views.json"
+VISUAL_RECEIPT="audit/evidence/mathematical-workflow-visual-receipt-2026-12-26.md"
+VISUAL_RECORDS="audit/evidence/mathematical-workflow-visual-review-2026-12-26/actual-views.json"
+PRIOR_VISUAL_RECORDS="audit/evidence/mathematical-workflow-visual-review-2026-12-20/actual-views.json"
 SHARED_STYLE="audit/formal/latex/pid-rs-report-tables.sty"
 PUBLICATION_STYLE="audit/formal/latex/pid-rs-workflow-publication.sty"
 FIGURE_DIR="audit/formal/latex/figures/mathematical-workflow"
@@ -44,8 +44,8 @@ PARSER_RECEIPT_NAME="pid-rs-markdown-gc-receipt.tsv"
 SOURCE_DATE_EPOCH_VALUE="1786752000"
 RENDER_DPI=120
 HIGH_RESOLUTION_DPI=300
-EXPECTED_PAGES=87
-EXPECTED_PYPDF_VERSION="6.21.4"
+EXPECTED_PAGES=91
+EXPECTED_PYPDF_VERSION="7.4.2"
 MODE="${1:---exact}"
 CHECK_NAME="mathematical workflow PDF check"
 
@@ -1196,6 +1196,13 @@ direct_source_literals = (
     "The complete inclusion-minimal cut family is {C}, {A1, B1}, and {A2, B1}; the common goal and synthetic route aggregators are excluded from the admissible cut universe.",
     "Route A needs A1, A2, and C; route B needs B1 and C. The frozen example has three inclusion-minimal cuts. All shown routes are accepted; GO names only the illustrated terminal gate state.",
 )
+direct_source_literals += (
+    "When a density exists, the law fixes it only almost everywhere.",
+    "This changes\nno integral with respect to length.",
+    r"L=U=0\Longrightarrow x=0",
+    r"\operatorname{invalid}(m)\Longrightarrow\operatorname{Checker}(m)=\operatorname{reject}.",
+    r"\Pr(A\mid D)=qr+(1-q)\varepsilon^5 .",
+)
 for literal in direct_source_literals:
     if source.count(literal) != 1:
         fail(f"required TeX assurance-boundary wording must occur once: {literal}")
@@ -1243,7 +1250,7 @@ semantic_markdown = top_level_markdown_prose(markdown)
 semantic_patterns = (
     r"at every observable checkpoint\s+before a possible context boundary",
     r"redacted canonical projection plus immutable locators\s+and an identity of the permitted projection",
-    r"PID and process-group ID only when the tool exposes\s+them or they are reliably observed, otherwise explicit `unavailable`",
+    r"Add the process and process group identifiers\s+if observed reliably\. Otherwise record `unavailable`\.",
     r"mere success status of a tool call is not evidence of\s+scientific progress",
     r"at least three consecutive goal turns,\s+counting the original user-triggered turn",
     r"previously blocked goal resumes, begin a fresh\s+three-turn blocked audit",
@@ -1258,6 +1265,12 @@ if markdown.count("Named source arrow (domain -> codomain):") != 1:
     fail("canonical fenced counterexample arrow label is absent or duplicated")
 
 semantic_literals = (
+    "If the fourth map is missing, the question stays open.",
+    "A numerical tolerance alone cannot establish naturality.",
+    "Neither suffices alone. Keep alternative proofs separate.",
+    "The image of $f_s$ must equal the kernel of $g_s$.",
+    "Failure of every listed proof can still leave the conclusion open.",
+    "The display has no terminal zero.",
     "13b95999f060c0be2142089cfb8b17b75e9231c3c1f3fa0980445ff1b35f0b3b",
     "64b900d5fae6fe22f2ae1b8e3b712d20055194a6c81cf343a2455e5898ac7dd6",
     "Intended closure/falsification routes",
@@ -1273,6 +1286,21 @@ semantic_literals = (
     "order of conditioning, fitting, mixing or averaging, nonlinear transforms, and Möbius inversion",
     "one compatible joint version or witness when simultaneity is required",
     "one total error budget smaller than every strict claimed margin",
+    "There is no such uniform bound.",
+    "A valid counterexample to the conclusion rules it out on every route.",
+    "Give at least two routes the same frozen claim packet without the other route's answer.",
+    "An alternative proof cannot rescue it.",
+    "Before access, fix the following fields and the format of the result record.",
+    "If the data guided development, mark them exposed.",
+    "The total is 2 bits.",
+    "Use this union and count the",
+    "which can be less than one. Recovery of MGW needs the division or a clarification.",
+    "The identity map is a Borel isomorphism.",
+    r"$n^2 w_1w_2\to 1/(m_1m_2)$",
+    "Re-encoding the same content can",
+    "They agree with these degrees in exact arithmetic for",
+    "Programs A through E all remain open.",
+    "[Decision record 3](https://github.com/sepahead/pid-rs/blob/main/claims/SX-CERTIFIED-AVERAGED-PID3-001/decision-v3.md)",
     "the construction-native local or target-outcome-specific information object, any cumulative-event semantics and Möbius convention it actually uses",
     "the construction-native local or target-outcome-specific information object and decomposition convention; for MGW",
     "admissible state/event identifications and incidental overlaps",
@@ -1317,6 +1345,13 @@ semantic_literals = (
     "A digest without a retrievable preimage is only a commitment or omission record",
 )
 normalized_markdown = " ".join(semantic_markdown.split())
+semantic_literals += (
+    "It embeds every byte of this Markdown file.",
+    "The maximum absolute column sum would fail here.",
+    "Y received the statement and tried to prove it before reading the other proof.",
+    "The use of category theory is optional.",
+    "Even when G6 closes, calibration applies only to the tested scope.",
+)
 for literal in semantic_literals:
     if " ".join(literal.split()) not in normalized_markdown:
         fail(f"canonical semantic literal is absent: {literal}")
@@ -1363,7 +1398,13 @@ for label, marker in portable_post_display_markers.items():
         )
 
 for forbidden in (
+    "A failed square identifies an exact missing edge",
+    "Bind every imported predicate to one named arrow",
+    "Semantically equivalent re-encodings have different digests.",
     "empirical-law plug-in estimand",
+    "assert interval.contains(H)",
+    "For this pair with unequal totals, another PID blocks recovery",
+    "The target-free ratios are analogues for screening",
     "Are every claimed Rust",
     "For each new theorem, use at least three applicable audit families",
     "One-source self-redundancy reduces to mutual information",
@@ -1379,10 +1420,10 @@ for forbidden in (
 # byte bindings close the residual framing/style parser boundary. Updating either digest is an
 # explicit custody transition, not a claim that the bytes are semantically correct by hashing.
 markdown_digest = hashlib.sha256(markdown_bytes).hexdigest()
-if markdown_digest != "6ef6a9d1c81468db3c3698ccb5f65f1879d22c97db65ec5dd74b799a6ab62be7":
+if markdown_digest != "464d2efb68160d857972c23288a1742f094a36b879afc4a3710dab424a561715":
     fail(f"canonical Markdown exact-byte custody drifted: {markdown_digest}")
 primer_digest = hashlib.sha256(primer.encode("utf-8")).hexdigest()
-if primer_digest != "e4c8a2915681444417418da67603685f2185ca5bb73067764b9f75e87a40f620":
+if primer_digest != "8b45d1687ac421e0809af9109476b7514bc265db4d98f68fa10e907339245941":
     fail(f"typeset-only primer exact-byte custody drifted: {primer_digest}")
 style_digest = hashlib.sha256(style_bytes).hexdigest()
 if style_digest != "1e7792b6234e702b079c6bdf4ec1f8f86867b25fba2ddfc0abd704505cb21d8b":
@@ -1433,8 +1474,8 @@ mode = sys.argv[8]
 build_root = Path(sys.argv[9])
 if mode not in ("--exact", "--cross-toolchain"):
     fail("validation mode is not exact or cross-toolchain")
-if expected_pages != 87:
-    fail(f"expected-page argument differs from the reviewed value 87: {expected_pages}")
+if expected_pages != 91:
+    fail(f"expected-page argument differs from the reviewed value 91: {expected_pages}")
 if expected_normal_dpi != 120:
     fail(f"normal-DPI argument differs from the reviewed value 120: {expected_normal_dpi}")
 if expected_high_resolution_dpi != 300:
@@ -1518,34 +1559,34 @@ def field(name: str) -> str:
     return field_values[name]
 
 
-# These literals describe the corrected November printing and its carried October records. A new review must
+# These literals describe the 26 December printing and its actual observations. A new review must
 # re-pin the date, changed pages, sittings, record digest, roster and review paragraphs together.
 # Subject and rendering digests bind the captured current files, never a historical PDF copy.
 actual_pdf_sha256 = hashlib.sha256(pdf_path.read_bytes()).hexdigest()
 actual_rendering_receipt_sha256 = hashlib.sha256(rendering_receipt_path.read_bytes()).hexdigest()
 expected_fields = {
-    "schema": "pid-rs/mathematical-workflow-visual-review/v5",
+    "schema": "pid-rs/mathematical-workflow-visual-review/v6",
     "subject": "output/pdf/mathematical-problem-solving-workflow.pdf",
     "pdf_sha256": actual_pdf_sha256,
     "rendering_receipt": "output/pdf/mathematical-problem-solving-workflow.rendering-receipt.tsv",
     "rendering_receipt_sha256": actual_rendering_receipt_sha256,
-    "pages": "87",
+    "pages": "91",
     "normal_dpi": "120",
     "high_resolution_dpi": "300",
-    "color_pages_reviewed": "1-87",
-    "grayscale_pages_reviewed": "1-87",
-    "detail_targets": "10",
-    "figure_pages_reviewed": "5-6,10,12",
-    "changed_pages": "1-87",
-    "previous_publication_pdf_sha256": "c261085f911fd581fb9b74fe25695edba3c777ce84cfa2173acb9e22d87b34f6",
+    "color_pages_reviewed": "1-91",
+    "grayscale_pages_reviewed": "1-91",
+    "detail_targets": "12",
+    "figure_pages_reviewed": "4-5,10,12",
+    "changed_pages": "1-91",
+    "previous_publication_pdf_sha256": "94754850d9de050adc6ce623eeccf211e983d3b6250885eb5d9d766c6b8922bd",
     "lens_count": "20",
     "status": "passed",
-    "review_date_utc": "2026-12-20",
+    "review_date_utc": "2026-12-26",
     "reviewer_kind": "dated-model-visual-inspections",
-    "sittings": "8",
-    "actual_view_records": "audit/evidence/mathematical-workflow-visual-review-2026-12-20/actual-views.json",
-    "actual_view_records_sha256": "6a1e5eaf215619444db7e9fb910e8eaa9a162777ade7e087788c09941790ab5f",
-    "timing_scope": "December-observations-after-view-for-all-174-redesigned-pages-and-ten-details;times-self-reported",
+    "sittings": "10",
+    "actual_view_records": "audit/evidence/mathematical-workflow-visual-review-2026-12-26/actual-views.json",
+    "actual_view_records_sha256": "e576b7657221a6b66e29efccf6d5379b3cab6c005bcf0df4379ce92050247528",
+    "timing_scope": "December-observations-after-view-for-all-182-page-images-and-twelve-details;times-self-reported",
 }
 for name, expected in expected_fields.items():
     observed = field(name)
@@ -1605,7 +1646,7 @@ expected_lens_rows = (
     ),
     (
         "grayscale legibility",
-        "All 87 grayscale pages remain legible, including the four workflow figures and color-coded callouts.",
+        "All 91 grayscale pages remain legible, including the four workflow figures and color-coded callouts.",
     ),
     (
         "real-text searchability and logical extraction order",
@@ -1637,7 +1678,7 @@ expected_lens_rows = (
     ),
     (
         "normal-size plus high-resolution rendered inspection",
-        "Page-level records cover both modes at 120 dpi. Fresh 300-dpi inspections cover every figure and the corrected paragraph in both modes.",
+        "Page-level records cover both modes at 120 dpi. Fresh 300-dpi inspections cover every figure and both pages of the descriptor comparison in both modes.",
     ),
 )
 if len(expected_lens_rows) != 20 or field_values["lens_count"] != str(len(expected_lens_rows)):
@@ -1711,13 +1752,13 @@ for (expected_name, expected_evidence), (name, outcome, evidence) in zip(
     if evidence != expected_evidence:
         fail(f"lens evidence differs for {name}: {evidence!r}")
 
-# The hosted release retained complete 300-dpi pages. The records bind those exact
+# The 26 December review used complete 300-dpi pages. The records bind those exact
 # images. The printed figures and corrected paragraph were inspected at magnification.
 detail_roster = {
     f"{target}-{mode}": (mode, page, [0, 0, 2481, 3508])
     for target, page in (
-        ("p05-figure-1", 5), ("p06-figure-2", 6), ("p10-figure-3", 10),
-        ("p12-figure-4", 12), ("p73-descriptor", 73),
+        ("p04-figure-1", 4), ("p05-figure-2", 5), ("p10-figure-3", 10),
+        ("p12-figure-4", 12), ("p76-descriptor", 76), ("p77-descriptor", 77),
     )
     for mode in ("color", "gray")
 }
@@ -1790,8 +1831,8 @@ exact_keys(records, {
     "views", "superseded_views",
 }, "actual-view top-level")
 for name, expected in (
-    ("schema", "pid-rs/workflow-actual-views/v3"),
-    ("scope", "December model-inspection records covering all 87 redesigned color and grayscale pages and ten 300-dpi detail targets. No human or institutional review is claimed."),
+    ("schema", "pid-rs/workflow-actual-views/v4"),
+    ("scope", "December model inspections of all 91 pages in color and grayscale and twelve 300-dpi detail targets. No human or institutional review is claimed."),
     ("reviewer", "dated October, November, and December model-review records"),
     ("pdf_sha256", field_values["pdf_sha256"]),
     ("rendering_receipt_sha256", field_values["rendering_receipt_sha256"]),
@@ -1835,7 +1876,7 @@ for line in rendering_receipt_path.read_text(encoding="utf-8").splitlines()[5:]:
         fail("actual-view rendering page/mode is duplicated")
     digest(cells[5], "actual-view rendering digest")
     render_rows[key] = cells[5]
-if set(render_rows) != {(m, p) for m in ("color", "gray") for p in range(1, 88)}:
+if set(render_rows) != {(m, p) for m in ("color", "gray") for p in range(1, 92)}:
     fail("actual-view rendering page inventory differs")
 
 common_keys = {
@@ -1850,8 +1891,8 @@ def view_metadata(view, label):
         fail(f"{label} pages must contain exactly one page")
     if type(pages[0]) is not int:
         fail(f"{label} page must have exact integer type")
-    if not 1 <= pages[0] <= 87:
-        fail(f"{label} page is outside 1..87")
+    if not 1 <= pages[0] <= 91:
+        fail(f"{label} page is outside 1..91")
     if type(view["mode"]) is not str or view["mode"] not in ("color", "gray"):
         fail(f"{label} mode must be color or gray")
     if type(view["dpi"]) is not int:
@@ -1945,7 +1986,7 @@ for view in views:
     if view["outcome"] == "advisory":
         advisory_pages.add(page)
 for render_mode, pages in normal.items():
-    if pages != set(range(1, 88)):
+    if pages != set(range(1, 92)):
         fail(f"actual-view page coverage differs: {render_mode}")
 if set(crops) != set(detail_roster):
     fail("actual-view crop target coverage differs: " + ",".join(sorted(set(detail_roster) - set(crops))))
@@ -1987,10 +2028,10 @@ def compact_pages(pages):
 
 # The reviewed prose is literal; a new review re-pins it with the fields above.
 required_statements = (
-    "The 174 normal-size page records cover pages 1–87 in color and grayscale at 120 dpi after the opaque pre-blended sRGB and stitched-panel publication update. All 174 page images changed visually and were freshly inspected in Sitting G. Separate December records in Sitting H bind ten 300-dpi full-page images covering every figure on pages 5, 6, 10 and 12 and the corrected paragraph on page 73 in both modes.",
-    "No blank, clipped, overlapping, misordered, or visibly corrupt page was observed.",
-    "Prior sittings A–F remain preserved in sitting provenance while December sittings G and H record fresh model inspection of every changed page and detail image. Times are self-reported. Human review, independent institutional review and mathematical correctness fall outside this visual receipt.",
-    "The two earlier views of page 59 remain in the superseded October record. They contribute no current page coverage. The current cover dates the October protocol edition. Its November corrected printing and the two systems mentioned on page 73 are identified in the dated correction notice.",
+    "The 182 page observations cover pages 1–91 at 120 dpi. Two model reviews in sitting I inspected the color and grayscale images separately. No image at the same position matched the previous printing. Sitting J covers twelve full pages at 300 dpi. Both modes show Figures 1–4 on pages 4, 5, 10 and 12 and the comparison of the two systems on pages 76–77.",
+    "No blank, clipped, misordered or visibly corrupt page was observed. Arrowheads meet on pages 10 and 12. One state label covers parts of the return lines on page 12. The routes, destinations and state labels remain distinguishable in both modes.",
+    "Sittings A–H retain their original times. Only I and J supply observations for this printing. Times are self-reported. The two reviews share the source and renderer. These observations establish no mathematical, human or institutional approval.",
+    "The two earlier views of page 59 remain in the superseded October record. They supply no current coverage. The cover dates this revision to 26 December. The comparison continues on page 77, where the sources determine the target in each system.",
 )
 tail_text = "\n".join(lines[table_cursor + 1 :])
 paragraphs = [
@@ -2002,7 +2043,7 @@ for statement in required_statements:
     if paragraphs.count(statement) != 1:
         fail(f"required top-level review paragraph is absent or duplicated: {statement}")
 advisory_prefix = "Advisory observations, none of which prevents publication, concern pages "
-advisory_suffix = ": long identifiers, paths and version tokens, dense contents, heading placement, available white space, and the page 73 reference to the pair identified in the correction notice."
+advisory_suffix = ": dense text, long identifiers and line wraps, changes in the meaning of letters between examples, shared arrow endpoints, labels across lines, and the division of the comparison between pages 76 and 77."
 advisory_paragraphs = [paragraph for paragraph in paragraphs if paragraph.startswith(advisory_prefix)]
 if len(advisory_paragraphs) != 1 or not advisory_paragraphs[0].endswith(advisory_suffix):
     fail("required top-level advisory paragraph is absent or duplicated")
@@ -2027,25 +2068,26 @@ if raw != canonical_receipt.encode("utf-8"):
 # Derive eligible carry-forwards from its actual page digests and this rendering
 # receipt. New observations are required for every changed image.
 prior_bytes = Path(sys.argv[10]).read_bytes()
-if hashlib.sha256(prior_bytes).hexdigest() != "5d5334741dcf66e16773f899216bde43874df05816b29d3e46227873efe0812f":
-    fail("November actual-view source digest differs")
+if hashlib.sha256(prior_bytes).hexdigest() != "6a1e5eaf215619444db7e9fb910e8eaa9a162777ade7e087788c09941790ab5f":
+    fail("20 December actual-view source digest differs")
 prior = json.loads(prior_bytes)
-if (sittings[:6] != prior["sittings"] or superseded != prior["superseded_views"]
-        or [s["id"] for s in sittings] != ["A", "B", "C", "D", "E", "F", "G", "H"]):
+if (sittings[:8] != prior["sittings"] or superseded != prior["superseded_views"]
+        or [s["id"] for s in sittings] != ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]):
     fail("prior sitting or superseded-view provenance differs")
 prior_pages = {(row["mode"], row["pages"][0]): row for row in prior["views"] if row["kind"] == "page"}
-if set(prior_pages) != set(render_rows):
-    fail("November page inventory differs")
-changed = {key for key, old_row in prior_pages.items() if old_row["sha256"] != render_rows[key]}
+if set(prior_pages) != {(m, p) for m in ("color", "gray") for p in range(1, 88)}:
+    fail("20 December page inventory differs")
+changed = {key for key, value in render_rows.items()
+           if key not in prior_pages or prior_pages[key]["sha256"] != value}
 if changed != set(render_rows):
-    fail("November to December changed page inventory differs")
+    fail("20 to 26 December changed page inventory differs")
 for view in views:
     key = (view["mode"], view["pages"][0])
     if view["kind"] == "crop":
-        if view["sitting"] != "H":
+        if view["sitting"] != "J":
             fail("December detail is outside its declared sitting")
     elif key in changed:
-        if view["sitting"] != "G":
+        if view["sitting"] != "I":
             fail("December changed page lacks a direct observation")
     elif view != prior_pages[key]:
         fail("prior carried page differs from its original observation")
@@ -2086,8 +2128,8 @@ with tempfile.TemporaryDirectory(prefix="visual-crops.", dir=build_root) as temp
 # Cross-toolchain mode skips only the comparison with the recorded crop digest: Poppler
 # versions may encode different PNG bytes. Rendering failures/diagnostics, schema, roster,
 # coverage, receipt bindings and the frozen records-byte check still fail in both modes.
-if len(observed_images) != 184:
-    fail("actual-view image inventory must be exactly 184")
+if len(observed_images) != 194:
+    fail("actual-view image inventory must be exactly 194")
 if hashlib.sha256(records_raw).hexdigest() != field_values["actual_view_records_sha256"]:
     fail("actual-view frozen record digest differs")
 
@@ -4952,9 +4994,9 @@ outline_manifest = "".join(
     for depth, title, page_index in outline_rows
 ).encode("utf-8")
 outline_manifest_digest = hashlib.sha256(outline_manifest).hexdigest()
-if outline_manifest_digest != "7c1df48ec6fe6a85d75c81f26465f9abc0d0e463d1cb952f6147dd43c3414ca0":
+if outline_manifest_digest != "221702ae42dcb387a02c509bd58096a42adb393ca3923f0ebe5a2f7d49e314a9":
     fail(f"outline title/depth/target manifest drifted: {outline_manifest_digest}")
-if len(reader.named_destinations) != 232:
+if len(reader.named_destinations) != 236:
     fail(f"named-destination inventory drifted: {len(reader.named_destinations)}")
 
 raw_destination_root = names.get("/Dests")
@@ -5051,7 +5093,7 @@ _raw_first, _raw_last, raw_destination_entries = walk_destination_name_tree(
 )
 raw_destination_names = [name for name, _destination in raw_destination_entries]
 logical_destination_names = sorted(map(str, reader.named_destinations))
-if len(raw_destination_names) != 232 or raw_destination_names != logical_destination_names:
+if len(raw_destination_names) != 236 or raw_destination_names != logical_destination_names:
     fail("raw destination name-tree inventory differs from the logical destination inventory")
 
 
@@ -5109,13 +5151,13 @@ for destination_name, destination in sorted(reader.named_destinations.items()):
 named_destination_route_digest = hashlib.sha256(
     "".join(named_destination_route_rows).encode("utf-8")
 ).hexdigest()
-if named_destination_route_digest != "6e02028604b6c4d7bcd235f383c9fb1edcfcb2f04f844182346cf8ec2fdfd7d8":
+if named_destination_route_digest != "e3b1a954eab178dc02d99a8aaba388e5f3e838b66e6f3d26bcefd20b75adb50f":
     fail(f"named-destination name/page/type manifest drifted: {named_destination_route_digest}")
 if validation_mode in {"--exact", "--refresh"}:
     named_destination_digest = hashlib.sha256(
         "".join(named_destination_rows).encode("utf-8")
     ).hexdigest()
-    if named_destination_digest != "312b87a543421b313a18dcf4d6d63aee18c21a8591b5e53fb1a542e93e993edd":
+    if named_destination_digest != "fa8f3d5ad85f264ba5f628e50a2171f81900c0954b2bc630505cd0a5c9bd29c7":
         fail(f"exact named-destination manifest drifted: {named_destination_digest}")
 outline_pages = {
     normalized_heading(re.sub(r"^\s*\d+(?:\.\d+)*\s+", "", title)): page_index
@@ -5899,8 +5941,8 @@ try:
     expected_pages = int(expected_pages_raw)
 except (IndexError, ValueError):
     fail("expected-page argument is not a decimal integer")
-if expected_pages_raw != str(expected_pages) or expected_pages != 87:
-    fail("expected-page argument is not the exact reviewed value 87")
+if expected_pages_raw != str(expected_pages) or expected_pages != 91:
+    fail("expected-page argument is not the exact reviewed value 91")
 
 built_default_raw, built_default_pages = validate_projection(
     Path(sys.argv[1]), "built default", expected_pages

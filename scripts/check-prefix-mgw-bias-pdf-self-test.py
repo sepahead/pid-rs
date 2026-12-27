@@ -21,10 +21,10 @@ from types import ModuleType, SimpleNamespace
 import warnings
 
 BUILDER = "scripts/build-prefix-mgw-bias-pdf.py"
-BUILDER_SHA256 = "47e0b9f56426fe34b632c71c3ae17fa924e0525334f153df2de9ae88b92ccf4f"
+BUILDER_SHA256 = "f285bc22458c32ebec8a4e96cb9e9d35a41db5db567e8e7fb2c3d00ac18e427b"
 ASSETS = "audit/formal/latex/prefix-mgw-bias/"
-CASE_ROSTER = ASSETS + "controls/roster-v6.json"
-CASE_ROSTER_SHA256 = "ebfdda4f9af219604e2090ca7a2638f24e6f41c96b6686c61eb330a6ecb15e4d"
+CASE_ROSTER = ASSETS + "controls/roster-v7.json"
+CASE_ROSTER_SHA256 = "52191f70379bb30814a32ec8151d9db73a1cdba0a501a049fc2502381c85879b"
 PREDECESSOR_READER_MANIFEST = ASSETS + "reader-source-v1.json"
 PREDECESSOR_READER_MANIFEST_SHA256 = "a336da17771c47c3ad1c47169abae8da0bae630427368de19fa1a51974b413db"
 PREDECESSOR_NATIVE_PROFILE = ASSETS + "native-tools-v1.json"
@@ -131,8 +131,20 @@ def main():
         require(sha(predecessor_reader_raw) == PREDECESSOR_READER_MANIFEST_SHA256,
                 "predecessor reader manifest changed")
         predecessor_reader = runtime.strict_json(predecessor_reader_raw)
-        require(predecessor_reader["version"] == "6.15.0"
-                and set(predecessor_reader["files"]) == set(reader_manifest["files"])
+        v2_path = root / (ASSETS + "reader-source-v2.json")
+        v2_raw = b.read_direct(v2_path)
+        require(sha(v2_raw) == "5a0474ea26892b04b6ff1c931096ee115bdfdf68adc5945644a849bea064a378",
+                "6.16.1 reader manifest changed")
+        v2 = runtime.strict_json(v2_raw)
+        v2_names = set(v2["files"])
+        additions = {"_codecs/_predictors.py", "_configuration.py",
+                     "generic/_color.py", "generic/_font.py"}
+        require(v2["version"] == "6.16.1" and len(v2_names) == 58
+                and set(reader_manifest["files"]) - v2_names == additions
+                and v2_names - set(reader_manifest["files"]) == {"_font.py"}
+                and predecessor_reader["version"] == "6.15.0"
+                and set(predecessor_reader["files"]) == v2_names
+                and predecessor_reader["files"]["_version.py"] != v2["files"]["_version.py"]
                 and predecessor_reader["files"]["_version.py"]
                 != reader_manifest["files"]["_version.py"],
                 "predecessor reader identity differs")
@@ -147,10 +159,11 @@ def main():
             layout.pop()
         # Retained pypdf outline and text were read separately from Poppler.
         # The production build must still parse its own PDF with both readers.
-        actual = runtime.strict_json(inputs[ASSETS + "controls/full-reader-v4.json"])
+        actual = runtime.strict_json(inputs[ASSETS + "controls/full-reader-v5.json"])
         require(actual["pdf_sha256"] == nav["pdf_sha256"] == manifest["outputs"]["full"]["sha256"]
-                and actual["reader"] == "pypdf 6.16.1", "reader input identity differs")
+                and actual["reader"] == "pypdf 7.4.2", "reader input identity differs")
         pages = actual["pages"]
+        b.retained_text(pages, manifest["outputs"]["full"])
         rows = [{"title": item["title"], "level": item["level"],
                  "destination_name": item["name"], "destination_page": item["page"],
                  "destination_x": item["x"], "destination_y_from_top": item["top"]}
@@ -572,6 +585,28 @@ def main():
             b.check_copies(directory, manifest["canonical"], inputs)
 
         add("copied-input-drift", change_copy, "staged input changed: SUMMARY.md")
+        v2_profile = {**profile, "reader_source_sha256": sha(v2_raw)}
+        add("reader-manifest-real-v2",
+            lambda: b.admit_reader_source_profile(v2_profile, v2_raw, runtime),
+            "reader source manifest schema differs")
+        add("reader-source-files-real-v2",
+            lambda: b.capture_reader_source(reader_source, v2, runtime.Snapshot()),
+            "reader source inventory differs")
+
+        def reader_preloaded_submodule():
+            name = "pypdf.generic"
+            require(name not in sys.modules, "unexpected submodule")
+            sys.modules[name] = ModuleType(name)
+            try:
+                b.import_pinned_reader(expected_copy)
+            finally:
+                del sys.modules[name]
+
+        add("reader-preloaded-submodule-guard", reader_preloaded_submodule,
+            "ambient PDF reader was already loaded")
+        add("reader-text-nonempty-drift",
+            lambda: b.retained_text(["unrelated", *pages[1:]], manifest["outputs"]["full"]),
+            "retained page text differs")
         require([name for name, _, _ in cases] == roster, "actual case roster differs")
         for name, function, rejection in cases:
             require(dt.datetime.now(dt.timezone.utc) < deadline, "control deadline exhausted")
@@ -591,6 +626,7 @@ def main():
                 and b.read_direct(root / CASE_ROSTER) == roster_raw
                 and b.read_direct(root / PREDECESSOR_READER_MANIFEST)
                 == predecessor_reader_raw
+                and b.read_direct(v2_path) == v2_raw
                 and b.read_direct(root / PREDECESSOR_NATIVE_PROFILE)
                 == predecessor_profile_raw
                 and sha(b.read_direct(Path(__file__).absolute())) == reg["self_test_sha256"],

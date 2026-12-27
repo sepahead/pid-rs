@@ -1,0 +1,20 @@
+Availability.lean:166:38: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  mi P T X
+in the target expression
+  mi P T Z = r + (mi P T Z - r) ∧
+    cmi P T X Z =
+      mi P T Z - r + ((risk P T fun x => ()) - risk P T (both X Z) - r - uniqueTo P T X r - uniqueTo P T Z r)
+
+K : Type u_1
+inst✝ : Fintype K
+Y : Type u_3
+O : Type u_4
+V : Type u_5
+P : Law K
+T : K → Y
+X : K → O
+Z : K → V
+r : ℝ
+⊢ mi P T Z = r + (mi P T Z - r) ∧
+    cmi P T X Z =
+      mi P T Z - r + ((risk P T fun x => ()) - risk P T (both X Z) - r - uniqueTo P T X r - uniqueTo P T Z r)

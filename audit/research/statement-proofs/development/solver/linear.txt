@@ -1,0 +1,7 @@
+28 inputs regenerated, 16 malformed solver responses rejected
+256 families, 65536 ordered pairs, 20 antichains, 384 threshold pairs, 1540 positive triples
+23426 mask tables of size 50, 6 feasible backup counts, 729 signed reconstructions
+6 copy and exclusive-or queries, products of 8 assigned probabilities: 1/256 1/16 1 1
+z3 Z3 version 4.16.0 - 64 bit edae32f9e37ea4b5bb35310d72f0e352d0dc07626cac4e9e30bc1ea9a5bc8efb -in -smt2
+z3 always 5869a77e57a98b32d9d76d4d0685bccacc50d0d5579505dda1664f38ecd1f158 0 b'sat\nsat\n' b''
+z3 copy 7304fffb52d1ae27327a0c62ba4bc18026f823f042a562a9ae7a3924a099988c 1 b'sat\n(error "line 21 column 295: logic does not support nonlinear arithmetic")\nsat\n' b''

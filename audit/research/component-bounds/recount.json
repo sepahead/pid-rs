@@ -1,0 +1,72 @@
+{
+  "additional_mixture_signs": [
+    [
+      "UCI357/original/earlier_exposed",
+      "01+06",
+      "-"
+    ],
+    [
+      "UCI357/original/earlier_exposed",
+      "05",
+      "+"
+    ],
+    [
+      "UCI357/original/earlier_exposed",
+      "06",
+      "-"
+    ],
+    [
+      "UCI357/original/earlier_exposed",
+      "07",
+      "+"
+    ],
+    [
+      "UCI357/original/later_exposed",
+      "06",
+      "-"
+    ],
+    [
+      "UCI357/original/later_exposed",
+      "07",
+      "+"
+    ],
+    [
+      "UCI864/original/later_block",
+      "06",
+      "+"
+    ],
+    [
+      "UCI864/presence/later_block",
+      "06",
+      "+"
+    ]
+  ],
+  "average": 504,
+  "exact_zero_residuals": [
+    [
+      "UCI864/original/later_day_2018-01-10",
+      "05",
+      "minus",
+      "1/100000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    [
+      "UCI864/original/later_day_2018-01-10",
+      "07",
+      "minus",
+      "-1/100000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    [
+      "UCI864/presence/later_block",
+      "03+05+06",
+      "net",
+      "1/100000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    [
+      "UCI864/presence/later_block",
+      "03+05+06",
+      "plus",
+      "1/100000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    ]
+  ],
+  "local": 3924
+}

@@ -1,0 +1,109 @@
+import BoxBounds
+import Components
+
+/- Agreement-pattern probabilities come from the original joint law.
+   Condition on the target of an occupied observation only. -/
+set_option autoImplicit false
+open Finset FaultTolerantInformation
+open scoped Classical
+noncomputable section
+
+namespace PidOrder
+
+variable {ι : Type*} [Fintype ι]
+
+structure PatternLaw (ι : Type*) [Fintype ι] where
+  cell : Finset ι → ℝ
+  total : ∑ i, cell i = 1
+  nonneg : ∀ i, 0 ≤ cell i
+  full : 0 < cell univ
+
+theorem transfer (p q : PatternLaw ι)
+    (h : ∀ i, 0 < q.cell i → 0 < p.cell i) (a : Node ι) :
+    0 < atoms (exclusions q.cell) a → 0 < atoms (exclusions p.cell) a := by
+  rw [component_positive p.total p.nonneg p.full, component_positive q.total q.nonneg q.full]
+  exact fun H i hi => h i (H i hi)
+
+variable {n : ℕ} {σ : Fin n → Type*} {τ : Type*}
+
+def same (z x : Row σ τ) : Finset (Fin n) := univ.filter fun i => x.1 i = z.1 i
+
+theorem covered_iff (z x : Row σ τ) (a : Node (Fin n)) :
+    same z x ∈ covered a ↔ mgwEvent a.val z.1 x.1 := by
+  simp [mem_covered, same, mgwEvent, Finset.subset_iff]
+
+variable [∀ i, Fintype (σ i)] [Fintype τ]
+
+def groupLaw (z : Row σ τ) (w : Row σ τ → ℝ)
+    (ht : ∑ x, w x = 1) (hw : ∀ x, 0 ≤ w x) (hz : 0 < w z) : PatternLaw (Fin n) where
+  cell i := ∑ x with same z x = i, w x
+  total := by
+    simp only [sum_filter]
+    rw [sum_comm]
+    simpa using ht
+  nonneg _ := sum_nonneg fun x _ => hw x
+  full := by
+    have h : same z z = univ := by ext; simp [same]
+    exact hz.trans_le (single_le_sum (fun x _ => hw x) (mem_filter.mpr ⟨mem_univ _, h⟩))
+
+theorem grouped_event (z : Row σ τ) (w : Row σ τ → ℝ)
+    (ht : ∑ x, w x = 1) (hw : ∀ x, 0 ≤ w x) (hz : 0 < w z) (a : Node (Fin n)) :
+    eventSum (groupLaw z w ht hw hz).cell a = ∑ x with mgwEvent a.val z.1 x.1, w x := by
+  simp only [eventSum, groupLaw, sum_filter]
+  rw [sum_comm]
+  refine sum_congr rfl fun x _ => ?_
+  simp [covered_iff]
+
+variable (P : FiniteLaw σ τ) (z : Row σ τ)
+
+theorem marginal_pos (hz : 0 < P.mass z) : 0 < marginal P z.2 :=
+  hz.trans_le (single_le_sum (fun x _ => P.nonneg x)
+    (mem_filter.mpr ⟨mem_univ _, rfl⟩))
+
+def restricted (x : Row σ τ) : ℝ :=
+  if x.2 = z.2 then P.mass x / marginal P z.2 else 0
+
+theorem restricted_total (hz : 0 < P.mass z) : ∑ x, restricted P z x = 1 := by
+  unfold restricted
+  rw [← sum_filter, ← sum_div]
+  exact div_self (marginal_pos P z hz).ne'
+
+theorem restricted_nonneg (hz : 0 < P.mass z) (x : Row σ τ) : 0 ≤ restricted P z x := by
+  unfold restricted
+  split
+  · exact div_nonneg (P.nonneg x) (marginal_pos P z hz).le
+  · exact le_rfl
+
+theorem restricted_pos (hz : 0 < P.mass z) : 0 < restricted P z z := by
+  simpa [restricted] using (div_pos hz (marginal_pos P z hz))
+
+def givenSource (hz : 0 < P.mass z) : PatternLaw (Fin n) :=
+  groupLaw z P.mass P.total P.nonneg hz
+
+def givenTarget (hz : 0 < P.mass z) : PatternLaw (Fin n) :=
+  groupLaw z (restricted P z) (restricted_total P z hz) (restricted_nonneg P z hz)
+    (restricted_pos P z hz)
+
+theorem informative (hz : 0 < P.mass z) :
+    positivePart P z = exclusions (givenSource P z hz).cell := by
+  ext a
+  rw [positivePart, exclusions, givenSource, grouped_event]
+  rfl
+
+theorem misinformative (hz : 0 < P.mass z) :
+    negativePart P z = exclusions (givenTarget P z hz).cell := by
+  ext a
+  rw [negativePart, exclusions, givenTarget, grouped_event]
+  have h : (∑ x with mgwEvent a.val z.1 x.1, restricted P z x) =
+      eventTargetMass P a.val z.1 z.2 / marginal P z.2 := by
+    simp only [restricted, ← sum_filter, filter_filter, ← sum_div, eventTargetMass]
+  rw [h, ← Real.log_inv, inv_div]
+
+theorem conditional_support (hz : 0 < P.mass z) (i : Finset (Fin n)) :
+    marginal P z.2 * (givenTarget P z hz).cell i ≤ (givenSource P z hz).cell i := by
+  simp only [givenSource, givenTarget, groupLaw, mul_sum]
+  refine sum_le_sum fun x _ => ?_
+  unfold restricted
+  split
+  · rw [mul_div_cancel₀ _ (marginal_pos P z hz).ne']
+  · simpa using P.nonneg x

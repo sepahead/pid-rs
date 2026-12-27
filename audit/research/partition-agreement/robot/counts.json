@@ -1,0 +1,252 @@
+{
+  "archive_sha256": "cdfbe0b260f4a21c5249fe0da4b1baf4041959663a9182253885ee1f41a4568e",
+  "examples": [
+    {
+      "errors": 0,
+      "literal_errors": null,
+      "products": [
+        "1",
+        "1"
+      ],
+      "x": "AABC",
+      "x_to_y": 0,
+      "y": "7789",
+      "y_to_x": 0
+    },
+    {
+      "errors": 1,
+      "literal_errors": null,
+      "products": [
+        "4",
+        "1"
+      ],
+      "x": "AABC",
+      "x_to_y": 0,
+      "y": "7799",
+      "y_to_x": 1
+    },
+    {
+      "errors": 1,
+      "literal_errors": null,
+      "products": [
+        "1",
+        "4"
+      ],
+      "x": "AABC",
+      "x_to_y": 1,
+      "y": "7894",
+      "y_to_x": 0
+    },
+    {
+      "errors": 0,
+      "literal_errors": 4,
+      "products": [
+        "1",
+        "1"
+      ],
+      "x": "ABCD",
+      "x_to_y": 0,
+      "y": "DABC",
+      "y_to_x": 0
+    },
+    {
+      "errors": 0,
+      "literal_errors": 4,
+      "products": [
+        "1",
+        "1"
+      ],
+      "x": "ABCD",
+      "x_to_y": 0,
+      "y": "EFGH",
+      "y_to_x": 0
+    }
+  ],
+  "exchanged": {
+    "always_one_column_errors": 27,
+    "always_one_row_errors": 27,
+    "column_to_row_errors": 16,
+    "columns": [
+      20,
+      9,
+      15,
+      3
+    ],
+    "counts": [
+      [
+        20,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        2
+      ],
+      [
+        0,
+        2,
+        4,
+        1
+      ],
+      [
+        0,
+        2,
+        3,
+        0
+      ],
+      [
+        0,
+        5,
+        4,
+        0
+      ]
+    ],
+    "errors": 16,
+    "fractional_kept": "2969/105",
+    "full_matchings": 120,
+    "maximum_errors": {
+      "conditional": 37,
+      "fractional": 18,
+      "informative": 21
+    },
+    "minimum_errors_from_margins": 8,
+    "nats": {
+      "D": "0.6210959279998917",
+      "V": "1.0981035320333845",
+      "column": "0.1882344271742921",
+      "row": "0.4328615008255996"
+    },
+    "optimal_rows_by_column": [
+      [
+        0,
+        4,
+        2,
+        1
+      ]
+    ],
+    "products": [
+      "624049671840518144/911421315",
+      "95893968773701380079616/13790504710986328125",
+      "174468220830067756109025535280155721728/36644198070556426025390625",
+      "467664149030220897242216708484052734375/18014398509481984"
+    ],
+    "row_to_column_errors": 11,
+    "rows": [
+      20,
+      6,
+      7,
+      5,
+      9
+    ],
+    "second_kept": 30
+  },
+  "labels": [
+    [
+      "normal",
+      "front_col",
+      "back_col",
+      "right_col",
+      "left_col"
+    ],
+    [
+      "ok",
+      "slightly_moved",
+      "moved",
+      "lost"
+    ]
+  ],
+  "ordered": {
+    "always_one_column_errors": 27,
+    "always_one_row_errors": 27,
+    "column_to_row_errors": 16,
+    "columns": [
+      20,
+      9,
+      15,
+      3
+    ],
+    "counts": [
+      [
+        20,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        2
+      ],
+      [
+        0,
+        2,
+        4,
+        1
+      ],
+      [
+        0,
+        2,
+        3,
+        0
+      ],
+      [
+        0,
+        5,
+        4,
+        0
+      ]
+    ],
+    "errors": 16,
+    "fractional_kept": "2969/105",
+    "full_matchings": 120,
+    "maximum_errors": {
+      "conditional": 37,
+      "fractional": 18,
+      "informative": 21
+    },
+    "minimum_errors_from_margins": 8,
+    "nats": {
+      "D": "0.6210959279998917",
+      "V": "1.0981035320333845",
+      "column": "0.1882344271742921",
+      "row": "0.4328615008255996"
+    },
+    "optimal_rows_by_column": [
+      [
+        0,
+        4,
+        2,
+        1
+      ]
+    ],
+    "products": [
+      "624049671840518144/911421315",
+      "95893968773701380079616/13790504710986328125",
+      "174468220830067756109025535280155721728/36644198070556426025390625",
+      "467664149030220897242216708484052734375/18014398509481984"
+    ],
+    "row_to_column_errors": 11,
+    "rows": [
+      20,
+      6,
+      7,
+      5,
+      9
+    ],
+    "second_kept": 30
+  },
+  "repeated_labels": [
+    [
+      "back_col",
+      "back_col"
+    ],
+    [
+      "slightly_moved",
+      "slightly_moved"
+    ]
+  ]
+}

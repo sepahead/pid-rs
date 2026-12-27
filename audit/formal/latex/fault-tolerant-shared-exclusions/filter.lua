@@ -58,7 +58,7 @@ end
 function Para(element)
   -- The title page carries the author and date; drop the duplicated Markdown byline.
   if not dropped_byline and dropped_title
-      and pandoc.utils.stringify(element.content) == "Sepehr Mahmoudian · 26 September 2026" then
+      and pandoc.utils.stringify(element.content) == "Sepehr Mahmoudian · 26 December 2026" then
     dropped_byline = true
     return {}
   end
@@ -121,7 +121,7 @@ function Table(element)
   table_index = table_index + 1
   if last_heading == "6. Computation and checks" then
     widths = {0.40, 0.30, 0.30}
-  elseif last_heading == "7.2 Results with the four physical sensors and the correct budget" then
+  elseif last_heading == "7.2 Four physical sensors with the selection count supplied" then
     if table_index == 1 and count == 7 then
       widths = {0.25, 0.125, 0.125, 0.125, 0.125, 0.125, 0.125}
     elseif table_index == 2 and count == 5 then
@@ -134,6 +134,12 @@ function Table(element)
   elseif last_heading == "7.6 Choosing three sensors" and count == 9 then
     widths = {0.08, 0.08, 0.08, 0.08, 0.13, 0.13, 0.14, 0.14, 0.14}
   end
+  if last_heading == "7.8 Does the choice of the random draws matter?" and count == 5 then
+    widths = {0.26, 0.19, 0.18, 0.18, 0.19}
+  end
+  if last_heading == "7.9 Why does the winning rule change?" and count == 9 then
+    widths = {0.07, 0.10, 0.07, 0.07, 0.138, 0.138, 0.138, 0.138, 0.138}
+  end
   if widths then
     return set_widths(element, widths)
   end
@@ -142,5 +148,5 @@ function Table(element)
   elseif count == 3 then
     return set_widths(element, {0.24, 0.38, 0.38})
   end
-  return element
+  error('No reviewed table widths for '..last_heading..', table '..table_index)
 end

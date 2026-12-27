@@ -1,0 +1,1921 @@
+{
+  "comparisons": [
+    {
+      "c": "1/3",
+      "d": "5/3",
+      "interval": [
+        "471676019475/274877906944",
+        "58959502435/34359738368"
+      ],
+      "test": "-5782067689/177935486976",
+      "widths": [
+        5,
+        5
+      ]
+    },
+    {
+      "c": "427/1025",
+      "d": "5/3",
+      "interval": [
+        "420605541895/274877906944",
+        "105151385475/68719476736"
+      ],
+      "test": "1292238869881/12158924943360",
+      "widths": [
+        1,
+        9
+      ]
+    },
+    {
+      "c": "931/2550",
+      "d": "5/3",
+      "interval": [
+        "3516871015/2147483648",
+        "450159489925/274877906944"
+      ],
+      "test": "309354870179/15124516392960",
+      "widths": [
+        2,
+        8
+      ]
+    }
+  ],
+  "grid": [
+    {
+      "bounds": {
+        "Taylor_winner": {
+          "paired": 2
+        },
+        "minimum": {
+          "paired": 2
+        },
+        "one_width_vs_upper": {
+          "convex": {
+            "<": 2
+          },
+          "log2terms": {
+            "<": 2
+          },
+          "log5terms": {
+            "<": 2
+          },
+          "mixture": {
+            "<": 2
+          },
+          "moment": {
+            "<": 2
+          },
+          "second": {
+            "<": 2
+          }
+        }
+      },
+      "cases": 3,
+      "deleted_failure": 0,
+      "sources": 1,
+      "zero": 1
+    },
+    {
+      "bounds": {
+        "Taylor_winner": {
+          "paired": 63,
+          "second": 3
+        },
+        "minimum": {
+          "paired": 57,
+          "rectangle": 9
+        },
+        "one_width_vs_upper": {
+          "convex": {
+            "<": 54,
+            ">": 12
+          },
+          "log2terms": {
+            "<": 54,
+            ">": 12
+          },
+          "log5terms": {
+            "<": 54,
+            ">": 12
+          },
+          "mixture": {
+            "<": 54,
+            ">": 12
+          },
+          "moment": {
+            "<": 54,
+            ">": 12
+          },
+          "second": {
+            "<": 66
+          }
+        }
+      },
+      "cases": 108,
+      "deleted_failure": 12,
+      "sources": 2,
+      "zero": 42
+    },
+    {
+      "bounds": {
+        "Taylor_winner": {
+          "paired": 19329,
+          "second": 921
+        },
+        "minimum": {
+          "paired": 18570,
+          "rectangle": 1680
+        },
+        "one_width_vs_upper": {
+          "convex": {
+            "<": 10290,
+            ">": 9960
+          },
+          "log2terms": {
+            "<": 10206,
+            ">": 10044
+          },
+          "log5terms": {
+            "<": 10206,
+            ">": 10044
+          },
+          "mixture": {
+            "<": 10206,
+            ">": 10044
+          },
+          "moment": {
+            "<": 10206,
+            ">": 10044
+          },
+          "second": {
+            "<": 12714,
+            ">": 7536
+          }
+        }
+      },
+      "cases": 39366,
+      "deleted_failure": 11664,
+      "sources": 3,
+      "zero": 19116
+    }
+  ],
+  "office": {
+    "average": {
+      "1": {
+        "checked": 196,
+        "convex_pct": 33,
+        "convex_ppm": 2,
+        "log2terms_pct": 80,
+        "log2terms_ppm": 2,
+        "log5terms_pct": 80,
+        "log5terms_ppm": 80,
+        "mixture_pct": 44,
+        "mixture_ppm": 9,
+        "moment_pct": 44,
+        "moment_ppm": 9,
+        "positive": 80,
+        "second_pct": 9,
+        "second_ppm": 0
+      },
+      "2": {
+        "checked": 252,
+        "convex_pct": 25,
+        "convex_ppm": 4,
+        "log2terms_pct": 92,
+        "log2terms_ppm": 41,
+        "log5terms_pct": 92,
+        "log5terms_ppm": 92,
+        "mixture_pct": 70,
+        "mixture_ppm": 20,
+        "moment_pct": 39,
+        "moment_ppm": 14,
+        "positive": 92,
+        "second_pct": 12,
+        "second_ppm": 0
+      },
+      "3": {
+        "checked": 56,
+        "convex_pct": 0,
+        "convex_ppm": 0,
+        "log2terms_pct": 12,
+        "log2terms_ppm": 6,
+        "log5terms_pct": 12,
+        "log5terms_ppm": 12,
+        "mixture_pct": 6,
+        "mixture_ppm": 0,
+        "moment_pct": 4,
+        "moment_ppm": 0,
+        "positive": 12,
+        "second_pct": 0,
+        "second_ppm": 0
+      },
+      "all": {
+        "checked": 504,
+        "convex_pct": 58,
+        "convex_ppm": 6,
+        "log2terms_pct": 184,
+        "log2terms_ppm": 49,
+        "log5terms_pct": 184,
+        "log5terms_ppm": 184,
+        "mixture_pct": 120,
+        "mixture_ppm": 29,
+        "moment_pct": 87,
+        "moment_ppm": 23,
+        "positive": 184,
+        "second_pct": 21,
+        "second_ppm": 0
+      }
+    },
+    "bounds": {
+      "Taylor_winner": {
+        "paired": 1595,
+        "second": 490
+      },
+      "minimum": {
+        "paired": 1564,
+        "rectangle": 521
+      },
+      "one_width_vs_upper": {
+        "convex": {
+          "<": 1318,
+          ">": 767
+        },
+        "log2terms": {
+          "<": 1021,
+          ">": 1064
+        },
+        "log5terms": {
+          "<": 1021,
+          ">": 1064
+        },
+        "mixture": {
+          "<": 1069,
+          ">": 1016
+        },
+        "moment": {
+          "<": 1222,
+          ">": 863
+        },
+        "second": {
+          "<": 1514,
+          ">": 571
+        }
+      }
+    },
+    "case_columns": [
+      "law",
+      "node",
+      "exact",
+      "interval_signs"
+    ],
+    "cases": [
+      [
+        "UCI357/original/earlier_exposed",
+        "01+02+04",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI357/original/earlier_exposed",
+        "01+02",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI357/original/earlier_exposed",
+        "01+04",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI357/original/earlier_exposed",
+        "02+04",
+        "-",
+        "--------"
+      ],
+      [
+        "UCI357/original/earlier_exposed",
+        "01+06",
+        "-",
+        "??---?--"
+      ],
+      [
+        "UCI357/original/earlier_exposed",
+        "02+05",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI357/original/earlier_exposed",
+        "03+04",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI357/original/earlier_exposed",
+        "01",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI357/original/earlier_exposed",
+        "02",
+        "-",
+        "?-------"
+      ],
+      [
+        "UCI357/original/earlier_exposed",
+        "04",
+        "-",
+        "?-------"
+      ],
+      [
+        "UCI357/original/earlier_exposed",
+        "03+05+06",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI357/original/earlier_exposed",
+        "03+05",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI357/original/earlier_exposed",
+        "03+06",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI357/original/earlier_exposed",
+        "05+06",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI357/original/earlier_exposed",
+        "03",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI357/original/earlier_exposed",
+        "05",
+        "+",
+        "??+++?++"
+      ],
+      [
+        "UCI357/original/earlier_exposed",
+        "06",
+        "-",
+        "??---?--"
+      ],
+      [
+        "UCI357/original/earlier_exposed",
+        "07",
+        "+",
+        "??+++?++"
+      ],
+      [
+        "UCI357/original/later_exposed",
+        "01+02+04",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI357/original/later_exposed",
+        "01+02",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI357/original/later_exposed",
+        "01+04",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI357/original/later_exposed",
+        "02+04",
+        "-",
+        "--------"
+      ],
+      [
+        "UCI357/original/later_exposed",
+        "01+06",
+        "+",
+        "?++++?++"
+      ],
+      [
+        "UCI357/original/later_exposed",
+        "02+05",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI357/original/later_exposed",
+        "03+04",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI357/original/later_exposed",
+        "01",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI357/original/later_exposed",
+        "02",
+        "-",
+        "?-------"
+      ],
+      [
+        "UCI357/original/later_exposed",
+        "04",
+        "-",
+        "?-------"
+      ],
+      [
+        "UCI357/original/later_exposed",
+        "03+05+06",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI357/original/later_exposed",
+        "03+05",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI357/original/later_exposed",
+        "03+06",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI357/original/later_exposed",
+        "05+06",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI357/original/later_exposed",
+        "03",
+        "+",
+        "?++++?++"
+      ],
+      [
+        "UCI357/original/later_exposed",
+        "05",
+        "+",
+        "?++++?++"
+      ],
+      [
+        "UCI357/original/later_exposed",
+        "06",
+        "-",
+        "??---?--"
+      ],
+      [
+        "UCI357/original/later_exposed",
+        "07",
+        "+",
+        "??+++?++"
+      ],
+      [
+        "UCI864/original/later_block",
+        "01+02+04",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/original/later_block",
+        "01+02",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI864/original/later_block",
+        "01+04",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/original/later_block",
+        "02+04",
+        "+",
+        "?++++?++"
+      ],
+      [
+        "UCI864/original/later_block",
+        "01+06",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/original/later_block",
+        "02+05",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/original/later_block",
+        "03+04",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/original/later_block",
+        "01",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI864/original/later_block",
+        "02",
+        "-",
+        "?----?--"
+      ],
+      [
+        "UCI864/original/later_block",
+        "04",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI864/original/later_block",
+        "03+05+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_block",
+        "03+05",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/original/later_block",
+        "03+06",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/original/later_block",
+        "05+06",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/original/later_block",
+        "03",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI864/original/later_block",
+        "05",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/original/later_block",
+        "06",
+        "+",
+        "??+++?++"
+      ],
+      [
+        "UCI864/original/later_block",
+        "07",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-24",
+        "01+02+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-24",
+        "01+02",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-24",
+        "01+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-24",
+        "02+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-24",
+        "01+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-24",
+        "02+05",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-24",
+        "03+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-24",
+        "01",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-24",
+        "02",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-24",
+        "04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-24",
+        "03+05+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-24",
+        "03+05",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-24",
+        "03+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-24",
+        "05+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-24",
+        "03",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-24",
+        "05",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-24",
+        "06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-24",
+        "07",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-25",
+        "01+02+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-25",
+        "01+02",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-25",
+        "01+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-25",
+        "02+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-25",
+        "01+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-25",
+        "02+05",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-25",
+        "03+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-25",
+        "01",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-25",
+        "02",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-25",
+        "04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-25",
+        "03+05+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-25",
+        "03+05",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-25",
+        "03+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-25",
+        "05+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-25",
+        "03",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-25",
+        "05",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-25",
+        "06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-25",
+        "07",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-26",
+        "01+02+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-26",
+        "01+02",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-26",
+        "01+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-26",
+        "02+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-26",
+        "01+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-26",
+        "02+05",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-26",
+        "03+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-26",
+        "01",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-26",
+        "02",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-26",
+        "04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-26",
+        "03+05+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-26",
+        "03+05",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-26",
+        "03+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-26",
+        "05+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-26",
+        "03",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-26",
+        "05",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-26",
+        "06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2017-12-26",
+        "07",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-10",
+        "01+02+04",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-10",
+        "01+02",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-10",
+        "01+04",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-10",
+        "02+04",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-10",
+        "01+06",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-10",
+        "02+05",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-10",
+        "03+04",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-10",
+        "01",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-10",
+        "02",
+        "-",
+        "?-------"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-10",
+        "04",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-10",
+        "03+05+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-10",
+        "03+05",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-10",
+        "03+06",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-10",
+        "05+06",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-10",
+        "03",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-10",
+        "05",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-10",
+        "06",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-10",
+        "07",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-11",
+        "01+02+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-11",
+        "01+02",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-11",
+        "01+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-11",
+        "02+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-11",
+        "01+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-11",
+        "02+05",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-11",
+        "03+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-11",
+        "01",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-11",
+        "02",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-11",
+        "04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-11",
+        "03+05+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-11",
+        "03+05",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-11",
+        "03+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-11",
+        "05+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-11",
+        "03",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-11",
+        "05",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-11",
+        "06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/original/later_day_2018-01-11",
+        "07",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_block",
+        "01+02+04",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/presence/later_block",
+        "01+02",
+        "-",
+        "--------"
+      ],
+      [
+        "UCI864/presence/later_block",
+        "01+04",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/presence/later_block",
+        "02+04",
+        "+",
+        "?++++?++"
+      ],
+      [
+        "UCI864/presence/later_block",
+        "01+06",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/presence/later_block",
+        "02+05",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/presence/later_block",
+        "03+04",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/presence/later_block",
+        "01",
+        "+",
+        "?++++?++"
+      ],
+      [
+        "UCI864/presence/later_block",
+        "02",
+        "-",
+        "?----?--"
+      ],
+      [
+        "UCI864/presence/later_block",
+        "04",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI864/presence/later_block",
+        "03+05+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_block",
+        "03+05",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/presence/later_block",
+        "03+06",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/presence/later_block",
+        "05+06",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/presence/later_block",
+        "03",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI864/presence/later_block",
+        "05",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/presence/later_block",
+        "06",
+        "+",
+        "??+++?++"
+      ],
+      [
+        "UCI864/presence/later_block",
+        "07",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-24",
+        "01+02+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-24",
+        "01+02",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-24",
+        "01+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-24",
+        "02+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-24",
+        "01+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-24",
+        "02+05",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-24",
+        "03+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-24",
+        "01",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-24",
+        "02",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-24",
+        "04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-24",
+        "03+05+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-24",
+        "03+05",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-24",
+        "03+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-24",
+        "05+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-24",
+        "03",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-24",
+        "05",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-24",
+        "06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-24",
+        "07",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-25",
+        "01+02+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-25",
+        "01+02",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-25",
+        "01+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-25",
+        "02+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-25",
+        "01+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-25",
+        "02+05",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-25",
+        "03+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-25",
+        "01",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-25",
+        "02",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-25",
+        "04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-25",
+        "03+05+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-25",
+        "03+05",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-25",
+        "03+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-25",
+        "05+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-25",
+        "03",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-25",
+        "05",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-25",
+        "06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-25",
+        "07",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-26",
+        "01+02+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-26",
+        "01+02",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-26",
+        "01+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-26",
+        "02+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-26",
+        "01+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-26",
+        "02+05",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-26",
+        "03+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-26",
+        "01",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-26",
+        "02",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-26",
+        "04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-26",
+        "03+05+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-26",
+        "03+05",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-26",
+        "03+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-26",
+        "05+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-26",
+        "03",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-26",
+        "05",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-26",
+        "06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2017-12-26",
+        "07",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-10",
+        "01+02+04",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-10",
+        "01+02",
+        "-",
+        "--------"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-10",
+        "01+04",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-10",
+        "02+04",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-10",
+        "01+06",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-10",
+        "02+05",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-10",
+        "03+04",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-10",
+        "01",
+        "+",
+        "?++++?++"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-10",
+        "02",
+        "-",
+        "?-------"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-10",
+        "04",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-10",
+        "03+05+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-10",
+        "03+05",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-10",
+        "03+06",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-10",
+        "05+06",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-10",
+        "03",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-10",
+        "05",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-10",
+        "06",
+        "+",
+        "?+++++++"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-10",
+        "07",
+        "+",
+        "++++++++"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-11",
+        "01+02+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-11",
+        "01+02",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-11",
+        "01+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-11",
+        "02+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-11",
+        "01+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-11",
+        "02+05",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-11",
+        "03+04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-11",
+        "01",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-11",
+        "02",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-11",
+        "04",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-11",
+        "03+05+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-11",
+        "03+05",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-11",
+        "03+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-11",
+        "05+06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-11",
+        "03",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-11",
+        "05",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-11",
+        "06",
+        "0",
+        "00000000"
+      ],
+      [
+        "UCI864/presence/later_day_2018-01-11",
+        "07",
+        "0",
+        "00000000"
+      ]
+    ],
+    "exact": {
+      "+": 89,
+      "-": 15,
+      "0": 148,
+      "?": 0
+    },
+    "local": {
+      "1": {
+        "checked": 1526,
+        "convex_pct": 876,
+        "convex_ppm": 506,
+        "log2terms_pct": 1021,
+        "log2terms_ppm": 512,
+        "log5terms_pct": 1021,
+        "log5terms_ppm": 1021,
+        "mixture_pct": 936,
+        "mixture_ppm": 727,
+        "moment_pct": 936,
+        "moment_ppm": 727,
+        "positive": 1021,
+        "second_pct": 702,
+        "second_ppm": 292
+      },
+      "2": {
+        "checked": 1962,
+        "convex_pct": 479,
+        "convex_ppm": 114,
+        "log2terms_pct": 910,
+        "log2terms_ppm": 660,
+        "log5terms_pct": 910,
+        "log5terms_ppm": 910,
+        "mixture_pct": 815,
+        "mixture_ppm": 444,
+        "moment_pct": 614,
+        "moment_ppm": 278,
+        "positive": 910,
+        "second_pct": 245,
+        "second_ppm": 21
+      },
+      "3": {
+        "checked": 436,
+        "convex_pct": 29,
+        "convex_ppm": 2,
+        "log2terms_pct": 154,
+        "log2terms_ppm": 112,
+        "log5terms_pct": 154,
+        "log5terms_ppm": 154,
+        "mixture_pct": 85,
+        "mixture_ppm": 24,
+        "moment_pct": 57,
+        "moment_ppm": 14,
+        "positive": 154,
+        "second_pct": 10,
+        "second_ppm": 0
+      },
+      "all": {
+        "checked": 3924,
+        "convex_pct": 1384,
+        "convex_ppm": 622,
+        "log2terms_pct": 2085,
+        "log2terms_ppm": 1284,
+        "log5terms_pct": 2085,
+        "log5terms_ppm": 2085,
+        "mixture_pct": 1836,
+        "mixture_ppm": 1195,
+        "moment_pct": 1607,
+        "moment_ppm": 1019,
+        "positive": 2085,
+        "second_pct": 957,
+        "second_ppm": 313
+      }
+    },
+    "nonzero_recorded_for_exact_zero": 1,
+    "sign_order": [
+      "second",
+      "moment",
+      "mixture",
+      "log2terms",
+      "log5terms",
+      "convex",
+      "net2terms",
+      "net5terms"
+    ],
+    "signed": {
+      "convex": {
+        "+": 77,
+        "-": 10,
+        "0": 148,
+        "?": 17
+      },
+      "log2terms": {
+        "+": 89,
+        "-": 15,
+        "0": 148,
+        "?": 0
+      },
+      "log5terms": {
+        "+": 89,
+        "-": 15,
+        "0": 148,
+        "?": 0
+      },
+      "mixture": {
+        "+": 89,
+        "-": 15,
+        "0": 148,
+        "?": 0
+      },
+      "moment": {
+        "+": 84,
+        "-": 12,
+        "0": 148,
+        "?": 8
+      },
+      "net2terms": {
+        "+": 89,
+        "-": 15,
+        "0": 148,
+        "?": 0
+      },
+      "net5terms": {
+        "+": 89,
+        "-": 15,
+        "0": 148,
+        "?": 0
+      },
+      "second": {
+        "+": 45,
+        "-": 4,
+        "0": 148,
+        "?": 55
+      }
+    },
+    "unresolved_touching_zero": {}
+  },
+  "source_sha256": "b9061eb4c84ff9d3a5372ce359df5b78524cb23b44e89177e4947ce7bfba633c"
+}

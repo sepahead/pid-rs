@@ -1,0 +1,22 @@
+import runpy,json
+from pathlib import Path
+from copy import deepcopy
+b=runpy.run_path("direct.py")
+for dataset,label in [("zebrafish","z00"), ("face-task","e1ra")]:
+ data,root=[json.loads(Path(dataset,k+".json").read_bytes()) for k in ("counts","results")]
+ print(dataset,"original",b["all_cases"](dataset,data,root))
+ for route,replacement in [(("train","support"),8.0),(("codes",0,"recover_p"),1),(("scores","first","ties"),False),(("codes",0,"lookup",0),1),(("one_bit","actions","pair0","flip"),label=="e1ra")]:
+  r=deepcopy(root["cases"][label])
+  a=r
+  for i in route[:-1]:a=a[i]
+  value=a[route[-1]]
+  if value!=replacement or type(value)==type(replacement): raise ValueError([label,value,replacement])
+  a[route[-1]]=replacement
+  try:b["case"](data[label],r)
+  except ValueError as ex:print(label,route,repr(value),repr(replacement),"rejected",ex)
+  else:print(label,route,repr(value),repr(replacement),"ACCEPTED")
+ copy=deepcopy(root)
+ copy["cases"][label]["train"]["support"]=8.0
+ copy["cases"][label]["codes"][0]["recover_p"]=1
+ try:print(dataset,"altered accepted",b["all_cases"](dataset,data,copy))
+ except ValueError as ex:print(label,"altered rejected",ex)

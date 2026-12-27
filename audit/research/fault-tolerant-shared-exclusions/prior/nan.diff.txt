@@ -1,0 +1,10 @@
+--- before
++++ altered
+@@ -104,6 +104,7 @@
+         zeta = np.array([[1.0 if leq(b, a) else 0.0 for b in acs] for a in acs])
+         cumulative = np.array([net_cumulative(law, n, a) for a in acs])
+         atoms = np.linalg.solve(zeta, cumulative)
++        atoms.fill(float("nan"))
+         top = acs.index(frozenset([frozenset(range(n))]))
+         ps, pt = {}, {}
+         for z, q in law.items():

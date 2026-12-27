@@ -1,0 +1,11 @@
+--- before
++++ altered
+@@ -96,7 +96,7 @@
+     worst_top = 0.0
+     validity_checks = 0
+     violations = []
+-    for _ in range(300):
++    for _ in range(0):
+         n = random.choice([2, 3, 4])
+         alphabet = [random.choice([2, 3]) for _ in range(n)] + [random.choice([2, 3])]
+         law = random_law(alphabet, 0.75)

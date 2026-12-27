@@ -14,23 +14,23 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "audit/formal/latex"
 GATE = ROOT / "scripts/check-formal-pdf-set.sh"
-PROFILE = ROOT / "audit/evidence/native-report-checks-v1.json"
+PROFILE = ROOT / "audit/evidence/native-report-checks-v2.json"
 NATIVE_PYTHON = "b502cb4c5b46b8d4192ec6bcb600ce8922f1afc396fcf646e8765c6eba74a0bf"
 COUPLING_PYTHON = "6463bf4bc31d94a758f6bec34b28c89bcf5f56f73e7122dd7223cdffa93499fc"
 # Directory, producer, publication revision, control roster, case count.
 FAMILIES = {
-    "bias": ("prefix-mgw-bias", "prefix-mgw-bias-pdf", 3, 6, 168),
-    "derivative": ("mgw-derivative-notes", "mgw-derivative-notes-pdf", 4, 1, 95),
-    "embodied_sensor": ("embodied-sensor-utility", "embodied-sensor-pdfs", 2, 1, 109),
+    "bias": ("prefix-mgw-bias", "prefix-mgw-bias-pdf", 4, 7, 172),
+    "derivative": ("mgw-derivative-notes", "mgw-derivative-notes-pdf", 5, 1, 95),
+    "embodied_sensor": ("embodied-sensor-utility", "embodied-sensor-pdfs", 3, 1, 109),
 }
 # Installed PDF stem, number of native commands across two builds, input count.
 REPORTS = {
-    "bias_full": ("prefix-mgw-bias", 44, 164),
-    "bias_summary": ("prefix-mgw-bias-summary", 38, 164),
-    "derivative_gradient": ("finite-prefix-mgw-gradient", 40, 180),
-    "derivative_cusp": ("support-change-mi-cusp", 36, 175),
-    "embodied_sensor_full": ("embodied-sensor-utility", 68, 240),
-    "embodied_sensor_overview": ("embodied-sensor-overview", 62, 225),
+    "bias_full": ("prefix-mgw-bias", 44, 170),
+    "bias_summary": ("prefix-mgw-bias-summary", 38, 170),
+    "derivative_gradient": ("finite-prefix-mgw-gradient", 40, 186),
+    "derivative_cusp": ("support-change-mi-cusp", 36, 181),
+    "embodied_sensor_full": ("embodied-sensor-utility", 68, 246),
+    "embodied_sensor_overview": ("embodied-sensor-overview", 62, 231),
 }
 COUPLING = "source-coupling-compression"
 BUILDER = ROOT / ("scripts/build-" + COUPLING + "-pdf.py")
@@ -101,7 +101,7 @@ def utc(value):
 
 def profile():
     raw = read(PROFILE)
-    require(sha256(raw).hexdigest() == "b418dd30163ac99f387be5b3bb9dcf2c44671dd5f5b5b701aea6e4879d65bd31",
+    require(sha256(raw).hexdigest() == "ba9182779f8cf75f39b192ebdb1cb860877d8864de3aa45f73f175bf3a3622ee",
             "reviewed report contract")
     data = parse(raw)
     require(data["production"].keys() == REPORTS.keys()
@@ -117,6 +117,12 @@ def profile():
     require(len(rows) == len({row[0] for row in rows}) == 86
             and sum(row[1] == "positive" for row in rows) == 6
             and sum(row[1] == "rejected" for row in rows) == 80, "source coupling cases")
+    require(data["observations"].keys() == REPORTS.keys(), "observation roster")
+    for key in REPORTS:
+        group, kind = key.rsplit("_", 1)
+        folder, _, revision, _, _ = FAMILIES[group]
+        selection = load(ASSETS / folder / f"publication-inputs-v{revision}.json")
+        equal(data["observations"][key], selection["outputs"][kind]["observation"], "reader reference")
     return data
 
 
@@ -234,6 +240,31 @@ def native_commands(attempt, commands, expected, selectors, start, end):
                 require(info["bytes"] > 0, "empty " + label)
 
 
+def copied_sources(inputs, source, copy, expected):
+    require(source != copy, "reader copy overlaps source")
+    for folder in (source, copy):
+        for name, info in expected.items():
+            fields(inputs.get(str(folder / name)), info, "reader source entry")
+
+
+def reader_profile():
+    name = ASSETS / "prefix-mgw-bias/reader-source-v3.json"
+    raw = read(name)
+    require(sha256(raw).hexdigest() == profile()["reader"]["inventory_sha256"], "reader inventory")
+    items = parse(raw)["files"]
+    require(len(items) == 61, "reader inventory count")
+    return items
+
+
+def verified_observations(first, second, reference):
+    equal(first, second, "reader results")
+    equal(first, reference, "reader differs from registered observation")
+
+
+def coupling_reader(admission, expected):
+    equal(admission.get("pypdf"), expected["reader"], "coupling reader identity")
+
+
 def production(key, path, result, reg, expected):
     stem, count, input_count = REPORTS[key]
     installed = regular(ROOT / "output/pdf" / (stem + ".pdf"))
@@ -250,8 +281,10 @@ def production(key, path, result, reg, expected):
     require(type(builds) is list and len(builds) == 2, "two builds")
     require(type(commands) is list and len(commands) == count == 2 * len(expected), "command count")
     require(type(inputs) is dict and len(inputs) == input_count, "input count")
+    copied_sources(inputs, Path(reg["reader_directory"]), path / "reader/pypdf", reader_profile())
     start, end = utc(result["started_utc"]), utc(result["completed_utc"])
     require(utc(reg["registered_utc"]) <= start < end <= utc(reg["deadline_utc"]), "production window")
+    seen = []
     for i, build in enumerate(builds, 1):
         attempt = path / ("build-" + str(i))
         fields(build, {"index": i}, "build")
@@ -261,8 +294,8 @@ def production(key, path, result, reg, expected):
         equal(regular(attempt / "build/report.pdf"), installed, "rebuilt PDF")
         native_commands(attempt, commands[(i-1)*len(expected):i*len(expected)], expected,
                         reg["tool_selectors"], start, end)
-    if not bias:
-        equal(builds[0]["observation"], builds[1]["observation"], "reader results")
+        seen.append(load(attempt / "build/PDF_STRUCTURE.json") if bias else build["observation"])
+    verified_observations(*seen, profile()["observations"][key])
     for source, entry in inputs.items():
         fields(entry, regular(Path(source)), "recorded input")
 
@@ -281,6 +314,7 @@ def check_coupling(path, deadline, expected):
     admission = load(path / "admission.json")
     fields(admission, {"script_sha256": digest(BUILDER), "committed_pdf": pinned, "deadline": deadline},
            "coupling admission")
+    coupling_reader(admission, expected)
     fields(admission["python"], {"sha256": COUPLING_PYTHON}, "coupling interpreter")
     equal(admission["committed_semantics"], next(v[2] for v in expected["controls"]["source_coupling"]
                                                 if v[0] == "real selected PDF semantics"), "coupling semantics")
@@ -404,8 +438,33 @@ def self_test():
         script.chmod(0o700)
         reject("no-op", "interpreter identity", selector, script, NATIVE_PYTHON)
         reject("missing", "missing or indirect record RESULT.json", load, root / "RESULT.json")
-    require(len(checked) == 24, "coverage")
-    print("Checked the native result reader against 24 alterations. No native build ran.")
+    require(len(checked) == 24, "earlier coverage")
+    for key, ref in data["observations"].items():
+        verified_observations(ref, ref, ref)
+        bad = {**ref, "pages": True}
+        reject("two stale " + key, "reader differs from registered observation",
+               verified_observations, bad, bad, ref)
+        reject("one stale " + key, "reader results", verified_observations, ref, bad, ref)
+    coupling_reader({"pypdf": data["reader"]}, data)
+    for label, obj in (("absent", {}), ("old", {"pypdf": {"version": "6.16.1"}}),
+                       ("float count", {"pypdf": {**data["reader"], "files": 60.0}})):
+        reject(label + " reader", "coupling reader identity", coupling_reader, obj, data)
+    require(len(checked) == 39, "observation coverage")
+    source, copy = Path("source"), Path("copy")
+    items = reader_profile()
+    sample = {str(base / name): info for base in (source, copy) for name, info in items.items()}
+    copied_sources(sample, source, copy, items)
+    reject("alias", "reader copy overlaps source", copied_sources, sample, source, source, items)
+    for folder in (source, copy):
+        absent = str(folder / "py.typed")
+        extra = {**sample, str(folder / "other"): sample[absent]}
+        del extra[absent]
+        reject(str(folder) + " missing", "reader source entry", copied_sources,
+               extra, source, copy, items)
+        bad = {**sample, absent: {**sample[absent], "bytes": False}}
+        reject(str(folder) + " type", "reader source entry bytes", copied_sources, bad, source, copy, items)
+    require(len(checked) == 44, "coverage")
+    print("Checked the native result reader against 44 alterations. No native build ran.")
 
 
 if __name__ == "__main__":

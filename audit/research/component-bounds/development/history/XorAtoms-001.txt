@@ -1,0 +1,155 @@
+XorAtoms.lean:21:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a / (?b / ?c)
+in the target expression
+  Real.log (eventTargetMass P (↑a) z.1 z.2 / (marginal P z.2 * eventMass P (↑a) z.1)) =
+    Real.log (eventTargetMass P (↑a) z.1 z.2 / eventMass P (↑a) z.1 / marginal P z.2)
+
+n : ℕ
+σ : Fin n → Type u_1
+inst✝¹ : (i : Fin n) → Fintype (σ i)
+τ : Type u_2
+inst✝ : Fintype τ
+P : FiniteLaw σ τ
+z : Row σ τ
+a : Node (Fin n)
+hz : 0 < P.mass z
+left✝² : 0 < eventTargetMass P (↑a) z.1 z.2
+left✝¹ : 0 < eventMass P (↑a) z.1
+h : 0 < marginal P z.2
+left✝ : 0 < sourceMass P z.1
+hf : 0 < forecast P (↑a) z.1 z.2
+⊢ Real.log (eventTargetMass P (↑a) z.1 z.2 / (marginal P z.2 * eventMass P (↑a) z.1)) =
+    Real.log (eventTargetMass P (↑a) z.1 z.2 / eventMass P (↑a) z.1 / marginal P z.2)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    a
+  has type
+    Node (Fin n)
+  but is expected to have type
+    { a // Finset.Nonempty a ∧ (∀ i ∈ a, i.Nonempty) ∧ minimal a }
+  in the application
+    ↑a
+XorAtoms.lean:33:10: error: This simp argument is unused:
+  Fintype.sum_prod_type
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Fintype.sum_bool]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+XorAtoms.lean:33:33: error: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Fintype.sum_prod_type]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+XorAtoms.lean:76:2: error: Tactic `apply` failed: could not unify the conclusion of `@sum_pos'`
+  0 < ∑ i ∈ ?s, ?f i
+with the goal
+  0 <
+    { mass := fun z => ∑ k, if parity k = z then 1 / 4 else 0, nonneg := parityLaw._proof_2,
+          total := parityLaw._proof_3 }.mass
+      (parity k)
+
+Note: The full type of `@sum_pos'` is
+  ∀ {ι : Type ?u.11} {M : Type ?u.10} [inst : AddCommMonoid M] [inst_1 : Preorder M] [IsOrderedCancelAddMonoid M]
+    {f : ι → M} {s : Finset ι} [AddLeftStrictMono M], (∀ i ∈ s, 0 ≤ f i) → (∃ i ∈ s, 0 < f i) → 0 < ∑ i ∈ s, f i
+
+k : Bool × Bool
+⊢ 0 <
+    { mass := fun z => ∑ k, if parity k = z then 1 / 4 else 0, nonneg := parityLaw._proof_2,
+          total := parityLaw._proof_3 }.mass
+      (parity k)
+XorAtoms.lean:84:45: error: unsolved goals
+case false.false
+⊢ ((if mgwEvent (↑eitherBit) (fun i => false) fun i => true then 1 / 4 else 0) +
+          if mgwEvent (↑eitherBit) (fun i => false) fun i => decide (i = 0) then 1 / 4 else 0) +
+        ((if mgwEvent (↑eitherBit) (fun i => false) fun i => !decide (i = 0) then 1 / 4 else 0) +
+          if mgwEvent (↑eitherBit) (fun i => false) fun i => false then 1 / 4 else 0) =
+      3 / 4 ∧
+    ((if mgwEvent (↑eitherBit) (fun i => false) fun i => true then 1 / 4 else 0) +
+        if mgwEvent (↑eitherBit) (fun i => false) fun i => false then 1 / 4 else 0) =
+      1 / 4
+
+case false.true
+⊢ ((if mgwEvent (↑eitherBit) (fun i => !decide (i = 0)) fun i => true then 1 / 4 else 0) +
+          if mgwEvent (↑eitherBit) (fun i => !decide (i = 0)) fun i => decide (i = 0) then 1 / 4 else 0) +
+        ((if mgwEvent (↑eitherBit) (fun i => !decide (i = 0)) fun i => !decide (i = 0) then 1 / 4 else 0) +
+          if mgwEvent (↑eitherBit) (fun i => !decide (i = 0)) fun i => false then 1 / 4 else 0) =
+      3 / 4 ∧
+    ((if mgwEvent (↑eitherBit) (fun i => !decide (i = 0)) fun i => decide (i = 0) then 1 / 4 else 0) +
+        if mgwEvent (↑eitherBit) (fun i => !decide (i = 0)) fun i => !decide (i = 0) then 1 / 4 else 0) =
+      1 / 4
+
+case true.false
+⊢ ((if mgwEvent (↑eitherBit) (fun i => decide (i = 0)) fun i => true then 1 / 4 else 0) +
+          if mgwEvent (↑eitherBit) (fun i => decide (i = 0)) fun i => decide (i = 0) then 1 / 4 else 0) +
+        ((if mgwEvent (↑eitherBit) (fun i => decide (i = 0)) fun i => !decide (i = 0) then 1 / 4 else 0) +
+          if mgwEvent (↑eitherBit) (fun i => decide (i = 0)) fun i => false then 1 / 4 else 0) =
+      3 / 4 ∧
+    ((if mgwEvent (↑eitherBit) (fun i => decide (i = 0)) fun i => decide (i = 0) then 1 / 4 else 0) +
+        if mgwEvent (↑eitherBit) (fun i => decide (i = 0)) fun i => !decide (i = 0) then 1 / 4 else 0) =
+      1 / 4
+
+case true.true
+⊢ ((if mgwEvent (↑eitherBit) (fun i => true) fun i => true then 1 / 4 else 0) +
+          if mgwEvent (↑eitherBit) (fun i => true) fun i => decide (i = 0) then 1 / 4 else 0) +
+        ((if mgwEvent (↑eitherBit) (fun i => true) fun i => !decide (i = 0) then 1 / 4 else 0) +
+          if mgwEvent (↑eitherBit) (fun i => true) fun i => false then 1 / 4 else 0) =
+      3 / 4 ∧
+    ((if mgwEvent (↑eitherBit) (fun i => true) fun i => true then 1 / 4 else 0) +
+        if mgwEvent (↑eitherBit) (fun i => true) fun i => false then 1 / 4 else 0) =
+      1 / 4
+XorAtoms.lean:101:20: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  eventTargetMass parityLaw (↑eitherBit) (parity k).1 (parity k).2
+in the target expression
+  Real.log
+        (eventTargetMass parityLaw (↑eitherBit) (parity k).1 (parity k).2 /
+          (marginal parityLaw (parity k).2 * eventMass parityLaw (↑eitherBit) (parity k).1)) =
+      Real.log (2 / 3) ∧
+    Real.log
+        (eventTargetMass parityLaw (↑eitherBit) (parity k).1 (parity k).2 /
+          (marginal parityLaw (parity k).2 * eventMass parityLaw (↑eitherBit) (parity k).1)) <
+      0
+
+k : Bool × Bool
+he : lower eitherBit = {eitherBit}
+hs : atoms (localNet parityLaw (parity k)) eitherBit = localNet parityLaw (parity k) eitherBit
+ha : eventMass parityLaw (↑eitherBit) (parity k).1 = 3 / 4
+hb : eventTargetMass parityLaw (↑eitherBit) (parity k).1 (parity k).2 = 1 / 4
+hc : marginal parityLaw (parity k).2 = 1 / 2
+⊢ Real.log
+        (eventTargetMass parityLaw (↑eitherBit) (parity k).1 (parity k).2 /
+          (marginal parityLaw (parity k).2 * eventMass parityLaw (↑eitherBit) (parity k).1)) =
+      Real.log (2 / 3) ∧
+    Real.log
+        (eventTargetMass parityLaw (↑eitherBit) (parity k).1 (parity k).2 /
+          (marginal parityLaw (parity k).2 * eventMass parityLaw (↑eitherBit) (parity k).1)) <
+      0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    eitherBit
+  has type
+    Node (Fin 2)
+  but is expected to have type
+    { a // Finset.Nonempty a ∧ (∀ i ∈ a, i.Nonempty) ∧ minimal a }
+  in the application
+    ↑eitherBit
+XorAtoms.lean:110:10: error: This simp argument is unused:
+  Fintype.sum_prod_type
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Fintype.sum_bool]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+XorAtoms.lean:110:33: error: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Fintype.sum_prod_type]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

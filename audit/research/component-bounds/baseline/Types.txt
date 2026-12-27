@@ -1,0 +1,1132 @@
+@PidOrder.covered : {ι : Type u_1} → [Fintype ι] → PidOrder.Node ι → PidOrder.Family ι
+@PidOrder.mem_covered : ∀ {ι : Type u_1} [inst : Fintype ι] {a : PidOrder.Node ι} {x : Finset ι},
+  x ∈ PidOrder.covered a ↔ ∃ j ∈ ↑a, j ⊆ x
+@PidOrder.covers_more : ∀ {ι : Type u_1} [inst : Fintype ι] {a : PidOrder.Node ι} {x y : Finset ι},
+  x ∈ PidOrder.covered a → x ⊆ y → y ∈ PidOrder.covered a
+@PidOrder.full_covered : ∀ {ι : Type u_1} [inst : Fintype ι] (a : PidOrder.Node ι), Finset.univ ∈ PidOrder.covered a
+@PidOrder.empty_uncovered : ∀ {ι : Type u_1} [inst : Fintype ι] (a : PidOrder.Node ι), ∅ ∉ PidOrder.covered a
+@PidOrder.covered_order : ∀ {ι : Type u_1} [inst : Fintype ι] (a b : PidOrder.Node ι),
+  a ≤ b ↔ PidOrder.covered b ⊆ PidOrder.covered a
+@PidOrder.gaps : {ι : Type u_1} → [Fintype ι] → PidOrder.Node ι → PidOrder.Family ι
+@PidOrder.mem_gaps : ∀ {ι : Type u_1} [inst : Fintype ι] {a : PidOrder.Node ι} {x : Finset ι},
+  x ∈ PidOrder.gaps a ↔ x ∉ PidOrder.covered a ∧ ∀ (y : Finset ι), x ⊆ y → y ∉ PidOrder.covered a → y = x
+@PidOrder.extend_gap : ∀ {ι : Type u_1} [inst : Fintype ι] {a : PidOrder.Node ι} {x : Finset ι},
+  x ∉ PidOrder.covered a → ∃ y ∈ PidOrder.gaps a, x ⊆ y
+@PidOrder.gaps_nonempty : ∀ {ι : Type u_1} [inst : Fintype ι] (a : PidOrder.Node ι), Finset.Nonempty (PidOrder.gaps a)
+@PidOrder.no_common_gap : ∀ {ι : Type u_1} [inst : Fintype ι] (a : PidOrder.Node ι),
+  Disjoint (PidOrder.covered a) (PidOrder.gaps a)
+@PidOrder.strict_cross : ∀ {ι : Type u_1} [inst : Fintype ι] {a b : PidOrder.Node ι},
+  b ≤ a → b ≠ a → Finset.Nonempty (PidOrder.gaps a ∩ PidOrder.covered b)
+@PidOrder.firstSets : {ι : Type u_1} → [Fintype ι] → PidOrder.Family ι → PidOrder.Family ι
+@PidOrder.below_first : ∀ {ι : Type u_1} [inst : Fintype ι] {c : PidOrder.Family ι} {x : Finset ι},
+  x ∈ c → ∃ y ∈ PidOrder.firstSets c, y ⊆ x
+@PidOrder.node_exists : ∀ {ι : Type u_1} [inst : Fintype ι] (c : PidOrder.Family ι),
+  Finset.univ ∈ c → ∅ ∉ c → (∀ x ∈ c, ∀ (y : Finset ι), x ⊆ y → y ∈ c) → ∃ a, PidOrder.covered a = c
+@PidOrder.eventSum : {ι : Type u_1} → [Fintype ι] → (Finset ι → ℝ) → PidOrder.Node ι → ℝ
+@PidOrder.exclusions : {ι : Type u_1} → [Fintype ι] → (Finset ι → ℝ) → PidOrder.Node ι → ℝ
+@PidOrder.covered_add : ∀ {ι : Type u_1} [inst : Fintype ι] (a : PidOrder.Node ι) {d : PidOrder.Family ι},
+  d ⊆ PidOrder.gaps a → ∀ x ∈ PidOrder.covered a ∪ d, ∀ (y : Finset ι), x ⊆ y → y ∈ PidOrder.covered a ∪ d
+@PidOrder.extended_sum : ∀ {ι : Type u_1} [inst : Fintype ι] (p : Finset ι → ℝ),
+  ∑ x, p x = 1 →
+    ∀ (a : PidOrder.Node ι) {d : PidOrder.Family ι},
+      d ⊆ PidOrder.gaps a →
+        -Real.log (PidOrder.eventSum p a + ∑ x ∈ d, p x) =
+          ∑ b ∈ PidOrder.lower a, if d ⊆ PidOrder.covered b then PidOrder.atoms (PidOrder.exclusions p) b else 0
+@PidOrder.coefficient : ∀ {ι : Type u_1} [inst : Fintype ι] (a b : PidOrder.Node ι),
+  b ∈ PidOrder.lower a →
+    (∑ d ∈ Finset.powerset (PidOrder.gaps a), if d ⊆ PidOrder.covered b then (-1) ^ d.card else 0) =
+      if b = a then 1 else 0
+@PidOrder.localized : ∀ {ι : Type u_1} [inst : Fintype ι] (p : Finset ι → ℝ),
+  ∑ x, p x = 1 →
+    ∀ (a : PidOrder.Node ι),
+      PidOrder.atoms (PidOrder.exclusions p) a =
+        ∑ d ∈ Finset.powerset (PidOrder.gaps a), (-1) ^ d.card * -Real.log (PidOrder.eventSum p a + ∑ x ∈ d, p x)
+PidOrder.kernel : ℕ → ℝ → ℝ
+PidOrder.kernel_slope : ∀ (n : ℕ) {x : ℝ}, 0 < x → HasDerivAt (PidOrder.kernel n) (-PidOrder.kernel (n + 1) x) x
+@PidOrder.shiftSum : {α : Type u_1} → (α → ℝ) → Finset α → ℕ → ℝ → ℝ
+@PidOrder.shift_insert : ∀ {α : Type u_1} [inst : DecidableEq α] (w : α → ℝ) (s : Finset α) (n : ℕ) (x : ℝ) {i : α},
+  i ∉ s → PidOrder.shiftSum w (insert i s) n x = PidOrder.shiftSum w s n x - PidOrder.shiftSum w s n (x + w i)
+@PidOrder.shift_slope : ∀ {α : Type u_1} {w : α → ℝ} (s : Finset α),
+  (∀ i ∈ s, 0 ≤ w i) →
+    ∀ (n : ℕ) {x : ℝ}, 0 < x → HasDerivAt (PidOrder.shiftSum w s n) (-PidOrder.shiftSum w s (n + 1) x) x
+@PidOrder.integrable_shift : ∀ {α : Type u_1} {w : α → ℝ} (s : Finset α),
+  (∀ i ∈ s, 0 ≤ w i) →
+    ∀ (n : ℕ) {x b : ℝ},
+      0 < x → 0 ≤ b → IntervalIntegrable (fun y => PidOrder.shiftSum w s n (x + y)) MeasureTheory.volume 0 b
+@PidOrder.integrate_shift : ∀ {α : Type u_1} {w : α → ℝ} (s : Finset α),
+  (∀ i ∈ s, 0 ≤ w i) →
+    ∀ (n : ℕ) {x b : ℝ},
+      0 < x →
+        0 ≤ b →
+          ∫ (y : ℝ) in 0..b, PidOrder.shiftSum w s (n + 1) (x + y) =
+            PidOrder.shiftSum w s n x - PidOrder.shiftSum w s n (x + b)
+@PidOrder.nestedBox : {α : Type u_1} → (α → ℝ) → (ℝ → ℝ) → List α → ℝ → ℝ
+@PidOrder.shift_integral : ∀ {α : Type u_1} [inst : DecidableEq α] (w : α → ℝ) (l : List α),
+  l.Nodup →
+    (∀ i ∈ l, 0 ≤ w i) →
+      ∀ (n : ℕ) {x : ℝ},
+        0 < x → PidOrder.shiftSum w l.toFinset n x = PidOrder.nestedBox w (PidOrder.kernel (n + l.length)) l x
+@PidOrder.atom_integral : ∀ {ι : Type u_1} [inst : Fintype ι] (p : Finset ι → ℝ),
+  ∑ x, p x = 1 →
+    (∀ (x : Finset ι), 0 ≤ p x) →
+      ∀ (a : PidOrder.Node ι),
+        0 < PidOrder.eventSum p a →
+          ∀ (l : List (Finset ι)),
+            l.Nodup →
+              l.toFinset = PidOrder.gaps a →
+                PidOrder.atoms (PidOrder.exclusions p) a =
+                  PidOrder.nestedBox p
+                    (fun y => ↑(Finset.card (PidOrder.gaps a) - 1).factorial / y ^ Finset.card (PidOrder.gaps a)) l
+                    (PidOrder.eventSum p a)
+@PidOrder.kernel_positive : ∀ {n : ℕ}, 0 < n → ∀ {x : ℝ}, 0 < x → 0 < PidOrder.kernel n x
+@PidOrder.kernel_decreasing : ∀ {n : ℕ}, 0 < n → ∀ {x y : ℝ}, 0 < x → x ≤ y → PidOrder.kernel n y ≤ PidOrder.kernel n x
+@PidOrder.shift_bounds : ∀ {α : Type u_1} (s : Finset α) (w : α → ℝ),
+  (∀ i ∈ s, 0 ≤ w i) →
+    ∀ (n : ℕ),
+      0 < n + s.card →
+        ∀ {x : ℝ},
+          0 < x →
+            (∏ i ∈ s, w i) * PidOrder.kernel (n + s.card) (x + ∑ i ∈ s, w i) ≤ PidOrder.shiftSum w s n x ∧
+              PidOrder.shiftSum w s n x ≤ (∏ i ∈ s, w i) * PidOrder.kernel (n + s.card) x
+@PidOrder.shift_nonneg : ∀ {α : Type u_1} {s : Finset α},
+  s.Nonempty → ∀ {w : α → ℝ}, (∀ i ∈ s, 0 ≤ w i) → ∀ {x : ℝ}, 0 < x → 0 ≤ PidOrder.shiftSum w s 0 x
+@PidOrder.shift_zero : ∀ {α : Type u_1} {s : Finset α},
+  s.Nonempty → ∀ {w : α → ℝ}, (∀ i ∈ s, 0 ≤ w i) → ∀ {x : ℝ}, 0 < x → (PidOrder.shiftSum w s 0 x = 0 ↔ ∃ i ∈ s, w i = 0)
+@PidOrder.shift_singleton : ∀ {α : Type u_1} (s : Finset α) (w : α → ℝ),
+  (∀ i ∈ s, 0 ≤ w i) → ∀ {x : ℝ}, 0 < x → ∀ i ∈ s, PidOrder.shiftSum w s 0 x ≤ Real.log (1 + w i / x)
+@PidOrder.event_positive : ∀ {ι : Type u_1} [inst : Fintype ι] {p : Finset ι → ℝ},
+  (∀ (i : Finset ι), 0 ≤ p i) → 0 < p Finset.univ → ∀ (a : PidOrder.Node ι), 0 < PidOrder.eventSum p a
+@PidOrder.component_zero : ∀ {ι : Type u_1} [inst : Fintype ι] {p : Finset ι → ℝ},
+  ∑ i, p i = 1 →
+    (∀ (i : Finset ι), 0 ≤ p i) →
+      0 < p Finset.univ →
+        ∀ (a : PidOrder.Node ι), PidOrder.atoms (PidOrder.exclusions p) a = 0 ↔ ∃ i ∈ PidOrder.gaps a, p i = 0
+@PidOrder.component_nonneg : ∀ {ι : Type u_1} [inst : Fintype ι] {p : Finset ι → ℝ},
+  ∑ i, p i = 1 →
+    (∀ (i : Finset ι), 0 ≤ p i) →
+      0 < p Finset.univ → ∀ (a : PidOrder.Node ι), 0 ≤ PidOrder.atoms (PidOrder.exclusions p) a
+@PidOrder.component_positive : ∀ {ι : Type u_1} [inst : Fintype ι] {p : Finset ι → ℝ},
+  ∑ i, p i = 1 →
+    (∀ (i : Finset ι), 0 ≤ p i) →
+      0 < p Finset.univ →
+        ∀ (a : PidOrder.Node ι), 0 < PidOrder.atoms (PidOrder.exclusions p) a ↔ ∀ i ∈ PidOrder.gaps a, 0 < p i
+@PidOrder.one_width_bound : ∀ {ι : Type u_1} [inst : Fintype ι] {p : Finset ι → ℝ},
+  ∑ i, p i = 1 →
+    (∀ (i : Finset ι), 0 ≤ p i) →
+      0 < p Finset.univ →
+        ∀ (a : PidOrder.Node ι),
+          ∀ i ∈ PidOrder.gaps a, PidOrder.atoms (PidOrder.exclusions p) a ≤ Real.log (1 + p i / PidOrder.eventSum p a)
+@PidOrder.rectangle_bounds : ∀ {ι : Type u_1} [inst : Fintype ι] {p : Finset ι → ℝ},
+  ∑ i, p i = 1 →
+    (∀ (i : Finset ι), 0 ≤ p i) →
+      0 < p Finset.univ →
+        ∀ (a : PidOrder.Node ι),
+          have k := Finset.card (PidOrder.gaps a);
+          have C := ↑(k - 1).factorial * ∏ i ∈ PidOrder.gaps a, p i;
+          C / (PidOrder.eventSum p a + ∑ i ∈ PidOrder.gaps a, p i) ^ k ≤ PidOrder.atoms (PidOrder.exclusions p) a ∧
+            PidOrder.atoms (PidOrder.exclusions p) a ≤ C / PidOrder.eventSum p a ^ k
+PidOrder.PatternLaw : (ι : Type u_1) → [Fintype ι] → Type u_1
+@PidOrder.transfer : ∀ {ι : Type u_1} [inst : Fintype ι] (p q : PidOrder.PatternLaw ι),
+  (∀ (i : Finset ι), 0 < q.cell i → 0 < p.cell i) →
+    ∀ (a : PidOrder.Node ι),
+      0 < PidOrder.atoms (PidOrder.exclusions q.cell) a → 0 < PidOrder.atoms (PidOrder.exclusions p.cell) a
+@PidOrder.same : {n : ℕ} →
+  {σ : Fin n → Type u_1} → {τ : Type u_2} → PidOrder.Row σ τ → PidOrder.Row σ τ → Finset (Fin n)
+@PidOrder.covered_iff : ∀ {n : ℕ} {σ : Fin n → Type u_1} {τ : Type u_2} (z x : PidOrder.Row σ τ)
+  (a : PidOrder.Node (Fin n)), PidOrder.same z x ∈ PidOrder.covered a ↔ FaultTolerantInformation.mgwEvent (↑a) z.1 x.1
+@PidOrder.groupLaw : {n : ℕ} →
+  {σ : Fin n → Type u_1} →
+    {τ : Type u_2} →
+      [inst : (i : Fin n) → Fintype (σ i)] →
+        [inst_1 : Fintype τ] →
+          (z : PidOrder.Row σ τ) →
+            (w : PidOrder.Row σ τ → ℝ) →
+              ∑ x, w x = 1 → (∀ (x : PidOrder.Row σ τ), 0 ≤ w x) → 0 < w z → PidOrder.PatternLaw (Fin n)
+@PidOrder.grouped_event : ∀ {n : ℕ} {σ : Fin n → Type u_1} {τ : Type u_2} [inst : (i : Fin n) → Fintype (σ i)]
+  [inst_1 : Fintype τ] (z : PidOrder.Row σ τ) (w : PidOrder.Row σ τ → ℝ) (ht : ∑ x, w x = 1)
+  (hw : ∀ (x : PidOrder.Row σ τ), 0 ≤ w x) (hz : 0 < w z) (a : PidOrder.Node (Fin n)),
+  PidOrder.eventSum (PidOrder.groupLaw z w ht hw hz).cell a =
+    ∑ x with FaultTolerantInformation.mgwEvent (↑a) z.1 x.1, w x
+@PidOrder.marginal_pos : ∀ {n : ℕ} {σ : Fin n → Type u_1} {τ : Type u_2} [inst : (i : Fin n) → Fintype (σ i)]
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (z : PidOrder.Row σ τ),
+  0 < P.mass z → 0 < PidOrder.marginal P z.2
+@PidOrder.restricted : {n : ℕ} →
+  {σ : Fin n → Type u_1} →
+    {τ : Type u_2} →
+      [inst : (i : Fin n) → Fintype (σ i)] →
+        [inst_1 : Fintype τ] → FaultTolerantInformation.FiniteLaw σ τ → PidOrder.Row σ τ → PidOrder.Row σ τ → ℝ
+@PidOrder.restricted_total : ∀ {n : ℕ} {σ : Fin n → Type u_1} {τ : Type u_2} [inst : (i : Fin n) → Fintype (σ i)]
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (z : PidOrder.Row σ τ),
+  0 < P.mass z → ∑ x, PidOrder.restricted P z x = 1
+@PidOrder.restricted_nonneg : ∀ {n : ℕ} {σ : Fin n → Type u_1} {τ : Type u_2} [inst : (i : Fin n) → Fintype (σ i)]
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (z : PidOrder.Row σ τ),
+  0 < P.mass z → ∀ (x : PidOrder.Row σ τ), 0 ≤ PidOrder.restricted P z x
+@PidOrder.restricted_pos : ∀ {n : ℕ} {σ : Fin n → Type u_1} {τ : Type u_2} [inst : (i : Fin n) → Fintype (σ i)]
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (z : PidOrder.Row σ τ),
+  0 < P.mass z → 0 < PidOrder.restricted P z z
+@PidOrder.givenSource : {n : ℕ} →
+  {σ : Fin n → Type u_1} →
+    {τ : Type u_2} →
+      [inst : (i : Fin n) → Fintype (σ i)] →
+        [inst_1 : Fintype τ] →
+          (P : FaultTolerantInformation.FiniteLaw σ τ) →
+            (z : PidOrder.Row σ τ) → 0 < P.mass z → PidOrder.PatternLaw (Fin n)
+@PidOrder.givenTarget : {n : ℕ} →
+  {σ : Fin n → Type u_1} →
+    {τ : Type u_2} →
+      [inst : (i : Fin n) → Fintype (σ i)] →
+        [inst_1 : Fintype τ] →
+          (P : FaultTolerantInformation.FiniteLaw σ τ) →
+            (z : PidOrder.Row σ τ) → 0 < P.mass z → PidOrder.PatternLaw (Fin n)
+@PidOrder.informative : ∀ {n : ℕ} {σ : Fin n → Type u_1} {τ : Type u_2} [inst : (i : Fin n) → Fintype (σ i)]
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (z : PidOrder.Row σ τ) (hz : 0 < P.mass z),
+  PidOrder.positivePart P z = PidOrder.exclusions (PidOrder.givenSource P z hz).cell
+@PidOrder.misinformative : ∀ {n : ℕ} {σ : Fin n → Type u_1} {τ : Type u_2} [inst : (i : Fin n) → Fintype (σ i)]
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (z : PidOrder.Row σ τ) (hz : 0 < P.mass z),
+  PidOrder.negativePart P z = PidOrder.exclusions (PidOrder.givenTarget P z hz).cell
+@PidOrder.conditional_support : ∀ {n : ℕ} {σ : Fin n → Type u_1} {τ : Type u_2} [inst : (i : Fin n) → Fintype (σ i)]
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (z : PidOrder.Row σ τ) (hz : 0 < P.mass z)
+  (i : Finset (Fin n)),
+  PidOrder.marginal P z.2 * (PidOrder.givenTarget P z hz).cell i ≤ (PidOrder.givenSource P z hz).cell i
+@PidOrder.local_nonneg : ∀ {n : ℕ} {σ : Fin n → Type u_1} {τ : Type u_2} [inst : (i : Fin n) → Fintype (σ i)]
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (z : PidOrder.Row σ τ) (a : PidOrder.Node (Fin n)),
+  0 < P.mass z → 0 ≤ PidOrder.atoms (PidOrder.positivePart P z) a ∧ 0 ≤ PidOrder.atoms (PidOrder.negativePart P z) a
+@PidOrder.local_criterion : ∀ {n : ℕ} {σ : Fin n → Type u_1} {τ : Type u_2} [inst : (i : Fin n) → Fintype (σ i)]
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (z : PidOrder.Row σ τ) (a : PidOrder.Node (Fin n))
+  (hz : 0 < P.mass z),
+  (PidOrder.atoms (PidOrder.positivePart P z) a = 0 ↔ ∃ i ∈ PidOrder.gaps a, (PidOrder.givenSource P z hz).cell i = 0) ∧
+    (PidOrder.atoms (PidOrder.negativePart P z) a = 0 ↔ ∃ i ∈ PidOrder.gaps a, (PidOrder.givenTarget P z hz).cell i = 0)
+@PidOrder.local_transfer : ∀ {n : ℕ} {σ : Fin n → Type u_1} {τ : Type u_2} [inst : (i : Fin n) → Fintype (σ i)]
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (z : PidOrder.Row σ τ) (a : PidOrder.Node (Fin n)),
+  0 < P.mass z → 0 < PidOrder.atoms (PidOrder.negativePart P z) a → 0 < PidOrder.atoms (PidOrder.positivePart P z) a
+@PidOrder.weighted_nonneg : ∀ {n : ℕ} {σ : Fin n → Type u_1} {τ : Type u_2} [inst : (i : Fin n) → Fintype (σ i)]
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (z : PidOrder.Row σ τ) (a : PidOrder.Node (Fin n)),
+  0 ≤ P.mass z * PidOrder.atoms (PidOrder.positivePart P z) a ∧
+    0 ≤ P.mass z * PidOrder.atoms (PidOrder.negativePart P z) a
+@PidOrder.mean_nonneg : ∀ {n : ℕ} {σ : Fin n → Type u_1} {τ : Type u_2} [inst : (i : Fin n) → Fintype (σ i)]
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (a : PidOrder.Node (Fin n)),
+  0 ≤ PidOrder.meanPositive P a ∧ 0 ≤ PidOrder.meanNegative P a
+@PidOrder.mean_zero_iff : ∀ {n : ℕ} {σ : Fin n → Type u_1} {τ : Type u_2} [inst : (i : Fin n) → Fintype (σ i)]
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (g : PidOrder.Row σ τ → ℝ),
+  (∀ (x : ((i : Fin n) → σ i) × τ), 0 ≤ P.mass x * g x) →
+    (∑ x, P.mass x * g x = 0 ↔ ∀ (x : ((i : Fin n) → σ i) × τ), 0 < P.mass x → g x = 0)
+@PidOrder.mean_criterion : ∀ {n : ℕ} {σ : Fin n → Type u_1} {τ : Type u_2} [inst : (i : Fin n) → Fintype (σ i)]
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (a : PidOrder.Node (Fin n)),
+  (PidOrder.meanPositive P a = 0 ↔
+      ∀ (x : ((i : Fin n) → σ i) × τ) (hx : 0 < P.mass x),
+        ∃ i ∈ PidOrder.gaps a, (PidOrder.givenSource P x hx).cell i = 0) ∧
+    (PidOrder.meanNegative P a = 0 ↔
+      ∀ (x : ((i : Fin n) → σ i) × τ) (hx : 0 < P.mass x),
+        ∃ i ∈ PidOrder.gaps a, (PidOrder.givenTarget P x hx).cell i = 0)
+@PidOrder.mean_transfer : ∀ {n : ℕ} {σ : Fin n → Type u_1} {τ : Type u_2} [inst : (i : Fin n) → Fintype (σ i)]
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (a : PidOrder.Node (Fin n)),
+  0 < PidOrder.meanNegative P a → 0 < PidOrder.meanPositive P a
+@PidOrder.atoms_equiv : ∀ {α : Type u_1} {β : Type u_2} [inst : Fintype α] [inst_1 : Fintype β]
+  [inst_2 : PartialOrder α] [inst_3 : PartialOrder β] (e : α ≃o β) (c : α → ℝ) (d : β → ℝ),
+  (∀ (a : α), c a = d (e a)) → ∀ (a : α), PidOrder.atoms c a = PidOrder.atoms d (e a)
+@PidOrder.transport : {n m : ℕ} →
+  {σ : Fin n → Type u_1} →
+    {σ' : Fin m → Type u_2} →
+      [inst : (i : Fin n) → Fintype (σ i)] →
+        [inst_1 : (i : Fin m) → Fintype (σ' i)] →
+          {τ : Type u_3} →
+            {τ' : Type u_4} →
+              [inst_2 : Fintype τ] →
+                [inst_3 : Fintype τ'] →
+                  FaultTolerantInformation.FiniteLaw σ τ →
+                    PidOrder.Row σ τ ≃ PidOrder.Row σ' τ' → FaultTolerantInformation.FiniteLaw σ' τ'
+@PidOrder.transport_row : ∀ {n m : ℕ} {σ : Fin n → Type u_1} {σ' : Fin m → Type u_2}
+  [inst : (i : Fin n) → Fintype (σ i)] [inst_1 : (i : Fin m) → Fintype (σ' i)] {τ : Type u_3} {τ' : Type u_4}
+  [inst_2 : Fintype τ] [inst_3 : Fintype τ'] (P : FaultTolerantInformation.FiniteLaw σ τ)
+  (e : PidOrder.Row σ τ ≃ PidOrder.Row σ' τ') (x : PidOrder.Row σ τ), (PidOrder.transport P e).mass (e x) = P.mass x
+@PidOrder.Respects : {n m : ℕ} →
+  {σ : Fin n → Type u_1} →
+    {σ' : Fin m → Type u_2} →
+      {τ : Type u_3} →
+        {τ' : Type u_4} → PidOrder.Row σ τ ≃ PidOrder.Row σ' τ' → PidOrder.Node (Fin n) ≃o PidOrder.Node (Fin m) → Prop
+@PidOrder.renamed_masses : ∀ {n m : ℕ} {σ : Fin n → Type u_1} {σ' : Fin m → Type u_2}
+  [inst : (i : Fin n) → Fintype (σ i)] [inst_1 : (i : Fin m) → Fintype (σ' i)] {τ : Type u_3} {τ' : Type u_4}
+  [inst_2 : Fintype τ] [inst_3 : Fintype τ'] (P : FaultTolerantInformation.FiniteLaw σ τ)
+  (e : PidOrder.Row σ τ ≃ PidOrder.Row σ' τ') (b : PidOrder.Node (Fin n) ≃o PidOrder.Node (Fin m)),
+  PidOrder.Respects e b →
+    ∀ (z : PidOrder.Row σ τ) (a : PidOrder.Node (Fin n)),
+      PidOrder.marginal P z.2 = PidOrder.marginal (PidOrder.transport P e) (e z).2 ∧
+        FaultTolerantInformation.eventMass P (↑a) z.1 =
+            FaultTolerantInformation.eventMass (PidOrder.transport P e) (↑(b a)) (e z).1 ∧
+          FaultTolerantInformation.eventTargetMass P (↑a) z.1 z.2 =
+            FaultTolerantInformation.eventTargetMass (PidOrder.transport P e) (↑(b a)) (e z).1 (e z).2
+@PidOrder.renamed_components : ∀ {n m : ℕ} {σ : Fin n → Type u_1} {σ' : Fin m → Type u_2}
+  [inst : (i : Fin n) → Fintype (σ i)] [inst_1 : (i : Fin m) → Fintype (σ' i)] {τ : Type u_3} {τ' : Type u_4}
+  [inst_2 : Fintype τ] [inst_3 : Fintype τ'] (P : FaultTolerantInformation.FiniteLaw σ τ)
+  (e : PidOrder.Row σ τ ≃ PidOrder.Row σ' τ') (b : PidOrder.Node (Fin n) ≃o PidOrder.Node (Fin m)),
+  PidOrder.Respects e b →
+    ∀ (z : PidOrder.Row σ τ) (a : PidOrder.Node (Fin n)),
+      PidOrder.atoms (PidOrder.positivePart P z) a =
+          PidOrder.atoms (PidOrder.positivePart (PidOrder.transport P e) (e z)) (b a) ∧
+        PidOrder.atoms (PidOrder.negativePart P z) a =
+            PidOrder.atoms (PidOrder.negativePart (PidOrder.transport P e) (e z)) (b a) ∧
+          PidOrder.atoms (PidOrder.localNet P z) a =
+            PidOrder.atoms (PidOrder.localNet (PidOrder.transport P e) (e z)) (b a)
+@PidOrder.renamed_means : ∀ {n m : ℕ} {σ : Fin n → Type u_1} {σ' : Fin m → Type u_2}
+  [inst : (i : Fin n) → Fintype (σ i)] [inst_1 : (i : Fin m) → Fintype (σ' i)] {τ : Type u_3} {τ' : Type u_4}
+  [inst_2 : Fintype τ] [inst_3 : Fintype τ'] (P : FaultTolerantInformation.FiniteLaw σ τ)
+  (e : PidOrder.Row σ τ ≃ PidOrder.Row σ' τ') (b : PidOrder.Node (Fin n) ≃o PidOrder.Node (Fin m)),
+  PidOrder.Respects e b →
+    ∀ (a : PidOrder.Node (Fin n)),
+      PidOrder.meanPositive P a = PidOrder.meanPositive (PidOrder.transport P e) (b a) ∧
+        PidOrder.meanNegative P a = PidOrder.meanNegative (PidOrder.transport P e) (b a) ∧
+          PidOrder.meanAtom P a = PidOrder.meanAtom (PidOrder.transport P e) (b a)
+@PidOrder.branchMap : {α : Type u_1} → {β : Type u_2} → α ≃ β → Finset α ↪ Finset β
+@PidOrder.mem_branch : ∀ {α : Type u_1} {β : Type u_2} (e : α ≃ β) (i : α) (s : Finset α),
+  e i ∈ (PidOrder.branchMap e) s ↔ i ∈ s
+@PidOrder.unmap_branch : ∀ {α : Type u_1} {β : Type u_2} (e : α ≃ β) (s : Finset α),
+  (PidOrder.branchMap e.symm) ((PidOrder.branchMap e) s) = s
+@PidOrder.nodeMap : {α : Type u_1} → {β : Type u_2} → α ≃ β → PidOrder.Node α → PidOrder.Node β
+@PidOrder.mem_nodeMap : ∀ {α : Type u_1} {β : Type u_2} (e : α ≃ β) (a : PidOrder.Node α) (j : Finset β),
+  j ∈ ↑(PidOrder.nodeMap e a) ↔ ∃ i ∈ ↑a, (PidOrder.branchMap e) i = j
+@PidOrder.unmap_node : ∀ {α : Type u_1} {β : Type u_2} (e : α ≃ β) (a : PidOrder.Node α),
+  PidOrder.nodeMap e.symm (PidOrder.nodeMap e a) = a
+@PidOrder.nodeMap_mono : ∀ {α : Type u_1} {β : Type u_2} (e : α ≃ β) {a b : PidOrder.Node α},
+  a ≤ b → PidOrder.nodeMap e a ≤ PidOrder.nodeMap e b
+@PidOrder.nodeIso : {α : Type u_1} → {β : Type u_2} → α ≃ β → PidOrder.Node α ≃o PidOrder.Node β
+@PidOrder.outcomeIso : {n m : ℕ} →
+  {σ : Fin n → Type u_1} →
+    {σ' : Fin m → Type u_2} →
+      {τ : Type u_3} →
+        {τ' : Type u_4} →
+          (e : Fin n ≃ Fin m) → ((i : Fin n) → σ i ≃ σ' (e i)) → τ ≃ τ' → PidOrder.Row σ τ ≃ PidOrder.Row σ' τ'
+@PidOrder.rename_values : ∀ {n m : ℕ} {σ : Fin n → Type u_1} {σ' : Fin m → Type u_2} {τ : Type u_3} {τ' : Type u_4}
+  (e : Fin n ≃ Fin m) (f : (i : Fin n) → σ i ≃ σ' (e i)) (t : τ ≃ τ'),
+  PidOrder.Respects (PidOrder.outcomeIso e f t) (PidOrder.nodeIso e)
+@PidOrder.rename_local : ∀ {n m : ℕ} {σ : Fin n → Type u_1} {σ' : Fin m → Type u_2} {τ : Type u_3} {τ' : Type u_4}
+  (e : Fin n ≃ Fin m) (f : (i : Fin n) → σ i ≃ σ' (e i)) (t : τ ≃ τ') [inst : (i : Fin n) → Fintype (σ i)]
+  [inst_1 : (i : Fin m) → Fintype (σ' i)] [inst_2 : Fintype τ] [inst_3 : Fintype τ']
+  (P : FaultTolerantInformation.FiniteLaw σ τ) (a : PidOrder.Node (Fin n)) (z : PidOrder.Row σ τ),
+  have Q := PidOrder.transport P (PidOrder.outcomeIso e f t);
+  have y := (PidOrder.outcomeIso e f t) z;
+  have b := PidOrder.nodeMap e a;
+  PidOrder.atoms (PidOrder.positivePart P z) a = PidOrder.atoms (PidOrder.positivePart Q y) b ∧
+    PidOrder.atoms (PidOrder.negativePart P z) a = PidOrder.atoms (PidOrder.negativePart Q y) b ∧
+      PidOrder.atoms (PidOrder.localNet P z) a = PidOrder.atoms (PidOrder.localNet Q y) b
+@PidOrder.rename_average : ∀ {n m : ℕ} {σ : Fin n → Type u_1} {σ' : Fin m → Type u_2} {τ : Type u_3} {τ' : Type u_4}
+  (e : Fin n ≃ Fin m) (f : (i : Fin n) → σ i ≃ σ' (e i)) (t : τ ≃ τ') [inst : (i : Fin n) → Fintype (σ i)]
+  [inst_1 : (i : Fin m) → Fintype (σ' i)] [inst_2 : Fintype τ] [inst_3 : Fintype τ']
+  (P : FaultTolerantInformation.FiniteLaw σ τ) (a : PidOrder.Node (Fin n)),
+  have Q := PidOrder.transport P (PidOrder.outcomeIso e f t);
+  have b := PidOrder.nodeMap e a;
+  PidOrder.meanPositive P a = PidOrder.meanPositive Q b ∧
+    PidOrder.meanNegative P a = PidOrder.meanNegative Q b ∧ PidOrder.meanAtom P a = PidOrder.meanAtom Q b
+@PidOrder.posterior_prior : ∀ {n : ℕ} {σ : Fin n → Type u_1} [inst : (i : Fin n) → Fintype (σ i)] {τ : Type u_2}
+  [inst_1 : Fintype τ] (P : FaultTolerantInformation.FiniteLaw σ τ) (z : PidOrder.Row σ τ) (a : PidOrder.Node (Fin n)),
+  0 < P.mass z →
+    0 < PidOrder.forecast P (↑a) z.1 z.2 ∧
+      0 < PidOrder.marginal P z.2 ∧
+        PidOrder.localNet P z a = Real.log (PidOrder.forecast P (↑a) z.1 z.2 / PidOrder.marginal P z.2)
+PidOrder.BitRow : Type
+PidOrder.parity : Bool × Bool → PidOrder.BitRow
+PidOrder.parityLaw : FaultTolerantInformation.FiniteLaw (fun x => Bool) Bool
+PidOrder.eitherBit : PidOrder.Node (Fin 2)
+PidOrder.either_contains : ∀ (s : Finset (Fin 2)), s ∈ ↑PidOrder.eitherBit ↔ ∃ i, s = {i}
+PidOrder.either_low : ∀ (b : PidOrder.Node (Fin 2)), PidOrder.eitherBit ≤ b
+PidOrder.either_event : ∀ (x y : PidOrder.BitRow),
+  FaultTolerantInformation.mgwEvent (↑PidOrder.eitherBit) x.1 y.1 ↔ y.1 0 = x.1 0 ∨ y.1 1 = x.1 1
+PidOrder.parity_mean : ∀ (f : PidOrder.BitRow → ℝ),
+  ∑ x, PidOrder.parityLaw.mass x * f x = ∑ k, 1 / 4 * f (PidOrder.parity k)
+PidOrder.parity_filtered : ∀ (p : PidOrder.BitRow → Prop) [inst : DecidablePred p],
+  ∑ x with p x, PidOrder.parityLaw.mass x = ∑ k, if p (PidOrder.parity k) then 1 / 4 else 0
+PidOrder.parity_supported : ∀ (k : Bool × Bool), 0 < PidOrder.parityLaw.mass (PidOrder.parity k)
+PidOrder.parity_masses : ∀ (k : Bool × Bool),
+  FaultTolerantInformation.eventMass PidOrder.parityLaw (↑PidOrder.eitherBit) (PidOrder.parity k).1 = 3 / 4 ∧
+    FaultTolerantInformation.eventTargetMass PidOrder.parityLaw (↑PidOrder.eitherBit) (PidOrder.parity k).1
+          (PidOrder.parity k).2 =
+        1 / 4 ∧
+      PidOrder.marginal PidOrder.parityLaw (PidOrder.parity k).2 = 1 / 2
+PidOrder.negative_local : ∀ (k : Bool × Bool),
+  PidOrder.atoms (PidOrder.localNet PidOrder.parityLaw (PidOrder.parity k)) PidOrder.eitherBit = Real.log (2 / 3) ∧
+    PidOrder.atoms (PidOrder.localNet PidOrder.parityLaw (PidOrder.parity k)) PidOrder.eitherBit < 0
+PidOrder.negative_mean : PidOrder.meanAtom PidOrder.parityLaw PidOrder.eitherBit = Real.log (2 / 3) ∧
+  PidOrder.meanAtom PidOrder.parityLaw PidOrder.eitherBit < 0
+PidOrder.upperTwo : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ
+PidOrder.upperFour : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ
+PidOrder.secondFactor : ℕ → ℝ → ℝ → ℝ
+PidOrder.fourthFactor : ℕ → ℝ → ℝ → ℝ → ℝ
+PidOrder.rate : ℕ → ℝ → ℝ
+PidOrder.steps : ℕ → ℝ → ℝ
+PidOrder.comparison : ℕ → ℝ → ℝ → ℝ
+PidOrder.steps_identity : ∀ (n : ℕ) {d : ℝ}, 0 ≤ d → d * PidOrder.steps n d = 1 - (1 + d)⁻¹ ^ n
+PidOrder.comparison_identity : ∀ (k : ℕ) (c : ℝ) {d : ℝ},
+  0 ≤ d → d * PidOrder.comparison k c d = c * d ^ 2 * (1 + (1 + 2 * d)⁻¹ ^ (k + 4)) - (1 - (1 + d)⁻¹ ^ (k + 2))
+@PidOrder.inv_shift : ∀ {u : ℝ}, 0 < u → ∀ (x : ℝ) (n : ℕ), (1 + x / u)⁻¹ ^ n = u ^ n / (u + x) ^ n
+PidOrder.upperTwo_scaled : ∀ (k : ℕ) (C : ℝ) {u μ : ℝ},
+  0 < u →
+    0 < μ →
+      ∀ (v : ℝ),
+        PidOrder.upperTwo k C u μ v = C / u ^ k * ((1 + μ / u)⁻¹ ^ k + PidOrder.secondFactor k μ v * (μ / u) ^ 2)
+PidOrder.upperFour_scaled : ∀ (k : ℕ) (C : ℝ) {u μ v : ℝ},
+  0 < u →
+    0 < μ →
+      0 < v →
+        ∀ (m : ℝ),
+          PidOrder.upperFour k C u μ v m =
+            C / u ^ k *
+              ((1 + μ / u)⁻¹ ^ k +
+                PidOrder.secondFactor k μ v * (μ / u) ^ 2 *
+                  ((1 + μ / u)⁻¹ ^ (k + 2) +
+                    PidOrder.fourthFactor k μ v m * (μ / u) ^ 2 * (1 + (1 + 2 * (μ / u))⁻¹ ^ (k + 4))))
+PidOrder.endpoint_difference : ∀ (k : ℕ) (C : ℝ) {u μ v : ℝ},
+  0 < u →
+    0 < μ →
+      0 < v →
+        ∀ (m : ℝ),
+          PidOrder.upperFour k C u μ v m - PidOrder.upperTwo k C u μ v =
+            C / u ^ k * PidOrder.secondFactor k μ v * (μ / u) ^ 3 *
+              PidOrder.comparison k (PidOrder.fourthFactor k μ v m) (μ / u)
+@PidOrder.multiplier_positive : ∀ {k : ℕ},
+  0 < k → ∀ {C u μ v : ℝ}, 0 < C → 0 < u → 0 < μ → 0 < v → 0 < C / u ^ k * PidOrder.secondFactor k μ v * (μ / u) ^ 3
+@PidOrder.endpoint_comparison : ∀ {k : ℕ},
+  0 < k →
+    ∀ {C u μ v : ℝ},
+      0 < C →
+        0 < u →
+          0 < μ →
+            0 < v →
+              ∀ (m : ℝ),
+                PidOrder.upperFour k C u μ v m ≤ PidOrder.upperTwo k C u μ v ↔
+                  PidOrder.fourthFactor k μ v m * PidOrder.rate (k + 4) (μ / u) ≤ PidOrder.steps (k + 2) (μ / u)
+PidOrder.rate_deriv : ∀ (n : ℕ) {d : ℝ},
+  0 ≤ d → HasDerivAt (PidOrder.rate (n + 1)) (((1 + 2 * d) ^ (n + 2) + 1 - ↑n * 2 * d) / (1 + 2 * d) ^ (n + 2)) d
+PidOrder.rate_strict : ∀ (n : ℕ), StrictMonoOn (PidOrder.rate (n + 1)) (Set.Ici 0)
+PidOrder.steps_anti : ∀ (n : ℕ), AntitoneOn (PidOrder.steps n) (Set.Ici 0)
+PidOrder.comparison_strict : ∀ (k : ℕ) {c : ℝ}, 0 < c → StrictMonoOn (PidOrder.comparison k c) (Set.Ici 0)
+PidOrder.comparison_zero : ∀ (k : ℕ) (c : ℝ), PidOrder.comparison k c 0 < 0
+PidOrder.comparison_continuous : ∀ (k : ℕ) (c : ℝ), ContinuousOn (PidOrder.comparison k c) (Set.Ici 0)
+PidOrder.comparison_positive : ∀ (k : ℕ) {c d : ℝ}, 0 < c → 0 ≤ d → ↑k + 2 < c * d → 0 < PidOrder.comparison k c d
+PidOrder.unique_threshold : ∀ (k : ℕ) {c : ℝ}, 0 < c → ∃! d, 0 < d ∧ PidOrder.comparison k c d = 0
+PidOrder.threshold_sides : ∀ (k : ℕ) {c d x : ℝ},
+  0 < c →
+    0 < d →
+      PidOrder.comparison k c d = 0 →
+        0 < x → (x < d → PidOrder.comparison k c x < 0) ∧ (d < x → 0 < PidOrder.comparison k c x)
+@PidOrder.moment_factors : ∀ {k : ℕ},
+  0 < k →
+    ∀ {μ v m : ℝ},
+      0 < μ →
+        0 < v →
+          0 ≤ m →
+            (k = 1 → 5 * m = 9 * v ^ 2) →
+              m ≤ 3 * v ^ 2 →
+                0 ≤ PidOrder.fourthFactor k μ v m ∧
+                  PidOrder.fourthFactor k μ v m ≤ PidOrder.secondFactor k μ v ∧
+                    2 * ↑k * PidOrder.fourthFactor k μ v m ≤ (↑k + 2) * PidOrder.secondFactor k μ v
+@PidOrder.compare_factors : ∀ {k : ℕ} {c B t : ℝ},
+  0 < k → c ≤ B → 2 * ↑k * c ≤ (↑k + 2) * B → 0 ≤ t → t ≤ 1 → c * (1 + t) ≤ (1 + 2 * t / ↑k) * B
+@PidOrder.cutoff_ineq : ∀ {k : ℕ} {x t : ℝ},
+  0 < k → 0 < x → x < 1 → t ≤ x ^ (k + 1) → (1 + 2 * t / ↑k) * (1 - x ^ k) < 1 - x ^ (k + 2)
+@PidOrder.cutoff_data : ∀ {k : ℕ} {d : ℝ},
+  0 < d → 0 < (1 + d)⁻¹ ∧ (1 + d)⁻¹ < 1 ∧ 0 < (1 + 2 * d)⁻¹ ^ (k + 4) ∧ (1 + 2 * d)⁻¹ ^ (k + 4) ≤ (1 + d)⁻¹ ^ (k + 1)
+@PidOrder.compare_cutoff : ∀ {k : ℕ},
+  0 < k →
+    ∀ {B c d : ℝ},
+      0 < d → c ≤ B → 2 * ↑k * c ≤ (↑k + 2) * B → (1 + d)⁻¹ ^ k + B * d ^ 2 ≤ 1 → PidOrder.comparison k c d < 0
+@PidOrder.upperFour_strict : ∀ {k : ℕ},
+  0 < k →
+    ∀ {C u μ v m : ℝ},
+      0 < C →
+        0 < u →
+          0 < μ →
+            0 < v →
+              0 ≤ m →
+                (k = 1 → 5 * m = 9 * v ^ 2) →
+                  m ≤ 3 * v ^ 2 →
+                    PidOrder.upperTwo k C u μ v ≤ C / u ^ k →
+                      PidOrder.upperFour k C u μ v m < PidOrder.upperTwo k C u μ v
+@PidOrder.two_redundant : ∀ {k : ℕ},
+  0 < k →
+    ∀ {C u μ v m : ℝ},
+      0 < C →
+        0 < u →
+          0 < μ →
+            0 < v →
+              0 ≤ m →
+                (k = 1 → 5 * m = 9 * v ^ 2) →
+                  m ≤ 3 * v ^ 2 →
+                    min (min (C / u ^ k) (PidOrder.upperFour k C u μ v m)) (PidOrder.upperTwo k C u μ v) =
+                      min (C / u ^ k) (PidOrder.upperFour k C u μ v m)
+@PidOrder.halfRange : {α : Type u_1} → Finset α → (α → ℝ) → ℝ
+@PidOrder.variance : {α : Type u_1} → Finset α → (α → ℝ) → ℝ
+@PidOrder.centralFour : {α : Type u_1} → Finset α → (α → ℝ) → ℝ
+@PidOrder.fourth_sum_le : ∀ {α : Type u_1} (s : Finset α) (w : α → ℝ), ∑ i ∈ s, w i ^ 4 ≤ (∑ i ∈ s, w i ^ 2) ^ 2
+@PidOrder.fourth_positive : ∀ {α : Type u_1} (s : Finset α) (w : α → ℝ),
+  0 < PidOrder.variance s w → 0 < PidOrder.centralFour s w ∧ PidOrder.centralFour s w ≤ 3 * PidOrder.variance s w ^ 2
+@PidOrder.fourth_one : ∀ {α : Type u_1} (s : Finset α) (w : α → ℝ),
+  s.card = 1 → 5 * PidOrder.centralFour s w = 9 * PidOrder.variance s w ^ 2
+@PidOrder.fourth_support : ∀ {α : Type u_1} (s : Finset α) (w : α → ℝ),
+  (∀ i ∈ s, 0 ≤ w i) → PidOrder.centralFour s w ≤ PidOrder.variance s w * PidOrder.halfRange s w ^ 2
+@PidOrder.valid_factors : ∀ {α : Type u_1} {s : Finset α},
+  s.Nonempty →
+    ∀ {w : α → ℝ},
+      (∀ i ∈ s, 0 < w i) →
+        0 < PidOrder.halfRange s w ∧
+          0 < PidOrder.variance s w ∧
+            0 < PidOrder.fourthFactor s.card (PidOrder.halfRange s w) (PidOrder.variance s w) (PidOrder.centralFour s w)
+@PidOrder.upper_minimum : ∀ {ι : Type u_1} [inst : Fintype ι] {p : Finset ι → ℝ},
+  ∑ i, p i = 1 →
+    (∀ (i : Finset ι), 0 ≤ p i) →
+      0 < p Finset.univ →
+        ∀ (a : PidOrder.Node ι),
+          0 < PidOrder.atoms (PidOrder.exclusions p) a →
+            have s := PidOrder.gaps a;
+            have k := Finset.card s;
+            have C := ↑(k - 1).factorial * ∏ i ∈ s, p i;
+            have u := PidOrder.eventSum p a;
+            have μ := PidOrder.halfRange s p;
+            have v := PidOrder.variance s p;
+            have m := PidOrder.centralFour s p;
+            min (min (C / u ^ k) (PidOrder.upperFour k C u μ v m)) (PidOrder.upperTwo k C u μ v) =
+              min (C / u ^ k) (PidOrder.upperFour k C u μ v m)
+@PidOrder.derivative_order : ∀ {a b : ℝ},
+  a ≤ b →
+    ∀ {f g f' g' : ℝ → ℝ},
+      (∀ x ∈ Set.Icc a b, HasDerivAt f (f' x) x) →
+        (∀ x ∈ Set.Icc a b, HasDerivAt g (g' x) x) → (∀ x ∈ Set.Icc a b, f' x ≤ g' x) → f b - f a ≤ g b - g a
+PidOrder.paired : ℕ → ℝ → ℝ → ℝ
+PidOrder.offsetSlope : ℕ → ℝ → ℝ → ℝ
+PidOrder.paired_deriv : ∀ (k : ℕ) {c x : ℝ},
+  0 ≤ x → x < c → HasDerivAt (PidOrder.paired k c) (PidOrder.offsetSlope (k + 1) c x) x
+PidOrder.offsetSlope_deriv : ∀ (k : ℕ) {c x : ℝ},
+  0 ≤ x → x < c → HasDerivAt (PidOrder.offsetSlope k c) (PidOrder.paired (k + 1) c x) x
+PidOrder.paired_mono : ∀ (k : ℕ) {c a b : ℝ}, 0 ≤ a → a ≤ b → b < c → PidOrder.paired k c a ≤ PidOrder.paired k c b
+PidOrder.paired_zero : ∀ (k : ℕ) (c : ℝ), PidOrder.paired k c 0 = PidOrder.kernel k c
+PidOrder.twice_derivative : ∀ (k : ℕ) {c μ σ b d : ℝ},
+  μ < c →
+    (∀ x ∈ Set.Icc 0 μ, σ * PidOrder.paired (k + 2) c x ≤ b + d * x ^ 2 / 2) →
+      ∀ {x : ℝ}, -μ ≤ x → x ≤ μ → σ * PidOrder.paired k c x ≤ σ * PidOrder.kernel k c + b * x ^ 2 / 2 + d * x ^ 4 / 24
+PidOrder.majorant : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ
+PidOrder.primitive : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ
+PidOrder.primitive_deriv : ∀ (a b d v m x : ℝ),
+  HasDerivAt (PidOrder.primitive a b d v m) (PidOrder.majorant a b d v m x) x
+PidOrder.polynomial_step : ∀ (a b d v m x w : ℝ),
+  PidOrder.primitive a b d v m (x + w / 2) - PidOrder.primitive a b d v m (x - w / 2) =
+    w * PidOrder.majorant a b d (v + w ^ 2 / 12) (m + v * w ^ 2 / 2 + w ^ 4 / 80) x
+@PidOrder.half_insert : ∀ {α : Type u_1} [inst : DecidableEq α] (s : Finset α) (w : α → ℝ) {i : α},
+  i ∉ s → PidOrder.halfRange (insert i s) w = PidOrder.halfRange s w + w i / 2
+@PidOrder.variance_insert : ∀ {α : Type u_1} [inst : DecidableEq α] (s : Finset α) (w : α → ℝ) {i : α},
+  i ∉ s → PidOrder.variance (insert i s) w = PidOrder.variance s w + w i ^ 2 / 12
+@PidOrder.fourth_insert : ∀ {α : Type u_1} [inst : DecidableEq α] (s : Finset α) (w : α → ℝ) {i : α},
+  i ∉ s →
+    PidOrder.centralFour (insert i s) w = PidOrder.centralFour s w + PidOrder.variance s w * w i ^ 2 / 2 + w i ^ 4 / 80
+@PidOrder.step_scaled : ∀ {α : Type u_1} [inst : DecidableEq α] (s : Finset α) (w : α → ℝ) {i : α},
+  i ∉ s →
+    ∀ (a b d x : ℝ),
+      (∏ j ∈ s, w j) * PidOrder.primitive a b d (PidOrder.variance s w) (PidOrder.centralFour s w) (x + w i / 2) -
+          (∏ j ∈ s, w j) * PidOrder.primitive a b d (PidOrder.variance s w) (PidOrder.centralFour s w) (x - w i / 2) =
+        (∏ j ∈ insert i s, w j) *
+          PidOrder.majorant a b d (PidOrder.variance (insert i s) w) (PidOrder.centralFour (insert i s) w) x
+@PidOrder.shiftPair : {α : Type u_1} → Finset α → (α → ℝ) → ℕ → ℝ → ℝ → ℝ
+@PidOrder.shiftPrimitive : {α : Type u_1} → Finset α → (α → ℝ) → ℕ → ℝ → ℝ → ℝ
+@PidOrder.shiftPrimitive_deriv : ∀ {α : Type u_1} (s : Finset α) (w : α → ℝ),
+  (∀ i ∈ s, 0 ≤ w i) →
+    ∀ (n : ℕ) {c x : ℝ},
+      0 < c - PidOrder.halfRange s w - x →
+        0 < c - PidOrder.halfRange s w + x →
+          HasDerivAt (PidOrder.shiftPrimitive s w n c) (PidOrder.shiftPair s w (n + 1) c x) x
+@PidOrder.shiftPrimitive_difference : ∀ {α : Type u_1} [inst : DecidableEq α] (s : Finset α) (w : α → ℝ) {i : α},
+  i ∉ s →
+    ∀ (n : ℕ) (c x : ℝ),
+      PidOrder.shiftPrimitive s w n c (x + w i / 2) - PidOrder.shiftPrimitive s w n c (x - w i / 2) =
+        PidOrder.shiftPair (insert i s) w n c x
+@PidOrder.shift_majorant : ∀ {α : Type u_1} (s : Finset α) (w : α → ℝ),
+  (∀ i ∈ s, 0 ≤ w i) →
+    ∀ {k n : ℕ},
+      n + s.card = k →
+        ∀ {c μ σ a b d : ℝ},
+          μ < c →
+            (∀ (y : ℝ), -μ ≤ y → y ≤ μ → σ * PidOrder.paired k c y ≤ a + b * y ^ 2 / 2 + d * y ^ 4 / 24) →
+              ∀ {x : ℝ},
+                -μ + PidOrder.halfRange s w ≤ x →
+                  x ≤ μ - PidOrder.halfRange s w →
+                    σ * PidOrder.shiftPair s w n c x ≤
+                      (∏ j ∈ s, w j) * PidOrder.majorant a b d (PidOrder.variance s w) (PidOrder.centralFour s w) x
+@PidOrder.centered_majorant : ∀ {α : Type u_1} (s : Finset α) (w : α → ℝ),
+  (∀ i ∈ s, 0 ≤ w i) →
+    ∀ {u : ℝ},
+      0 < u →
+        ∀ (σ a b d : ℝ),
+          (∀ (y : ℝ),
+              -PidOrder.halfRange s w ≤ y →
+                y ≤ PidOrder.halfRange s w →
+                  σ * PidOrder.paired s.card (u + PidOrder.halfRange s w) y ≤ a + b * y ^ 2 / 2 + d * y ^ 4 / 24) →
+            σ * PidOrder.shiftSum w s 0 u ≤
+              (∏ j ∈ s, w j) * (a + b * PidOrder.variance s w / 2 + d * PidOrder.centralFour s w / 24)
+PidOrder.paired_second : ∀ (k : ℕ) {c μ σ b : ℝ},
+  μ < c →
+    (∀ x ∈ Set.Icc 0 μ, σ * PidOrder.paired (k + 2) c x ≤ b) →
+      ∀ {x : ℝ}, -μ ≤ x → x ≤ μ → σ * PidOrder.paired k c x ≤ σ * PidOrder.kernel k c + b * x ^ 2 / 2 + 0 * x ^ 4 / 24
+PidOrder.paired_fourth : ∀ (k : ℕ) {c μ σ d : ℝ},
+  μ < c →
+    (∀ x ∈ Set.Icc 0 μ, σ * PidOrder.paired (k + 4) c x ≤ d) →
+      ∀ {x : ℝ},
+        -μ ≤ x →
+          x ≤ μ →
+            σ * PidOrder.paired k c x ≤
+              σ * PidOrder.kernel k c + σ * PidOrder.kernel (k + 2) c * x ^ 2 / 2 + d * x ^ 4 / 24
+PidOrder.paired_lower : ∀ (k : ℕ) {x u μ : ℝ},
+  0 < u → x ∈ Set.Icc 0 μ → -1 * PidOrder.paired k (u + μ) x ≤ -PidOrder.kernel k (u + μ)
+PidOrder.paired_upper : ∀ (k : ℕ) {x u μ : ℝ},
+  0 < u → x ∈ Set.Icc 0 μ → 1 * PidOrder.paired k (u + μ) x ≤ PidOrder.paired k (u + μ) μ
+PidOrder.paired_cap : ∀ (k : ℕ), 0 < k → ∀ {u μ : ℝ}, 0 < u → 0 ≤ μ → PidOrder.paired k (u + μ) μ ≤ PidOrder.kernel k u
+@PidOrder.shift_second : ∀ {α : Type u_1} (s : Finset α) (w : α → ℝ),
+  (∀ i ∈ s, 0 ≤ w i) →
+    ∀ {u : ℝ},
+      0 < u →
+        have k := s.card;
+        have μ := PidOrder.halfRange s w;
+        have v := PidOrder.variance s w;
+        have P := ∏ i ∈ s, w i;
+        P * (PidOrder.kernel k (u + μ) + PidOrder.kernel (k + 2) (u + 2 * μ) * v / 2) ≤ PidOrder.shiftSum w s 0 u ∧
+          PidOrder.shiftSum w s 0 u ≤ P * (PidOrder.kernel k (u + μ) + PidOrder.kernel (k + 2) u * v / 2)
+@PidOrder.shift_fourth : ∀ {α : Type u_1} (s : Finset α) (w : α → ℝ),
+  (∀ i ∈ s, 0 ≤ w i) →
+    ∀ {u : ℝ},
+      0 < u →
+        have k := s.card;
+        have μ := PidOrder.halfRange s w;
+        have m := PidOrder.centralFour s w;
+        have P := ∏ i ∈ s, w i;
+        have r := PidOrder.kernel k (u + μ) + PidOrder.kernel (k + 2) (u + μ) * PidOrder.variance s w / 2;
+        P * (r + PidOrder.kernel (k + 4) (u + μ) * m / 24) ≤ PidOrder.shiftSum w s 0 u ∧
+          PidOrder.shiftSum w s 0 u ≤ P * (r + PidOrder.paired (k + 4) (u + μ) μ * m / 24)
+@PidOrder.kernel_orders : ∀ {k : ℕ},
+  0 < k →
+    ∀ (x : ℝ),
+      have F := ↑(k - 1).factorial;
+      PidOrder.kernel k x = F / x ^ k ∧
+        PidOrder.kernel (k + 2) x = F * ↑k * (↑k + 1) / x ^ (k + 2) ∧
+          PidOrder.kernel (k + 4) x = F * ↑k * (↑k + 1) * (↑k + 2) * (↑k + 3) / x ^ (k + 4)
+@PidOrder.second_formula : ∀ {k : ℕ},
+  0 < k →
+    ∀ (P u μ v : ℝ),
+      P * (PidOrder.kernel k (u + μ) + PidOrder.kernel (k + 2) u * v / 2) =
+        PidOrder.upperTwo k (↑(k - 1).factorial * P) u μ v
+@PidOrder.fourth_formula : ∀ {k : ℕ},
+  0 < k →
+    ∀ (P u μ v m : ℝ),
+      P *
+          (PidOrder.kernel k (u + μ) + PidOrder.kernel (k + 2) (u + μ) * v / 2 +
+            PidOrder.paired (k + 4) (u + μ) μ * m / 24) =
+        PidOrder.upperFour k (↑(k - 1).factorial * P) u μ v m
+@PidOrder.atom_intervals : ∀ {ι : Type u_1} [inst : Fintype ι] {p : Finset ι → ℝ},
+  ∑ i, p i = 1 →
+    (∀ (i : Finset ι), 0 ≤ p i) →
+      0 < p Finset.univ →
+        ∀ (a : PidOrder.Node ι),
+          have s := PidOrder.gaps a;
+          have k := Finset.card s;
+          have P := ∏ i ∈ s, p i;
+          have C := ↑(k - 1).factorial * P;
+          have u := PidOrder.eventSum p a;
+          have μ := PidOrder.halfRange s p;
+          have v := PidOrder.variance s p;
+          have m := PidOrder.centralFour s p;
+          have z := PidOrder.atoms (PidOrder.exclusions p) a;
+          have r := PidOrder.kernel k (u + μ) + PidOrder.kernel (k + 2) (u + μ) * v / 2;
+          P * (PidOrder.kernel k (u + μ) + PidOrder.kernel (k + 2) (u + 2 * μ) * v / 2) ≤ z ∧
+            z ≤ PidOrder.upperTwo k C u μ v ∧
+              P * (r + PidOrder.kernel (k + 4) (u + μ) * m / 24) ≤ z ∧ z ≤ PidOrder.upperFour k C u μ v m
+@PidOrder.atom_envelope : ∀ {ι : Type u_1} [inst : Fintype ι] {p : Finset ι → ℝ},
+  ∑ i, p i = 1 →
+    (∀ (i : Finset ι), 0 ≤ p i) →
+      0 < p Finset.univ →
+        ∀ (a : PidOrder.Node ι),
+          0 < PidOrder.atoms (PidOrder.exclusions p) a →
+            have s := PidOrder.gaps a;
+            have k := Finset.card s;
+            have C := ↑(k - 1).factorial * ∏ i ∈ s, p i;
+            have u := PidOrder.eventSum p a;
+            have μ := PidOrder.halfRange s p;
+            have v := PidOrder.variance s p;
+            have m := PidOrder.centralFour s p;
+            have h := min (C / u ^ k) (PidOrder.upperFour k C u μ v m);
+            PidOrder.atoms (PidOrder.exclusions p) a ≤ h ∧ min h (PidOrder.upperTwo k C u μ v) = h
+PidOrder.differences : ℕ → (ℝ → ℝ) → Prop
+@PidOrder.differences_nonneg : ∀ {n : ℕ} {f : ℝ → ℝ}, PidOrder.differences n f → ∀ x ∈ Set.Icc 0 1, 0 ≤ f x
+PidOrder.differences_const : ∀ (n : ℕ) {c : ℝ}, 0 ≤ c → PidOrder.differences n fun x => c
+PidOrder.differences_var : ∀ (n : ℕ), PidOrder.differences n fun x => x
+@PidOrder.differences_add : ∀ {n : ℕ} {f h : ℝ → ℝ},
+  PidOrder.differences n f → PidOrder.differences n h → PidOrder.differences n fun x => f x + h x
+@PidOrder.differences_mul : ∀ {n : ℕ} {f h : ℝ → ℝ},
+  PidOrder.differences n f → PidOrder.differences n h → PidOrder.differences n fun x => f x * h x
+@PidOrder.differences_pow : ∀ {n : ℕ} {f : ℝ → ℝ},
+  PidOrder.differences n f → ∀ (k : ℕ), PidOrder.differences n fun x => f x ^ k
+@PidOrder.pole_positive : ∀ {t x : ℝ}, 0 ≤ t → t < 1 → x ∈ Set.Icc 0 1 → 0 < 1 - t * x
+PidOrder.differences_inverse : ∀ (n : ℕ) {t : ℝ}, 0 ≤ t → t < 1 → PidOrder.differences n fun x => (1 - t * x)⁻¹
+@PidOrder.interpolate : ∀ {f : ℝ → ℝ},
+  PidOrder.differences 3 f →
+    ∀ {p e : ℝ},
+      p ∈ Set.Icc 0 1 →
+        e ∈ Set.Icc 0 1 →
+          ∃ A B D j,
+            (∀ x ∈ Set.Icc 0 1, 0 ≤ j x) ∧ ∀ x ∈ Set.Icc 0 1, f x = A + B * x + D * x ^ 2 + (x - p) ^ 2 * (x - e) * j x
+PidOrder.rule : ℝ → ℝ → ℝ → (ℝ → ℝ) → ℝ
+PidOrder.admissible : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → Prop
+@PidOrder.quadratic_bound : ∀ {f : ℝ → ℝ},
+  PidOrder.differences 3 f →
+    ∀ {a b σ p e l : ℝ},
+      PidOrder.admissible a b σ p e l →
+        ∃ A B D, (∀ x ∈ Set.Icc 0 1, σ * f x ≤ A + B * x + D * x ^ 2) ∧ A + B * a + D * b = σ * PidOrder.rule p e l f
+PidOrder.lowRule : ℝ → ℝ → (ℝ → ℝ) → ℝ
+PidOrder.highRule : ℝ → ℝ → (ℝ → ℝ) → ℝ
+PidOrder.interiorMoments : ℝ → ℝ → Prop
+@PidOrder.lower_valid : ∀ {a b : ℝ}, PidOrder.interiorMoments a b → PidOrder.admissible a b (-1) (b / a) 0 (a ^ 2 / b)
+@PidOrder.upper_valid : ∀ {a b : ℝ},
+  PidOrder.interiorMoments a b → PidOrder.admissible a b 1 ((a - b) / (1 - a)) 1 ((1 - a) ^ 2 / (1 - 2 * a + b))
+@PidOrder.sq_sum_strict : ∀ {α : Type u_1} {s : Finset α},
+  1 < s.card → ∀ (w : α → ℝ), (∀ i ∈ s, 0 < w i) → ∑ i ∈ s, w i ^ 2 < (∑ i ∈ s, w i) ^ 2
+@PidOrder.cross_upper : ∀ {α : Type u_1} (s : Finset α) (w : α → ℝ),
+  (∀ i ∈ s, 0 ≤ w i) →
+    have T := ∑ i ∈ s, w i ^ 2;
+    T ^ 2 - ∑ i ∈ s, w i ^ 4 ≤ T * ((∑ i ∈ s, w i) ^ 2 - T)
+@PidOrder.widthMean : {α : Type u_1} → Finset α → (α → ℝ) → ℝ
+@PidOrder.widthSecond : {α : Type u_1} → Finset α → (α → ℝ) → ℝ
+@PidOrder.scaled_moments : ∀ {α : Type u_1} (s : Finset α) (w : α → ℝ),
+  have S := ∑ i ∈ s, w i;
+  have T := ∑ i ∈ s, w i ^ 2;
+  have U := ∑ i ∈ s, w i ^ 4;
+  3 * PidOrder.widthMean s w = T / S ^ 2 ∧ 5 * PidOrder.widthSecond s w = (5 * T ^ 2 - 2 * U) / (3 * S ^ 4)
+@PidOrder.mixture_domain : ∀ {α : Type u_1} {s : Finset α},
+  1 < s.card →
+    ∀ {w : α → ℝ},
+      (∀ i ∈ s, 0 < w i) → PidOrder.interiorMoments (3 * PidOrder.widthMean s w) (5 * PidOrder.widthSecond s w)
+@PidOrder.basic_domain : ∀ {α : Type u_1} {s : Finset α},
+  s.Nonempty →
+    ∀ {w : α → ℝ}, (∀ i ∈ s, 0 < w i) → PidOrder.interiorMoments (PidOrder.widthMean s w) (PidOrder.widthSecond s w)
+PidOrder.evenOdd : ℕ → ℝ → ℝ × ℝ
+PidOrder.power_pair : ∀ (n : ℕ) {y z : ℝ},
+  z ^ 2 = y →
+    (1 + z) ^ n = (PidOrder.evenOdd n y).1 + z * (PidOrder.evenOdd n y).2 ∧
+      (1 - z) ^ n = (PidOrder.evenOdd n y).1 - z * (PidOrder.evenOdd n y).2
+PidOrder.at_origin : ∀ (n : ℕ), PidOrder.evenOdd n 0 = (1, ↑n)
+PidOrder.evenOdd_differences : ∀ (n : ℕ) {t : ℝ},
+  0 ≤ t →
+    (PidOrder.differences 3 fun x => (PidOrder.evenOdd n (t * x)).1) ∧
+      PidOrder.differences 3 fun x => (PidOrder.evenOdd n (t * x)).2
+PidOrder.basicFunction : ℕ → ℝ → ℝ → ℝ
+PidOrder.mixtureFunction : ℕ → ℝ → ℝ → ℝ
+PidOrder.basic_differences : ∀ (k : ℕ) {t : ℝ}, 0 ≤ t → t < 1 → PidOrder.differences 3 (PidOrder.basicFunction k t)
+PidOrder.mixture_differences : ∀ (k : ℕ) {t : ℝ}, 0 ≤ t → t < 1 → PidOrder.differences 3 (PidOrder.mixtureFunction k t)
+@PidOrder.origin_values : ∀ {k : ℕ},
+  1 < k → ∀ (t : ℝ), PidOrder.basicFunction k t 0 = 1 ∧ PidOrder.mixtureFunction k t 0 = 1
+PidOrder.inverse_powers : ∀ (n : ℕ) {c x : ℝ},
+  0 < c →
+    -c < x →
+      x < c →
+        ∀ {y : ℝ},
+          (x / c) ^ 2 = y →
+            ((c - x) ^ n)⁻¹ = (c ^ n)⁻¹ * (1 + x / c) ^ n * (1 - y)⁻¹ ^ n ∧
+              ((c + x) ^ n)⁻¹ = (c ^ n)⁻¹ * (1 - x / c) ^ n * (1 - y)⁻¹ ^ n
+@PidOrder.scaled_square : ∀ {μ : ℝ}, 0 < μ → ∀ (x c : ℝ), (x / c) ^ 2 = (μ / c) ^ 2 * (x ^ 2 / μ ^ 2)
+@PidOrder.basic_identity : ∀ {k : ℕ},
+  0 < k →
+    ∀ {μ c x : ℝ},
+      0 < μ →
+        μ < c →
+          -μ ≤ x →
+            x ≤ μ → PidOrder.paired k c x = PidOrder.kernel k c * PidOrder.basicFunction k ((μ / c) ^ 2) (x ^ 2 / μ ^ 2)
+@PidOrder.normalized_interval : ∀ {μ x : ℝ}, 0 < μ → -μ ≤ x → x ≤ μ → x ^ 2 / μ ^ 2 ∈ Set.Icc 0 1
+@PidOrder.normalized_pole : ∀ {μ u : ℝ}, 0 < μ → 0 < u → (μ / (u + μ)) ^ 2 < 1
+PidOrder.quadratic_scale : ∀ (A B D K x μ : ℝ),
+  K * (A + B * (x ^ 2 / μ ^ 2) + D * (x ^ 2 / μ ^ 2) ^ 2) =
+    K * A + 2 * K * B / μ ^ 2 * x ^ 2 / 2 + 24 * K * D / μ ^ 4 * x ^ 4 / 24
+@PidOrder.centralScale : {α : Type u_1} → Finset α → (α → ℝ) → ℝ → ℝ
+@PidOrder.baseShape : {α : Type u_1} → Finset α → (α → ℝ) → ℝ → ℝ → ℝ
+@PidOrder.mixShape : {α : Type u_1} → Finset α → (α → ℝ) → ℝ → ℝ → ℝ
+@PidOrder.basic_rule : ∀ {α : Type u_1} {s : Finset α},
+  s.Nonempty →
+    ∀ {w : α → ℝ},
+      (∀ i ∈ s, 0 < w i) →
+        ∀ {u : ℝ},
+          0 < u →
+            ∀ {σ p e l : ℝ},
+              PidOrder.admissible (PidOrder.widthMean s w) (PidOrder.widthSecond s w) σ p e l →
+                σ * PidOrder.shiftSum w s 0 u ≤
+                  σ * (PidOrder.centralScale s w u * PidOrder.rule p e l (PidOrder.baseShape s w u))
+@PidOrder.basic_interval : ∀ {α : Type u_1} {s : Finset α},
+  s.Nonempty →
+    ∀ {w : α → ℝ},
+      (∀ i ∈ s, 0 < w i) →
+        ∀ {u : ℝ},
+          0 < u →
+            have a := PidOrder.widthMean s w;
+            have b := PidOrder.widthSecond s w;
+            have J := PidOrder.centralScale s w u;
+            have F := PidOrder.baseShape s w u;
+            J * PidOrder.lowRule a b F ≤ PidOrder.shiftSum w s 0 u ∧
+              PidOrder.shiftSum w s 0 u ≤ J * PidOrder.highRule a b F
+@PidOrder.primitive_identity : ∀ {n : ℕ},
+  0 < n →
+    ∀ {μ c x : ℝ},
+      0 < μ →
+        μ < c →
+          -μ ≤ x →
+            x ≤ μ →
+              PidOrder.offsetSlope n c x =
+                x * PidOrder.kernel (n + 1) c * PidOrder.mixtureFunction (n + 1) ((μ / c) ^ 2) (x ^ 2 / μ ^ 2)
+PidOrder.secondPrimitive : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ
+PidOrder.secondPrimitive_deriv : ∀ (a b d v m x : ℝ),
+  HasDerivAt (PidOrder.secondPrimitive a b d v m) (PidOrder.primitive a b d v m x) x
+PidOrder.secondPrimitive_even : ∀ (a b d v m x : ℝ),
+  PidOrder.secondPrimitive a b d v m (-x) = PidOrder.secondPrimitive a b d v m x
+PidOrder.primitive_odd : ∀ (a b d v m x : ℝ), PidOrder.primitive a b d v m (-x) = -PidOrder.primitive a b d v m x
+@PidOrder.derivative_step : ∀ {α : Type u_1} [inst : DecidableEq α] (s : Finset α) (w : α → ℝ) {i : α},
+  i ∉ s →
+    ∀ (a b d x : ℝ),
+      (∏ j ∈ s, w j) * PidOrder.secondPrimitive a b d (PidOrder.variance s w) (PidOrder.centralFour s w) (x + w i / 2) -
+          (∏ j ∈ s, w j) *
+            PidOrder.secondPrimitive a b d (PidOrder.variance s w) (PidOrder.centralFour s w) (x - w i / 2) =
+        (∏ j ∈ insert i s, w j) *
+          PidOrder.primitive a b d (PidOrder.variance (insert i s) w) (PidOrder.centralFour (insert i s) w) x
+@PidOrder.shiftPair_deriv : ∀ {α : Type u_1} (s : Finset α) (w : α → ℝ),
+  (∀ i ∈ s, 0 ≤ w i) →
+    ∀ (n : ℕ) {c x : ℝ},
+      0 < c - PidOrder.halfRange s w - x →
+        0 < c - PidOrder.halfRange s w + x →
+          HasDerivAt (PidOrder.shiftPair s w n c) (PidOrder.shiftPrimitive s w (n + 1) c x) x
+@PidOrder.shiftPair_difference : ∀ {α : Type u_1} [inst : DecidableEq α] (s : Finset α) (w : α → ℝ) {i : α},
+  i ∉ s →
+    ∀ (n : ℕ) (c x : ℝ),
+      PidOrder.shiftPair s w n c (x + w i / 2) - PidOrder.shiftPair s w n c (x - w i / 2) =
+        PidOrder.shiftPrimitive (insert i s) w n c x
+@PidOrder.shiftPair_even : ∀ {α : Type u_1} (s : Finset α) (w : α → ℝ) (n : ℕ) (c x : ℝ),
+  PidOrder.shiftPair s w n c (-x) = PidOrder.shiftPair s w n c x
+@PidOrder.shiftPrimitive_odd : ∀ {α : Type u_1} (s : Finset α) (w : α → ℝ) (n : ℕ) (c x : ℝ),
+  PidOrder.shiftPrimitive s w n c (-x) = -PidOrder.shiftPrimitive s w n c x
+@PidOrder.odd_step : ∀ {α : Type u_1} (s : Finset α) (w : α → ℝ),
+  (∀ i ∈ s, 0 ≤ w i) →
+    ∀ {k n : ℕ},
+      n + s.card = k →
+        ∀ {c μ σ a b d : ℝ},
+          μ < c →
+            (∀ (y : ℝ), 0 ≤ y → y ≤ μ → σ * PidOrder.offsetSlope k c y ≤ PidOrder.primitive a b d 0 0 y) →
+              ∀ {x : ℝ},
+                0 ≤ x →
+                  x ≤ μ - PidOrder.halfRange s w →
+                    σ * PidOrder.shiftPrimitive s w n c x ≤
+                      (∏ j ∈ s, w j) * PidOrder.primitive a b d (PidOrder.variance s w) (PidOrder.centralFour s w) x
+@PidOrder.odd_last : ∀ {α : Type u_1} (s : Finset α),
+  s.Nonempty →
+    ∀ (w : α → ℝ),
+      (∀ i ∈ s, 0 ≤ w i) →
+        ∀ {u : ℝ},
+          0 < u →
+            ∀ (σ a b d : ℝ),
+              (∀ (y : ℝ),
+                  0 ≤ y →
+                    y ≤ PidOrder.halfRange s w →
+                      σ * PidOrder.offsetSlope (s.card - 1) (u + PidOrder.halfRange s w) y ≤
+                        PidOrder.primitive a b d 0 0 y) →
+                σ * PidOrder.shiftSum w s 0 u ≤
+                  (∏ j ∈ s, w j) * (a + b * PidOrder.variance s w / 2 + d * PidOrder.centralFour s w / 24)
+PidOrder.primitive_scale : ∀ (A B D K x μ : ℝ),
+  x * K * (A + B * (x ^ 2 / μ ^ 2) + D * (x ^ 2 / μ ^ 2) ^ 2) =
+    PidOrder.primitive (K * A) (6 * K * B / μ ^ 2) (120 * K * D / μ ^ 4) 0 0 x
+@PidOrder.mix_rule : ∀ {α : Type u_1} {s : Finset α},
+  1 < s.card →
+    ∀ {w : α → ℝ},
+      (∀ i ∈ s, 0 < w i) →
+        ∀ {u : ℝ},
+          0 < u →
+            ∀ {σ p e l : ℝ},
+              PidOrder.admissible (3 * PidOrder.widthMean s w) (5 * PidOrder.widthSecond s w) σ p e l →
+                σ * PidOrder.shiftSum w s 0 u ≤
+                  σ * (PidOrder.centralScale s w u * PidOrder.rule p e l (PidOrder.mixShape s w u))
+@PidOrder.mixture_interval : ∀ {α : Type u_1} {s : Finset α},
+  1 < s.card →
+    ∀ {w : α → ℝ},
+      (∀ i ∈ s, 0 < w i) →
+        ∀ {u : ℝ},
+          0 < u →
+            have a := 3 * PidOrder.widthMean s w;
+            have b := 5 * PidOrder.widthSecond s w;
+            have J := PidOrder.centralScale s w u;
+            have H := PidOrder.mixShape s w u;
+            J * PidOrder.lowRule a b H ≤ PidOrder.shiftSum w s 0 u ∧
+              PidOrder.shiftSum w s 0 u ≤ J * PidOrder.highRule a b H
+PidOrder.quadratureEnds : ℝ → ℝ → ℝ → (ℝ → ℝ) → ℝ × ℝ
+@PidOrder.componentRange : {ι : Type u_1} → [inst : Fintype ι] → Bool → PidOrder.PatternLaw ι → PidOrder.Node ι → ℝ × ℝ
+@PidOrder.moment_atom : ∀ {ι : Type u_1} [inst : Fintype ι] (mixed : Bool) (p : PidOrder.PatternLaw ι)
+  (a : PidOrder.Node ι),
+  (PidOrder.componentRange mixed p a).1 ≤ PidOrder.atoms (PidOrder.exclusions p.cell) a ∧
+    PidOrder.atoms (PidOrder.exclusions p.cell) a ≤ (PidOrder.componentRange mixed p a).2
+@PidOrder.moment_components : ∀ {n : ℕ} {σ : Fin n → Type u_1} {τ : Type u_2} [inst : (i : Fin n) → Fintype (σ i)]
+  [inst_1 : Fintype τ] (mixed : Bool) (P : FaultTolerantInformation.FiniteLaw σ τ) (a : PidOrder.Node (Fin n))
+  (z : PidOrder.Row σ τ) (hz : 0 < P.mass z),
+  have p := PidOrder.componentRange mixed (PidOrder.givenSource P z hz) a;
+  have q := PidOrder.componentRange mixed (PidOrder.givenTarget P z hz) a;
+  p.1 ≤ PidOrder.atoms (PidOrder.positivePart P z) a ∧
+    PidOrder.atoms (PidOrder.positivePart P z) a ≤ p.2 ∧
+      q.1 ≤ PidOrder.atoms (PidOrder.negativePart P z) a ∧ PidOrder.atoms (PidOrder.negativePart P z) a ≤ q.2
+@PidOrder.netRange : {n : ℕ} →
+  {σ : Fin n → Type u_1} →
+    {τ : Type u_2} →
+      [inst : (i : Fin n) → Fintype (σ i)] →
+        [inst_1 : Fintype τ] →
+          Bool → FaultTolerantInformation.FiniteLaw σ τ → PidOrder.Node (Fin n) → PidOrder.Row σ τ → ℝ × ℝ
+@PidOrder.moment_net : ∀ {n : ℕ} {σ : Fin n → Type u_1} {τ : Type u_2} [inst : (i : Fin n) → Fintype (σ i)]
+  [inst_1 : Fintype τ] (mixed : Bool) (P : FaultTolerantInformation.FiniteLaw σ τ) (a : PidOrder.Node (Fin n))
+  (z : PidOrder.Row σ τ),
+  0 < P.mass z →
+    (PidOrder.netRange mixed P a z).1 ≤ PidOrder.atoms (PidOrder.localNet P z) a ∧
+      PidOrder.atoms (PidOrder.localNet P z) a ≤ (PidOrder.netRange mixed P a z).2
+@PidOrder.averageRange : {n : ℕ} →
+  {σ : Fin n → Type u_1} →
+    {τ : Type u_2} →
+      [inst : (i : Fin n) → Fintype (σ i)] →
+        [inst_1 : Fintype τ] → Bool → FaultTolerantInformation.FiniteLaw σ τ → PidOrder.Node (Fin n) → ℝ × ℝ
+@PidOrder.weighted_range : ∀ {n : ℕ} {σ : Fin n → Type u_1} {τ : Type u_2} [inst : (i : Fin n) → Fintype (σ i)]
+  [inst_1 : Fintype τ] (mixed : Bool) (P : FaultTolerantInformation.FiniteLaw σ τ) (a : PidOrder.Node (Fin n))
+  (z : PidOrder.Row σ τ),
+  P.mass z * (PidOrder.netRange mixed P a z).1 ≤ P.mass z * PidOrder.atoms (PidOrder.localNet P z) a ∧
+    P.mass z * PidOrder.atoms (PidOrder.localNet P z) a ≤ P.mass z * (PidOrder.netRange mixed P a z).2
+@PidOrder.moment_average : ∀ {n : ℕ} {σ : Fin n → Type u_1} {τ : Type u_2} [inst : (i : Fin n) → Fintype (σ i)]
+  [inst_1 : Fintype τ] (mixed : Bool) (P : FaultTolerantInformation.FiniteLaw σ τ) (a : PidOrder.Node (Fin n)),
+  (PidOrder.averageRange mixed P a).1 ≤ PidOrder.meanAtom P a ∧
+    PidOrder.meanAtom P a ≤ (PidOrder.averageRange mixed P a).2
+@PidOrder.moment_sign : ∀ {n : ℕ} {σ : Fin n → Type u_1} {τ : Type u_2} [inst : (i : Fin n) → Fintype (σ i)]
+  [inst_1 : Fintype τ] (mixed : Bool) (P : FaultTolerantInformation.FiniteLaw σ τ) (a : PidOrder.Node (Fin n)),
+  have b := PidOrder.averageRange mixed P a;
+  (0 < b.1 → 0 < PidOrder.meanAtom P a) ∧
+    (b.2 < 0 → PidOrder.meanAtom P a < 0) ∧ (b.1 = 0 → b.2 = 0 → PidOrder.meanAtom P a = 0)
+@PidOrder.midpoint_relative : ∀ {L U θ ε : ℝ}, 0 < L → L ≤ θ → θ ≤ U → (U - L) / (2 * L) ≤ ε → |(L + U) / 2 - θ| / θ ≤ ε
+PidOrder.ratio1 : ℝ → ℝ → ℝ
+PidOrder.ratio2 : ℝ → ℝ → ℝ
+PidOrder.cubicPart : ℝ → ℝ → ℝ → ℝ
+PidOrder.ratio3 : ℝ → ℝ → ℝ → ℝ
+@PidOrder.one_ratio : ∀ {u x : ℝ},
+  0 < u →
+    0 < x →
+      have c := u + x / 2;
+      PidOrder.ratio1 (x / 2 / c) (x / c) = (u + x) / u
+@PidOrder.two_ratio : ∀ {u x y : ℝ},
+  0 < u →
+    0 < x →
+      0 < y →
+        have μ := (x + y) / 2;
+        have c := u + μ;
+        PidOrder.ratio2 (μ / c) (x * y / c ^ 2) = (u + x) * (u + y) / (u * (u + x + y))
+@PidOrder.cubic_product : ∀ {u x y z : ℝ},
+  0 < u →
+    0 < x →
+      0 < y →
+        0 < z →
+          have μ := (x + y + z) / 2;
+          have c := u + μ;
+          have J := 2 * x * y * z / c ^ 3;
+          have a := (x ^ 2 + y ^ 2 + z ^ 2) / 12 / μ ^ 2;
+          PidOrder.cubicPart (μ / c) J a = (u + x + y) * (u + x + z) * (u + y + z) / c ^ 3
+@PidOrder.three_ratio : ∀ {u x y z : ℝ},
+  0 < u →
+    0 < x →
+      0 < y →
+        0 < z →
+          have μ := (x + y + z) / 2;
+          have c := u + μ;
+          have J := 2 * x * y * z / c ^ 3;
+          have a := (x ^ 2 + y ^ 2 + z ^ 2) / 12 / μ ^ 2;
+          PidOrder.ratio3 (μ / c) J a =
+            (u + x) * (u + y) * (u + z) * (u + x + y + z) / (u * (u + x + y) * (u + x + z) * (u + y + z))
+@PidOrder.widthRatio : {α : Type u_1} → Finset α → (α → ℝ) → ℝ → ℝ
+@PidOrder.one_exact : ∀ {α : Type u_1} [DecidableEq α] (w : α → ℝ) (i : α) {u : ℝ},
+  0 < u →
+    0 < w i →
+      PidOrder.shiftSum w {i} 0 u =
+        Real.log (PidOrder.ratio1 (PidOrder.widthRatio {i} w u) (PidOrder.centralScale {i} w u))
+@PidOrder.two_exact : ∀ {α : Type u_1} [inst : DecidableEq α] (w : α → ℝ) (i j : α),
+  i ≠ j →
+    ∀ {u : ℝ},
+      0 < u →
+        0 < w i →
+          0 < w j →
+            PidOrder.shiftSum w {i, j} 0 u =
+              Real.log (PidOrder.ratio2 (PidOrder.widthRatio {i, j} w u) (PidOrder.centralScale {i, j} w u))
+@PidOrder.three_exact : ∀ {α : Type u_1} [inst : DecidableEq α] (w : α → ℝ) (i j l : α),
+  i ≠ j →
+    i ≠ l →
+      j ≠ l →
+        ∀ {u : ℝ},
+          0 < u →
+            0 < w i →
+              0 < w j →
+                0 < w l →
+                  PidOrder.shiftSum w {i, j, l} 0 u =
+                    Real.log
+                      (PidOrder.ratio3 (PidOrder.widthRatio {i, j, l} w u) (PidOrder.centralScale {i, j, l} w u)
+                        (PidOrder.widthMean {i, j, l} w))
+PidOrder.positiveDifferences : ℕ → (ℝ → ℝ) → Prop
+@PidOrder.positive_inverse_product : ∀ {n : ℕ} {t : ℝ},
+  0 < t →
+    t < 1 →
+      ∀ {f : ℝ → ℝ},
+        PidOrder.differences n f →
+          (∀ x ∈ Set.Icc 0 1, 0 < f x) → PidOrder.positiveDifferences n fun x => f x * (1 - t * x)⁻¹
+@PidOrder.basic_positive : ∀ {k : ℕ},
+  0 < k → ∀ {t : ℝ}, 0 < t → t < 1 → PidOrder.positiveDifferences 3 (PidOrder.basicFunction k t)
+@PidOrder.interpolate_strict : ∀ {f : ℝ → ℝ},
+  PidOrder.positiveDifferences 3 f →
+    ∀ {p e : ℝ},
+      p ∈ Set.Icc 0 1 →
+        e ∈ Set.Icc 0 1 →
+          ∃ A B D j,
+            (∀ x ∈ Set.Icc 0 1, 0 < j x) ∧ ∀ x ∈ Set.Icc 0 1, f x = A + B * x + D * x ^ 2 + (x - p) ^ 2 * (x - e) * j x
+@PidOrder.strict_bound : ∀ {f : ℝ → ℝ},
+  PidOrder.positiveDifferences 3 f →
+    ∀ {a b σ p e l : ℝ},
+      PidOrder.admissible a b σ p e l →
+        σ ≠ 0 →
+          ∃ A B D,
+            (∀ x ∈ Set.Icc 0 1, σ * f x ≤ A + B * x + D * x ^ 2) ∧
+              (∀ x ∈ Set.Ioo 0 1, x ≠ p → σ * f x < A + B * x + D * x ^ 2) ∧
+                A + B * a + D * b = σ * PidOrder.rule p e l f
+@PidOrder.derivative_strict : ∀ {a b : ℝ},
+  a ≤ b →
+    ∀ {f g f' g' : ℝ → ℝ},
+      (∀ x ∈ Set.Icc a b, HasDerivAt f (f' x) x) →
+        (∀ x ∈ Set.Icc a b, HasDerivAt g (g' x) x) →
+          (∀ x ∈ Set.Icc a b, f' x ≤ g' x) → (∃ x ∈ Set.Ioo a b, f' x < g' x) → f b - f a < g b - g a
+@PidOrder.interior_offset : ∀ {μ x : ℝ}, 0 < x → x ≤ μ → ∀ (p : ℝ), ∃ z ∈ Set.Ioo 0 x, z ^ 2 / μ ^ 2 ≠ p
+PidOrder.primitive_strict_scale : ∀ (A B D K x μ : ℝ),
+  x * K * (A + B / 3 * (x ^ 2 / μ ^ 2) + D / 5 * (x ^ 2 / μ ^ 2) ^ 2) =
+    PidOrder.primitive (K * A) (2 * K * B / μ ^ 2) (24 * K * D / μ ^ 4) 0 0 x
+@PidOrder.paired_primitive : ∀ {k : ℕ},
+  0 < k →
+    ∀ {c z : ℝ},
+      0 ≤ z →
+        z < c → ∀ (σ : ℝ), HasDerivAt (fun x => σ * PidOrder.offsetSlope (k - 1) c x) (σ * PidOrder.paired k c z) z
+@PidOrder.integrated_strict : ∀ {k : ℕ},
+  1 < k →
+    ∀ {μ c : ℝ},
+      0 < μ →
+        μ < c →
+          ∀ {σ A B D p : ℝ},
+            (∀ y ∈ Set.Icc 0 1, σ * PidOrder.basicFunction k ((μ / c) ^ 2) y ≤ A + B * y + D * y ^ 2) →
+              (∀ y ∈ Set.Ioo 0 1, y ≠ p → σ * PidOrder.basicFunction k ((μ / c) ^ 2) y < A + B * y + D * y ^ 2) →
+                ∀ {x : ℝ},
+                  0 < x →
+                    x ≤ μ →
+                      σ * PidOrder.mixtureFunction k ((μ / c) ^ 2) (x ^ 2 / μ ^ 2) <
+                        A + B / 3 * (x ^ 2 / μ ^ 2) + D / 5 * (x ^ 2 / μ ^ 2) ^ 2
+@PidOrder.compare_rules : ∀ {a b σ p e l : ℝ},
+  PidOrder.admissible a b σ p e l →
+    0 < l →
+      ∀ {f : ℝ → ℝ} {A B D : ℝ},
+        σ * f p < A + B * p + D * p ^ 2 →
+          σ * f e ≤ A + B * e + D * e ^ 2 → σ * PidOrder.rule p e l f < A + B * a + D * b
+@PidOrder.integrated_at : ∀ {k : ℕ},
+  1 < k →
+    ∀ {μ c : ℝ},
+      0 < μ →
+        μ < c →
+          ∀ {σ A B D p : ℝ},
+            (∀ y ∈ Set.Icc 0 1, σ * PidOrder.basicFunction k ((μ / c) ^ 2) y ≤ A + B * y + D * y ^ 2) →
+              (∀ y ∈ Set.Ioo 0 1, y ≠ p → σ * PidOrder.basicFunction k ((μ / c) ^ 2) y < A + B * y + D * y ^ 2) →
+                ∀ {y : ℝ},
+                  0 < y → y ≤ 1 → σ * PidOrder.mixtureFunction k ((μ / c) ^ 2) y < A + B / 3 * y + D / 5 * y ^ 2
+@PidOrder.mixture_stricter : ∀ {k : ℕ},
+  1 < k →
+    ∀ {μ c : ℝ},
+      0 < μ →
+        μ < c →
+          ∀ {a b σ p e l q v w : ℝ},
+            PidOrder.admissible a b σ p e l →
+              σ ≠ 0 →
+                PidOrder.admissible (3 * a) (5 * b) σ q v w →
+                  0 < q →
+                    0 < w →
+                      σ * PidOrder.rule q v w (PidOrder.mixtureFunction k ((μ / c) ^ 2)) <
+                        σ * PidOrder.rule p e l (PidOrder.basicFunction k ((μ / c) ^ 2))
+@PidOrder.mixture_nested : ∀ {k : ℕ},
+  1 < k →
+    ∀ {μ c : ℝ},
+      0 < μ →
+        μ < c →
+          ∀ {a b : ℝ},
+            PidOrder.interiorMoments a b →
+              PidOrder.interiorMoments (3 * a) (5 * b) →
+                have F := PidOrder.basicFunction k ((μ / c) ^ 2);
+                have H := PidOrder.mixtureFunction k ((μ / c) ^ 2);
+                PidOrder.lowRule a b F < PidOrder.lowRule (3 * a) (5 * b) H ∧
+                  PidOrder.highRule (3 * a) (5 * b) H < PidOrder.highRule a b F
+@PidOrder.mixture_positive : ∀ {k : ℕ},
+  1 < k → ∀ {t : ℝ}, 0 < t → t < 1 → PidOrder.positiveDifferences 3 (PidOrder.mixtureFunction k t)
+@PidOrder.strict_endpoints : ∀ {a b : ℝ},
+  PidOrder.interiorMoments a b →
+    ∀ {f : ℝ → ℝ}, PidOrder.positiveDifferences 3 f → PidOrder.lowRule a b f < PidOrder.highRule a b f
+@PidOrder.smaller_range : ∀ {ι : Type u_1} [inst : Fintype ι] (p : PidOrder.PatternLaw ι) (a : PidOrder.Node ι),
+  1 < Finset.card (PidOrder.gaps a) →
+    0 < PidOrder.atoms (PidOrder.exclusions p.cell) a →
+      have b := PidOrder.componentRange false p a;
+      have m := PidOrder.componentRange true p a;
+      b.1 < m.1 ∧ m.1 < m.2 ∧ m.2 < b.2
+PidOrder.halfOdd : ℕ → ℝ → ℝ
+PidOrder.halfError : ℕ → ℝ → ℝ
+PidOrder.oddCap : ℕ → ℝ → ℝ
+PidOrder.error_derivative : ∀ (n : ℕ) {y : ℝ},
+  0 ≤ y → y < 1 → HasDerivAt (PidOrder.halfError n) ((y ^ 2) ^ n / (1 - y ^ 2)) y
+PidOrder.cap_derivative : ∀ (n : ℕ) (y z : ℝ),
+  HasDerivAt (fun x => x ^ (2 * n + 1) / ((2 * ↑n + 1) * (1 - z ^ 2))) ((y ^ 2) ^ n / (1 - z ^ 2)) y
+PidOrder.odd_error : ∀ (n : ℕ) {z : ℝ},
+  0 ≤ z →
+    z < 1 →
+      0 ≤ PidOrder.halfError n z ∧
+        PidOrder.halfError n z ≤ PidOrder.oddCap n z ∧
+          (0 < z → 0 < PidOrder.halfError n z ∧ PidOrder.halfError n z < PidOrder.oddCap n z)
+@PidOrder.lower_first : ∀ {z : ℝ}, 0 ≤ z → ∀ {n : ℕ}, 0 < n → z ≤ PidOrder.halfOdd n z
+PidOrder.widthBudget : ℕ → ℝ
+@PidOrder.odd_width : ∀ {n : ℕ},
+  0 < n → ∀ {z : ℝ}, 0 ≤ z → z ≤ 1 / 3 → PidOrder.oddCap n z ≤ 2 * PidOrder.widthBudget n * PidOrder.halfOdd n z
+PidOrder.logOffset : ℝ → ℝ
+PidOrder.logStart : ℕ → ℕ → ℝ → ℝ
+PidOrder.logWidth : ℕ → ℕ → ℝ → ℝ
+PidOrder.logBand : ℕ → ℝ → ℝ → ℝ → Prop
+@PidOrder.single_scale : ∀ {n : ℕ},
+  0 < n →
+    ∀ {h : ℝ},
+      1 ≤ h →
+        h ≤ 2 →
+          PidOrder.logBand n (Real.log h) (2 * PidOrder.halfOdd n (PidOrder.logOffset h))
+            (2 * PidOrder.oddCap n (PidOrder.logOffset h))
+@PidOrder.combine_band : ∀ {n : ℕ} {a b L U V W t : ℝ},
+  PidOrder.logBand n a L V → PidOrder.logBand n b U W → 0 ≤ t → PidOrder.logBand n (a + t * b) (L + t * U) (V + t * W)
+@PidOrder.log_interval : ∀ {n : ℕ},
+  0 < n →
+    ∀ (e : ℕ) {h : ℝ},
+      1 ≤ h → h ≤ 2 → PidOrder.logBand n (Real.log (2 ^ e * h)) (PidOrder.logStart n e h) (PidOrder.logWidth n e h)
+@PidOrder.weighted_log : ∀ {α : Type u_1} (s : Finset α) {n : ℕ},
+  0 < n →
+    ∀ (w : α → ℝ),
+      (∀ i ∈ s, 0 ≤ w i) →
+        ∀ (e : α → ℕ) (h : α → ℝ),
+          (∀ i ∈ s, 1 ≤ h i ∧ h i ≤ 2) →
+            PidOrder.logBand n (∑ i ∈ s, w i * Real.log (2 ^ e i * h i))
+              (∑ i ∈ s, w i * PidOrder.logStart n (e i) (h i)) (∑ i ∈ s, w i * PidOrder.logWidth n (e i) (h i))
+@PidOrder.log_relative : ∀ {n : ℕ} {θ L W : ℝ},
+  PidOrder.logBand n θ L W → 0 < θ → |(L + (L + W)) / 2 - θ| / θ ≤ PidOrder.widthBudget n
+@PidOrder.scale_exists : ∀ {R : ℝ}, 1 ≤ R → ∃ e h, 1 ≤ h ∧ h < 2 ∧ R = 2 ^ e * h
+@PidOrder.percent_guarantee : ∀ {θ L W : ℝ}, PidOrder.logBand 2 θ L W → 0 < θ → |(L + (L + W)) / 2 - θ| / θ ≤ 1 / 100
+@PidOrder.ppm_guarantee : ∀ {θ L W : ℝ}, PidOrder.logBand 5 θ L W → 0 < θ → |(L + (L + W)) / 2 - θ| / θ ≤ 4 / 1000000
+@PidOrder.general_guarantee : ∀ {R : ℝ},
+  1 < R →
+    ∃ e h,
+      1 ≤ h ∧
+        h < 2 ∧
+          R = 2 ^ e * h ∧
+            (have L := PidOrder.logStart 2 e h;
+              have W := PidOrder.logWidth 2 e h;
+              |(L + (L + W)) / 2 - Real.log R| / Real.log R ≤ 1 / 100) ∧
+              have L := PidOrder.logStart 5 e h;
+              have W := PidOrder.logWidth 5 e h;
+              |(L + (L + W)) / 2 - Real.log R| / Real.log R ≤ 4 / 1000000
+PidOrder.certificateAtTwo : ℕ → ℝ
+PidOrder.one_term : 1 / 100 < PidOrder.certificateAtTwo 1
+PidOrder.two_terms : 4 / 1000000 < PidOrder.certificateAtTwo 2
+PidOrder.three_terms : 4 / 1000000 < PidOrder.certificateAtTwo 3
+PidOrder.four_terms : 4 / 1000000 < PidOrder.certificateAtTwo 4

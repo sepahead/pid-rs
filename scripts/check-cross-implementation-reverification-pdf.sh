@@ -9,7 +9,7 @@ HEADER="$ROOT/audit/formal/latex/cross-implementation-reverification/publication
 FILTER="$ROOT/audit/formal/latex/cross-implementation-reverification/filter.lua"
 TAGPDF_OPENACTION_COMPAT="$ROOT/audit/formal/latex/mathematical-results-guide/tagpdf-openaction-compat.tex"
 CHECK_NAME="Cross-implementation re-verification PDF check"
-EXPECTED_PAGES="25"
+EXPECTED_PAGES="26"
 MODE="${1:---exact}"
 
 if [[ $# -gt 1 || ( "$MODE" != "--exact" && "$MODE" != "--cross-toolchain" ) ]]; then
@@ -119,6 +119,13 @@ validate_pdf() {
     'Correction: intrinsic-dimension provenance' \
       'Rust implementation and computational cost' \
       'Routes considered' \
+      'Correction of the equality example' \
+      'the centre and leaf are one key' \
+      'both loads vanish' \
+      'High-precision ratio' \
+      'rank need not be uniform' \
+      'error of the second sum from one' \
+      'order-statistic argument' \
       'Paired Gaussian reference diagnostic' \
       'Reference-only MC SE' \
       'Semantic audit of the formal packages' \
@@ -153,7 +160,7 @@ def dereference(value):
 def fail(message):
     raise SystemExit(f"cross-implementation re-verification PDF object check failed: {message}")
 
-if pypdf.__version__ != "6.21.4":
+if pypdf.__version__ != "7.4.2":
     fail(f"unaudited pypdf version: {pypdf.__version__}")
 reader = PdfReader(path, strict=True)
 if len(reader.pages) != expected_pages:

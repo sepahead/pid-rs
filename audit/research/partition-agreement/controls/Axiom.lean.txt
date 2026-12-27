@@ -1,0 +1,6 @@
+import PartitionLimit
+namespace PartitionAgreement
+axiom impossible : False
+theorem unsound : Bound := False.elim impossible
+#print axioms unsound
+end PartitionAgreement

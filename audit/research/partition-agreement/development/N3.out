@@ -1,0 +1,1 @@
+categorical PID: ResourceLimitExceeded { operation: "discrete_sxpid2", resource: "operations_hint", requested: 128001498001088, limit: 10000000000 }

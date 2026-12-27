@@ -1,0 +1,18 @@
+(set-logic QF_NRA)
+(declare-const a Real)
+(declare-const b Real)
+(declare-const d Real)
+(declare-const v Real)
+(declare-const m Real)
+(declare-const w Real)
+(declare-const x Real)
+(check-sat)
+(assert (not (= (- (+
+  (/ (* (+ a (/ (* b v) 2) (/ (* d m) 24)) (+ x (/ w 2)) (+ x (/ w 2))) 2)
+  (/ (* (+ (/ b 2) (/ (* d v) 4)) (+ x (/ w 2)) (+ x (/ w 2)) (+ x (/ w 2)) (+ x (/ w 2))) 12)
+  (/ (* d (+ x (/ w 2)) (+ x (/ w 2)) (+ x (/ w 2)) (+ x (/ w 2)) (+ x (/ w 2)) (+ x (/ w 2))) 720)) (+
+  (/ (* (+ a (/ (* b v) 2) (/ (* d m) 24)) (- x (/ w 2)) (- x (/ w 2))) 2)
+  (/ (* (+ (/ b 2) (/ (* d v) 4)) (- x (/ w 2)) (- x (/ w 2)) (- x (/ w 2)) (- x (/ w 2))) 12)
+  (/ (* d (- x (/ w 2)) (- x (/ w 2)) (- x (/ w 2)) (- x (/ w 2)) (- x (/ w 2)) (- x (/ w 2))) 720))) (* w (+ (* (+ a (/ (* b (+ v (/ (* w w) 12))) 2) (/ (* d (+ m (/ (* v w w) 2) (/ (* w w w w) 80))) 24)) x) (/ (* (+ (/ b 2) (/ (* d (+ v (/ (* w w) 12))) 4)) x x x) 3) (/ (* d x x x x x) 120))))))
+(check-sat)
+(exit)

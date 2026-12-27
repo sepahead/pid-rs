@@ -146,8 +146,8 @@ An import error, timeout or failure to compute is insufficient.
 The replay also compares the proof records with their reviewed hashes.
 
 There are two distinct trust settings in this check. The
-[stock checker](https://github.com/leanprover/lean4/blob/v4.34.1/src/lean/LeanChecker.lean)
-calls the [empty environment constructor](https://github.com/leanprover/lean4/blob/v4.34.1/src/lean/Lean/Environment.lean)
+[stock checker](https://github.com/leanprover/lean4/blob/v4.34.1/src/LeanChecker.lean)
+calls the [empty environment constructor](https://github.com/leanprover/lean4/blob/v4.34.1/src/Lean/Environment.lean)
 with its default trust level zero for fresh kernel replay.
 The checker replays eligible declarations in this empty environment,
 admits axioms and skips unsafe and partial declarations.

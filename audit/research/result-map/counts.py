@@ -18,16 +18,24 @@ GRAPH = "audit/formal/sxpid3-count-intervals/"
 READER = runpy.run_path(str(ROOT / GRAPH / "receipt.py"))
 ALPHA = "audit/research/three-source-alphabet-counts/"
 LOG = "audit/research/signed-log-certificate-enclosure/"
+PART = "audit/research/partition-agreement/"
+MODULES = ("Model", "Cell", "Line", "Matching", "Proof", "Limit", "Checks")
+PROOF = tuple("Partition" + stem + ".lean" for stem in MODULES)
+ARTIFACTS = (*PROOF, "Terms.txt", "Axioms.txt")
+MANIFEST = PART + "Proof.sha256"
+PIN = "ee5ce0fd43ee9a1772efb2a657938e25e033ecc0b2e94b78ad6d70e2db432702"
+MATCHING = "Sharp bound on disagreement after relabelling"
 SOURCES = ((ALPHA + "lean/AlphabetCounts.lean", ALPHA + "declarations.txt"),
            (LOG + "formal/Proof.lean", LOG + "formal/observed/terms.txt"),
            (LOG + "grid/Proof.lean", LOG + "grid/observed/v2-r03-Observer-compile-stdout.txt"))
 RECORDS = (GRAPH + "statements.json", GRAPH + "terms.json", GRAPH + "STATEMENTS.txt")
-DOCS = (GUIDE, DETAILS, TOPICS, *RECORDS, *(name for pair in SOURCES for name in pair),
+DOCS = (GUIDE, DETAILS, TOPICS, MANIFEST, *(PART + name for name in ARTIFACTS), *RECORDS, *(name for pair in SOURCES for name in pair),
         ALPHA + "observations.json", LOG + "formal/MANIFEST.json", LOG + "grid/MANIFEST.json")
 LABELS = ("All selected statements, including prior work",
           "Project derivation without a prior-result label",
-          "With a formally verified part", "With an execution record")
-TITLES = ("Count and interval graph", "Three source alphabets", "Integer series", "Signed rounding")
+          "With the formal-check label L", "With the execution label E")
+TITLES = ("Count and interval graph", "Three source alphabets", "Integer series", "Signed rounding",
+          "Relabelling")
 ORDER = ("theorem", "proposition", "lemma", "corollary")
 
 
@@ -51,6 +59,31 @@ def rows(raw):
 
 def axiom_names(text):
     return re.findall(r"^'(\S+)' depends on axioms:", text, re.M)
+
+
+def matching_count(data):
+    files = {path: data[PART + path] for path in ARTIFACTS}
+    names = [name for path in PROOF for name in
+             re.findall(r"^theorem (\S+)", files[path], re.M)]
+    terms = re.findall(r"^theorem PartitionAgreement\.(\S+) :", files["Terms.txt"], re.M)
+    check(names == terms and len(set(names)) == len(names) == 15 and
+          names[-3:] == ["bound", "limit", "unnormalised"], "matching declarations")
+    expected = [f"'PartitionAgreement.{n}' depends on axioms: "
+                "[propext, Classical.choice, Quot.sound]" for n in names]
+    check(files["Axioms.txt"].splitlines() == expected, "matching axioms")
+    combined = "\n".join(files[path] for path in PROOF)
+    check(len(re.findall(r"^(?:noncomputable )?def ", combined, re.M)) == 6 and
+          len(re.findall(r"^example ", combined, re.M)) == 3, "matching other declarations")
+    check(sha256(data[MANIFEST].encode()).hexdigest() == PIN, "matching manifest")
+    lines = data[MANIFEST].splitlines()
+    for path, text in files.items():
+        check(lines.count(f"{sha256(text.encode()).hexdigest()}  {path}") == 1,
+              "matching source digest")
+    detail = data[DETAILS]
+    check(detail.count("Thirteen steps in a bound for finite probability tables and "
+                       "two results on its limits. Six definitions and three unnamed checks "
+                       "are separate.") == 1, "matching summary")
+    return len(names)
 
 
 def study_counts(data):
@@ -89,6 +122,7 @@ def study_counts(data):
         check(pins == tuple(sha256(data[p].encode()).hexdigest() for p in (src, out)),
               "source or observation digest")
         sizes.append(len(names))
+    sizes.append(matching_count(data))
     return sizes
 
 
@@ -124,19 +158,22 @@ def headline(guide, counts, overlap, names, declarations):
         f"- **{total[-1]} selected statements** include {kinds(total)}\n"
         f"- **{projects[-1]} have a project derivation without a prior-result label**. "
         f"They include {kinds(projects)} This count does not establish priority.\n"
-        f"- **{formal[-1]} have a formal part checked, {executed[-1]} have an execution "
-        f"record and {overlap} have both**. The finite-alphabet Lean project separately "
+        f"- **{formal[-1]} carry a formal-check label, {executed[-1]} carry an execution "
+        f"label and {overlap} carry both**. The finite-alphabet Lean project separately "
         f"contains {names} named theorems among {declarations} declarations, including "
         "intermediate steps."
     )
     check(guide.count(" selected statements** include ") == 1 and
          guide.count(" have a project derivation without a prior-result label**") == 1 and
-         guide.count(" have a formal part checked, ") == 1 and
+         guide.count(" carry a formal-check label, ") == 1 and
          summary in "\n".join(guide.splitlines()[:25]), "opening counts")
 
 
 def check_tables(data, pdfs, verified):
     entries = rows(data[TOPICS])
+    topic_groups = json.loads(data[TOPICS], object_pairs_hook=unique)
+    check(topic_groups["G"]["statements"][1:2] == [["theorem", MATCHING, "R,B,L,E"]],
+          "matching row")
     selected = {t: v for t, v in entries.items() if "R" in v[1] and "P" not in v[1]}
     formal, executed = ({t: v for t, v in entries.items() if flag in v[1]} for flag in "LE")
     lines, totals = [], []
@@ -207,10 +244,23 @@ def controls(data, pdfs, verified):
         else:
             raise RuntimeError("accepted " + expected)
 
-    reject("selection table", GUIDE, "25 | 39", "26 | 38")
+    reject("matching row", TOPICS, MATCHING, MATCHING + " again")
+    reject("matching row", TOPICS, '"R,B,L,E"', '"R,L,E"')
+    reject("matching declarations", PART + "PartitionProof.lean", "theorem bound", "theorem other")
+    reject("matching declarations", PART + "Terms.txt", "theorem PartitionAgreement.limit",
+           "theorem PartitionAgreement.fake")
+    reject("matching axioms", PART + "Axioms.txt", "propext", "sorryAx")
+    reject("matching other declarations", PART + "PartitionModel.lean", "def means", "abbrev means")
+    reject("matching other declarations", PART + "PartitionChecks.lean", "example ", "exampleX ")
+    reject("matching manifest", MANIFEST, "PartitionProof.lean", "PartitionOther.lean")
+    for path in ARTIFACTS:
+        reject("matching source digest", PART + path, "\n", "\r\n")
+    reject("matching summary", DETAILS, "Six definitions", "Sixteen definitions")
+    reject("study table", DETAILS, "| 15 | Thirteen", "| 14 | Thirteen")
+    reject("selection table", GUIDE, "28 | 40", "29 | 39")
     reject("selection table", GUIDE, "Lemmas | Corollaries", "Corollaries | Lemmas")
     reject("selection table", TOPICS, '"P,R"', '"R"')
-    reject("overlap", GUIDE, "share 6 statements", "share 7 statements")
+    reject("overlap", GUIDE, "share 12 statements", "share 7 statements")
     reject("origin and counterexample counts", GUIDE, "derives 12.", "derives 15.")
     reject("origin and counterexample counts", GUIDE, "Five entries in all", "Six entries in all")
     reject("bound titles", TOPICS, "Averaged atom bounds", "Averaged atom estimates")
@@ -238,18 +288,18 @@ def controls(data, pdfs, verified):
     reject("finite count", DETAILS, "339 declarations", "338 declarations")
     reject("solver counts", DETAILS, "5 [PID algebra", "6 [PID algebra")
     reject("solver counts", DETAILS, "4 [conditional arithmetic", "3 [conditional arithmetic")
-    for old, new in (("93 selected statements**", "92 selected statements**"),
-                     ("33 theorems, 45", "32 theorems, 46"),
-                     ("77 have a project", "76 have a project"),
-                     ("25 theorems, 39", "24 theorems, 40"),
-                     ("8 have a formal", "7 have a formal"),
-                     ("28 have an execution", "27 have an execution"),
-                     ("6 have both**", "8 have both**"),
+    for old, new in (("98 selected statements**", "94 selected statements**"),
+                     ("36 theorems, 46", "34 theorems, 45"),
+                     ("82 have a project", "78 have a project"),
+                     ("28 theorems, 40", "26 theorems, 39"),
+                     ("32 carry a formal", "9 carry a formal"),
+                     ("33 carry an execution", "29 carry an execution"),
+                     ("12 carry both**", "7 carry both**"),
                      ("contains 246 named", "contains 247 named"),
                      ("among 339 declarations", "among 338 declarations"),
-                     ("- **93 selected", "\n"*26 + "- **93 selected")):
+                     ("- **98 selected", "\n"*26 + "- **98 selected")):
         reject("opening counts", GUIDE, old, new)
-    check(cases == 45, "control roster")
+    check(cases == 64, "control roster")
     print(cases, "incorrect counts or inputs rejected for their stated reasons")
 
 
@@ -270,6 +320,7 @@ def main():
     print("Other such titles", *excluded, sep="\n  ")
     if sys.argv[1:]:
         controls(data, pdfs, verified)
+    runpy.run_path(str(HERE / "scope.py"))["run"](controls=bool(sys.argv[1:]))
 
 
 if __name__ == "__main__":

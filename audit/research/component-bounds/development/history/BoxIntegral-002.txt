@@ -1,0 +1,49 @@
+BoxIntegral.lean:110:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  shiftSum w l.toFinset (n + 1) (x + y)
+in the target expression
+  (fun x_1 => shiftSum w l.toFinset (n + 1) (x + x_1)) y =
+    (fun x_1 => nestedBox w (kernel (n + (i :: l).length)) l (x + x_1)) y
+
+case cons
+α : Type u_1
+w : α → ℝ
+i : α
+l : List α
+ih :
+  l.Nodup →
+    (∀ i ∈ l, 0 ≤ w i) → ∀ (n : ℕ) {x : ℝ}, 0 < x → shiftSum w l.toFinset n x = nestedBox w (kernel (n + l.length)) l x
+nd : (i :: l).Nodup
+hw : ∀ i_1 ∈ i :: l, 0 ≤ w i_1
+n : ℕ
+x : ℝ
+hx : 0 < x
+hi : i ∉ l
+hl : l.Nodup
+wi : 0 ≤ w i
+wl : ∀ j ∈ l, 0 ≤ w j
+ws : ∀ j ∈ l.toFinset, 0 ≤ w j
+y : ℝ
+hy : y ∈ Set.Icc 0 (w i)
+⊢ (fun x_1 => shiftSum w l.toFinset (n + 1) (x + x_1)) y =
+    (fun x_1 => nestedBox w (kernel (n + (i :: l).length)) l (x + x_1)) y
+BoxIntegral.lean:132:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  l.toFinset
+in the target expression
+  shiftSum p l.toFinset 0 (eventSum p a) = nestedBox p (kernel (0 + l.length)) l (eventSum p a)
+
+ι : Type u_2
+inst✝ : Fintype ι
+p : Finset ι → ℝ
+hp : ∑ x, p x = 1
+h0 : ∀ (x : Finset ι), 0 ≤ p x
+a : Node ι
+ha : 0 < eventSum p a
+l : List (Finset ι)
+nd : l.Nodup
+hs : l.toFinset = gaps a
+hc : l.length = #(gaps a)
+hk : 0 < #(gaps a)
+he : kernel #(gaps a) = fun y => ↑(#(gaps a) - 1).factorial / y ^ #(gaps a)
+h : shiftSum p l.toFinset 0 (eventSum p a) = nestedBox p (kernel (0 + l.length)) l (eventSum p a)
+⊢ shiftSum p (gaps a) 0 (eventSum p a) =
+    nestedBox p (fun y => ↑(#(gaps a) - 1).factorial / y ^ #(gaps a)) l (eventSum p a)

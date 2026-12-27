@@ -443,6 +443,11 @@ done
     "${reader[@]}" "$joined/stock/replay.py" read
     "${reader[@]}" "$joined/examples/check.py" > "$result_dir/examples.json"
     cmp "$joined/examples/checked.json" "$result_dir/examples.json"
+    "${reader[@]}" "$joined/checks/reference.py" > "$result_dir/examples.json"
+    cmp "$joined/checks/matrices.json" "$result_dir/examples.json"
+    "${reader[@]}" "$joined/checks/small.py" > "$result_dir/examples.json"
+    cmp "$joined/checks/small.json" "$result_dir/examples.json"
+    "${reader[@]}" "$joined/figures/draw.py"
     "${reader[@]}" audit/research/categorical-decoded-product-checks/check.py
     "${reader[@]}" audit/research/dendritic-stimulus-resolution/check.py --self-test
   done
@@ -548,6 +553,11 @@ fi
     comparison_reader=(python3)
     if [[ "$comparison_mode" == optimized ]]; then comparison_reader+=(-O); fi
     comparison_reader+=(-I -S -B)
+    "${comparison_reader[@]}" audit/research/result-map/guide.py
+    "${comparison_reader[@]}" audit/research/statement-proofs/records.py --self-test
+    "${comparison_reader[@]}" audit/research/recorded-imaging/printed.py
+    "${comparison_reader[@]}" audit/research/result-map/binary/ratios.py \
+      | cmp - audit/research/result-map/binary/ratios.json
     "${comparison_reader[@]}" "$replacement/replay.py"
     "${comparison_reader[@]}" "$product/replay.py"
     "${comparison_reader[@]}" "$product/reference/check_controls.py" > "$comparison_work/product-controls.json"
@@ -627,6 +637,7 @@ for study in \
   angular-quadrature-grid angular-ray-monotonicity categorical-state-token strict-neighbour-count-geometry nested-categorical-sources signed-log-certificate-enclosure dendritic-stimulus-resolution categorical-third-source-budget-sharpness robot-wrist-copied-target categorical-state-arrays categorical-whole-count-input categorical-counted-events categorical-count-order categorical-target-replacement independent-categorical-order categorical-decoded-inversion categorical-decoded-product-checks categorical-agreement-and-test-size; do
   study_source="audit/research/$study"
   python3 -I -S -B scripts/check-research-report-publication.py --study "$study"
+  python3 -O -I -S -B scripts/check-research-report-publication.py --study "$study"
   if [[ "$MODE" == "--exact" ]]; then
     (
       report_dir="$(mktemp -d "$FORMAL_TMP_ROOT/pid-rs-study-pdf.XXXXXX")"

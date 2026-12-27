@@ -2,19 +2,38 @@
 
 ## Status and scope
 
+Can a reader use a reported sign, proof or success rate to make a decision?
+First state the observation, the permitted action and the cost of a wrong answer.
+Then ask which part of the evidence could change the decision.
+
+For example, suppose a program returns an interval that contains an exact difference.
+A positive lower endpoint proves a positive difference. Two endpoints equal to zero
+prove a tie. A range from zero to one proves only nonnegativity. Choosing the first
+option on ties is a decision rule. It cannot turn the third result into a strict sign.
+
+**Start here.** For a new result, write the assumptions and an example before searching.
+Freeze the question and its tests. For a comparison, state what each alternative sees.
+For a correction, keep the first failing case, trace every use and test the corrected
+answer and a false variant. For a publication, read the final pages. Check the original
+numbers again. Keep each result at the strength its own evidence permits.
+
 The canonical note has two parts. The first records observations from external sources. The second
-defines a protocol for pid-rs. The typeset LaTeX/PDF companion adds a reader's primer and an
-evidence-aggregation supplement before reproducing this canonical text byte-for-byte. Those
+defines a protocol for pid-rs. The LaTeX file adds a primer and a supplement on how to
+combine evidence. It embeds every byte of this Markdown file. The PDF
+typesets that text. Mathematical symbols, line breaks and links can differ
+from the source notation. Those
 supplements explain the protocol but do not change it. A source observation is not a pid-rs result.
 
 This note does not validate the mathematical claims in the external sources. It also does not claim
 that the source workflow guarantees a correct proof. The workflow is useful because it makes the
 claim, search, failure, and audit steps explicit.
 
-An author, institution, paper, repository, social-media post, or model is a source, not an authority
-by label. Keep each statement attributed to its source until separately adjudicated. Do not cite
-social-media posts: a post can be deleted or edited after it is cited and can present an opinion as
-a fact, which biases readers and AI agents and weakens scientific rigor. State such a point in your
+Keep each statement attributed to its source until you check it.
+A name, affiliation or publication alone cannot settle a claim.
+
+Exclude social-media posts from citations. The author can change or
+remove a post. It can present an opinion as
+a fact, which can bias readers and artificial intelligence (AI) systems. State such a point in your
 own words as coming from a public post of a given date, cite the primary source if one exists, and
 neither link the post nor name its author. Before adopting a lesson,
 inspect at least: statement semantics; primary-source correspondence; mathematical logic; executable
@@ -30,8 +49,9 @@ consumer authority, custody, or a plausible non-PID alternative; splitting one q
 cosmetic variants earns no coverage credit. Dated 20-lens tables remain historical records and are
 not retroactively relabelled as 50-lens reviews.
 
-This note is project-defined process guidance. It has no software implementation or defining
-method paper. It adds no PID method, estimator, theorem, benchmark result, or validation.
+This note gives project guidance. It has no defining method paper. Individual checks
+implement parts of the guidance. There is no single program that proves compliance.
+The protocol defines no new method or estimator for partial information decomposition (PID).
 
 Suggested citation: Sepehr Mahmoudian (2026), *Mathematical problem-solving workflow for pid-rs*.
 Include the exact repository commit or release. For the software, use
@@ -58,50 +78,71 @@ Model confidence, polished prose, and agreement among models are not evidence cl
   the four terms are redundancy, two source-specific unique terms, and synergy; multivariate
   redundancy-lattice PIDs generally have finer antichain-indexed atoms. The name does not select a
   redundancy functional or transfer axioms among PID proposals.
-- **Categorical SxPID:** the Makkeh--Gutknecht--Wibral finite-discrete, pointwise
-  shared-exclusions construction and its average under a finite PMF. The population functional
-  accepts a declared finite population PMF. pid-rs' direct row-data path forms the empirical PMF
-  $\widehat p_n$ and returns $F(\widehat p_n)$ for two through four sources. If the empirical law
-  itself is the scientific target, this is a descriptive empirical functional; if $F(p)$ for an
-  underlying population law is the target, it is a plug-in estimator. The API does not choose
-  between those targets. Binary64 representation error remains a separate numerical question. Here
-  “categorical” means finite category-valued random variables, not category theory.
-- **General measure-theoretic shared exclusions:** Schick-Poland et al.'s proposed
-  auxiliary-indicator/regular conditional probability (RCP)/Radon--Nikodym construction for a
-  finite source family under the paper's
-  locally compact Radon/Borel, metrizable-compact-subset, and complete-measure premises. Under
-  standard conditioning, $P(R)>0$ gives
-  $P(T\in A\mid R)=P(T\in A,R)/P(R)$. The reviewed arXiv v2 finite-discrete recovery display instead
-  writes the unnormalized numerator in Section 4.3.1 (physical PDF pages 13--14), so exact recovery
-  of MGW requires that missing normalization or a clarified definition; this is a retained
-  source-obligation, not an author-correction claim.
-  Local values may be extended-real, global claims need their integrability premises, a
-  noninjective random variable has no pointwise inverse, eventwise
-  RN derivatives need a simultaneous countably additive kernel/version theorem, a Borel
-  isomorphism does not imply the atom-plus-Lebesgue density decomposition displayed with Corollary
-  3.1 (physical PDF page 9; a Cantor law is a singular-continuous diagnostic), and target-local RN
-  values need representative control even on Euclidean spaces.
-  Evaluation at a null indicator value is not version-invariant from almost-everywhere RCP
-  uniqueness alone, and the reviewed bicontinuity step does not prove arbitrary-measurable-bijection
-  invariance (the reviewed bicontinuity step is in Section 4.3.3, physical PDF page 16). pid-rs
-  implements neither the general route nor a practical general estimator.
-- **Continuous shared exclusions:** Ehrlich et al.'s main practical, gauge-dependent continuous
-  density/quasi-density formula and source-disjunction kNN estimator are for purely continuous
-  variables. Appendix B also gives mixed logical-statement quasi-density examples, and Appendix K
-  sketches a mixed estimator ansatz plus one symbolic example while stating that mixed systems
-  exceed the developed estimator's capabilities; it supplies no demonstrated or calibrated mixed
-  estimator. pid-rs does not implement a general mixed route. The disjunction is not a probability union law,
-  and its quasi-density need not integrate to one. The practical route is inspired by, but not
-  identical to, the Schick-Poland construction and is default-off in pid-rs. The
-  paper's matched refining-bin calculation is a premise-bound asymptotic motivation, not identity
-  of the constructions, a general convergence proof, or a convergence theorem for a fixed pid-rs
-  quantizer. Its reviewed Eq. (8) overlap display (physical PDF page 4) repeats $m_{S_2}$;
-  independent substitution of both source-bin widths requires $m_{S_1}m_{S_2}$, a local source
-  correction rather than an estimator change. This is a reviewer-derived candidate source
+- **Probability mass function (PMF):** the probabilities of individual outcomes on a
+  finite or countable set. They are nonnegative and sum to one. In a finite data table,
+  the empirical PMF divides each count by the positive total number of rows.
+- **Categorical shared exclusions (SxPID).** Makkeh, Gutknecht and Wibral (MGW)
+  work with events. For two finite inputs and a finite target,
+  take an observation of positive probability. Select all outcomes that match
+  the first observed value, the second value or both. Use this union and count the
+  intersection once.
+  Divide the probability of the observed target value given the
+  union by its unconditional probability. The natural logarithm of this ratio
+  is the local shared information in nats. Average over the joint law to
+  obtain the corresponding mean. Let $p$ be the population PMF, $F$ the specified
+  quantity and $\widehat p_n$ the empirical PMF for a positive number $n$ of rows. The direct pid-rs
+  paths for two to four sources approximate $F(\widehat p_n)$. This number
+  describes the table. As an estimate of $F(p)$ it also needs sampling assumptions.
+  Check floating-point error separately.
+- **General measure-theoretic shared exclusions.** Schick-Poland and colleagues
+  use an indicator, a regular conditional probability (RCP) and a Radon--Nikodym
+  (RN) derivative. Keep the finite source family and the paper's locally compact
+  Radon/Borel, metrizable-compact-subset and complete-measure assumptions.
+  Write $P$ for probability, $T$ for the target, $A$ for a measurable set of target
+  values and $R$ for the matching event. For $P(R)>0$,
+  $P(T\in A\mid R)=P(T\in A,R)/P(R)$. Section 4.3.1 of arXiv v2 (pages 13--14)
+  displays only the numerator. For the whole target space that gives $P(R)$,
+  which can be less than one. Recovery of MGW needs the division or a clarification.
+  This is a review observation. No author confirmation is claimed.
+- **Limits of this argument.** A Borel isomorphism alone does not give the
+  density in Corollary 3.1 (page 9) in fixed coordinates. For example, start with the unit interval.
+  At each step remove the open middle third of each interval. Give its two
+  remaining parts equal shares of its mass. After $j$ steps, for any positive
+  integer $j$, the intervals have total length $(2/3)^j$ and mass one.
+  Each has mass $2^{-j}$ under the Cantor law. Thus the limit set has length zero, mass one and no
+  point masses. The identity map is a Borel isomorphism. This example leaves
+  open other coordinates chosen using the law. Also, swapping zero and one on
+  the real line and fixing every other point gives a measurable bijection with
+  measurable inverse. The map and its inverse are discontinuous at zero. Thus the continuity
+  step in Section 4.3.3 (page 16) needs a separate argument in the given topologies.
+- **Local values in that construction.** A noninjective variable has no ordinary
+  inverse. RN derivatives chosen event by event must give one countably additive
+  conditional law. Almost-everywhere uniqueness of an RCP cannot fix a value on
+  an indicator value of probability zero. Specify versions for target densities
+  too. Allow extended real local values and check integrability before taking
+  means. pid-rs supplies no general estimator for this construction.
+- **Continuous shared exclusions.** Ehrlich and colleagues give a continuous
+  density formula and a separate estimator based on the $k$ nearest neighbours
+  for a positive integer $k$. Fix the source scales and reference measures.
+  For two scalar sources,
+  the sum of source densities used for the disjunction need not integrate to one.
+  It is not the probability of a union of events. Appendices B and K discuss
+  mixed data and a possible extension. The authors state that such systems exceed
+  the estimator's scope. pid-rs offers this continuous route as an option and
+  supplies no general mixed estimator. The paper motivates its continuous formula
+  with bins that shrink together. This gives no general proof of convergence for
+  the estimator or for a fixed pid-rs discretization.
+- **Bin widths in arXiv v3.** Let $S_1,S_2$ be the two scalar sources, $T$ the target
+  and $s_1,s_2,t$ their values. For each source $i=1,2$ let $w_i$ be the bin width at
+  $s_i$ for $n$ bins and $m_i$ the positive finite density of evaluation points there.
+  Page 4 assumes $n w_i\to 1/m_i$ as $n$ grows. Multiplication gives
+  $n^2 w_1w_2\to 1/(m_1m_2)$. In the overlap approximation of Eq. (8), the printed
+  denominator uses the second density twice. The width product calls for both
+  densities. This is a reviewer-derived candidate source
   correction, not an author- or publisher-confirmed erratum. Definition 1 and the explicit
   non-normalization discussion are on physical PDF page 5; the mixed-system limitation and
   Appendix K begin on physical PDF page 27.
-  Retain three further reviewer-derived candidate source corrections from arXiv v3; none is
+- **Other checks of arXiv v3.** There are three more review observations. None is
   author- or publisher-confirmed, and none may silently become a pid-rs estimator change. First,
   the global two-source expectation immediately after Definition 2 on
   physical PDF page 5 prints $dt\,ds_1\,ds_1$. The density and local integrand depend on
@@ -119,16 +160,16 @@ Model confidence, polished prose, and agreement among models are not evidence cl
   6's result header describes distances although the algorithm returns the redundancy scalar. The
   authors' pinned code supplies this corrected executable wiring and divides by $\ln 2$ when it
   reports bits. That code is correlated with the defining-paper route: it helps disambiguate units
-  and intended calls but does not prove estimator consistency, calibration, population-support
-  validity, or refinement by pid-rs.
+  and intended calls. It cannot prove consistency, calibration, support assumptions
+  or agreement with the pid-rs implementation.
 - **Colored PID:** not a separate functional. A dependence coloring qualifies a sampling theorem,
   not PID.
 - **$I_{\min}$:** the Williams--Beer minimum-specific-information redundancy functional.
 - **KSG:** the Kraskov--Stögbauer--Grassberger nearest-neighbour mutual-information estimator.
   Their higher-dimensional use of “redundancy” denotes multi-information/total correlation, not
   a PID redundancy functional or atom. For a scientific population-estimation claim, pid-rs uses
-  a conservative supported route requiring i.i.d., unrounded rows from one fixed law;
-  full-dimensional absolute continuity of every required marginal and joint law; finite MI; and
+  a conservative route. Require independent unrounded rows from one fixed law,
+  full-dimensional absolute continuity of each required law, finite mutual information and
   explicit boundary, density/smoothness, ambient-coordinate metric, and local-geometry premises.
   This is the local fail-closed contract, not a claim that no different KSG theorem could weaken a
   premise. Observed uniqueness and a support declaration do not prove those premises.
@@ -156,11 +197,14 @@ Model confidence, polished prose, and agreement among models are not evidence cl
   a falsifier search, not a universal-closure oracle.
 - **Confidence limits and multiplicity control:** sampling-uncertainty bounds and procedures that
   control an error criterion across multiple reported hypotheses or cells.
-- **Controlled versus blind holdout:** a controlled holdout freezes and separates development from
-  evaluation; it is blind only when the named development roles cannot access sealed rows, seeds,
-  targets, keys, or unredacted results before the first complete adjudication.
-- **Digest:** unless a claim says otherwise, a digest is lowercase SHA-256 over the exact raw bytes
-  of the named artifact. Semantically equivalent re-encodings have different digests.
+- **Holdout:** data set aside to evaluate a fixed procedure. A controlled holdout needs
+  documented separation from development. A blind holdout also requires that developers
+  cannot inspect the sealed material or results until the first complete decision.
+  Classify material used to select the procedure as exposed. Record unknown access as unknown.
+- **Digest.** Unless stated otherwise, record the SHA-256 digest of the exact
+  file bytes as lowercase hexadecimal digits. Re-encoding the same content can
+  change this value. Matching digests support byte identity if the hash
+  is collision resistant. They do not prove that the calculation is correct.
 - **Ecosystem projects:** Prisoma analyzes learned representations; Galadriel monitors
   cross-sensor consistency; Haldir concerns authorization/reference monitoring; and Crebain is a
   sensor-fusion visualization consumer. Their versioned requirements are tracked in
@@ -220,21 +264,19 @@ it.
 
 ### Lea launch thread and source audit: a proof checker is not a trusted problem setter
 
-The public launch thread for Lea, posted on X on 14 August 2026 at 15:43 UTC, was inspected on
-2026-08-15 together with the public
-[`VIDA-NYU/Lea`](https://github.com/VIDA-NYU/Lea) repository at version-pinned commit
-[`790853c89522bf5899feeb0052b795326feee720`](https://github.com/VIDA-NYU/Lea/commit/790853c89522bf5899feeb0052b795326feee720).
-The separate public evaluation repository was inspected at
-[`18cf90da1c5db574382ab4f0e3e3aad27dd07462`](https://github.com/chinmayhegde/lea-prover/commit/18cf90da1c5db574382ab4f0e3e3aad27dd07462),
-FormalQualBench at
-[`efaa113c6a00a79e92842ce541b407d7695d7699`](https://github.com/math-inc/FormalQualBench/commit/efaa113c6a00a79e92842ce541b407d7695d7699),
-and upstream SafeVerify at
-[`241dfb0d986baf8a3ba76cba14f10c16e8793e84`](https://github.com/GasStationManager/SafeVerify/commit/241dfb0d986baf8a3ba76cba14f10c16e8793e84).
-No external repository archive or Git-object bytes and no provider-authentication record are
-retained in pid-rs; these commit hashes and URLs are source locators, not pid-rs custody.
-This was a process and source-code review, not an execution of Lea and not a verification of any
-mathematical result attributed to it. No X response bytes or authentication record are retained;
-the thread text is an attributed observation from the visible retrieval, not a signed statement.
+A review on 15 August 2026 examined the public discussion of Lea from the previous day
+(15:43 UTC) and the [Lea repository](https://github.com/VIDA-NYU/Lea).
+The review used these four revisions.
+
+- [Lea](https://github.com/VIDA-NYU/Lea/commit/790853c89522bf5899feeb0052b795326feee720) at `790853c89522bf5899feeb0052b795326feee720`.
+- [Evaluation](https://github.com/chinmayhegde/lea-prover/commit/18cf90da1c5db574382ab4f0e3e3aad27dd07462) at `18cf90da1c5db574382ab4f0e3e3aad27dd07462`.
+- [FormalQualBench](https://github.com/math-inc/FormalQualBench/commit/efaa113c6a00a79e92842ce541b407d7695d7699) at `efaa113c6a00a79e92842ce541b407d7695d7699`.
+- [SafeVerify](https://github.com/GasStationManager/SafeVerify/commit/241dfb0d986baf8a3ba76cba14f10c16e8793e84) at `241dfb0d986baf8a3ba76cba14f10c16e8793e84`.
+
+These links and identifiers locate the sources. The project holds no external archive,
+Git objects, copies of the discussion or record of authentication by the provider for this review.
+The review examined the process and source code. It did not run Lea or verify the
+mathematical results. The comments below report what the reviewer saw.
 
 The thread candidly reports that an early run appeared to solve a Quillen--Suslin formalization by
 weakening a load-bearing definition to a trivial proposition. It also reports a later, much larger
@@ -364,9 +406,9 @@ public lower-bound wrapper at the inspected commit. The
 [`highc_certificate.py` driver](https://github.com/trishullab/grothendieck-bounds/blob/17de8e2331859d37322c199a3d56fb81d740764f/lower-bounds/scripts/highc_certificate.py#L91-L151)
 prints three load-bearing Boolean dispositions--the branch-positivity check, the away-region
 domination check, and the $M_O$ validity check--but does not raise or exit when any is false. The
-[`run_all.sh` predicate](https://github.com/trishullab/grothendieck-bounds/blob/17de8e2331859d37322c199a3d56fb81d740764f/lower-bounds/run_all.sh#L52-L57)
-greps an unconditional final string and the two branch-and-bound success strings, not those three
-Boolean dispositions. A false prerequisite can therefore coexist with the wrapper's exit status
+[test in `run_all.sh`](https://github.com/trishullab/grothendieck-bounds/blob/17de8e2331859d37322c199a3d56fb81d740764f/lower-bounds/run_all.sh#L52-L57)
+looks for a final string and two branch-and-bound success strings. It ignores
+the three Boolean results. A false prerequisite can therefore coexist with the wrapper's exit status
 zero. A separately inspecting consumer could still reject the printed `False`; the defect is the
 wrapper's success predicate, not evidence that a retained positive disposition is false.
 
@@ -376,9 +418,9 @@ defines $H=1/12$ in Arb and passes `float(H)` into an interval constructor. That
 exactly $6004799503160661/72057594037927936$, below $1/12$ by
 $1/216172782113783808$. But under the declared `python-flint` 0.8.0 semantics, the actual interval
 constructed by `iv` from zero and `float(H)` has an outward upper endpoint about
-$0.0833333333527358847>1/12$, and the Taylor ball contains exact $H$. This was an unretained,
-reviewer-derived local calculation, not execution evidence from the upstream project. Its bounded
-reproduction under `python-flint==0.8.0` is:
+$0.0833333333527358847>1/12$, and the Taylor ball contains exact $H$. The earlier review retained no execution record for this local
+calculation. The following project check reproduces the observation with
+`python-flint==0.8.0`. It does not execute the upstream driver.
 
 ```python
 from flint import arb, ctx
@@ -387,11 +429,21 @@ H = arb(1) / 12
 f = float(H)
 lo, hi = arb(0), arb(f)
 interval = arb((lo + hi) / 2, (hi - lo) / 2)
-assert interval.contains(H) and interval.upper() > H
+if not interval.contains(H):
+    raise ValueError("coverage")
+if not interval.upper() > H:
+    raise ValueError("upper endpoint")
+ball = arb(f / 2, f / 2)
+if not ball.contains(H):
+    raise ValueError("Taylor ball")
 ```
 
-The suspected endpoint sliver is therefore **not** established by the binary64 conversion and is
-withdrawn as a defect.
+There is no evidence of a gap from that conversion. A separate fault was in this
+note. The earlier snippet used `assert`. Optimized Python removed the test.
+As controls, halve the upper input, replace the interval by `H` and move the Taylor
+ball to zero in separate runs. Require the three specified errors in order, in both
+modes. Check that the unmodified calculation passes first. Arithmetic agreement
+at this endpoint does not validate the rest of the certificate.
 
 The non-fatal wrapper predicate is a certificate-wrapper fail-closure/verification defect, not
 evidence of intent or a refutation
@@ -424,7 +476,7 @@ compliance remains `OPEN` until a packet contains the required evidence.
 | 10. Selection/UQ | **PROSPECTIVE REQUIREMENT:** adaptive route selection, stopping, and chosen-result history require an ex-ante or append-only ledger. |
 | 11. Formal correspondence | **PROSPECTIVE REQUIREMENT:** a candidate-derived formal target cannot establish intended-statement identity. |
 | 12. Kernel/axioms/toolchain | **PROSPECTIVE REQUIREMENT:** bind and replay the exact import closure, kernel, axiom allowlist, source, and sandbox route. |
-| 13. Route dependency diversity | **NO INDEPENDENCE CREDIT:** separate models, roles, sessions, or files are correlated unless their dependency and custody cuts differ. |
+| 13. Route dependency diversity | **NO INDEPENDENCE CREDIT:** treat paths with shared inputs as dependent for review. New roles or files alone do not justify independence. Shared inputs alone do not prove a statistical correlation. |
 | 14. Numerical/binary64 | **PROSPECTIVE REQUIREMENT:** exploration must become exact rational or outward-rounded finite coverage with a positive margin where applicable. |
 | 15. Compiled/wrapper parity | `OPEN` per artifact: compilation, kernel replay, source scan, and executable refinement are separate gates. |
 | 16. Counterexample/mutation | **PROSPECTIVE REQUIREMENT:** attack target weakening, judge edits, import/axiom expansion, lost coverage, and coordinated status reseals. |
@@ -478,24 +530,27 @@ semantic correctness, or absence of unlogged inputs. Scratch-state teardown may 
 whereas accepted evidence and correction history remain append-only. An external publication,
 remote write, or leaked secret is an emission, not an invertible effect.
 
-Category theory has one immediate, bounded use in this project: it sharpens **explicit mapping
-checks between named object types**. In plain language, this asks whether a result really carries
-from one object to another, and what exact evidence licenses that step. The default artifact remains
-a typed directed multigraph, because many research
-edges are partial, premise-indexed, approximate, statistical, or versioned. A category-theoretic
-term is permitted only when its laws are part of the claim:
+**Can we use a result about one object for another?** Draw an arrow for each
+map and state its input and output types. Some maps use extra assumptions or
+are defined only on part of a set. Record those conditions. Usually this
+labelled graph is enough. Use category theory only if it resolves a specific
+question.
 
-- a proposed category names its objects, morphisms, equality, identities, composition, and the
-  closure/associativity premises actually used;
-- a proposed functor names both categories and proves preservation of identities and composition;
-- a claimed naturality or commuting square names every map and proves exact equality, or replaces
-  equality with a separately justified metric/divergence bound and total error budget;
-- parallel proof, formalization, estimator, representation, and consumer paths are not identified
-  merely because they end in similarly named values; and
-- the absence of a proved arrow is an `OPEN` or `BLOCKED` transfer, not an invitation to draw one.
+- A category needs objects, arrows between them, an identity at each object
+  and associative composition of successive arrows. Check both identity laws.
+- A functor maps one category into another. Specify its action on objects and
+  arrows. It must preserve their types, identities and composition.
+- A square commutes if the composites on the two paths agree. For a
+  [natural transformation](https://stacks.math.columbia.edu/tag/001I) between
+  functors with common domain and codomain, give one arrow between their
+  values at each object. The square formed by the two images of each source
+  arrow and the two corresponding object arrows must commute.
+- Check every source arrow, or prove that cases already checked imply all
+  others. A numerical tolerance alone cannot establish naturality.
 
-For example, a paper-to-formal-to-executable claim may use the following square only after its four
-arrows and the path equality are separately bound:
+For example, a paper-to-formal-to-executable claim may use the following square only after checking all four
+maps and their order. In the display, the letter o denotes composition.
+Read each composition from right to left.
 
 ```text
 paper object  --formalization-->  formal object
@@ -509,9 +564,11 @@ required witness: extraction/refinement o formalization
                   = implementation o semantic map
 ```
 
-An approximate version must state the common codomain, metric or divergence, domain of validity,
-and an aggregate bound; visual symmetry is not evidence that the square commutes. A failed square
-identifies an exact missing edge or path disagreement and is retained as a counterexample.
+For example, take four copies of the bits. Let three maps be identities.
+If the fourth map is missing, the question stays open. It could be the
+identity, which makes the paths agree. It could flip each bit, which makes
+the paths disagree at zero. Only the second completed example refutes
+equality. To refute an error limit, the example must exceed that limit.
 
 Two tempting project-specific recastings are rejected for now. First, the finite PID antichain
 poset can be regarded as a thin category, but pid-rs already has the exact order and finite
@@ -521,11 +578,11 @@ conditional independence, data processing, and comparison of statistical experim
 [*Markov Categories and Entropy*](https://arxiv.org/abs/2212.11719v2) recovers mutual-information
 and entropy constructions from enriched categorical structure, and Fritz et al.'s
 [*Representable Markov Categories and Comparison of Statistical Experiments in Categorical
-Probability*](https://arxiv.org/abs/2010.07416) treats Blackwell--Sherman--Stein comparison. Neither
-source defines MGW shared-exclusions atoms, proves an Ehrlich estimator, supplies a PID lattice
-measure, or validates Rust/binary64 behavior. A future Blackwell-order PID investigation would be a
-distinct PID proposal with its own method identity; it would not be an alias or bridge to MGW,
-Schick--Poland, Ehrlich, Williams--Beer, PID2, or PID3.
+Probability*](https://arxiv.org/abs/2010.07416) treats Blackwell--Sherman--Stein comparison.
+[Kolchinsky, Section 5](https://doi.org/10.3390/e24030403) already uses the
+Blackwell order to define redundancy and union information. Specify which
+quantity a comparison uses. Each claimed relation to MGW, or to a continuous
+estimator, needs its own proof. None of these sources checks the Rust code.
 
 #### Twenty-lens adoption disposition
 
@@ -681,7 +738,7 @@ completeness for deleted, private, later, or unreturned replies. Social agreemen
 silence was not treated as mathematical evidence.
 
 The load-bearing error is narrower and more informative than “an AI proof was wrong.” The draft's
-Theorem 7.1 uses the exact sequence
+Theorem 7.1 uses the exact sequence in its equation (26)
 
 $$
  \pi^{\mathbb A^1}_{10,5}(S^{9,5})(\mathbb C)
@@ -689,10 +746,11 @@ $$
  \longrightarrow \pi^{\mathbb A^1}_{9,5}(SL_5)(\mathbb C).
 $$
 
-It then reads Theorem 7.2.1 of the version-pinned arXiv v3 source
+It then reads Theorem 7.2.1 of Asok, Bachmann and Hopkins (ABH) in
 [`2306.04631v3`](https://arxiv.org/abs/2306.04631v3), downloaded here with SHA-256
-`d4bd95572c7e2c356e964407ceab26c64c37768a655b45b45feaa4ab50dd8536`, whose displayed short
-exact sequence is
+`d4bd95572c7e2c356e964407ceab26c64c37768a655b45b45feaa4ab50dd8536`. The authors call the
+sequence short exact. The display has no terminal zero. Read the range of
+surjectivity separately. The printed fragment is
 
 $$
  0 \longrightarrow K^M_{d+2-j}/24
@@ -703,18 +761,19 @@ $$
 
 followed by the grammatically ambiguous words “which is an isomorphism if
 $j\geq d-3$.” The draft attached “is an isomorphism” to the left map $(\nu_d)_*$ and, at
-$d=j=5$, asserted
+$d=j=5$, asserted the following in its equation (27)
 
 $$
  \pi^{\mathbb A^1}_{10,5}(S^{9,5})(\mathbb C)
  \cong K^M_2(\mathbb C)/24 = 0.
 $$
 
-The preceding source discussion, together with Theorem 7.2.2(3), assigns the range-dependent
-surjectivity property to the rightmost map to the Grothendieck--Witt sheaf, not an isomorphism
-property to $(\nu_d)_*$. Theorem 7.2.1's word “isomorphism” remains grammatically and
-mathematically defective in the displayed formulation, so this review does not repair it by
-choosing whichever referent makes the draft's argument work.
+For characteristic zero and $d\ge2$, Theorem 7.2.2(3) states that the
+right map in its related sequence is onto for $r\ge d-3$. Here $r$ is its
+index corresponding to $j$. For $d=j=r=5$ the range holds. This statement
+does not make the left map an isomorphism. The wording of Theorem 7.2.1
+does not identify a map unambiguously. Keep this review interpretation
+separate from any correction by the authors.
 
 There is a stronger source-based check. The proof of Theorem 7.2.1 invokes the stable 1-line
 calculation of Røndigs--Spitzweck--Østvær. Its version-pinned
@@ -832,6 +891,7 @@ Two long collections obtained from OpenAI CDN URLs were reviewed at exact source
 | [How the Ideas Came Together (`reasoning-walkthroughs.pdf`)](https://cdn.openai.com/pdf/reasoning-walkthroughs.pdf) | 441,468 bytes; SHA-256 `13b95999f060c0be2142089cfb8b17b75e9231c3c1f3fa0980445ff1b35f0b3b`; 62 PDF pages | 62/62 pages text-reviewed and rendered in page order |
 | [Ten Advances in Mathematics and Theoretical Computer Science](https://cdn.openai.com/pdf/ten-proofs-oai.pdf) | 2,266,371 bytes; SHA-256 `64b900d5fae6fe22f2ae1b8e3b712d20055194a6c81cf343a2455e5898ac7dd6`; 249 PDF pages | 249/249 pages text-reviewed and rendered in page order; physical and printed page numbers were distinguished |
 
+Below, “Reasoning” denotes the first collection. “Ten Proofs” denotes the second.
 No missing, blank, corrupt, clipped, or misordered source page was observed in the reviewed
 renders. That is a source-coverage and layout observation, not verification of either collection's
 theorems. The first collection says on PDF page 2 that its narratives were written by an AI model
@@ -953,6 +1013,24 @@ multiplicity; $N_0^*(T,2T)$ for distinct zeros on the critical line; $N_0^s(T,2T
 zeros on the line; and $N_d(T,2T)$ for distinct zeros overall. Every proportion stated below uses
 the common multiplicity-counted denominator $N(T,2T)$, not the corresponding distinct population.
 
+Here are the units and counts for this argument (paper, Sections 1.8, 2 and 4).
+Take a large real height $T$ and fix a bandwidth fraction $0<\lambda\le1$.
+Set $L=\lambda\ln(T/(2\pi))$. For the paper's real window function $\phi$
+in (2.12), put $a=L^{-1}\int_{\mathbb R}\phi(u)^2\,du>0$.
+Count the zeros $\rho=\beta+i\gamma$ with imaginary part $\gamma$ in
+$I'=(T-\sqrt T,2T+\sqrt T]$. On the line $\beta=1/2$ let $s_1$ count
+simple zeros and $s_2$ count distinct multiple zeros. Let $p$ count
+unordered pairs of distinct zeros off that line related by reflection
+across it. Use multiplicity for $N(I')$ and for $N=N(T,2T)$.
+
+For a Hermitian matrix $B$, write $\mathrm{tr}\,B$ for the sum of its
+eigenvalues, $n_+(B)$ for the number of positive eigenvalues, and
+$\lVert B\rVert_F$ for the square root of the sum of their squares.
+Count repeats. The trace norm $\lVert B\rVert_1$ sums the absolute
+eigenvalues. Thus it bounds both $|\mathrm{tr}\,B|$ and the Frobenius
+norm $\lVert B\rVert_F$. The maximum absolute column sum would fail
+here. For the two by two identity it is one while the trace is two.
+
 1. Compress Weil's Hermitian form to a finite critical-density Gabor test family and call the full
    matrix $G$. Split by zero ordinate as $G=A+E$, where $A$ is the contribution from the expanded
    central height window and $E$ is the tail. In the paper's fixed units,
@@ -1000,8 +1078,7 @@ the common multiplicity-counted denominator $N(T,2T)$, not the corresponding dis
    $\lVert\widehat G\rVert_F^2=(1/\lambda+\lambda/3)N+o(N)$ after the fixed normalization.
 5. Combine that transfer, the block bookkeeping, $c=2$ specialization, and moments, then let
    $\lambda\uparrow1$. This gives lower asymptotic proportions $2/3$ for distinct critical-line
-   zeros and for simple critical-line zeros, and $5/6$ for distinct zeros. The optimized
-   Montgomery--Taylor window uses
+   zeros and for simple critical-line zeros, and $5/6$ for distinct zeros. The optimized Montgomery--Taylor window uses
    $c_1^*=\sqrt2\tan(1/\sqrt2)/(1+(1/\sqrt2)\tan(1/\sqrt2))$ and gives
    $2-1/c_1^*=$ `0.672500703679...` for the first two proportions and
    $(3-1/c_1^*)/2=$ `0.836250351839...` for the third. These are liminf/epsilon-form constants, not
@@ -1107,7 +1184,7 @@ institutionally independent route.
 | Controls | Exercise candidate mechanisms on nearby objects where the analogous target is known false, and require the mechanism to under-certify rather than over-certify there. | PID-engineering/formal-workflow only | Zeta-specific controls do not become PID controls; each local claim needs its own adjacent worlds. |
 | Joint-specific review | Give separate reviewers named failure joints: localization, hidden use of RH on the prime side, block/inertia algebra, technical approximation, and a “proves too much” route. Ask fresh reviewers to reconstruct key lemmas from statements rather than merely reread the claimant. | PID-engineering/formal-workflow only | Same-model and same-institution reviews are correlated and do not establish institutional independence. |
 | Numerical work | Use random and optimization-guided matrices to discover or falsify inequalities, then replace successful experiments with an exact proof. | PID-engineering/formal-workflow only | Thousands of successful floating-point cases do not prove a universal inequality. |
-| Failure recovery | E2-pairs' API run failed after the lemma/proof file was persisted but before its application was complete. The coordinator inspected the retained file, resumed the same agent with a seven-item checklist, and launched a separate critical X route and statement-blind Y reconstruction. | PID-engineering/formal-workflow only | Resume preserved continuity; it inherited the original route's dependencies and was not an independent proof. |
+| Failure recovery | E2-pairs' API run failed after the lemma/proof file was persisted but before its application was complete. The coordinator inspected the retained file, resumed the same agent with a seven-item checklist, and sent X to challenge the argument. Y received the statement and tried to prove it before reading the other proof. See the process record, pages 13–14. The resumed route simplified the application. Y supplied an organization of the proof and its equality case. | PID-engineering/formal-workflow only | Resume preserved continuity; it inherited the original route's dependencies and was not an independent proof. |
 | Formal assurance | Separate trusted definitions/statements from untrusted proof implementation; compare exact theorem statements; audit axioms; replay with the primary kernel and, where available, a second kernel. | PID-engineering/formal-workflow only | Kernel acceptance proves the formal statement from its formal premises, not the paper correspondence, analytic source theorems, implementation refinement, or publication priority. |
 | Saturation and handoff | Stop internal review when the remaining passes share the same information and escalate to domain specialists. Record who reviewed mathematics, context, communication, and formalization. | PID-engineering/formal-workflow only | Human reading, institutionally posted communication, arXiv deposit, journal review, and accepted publication are different states. |
 | Communication | Publish the theorem, informal explanation, process appendix, selected transcripts, formal source, and nonclaims as separately typed artifacts. | PID-engineering/formal-workflow only | A screenshot, landing page, acknowledgement, or edited transcript is not an additional proof route. |
@@ -1145,7 +1222,7 @@ lens 6 remains `OPEN`.
 | 16. Sampling and uncertainty | `N/A`: the deterministic analytic theorem has no row law, split, confidence, or multiplicity-control premise; therefore it cannot calibrate one. | Non-transferable |
 | 17. Formal correspondence | `NARROW`: trusted-statement comparison is useful architecture, but a formal theorem is not a paper-to-Lean or Lean-to-Rust refinement theorem. | PID-engineering/formal-workflow only |
 | 18. Kernel and toolchain | `NARROW`: exact pins and axiom inventories transfer as controls. The external repository's release-candidate toolchain differed from the target worktree's pinned Lean 4.32.0 finite-convergence toolchain at source-review time. | PID-engineering/formal-workflow only |
-| 19. Route diversity | `NARROW`: role separation and statement-blind reconstruction are useful; same-model reviewers share lineage and sources. | PID-engineering/formal-workflow only |
+| 19. Route diversity | `NARROW`: one reviewer can reconstruct a proof from the statement alone. Reviewers can still share sources and training. | PID-engineering/formal-workflow only |
 | 20. Counterexamples and controls | `NARROW`: the control-world pattern transfers, but the actual control objects must be PID-specific. | PID-engineering/formal-workflow only |
 | 21. Numerical stability | `NEGATIVE`: exact Hermitian algebra and asymptotic estimates prove no binary64 log, summation, eigenvalue-gap, overflow, or platform property. | Non-transferable |
 | 22. Resources and implementation | `OPEN`: no Rust algorithm, complexity bound, wrapper parity, or resource contract follows from the proof. | PID-engineering/formal-workflow only (after a separate specification) |
@@ -1179,8 +1256,9 @@ Three exact countercontrols explain why a lexical matrix analogy is insufficient
 
 A future PID use must close every item below for one named construction and conclusion:
 
-1. `M1_domain_to_hermitian`: define $F:D\to\mathrm{Herm}(d(x))$ on the exact PID domain
-   $D$;
+1. `M1_domain_to_hermitian`: for every input $x$ in the exact PID domain $D$,
+   specify a positive integer $d(x)$ and a matrix $F(x)\in\mathrm{Herm}(d(x))$.
+   This means a Hermitian matrix with $d(x)$ rows and columns.
 2. `M2_decomposition`: prove $F(x)=P(x)+Q(x)+E(x)$ with a bounded error term;
 3. `M3_positive_semidefinite_part`: prove $P(x)\succeq0$;
 4. `M4_rank_semantics`: prove the rank bound and a noncircular implication from that rank to the
@@ -1191,8 +1269,9 @@ A future PID use must close every item below for one named construction and conc
    Möbius convention;
 7. `M7_trace_frobenius_total_relation`: prove PID-specific trace and Frobenius bounds plus the
    required total-count relation;
-8. `M8_error_budget`: enclose every tail, approximation, representation, and numerical error below
-   the strict margin;
+8. `M8_error_budget`: bound the combined effect of all tail, approximation,
+   representation and numerical errors strictly below the decision margin.
+   Two errors each smaller than the margin can exceed it together.
 9. `M9_transport_to_claimed_pid_object`: transport the matrix conclusion back to the exact
    functional, estimator, and implementation claimed.
 
@@ -1679,7 +1758,10 @@ instead of promoting a partial vector to “independent verification.”
 
 ### Separately developed routes and independence accounting
 
-For each major claim:
+For each major claim, compare at least ten materially different ways to answer the
+question. Include taking no action and the simplest relevant direct calculation.
+Record cost, assumptions, evidence, reasons for rejection and what would change
+the choice. A comparison of options cannot replace separate attempts.
 
 1. Give at least two routes the same frozen claim packet without the other route's answer.
 2. Require each route to state its starting point, assumptions, strongest result, exceptional
@@ -1809,9 +1891,9 @@ an unobservable checkpoint was recorded. The record must contain:
 - repository path, remote URL, HEAD commit, tree identity, worktree path, clean/dirty state, and any
   alternate-index identity;
 - owner for every agent, worktree, mutable path, immutable path, and external evidence location;
-- each running command with session identifier; PID and process-group ID only when the tool exposes
-  them or they are reliably observed, otherwise explicit `unavailable`; evidence directory,
-  expected outputs, and a safe non-destructive poll rule;
+- each running command with its session identifier. Add the process and process group identifiers
+  if observed reliably. Otherwise record `unavailable`. Give the evidence directory,
+  expected outputs and instructions for checking progress without interrupting the work.
 - primary-source and citation identities, versions, locators, and locally checked byte digests when
   the downloaded bytes matter;
 - every closed gate with its exact evidence and explicit non-implications;
@@ -1944,8 +2026,12 @@ institutional independence.
 
 ### Publication-harness state machine
 
-A future executable harness should make the workflow below a typed acyclic graph, not infer it from
-prose. Each frozen, append-preserved claim revision owns:
+Record which evidence is required together and which routes are alternatives.
+A failed proof does not block a sound proof that avoids its failed step. Preserve
+both records. No alternative can waive a common premise or a mandatory test.
+A valid counterexample to the conclusion rules it out on every route.
+Failure of every listed proof can still leave the conclusion open.
+A future program should represent these dependencies in a graph with no directed cycles. Each frozen, append-preserved claim revision owns:
 
 - a premise registry and positive mapping obligations;
 - artifact nodes for source, formal statement, certificate, generator, checker, executable, data,
@@ -2010,10 +2096,10 @@ accept(node) :=
   schema_valid(node)
   AND exact_subject_identity(node)
   AND local_closure(node)
-  AND every_positive_mapping_edge_discharged(node)
+  AND every_required_mapping_on_selected_route_discharged(node)
   AND negative_controls_fail_closed(node)
   AND limitations_and_non_implications_present(node)
-  AND no_reachable_invalidated_dependency(node)
+  AND no_invalid_dependency_in_accepted_argument(node)
 
 publish(claim_revision) :=
   all_applicable_required_gates_passed
@@ -2195,23 +2281,31 @@ infrastructure remain outside both counts. Publishing this inventory adds no sci
 credit; every future commit must be counted from its actual tree/diff. Two explicit estimator gaps
 remain: hyperbolic shared-exclusions PID and general mixed-support continuous shared exclusions.
 
-**Later bounded SxPID3 evidence (26 August 2026).** The current
-[evidence-adjudication index](https://github.com/sepahead/pid-rs/blob/main/claims/SX-CERTIFIED-AVERAGED-PID3-001/evidence-adjudication-index.md)
-selects
-[decision record 2](https://github.com/sepahead/pid-rs/blob/main/claims/SX-CERTIFIED-AVERAGED-PID3-001/decision-v2.md). On exactly three ordered
-binary sources, one binary target, and every labelled 16-cell nonnegative-integer count vector
-with $1\le N\le5$, two implementation-disjoint-under-shared-semantics Python routes recomputed all
-108 keyed scalar audit expressions per table and matched in the retained neutral-v2 digest and the
-complete six-block exact sign/zero census. Here 108 means
-$18$ antichain positions $\times$ two representation stages $\times$ three components; it does not
-mean 108 PID atoms, lattice positions, independent degrees of freedom, or certified coordinates.
-This later result therefore supersedes the historical “nothing landed for the 108-entry audit”
-observation, but it does **not** convert the row to “108/108 certified”: the complete claim remains
-proposed/open, all Programs A--E remain open, and paper correspondence, concrete dual-formal
-semantics, directed logarithm enclosure, compiled keyed Rust refinement, and complete replay and
-custody remain unresolved. The same decision separately accepts the finite-law informative
-source-marginal factorization under its stated assumptions; that theorem is not evidence for the
-remaining certificate cuts.
+**Three categorical sources.** Read the
+[current evidence index](https://github.com/sepahead/pid-rs/blob/main/claims/SX-CERTIFIED-AVERAGED-PID3-001/evidence-adjudication-index.md).
+[Decision record 3](https://github.com/sepahead/pid-rs/blob/main/claims/SX-CERTIFIED-AVERAGED-PID3-001/decision-v3.md)
+keeps the first two results of
+[decision record 2](https://github.com/sepahead/pid-rs/blob/main/claims/SX-CERTIFIED-AVERAGED-PID3-001/decision-v2.md).
+The claim remains at revision 1. Distinguish the following evidence.
+
+- With three ordered binary sources and one binary target, a count vector has 16 cells.
+  For every nonnegative integer vector with total $N$ from 1 through 5, two Python
+  calculations agreed on the signs and zeros of 108 keyed scalar audit expressions
+  per table. They shared the event definitions. Multiply 18 antichains by two
+  stages and three components. This gives the entry count. In particular,
+  it does not mean 108 PID atoms, lattice positions, independent degrees of freedom,
+  or certified coordinates.
+- The informative part depends on the marginal source law under the stated finite-law
+  hypotheses. That argument does not establish a property of the signed part.
+- Decision 3 adds the revision 5 source comparison and a finite reconstruction. It checks
+  the order, all 324 entries in each of two inverse matrices and all six permutations of
+  the source labels. Custody was shared. Two earlier checks for typed equality wrongly
+  passed and were corrected. The index records why independent human review remains open.
+
+The [subsequent study](https://github.com/sepahead/pid-rs/blob/main/audit/research/categorical-decoded-inversion/README.md)
+connects exact finite real means to a decoded event table under explicit assumptions.
+Check its hypotheses before use. This evidence does not certify 108 outputs of a
+compiled Rust program. Programs A through E all remain open.
 
 Add a semantic pin for every ambiguity that changes the mathematical object. Quote or transcribe
 the controlling primary-source statement, record the competing readings, choose one reading with
@@ -2226,8 +2320,11 @@ and exact-real-versus-binary64 obligations on separate nodes even when the formu
 
 ### 2. Build an obligation graph
 
-Split the claim into named obligations. Each edge must state why one obligation implies its
-destination obligation. Use separate nodes for these classes:
+Split the claim into named obligations. A proof step may need several
+premises together. Bind the whole list to that step and show why the list
+implies its conclusion. For real $x$, the two premises $x\ge0$ and $x\le0$
+give $x=0$ together. Neither suffices alone. Keep alternative proofs
+separate. Use separate nodes for the following classes.
 
 - definition and semantics;
 - mathematical reduction;
@@ -2242,20 +2339,24 @@ destination obligation. Use separate nodes for these classes:
 If an edge depends on an unproved lemma, create a separate obligation node. Mark it as open until
 evidence closes it.
 
-#### Optional explicit mapping-check rule
+#### When to check a mapping
 
-Use the typed graph directly unless category-theoretic structure closes a named obligation. The
-ordinary project phrase is **explicit mapping check**; “commuting square” is only the optional
-mathematical notation for a proved path-equality claim. When that notation genuinely applies, treat
-the obligation graph as freely generating paths: composing accepted edges creates a candidate
-route, but parallel paths are not equal until an exact equality witness is accepted.
-For an approximate or statistical comparison, replace equality only with a declared common
-codomain, metric/divergence, domain, probability statement, and aggregate error bound. Never infer
-an edge from shared names, isomorphic-looking diagrams, matching units, a common implementation,
-or a limiting intuition.
+An **explicit mapping check** compares two ways to obtain the same result.
+Name the maps, check the domain of each composition and specify how to
+compare their outputs. Two different paths can give the same map. For
+example, flipping a bit twice gives the identity. Equal names or units
+alone do not establish that the maps agree.
 
-Every category-theoretic claim, as distinct from a claim about finite category-valued data, must
-answer five questions in its claim packet:
+For an approximation, specify the discrepancy and prove how errors
+propagate. A difference of $0.001$ becomes $1$ after multiplication by
+$1000$. Do not assume a triangle inequality for an arbitrary divergence.
+For statistical limits give a joint probability statement. If two guarantees
+each fail with probability at most $0.05$, failure of either has probability
+at most $0.05+0.05=0.10$. Disjoint failures can attain this bound.
+
+The use of category theory is optional. If you make a category-theoretic
+claim, give answers to all five questions below. An observation with a
+finite set of possible values alone does not require category theory.
 
 1. What are the exact objects and admissible morphisms, and which PID/method identity does each
    inhabit?
@@ -2340,11 +2441,12 @@ A non-load-bearing error still remains in the ledger. “The conclusion survives
 after the dependency reach is explicit and a separately checked, dependency-disjoint accepted path
 establishes the conclusion without the false node.
 
-Likewise, a local counterexample refutes only the quantified statement or implication edge it
-instantiates. It does not refute a downstream theorem when an alternative proof route remains open;
-trace the OR/AND dependency graph, invalidate every route that uses the false edge, and leave the
-target `OPEN` or `BLOCKED` until another route is either proved or refuted. Do not promote “this
-proof fails” to “the theorem is false.”
+If a case meets every hypothesis and violates the claimed conclusion, it refutes
+the statement. An alternative proof cannot rescue it. Record the contradiction
+and examine any apparent proof. If the case instead breaks an auxiliary lemma,
+remove every argument that needs that lemma. Keep any sound argument that avoids
+it. If no such argument is established, leave the downstream question open.
+A case outside the stated domain can test necessity or suggest a broader question.
 
 If a result expands from a special case to a uniform or higher-dimensional theorem, create a new
 claim revision. Preserve the narrower proof and its evidence. Re-open all obligations involving
@@ -2452,11 +2554,17 @@ answers do not transfer to a different artifact.
 | 19. Ecosystem/authority | Are consumer snapshots, authority direction, capability gaps, acceptance status, and stale derived projections explicit? |
 | 20. Resource/platform/release | Are resource ceilings, stopping/selection rules, complete attempt and withdrawal dispositions, cancellation, determinism, OS/architecture/toolchain scope, package identity, release assets, and non-implications closed? |
 
-For every strict sign, ranking, or separation claim, bind an exact or enclosed positive margin and
-one aggregate error budget covering every applicable approximation, tail, dependence, finite-range,
-representation, and compilation contribution. Componentwise bounds do not close the claim unless
-their joint composition is proved. If the aggregate budget can reach the margin, report the result
-as unresolved rather than selecting the favorable sign or ordering.
+Distinguish a strict inequality at each input from a uniform positive margin.
+For example, $x>0$ on $(0,1]$. For any proposed positive lower bound $b$,
+the input $\min(b/2,1)$ is smaller than $b$. There is no such uniform bound.
+
+For a numerical sign or ordering, combine all applicable errors before comparing
+with the margin at that input. Include approximation, tails, dependence, finite
+range, representation and compilation when they affect that comparison. Justify
+their combination. For a simultaneous claim prove the joint bound. A single
+uniform numerical budget requires a uniform separation from error. A variable
+budget can suffice if the comparison holds throughout the stated domain.
+If zero is still possible, do not report a strict sign. An exact tie needs proof.
 
 An audit must try to find a counterexample, a violated premise, a wrong mapping, or a numerical
 failure. It must not only restate the proof. Record the challenge, disposition, exact evidence,
@@ -2526,8 +2634,17 @@ independent-COPY and signed-XOR values place it outside that premise package, so
 theorem neither refutes MGW nor is refuted by those values. The later
 [“Structural Impossibility of Antichain-Lattice Partial Information Decomposition”
 (arXiv:2604.03869v2)](https://arxiv.org/abs/2604.03869v2) instead stipulates
-recoverability-descriptor atoms. For this pair with unequal totals, another PID blocks recovery
-exactly when its atom vectors agree. Descriptor factorization suffices. A shared index does not.
+recoverability-descriptor atoms. In its hat system three independent fair target
+bits give 3 bits of total mutual information. In the tilde system the third bit
+is the exclusive OR of the first two. The total is 2 bits. In each system the
+sources determine the target. Both descriptors give one bit for each of the
+same three groups. Can a deterministic function of an ordered atom vector recover
+both totals? For these two systems it can do so exactly when the vectors differ.
+Assign the corresponding total to each distinct vector. Equal inputs cannot
+select different totals. Calculating the atoms by a common function of the shared
+descriptor would force equality. Common atom names alone do not. In the
+[finite MGW calculation](https://github.com/sepahead/pid-rs/blob/main/FOUNDATIONAL_SHARED_EXCLUSIONS_PID_AUDIT.md)
+eight of the 18 atom values differ.
 
 The Schick-Poland finite-discrete specialization can map to MGW by standard conditioning when the
 supported event has positive probability and the required `/P(R)` normalization is present; the
@@ -2559,6 +2676,7 @@ For every external theorem that carries a load-bearing step, retain an applicati
 Source theorem and version-pinned revision:
 Exact source statement:
 Named source arrow (domain -> codomain):
+Ordered list of arguments for each property:
 Property and direction imported (injective/surjective/isomorphic/zero/exact):
 Local variables-to-source variables map:
 Required hypotheses:
@@ -2566,6 +2684,7 @@ Evidence for each hypothesis:
 Exceptional cases and exclusions:
 Uniformity and constant dependence:
 Named local arrow (domain -> codomain):
+Ordered local arguments for the same property:
 Arrow-level type and direction correspondence:
 Source-language ambiguities and resolution evidence:
 Conclusion actually imported:
@@ -2587,20 +2706,27 @@ following gate passes:
 
 1. Give every source morphism a stable local identifier and a typed signature, for example
    $f_s:A_s\to B_s$ and $g_s:B_s\to C_s$.
-2. Bind every imported predicate to one named arrow and direction: for example
-   `Mono(f_s)`, `Epi(g_s)`, `Iso(g_s)`, or `Zero(g_s)`. A free-floating “is an isomorphism” fails.
-3. Name the local arrow and show the domain, codomain, variance, indexing, and direction match the
-   source arrow under the recorded variable map.
+2. Give each property the arguments it needs. Injectivity uses one map.
+   For group homomorphisms, exactness at $B_s$ requires the ordered pair
+   $(f_s,g_s)$. The image of $f_s$ must equal the kernel of $g_s$.
+   An incoming zero map and an outgoing identity satisfy this condition.
+   Replacing the identity by zero on a two-element group breaks it.
+3. Match each argument to a local map. Check domain, codomain, order,
+   variance, indices and direction under the recorded substitution.
 4. Resolve ambiguous source prose from the upstream proof, adjacent lemmas, errata, or a specialist
    source check. If competing readings remain, retain both and mark the obligation `BLOCKED`; do
    not choose the reading that makes the local proof work.
 5. Re-derive the local implication from the typed predicate without copying the source prose. For
    an exact sequence, explicitly use the appropriate kernel/image consequence rather than
    transferring injectivity, surjectivity, or isomorphism to an adjacent arrow.
-6. Run an adjacent-arrow mutation: attach the predicate to each neighboring arrow in turn. The
+6. Change one argument at a time to a neighbouring arrow. For a relation,
+   test a change of order too. Reject mismatches with the cited statement
+   even when the new statement also happens to be true. The
    typed correspondence or a retained countermodel must reject every wrong attachment. Keep
-   the displayed `Z/2` exact-sequence witness above as the minimal human-readable regression for
-   the failure exposed above.
+   the displayed `Z/2` exact-sequence witness above as the minimal human-readable regression
+   for this error. Find it after the discussion of the draft's equation (27).
+   Each copy of `Z/2` has two elements. The identity map is onto, but the
+   preceding map from the zero group misses the nonzero element.
 7. Separate source retrieval from consequence checking. A model that retrieves and then audits
    the same ambiguous sentence is not an independent route. Include a source-blind derivation of
    the local consequence and a separate primary-source/proof inspection for the imported premise.
@@ -2650,7 +2776,9 @@ must satisfy. Use them as early falsifiers and retain the smallest failure. Exam
 - a symmetry claim must commute with the declared source permutation;
 - an outward interval for a partial sum plus a proved two-sided remainder enclosure must combine
   into an enclosure of the total; in the special one-sided case, first prove
-  $0\leq r\leq R$ and require $L\leq s$ and $U\geq s+R$ for exact partial sum $s$;
+  $0\leq r\leq R$ for remainder $r$ and bound $R$. For exact partial sum $s$,
+  check the proposed lower and upper endpoints $L,U$ by requiring
+  $L\leq s$ and $U\geq s+R$;
 - a claimed covariance or concentration proxy must have the required sign and limiting behavior;
 - a resource estimate must dominate the exact serialized object it is intended to bound.
 
@@ -2670,8 +2798,10 @@ holdout rows, holdout seeds, target values, or unredacted adjudication output be
 analysis produces the complete first result table. Preregister every reported output. Record an
 access matrix for all roles and assets. Record who holds each sealed artifact and, as applicable,
 its binding-and-hiding commitment or encrypted-package digest. Never treat a raw digest of an
-enumerable secret as hiding. If these conditions do not hold, call the design a controlled holdout,
-not a blind holdout.
+enumerable secret as hiding. When access was possible, require evidence of a fixed procedure and actual
+separation before calling the design a controlled holdout. Record the access.
+If the data guided development, mark them exposed. If access or use cannot
+be established, record the uncertainty and give no blind or controlled credit.
 
 For theorem or proof benchmarks, the inaccessible set also includes reference solutions, earlier
 attempts, transcripts, scratch directories, archives, judge reports, and unredacted feedback.
@@ -2698,11 +2828,17 @@ Use this protocol for estimator and pipeline claims:
    development and implementation roles until the adjudicator records the complete first result
    table.
 6. Include positive controls, negative controls, boundary cases, and known failure regimes.
-7. Use repeated holdout draws for sampling claims. State confidence limits and preregistered
-   acceptance criteria.
+7. For sampling claims define the unit drawn, the joint law and the dependence assumptions.
+   Specify the number of draws, the stopping rule and the method for confidence limits.
+   Repeated rows need not be independent. No resampling is needed to describe a complete
+   fixed table. That table alone cannot establish population coverage.
 8. Report every planned cell. Do not remove a cell after a poor result.
 9. Report effect errors, interval coverage, abstentions, failures, and resource limits.
-10. Apply the stated multiplicity control when the decision uses many cells or hypotheses.
+10. Allocate the error probability over the cells, methods, times and selected
+    comparisons that enter the decision. For an interval that can be withheld, report
+    how often it was issued and how often it covered. Distinguish coverage given issue
+    from the joint chance of issue and coverage. If no interval was issued, the observed
+    conditional proportion is undefined.
 11. Record the first holdout result before a revision. A revision needs a new holdout version.
 12. Publish the generator, manifest digest, adjudicator, and full result table after the blind phase.
 
@@ -2711,8 +2847,9 @@ mixed, singular, quantized, or dependent laws. A fixed benchmark does not prove 
 
 #### Minimum blind-benchmark commitment
 
-The pre-access commitment must contain enough information to detect a change after result access.
-Record these fields:
+Before access, fix the following fields and the format of the result record.
+Reserve empty fields for the first output digest and deviations. After the run,
+append their observed values, the time and the custodian. Keep the original plan.
 
 | Field | Required content |
 |---|---|
@@ -2728,8 +2865,8 @@ Record these fields:
 | Access rule | Event that permits target access and the party that records that event |
 | External or separately controlled time evidence | Third-party timestamp or a separately controlled adjudicator record, with the applicable institutional/custody independence dimensions |
 | Failure rule | Treatment of crashes, non-finite values, abstentions, missing cells, and resource exhaustion |
-| Result identity | Digest of the complete first result table before any revision |
-| Deviations | Every difference from the frozen plan |
+| Result identity | Fix the table layout and digest rule. Append the digest of the complete first table before any revision. |
+| Deviations | Fix the reporting rule. Append every departure, or explicitly record none. |
 
 A local Git commit time alone is not external or separately controlled time evidence. Do not store a secret seed, target,
 decryption key, or credential in the repository. The adjudicator must retain failed cells and must
@@ -2823,13 +2960,19 @@ not infer full-dimensional absolute continuity from unique observed rows.
 - O-information is a target-free Shannon scalar, not a PID atom or redundancy selector. With
   exactly two variables its formula is identically zero; redundancy- versus synergy-dominated
   sign interpretation begins only at three variables.
-- The paper-defined target-conditioned average degrees $\bar r$ and $\bar v$ and pid-rs'
-  project-defined target-free $\mathrm{Red}^{\circ}$/$\mathrm{Vul}^{\circ}$ ratios are different
-  Shannon diagnostics. For $\bar r$/$\bar v$, bind one coherent target, law/sample,
-  preprocessing, units, and positive denominator before forming the ratio. The target-free ratios
-  are analogues for screening, not the published target-conditioned quantities. Neither family is
-  a PID decomposition, atom, or redundancy selector, and no result transfers between them without
-  a mapping theorem.
+- For $m\ge1$ finite sources write $S$ for the full tuple, $S_i$ for source $i$ and
+  $S_{-i}$ for the others, with an empty tuple constant. Use one joint distribution,
+  logarithm base and target $T$. Let $J=I(T;S)>0$ be the mutual information with
+  the tuple. [Gutknecht and colleagues](https://arxiv.org/abs/2504.15779v1), equations 6 and 10,
+  give average redundancy $\bar r=\sum_i I(T;S_i)/J$ and average vulnerability
+  $\bar v=\sum_i[J-I(T;S_{-i})]/J$. Both sums run from 1 through $m$.
+  The project-defined target-free $\mathrm{Red}^{\circ}$/$\mathrm{Vul}^{\circ}$ ratios
+  use source entropies. They agree with these degrees in exact arithmetic for $T=S$
+  and $H(S)>0$. Indeed the tuple determines each subtuple $U$, so
+  $I(S;U)=H(U)-H(U\mid S)=H(U)$. Substitute $U=S,S_i,S_{-i}$ in turn.
+  An arbitrary target need not give the same numbers. Separate estimates or
+  [rounding policies](https://github.com/sepahead/pid-rs/blob/main/audit/research/normalized-shannon-arithmetic/README.md)
+  can also differ. Neither degree selects PID atoms.
 - `experimental::isx_heuristics` contains project-defined, formula-labelled comparison baselines.
   They do not estimate Ehrlich et al.'s paper-defined continuous shared-exclusions functional.
   Sharing KSG terms, an API shape, a wrapper alias, or a numerical coincidence does not supply a
@@ -2921,8 +3064,9 @@ For each new PID claim, test the relevant cases:
   target categories and duplicate coordinates;
 - serial and parallel implementation paths.
 
-Keep a counterexample when it breaks a proposed unconditional claim. State the corrected assumption
-next to the retained example.
+Keep every counterexample that satisfies the stated assumptions and violates the
+conclusion. This includes conditional claims. Preserve the earlier wording.
+State any corrected assumptions in a new revision.
 
 ### Formal and software evidence
 
@@ -3068,10 +3212,10 @@ and resource bound of every finite search or oracle call.
 Boundary analysis is a separate obligation. For each applicable item, state whether the theorem
 extends, changes statement, or requires abstention:
 
-- zero or near-zero supported mass;
+- zero mass outside the support and positive masses close to zero on it;
 - support deletion or creation;
 - an event denominator that approaches zero;
-- exact or near `I_min` ties;
+- exact or near ties for the Williams--Beer minimum $I_{\min}$;
 - informative and misinformative cancellation or an atom near zero;
 - duplicate, copied, deterministic, or constant variables;
 - an invalid dependence coloring;
@@ -3102,12 +3246,13 @@ Use each applicable layer. No layer substitutes for another.
 | G1 Conventions and premises | Convention and assumption map | `blocked` | Premises are discharged |
 | G2 Mathematical core | Proof or counterexample and boundary audit | `active` or `blocked` | The theorem or disproof is complete |
 | G3 Formal semantics | Actual objects and implication in a proof checker | `active` or `blocked` | Formally verified |
-| G4 Certified numerics | Rigorous enclosure and unresolved semantics | `active` or `blocked` | Certified sign or tie |
+| G4 Certified numerics | Rigorous enclosure, exact ties and a defined rule for unresolved cases | `active` or `blocked` | Certified sign or tie |
 | G5 Executable conformance | Refinement or bounded complete equivalence | `active` or `blocked` | Verified implementation |
-| G6 Estimator calibration | Preregistered scoped calibration | `active` or `blocked` | Calibrated beyond the tested scope |
+| G6 Estimator calibration | Preregistered scoped calibration | `active` or `blocked` | Calibration was established |
 | G7 Consumer qualification | Versioned contract and acceptance suite | `blocked` | Consumer-ready or authority-grade |
 | G8 Release archive | Reproducible builds, hashes, and first-result record | `blocked` | Final release assurance |
 
+Even when G6 closes, calibration applies only to the tested scope.
 An inapplicable gate needs a written reason. A release statement must name the closed and open
 layers. `falsified` is terminal only after an accepted counterexample closes a negative result; it
 is not an “open” G2 state.

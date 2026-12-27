@@ -1,0 +1,11 @@
+--- before
++++ altered
+@@ -171,7 +171,7 @@
+                 members = ball(law, 3, z[:3], f)
+                 pb = sum(law[y] for y in members)
+                 pbt = sum(law[y] for y in members if y[3] == z[3])
+-                ratio = pbt / (pb * pt[z[3]])
++                ratio = Fraction(1)
+                 ratios[ratio] = ratios.get(ratio, 0) + q
+             value = sum(float(m) * math.log(r) for r, m in ratios.items())
+             pieces.append(f"f={f}: sum of mass x log({', '.join(f'{r}' for r in ratios)}) = {value:+.6f}")

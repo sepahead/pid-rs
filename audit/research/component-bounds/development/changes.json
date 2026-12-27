@@ -1,0 +1,217 @@
+[
+  [
+    "posterior",
+    "z.2 / marginal",
+    "z.2 * marginal"
+  ],
+  [
+    "rename",
+    "= atoms",
+    "= 1 + atoms"
+  ],
+  [
+    "renamedMean",
+    "= meanAtom",
+    "= -meanAtom"
+  ],
+  [
+    "components",
+    "0 ≤ atoms (negativePart",
+    "0 < atoms (negativePart"
+  ],
+  [
+    "vanishing",
+    "givenTarget P",
+    "givenSource P"
+  ],
+  [
+    "localDirection",
+    "0 < atoms (negativePart",
+    "0 ≤ atoms (negativePart"
+  ],
+  [
+    "mean",
+    "0 ≤ meanPositive",
+    "0 < meanPositive"
+  ],
+  [
+    "zeroMean",
+    "givenSource P",
+    "givenTarget P"
+  ],
+  [
+    "meanDirection",
+    "0 < meanNegative",
+    "0 ≤ meanNegative"
+  ],
+  [
+    "parity",
+    "2/3",
+    "3/2"
+  ],
+  [
+    "parityMean",
+    "< 0",
+    "> 0"
+  ],
+  [
+    "inverse",
+    "(-1 : ℝ)",
+    "(1 : ℝ)"
+  ],
+  [
+    "integral",
+    "(gaps a).card-1",
+    "(gaps a).card"
+  ],
+  [
+    "maxima",
+    "∀ i ∈ gaps a, 0 <",
+    "∀ i ∈ gaps a, 0 ≤"
+  ],
+  [
+    "single",
+    " + p.cell i",
+    " - p.cell i"
+  ],
+  [
+    "rectangle",
+    "(eventSum p.cell a)^(gaps a).card",
+    "(eventSum p.cell a)^((gaps a).card+1)"
+  ],
+  [
+    "second",
+    "upperTwo s.card",
+    "upperTwo (s.card+1)"
+  ],
+  [
+    "envelope",
+    "min b (upperTwo",
+    "max b (upperTwo"
+  ],
+  [
+    "switch",
+    " c d = 0",
+    " c d = 1"
+  ],
+  [
+    "order",
+    "rate (k+4)",
+    "rate (k+3)"
+  ],
+  [
+    "moments",
+    "w ≤ variance",
+    "w ≥ variance"
+  ],
+  [
+    "moment",
+    "a).1 ≤",
+    "a).1 <"
+  ],
+  [
+    "tighter",
+    "a).1 < (componentRange true p a).1",
+    "a).1 > (componentRange true p a).1"
+  ],
+  [
+    "scaledVariance",
+    "5*widthSecond",
+    "3*widthSecond"
+  ],
+  [
+    "basic",
+    "widthSecond s w",
+    "widthMean s w"
+  ],
+  [
+    "weights",
+    "1-2*u+v",
+    "1-u+v"
+  ],
+  [
+    "lower",
+    "(v/u)",
+    "(u/v)"
+  ],
+  [
+    "power",
+    "(x^2/μ^2)",
+    "(x^2/c^2)"
+  ],
+  [
+    "odd",
+    "x*kernel",
+    "kernel"
+  ],
+  [
+    "exactOne",
+    "1 (widthRatio",
+    "1 (1+widthRatio"
+  ],
+  [
+    "exactTwo",
+    "ratio2",
+    "ratio1"
+  ],
+  [
+    "exactThree",
+    "widthMean",
+    "widthSecond"
+  ],
+  [
+    "signed",
+    "a).2",
+    "a).1"
+  ],
+  [
+    "endpoints",
+    "a).2 < 0",
+    "a).2 ≤ 0"
+  ],
+  [
+    "zero",
+    "(averageRange b P a).1 = 0 → ",
+    ""
+  ],
+  [
+    "tail",
+    "(1-x^2)",
+    "(1+x^2)"
+  ],
+  [
+    "relative",
+    "4/1000000",
+    "0"
+  ],
+  [
+    "exactWidth",
+    "1/100 <",
+    "1/100 >"
+  ],
+  [
+    "short",
+    "4/1000000 <",
+    "4/1000000 >"
+  ],
+  [
+    "positiveMean",
+    "2^(e i)*h",
+    "2^(e i)+h"
+  ],
+  [
+    "emptyAxis",
+    "(k = 1 → 5*m = 9*v^2) → ",
+    ""
+  ],
+  [
+    "absent",
+    "0 < p univ → ",
+    ""
+  ],
+  [
+    "zeroScale",
+    "0 < c → ",
+    ""
+  ]
+]

@@ -1,0 +1,31 @@
+Decision.lean:153:19: error: `if_pos` has been deprecated: Use `ite_eq_left` instead
+Decision.lean:173:26: error(lean.unknownIdentifier): Unknown identifier `y`
+Decision.lean:172:28: error: Failed to rewrite using equation theorems for `posterior`
+Decision.lean:174:26: error: `if_pos` has been deprecated: Use `ite_eq_left` instead
+Decision.lean:175:27: error: `if_neg` has been deprecated: Use `ite_eq_right` instead
+Decision.lean:175:4: error: Type mismatch: After simplification, term
+  weight_dist P T
+ has type
+  distribution (weight P T)
+but is expected to have type
+  distribution (posterior P T A o)
+Decision.lean:184:42: error: Invalid argument name `f` for function `sum_ite_eq`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `ι`: f̵ι̲
+  • `M`: f̵M̲
+  • `b`: f̵b̲
+Decision.lean:178:70: error: unsolved goals
+Y : Type u_1
+inst✝² : Fintype Y
+K : Type u_2
+inst✝¹ : Fintype K
+O : Type u_3
+inst✝ : Fintype O
+P : Law K
+T : K → Y
+A : K → O
+g : O → Y → ℝ
+k : K
+a✝ : k ∈ univ
+⊢ P.p k * g (A k) (T k) = ∑ x, ∑ x_1, (if A k = x ∧ T k = x_1 then P.p k else 0) * g x x_1

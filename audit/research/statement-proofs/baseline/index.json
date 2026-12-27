@@ -1,0 +1,662 @@
+{
+  "FaultTolerantInformation.mgwEvent": [
+    "FaultTolerantInformation",
+    "def"
+  ],
+  "FaultTolerantInformation.disagree": [
+    "FaultTolerantInformation",
+    "def"
+  ],
+  "FaultTolerantInformation.Tolerates": [
+    "FaultTolerantInformation",
+    "def"
+  ],
+  "FaultTolerantInformation.mgwEvent_iff_tolerates": [
+    "FaultTolerantInformation",
+    "theorem"
+  ],
+  "FaultTolerantInformation.disagree_comm": [
+    "FaultTolerantInformation",
+    "theorem"
+  ],
+  "FaultTolerantInformation.tolerates_powersetCard_iff": [
+    "FaultTolerantInformation",
+    "theorem"
+  ],
+  "FaultTolerantInformation.mgwEvent_powersetCard_iff": [
+    "FaultTolerantInformation",
+    "theorem"
+  ],
+  "FaultTolerantInformation.RedLE": [
+    "FaultTolerantInformation",
+    "def"
+  ],
+  "FaultTolerantInformation.mgwEvent_mono": [
+    "FaultTolerantInformation",
+    "theorem"
+  ],
+  "FaultTolerantInformation.tolerates_mono": [
+    "FaultTolerantInformation",
+    "theorem"
+  ],
+  "FaultTolerantInformation.FiniteLaw": [
+    "FaultTolerantInformation",
+    "structure"
+  ],
+  "FaultTolerantInformation.eventTargetMass": [
+    "FaultTolerantInformation",
+    "def"
+  ],
+  "FaultTolerantInformation.eventMass": [
+    "FaultTolerantInformation",
+    "def"
+  ],
+  "FaultTolerantInformation.eventMass_le_one": [
+    "FaultTolerantInformation",
+    "theorem"
+  ],
+  "FaultTolerantInformation.forecast_ge_true_mass": [
+    "FaultTolerantInformation",
+    "theorem"
+  ],
+  "FaultTolerantInformation.forecast_valid_under_tolerated_faults": [
+    "FaultTolerantInformation",
+    "theorem"
+  ],
+  "FaultTolerantInformation.parity3": [
+    "FaultTolerantInformation",
+    "def"
+  ],
+  "FaultTolerantInformation.hamming3": [
+    "FaultTolerantInformation",
+    "def"
+  ],
+  "FaultTolerantInformation.parity_ball_one": [
+    "FaultTolerantInformation",
+    "theorem"
+  ],
+  "FaultTolerantInformation.parity_ball_two": [
+    "FaultTolerantInformation",
+    "theorem"
+  ],
+  "FaultTolerantInformation.parity_class_size": [
+    "FaultTolerantInformation",
+    "theorem"
+  ],
+  "PidOrder.lower": [
+    "OrderSum",
+    "def"
+  ],
+  "PidOrder.mem_lower": [
+    "OrderSum",
+    "theorem"
+  ],
+  "PidOrder.fewer_below": [
+    "OrderSum",
+    "theorem"
+  ],
+  "PidOrder.accumulate": [
+    "OrderSum",
+    "def"
+  ],
+  "PidOrder.accumulate_apply": [
+    "OrderSum",
+    "theorem"
+  ],
+  "PidOrder.accumulate_injective": [
+    "OrderSum",
+    "theorem"
+  ],
+  "PidOrder.inversion": [
+    "OrderSum",
+    "def"
+  ],
+  "PidOrder.atoms": [
+    "OrderSum",
+    "def"
+  ],
+  "PidOrder.reconstruct": [
+    "OrderSum",
+    "theorem"
+  ],
+  "PidOrder.recover": [
+    "OrderSum",
+    "theorem"
+  ],
+  "PidOrder.unique": [
+    "OrderSum",
+    "theorem"
+  ],
+  "PidOrder.subtract": [
+    "OrderSum",
+    "theorem"
+  ],
+  "PidOrder.average": [
+    "OrderSum",
+    "theorem"
+  ],
+  "PidOrder.cost": [
+    "OrderSum",
+    "theorem"
+  ],
+  "PidOrder.Family": [
+    "SourceOrder",
+    "abbrev"
+  ],
+  "PidOrder.before": [
+    "SourceOrder",
+    "def"
+  ],
+  "PidOrder.minimal": [
+    "SourceOrder",
+    "def"
+  ],
+  "PidOrder.accepts": [
+    "SourceOrder",
+    "def"
+  ],
+  "PidOrder.before_iff": [
+    "SourceOrder",
+    "theorem"
+  ],
+  "PidOrder.included": [
+    "SourceOrder",
+    "def"
+  ],
+  "PidOrder.validPattern": [
+    "SourceOrder",
+    "def"
+  ],
+  "PidOrder.irredundant": [
+    "SourceOrder",
+    "def"
+  ],
+  "PidOrder.general_order": [
+    "SourceOrder",
+    "theorem"
+  ],
+  "PidOrder.general_antisymm": [
+    "SourceOrder",
+    "theorem"
+  ],
+  "PidOrder.general_identify": [
+    "SourceOrder",
+    "theorem"
+  ],
+  "PidOrder.asSets": [
+    "SourceOrder",
+    "def"
+  ],
+  "PidOrder.finite_pattern": [
+    "SourceOrder",
+    "theorem"
+  ],
+  "PidOrder.finite_order": [
+    "SourceOrder",
+    "theorem"
+  ],
+  "PidOrder.before_refl": [
+    "SourceOrder",
+    "theorem"
+  ],
+  "PidOrder.before_trans": [
+    "SourceOrder",
+    "theorem"
+  ],
+  "PidOrder.mutual_subset": [
+    "SourceOrder",
+    "theorem"
+  ],
+  "PidOrder.before_antisymm": [
+    "SourceOrder",
+    "theorem"
+  ],
+  "PidOrder.equal_patterns": [
+    "SourceOrder",
+    "theorem"
+  ],
+  "PidOrder.Row": [
+    "SourceOrder",
+    "abbrev"
+  ],
+  "PidOrder.pattern": [
+    "SourceOrder",
+    "def"
+  ],
+  "PidOrder.matchEvent": [
+    "SourceOrder",
+    "def"
+  ],
+  "PidOrder.matchEvent_iff": [
+    "SourceOrder",
+    "theorem"
+  ],
+  "PidOrder.realizes": [
+    "SourceOrder",
+    "def"
+  ],
+  "PidOrder.event_subset": [
+    "SourceOrder",
+    "theorem"
+  ],
+  "PidOrder.with_target": [
+    "SourceOrder",
+    "theorem"
+  ],
+  "PidOrder.event_masses": [
+    "SourceOrder",
+    "theorem"
+  ],
+  "PidOrder.order_on_domain": [
+    "SourceOrder",
+    "theorem"
+  ],
+  "PidOrder.identify": [
+    "SourceOrder",
+    "theorem"
+  ],
+  "PidOrder.alternates": [
+    "SourceOrder",
+    "theorem"
+  ],
+  "PidOrder.Node": [
+    "SourceOrder",
+    "def"
+  ],
+  "PidOrder.order_agrees": [
+    "SourceOrder",
+    "theorem"
+  ],
+  "PidOrder.threshold": [
+    "SourceOrder",
+    "def"
+  ],
+  "PidOrder.threshold_zero": [
+    "SourceOrder",
+    "theorem"
+  ],
+  "PidOrder.threshold_top": [
+    "SourceOrder",
+    "theorem"
+  ],
+  "PidOrder.threshold_chain": [
+    "SourceOrder",
+    "theorem"
+  ],
+  "PidOrder.marginal": [
+    "FaultScore",
+    "def"
+  ],
+  "PidOrder.sourceMass": [
+    "FaultScore",
+    "def"
+  ],
+  "PidOrder.forecast": [
+    "FaultScore",
+    "def"
+  ],
+  "PidOrder.localNet": [
+    "FaultScore",
+    "def"
+  ],
+  "PidOrder.cumulative": [
+    "FaultScore",
+    "def"
+  ],
+  "PidOrder.entropy": [
+    "FaultScore",
+    "def"
+  ],
+  "PidOrder.logLoss": [
+    "FaultScore",
+    "def"
+  ],
+  "PidOrder.information": [
+    "FaultScore",
+    "def"
+  ],
+  "PidOrder.meanAtom": [
+    "FaultScore",
+    "def"
+  ],
+  "PidOrder.finite_event_agrees": [
+    "FaultScore",
+    "theorem"
+  ],
+  "PidOrder.finite_masses": [
+    "FaultScore",
+    "theorem"
+  ],
+  "PidOrder.positive_masses": [
+    "FaultScore",
+    "theorem"
+  ],
+  "PidOrder.normalized": [
+    "FaultScore",
+    "theorem"
+  ],
+  "PidOrder.local_gain": [
+    "FaultScore",
+    "theorem"
+  ],
+  "PidOrder.marginal_sum": [
+    "FaultScore",
+    "theorem"
+  ],
+  "PidOrder.score_identity": [
+    "FaultScore",
+    "theorem"
+  ],
+  "PidOrder.full_event": [
+    "FaultScore",
+    "theorem"
+  ],
+  "PidOrder.top_masses": [
+    "FaultScore",
+    "theorem"
+  ],
+  "PidOrder.no_fault": [
+    "FaultScore",
+    "theorem"
+  ],
+  "PidOrder.invert_after_average": [
+    "FaultScore",
+    "theorem"
+  ],
+  "PidOrder.information_cost": [
+    "FaultScore",
+    "theorem"
+  ],
+  "PidDecision.Law": [
+    "Decision",
+    "structure"
+  ],
+  "PidDecision.distribution": [
+    "Decision",
+    "def"
+  ],
+  "PidDecision.kl": [
+    "Decision",
+    "def"
+  ],
+  "PidDecision.gap": [
+    "Decision",
+    "def"
+  ],
+  "PidDecision.gap_strict": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.gap_self": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.gibbs": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.weight": [
+    "Decision",
+    "def"
+  ],
+  "PidDecision.joint": [
+    "Decision",
+    "def"
+  ],
+  "PidDecision.posterior": [
+    "Decision",
+    "def"
+  ],
+  "PidDecision.admissible": [
+    "Decision",
+    "def"
+  ],
+  "PidDecision.loss": [
+    "Decision",
+    "def"
+  ],
+  "PidDecision.risk": [
+    "Decision",
+    "def"
+  ],
+  "PidDecision.surprise": [
+    "Decision",
+    "def"
+  ],
+  "PidDecision.conditional": [
+    "Decision",
+    "def"
+  ],
+  "PidDecision.penalty": [
+    "Decision",
+    "def"
+  ],
+  "PidDecision.both": [
+    "Decision",
+    "def"
+  ],
+  "PidDecision.mi": [
+    "Decision",
+    "def"
+  ],
+  "PidDecision.cmi": [
+    "Decision",
+    "def"
+  ],
+  "PidDecision.weight_nn": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.joint_nn": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.weight_pos": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.joint_pos": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.weight_dist": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.sum_joint": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.joint_le": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.factor": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.posterior_pos": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.posterior_fit": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.group": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.decomposition": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.penalty_nonneg": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.attained": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.bayes": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.risk_congr": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.constant_risk": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.constant_gain": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.gain": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.additional_gain": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.joint_projection": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.cmi_nonneg": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.conditional_gain": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.deterministic": [
+    "Decision",
+    "theorem"
+  ],
+  "PidDecision.independent": [
+    "Availability",
+    "def"
+  ],
+  "PidDecision.revealed": [
+    "Availability",
+    "def"
+  ],
+  "PidDecision.answer": [
+    "Availability",
+    "def"
+  ],
+  "PidDecision.revealed_eq": [
+    "Availability",
+    "theorem"
+  ],
+  "PidDecision.selected_weight": [
+    "Availability",
+    "theorem"
+  ],
+  "PidDecision.expand_joint": [
+    "Availability",
+    "theorem"
+  ],
+  "PidDecision.selected_joint": [
+    "Availability",
+    "theorem"
+  ],
+  "PidDecision.selected_posterior": [
+    "Availability",
+    "theorem"
+  ],
+  "PidDecision.selected_risk": [
+    "Availability",
+    "theorem"
+  ],
+  "PidDecision.Mask": [
+    "Availability",
+    "abbrev"
+  ],
+  "PidDecision.firstOnly": [
+    "Availability",
+    "def"
+  ],
+  "PidDecision.secondToo": [
+    "Availability",
+    "def"
+  ],
+  "PidDecision.saving": [
+    "Availability",
+    "def"
+  ],
+  "PidDecision.when_absent": [
+    "Availability",
+    "theorem"
+  ],
+  "PidDecision.when_second_only": [
+    "Availability",
+    "theorem"
+  ],
+  "PidDecision.when_both": [
+    "Availability",
+    "theorem"
+  ],
+  "PidDecision.mask_gain": [
+    "Availability",
+    "theorem"
+  ],
+  "PidDecision.eitherMass": [
+    "Availability",
+    "def"
+  ],
+  "PidDecision.eitherTarget": [
+    "Availability",
+    "def"
+  ],
+  "PidDecision.redundancy": [
+    "Availability",
+    "def"
+  ],
+  "PidDecision.either_positive": [
+    "Availability",
+    "theorem"
+  ],
+  "PidDecision.uniqueTo": [
+    "Availability",
+    "def"
+  ],
+  "PidDecision.synergy": [
+    "Availability",
+    "def"
+  ],
+  "PidDecision.two_source": [
+    "Availability",
+    "theorem"
+  ],
+  "PidDecision.weighted_atoms": [
+    "Availability",
+    "theorem"
+  ],
+  "PidDecision.mgw_gain": [
+    "Availability",
+    "theorem"
+  ],
+  "PidDecision.separate": [
+    "Availability",
+    "def"
+  ],
+  "PidDecision.separate_gain": [
+    "Availability",
+    "theorem"
+  ],
+  "PidOrder.instPartialOrderNode": [
+    "SourceOrder",
+    "instance"
+  ],
+  "PidOrder.instFintypeNode": [
+    "SourceOrder",
+    "instance"
+  ]
+}

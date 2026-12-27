@@ -1,8 +1,26 @@
 # Support-change-tolerant continuity for averaged categorical SxPID
 
-Status: analytically proved exact-real project theorem; formal and executable assurance remain
-partial. The result concerns the paper-defined categorical shared-exclusions PID. This document
-does not define a new PID measure or estimator. It makes no scientific-priority claim.
+**Sepehr Mahmoudian, 2026. Revised 26 December.** Cite the report
+title, author, year and exact commit or release. For the software
+see [CITATION.cff](CITATION.cff). Cite the defining articles in
+Section 11 separately.
+
+**Can a rare missing category change a decision about an average?**
+A table can have zero observations of a possible outcome. The local
+score for this outcome can diverge as its probability goes to zero.
+The probability that multiplies it in the average also goes to zero.
+This report bounds the change in nats. A sign is stable when the
+absolute starting value exceeds the bound for every allowed change.
+The bound alone does not determine which changes are likely.
+
+Makkeh, Gutknecht and Wibral [1] define categorical shared exclusions
+(Sx) for partial information decomposition (PID). A row matches a
+query if it agrees on every source of at least one group. Count each
+row once. The support of a law consists of outcomes with positive
+probability. The alphabet includes the possible zero-probability
+outcomes too. The change bound is an exact-real project derivation.
+The formal proofs cover selected steps. This report introduces no
+new PID measure or estimator and makes no priority claim.
 
 Claim packet:
 [`claims/SX-SUPPORT-FREE-CONTINUITY-001/claim-v3.md`](claims/SX-SUPPORT-FREE-CONTINUITY-001/claim-v3.md).
@@ -115,7 +133,7 @@ $$
 
 The anchor condition makes every logarithm in Equation (1) well-defined.
 
-For $R>0$, define the overlap load
+For a nonnegative vector $d$, define the overlap load
 
 $$
 T_N(r,d)
@@ -125,7 +143,7 @@ r_x\frac{d(N_x)}{r(N_x)}.
 \tag{2}
 $$
 
-When $R=0$, define the common-overlap term below to be zero.
+When $R=0$, the sum is empty. The load and the common-overlap term below are then zero.
 
 ### Theorem 1: residual-plus-load bound
 
@@ -212,7 +230,7 @@ $$
 |C_N|\le\max\{C_N(a),C_N(b)\}.
 $$
 
-Jensen's inequality with weights $r_x/R$ gives
+For $R>0$, Jensen's inequality with weights $r_x/R$ gives
 
 $$
 C_N(d)
@@ -301,50 +319,69 @@ an upper bound on $\eta$ is known.
 
 ### Equality witness
 
-The coefficient in Equation (12) is exact for this decomposition. Fix $J$ sources and states
+Here is how large the change can be. For each integer $J\ge1$ a fixed
+choice of $J$ sources gives equality in Equation (13) at every distance.
+The straight line in Equation (14) is a separate upper bound. It is
+strict for $0<\eta<1$ because $\log(1+u)<u$ for $u>0$, and at $\eta=1$
+because $g_J(1)=0<J$.
+
+Give each source the values $0,\ldots,J+1$. The target has one value.
+Write only the source coordinates of these joint outcomes. Use the centre
+$c=(0,\ldots,0)$ and donor $z=(J+1,\ldots,J+1)$. For $1\le j\le J$,
+let $\ell_j$ have zero in position $j$ and value $j$ everywhere else.
+Let $D=\{z,c,\ell_1,\ldots,\ell_J\}$. Every outcome outside $D$ has
+probability zero under both laws.
+
+A row matches a query if any single source agrees. This is the bottom
+node $\{\{1\},\ldots,\{J\}\}$ in categorical shared exclusions. Within
+$D$ two different leaves agree nowhere. Each leaf agrees with the centre
+only in its zero position. Thus
 
 $$
-z,\quad c,\quad \ell_1,\ldots,\ell_J.
+N_{\ell_j}\cap D=\{\ell_j,c\},\quad
+N_z\cap D=\{z\},\quad
+N_c\cap D=D\setminus\{z\}.
 $$
 
-For source $j$, let $c$ and $\ell_j$ share one categorical value. Give every other
-state-coordinate pair a distinct value. For the antichain
+The restriction to $D$ matters. Other combinations of source values can
+match but add no mass. Assign overlap $r_{\ell_j}=R/J$ at each leaf.
+Assign residues $a_z=\eta$ and $b_c=\eta$. Set all unassigned entries
+of each vector to zero. Take $p=r+a$ and $q=r+b$. The two residues
+are disjoint, so the common mass is exactly $R=1-\eta$.
 
-$$
-\{\{1\},\ldots,\{J\}\},
-$$
+**One source.** Here $c=\ell_1$. They are the same outcome. Add their
+contributions there. On $(c,z)$ the laws are $(R,\eta)$ and $(1,0)$.
+Their change in $G_N$ is the binary entropy $-\eta\log\eta-R\log R$.
+Treating the two labels as distinct outcomes on this alphabet would
+duplicate a joint key. The [earlier test](scripts/generate-support-change-tolerant-sxpid-oracle.py)
+uses another valid construction. A second source separates the labels,
+but the event tests only the first source. This gives one matching
+group. It is a different node from the bottom of the two-source lattice.
 
-the source-union neighborhoods satisfy
-
-$$
-N_{\ell_j}=\{\ell_j,c\},
-\qquad
-N_z=\{z\},
-\qquad
-N_c=\{c,\ell_1,\ldots,\ell_J\}.
-$$
-
-Let the target be constant and set
-
-$$
-r_{\ell_j}=\frac{1-\eta}{J},
-\qquad
-a_z=\eta,
-\qquad
-b_c=\eta.
-$$
-
-Then
+For $0<\eta<1$ each leaf sees $p(N_{\ell_j})=R/J$ and
+$q(N_{\ell_j})=R/J+\eta$, including when $J=1$. The loads are
+$T_N(r,a)=0$ and $T_N(r,b)=J(R/J)\eta/(R/J)=J\eta$.
+The donor sees $p(N_z)=\eta$ and the centre sees $q(N_c)=1$.
+Thus $U_{p,a}=-\eta\log\eta=E(a)=E(b)$, $U_{q,b}=0$, and the $J$
+overlap terms have the same log ratio. Summing gives
 
 $$
 G_N(p)-G_N(q)
-=
-E(a)+g_J(\eta).
+=-\eta\log\eta+R\log\frac{R/J+\eta}{R/J}
+=E_\vee+g_J(\eta).
 \tag{15}
 $$
 
-Thus the residual term and the $J\eta$ load can be attained simultaneously by a paper-semantic
-categorical Sx event.
+At zero distance the laws agree. At distance one they are point masses
+at $z$ and $c$. In both cases each side of Equation (13) is zero.
+At distance one both loads vanish because the overlap sum is empty.
+
+For example, set $J=2$ and $\eta=1/2$. In order $(c,\ell_1,\ell_2,z)$
+the laws are $(0,1/4,1/4,1/2)$ and $(1/2,1/4,1/4,0)$.
+The change is $\tfrac12\log 2+\tfrac12\log 3=\tfrac12\log 6$ nats.
+A bound that keeps only $g_2(1/2)=\tfrac12\log 3$ would miss the donor.
+[Repeat the integer check](audit/research/result-map/support_equality.py)
+and see the [scope of the correction](audit/evidence/support-equality-2026-12-26.md).
 
 ## 4. Paper-defined shared-exclusions events
 
@@ -368,9 +405,25 @@ B_\beta(z)=A_\beta(z)\cap C(z).
 \tag{17}
 $$
 
-These are the finite-alphabet event semantics of Makkeh, Gutknecht, and Wibral, Equations
-(15a)--(15b) and Appendix B. The present notation makes the law-independent keyed event map
-explicit; it does not alter the paper-defined functional.
+A group $u$ is a nonempty set of source indices. A node $\beta$ is a
+nonempty set of such groups with none contained in another. Williams
+and Beer [4, Equations (5) and (6)] give the order and inversion.
+Write $\gamma\preceq\beta$ if each group in $\beta$ contains a group in
+$\gamma$. This use of their order does not use their minimum measure.
+Makkeh, Gutknecht and Wibral [1, arXiv:2002.03356v5, Equations (4),
+(6)–(8) and (15a)–(15b)] supply the categorical events and scores.
+Use natural logs for nats. At a supported key $z$, let $A,B,C$ denote
+$A_\beta(z),B_\beta(z),C(z)$, respectively. Define the local informative,
+misinformative and signed cumulative values by
+
+$$
+c_\beta^+(z;p)=-\log p(A),\qquad
+c_\beta^-(z;p)=\log\frac{p(C)}{p(B)},\qquad
+c_\beta^{\mathrm{net}}(z;p)=c_\beta^+(z;p)-c_\beta^-(z;p).
+$$
+
+Each $I_\beta$ below is the mean of the corresponding $c_\beta$ using
+weights $p_z$. Use the same definitions under $q$.
 
 If $J_\beta=|\beta|$, then $A_\beta$ and $B_\beta$ are unions of $J_\beta$ equivalence
 neighborhoods. The target event $C$ is one equivalence neighborhood.
@@ -421,6 +474,18 @@ $$
 \tag{23}
 $$
 
+#### Proof of the common terms and Equation (21)
+
+Apply Equation (4) to the events in (18)–(20). The common term for
+event $N$ has magnitude at most $\max\{C_N(a),C_N(b)\}$. Both
+residuals have mass $\eta$. Equations (9) and (11) thus give at most
+$g_J(\eta)$ per common term. The sum is empty if $R=0$.
+Use $J=J_\beta$ for $A_\beta$ and $B_\beta$, and $J=1$ for $C$.
+The informative residual difference has magnitude at most $E_\vee$
+by the same argument as in (7)–(8). This gives (21). Add the common
+bounds for the two events in (19) or the three in (20) to the
+respective residual bounds below.
+
 #### Why Equation (22) has only one residual entropy
 
 For a supported key,
@@ -451,7 +516,12 @@ maximum-residual shortcut.
 
 ## 5. Transfer to full-lattice atoms
 
-Let $M$ be the fixed Möbius inverse in the orientation
+For $u\in\{+,-,\mathrm{net}\}$ the cumulative at node $\alpha$
+sums the atoms at all nodes $\beta\preceq\alpha$. The matrix $Z$ of
+this sum has entries $Z_{\alpha\beta}=\mathbf1\{\beta\preceq\alpha\}$.
+Write $M=Z^{-1}$. Inversion gives local atoms
+$\pi^u_\alpha(z;p)=\sum_\beta M_{\alpha\beta}c_\beta^u(z;p)$ and their
+averages
 
 $$
 \Pi_\alpha^u
@@ -477,8 +547,9 @@ s_\alpha=\sum_\beta M_{\alpha\beta}.
 \tag{26}
 $$
 
-The full finite redundancy lattice has one least node $\bot$. Its down-set zeta matrix $Z$
-satisfies
+The least node $\bot$ contains all singleton groups. Let $e_\bot$ be
+the vector with one at that node and zeros elsewhere. Since the
+least node lies below every node, the sum matrix $Z$ satisfies
 
 $$
 Z e_\bot=\mathbf 1.
@@ -495,7 +566,9 @@ $$
 
 This identity need not hold for a truncated family without a least node.
 
-The defining paper's Equation (19), Möbius inversion, and Theorem IV.3 prove pointwise
+Makkeh, Gutknecht and Wibral [1, arXiv:2002.03356v5] give the
+cumulative sum in Equation (13) and its component form in Appendix A,
+Equation (A1). Their Theorem IV.3 gives pointwise
 nonnegativity of the informative and misinformative component atoms on the full lattice:
 
 $$
@@ -823,7 +896,7 @@ The rare-key pointwise atom is $-\log\eta$. Thus:
 
 ### 9.2 An active-face Fannes--Audenaert substitution is false
 
-Use three sources, a constant target, the singleton antichain
+Use three sources, a constant target, and the antichain of all three singleton groups
 
 $$
 \{\{1\},\{2\},\{3\}\},
@@ -996,10 +1069,13 @@ c\,\eta\log(1/\eta)+O_{\mathcal F}(\eta),
 $$
 
 where the lower-order constant may depend on the fixed system $\mathcal F$, but $c$ is common to
-the family. The witness forces $c\ge1$. The constant-target equality witness from Section 3 has
-identical informative and misinformative component atoms at the bottom node and gives the same
-worst-case lower coefficient for the misinformative family. This is not a claim that every system
-or atom attains the coefficient.
+the family. The witness forces $c\ge1$. For the misinformative family, fix $J=2$ in
+Section 3. The target is constant. Its event is the whole alphabet,
+so conditioning on it changes no mass. Both components at the bottom
+node equal $G_N$ and inversion leaves that node unchanged. Equation (15)
+gives $-\eta\log\eta+O(\eta)$ for each component. The signed difference
+vanishes. This proves the worst-case lower coefficient one for the
+misinformative family. A claim about every atom would be stronger.
 
 For the fixed two-source system in Section 9.3, the complete unique-$S_1$ net atom is the mutual
 information $I(S_1;T)$. With $R=1-\eta$, direct evaluation gives
@@ -1080,13 +1156,38 @@ The result uses several evidence layers. They must not be merged into one claim.
 | Rust comparison | Conformance on committed count tables | General refinement or binary64 enclosure |
 | Dependency-colored probability theorem | A law-distance event under a declared color contract | Validation of that contract or repeated-alert calibration |
 
-No current layer proves:
+The proof gives no portable correct-rounding result for binary64
+logarithms. An interval containing zero cannot by itself certify a
+strict sign. The result gives no consistency guarantee for continuous
+two-source PID. It does not validate the full continuous three-source
+estimator or authorize an alert or an action.
 
-- a portable correctly rounded `f64` logarithm;
-- a certified sign for an atom whose interval would contain zero;
-- a general consistency theorem for continuous PID2;
-- a valid full continuous PID3 estimator;
-- or consumer authority for an alert or action.
+## Rust implementation and computational cost
+
+The result bounds a change between two laws. The default Rust
+[implementation](crates/pid-core/src/sxpid.rs) computes the averaged
+categorical shared-exclusions decomposition of one empirical law.
+It supplies no public estimator of this bound. In `pid-core` use
+`stable::categorical::discrete_sxpid_n_averaged` for two to four
+sources. The inputs are aligned categorical matrices, one per source
+and one for the target. No training or resampling enters this calculation.
+
+Let $n$ be the row count, $w$ the total number of columns, $k$
+the number of distinct joint rows and $h$ the number of nodes of
+the full lattice. Then $k\le\min(n,K)$ where $K$ is the ambient
+alphabet size. For the general averaged route, the event scans visit
+$(2h+1)k^2$ occupied entries. For fixed source count the time is
+$O(wn\log(\max(2,n))+wk^2)$ including sorting. Storage is $O(nw)$.
+The default preflight uses $n$ in place of unknown $k$. It can refuse
+a large table even if many rows repeat. The budget and cancellation
+variant permits cooperative stops. See the [limits and operation counts](RUST_IMPLEMENTATION_AND_COST.md).
+
+The one-source equality is a calculation on two probabilities.
+The Rust fixture instead separates the two labels with an unused
+second source. The offline integer check uses no fitted data. It
+compares powers of rational numbers for a bounded set of laws,
+separately from the Rust floating-point comparison. No runtime
+measurement, rounding guarantee or sampling guarantee is claimed.
 
 ## 11. References
 
@@ -1100,3 +1201,5 @@ No current layer proves:
 3. Koenraad M. R. Audenaert. “A sharp continuity estimate for the von Neumann entropy.”
    *Journal of Physics A* 40, 8127--8136 (2007).
    <https://doi.org/10.1088/1751-8113/40/28/S18>
+4. Paul L. Williams and Randall D. Beer. “Nonnegative decomposition of
+   multivariate information.” [arXiv:1004.2515v1](https://arxiv.org/abs/1004.2515v1) (2010).

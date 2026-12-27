@@ -7,6 +7,34 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- [Connect the mathematical results to the decisions they support](audit/evidence/december-review-2026-12-26.md).
+  The [240-page guide](output/pdf/mathematical-results-guide-current.pdf)
+  works from a target copy to the prerequisites and evidence for 98
+  selected statements. The [proof record](audit/research/statement-proofs/REVIEW.md)
+  gives the checked types, direct uses, changed examples and solver cases.
+  Formal labels can cover only part of a statement.
+- [Bound the error after renaming](audit/research/partition-agreement/README.md)
+  and compare it with direct counts on robot transfers, spike records and
+  [7 tesla rank labels](audit/research/recorded-imaging/quantitative/README.md).
+  Separate one-way prediction from a one-to-one translation. Include the
+  stronger entropy comparison and the failed transfer to a second acquisition.
+  The [imaging comparisons](audit/research/recorded-imaging/REVIEW.md)
+  separate keeping an input from reporting a good probability. Correct the
+  earlier MRI comparison in the first-presentation sensitivity analysis.
+- [Check the positions and signs](audit/research/categorical-decoded-inversion/checks/REVIEW.md)
+  in three-source reports. Distinguish the 108 entries from the 168
+  four-source monotone rules. Correct the middle-source example, four
+  [apparent nonzero values](audit/research/component-bounds/REVIEW.md),
+  the [support construction](audit/evidence/support-equality-2026-12-26.md)
+  and [binary entropy arguments](audit/research/result-map/binary/REVIEW.md).
+- [Recheck injected faults](audit/research/fault-tolerant-shared-exclusions/REVIEW.md)
+  by full conditional enumeration and separate the fallback from smoothing.
+  [Repair acceptance checks](audit/evidence/workflow-and-current-reports-2026-12-22.md)
+  that could miss false results, including under optimization. Compare the
+  [PDF readers](audit/evidence/pdf-reader-2026-12-22/README.md)
+  and [extracted pages](audit/evidence/guide-extraction-2026-12-27.md).
+  Keep older observations and the failed examples at their original versions.
+
 - [Correct the placement argument and identify the editions that were checked](audit/evidence/placement-and-editions-2026-12-21.md). Show the failure of greedy selection on all six paths, separate two target questions on the 64 observations and correct the interpretation of conditional information. Require stable references, direct figure comparisons and the correct non-painting font profile. Restore the original authorship record and distinguish the December report. Allow the full hosted PDF job 120 minutes including cache save. All checks remain in scope.
 
 - [Reduce the observation count for testing logical implications](audit/research/independent-categorical-order/README.md). With three sources and three product distributions the smallest complete design uses 48 observations per table. Keep the 256-observation example for its larger margin. Compare every omission, record the six comparisons that a boundary case misses and [repeat both calculations](audit/research/independent-categorical-order/REPRODUCE.md). Correct the cost reference. The reader returns 108 records of four counts per design. [Evidence, errors and limits](audit/research/independent-categorical-order/EVIDENCE.md)

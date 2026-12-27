@@ -1,0 +1,1 @@
+FaultTolerantInformation.lean:1:0: error: object file '[mathlib]/.lake/build/lib/lean/Mathlib/Data/Real/Basic.olean' of module Mathlib.Data.Real.Basic does not exist

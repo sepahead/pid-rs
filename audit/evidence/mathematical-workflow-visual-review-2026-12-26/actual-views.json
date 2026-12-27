@@ -1,0 +1,3997 @@
+{
+  "schema": "pid-rs/workflow-actual-views/v4",
+  "scope": "December model inspections of all 91 pages in color and grayscale and twelve 300-dpi detail targets. No human or institutional review is claimed.",
+  "reviewer": "dated October, November, and December model-review records",
+  "pdf_sha256": "573f47023287daa6105830d474c269fe6a956287b51c0d96940a1f5bea7343ab",
+  "rendering_receipt_sha256": "171076686a6a82c2003cec7fa14556dc8a864760a913192386d1fd5bc2fc2243",
+  "sittings": [
+    {
+      "id": "A",
+      "start_utc": "2026-10-28T04:51:22+00:00",
+      "end_utc": "2026-10-28T05:25:07+00:00"
+    },
+    {
+      "id": "B",
+      "start_utc": "2026-10-28T12:42:11+00:00",
+      "end_utc": "2026-10-28T13:08:35+00:00"
+    },
+    {
+      "id": "C",
+      "start_utc": "2026-11-20T12:47:49+00:00",
+      "end_utc": "2026-11-20T14:06:56+00:00"
+    },
+    {
+      "id": "D",
+      "start_utc": "2026-11-20T14:12:21+00:00",
+      "end_utc": "2026-11-20T14:15:09+00:00"
+    },
+    {
+      "id": "E",
+      "start_utc": "2026-12-13T12:33:07+00:00",
+      "end_utc": "2026-12-13T12:35:27+00:00"
+    },
+    {
+      "id": "F",
+      "start_utc": "2026-12-13T12:35:29+00:00",
+      "end_utc": "2026-12-13T12:37:04+00:00"
+    },
+    {
+      "id": "G",
+      "start_utc": "2026-12-20T17:42:10+00:00",
+      "end_utc": "2026-12-20T17:45:03+00:00"
+    },
+    {
+      "id": "H",
+      "start_utc": "2026-12-20T17:45:05+00:00",
+      "end_utc": "2026-12-20T17:45:23+00:00"
+    },
+    {
+      "id": "I",
+      "start_utc": "2026-12-26T09:55:29+00:00",
+      "end_utc": "2026-12-26T09:58:46+00:00"
+    },
+    {
+      "id": "J",
+      "start_utc": "2026-12-26T10:05:27+00:00",
+      "end_utc": "2026-12-26T10:09:43+00:00"
+    }
+  ],
+  "views": [
+    {
+      "kind": "page",
+      "image": "color-120/page-01.png",
+      "sha256": "4bb75cebdb07052e34a139ecdbfdd2eca0f03027fc7e9a5042c88e6d36b2094a",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        1
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:55:39+00:00",
+      "outcome": "clear",
+      "finding": "The byline and revision date sit above a framed abstract that defines PID before the contents.",
+      "normal_render_components": [
+        {
+          "page": 1,
+          "sha256": "4bb75cebdb07052e34a139ecdbfdd2eca0f03027fc7e9a5042c88e6d36b2094a"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-02.png",
+      "sha256": "31338cd06e763a3bf83b1bf93b7b4d72098ee10edcac237cdcbd69eb8a421718",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        2
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:55:39+00:00",
+      "outcome": "advisory",
+      "finding": "The long heading for 3.4.4 leaves little space before page number 22 and no dot leader.",
+      "normal_render_components": [
+        {
+          "page": 2,
+          "sha256": "31338cd06e763a3bf83b1bf93b7b4d72098ee10edcac237cdcbd69eb8a421718"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-03.png",
+      "sha256": "db5e8f8b470e164c5fdc55184a22f9990fb2908ab731063c36e8815bfe898647",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        3
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:55:39+00:00",
+      "outcome": "clear",
+      "finding": "The final contents rows occupy only the top of the page and clearly locate the acceptance rule on page 91.",
+      "normal_render_components": [
+        {
+          "page": 3,
+          "sha256": "db5e8f8b470e164c5fdc55184a22f9990fb2908ab731063c36e8815bfe898647"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-04.png",
+      "sha256": "8dc914ea2afdd94f5fa5c8b5ed90f2780c861d9f1388f6fb254e1a433b27bd12",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        4
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:55:39+00:00",
+      "outcome": "clear",
+      "finding": "Figure 1 separates four numbered objects from three lettered transitions and the legend identifies each transition.",
+      "normal_render_components": [
+        {
+          "page": 4,
+          "sha256": "8dc914ea2afdd94f5fa5c8b5ed90f2780c861d9f1388f6fb254e1a433b27bd12"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-05.png",
+      "sha256": "69d537b82137f5dce5b98230e45ff55a5cbef944c4d9fce3a9ad2afb715cb8c9",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        5
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:55:39+00:00",
+      "outcome": "clear",
+      "finding": "Figure 2 shows C entering both routes and gives all three minimal cuts below the graph.",
+      "normal_render_components": [
+        {
+          "page": 5,
+          "sha256": "69d537b82137f5dce5b98230e45ff55a5cbef944c4d9fce3a9ad2afb715cb8c9"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-06.png",
+      "sha256": "6559fedcafacc8d4498885bc369da0a8d042349fd9956f52aad2edabad23554e",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        6
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:55:49+00:00",
+      "outcome": "clear",
+      "finding": "The checker diagram labels generation and acceptance separately above three distinct sign implications.",
+      "normal_render_components": [
+        {
+          "page": 6,
+          "sha256": "6559fedcafacc8d4498885bc369da0a8d042349fd9956f52aad2edabad23554e"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-07.png",
+      "sha256": "f5c4bd97e2fca80ca12d4fba0e8c79029633cd8c788bc34b4fdea6a319795d84",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        7
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:55:49+00:00",
+      "outcome": "clear",
+      "finding": "The aligned inversion precedes the reconstruction and the text explains why a signed MGW atom may be negative.",
+      "normal_render_components": [
+        {
+          "page": 7,
+          "sha256": "f5c4bd97e2fca80ca12d4fba0e8c79029633cd8c788bc34b4fdea6a319795d84"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-08.png",
+      "sha256": "d9e06d509ae2e7ccc52877d0d46556b44332cddabd2b8bd7e092d1218f623d4a",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        8
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:55:49+00:00",
+      "outcome": "clear",
+      "finding": "The striped table links all eight evidence components to their respective gates with fully visible subscripts.",
+      "normal_render_components": [
+        {
+          "page": 8,
+          "sha256": "d9e06d509ae2e7ccc52877d0d46556b44332cddabd2b8bd7e092d1218f623d4a"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-09.png",
+      "sha256": "8e42b26e285c4a1cccc1c7eb2528883ced4388bf1bc12663ea612b6d6b336894",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        9
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:55:49+00:00",
+      "outcome": "clear",
+      "finding": "Equation 10 and the separate columns below it distinguish a shared defect from independent passes.",
+      "normal_render_components": [
+        {
+          "page": 9,
+          "sha256": "8e42b26e285c4a1cccc1c7eb2528883ced4388bf1bc12663ea612b6d6b336894"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-10.png",
+      "sha256": "11b3281e00b807a7e6a40b697cf421885e068bb9ac06301a4983cd78f51e8045",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        10
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:55:49+00:00",
+      "outcome": "advisory",
+      "finding": "Five arrowheads crowd the left edge of oracle C in Figure 3 although PASS and OPEN remain distinct.",
+      "normal_render_components": [
+        {
+          "page": 10,
+          "sha256": "11b3281e00b807a7e6a40b697cf421885e068bb9ac06301a4983cd78f51e8045"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-01.png",
+      "sha256": "e35d180a663ae00e14424b8ae1897ed3c8358190aa5994ed04b2c33006e23cd4",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        1
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:55:53+00:00",
+      "outcome": "clear",
+      "finding": "The dark series band leaves the title dominant and the abstract identifies the proposed system as a specification.",
+      "normal_render_components": [
+        {
+          "page": 1,
+          "sha256": "e35d180a663ae00e14424b8ae1897ed3c8358190aa5994ed04b2c33006e23cd4"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-02.png",
+      "sha256": "97251652dbeb34337e01d31ee32c1a88f4d1143acc55335396f3ee100bad277f",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        2
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:55:53+00:00",
+      "outcome": "clear",
+      "finding": "Deeply nested section numbers remain distinct from the aligned page numbers despite dense contents.",
+      "normal_render_components": [
+        {
+          "page": 2,
+          "sha256": "97251652dbeb34337e01d31ee32c1a88f4d1143acc55335396f3ee100bad277f"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-03.png",
+      "sha256": "24e53b97552cef4b677eec051862d97580275ef0239d3cbc96915986ac9fdf3c",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        3
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:55:53+00:00",
+      "outcome": "clear",
+      "finding": "Eight final contents entries fit well above a large blank lower area, ending with acceptance on page 91.",
+      "normal_render_components": [
+        {
+          "page": 3,
+          "sha256": "24e53b97552cef4b677eec051862d97580275ef0239d3cbc96915986ac9fdf3c"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-04.png",
+      "sha256": "ed934a5383aa80056f839bef14aed06ef46df2ca789ba7568aae023f876da959",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        4
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:55:53+00:00",
+      "outcome": "clear",
+      "finding": "Figure 1 uses numbers for the four objects and letters for their three links, intelligible without color.",
+      "normal_render_components": [
+        {
+          "page": 4,
+          "sha256": "ed934a5383aa80056f839bef14aed06ef46df2ca789ba7568aae023f876da959"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-05.png",
+      "sha256": "23a9381897cd95d86cd51148f40d09510412949a3aea197d762867cbd9c148c7",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        5
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:55:53+00:00",
+      "outcome": "clear",
+      "finding": "The double outline on shared oracle C and both outgoing arrows identify why either route needs C.",
+      "normal_render_components": [
+        {
+          "page": 5,
+          "sha256": "23a9381897cd95d86cd51148f40d09510412949a3aea197d762867cbd9c148c7"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-11.png",
+      "sha256": "4385fee1d19ed6a930c893ad2acc9ba2b9a0f06317c9f3736e2e1b917be1cf2b",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        11
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:55:59+00:00",
+      "outcome": "clear",
+      "finding": "The fraction in equation 11 and both sensitivity bounds in equation 12 remain easy to distinguish.",
+      "normal_render_components": [
+        {
+          "page": 11,
+          "sha256": "4385fee1d19ed6a930c893ad2acc9ba2b9a0f06317c9f3736e2e1b917be1cf2b"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-12.png",
+      "sha256": "a93ed5784f3689bd63041d4423112a25c461c86c907ef286249898afb1bb5be9",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        12
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:55:59+00:00",
+      "outcome": "advisory",
+      "finding": "In Figure 4 the dashed return arrows bunch together beneath OPEN and the center label covers parts of their paths.",
+      "normal_render_components": [
+        {
+          "page": 12,
+          "sha256": "a93ed5784f3689bd63041d4423112a25c461c86c907ef286249898afb1bb5be9"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-13.png",
+      "sha256": "832003bd451cad8214769665a046494657207778b8a07320950f0041810a91b9",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        13
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:55:59+00:00",
+      "outcome": "clear",
+      "finding": "The indented rule on proof obligations stands apart from the first bold glossary entries.",
+      "normal_render_components": [
+        {
+          "page": 13,
+          "sha256": "832003bd451cad8214769665a046494657207778b8a07320950f0041810a91b9"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-14.png",
+      "sha256": "a1294c2759f579dde8517f3cc0b70a3c43e8dd107ebd929b7cd4e342c4afd86b",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        14
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:55:59+00:00",
+      "outcome": "clear",
+      "finding": "Separate bold entries introduce the measure theoretic and continuous cases and flag the unconfirmed bin width correction.",
+      "normal_render_components": [
+        {
+          "page": 14,
+          "sha256": "a1294c2759f579dde8517f3cc0b70a3c43e8dd107ebd929b7cd4e342c4afd86b"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-15.png",
+      "sha256": "7a2aab10bb4ba36fdf8d178b89384e874d95d31f375f921e03a5eb0c344de4ae",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        15
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:55:59+00:00",
+      "outcome": "advisory",
+      "finding": "The last argument eps in the call to _compute_n_alpha breaks after ep and leaves s alone on the next line.",
+      "normal_render_components": [
+        {
+          "page": 15,
+          "sha256": "7a2aab10bb4ba36fdf8d178b89384e874d95d31f375f921e03a5eb0c344de4ae"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-06.png",
+      "sha256": "2ced563f22b49dccd1f05195d9d3c594873e192862bcef723ef47f8aa97ee338",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        6
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:02+00:00",
+      "outcome": "clear",
+      "finding": "The certificate arrows carry readable labels and the three interval sign tests occupy a separate line.",
+      "normal_render_components": [
+        {
+          "page": 6,
+          "sha256": "2ced563f22b49dccd1f05195d9d3c594873e192862bcef723ef47f8aa97ee338"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-07.png",
+      "sha256": "58e6ddbdcec2626c3d6261b79df3a8349fac7ea6d9d419c598aba24155a217bd",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        7
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:02+00:00",
+      "outcome": "clear",
+      "finding": "Two bold negative example headings separate the missing cell calculation from the fair bit example.",
+      "normal_render_components": [
+        {
+          "page": 7,
+          "sha256": "58e6ddbdcec2626c3d6261b79df3a8349fac7ea6d9d419c598aba24155a217bd"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-08.png",
+      "sha256": "b366706b48a814d05f3591979070f52e9d0a3bbad4516c6be1df9aef677d7ca5",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        8
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:02+00:00",
+      "outcome": "clear",
+      "finding": "Alternating pale rows keep the eight evidence components aligned with their gates and required subjects.",
+      "normal_render_components": [
+        {
+          "page": 8,
+          "sha256": "b366706b48a814d05f3591979070f52e9d0a3bbad4516c6be1df9aef677d7ca5"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-09.png",
+      "sha256": "5367d56b1e71654f34dc9f0404043c05b7e35ebcc9f2b03eb90001aeb96afbf6",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        9
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:02+00:00",
+      "outcome": "clear",
+      "finding": "The table separates what five tests establish locally from their reliance on the same reference.",
+      "normal_render_components": [
+        {
+          "page": 9,
+          "sha256": "5367d56b1e71654f34dc9f0404043c05b7e35ebcc9f2b03eb90001aeb96afbf6"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-10.png",
+      "sha256": "85624f7e1cda3f770d8deff17977e2ca40380d6f293eed27aa2c23b60bdbd6eb",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        10
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:02+00:00",
+      "outcome": "advisory",
+      "finding": "Five arrowheads crowd the left edge of oracle C in Figure 3, though the dashed alternative and OPEN label remain distinct.",
+      "normal_render_components": [
+        {
+          "page": 10,
+          "sha256": "85624f7e1cda3f770d8deff17977e2ca40380d6f293eed27aa2c23b60bdbd6eb"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-16.png",
+      "sha256": "b4019dce222265e00e12000c79eaa39ce90f98b3dad505d3f6856355bbdcc3c1",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        16
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:08+00:00",
+      "outcome": "advisory",
+      "finding": "The ecosystem filename breaks within ECOSYSTEM after ECOSYST just above the primary source heading.",
+      "normal_render_components": [
+        {
+          "page": 16,
+          "sha256": "b4019dce222265e00e12000c79eaa39ce90f98b3dad505d3f6856355bbdcc3c1"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-17.png",
+      "sha256": "b3dd363f0104e0e17dda718ac995b3d7bb844c1a4572b4e2528839378f2c8a56",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        17
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:08+00:00",
+      "outcome": "clear",
+      "finding": "The repeated table headings keep the preprint and journal records paired with their method names.",
+      "normal_render_components": [
+        {
+          "page": 17,
+          "sha256": "b3dd363f0104e0e17dda718ac995b3d7bb844c1a4572b4e2528839378f2c8a56"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-18.png",
+      "sha256": "4425c67844f5f8816493b5917d170b518aa0bed59f5f52ce621a7e8cc7dd2ac8",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        18
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:08+00:00",
+      "outcome": "clear",
+      "finding": "The four revision identifiers fit on individual lines and the altered Module.Free definition occupies its own box.",
+      "normal_render_components": [
+        {
+          "page": 18,
+          "sha256": "4425c67844f5f8816493b5917d170b518aa0bed59f5f52ce621a7e8cc7dd2ac8"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-19.png",
+      "sha256": "99ed85555baa128e0e3dee41271571e7bc1eb874e5fa054f86b7e30d708e843e",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        19
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:08+00:00",
+      "outcome": "advisory",
+      "finding": "The Grothendieck repository name splits inside the name and the commit ends with 4f on the next line.",
+      "normal_render_components": [
+        {
+          "page": 19,
+          "sha256": "99ed85555baa128e0e3dee41271571e7bc1eb874e5fa054f86b7e30d708e843e"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-20.png",
+      "sha256": "c0969277d30aa23403d4a5ab01ae64c9598f390306a8547954fcb92d4e6085b1",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        20
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:08+00:00",
+      "outcome": "clear",
+      "finding": "The three numbered observations stand apart from the subsequent wrapper defect and rejected interval concern.",
+      "normal_render_components": [
+        {
+          "page": 20,
+          "sha256": "c0969277d30aa23403d4a5ab01ae64c9598f390306a8547954fcb92d4e6085b1"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-11.png",
+      "sha256": "8950fe2a8eb3d3bdbf9600bfbe65f3b2e4030f2385052697aed5d6dda334c0a9",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        11
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:09+00:00",
+      "outcome": "clear",
+      "finding": "The displayed posterior and its sensitivity interval have distinct equation numbers above the abstention rule.",
+      "normal_render_components": [
+        {
+          "page": 11,
+          "sha256": "8950fe2a8eb3d3bdbf9600bfbe65f3b2e4030f2385052697aed5d6dda334c0a9"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-12.png",
+      "sha256": "4e052bbaf83999108886072fe4a50740b2c906ae36185c50c29755e860118444",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        12
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:09+00:00",
+      "outcome": "clear",
+      "finding": "Figure 4 uses hatching on stale records and dashed return paths to distinguish reopening from forward publication.",
+      "normal_render_components": [
+        {
+          "page": 12,
+          "sha256": "4e052bbaf83999108886072fe4a50740b2c906ae36185c50c29755e860118444"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-13.png",
+      "sha256": "cb5cc63f29a35cec5cce13189ae69da7082a7992df000e26d60c8b4d36a094d2",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        13
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:09+00:00",
+      "outcome": "clear",
+      "finding": "An indented rule sets the advisory role of AI apart from the first glossary entries.",
+      "normal_render_components": [
+        {
+          "page": 13,
+          "sha256": "cb5cc63f29a35cec5cce13189ae69da7082a7992df000e26d60c8b4d36a094d2"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-14.png",
+      "sha256": "99acdd02507612c916735ac2cf5681baf84f1997d2b5b99996ffb22988e70332",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        14
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:09+00:00",
+      "outcome": "clear",
+      "finding": "Bold entries distinguish general measure theoretic and continuous definitions while retaining the caveat on source confirmation.",
+      "normal_render_components": [
+        {
+          "page": 14,
+          "sha256": "99acdd02507612c916735ac2cf5681baf84f1997d2b5b99996ffb22988e70332"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-15.png",
+      "sha256": "1e39eadc84ba6aad710a14771ee3e84b6b0a6f3d02d285cec928b963a1b00457",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        15
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:09+00:00",
+      "outcome": "advisory",
+      "finding": "The final eps argument of _compute_n_alpha breaks between ep and s, making the function call harder to read.",
+      "normal_render_components": [
+        {
+          "page": 15,
+          "sha256": "1e39eadc84ba6aad710a14771ee3e84b6b0a6f3d02d285cec928b963a1b00457"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-16.png",
+      "sha256": "3ce33c593f0243d560c7522f2ffd9cb5899d7b71b7935e3b59361ad3c23095bf",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        16
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:18+00:00",
+      "outcome": "advisory",
+      "finding": "The ecosystem filename wraps inside ECOSYSTEM just before the primary source table, complicating manual lookup.",
+      "normal_render_components": [
+        {
+          "page": 16,
+          "sha256": "3ce33c593f0243d560c7522f2ffd9cb5899d7b71b7935e3b59361ad3c23095bf"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-17.png",
+      "sha256": "594bedaaf1433480085726cf85182627cb60d67ed32ab9087e3783111947db24",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        17
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:18+00:00",
+      "outcome": "clear",
+      "finding": "The repeated table header preserves the distinction between local use and the cited revision on this continuation.",
+      "normal_render_components": [
+        {
+          "page": 17,
+          "sha256": "594bedaaf1433480085726cf85182627cb60d67ed32ab9087e3783111947db24"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-18.png",
+      "sha256": "3d7c4a699b926460079cba988f7e03bb7492455cf7e87f13b46acb2a02789243",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        18
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:18+00:00",
+      "outcome": "clear",
+      "finding": "Four separate revision bullets and the boxed Module.Free example make the altered declaration easy to locate.",
+      "normal_render_components": [
+        {
+          "page": 18,
+          "sha256": "3d7c4a699b926460079cba988f7e03bb7492455cf7e87f13b46acb2a02789243"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-19.png",
+      "sha256": "7ea14f6eec752a7805af9a347cfadfee6e9deb93e08fb7534f1d31bb0f5d0831",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        19
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:18+00:00",
+      "outcome": "advisory",
+      "finding": "The Grothendieck repository name and commit wrap midword, leaving the last two commit digits alone on the next line.",
+      "normal_render_components": [
+        {
+          "page": 19,
+          "sha256": "7ea14f6eec752a7805af9a347cfadfee6e9deb93e08fb7534f1d31bb0f5d0831"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-20.png",
+      "sha256": "218274f41950c94681d7bdecd4f533dd95b8f6830580cb1d5a212576d3eaf40d",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        20
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:18+00:00",
+      "outcome": "clear",
+      "finding": "Bold emphasis marks the withdrawn concern about interval coverage after the three numbered process observations.",
+      "normal_render_components": [
+        {
+          "page": 20,
+          "sha256": "218274f41950c94681d7bdecd4f533dd95b8f6830580cb1d5a212576d3eaf40d"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-21.png",
+      "sha256": "f3c8118f816fb7513e3e1ca02142adf2e8ef66dfed9f55bca28c81e13993861c",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        21
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:18+00:00",
+      "outcome": "clear",
+      "finding": "The top code box shows three explicit error branches and the text explains the lost assert check.",
+      "normal_render_components": [
+        {
+          "page": 21,
+          "sha256": "f3c8118f816fb7513e3e1ca02142adf2e8ef66dfed9f55bca28c81e13993861c"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-22.png",
+      "sha256": "8bdacee6b7445017d19cc16c9032fb7c6015838b8ccdd99d317468c5edeb9b0c",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        22
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:18+00:00",
+      "outcome": "advisory",
+      "finding": "The Cordis version breaks after rc with the suffix .7 at the start of the next line.",
+      "normal_render_components": [
+        {
+          "page": 22,
+          "sha256": "8bdacee6b7445017d19cc16c9032fb7c6015838b8ccdd99d317468c5edeb9b0c"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-23.png",
+      "sha256": "a3fd77adaced7e1563a50b7972451859a92360841327a52c1cfdf5a446145d3d",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        23
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:18+00:00",
+      "outcome": "clear",
+      "finding": "The bold transfer question leads into four bullets and a legible square with its composition order explained.",
+      "normal_render_components": [
+        {
+          "page": 23,
+          "sha256": "a3fd77adaced7e1563a50b7972451859a92360841327a52c1cfdf5a446145d3d"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-24.png",
+      "sha256": "5e21741da9e118bf0505e0e0aeb71418f5c5d6ff6fc6ea98fb75eb6ad13c733c",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        24
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:18+00:00",
+      "outcome": "clear",
+      "finding": "Shaded rows keep the long adoption decisions aligned with their mapping and support labels.",
+      "normal_render_components": [
+        {
+          "page": 24,
+          "sha256": "5e21741da9e118bf0505e0e0aeb71418f5c5d6ff6fc6ea98fb75eb6ad13c733c"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-25.png",
+      "sha256": "2cb2ad0c3a50849f7bd07a1dbb66bff53c0109c3b5811038cbf493cdf28f28b8",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        25
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:18+00:00",
+      "outcome": "clear",
+      "finding": "The table closes after item 20 before the Cycle Double Cover heading and three distinct review questions.",
+      "normal_render_components": [
+        {
+          "page": 25,
+          "sha256": "2cb2ad0c3a50849f7bd07a1dbb66bff53c0109c3b5811038cbf493cdf28f28b8"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-21.png",
+      "sha256": "bb8403f611ac1974e29cc5400c9a3b7aeec1548e18ed53f3fce4d1b05a6a3f86",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        21
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:27+00:00",
+      "outcome": "clear",
+      "finding": "The shaded Arb example clearly preserves indentation and all three distinct error messages above the table.",
+      "normal_render_components": [
+        {
+          "page": 21,
+          "sha256": "bb8403f611ac1974e29cc5400c9a3b7aeec1548e18ed53f3fce4d1b05a6a3f86"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-22.png",
+      "sha256": "7acdaf2af519f988903acee691714a214e96314aaf403985905ac9c99c3d88f5",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        22
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:27+00:00",
+      "outcome": "advisory",
+      "finding": "The Cordis release string breaks before its final .7, separating that suffix visually from the version.",
+      "normal_render_components": [
+        {
+          "page": 22,
+          "sha256": "7acdaf2af519f988903acee691714a214e96314aaf403985905ac9c99c3d88f5"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-23.png",
+      "sha256": "a49087c92275ba00d7be5705ba99f2560a2670e11596e67511a144fac9369011",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        23
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:27+00:00",
+      "outcome": "clear",
+      "finding": "The framed square keeps both paths aligned and prints the required composition equality beneath them.",
+      "normal_render_components": [
+        {
+          "page": 23,
+          "sha256": "a49087c92275ba00d7be5705ba99f2560a2670e11596e67511a144fac9369011"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-24.png",
+      "sha256": "1bcd80c4d60371a0a554a41856ab1555f510f4df1c8b14447be8823d45ed3208",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        24
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:27+00:00",
+      "outcome": "clear",
+      "finding": "The adoption table marks limits on transferring assumptions with explicit words and alternating gray bands.",
+      "normal_render_components": [
+        {
+          "page": 24,
+          "sha256": "1bcd80c4d60371a0a554a41856ab1555f510f4df1c8b14447be8823d45ed3208"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-25.png",
+      "sha256": "537451ea29d665c628ea811a65342cfd87f57f7e0d585a0ca035ee850a25783f",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        25
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:27+00:00",
+      "outcome": "clear",
+      "finding": "A strong bottom rule closes the disposition table before the three questions about the Cycle Double Cover prompt.",
+      "normal_render_components": [
+        {
+          "page": 25,
+          "sha256": "537451ea29d665c628ea811a65342cfd87f57f7e0d585a0ca035ee850a25783f"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-26.png",
+      "sha256": "b3366f7c11fe67b53fe87727541080c95fba5d9c107a1176e1314aaa8ba955ab",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        26
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:28+00:00",
+      "outcome": "clear",
+      "finding": "The five numbered process choices for problem 477 are visually separate from the caveats that follow.",
+      "normal_render_components": [
+        {
+          "page": 26,
+          "sha256": "b3366f7c11fe67b53fe87727541080c95fba5d9c107a1176e1314aaa8ba955ab"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-27.png",
+      "sha256": "1ea42358059e15e1f74562428d39ff58910bd304afb93d942626242add5976fb",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        27
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:28+00:00",
+      "outcome": "clear",
+      "finding": "Three displayed expressions show the sequence and the challenged isomorphism with the arrow labels intact.",
+      "normal_render_components": [
+        {
+          "page": 27,
+          "sha256": "1ea42358059e15e1f74562428d39ff58910bd304afb93d942626242add5976fb"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-28.png",
+      "sha256": "fd3480d07594b286fa80850599e410f3f4f238ada83ed0355cf669ce313a63b4",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        28
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:28+00:00",
+      "outcome": "advisory",
+      "finding": "The first source digest ends with a solitary 6 on the following line above the exact sequence.",
+      "normal_render_components": [
+        {
+          "page": 28,
+          "sha256": "fd3480d07594b286fa80850599e410f3f4f238ada83ed0355cf669ce313a63b4"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-29.png",
+      "sha256": "324eb7181b32d1e753d777ec8328c0a9c9186d37b76e11e6c39f56590887bc79",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        29
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:28+00:00",
+      "outcome": "advisory",
+      "finding": "The first source filename splits between reas and oning in the walkthroughs table and slows manual transcription.",
+      "normal_render_components": [
+        {
+          "page": 29,
+          "sha256": "324eb7181b32d1e753d777ec8328c0a9c9186d37b76e11e6c39f56590887bc79"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-30.png",
+      "sha256": "e0716f629702ab7c03c5121dfa5266861b8c8fe7d459de73f46bf3203541b9f6",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        30
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:28+00:00",
+      "outcome": "clear",
+      "finding": "The middle column of the large table keeps source page ranges separate from proposed project controls.",
+      "normal_render_components": [
+        {
+          "page": 30,
+          "sha256": "e0716f629702ab7c03c5121dfa5266861b8c8fe7d459de73f46bf3203541b9f6"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-26.png",
+      "sha256": "94ea3dc079fccda19709bfd20d1a8978775a8bdd7d4cbad30733a6afe5e64f37",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        26
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:36+00:00",
+      "outcome": "clear",
+      "finding": "The five numbered observations on the cubic argument end above a separate paragraph about shared model use.",
+      "normal_render_components": [
+        {
+          "page": 26,
+          "sha256": "94ea3dc079fccda19709bfd20d1a8978775a8bdd7d4cbad30733a6afe5e64f37"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-27.png",
+      "sha256": "f8fb9558635a45ad730fe68c1b2a1cea601bf744067fdd1fdd5cfd55242e41ca",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        27
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:36+00:00",
+      "outcome": "clear",
+      "finding": "Three centered displays isolate the two arrows and the disputed isomorphism from the retrieval account.",
+      "normal_render_components": [
+        {
+          "page": 27,
+          "sha256": "f8fb9558635a45ad730fe68c1b2a1cea601bf744067fdd1fdd5cfd55242e41ca"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-28.png",
+      "sha256": "05a7a85bf639d52efd64e38ddd03cd5134cc70a94832804e6629023e426c39d6",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        28
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:36+00:00",
+      "outcome": "advisory",
+      "finding": "The opening digest leaves a lone 6 on the next line. Both shaded counterexample sequences remain clear.",
+      "normal_render_components": [
+        {
+          "page": 28,
+          "sha256": "05a7a85bf639d52efd64e38ddd03cd5134cc70a94832804e6629023e426c39d6"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-29.png",
+      "sha256": "fadbb90c13dd542234238e4e496b29d3ccbff866b76ad1200d67421a88d9d2e7",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        29
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:36+00:00",
+      "outcome": "clear",
+      "finding": "The three source coverage columns separate document identity from counts of pages examined in the reported walkthrough review.",
+      "normal_render_components": [
+        {
+          "page": 29,
+          "sha256": "fadbb90c13dd542234238e4e496b29d3ccbff866b76ad1200d67421a88d9d2e7"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-30.png",
+      "sha256": "1487316eefc82b7a82ec8a7ef5d73663a9d9f1d8678a5ed8f690444696c59e9d",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        30
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:36+00:00",
+      "outcome": "clear",
+      "finding": "Pale row bands help track each control through the page references to its specific limit on PID use.",
+      "normal_render_components": [
+        {
+          "page": 30,
+          "sha256": "1487316eefc82b7a82ec8a7ef5d73663a9d9f1d8678a5ed8f690444696c59e9d"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-31.png",
+      "sha256": "17fe604089a6068817427d60529a94bec5287af3adafdf84d9f67c3bfb81cbb1",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        31
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:37+00:00",
+      "outcome": "clear",
+      "finding": "The three concluding control rows give way to a separated list of six rejected transfers.",
+      "normal_render_components": [
+        {
+          "page": 31,
+          "sha256": "17fe604089a6068817427d60529a94bec5287af3adafdf84d9f67c3bfb81cbb1"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-32.png",
+      "sha256": "b42fbea1421537a08bd1cfea16772204e6b2c5ec12414ff81ed86d3bc0057e0a",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        32
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:37+00:00",
+      "outcome": "advisory",
+      "finding": "The JPEG digest begins with one isolated digit at the right margin and the remaining characters wrap below.",
+      "normal_render_components": [
+        {
+          "page": 32,
+          "sha256": "b42fbea1421537a08bd1cfea16772204e6b2c5ec12414ff81ed86d3bc0057e0a"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-33.png",
+      "sha256": "d2a7bb57a609de403d45ddef3974d769167c108fa68508cc1885f95d849e519b",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        33
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:37+00:00",
+      "outcome": "advisory",
+      "finding": "The Lean entry packs most of its text into the right half of the page and splits Solution before its final n.",
+      "normal_render_components": [
+        {
+          "page": 33,
+          "sha256": "d2a7bb57a609de403d45ddef3974d769167c108fa68508cc1885f95d849e519b"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-34.png",
+      "sha256": "1cd46e504d6b5ac5a4f3e7eaa77950352b91ab5a1ccc9f581e9d6e6a057bc7a4",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        34
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:37+00:00",
+      "outcome": "clear",
+      "finding": "Three clearly labeled columns pair source names and reviewed bytes with each mathematical role and custody limit.",
+      "normal_render_components": [
+        {
+          "page": 34,
+          "sha256": "1cd46e504d6b5ac5a4f3e7eaa77950352b91ab5a1ccc9f581e9d6e6a057bc7a4"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-35.png",
+      "sha256": "3dc61d00661f6fd66c8a933fd3aede1c37d530c5428b5f9d2da15001f1992579",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        35
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:37+00:00",
+      "outcome": "advisory",
+      "finding": "The conjunction and sits by itself below the trace inequality while the next displayed bound starts on another page.",
+      "normal_render_components": [
+        {
+          "page": 35,
+          "sha256": "3dc61d00661f6fd66c8a933fd3aede1c37d530c5428b5f9d2da15001f1992579"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-31.png",
+      "sha256": "95eca1cbcb8bb4b10059553cd9ca20ad5307e9e0f4d8b984fb1e0caec9243097",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        31
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:44+00:00",
+      "outcome": "clear",
+      "finding": "The rejection list below the transfer table clearly distinguishes a failed search from a counterexample.",
+      "normal_render_components": [
+        {
+          "page": 31,
+          "sha256": "95eca1cbcb8bb4b10059553cd9ca20ad5307e9e0f4d8b984fb1e0caec9243097"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-32.png",
+      "sha256": "cc78472e3a4e80fdd4e954b87e8bbb0254d1e929335fd8a470e377a0e039974c",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        32
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:44+00:00",
+      "outcome": "advisory",
+      "finding": "The JPEG digest starts with a lone 2 at the right margin, and the transcript row compresses several retrieval details into one narrow column.",
+      "normal_render_components": [
+        {
+          "page": 32,
+          "sha256": "cc78472e3a4e80fdd4e954b87e8bbb0254d1e929335fd8a470e377a0e039974c"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-33.png",
+      "sha256": "a6a6d54597edfb856cdacc49d99db3c4932b95ae0321d475f5168fef5f8b005a",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        33
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:44+00:00",
+      "outcome": "advisory",
+      "finding": "The long Lean entry uses only half of the sheet for most of its height and splits Solution before its final n.",
+      "normal_render_components": [
+        {
+          "page": 33,
+          "sha256": "a6a6d54597edfb856cdacc49d99db3c4932b95ae0321d475f5168fef5f8b005a"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-34.png",
+      "sha256": "2485f675126877dacbc3a1e2cefd5862671c8f4382a29b8cdbc9e4fbe6109fb3",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        34
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:44+00:00",
+      "outcome": "clear",
+      "finding": "The source table keeps the Bombieri retrieval warning visible in the right column beside the reviewed bytes.",
+      "normal_render_components": [
+        {
+          "page": 34,
+          "sha256": "2485f675126877dacbc3a1e2cefd5862671c8f4382a29b8cdbc9e4fbe6109fb3"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-35.png",
+      "sha256": "e840049acc659248df7496e43d171a05d483c3a08942bba8e52f2a3e42953be2",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        35
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:44+00:00",
+      "outcome": "advisory",
+      "finding": "An isolated and ends step 4 at the foot of the page, separating two related bounds across the page turn.",
+      "normal_render_components": [
+        {
+          "page": 35,
+          "sha256": "e840049acc659248df7496e43d171a05d483c3a08942bba8e52f2a3e42953be2"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-36.png",
+      "sha256": "86055d4062cc72672c79a6783e69d5de2acaa5795f23d0f7e16560329facf820",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        36
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:45+00:00",
+      "outcome": "clear",
+      "finding": "The optimized constants are readable beside the warning that they describe asymptotic proportions.",
+      "normal_render_components": [
+        {
+          "page": 36,
+          "sha256": "86055d4062cc72672c79a6783e69d5de2acaa5795f23d0f7e16560329facf820"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-37.png",
+      "sha256": "60282a7e653bb5f0f3c586bdc2ea8ec0448a14ee197d4489fedefa6e4d6e3ec9",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        37
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:45+00:00",
+      "outcome": "advisory",
+      "finding": "The short comparison with the categorical count claim leaves roughly three quarters of the body area empty.",
+      "normal_render_components": [
+        {
+          "page": 37,
+          "sha256": "60282a7e653bb5f0f3c586bdc2ea8ec0448a14ee197d4489fedefa6e4d6e3ec9"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-38.png",
+      "sha256": "fe54e93205425f894118c2fb446d8b49e806be0e0b7b0dd6a49754ec49f87141",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        38
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:45+00:00",
+      "outcome": "clear",
+      "finding": "The actor table distinguishes contributions by people and models from the limits on credit for each.",
+      "normal_render_components": [
+        {
+          "page": 38,
+          "sha256": "fe54e93205425f894118c2fb446d8b49e806be0e0b7b0dd6a49754ec49f87141"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-39.png",
+      "sha256": "cadd2458e3782700387224f05d4ba04e1d3d79995676269704970a37b783ef34",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        39
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:45+00:00",
+      "outcome": "clear",
+      "finding": "Repeated headings finish the attribution table before the change to four columns for process lessons.",
+      "normal_render_components": [
+        {
+          "page": 39,
+          "sha256": "cadd2458e3782700387224f05d4ba04e1d3d79995676269704970a37b783ef34"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-40.png",
+      "sha256": "a1649d916351399b6d2959121fe94fa25f931b9a542b43cf2fd15339405ac487",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        40
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:45+00:00",
+      "outcome": "advisory",
+      "finding": "The failure recovery narrative fills eighteen narrow lines while three neighboring columns are mostly empty.",
+      "normal_render_components": [
+        {
+          "page": 40,
+          "sha256": "a1649d916351399b6d2959121fe94fa25f931b9a542b43cf2fd15339405ac487"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-36.png",
+      "sha256": "6450c55981859587e6b04d17270339f619274d68e034c55b56117241312bd116",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        36
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:53+00:00",
+      "outcome": "clear",
+      "finding": "The displayed norm bound and decimal prefixes are legible, with an explicit warning about asymptotic proportions.",
+      "normal_render_components": [
+        {
+          "page": 36,
+          "sha256": "6450c55981859587e6b04d17270339f619274d68e034c55b56117241312bd116"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-37.png",
+      "sha256": "a6b04835202d690e910108b3aab14bcda5b587db5f5ee38da9e46f6c3b8d7134",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        37
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:53+00:00",
+      "outcome": "advisory",
+      "finding": "The short closing comparison leaves about three quarters of the text area empty despite dense adjacent pages.",
+      "normal_render_components": [
+        {
+          "page": 37,
+          "sha256": "a6b04835202d690e910108b3aab14bcda5b587db5f5ee38da9e46f6c3b8d7134"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-38.png",
+      "sha256": "55d6fb76a12b789eaf7dcbc9ca14acd4d867ddc5c6b80bfb7ce036f186576475",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        38
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:53+00:00",
+      "outcome": "clear",
+      "finding": "The attribution table places human direction, model contributions and numerical scripts alongside their evidence limits.",
+      "normal_render_components": [
+        {
+          "page": 38,
+          "sha256": "55d6fb76a12b789eaf7dcbc9ca14acd4d867ddc5c6b80bfb7ce036f186576475"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-39.png",
+      "sha256": "bf23d71028c62e5ce87ffac22167f2b6c323470ed7438e6c3442b5d6cfb99246",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        39
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:53+00:00",
+      "outcome": "clear",
+      "finding": "The repeated actor header and separate phase header clearly mark the transition between the two tables.",
+      "normal_render_components": [
+        {
+          "page": 39,
+          "sha256": "bf23d71028c62e5ce87ffac22167f2b6c323470ed7438e6c3442b5d6cfb99246"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-40.png",
+      "sha256": "09ce742dc817c860a4e769fe911177aed5da6369e2c7a9e1e68a35ab3bd5a3b3",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        40
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:53+00:00",
+      "outcome": "advisory",
+      "finding": "The failure recovery narrative occupies a very tall narrow cell while the repeated transfer class uses little of its column.",
+      "normal_render_components": [
+        {
+          "page": 40,
+          "sha256": "09ce742dc817c860a4e769fe911177aed5da6369e2c7a9e1e68a35ab3bd5a3b3"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-41.png",
+      "sha256": "5a3ad211b3d333fc294183859db90083efbf6a8d74b8b9a0245a619a7c5d41bd",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        41
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:56+00:00",
+      "outcome": "clear",
+      "finding": "The transfer audit calls out the open matrix construction in both the introduction and row six.",
+      "normal_render_components": [
+        {
+          "page": 41,
+          "sha256": "5a3ad211b3d333fc294183859db90083efbf6a8d74b8b9a0245a619a7c5d41bd"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-42.png",
+      "sha256": "177d72e7befbe23eaf2ca2d1c8b4275bff20454155e07c52d9966718b8cfb1a1",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        42
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:56+00:00",
+      "outcome": "clear",
+      "finding": "The repeated transfer headings align lens numbers ten through twenty three with explicit status words.",
+      "normal_render_components": [
+        {
+          "page": 42,
+          "sha256": "177d72e7befbe23eaf2ca2d1c8b4275bff20454155e07c52d9966718b8cfb1a1"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-43.png",
+      "sha256": "c4d00baf8aea2f2439f79ae8f2a79f5e21951537ea3940db88ab2645a29a9373",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        43
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:56+00:00",
+      "outcome": "advisory",
+      "finding": "The page break after zero separates the two mutual information values in the Rademacher comparison.",
+      "normal_render_components": [
+        {
+          "page": 43,
+          "sha256": "c4d00baf8aea2f2439f79ae8f2a79f5e21951537ea3940db88ab2645a29a9373"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-44.png",
+      "sha256": "1c0f20fc040f3acc7eeb4b153e40cc8d7b84582a134f25af6bce531ab08a04f9",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        44
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:56+00:00",
+      "outcome": "advisory",
+      "finding": "The nine matrix conditions are easy to scan but the script path below breaks before the final r of transfer.",
+      "normal_render_components": [
+        {
+          "page": 44,
+          "sha256": "1c0f20fc040f3acc7eeb4b153e40cc8d7b84582a134f25af6bce531ab08a04f9"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-45.png",
+      "sha256": "67129c4c5179e547cd3c50f8759b082ad8ee8f6c359c555067100801a1d2f517",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        45
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:56:56+00:00",
+      "outcome": "clear",
+      "finding": "The equation checks and decimal prefix remain legible above the clear change to the model operating protocol.",
+      "normal_render_components": [
+        {
+          "page": 45,
+          "sha256": "67129c4c5179e547cd3c50f8759b082ad8ee8f6c359c555067100801a1d2f517"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-41.png",
+      "sha256": "dea3c611f50791343974c2114220c51000345453114cae564b1a2d7d844a0607",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        41
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:02+00:00",
+      "outcome": "clear",
+      "finding": "The matrix construction row is explicitly marked OPEN among negative transfer findings in the new table.",
+      "normal_render_components": [
+        {
+          "page": 41,
+          "sha256": "dea3c611f50791343974c2114220c51000345453114cae564b1a2d7d844a0607"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-42.png",
+      "sha256": "12ea4f1c5e12dc6819b0f32b205a3e679c664298f4cc51d37a7d6b7520942361",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        42
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:02+00:00",
+      "outcome": "clear",
+      "finding": "Rows 10 through 23 retain their labels and reasons, including the narrower limits on formal correspondence.",
+      "normal_render_components": [
+        {
+          "page": 42,
+          "sha256": "12ea4f1c5e12dc6819b0f32b205a3e679c664298f4cc51d37a7d6b7520942361"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-43.png",
+      "sha256": "f6192f49b1923c02216fd405c30386b39468d76eb5735e861f428a14222d1e9d",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        43
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:02+00:00",
+      "outcome": "advisory",
+      "finding": "The opening counterexample splits the paired mutual information values across the page turn immediately after zero.",
+      "normal_render_components": [
+        {
+          "page": 43,
+          "sha256": "f6192f49b1923c02216fd405c30386b39468d76eb5735e861f428a14222d1e9d"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-44.png",
+      "sha256": "a5724cbe7d27e7bed9709880852b0e3b0eef97e8ad9c5a1a852d66de252ff4a3",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        44
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:02+00:00",
+      "outcome": "clear",
+      "finding": "All nine numbered matrix requirements are readable together, including the combined error budget in item eight.",
+      "normal_render_components": [
+        {
+          "page": 44,
+          "sha256": "a5724cbe7d27e7bed9709880852b0e3b0eef97e8ad9c5a1a852d66de252ff4a3"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-45.png",
+      "sha256": "98858caa8b73f174580a30447482f5b231d0a43532b1c345eab42a1176c69e49",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        45
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:02+00:00",
+      "outcome": "advisory",
+      "finding": "The first table entry breaks transfer before its final r in the test filename, while the formula checks below remain legible.",
+      "normal_render_components": [
+        {
+          "page": 45,
+          "sha256": "98858caa8b73f174580a30447482f5b231d0a43532b1c345eab42a1176c69e49"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-46.png",
+      "sha256": "ae4c3e3bb249f8fea7a95e22549465f5ba13e9c50b7b20608a2aa7016e375a4e",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        46
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:04+00:00",
+      "outcome": "clear",
+      "finding": "Monospaced judge outcomes stand out from the surrounding text on preserving failed and withdrawn attempts.",
+      "normal_render_components": [
+        {
+          "page": 46,
+          "sha256": "ae4c3e3bb249f8fea7a95e22549465f5ba13e9c50b7b20608a2aa7016e375a4e"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-47.png",
+      "sha256": "a13cca8470479c2daead6f5b1a72fe570c9a30e8279ff98b832aa0e1e242ad92",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        47
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:04+00:00",
+      "outcome": "clear",
+      "finding": "Three labeled columns separate feedback and selection practices from their constraints on scientific claims.",
+      "normal_render_components": [
+        {
+          "page": 47,
+          "sha256": "a13cca8470479c2daead6f5b1a72fe570c9a30e8279ff98b832aa0e1e242ad92"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-48.png",
+      "sha256": "951b05d71e237c697d35f87440612d6acf9413f16a46694470b3ef9cdb8ce467",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        48
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:04+00:00",
+      "outcome": "clear",
+      "finding": "The seven numbered research steps separate the engineering comparison from the first worktree examples.",
+      "normal_render_components": [
+        {
+          "page": 48,
+          "sha256": "951b05d71e237c697d35f87440612d6acf9413f16a46694470b3ef9cdb8ce467"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-49.png",
+      "sha256": "44bc55562a42b49e79017ca20878b3b57ef2c9671790ee95ade0468d87fb7c43",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        49
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:04+00:00",
+      "outcome": "clear",
+      "finding": "The bold failure names make it easy to locate the detection and repair instructions for revision drift.",
+      "normal_render_components": [
+        {
+          "page": 49,
+          "sha256": "44bc55562a42b49e79017ca20878b3b57ef2c9671790ee95ade0468d87fb7c43"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-50.png",
+      "sha256": "be899447fabd194c82c744c5989863413c5a2c7bbb90ecccaa66ad2049e21ebb",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        50
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:04+00:00",
+      "outcome": "advisory",
+      "finding": "Both solver filenames split inside the smt2 extension in the paragraph that compares revision three with revision four.",
+      "normal_render_components": [
+        {
+          "page": 50,
+          "sha256": "be899447fabd194c82c744c5989863413c5a2c7bbb90ecccaa66ad2049e21ebb"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-46.png",
+      "sha256": "8fadecb53baca3dff3d43e1c5e53721f93aa01cbbbf95d4eda7bbef279e00a67",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        46
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:11+00:00",
+      "outcome": "clear",
+      "finding": "Distinct paragraphs separate sealing a task, restricting candidate writes and recording unused selected alternatives.",
+      "normal_render_components": [
+        {
+          "page": 46,
+          "sha256": "8fadecb53baca3dff3d43e1c5e53721f93aa01cbbbf95d4eda7bbef279e00a67"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-47.png",
+      "sha256": "e6c008a67eb686c68f87e7791eb8fd61f41c6990ac25f7aaaeffce851251d417",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        47
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:11+00:00",
+      "outcome": "clear",
+      "finding": "Shading aligns the feedback and selection entries with their separate limits on reusing evaluation results.",
+      "normal_render_components": [
+        {
+          "page": 47,
+          "sha256": "e6c008a67eb686c68f87e7791eb8fd61f41c6990ac25f7aaaeffce851251d417"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-48.png",
+      "sha256": "a20c534aceed5f21dd0d7273775c862bc09bffabb99b10d88095f7d0cd6cacfe",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        48
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:11+00:00",
+      "outcome": "clear",
+      "finding": "Seven numbered research steps separate the engineering comparison from the first three reasons for distinct worktrees.",
+      "normal_render_components": [
+        {
+          "page": 48,
+          "sha256": "a20c534aceed5f21dd0d7273775c862bc09bffabb99b10d88095f7d0cd6cacfe"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-49.png",
+      "sha256": "c1c6c377444d31d5a83e9e4dd6b501cda32f06aee38fdeb5f785f38d6178390a",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        49
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:11+00:00",
+      "outcome": "clear",
+      "finding": "Bold failure names and aligned detection and correction columns make the concurrency and stale integration examples easy to follow.",
+      "normal_render_components": [
+        {
+          "page": 49,
+          "sha256": "c1c6c377444d31d5a83e9e4dd6b501cda32f06aee38fdeb5f785f38d6178390a"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-50.png",
+      "sha256": "8f88de2808b01bb1a87d3d83030f91572c99985a05c6a7da8352b12c090291ea",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        50
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:11+00:00",
+      "outcome": "advisory",
+      "finding": "Both solver filename extensions wrap internally in the revision example, slowing comparison of the third and fourth versions.",
+      "normal_render_components": [
+        {
+          "page": 50,
+          "sha256": "8f88de2808b01bb1a87d3d83030f91572c99985a05c6a7da8352b12c090291ea"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-51.png",
+      "sha256": "de89e80bd3e5ab1f2a9ac8df6f8315dcbe9d5c6de5676c4082796d14f404ac43",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        51
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:14+00:00",
+      "outcome": "clear",
+      "finding": "Bold opening verbs make the closure sequence easy to follow from preservation through retirement.",
+      "normal_render_components": [
+        {
+          "page": 51,
+          "sha256": "de89e80bd3e5ab1f2a9ac8df6f8315dcbe9d5c6de5676c4082796d14f404ac43"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-52.png",
+      "sha256": "8aafdb82f203f5d9c1aa7d372746578366ffdfda506cf6ebe474b89f67364ae0",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        52
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:14+00:00",
+      "outcome": "clear",
+      "finding": "The reproducibility epoch appears in a separate paragraph that explains how to interpret the date.",
+      "normal_render_components": [
+        {
+          "page": 52,
+          "sha256": "8aafdb82f203f5d9c1aa7d372746578366ffdfda506cf6ebe474b89f67364ae0"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-53.png",
+      "sha256": "018868e3091d7d9c67c758245babac5f15d46d69ea013eaff494b7f5f80a1ddb",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        53
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:14+00:00",
+      "outcome": "clear",
+      "finding": "The council heading and numbered instructions clearly mark the requirement for separate written reviews.",
+      "normal_render_components": [
+        {
+          "page": 53,
+          "sha256": "018868e3091d7d9c67c758245babac5f15d46d69ea013eaff494b7f5f80a1ddb"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-54.png",
+      "sha256": "4aaa412980431d66e10d60f73b980eda5a4d1d41bfb1d13ac18a7089079a0675",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        54
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:14+00:00",
+      "outcome": "clear",
+      "finding": "All status names fit in the first column and the text below distinguishes display tags from claim states.",
+      "normal_render_components": [
+        {
+          "page": 54,
+          "sha256": "4aaa412980431d66e10d60f73b980eda5a4d1d41bfb1d13ac18a7089079a0675"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-55.png",
+      "sha256": "44ff0a6a13a2dffa2f97eac716f64b5b186a3209c47be7063b3fc52887df6f01",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        55
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:14+00:00",
+      "outcome": "clear",
+      "finding": "The ten roles align with their outputs and invalid shortcuts above the boxed review record fields.",
+      "normal_render_components": [
+        {
+          "page": 55,
+          "sha256": "44ff0a6a13a2dffa2f97eac716f64b5b186a3209c47be7063b3fc52887df6f01"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-51.png",
+      "sha256": "e1e984f44d2794a139a3a2491781e437eaba526f3e4a8c8f878b56a8184a0ee1",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        51
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:20+00:00",
+      "outcome": "clear",
+      "finding": "Bold verbs in steps five through twelve keep preservation, mainline verification and retirement easy to distinguish.",
+      "normal_render_components": [
+        {
+          "page": 51,
+          "sha256": "e1e984f44d2794a139a3a2491781e437eaba526f3e4a8c8f878b56a8184a0ee1"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-52.png",
+      "sha256": "fd9e388bba77906677d960b56cf3d0eabc3d94803242ba9c8ed4b2818f8dfc35",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        52
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:20+00:00",
+      "outcome": "clear",
+      "finding": "The build epoch is clearly printed as a metadata convention above the dated preservation cases.",
+      "normal_render_components": [
+        {
+          "page": 52,
+          "sha256": "fd9e388bba77906677d960b56cf3d0eabc3d94803242ba9c8ed4b2818f8dfc35"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-53.png",
+      "sha256": "f9706662754425f7f001a17a70e302e89274cad8e4f852e7ecb3b02d834da657",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        53
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:20+00:00",
+      "outcome": "clear",
+      "finding": "The first five council steps place separate critiques before shared review and name the final decision maker.",
+      "normal_render_components": [
+        {
+          "page": 53,
+          "sha256": "f9706662754425f7f001a17a70e302e89274cad8e4f852e7ecb3b02d834da657"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-54.png",
+      "sha256": "21b452e530194cda36bb4c3699167522c95d5c51775960b99fdba0d2df84efe2",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        54
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:20+00:00",
+      "outcome": "clear",
+      "finding": "All nine evidence tags fit on individual lines in the first column with their limits alongside.",
+      "normal_render_components": [
+        {
+          "page": 54,
+          "sha256": "21b452e530194cda36bb4c3699167522c95d5c51775960b99fdba0d2df84efe2"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-55.png",
+      "sha256": "1bff5459caf2f17343443e9258f5f129b38438305e3fbaa8eab2c1165033c56e",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        55
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:20+00:00",
+      "outcome": "clear",
+      "finding": "Ten roles align with required outputs and shortcuts, followed by a clearly separate framed review record.",
+      "normal_render_components": [
+        {
+          "page": 55,
+          "sha256": "1bff5459caf2f17343443e9258f5f129b38438305e3fbaa8eab2c1165033c56e"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-56.png",
+      "sha256": "6beca6511681732a0dea4db5e67d4aa57e55c221caec5203c72535a9e7b40470",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        56
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:23+00:00",
+      "outcome": "clear",
+      "finding": "The three independence dimensions and their counterexamples align clearly above the separate route checklist.",
+      "normal_render_components": [
+        {
+          "page": 56,
+          "sha256": "6beca6511681732a0dea4db5e67d4aa57e55c221caec5203c72535a9e7b40470"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-57.png",
+      "sha256": "3787ade1d0c6165bc15cf11ad32ce96347a7f9c3a626c732152f5b8d338919df",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        57
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:23+00:00",
+      "outcome": "advisory",
+      "finding": "The derivation matches the three cuts in Figure 2 but refers to the distant diagram without its number.",
+      "normal_render_components": [
+        {
+          "page": 57,
+          "sha256": "3787ade1d0c6165bc15cf11ad32ce96347a7f9c3a626c732152f5b8d338919df"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-58.png",
+      "sha256": "6b006962d05b1d77d65f828252b3a58ef6e7be4923202f436d474c906b7c2ec4",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        58
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:23+00:00",
+      "outcome": "clear",
+      "finding": "The frozen run checklist leaves enough space before the separate table of freeze classes and purposes.",
+      "normal_render_components": [
+        {
+          "page": 58,
+          "sha256": "6b006962d05b1d77d65f828252b3a58ef6e7be4923202f436d474c906b7c2ec4"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-59.png",
+      "sha256": "3ef1257309ee2e953848ee20d903f5736388d284a579e3c87fd0902b5c9977eb",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        59
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:23+00:00",
+      "outcome": "clear",
+      "finding": "The repeated headings make the fitted transform and holdout plan rows readable before the continuity instructions.",
+      "normal_render_components": [
+        {
+          "page": 59,
+          "sha256": "3ef1257309ee2e953848ee20d903f5736388d284a579e3c87fd0902b5c9977eb"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-60.png",
+      "sha256": "e80523ea0c6ec16d7c183fc6201a22d5b6a8b60639563cdebc4b3b32e47563e6",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        60
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:23+00:00",
+      "outcome": "clear",
+      "finding": "The six steps for resuming work fit above the complete template and two line continuation markers.",
+      "normal_render_components": [
+        {
+          "page": 60,
+          "sha256": "e80523ea0c6ec16d7c183fc6201a22d5b6a8b60639563cdebc4b3b32e47563e6"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-56.png",
+      "sha256": "039ca8dbabb1c575a7d7b7d2103c36721b6ad8d09289ccb7b648c53f30230236",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        56
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:30+00:00",
+      "outcome": "clear",
+      "finding": "The independence table makes each component readable against both positive evidence and insufficient evidence.",
+      "normal_render_components": [
+        {
+          "page": 56,
+          "sha256": "039ca8dbabb1c575a7d7b7d2103c36721b6ad8d09289ccb7b648c53f30230236"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-57.png",
+      "sha256": "6dc8daa905c766bc803acde2a41611e52ab0a147ab7715011ba3ae7165f8d41c",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        57
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:30+00:00",
+      "outcome": "clear",
+      "finding": "The inline set notation shows the three minimal cuts from the earlier diagram before five reporting requirements.",
+      "normal_render_components": [
+        {
+          "page": 57,
+          "sha256": "6dc8daa905c766bc803acde2a41611e52ab0a147ab7715011ba3ae7165f8d41c"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-58.png",
+      "sha256": "8ab2f2c3709c697a8e995670930740398bd8cd96e27860c33361e200f6890fed",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        58
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:30+00:00",
+      "outcome": "clear",
+      "finding": "Spacing makes the run context checklist easy to scan before the separate table about fixed claims and bytes.",
+      "normal_render_components": [
+        {
+          "page": 58,
+          "sha256": "8ab2f2c3709c697a8e995670930740398bd8cd96e27860c33361e200f6890fed"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-59.png",
+      "sha256": "dfd62de852f52ce5eb5cf59c1e04200d365b38504b43de48f80dddc6a9860333",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        59
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:30+00:00",
+      "outcome": "clear",
+      "finding": "The continued table differentiates fitted transforms from analysis plans before the bulleted continuity requirements.",
+      "normal_render_components": [
+        {
+          "page": 59,
+          "sha256": "dfd62de852f52ce5eb5cf59c1e04200d365b38504b43de48f80dddc6a9860333"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-60.png",
+      "sha256": "c881bde65aed31123b35f401bc63759e1729cfc3c5cd514907dd8e59257788f9",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        60
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:30+00:00",
+      "outcome": "clear",
+      "finding": "The six resume steps and the framed template remain distinct, with visible continuation arrows on long fields.",
+      "normal_render_components": [
+        {
+          "page": 60,
+          "sha256": "c881bde65aed31123b35f401bc63759e1729cfc3c5cd514907dd8e59257788f9"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-61.png",
+      "sha256": "64edfa38ec070f7c5beace6c4fc20ff2d7ad6c2f7ad7744328b15f3c524931a7",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        61
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:32+00:00",
+      "outcome": "clear",
+      "finding": "The first paragraph emphasizes three distinct states and the fourth instruction specifies an explicit user pause.",
+      "normal_render_components": [
+        {
+          "page": 61,
+          "sha256": "64edfa38ec070f7c5beace6c4fc20ff2d7ad6c2f7ad7744328b15f3c524931a7"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-62.png",
+      "sha256": "e6bebb858357df44663b7c09fa2a7485c96404a78d8d11337837fd3d73c6b850",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        62
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:32+00:00",
+      "outcome": "clear",
+      "finding": "The publication section describes the future graph and uses distinct type for its gate states and edge labels.",
+      "normal_render_components": [
+        {
+          "page": 62,
+          "sha256": "e6bebb858357df44663b7c09fa2a7485c96404a78d8d11337837fd3d73c6b850"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-63.png",
+      "sha256": "a949c3b6c7e9cb6160d9023d911c0cd6972b264e61a546c6a646b00325c071b4",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        63
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:32+00:00",
+      "outcome": "advisory",
+      "finding": "The introduction to the compact transition rule is stranded above a large blank area before the next page.",
+      "normal_render_components": [
+        {
+          "page": 63,
+          "sha256": "a949c3b6c7e9cb6160d9023d911c0cd6972b264e61a546c6a646b00325c071b4"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-64.png",
+      "sha256": "0b4f206dbe56189613a6cde1ce3fe47a1ca9fd949c73989ad76f2d26e1e651ff",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        64
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:32+00:00",
+      "outcome": "advisory",
+      "finding": "The line introducing the route memo sits alone below the nine labels while the template appears on page 65.",
+      "normal_render_components": [
+        {
+          "page": 64,
+          "sha256": "0b4f206dbe56189613a6cde1ce3fe47a1ca9fd949c73989ad76f2d26e1e651ff"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-65.png",
+      "sha256": "5eafa99770f5ab64af5c7280b47f3b33dc97237cf8f7d1cadf4c5b20dc06ade9",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        65
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:32+00:00",
+      "outcome": "clear",
+      "finding": "The route fields and the three claim fields occupy distinct blocks above the first numbered protocol step.",
+      "normal_render_components": [
+        {
+          "page": 65,
+          "sha256": "5eafa99770f5ab64af5c7280b47f3b33dc97237cf8f7d1cadf4c5b20dc06ade9"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-61.png",
+      "sha256": "ba182e756767def3ec516d99a16a0e958b4f923bfa4026472182765e74130406",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        61
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:38+00:00",
+      "outcome": "clear",
+      "finding": "The three state names are in bold and the fourth numbered item explicitly describes a requested pause.",
+      "normal_render_components": [
+        {
+          "page": 61,
+          "sha256": "ba182e756767def3ec516d99a16a0e958b4f923bfa4026472182765e74130406"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-62.png",
+      "sha256": "270b24f3f212a8974fd26ca49d36d3293029539a38e9cde257764816eea3d104",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        62
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:38+00:00",
+      "outcome": "clear",
+      "finding": "The publication section identifies the graph as a future program and lists the required nodes and edges.",
+      "normal_render_components": [
+        {
+          "page": 62,
+          "sha256": "270b24f3f212a8974fd26ca49d36d3293029539a38e9cde257764816eea3d104"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-63.png",
+      "sha256": "9010bbf72a82c9f9b9e76c9b52e506fbbf9718f943cf88efcdb0b400465d156a",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        63
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:38+00:00",
+      "outcome": "advisory",
+      "finding": "The compact transition rule introduction sits alone above substantial blank space, with the entire rule on the next page.",
+      "normal_render_components": [
+        {
+          "page": 63,
+          "sha256": "9010bbf72a82c9f9b9e76c9b52e506fbbf9718f943cf88efcdb0b400465d156a"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-64.png",
+      "sha256": "4c4313d573c9780f854c351c2f60149cc1679989ff0839c4c1e467e01f62a10f",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        64
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:38+00:00",
+      "outcome": "advisory",
+      "finding": "The three predicates are legible, but the introduction to the route memo is separated from its template by a page turn.",
+      "normal_render_components": [
+        {
+          "page": 64,
+          "sha256": "4c4313d573c9780f854c351c2f60149cc1679989ff0839c4c1e467e01f62a10f"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-65.png",
+      "sha256": "33e3f93cd083896273680bb4c41f7cb1d024e0ee471bee7af01ece6d8d874f31",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        65
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:38+00:00",
+      "outcome": "clear",
+      "finding": "The memo fields are aligned above a three row comparison that distinguishes intended checks from accepted records.",
+      "normal_render_components": [
+        {
+          "page": 65,
+          "sha256": "33e3f93cd083896273680bb4c41f7cb1d024e0ee471bee7af01ece6d8d874f31"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-66.png",
+      "sha256": "586223c7cf592b771baf7b069857f693e11056bfa4d94b84dad00527f2bde299",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        66
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:42+00:00",
+      "outcome": "clear",
+      "finding": "The alternating bands align claim fields with longer requirements on sampling and how to select attempts.",
+      "normal_render_components": [
+        {
+          "page": 66,
+          "sha256": "586223c7cf592b771baf7b069857f693e11056bfa4d94b84dad00527f2bde299"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-67.png",
+      "sha256": "4cbc33e1cd370de2dbffed54950a37e7ecba7cf472cd429dbc5d6a9dbeddc9e7",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        67
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:42+00:00",
+      "outcome": "clear",
+      "finding": "The final two rows lead into the explanation of completion and the limits of typed results.",
+      "normal_render_components": [
+        {
+          "page": 67,
+          "sha256": "4cbc33e1cd370de2dbffed54950a37e7ecba7cf472cd429dbc5d6a9dbeddc9e7"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-68.png",
+      "sha256": "be724b2b12ff128be4d60851a7a2f9eb0ddc93596e889cd669eaa514d6d095f9",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        68
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:42+00:00",
+      "outcome": "advisory",
+      "finding": "The dated historical heading is clear but the catalog filename splits after met in the provenance paragraph.",
+      "normal_render_components": [
+        {
+          "page": 68,
+          "sha256": "be724b2b12ff128be4d60851a7a2f9eb0ddc93596e889cd669eaa514d6d095f9"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-69.png",
+      "sha256": "9ab14cb696022314527715001f48db8dd0bd3ebfc873f7403b7101c61dbf2d7d",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        69
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:42+00:00",
+      "outcome": "clear",
+      "finding": "The text below the historical counts explains how eighteen antichains yield 108 entries across stages and components.",
+      "normal_render_components": [
+        {
+          "page": 69,
+          "sha256": "9ab14cb696022314527715001f48db8dd0bd3ebfc873f7403b7101c61dbf2d7d"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-70.png",
+      "sha256": "ffaed24ef790ad300949f34e666ce908806e493fe393be02a97b43e7516b6abe",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        70
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:42+00:00",
+      "outcome": "clear",
+      "finding": "Two opposing inequalities illustrate joint premises and the separate mapping section shows the combined failure bound.",
+      "normal_render_components": [
+        {
+          "page": 70,
+          "sha256": "ffaed24ef790ad300949f34e666ce908806e493fe393be02a97b43e7516b6abe"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-66.png",
+      "sha256": "fc9ccb3fdc0e840067f4335837c16215e211c82e59593f01bc6201c89fd646ee",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        66
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:50+00:00",
+      "outcome": "clear",
+      "finding": "The field table uses alternating bands to distinguish assumptions, representation, falsifiers and selection limits.",
+      "normal_render_components": [
+        {
+          "page": 66,
+          "sha256": "fc9ccb3fdc0e840067f4335837c16215e211c82e59593f01bc6201c89fd646ee"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-67.png",
+      "sha256": "d2736356d0d634b4c1edcfcfbd418b43292eae59f635ca63ef5d0bd2db1afcec",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        67
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:50+00:00",
+      "outcome": "clear",
+      "finding": "A separate heading introduces the risks of exchanging objects that happen to share a numerical value.",
+      "normal_render_components": [
+        {
+          "page": 67,
+          "sha256": "d2736356d0d634b4c1edcfcfbd418b43292eae59f635ca63ef5d0bd2db1afcec"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-68.png",
+      "sha256": "445b995e231c04b10a9e13e9b62e1447d96a694783a793d6b366582f89b51d77",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        68
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:50+00:00",
+      "outcome": "clear",
+      "finding": "The date and bold historical qualifier precede the inventory that distinguishes three lineages from four implementation routes.",
+      "normal_render_components": [
+        {
+          "page": 68,
+          "sha256": "445b995e231c04b10a9e13e9b62e1447d96a694783a793d6b366582f89b51d77"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-69.png",
+      "sha256": "8cfdfb01f75fe6efc3b3b4812b6ccb94bb4dca62d328f27ed391749ed7f8f010",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        69
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:50+00:00",
+      "outcome": "clear",
+      "finding": "The bold paragraph on three categorical sources explains how eighteen antichains yield 108 audit entries and states the open obligations.",
+      "normal_render_components": [
+        {
+          "page": 69,
+          "sha256": "8cfdfb01f75fe6efc3b3b4812b6ccb94bb4dca62d328f27ed391749ed7f8f010"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-70.png",
+      "sha256": "8c202929b86da0f4a23f07337cc1eef918f0cfdb2dcd71c319954a998c9fd28b",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        70
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:50+00:00",
+      "outcome": "clear",
+      "finding": "The paired inequalities and the sum of two failure bounds give compact examples under the two separate headings.",
+      "normal_render_components": [
+        {
+          "page": 70,
+          "sha256": "8c202929b86da0f4a23f07337cc1eef918f0cfdb2dcd71c319954a998c9fd28b"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-71.png",
+      "sha256": "b47abfca8f19d5e25c0e344af8e97323392f763260b49d07075b49d69eccbdf2",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        71
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:53+00:00",
+      "outcome": "advisory",
+      "finding": "The Williams and Beer symbol appears as literal I_min here while page 15 typesets min as a subscript.",
+      "normal_render_components": [
+        {
+          "page": 71,
+          "sha256": "b47abfca8f19d5e25c0e344af8e97323392f763260b49d07075b49d69eccbdf2"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-72.png",
+      "sha256": "8b54c2240764aecad93231fbb0fe97246b78423668e0c84d4feffc9f1388544d",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        72
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:53+00:00",
+      "outcome": "clear",
+      "finding": "The correction table and boxed conversion sequence keep the rejected case and the replacement check visible.",
+      "normal_render_components": [
+        {
+          "page": 72,
+          "sha256": "8b54c2240764aecad93231fbb0fe97246b78423668e0c84d4feffc9f1388544d"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-73.png",
+      "sha256": "8ba31e92c1f5cb8b319d77732e920d2e95a5439a8d2e44f8073c9601a75fe5b9",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        73
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:53+00:00",
+      "outcome": "clear",
+      "finding": "The discussion of valid interval changes precedes the audit instructions and their distinct uppercase outcomes.",
+      "normal_render_components": [
+        {
+          "page": 73,
+          "sha256": "8ba31e92c1f5cb8b319d77732e920d2e95a5439a8d2e44f8073c9601a75fe5b9"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-74.png",
+      "sha256": "6ee6c06d88e4b04865e36d394de0daa2a150d284d6939aad58cb617ac28015a8",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        74
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:53+00:00",
+      "outcome": "clear",
+      "finding": "The two turquoise headings identify the scientific and implementation questions and the numbered rows stay aligned.",
+      "normal_render_components": [
+        {
+          "page": 74,
+          "sha256": "6ee6c06d88e4b04865e36d394de0daa2a150d284d6939aad58cb617ac28015a8"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-75.png",
+      "sha256": "37f23bfef20730167196d11b8276d9c1f84d27c6bf6af7acd468aee132f20ac1",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        75
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:57:53+00:00",
+      "outcome": "clear",
+      "finding": "The positive margin example follows the final six questions before a clear distinction between cumulatives and atoms.",
+      "normal_render_components": [
+        {
+          "page": 75,
+          "sha256": "37f23bfef20730167196d11b8276d9c1f84d27c6bf6af7acd468aee132f20ac1"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-71.png",
+      "sha256": "89c8546b81611570cc1dc01829f6056eb649c31b3bf75816fb55bf80a3a73c90",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        71
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:04+00:00",
+      "outcome": "advisory",
+      "finding": "The Williams and Beer symbol appears as literal I_min here, unlike the typeset subscript in the earlier glossary.",
+      "normal_render_components": [
+        {
+          "page": 71,
+          "sha256": "89c8546b81611570cc1dc01829f6056eb649c31b3bf75816fb55bf80a3a73c90"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-72.png",
+      "sha256": "ed8b397a1fa85bc2fb383828ce1a495f6793ac1c04211ace356d0f9a79c5ba87",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        72
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:04+00:00",
+      "outcome": "clear",
+      "finding": "The correction table preserves separate rows for the witness and affected claims before a framed certificate sequence.",
+      "normal_render_components": [
+        {
+          "page": 72,
+          "sha256": "ed8b397a1fa85bc2fb383828ce1a495f6793ac1c04211ace356d0f9a79c5ba87"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-73.png",
+      "sha256": "4167f332f01e9289f3ea8b7237a5edb1796d5aba8ac5b4656dda0368b9437cef",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        73
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:04+00:00",
+      "outcome": "clear",
+      "finding": "A short paragraph highlights the limit of decimal entropy values before the adversarial audit instructions.",
+      "normal_render_components": [
+        {
+          "page": 73,
+          "sha256": "4167f332f01e9289f3ea8b7237a5edb1796d5aba8ac5b4656dda0368b9437cef"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-74.png",
+      "sha256": "f5ad972e6e13b1196fc6b41070ce1570f7b8f4bab20c9b4ace73858e20858482",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        74
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:04+00:00",
+      "outcome": "clear",
+      "finding": "Two bold group headings divide the numbered audit questions without relying on color differences.",
+      "normal_render_components": [
+        {
+          "page": 74,
+          "sha256": "f5ad972e6e13b1196fc6b41070ce1570f7b8f4bab20c9b4ace73858e20858482"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-75.png",
+      "sha256": "a7890dcf86f1c17e03c12df4a9a6258d42624a5b6933f80b36880ecc73ef8ef9",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        75
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:04+00:00",
+      "outcome": "clear",
+      "finding": "The strict inequality example sits apart from the shared exclusions discussion, with both interval endpoints clearly printed.",
+      "normal_render_components": [
+        {
+          "page": 75,
+          "sha256": "a7890dcf86f1c17e03c12df4a9a6258d42624a5b6933f80b36880ecc73ef8ef9"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-76.png",
+      "sha256": "265c3a2185cfd5f7bf220d5331f429ce76b2c23c9e0da632e62b5fc381a85288",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        76
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:04+00:00",
+      "outcome": "advisory",
+      "finding": "The comparison paragraph lists BROJA, CCS, MMI and SID without expanding them for readers new to these methods.",
+      "normal_render_components": [
+        {
+          "page": 76,
+          "sha256": "265c3a2185cfd5f7bf220d5331f429ce76b2c23c9e0da632e62b5fc381a85288"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-77.png",
+      "sha256": "d2100f1ef33f3eb620bc04acf20917b22a272583519edbfa79dc87aa84ecd500",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        77
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:04+00:00",
+      "outcome": "clear",
+      "finding": "The eight differing MGW atoms are identified above a boxed template for checking imported theorems.",
+      "normal_render_components": [
+        {
+          "page": 77,
+          "sha256": "d2100f1ef33f3eb620bc04acf20917b22a272583519edbfa79dc87aa84ecd500"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-78.png",
+      "sha256": "96f2440880d05019ba187c409135f2cba126f8766c4a79fc9b3d14e7722a8a96",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        78
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:04+00:00",
+      "outcome": "clear",
+      "finding": "Eight clearly spaced instructions include a two element counterexample to moving an isomorphism to a neighboring map.",
+      "normal_render_components": [
+        {
+          "page": 78,
+          "sha256": "96f2440880d05019ba187c409135f2cba126f8766c4a79fc9b3d14e7722a8a96"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-79.png",
+      "sha256": "27062fbc33456113464fa0fbe68c3c218365dcd605aeb1a62de3ff40fdfb52af",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        79
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:04+00:00",
+      "outcome": "clear",
+      "finding": "The invariant list shows both endpoints of the remainder bound before the blind holdout heading.",
+      "normal_render_components": [
+        {
+          "page": 79,
+          "sha256": "27062fbc33456113464fa0fbe68c3c218365dcd605aeb1a62de3ff40fdfb52af"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-80.png",
+      "sha256": "f5ada5e741607bf1bd6cf6780aab4c9989483ce9910c075c5e59bd1b9831a365",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        80
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:04+00:00",
+      "outcome": "clear",
+      "finding": "The twelve numbered steps distinguish conditional coverage from joint issuance and coverage in item ten.",
+      "normal_render_components": [
+        {
+          "page": 80,
+          "sha256": "f5ada5e741607bf1bd6cf6780aab4c9989483ce9910c075c5e59bd1b9831a365"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-76.png",
+      "sha256": "e0fcde9afdad2e5265c939f48fec397a073896a753ac3424cc1906ef43fd1c5e",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        76
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:16+00:00",
+      "outcome": "advisory",
+      "finding": "A single dense paragraph covers Schick Poland and Ehrlich before the numbered list, making their separate assumptions hard to locate.",
+      "normal_render_components": [
+        {
+          "page": 76,
+          "sha256": "e0fcde9afdad2e5265c939f48fec397a073896a753ac3424cc1906ef43fd1c5e"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-77.png",
+      "sha256": "94f9e34637c10bf34caeeb3029ab245711bf939bdf32676597f8807868fbd7fa",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        77
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:16+00:00",
+      "outcome": "advisory",
+      "finding": "The opening comparison reports eight differing MGW atoms without spelling out the source groups or their order in the example.",
+      "normal_render_components": [
+        {
+          "page": 77,
+          "sha256": "94f9e34637c10bf34caeeb3029ab245711bf939bdf32676597f8807868fbd7fa"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-78.png",
+      "sha256": "63123767dec6982bd2053338f9d3f333576f512511b77a345c00a8f1f6fdb0ee",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        78
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:16+00:00",
+      "outcome": "clear",
+      "finding": "Eight numbered checks connect map signatures with the two element example and the dispositions printed below.",
+      "normal_render_components": [
+        {
+          "page": 78,
+          "sha256": "63123767dec6982bd2053338f9d3f333576f512511b77a345c00a8f1f6fdb0ee"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-79.png",
+      "sha256": "c07f5f6b8abf0beac4a2516c085599ae5b43749d442c6d03c51f14464a0a3f1c",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        79
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:16+00:00",
+      "outcome": "clear",
+      "finding": "The invariant list gives readable inequalities for a bounded remainder before the distinct blind holdout section.",
+      "normal_render_components": [
+        {
+          "page": 79,
+          "sha256": "c07f5f6b8abf0beac4a2516c085599ae5b43749d442c6d03c51f14464a0a3f1c"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-80.png",
+      "sha256": "4e35fd81b707f2b6df6e9e26204125458d1953cde73eb9c4251fa996b86035f2",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        80
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:16+00:00",
+      "outcome": "clear",
+      "finding": "All twelve evaluation steps fit on one page, including the distinction between joint and conditional coverage.",
+      "normal_render_components": [
+        {
+          "page": 80,
+          "sha256": "4e35fd81b707f2b6df6e9e26204125458d1953cde73eb9c4251fa996b86035f2"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-81.png",
+      "sha256": "34edf4e1cc682e61a87025168c0219659f79cd0e092bc7c82131127a854b2aac",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        81
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:16+00:00",
+      "outcome": "clear",
+      "finding": "The benchmark table separates planned access rules from result identity and later deviations.",
+      "normal_render_components": [
+        {
+          "page": 81,
+          "sha256": "34edf4e1cc682e61a87025168c0219659f79cd0e092bc7c82131127a854b2aac"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-82.png",
+      "sha256": "d9a6c886f48a0833faf7c8163227e4918d59f64c333eb6016acd7f9c4e99b457",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        82
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:16+00:00",
+      "outcome": "clear",
+      "finding": "The evidence matrix gives each claim a supporting example and a specific inadequate substitute in neighboring columns.",
+      "normal_render_components": [
+        {
+          "page": 82,
+          "sha256": "d9a6c886f48a0833faf7c8163227e4918d59f64c333eb6016acd7f9c4e99b457"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-83.png",
+      "sha256": "4c9dd24f1c211c122d9c57faafc6ba4743ede885afc86c0f18717490218ec48d",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        83
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:16+00:00",
+      "outcome": "clear",
+      "finding": "The full support contract identifier fits on one line and the following bullets distinguish KSG from Ehrlich redundancy.",
+      "normal_render_components": [
+        {
+          "page": 83,
+          "sha256": "4c9dd24f1c211c122d9c57faafc6ba4743ede885afc86c0f18717490218ec48d"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-84.png",
+      "sha256": "7740ba887e2fa774cfe30c35f0ed6092ce553715050f0f5fab8e3c93fcb56425",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        84
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:16+00:00",
+      "outcome": "advisory",
+      "finding": "The sign rules paragraph splits the policy identifier NegativeHandling between NegativeHan and dling across lines.",
+      "normal_render_components": [
+        {
+          "page": 84,
+          "sha256": "7740ba887e2fa774cfe30c35f0ed6092ce553715050f0f5fab8e3c93fcb56425"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-85.png",
+      "sha256": "c20756c26c9803b5cbafc8fdaab8db0e40b07e8a0d9a0d0ab090c02d3c15f49a",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        85
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:16+00:00",
+      "outcome": "clear",
+      "finding": "The six bold audit family names stand apart from the examples that open the counterexample search.",
+      "normal_render_components": [
+        {
+          "page": 85,
+          "sha256": "c20756c26c9803b5cbafc8fdaab8db0e40b07e8a0d9a0d0ab090c02d3c15f49a"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-81.png",
+      "sha256": "477f7a3ae361b7a4937b67a43d841977b0ebeac36480d50f1f662148ff958a06",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        81
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:27+00:00",
+      "outcome": "clear",
+      "finding": "The benchmark table distinguishes access rules, failure handling and the first result record within one frame.",
+      "normal_render_components": [
+        {
+          "page": 81,
+          "sha256": "477f7a3ae361b7a4937b67a43d841977b0ebeac36480d50f1f662148ff958a06"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-82.png",
+      "sha256": "22b1c5a7c462e536b4c5b123f9602d8678f089765a5fe64d9c40b923ce464449",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        82
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:27+00:00",
+      "outcome": "clear",
+      "finding": "The support and insufficiency columns put a single Monte Carlo curve beside the formal consistency requirements.",
+      "normal_render_components": [
+        {
+          "page": 82,
+          "sha256": "22b1c5a7c462e536b4c5b123f9602d8678f089765a5fe64d9c40b923ce464449"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-83.png",
+      "sha256": "4b2dcbf60fd70242429f13c8134b28b8ff7dcc7cbf08e6c07ec682d542db962b",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        83
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:27+00:00",
+      "outcome": "clear",
+      "finding": "The support contract identifier fits on one line and the surrounding text distinguishes implementation eligibility from assumptions.",
+      "normal_render_components": [
+        {
+          "page": 83,
+          "sha256": "4b2dcbf60fd70242429f13c8134b28b8ff7dcc7cbf08e6c07ec682d542db962b"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-84.png",
+      "sha256": "ba3bae4aecfbb0cd77e0818a020f8e198725c8742aebb5af34da575951946eb1",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        84
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:27+00:00",
+      "outcome": "advisory",
+      "finding": "NegativeHandling breaks inside Handling in a dense paragraph on signs, though the preceding comparison of bins two and three is clear.",
+      "normal_render_components": [
+        {
+          "page": 84,
+          "sha256": "ba3bae4aecfbb0cd77e0818a020f8e198725c8742aebb5af34da575951946eb1"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-85.png",
+      "sha256": "b49f259f077c544a7ecf5841e9f1f00e17fe0533601ef58dcc575cd74ee9902b",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        85
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:27+00:00",
+      "outcome": "clear",
+      "finding": "Six bold family names separate the kinds of review from the next list of counterexample cases.",
+      "normal_render_components": [
+        {
+          "page": 85,
+          "sha256": "b49f259f077c544a7ecf5841e9f1f00e17fe0533601ef58dcc575cd74ee9902b"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-86.png",
+      "sha256": "0e1bf42636ed5cf1ac93c1bdeb2c8a503f482fa58cd9cb848f2914ea8d8a06ca",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        86
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:32+00:00",
+      "outcome": "clear",
+      "finding": "The counterexample checklist ends before the discussion of kernel acceptance and checks in both Python modes.",
+      "normal_render_components": [
+        {
+          "page": 86,
+          "sha256": "0e1bf42636ed5cf1ac93c1bdeb2c8a503f482fa58cd9cb848f2914ea8d8a06ca"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-87.png",
+      "sha256": "4e13ceaad9d58d4d126a392c3896a505777445fe0dc83229d56553a1739fb4ec",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        87
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:32+00:00",
+      "outcome": "advisory",
+      "finding": "The seven steps fit well but the introduction to the formal assurance ledger is separated from its table.",
+      "normal_render_components": [
+        {
+          "page": 87,
+          "sha256": "4e13ceaad9d58d4d126a392c3896a505777445fe0dc83229d56553a1739fb4ec"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-88.png",
+      "sha256": "61e840b0cebeb3836fcc7b3b69af82c4bd3c63ec01d58cc7f4ea1a1ab90e13c8",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        88
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:32+00:00",
+      "outcome": "clear",
+      "finding": "Eight status dimensions pair with allowed values in the table before the statistical and ecosystem section.",
+      "normal_render_components": [
+        {
+          "page": 88,
+          "sha256": "61e840b0cebeb3836fcc7b3b69af82c4bd3c63ec01d58cc7f4ea1a1ab90e13c8"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-89.png",
+      "sha256": "ecb78054ff0c4ce2152a57457f302f14fdbece0aa61da749a66e98cc2523e47b",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        89
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:32+00:00",
+      "outcome": "clear",
+      "finding": "The two turquoise headings clearly separate the scope of exhaustive checks from the exceptional cases.",
+      "normal_render_components": [
+        {
+          "page": 89,
+          "sha256": "ecb78054ff0c4ce2152a57457f302f14fdbece0aa61da749a66e98cc2523e47b"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-90.png",
+      "sha256": "4d59be77a7b668ad1f2ee088c3381fc2c4a0f9d9d7815c63085e4768f39380ff",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        90
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:32+00:00",
+      "outcome": "advisory",
+      "finding": "All nine gates fit in one table but the line introducing the claim directory is separated from its listing.",
+      "normal_render_components": [
+        {
+          "page": 90,
+          "sha256": "4d59be77a7b668ad1f2ee088c3381fc2c4a0f9d9d7815c63085e4768f39380ff"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "color-120/page-91.png",
+      "sha256": "676a2ca729d6c36e84b5b9848216812b95b64dd98b1ec82a05764b9fc712b366",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        91
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:32+00:00",
+      "outcome": "clear",
+      "finding": "The final page presents the directory tree above six evidence classes and a separate paragraph on contradictory evidence.",
+      "normal_render_components": [
+        {
+          "page": 91,
+          "sha256": "676a2ca729d6c36e84b5b9848216812b95b64dd98b1ec82a05764b9fc712b366"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-86.png",
+      "sha256": "14e08855b7e947c8e438d5f5f188f9885d49a1f5eca5e1fa5d8f595c54c3c698",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        86
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:46+00:00",
+      "outcome": "clear",
+      "finding": "The formal evidence section follows clearly separated cases on ties, support changes, source permutations and implementation paths.",
+      "normal_render_components": [
+        {
+          "page": 86,
+          "sha256": "14e08855b7e947c8e438d5f5f188f9885d49a1f5eca5e1fa5d8f595c54c3c698"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-87.png",
+      "sha256": "65218c272396e265a659e68d07fc5623c785d62d6e77cb856cd1b2c7df9f0322",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        87
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:46+00:00",
+      "outcome": "advisory",
+      "finding": "Seven comparator steps fit together, but the introduction to the formal status table remains on the previous side of the page break.",
+      "normal_render_components": [
+        {
+          "page": 87,
+          "sha256": "65218c272396e265a659e68d07fc5623c785d62d6e77cb856cd1b2c7df9f0322"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-88.png",
+      "sha256": "4ad171a99ce98520800f7292bddc58aff8ac2901f490497333bf349a962544fb",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        88
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:46+00:00",
+      "outcome": "clear",
+      "finding": "Eight status dimensions are legible, with kernel replay and scientific correspondence on distinct rows.",
+      "normal_render_components": [
+        {
+          "page": 88,
+          "sha256": "4ad171a99ce98520800f7292bddc58aff8ac2901f490497333bf349a962544fb"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-89.png",
+      "sha256": "497d96c6f99e75cc3c49d609e14cd1228bdf534febe6ab85dccbfba7e2ab8ce0",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        89
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:46+00:00",
+      "outcome": "clear",
+      "finding": "The two bold sections separate the scope of exhaustive checking from the list of boundary cases.",
+      "normal_render_components": [
+        {
+          "page": 89,
+          "sha256": "497d96c6f99e75cc3c49d609e14cd1228bdf534febe6ab85dccbfba7e2ab8ce0"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-90.png",
+      "sha256": "7d0dd8f8e20d110450c42f749763a5d629d65a65d9c888c5058dbb7a0813b167",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        90
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:46+00:00",
+      "outcome": "advisory",
+      "finding": "All nine gate rows align well, but the directory introduction is left behind when the example moves to page 91.",
+      "normal_render_components": [
+        {
+          "page": 90,
+          "sha256": "7d0dd8f8e20d110450c42f749763a5d629d65a65d9c888c5058dbb7a0813b167"
+        }
+      ]
+    },
+    {
+      "kind": "page",
+      "image": "gray-120/page-91.png",
+      "sha256": "065cc44c5b66c0e98a59dfb4cfe358bd83bc6d41d563e033092376a04cb2bc55",
+      "mode": "gray",
+      "dpi": 120,
+      "pages": [
+        91
+      ],
+      "sitting": "I",
+      "recorded_after_view_utc": "2026-12-26T09:58:46+00:00",
+      "outcome": "clear",
+      "finding": "The shaded directory tree is intact and the acceptance rule separates six evidence classes from the disposition paragraph.",
+      "normal_render_components": [
+        {
+          "page": 91,
+          "sha256": "065cc44c5b66c0e98a59dfb4cfe358bd83bc6d41d563e033092376a04cb2bc55"
+        }
+      ]
+    },
+    {
+      "kind": "crop",
+      "image": "gray-300/p04-figure-1-gray.png",
+      "sha256": "e96a65ed97e823a67ac93a2456d15bb88b411243b4f7eaf08154ca2dc29404cd",
+      "mode": "gray",
+      "dpi": 300,
+      "pages": [
+        4
+      ],
+      "sitting": "J",
+      "recorded_after_view_utc": "2026-12-26T10:05:38+00:00",
+      "outcome": "clear",
+      "finding": "The estimate has a hat and the stored number has a tilde. Three lettered arrows between the four boxes still read distinctly in gray.",
+      "normal_render_components": [],
+      "target": "p04-figure-1-gray",
+      "crop": [
+        0,
+        0,
+        2481,
+        3508
+      ]
+    },
+    {
+      "kind": "crop",
+      "image": "color-300/p04-figure-1-color.png",
+      "sha256": "63444f80ff3f2df1233417fb05fb27ad5a6e72635cf5aea5597151ad806033ea",
+      "mode": "color",
+      "dpi": 300,
+      "pages": [
+        4
+      ],
+      "sitting": "J",
+      "recorded_after_view_utc": "2026-12-26T10:06:21+00:00",
+      "outcome": "clear",
+      "finding": "The hat and tilde on F remain distinct. Figure 1 labels each of the three arrows A through C and defines them below the four boxes.",
+      "normal_render_components": [],
+      "target": "p04-figure-1-color",
+      "crop": [
+        0,
+        0,
+        2481,
+        3508
+      ]
+    },
+    {
+      "kind": "crop",
+      "image": "color-300/p05-figure-2-color.png",
+      "sha256": "58697f4ff94a3d56633ade7681a04d010250949c6b07e8c9d4479cde465dad7f",
+      "mode": "color",
+      "dpi": 300,
+      "pages": [
+        5
+      ],
+      "sitting": "J",
+      "recorded_after_view_utc": "2026-12-26T10:06:28+00:00",
+      "outcome": "advisory",
+      "finding": "Both arrows from the gold double border reach their AND gates. The figure uses C for a shared premise after equation (1) used C for a conclusion. A distinct letter could prevent confusion.",
+      "normal_render_components": [],
+      "target": "p05-figure-2-color",
+      "crop": [
+        0,
+        0,
+        2481,
+        3508
+      ]
+    },
+    {
+      "kind": "crop",
+      "image": "color-300/p10-figure-3-color.png",
+      "sha256": "952fc9250d98ebeeadac0301ae210ccffa65efdd80c3ee45b623daf2f68a568f",
+      "mode": "color",
+      "dpi": 300,
+      "pages": [
+        10
+      ],
+      "sitting": "J",
+      "recorded_after_view_utc": "2026-12-26T10:06:35+00:00",
+      "outcome": "advisory",
+      "finding": "The five teal arrowheads overlap at the left edge of oracle C. The five individual lines remain traceable. More space between endpoints would show each arrowhead.",
+      "normal_render_components": [],
+      "target": "p10-figure-3-color",
+      "crop": [
+        0,
+        0,
+        2481,
+        3508
+      ]
+    },
+    {
+      "kind": "crop",
+      "image": "color-300/p12-figure-4-color.png",
+      "sha256": "2043e24727388549130e8535ccfad3f9d9950a8adb481927c446baf16de4c2c5",
+      "mode": "color",
+      "dpi": 300,
+      "pages": [
+        12
+      ],
+      "sitting": "J",
+      "recorded_after_view_utc": "2026-12-26T10:08:29+00:00",
+      "outcome": "advisory",
+      "finding": "In Figure 4 the three gold return arrowheads overlap under OPEN. The label OPEN + STALE covers parts of the dashed curves, but the destination remains clear.",
+      "normal_render_components": [],
+      "target": "p12-figure-4-color",
+      "crop": [
+        0,
+        0,
+        2481,
+        3508
+      ]
+    },
+    {
+      "kind": "crop",
+      "image": "color-300/p76-descriptor-color.png",
+      "sha256": "0bfb6ee65f050979045fa9e62f463e0a94f286db03cdfc26b9a13801e8042f4c",
+      "mode": "color",
+      "dpi": 300,
+      "pages": [
+        76
+      ],
+      "sitting": "J",
+      "recorded_after_view_utc": "2026-12-26T10:08:37+00:00",
+      "outcome": "advisory",
+      "finding": "Both bronze article titles and their distinct arXiv revisions fit above the footer. The last sentence would be clearer if it said that the joint sources determine the three target bits.",
+      "normal_render_components": [],
+      "target": "p76-descriptor-color",
+      "crop": [
+        0,
+        0,
+        2481,
+        3508
+      ]
+    },
+    {
+      "kind": "crop",
+      "image": "gray-300/p05-figure-2-gray.png",
+      "sha256": "5a2ea6e29348219e0ec763eeb147511cae2328b7ab83a53da00a379a2edd9236",
+      "mode": "gray",
+      "dpi": 300,
+      "pages": [
+        5
+      ],
+      "sitting": "J",
+      "recorded_after_view_utc": "2026-12-26T10:08:44+00:00",
+      "outcome": "clear",
+      "finding": "The hatched double border around the shared oracle survives grayscale. The OR diamond and both AND circles remain distinct, and the footer lists all three minimal cuts.",
+      "normal_render_components": [],
+      "target": "p05-figure-2-gray",
+      "crop": [
+        0,
+        0,
+        2481,
+        3508
+      ]
+    },
+    {
+      "kind": "crop",
+      "image": "gray-300/p10-figure-3-gray.png",
+      "sha256": "2d9366aff3a1c5c4ddeeb7c2e118ec0f3de77d1d8f4dd653bed561ba6fe3a679",
+      "mode": "gray",
+      "dpi": 300,
+      "pages": [
+        10
+      ],
+      "sitting": "J",
+      "recorded_after_view_utc": "2026-12-26T10:08:49+00:00",
+      "outcome": "advisory",
+      "finding": "The arrowheads merge into a dark block beside SHARED CUT. The solid line to PASS and dashed line to OPEN distinguish the result from the pending audit without color.",
+      "normal_render_components": [],
+      "target": "p10-figure-3-gray",
+      "crop": [
+        0,
+        0,
+        2481,
+        3508
+      ]
+    },
+    {
+      "kind": "crop",
+      "image": "gray-300/p12-figure-4-gray.png",
+      "sha256": "51d5d38fc1286133ad431d338622e6b84534e4239d80223c980042c8728a34da",
+      "mode": "gray",
+      "dpi": 300,
+      "pages": [
+        12
+      ],
+      "sitting": "J",
+      "recorded_after_view_utc": "2026-12-26T10:08:55+00:00",
+      "outcome": "advisory",
+      "finding": "The three dashed paths converge too tightly beneath the leftmost state. CHANGED and both STALE labels remain legible above, and the forward arrows stand out clearly.",
+      "normal_render_components": [],
+      "target": "p12-figure-4-gray",
+      "crop": [
+        0,
+        0,
+        2481,
+        3508
+      ]
+    },
+    {
+      "kind": "crop",
+      "image": "gray-300/p76-descriptor-gray.png",
+      "sha256": "39f3ddd23df4491f11019fb22f8ae3f0c70af25350e130c307c62f39f66f29c3",
+      "mode": "gray",
+      "dpi": 300,
+      "pages": [
+        76
+      ],
+      "sitting": "J",
+      "recorded_after_view_utc": "2026-12-26T10:09:08+00:00",
+      "outcome": "clear",
+      "finding": "The underscore in not_applicable and the subscript in the Williams–Beer expression remain visible. Both linked titles print lighter than the prose while retaining legible revision numbers.",
+      "normal_render_components": [],
+      "target": "p76-descriptor-gray",
+      "crop": [
+        0,
+        0,
+        2481,
+        3508
+      ]
+    },
+    {
+      "kind": "crop",
+      "image": "color-300/p77-descriptor-color.png",
+      "sha256": "658a66e8a25f9e110b60f5b932a4a76eb51da6d1f4b6e7f93f5b2c7d1eebc11b",
+      "mode": "color",
+      "dpi": 300,
+      "pages": [
+        77
+      ],
+      "sitting": "J",
+      "recorded_after_view_utc": "2026-12-26T10:09:31+00:00",
+      "outcome": "clear",
+      "finding": "The second line explicitly says that the sources determine the target in each system. This resolves the page 76 concern. The bronze MGW reference precedes the count of eight differing atoms.",
+      "normal_render_components": [],
+      "target": "p77-descriptor-color",
+      "crop": [
+        0,
+        0,
+        2481,
+        3508
+      ]
+    },
+    {
+      "kind": "crop",
+      "image": "gray-300/p77-descriptor-gray.png",
+      "sha256": "781b48fb309ccdda8ccf3a64c851175412a9ace71e77028fd9dd3b760d80e527",
+      "mode": "gray",
+      "dpi": 300,
+      "pages": [
+        77
+      ],
+      "sitting": "J",
+      "recorded_after_view_utc": "2026-12-26T10:09:43+00:00",
+      "outcome": "clear",
+      "finding": "The empirical probability hat and subscript remain distinct in gray. Both domain arrows and all eighteen lines of the theorem application form fit inside the pale frame.",
+      "normal_render_components": [],
+      "target": "p77-descriptor-gray",
+      "crop": [
+        0,
+        0,
+        2481,
+        3508
+      ]
+    }
+  ],
+  "superseded_views": [
+    {
+      "image": "color-120/page-59.png",
+      "sha256": "c241805c71c9ad01c908ddac74d2c673e37269757a12b1dc5a81d7175279c14f",
+      "superseded_pdf_sha256": "dc9c7e6c13b80ab0e7f5a1a5755c0c2dcf5e2a5f9f199611ac775c6f92df895a",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        59
+      ],
+      "sitting": "A",
+      "recorded_after_view_utc": "2026-10-28T05:18:52+00:00",
+      "outcome": "advisory",
+      "finding": "Pre-fix render: the corrected lifecycle item 4 is present, but its literal status=\"paused\" broke inside the token across two lines; the wording was shortened and this page is to be viewed again after the rebuild.",
+      "superseded_because": "Page 59 was rebuilt after this view to change the pause wording; this view shows an earlier build."
+    },
+    {
+      "image": "color-120/page-59.png",
+      "sha256": "4bce2fd3dd8c6118c9cdbbe6d41a443ffa2a4b6f5ba1307967ddf053c262d837",
+      "superseded_pdf_sha256": "76240943d99ad68e962b09f707ad253a5e34151c7cc2b3dcc8804fc626651aa6",
+      "mode": "color",
+      "dpi": 120,
+      "pages": [
+        59
+      ],
+      "sitting": "B",
+      "recorded_after_view_utc": "2026-10-28T12:49:47+00:00",
+      "outcome": "advisory",
+      "finding": "Second render of page 59: the shortened wording still splits the monospaced word paused across two lines without a hyphen; the status is being rewritten as a plain word and the page will be viewed again.",
+      "superseded_because": "Page 59 was rebuilt after this view to change the pause wording; this view shows an earlier build."
+    }
+  ]
+}

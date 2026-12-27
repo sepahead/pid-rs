@@ -1,0 +1,7 @@
+(set-logic QF_NRA)
+(declare-const x Real)
+(assert (= x 0))
+(check-sat)
+(assert (not (> x 0)))
+(check-sat)
+(exit)

@@ -1,16 +1,28 @@
 # Binary shared-exclusions allocation: a uniform entropy bound
 
-Sepehr Mahmoudian - 13 October 2026.
+Sepehr Mahmoudian · 13 October 2026 · Corrected 26 December 2026
 
-Replacing one of two binary categorical sources by a constant moves the
-four signed averaged shared-exclusions atoms by at most $(3+\beta)H(C)$,
-where $\beta=\ln(3/2)/\ln2$. A uniform coefficient below three is impossible.
-The optimal coefficient lies in $[3,3+\beta]$; its exact value is open.
+**What changes if one sensor stops varying?** Keep the first sensor,
+the original target and their joint distribution. Replace the second
+sensor by one fixed value. The change in measured information can be
+small even when individual contributions move in opposite directions.
+Compare all four signed average contributions of Makkeh, Gutknecht and
+Wibral (MGW). Add the absolute changes to avoid cancellation.
 
-Status: independently reviewed hand derivation. No formal proof, certified
-numerical evaluation, bound implementation, population confidence or
-application gain is established. Scientific priority is unestablished.
-SxPID3 Programs A-E remain 0/5 fully closed. Matching PDF: pending.
+For two binary sources, the sum is at most about 3.585 times the
+entropy of the replaced source. No constant smaller than three works
+for every such distribution. Section 5 gives the precise upper bound.
+Section 9 explains why the exact optimum remains open.
+
+**Evidence.** This project gives a written derivation with model-assisted
+review. It does not claim independent human verification, a formal
+proof of this bound, a complete search for the optimum or a measured
+gain in an application. The earlier wording about all entropies
+vanishing was false. Section 2 identifies what survives. Read the
+[new arithmetic checks and their limits](../audit/research/result-map/binary/REVIEW.md)
+and the [worked guide](../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#how-far-can-four-atoms-move-when-one-input-stops-varying)
+([PDF](pdf/mathematical-results-guide-current.pdf)). Cite this title
+with the Git revision. See the [software citation](../CITATION.cff).
 
 ## 1. Measure, question and assumptions
 
@@ -18,7 +30,7 @@ The question is allocation stability after removing an input, not predictive
 loss. Use categorical Makkeh-Gutknecht-Wibral (MGW) shared exclusions,
 [*Introducing a differentiable measure of pointwise shared information*
 (2021)](https://doi.org/10.1103/PhysRevE.103.032149).
-Its [v5 source](https://arxiv.org/html/2002.03356v5) defines OR events and
+Its [v5 source](https://arxiv.org/pdf/2002.03356v5) defines OR events and
 separate informative/misinformative inversion. This report derives a bound,
 not a new PID definition. Convert the paper's bits to nats by multiplying by
 $\ln2$; $\ln$ denotes the natural logarithm.
@@ -80,8 +92,14 @@ The signed net vector is $\Pi=\Pi^+-\Pi^-$ coordinate by coordinate.
 For example, $R+U_X=I(X;T)$, $R+U_C=I(C;T)$ and the four atoms
 sum to $I(X,C;T)$.
 
-Under $q$, the OR is certain: $L(q)=M(q)=0$. All entropies and information
-terms involving constant $C$ vanish. Hence
+In the law $q$, every occupied row matches on $C$. Both the
+unconditional and conditional event probabilities are one. Thus
+$L(q)=M(q)=0$. Also $H_q(C)=H_q(C\mid T)=0$ and
+$I_q(C;X)=I_q(C;X\mid T)=0$. The pair need not have zero entropy.
+The chain rule gives $H_q(X,C)=H_p(X)$ and
+$H_q(X,C\mid T)=H_p(X\mid T)$ because $C$ is fixed and $(X,T)$
+has its original law. For example, a fair $X$ retains $\ln 2$ nats
+of entropy. Substitution gives
 
 $$
 \Pi(q)=(0,I(X;T),0,0),\qquad
@@ -432,8 +450,28 @@ these largest ratios:
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Largest $D/h$ found | 2.209 | 2.306 | 2.432 | 2.522 | 2.588 | 2.652 | 2.717 |
 
-The best laws had the rare exclusive-or form of section 6, for which $D=3h-2L$. Along that family
-$D/h$ is 2.579, 2.766, 2.839 and 2.877 for $\epsilon=10^{-2},10^{-4},10^{-6},10^{-8}$. It approaches
-three only slowly, because $L/h\le(1/2+\ln2)/\ln(1/\epsilon)$ by section 6. No law with $D/h>3$ was
-found. This supports the conjecture $K_\star=3$, approached only as $h\to0$; it does not prove it. The
-search program is kept with the adjudication record.
+The [October search listing](../audit/evidence/math-stats-review-adjudication-2026-10-30/binary-constant-search.py.txt)
+tests a **lower limit** on entropy. It does not constrain entropy to
+equal that limit. It forms cell masses by exponentiation and prints
+them to six decimal places. A printed zero can hide a positive
+mass. Neither the displayed ratios nor these cell summaries identify
+an exact exclusive-or distribution. The earlier claim of exact form
+is withdrawn.
+
+**What can we reproduce?** Section 6 gives $D=3h-2L$ for the
+exclusive-or family. At each of the seven floors, take the first
+positive multiple of $2^{-32}$ with sufficient entropy on the
+increasing half of the binary entropy curve. These explicit laws
+give the same seven ratios to the three displayed decimal places.
+At $\epsilon=10^{-2},10^{-4},10^{-6},10^{-8}$ the ratios round to
+2.579, 2.766, 2.839 and 2.877. The [eleven witnesses](../audit/research/result-map/binary/ratios.json)
+use rational enclosures for the logarithms. A second calculation
+starts with integer counts. These checks show feasible values for
+the mathematical problem. They do not reconstruct the lost precision
+or reproduce the original search trajectory.
+
+The ratio in this family approaches three slowly because
+$L/h\le(1/2+\ln2)/\ln(1/\epsilon)$. The search reported no larger
+ratio than three. It leaves two questions open. Is three an upper
+bound for all laws? If so, must every sequence approaching three
+have $h$ tending to zero? The historical listing remains with the adjudication record.

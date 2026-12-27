@@ -35,7 +35,7 @@ STRUCTURE_CHECK = ROOT / "scripts/check-mathematical-results-guide-pdf-structure
 ID_VARIANCE_CHECK = ROOT / "scripts/check-mathematical-results-guide-pdf-id-variance.py"
 
 EXPECTED_CHECKER_SHA256 = (
-    "a00038e9ad0de90d2abdfe29f2bce1b26856646fc35b6644dfb0d4b97b5a2d10"
+    "551a4e34d57deacf3c4e6e3c3d943178d27eff354f81ebafd7d007df8ebdc14a"
 )
 EXPECTED_HOSTED_FIXTURE_BYTES = 744_745
 EXPECTED_HOSTED_FIXTURE_SHA256 = (
@@ -47,7 +47,7 @@ EXPECTED_STRUCTURE_CHECK_SHA256 = (
 EXPECTED_ID_VARIANCE_CHECK_SHA256 = (
     "d8e87ecaf1d77ea4f4307fb8a397664c86dc059cf74840ca1583d69e16b5a6b7"
 )
-EXPECTED_PYPDF_VERSION = "6.21.4"
+EXPECTED_PYPDF_VERSION = "7.4.2"
 ID_PATTERN = re.compile(
     rb"/ID[ \t\r\n]*\[[ \t\r\n]*<([0-9A-Fa-f]{32})>[ \t\r\n]*"
     rb"<([0-9A-Fa-f]{32})>[ \t\r\n]*\]"

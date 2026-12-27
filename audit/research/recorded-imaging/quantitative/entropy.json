@@ -1,0 +1,2102 @@
+{
+  "BER_20181211/subject1/nonzero/2": {
+    "conditional_high": 2317583106,
+    "errors": 881,
+    "limits": {
+      "G2": 2151,
+      "cell": 2641,
+      "entropy": 8581,
+      "inverse": 881,
+      "variation": 10823
+    },
+    "marginal_low": 693147123770,
+    "mass_low": 499831491921,
+    "n": 3237235
+  },
+  "BER_20181211/subject1/nonzero/4": {
+    "conditional_high": 5183971407,
+    "errors": 2109,
+    "limits": {
+      "G2": 5146,
+      "cell": 5439,
+      "entropy": 18345,
+      "inverse": 2472,
+      "variation": 24211
+    },
+    "marginal_low": 1386294134744,
+    "mass_low": 249663565838,
+    "n": 3237235
+  },
+  "BER_20181211/subject1/nonzero/8": {
+    "conditional_high": 9224517863,
+    "errors": 4082,
+    "limits": {
+      "G2": 9953,
+      "cell": 10816,
+      "entropy": 35788,
+      "inverse": 5685,
+      "variation": 43083
+    },
+    "marginal_low": 2079440423821,
+    "mass_low": 124252384177,
+    "n": 3237235
+  },
+  "BER_20181211/subject1/primary/2": {
+    "conditional_high": 229640053,
+    "errors": 68,
+    "limits": {
+      "G2": 166,
+      "cell": 203,
+      "entropy": 1198,
+      "inverse": 68,
+      "variation": 1088
+    },
+    "marginal_low": 693147171381,
+    "mass_low": 499932254353,
+    "n": 3284501
+  },
+  "BER_20181211/subject1/primary/4": {
+    "conditional_high": 4388771789,
+    "errors": 1857,
+    "limits": {
+      "G2": 4532,
+      "cell": 5495,
+      "entropy": 18156,
+      "inverse": 2064,
+      "variation": 20797
+    },
+    "marginal_low": 1386293895475,
+    "mass_low": 249517483217,
+    "n": 3284501
+  },
+  "BER_20181211/subject1/primary/8": {
+    "conditional_high": 9824870646,
+    "errors": 4662,
+    "limits": {
+      "G2": 11359,
+      "cell": 12750,
+      "entropy": 48695,
+      "inverse": 6244,
+      "variation": 46561
+    },
+    "marginal_low": 2079438386554,
+    "mass_low": 123743989284,
+    "n": 3284501
+  },
+  "BER_20181211/subject2/nonzero/2": {
+    "conditional_high": 1979022165,
+    "errors": 781,
+    "limits": {
+      "G2": 1907,
+      "cell": 2341,
+      "entropy": 8951,
+      "inverse": 781,
+      "variation": 9796
+    },
+    "marginal_low": 693146979825,
+    "mass_low": 499683191741,
+    "n": 3431098
+  },
+  "BER_20181211/subject2/nonzero/4": {
+    "conditional_high": 4225727957,
+    "errors": 1756,
+    "limits": {
+      "G2": 4286,
+      "cell": 4704,
+      "entropy": 20668,
+      "inverse": 2063,
+      "variation": 20918
+    },
+    "marginal_low": 1386293634107,
+    "mass_low": 249397085043,
+    "n": 3431098
+  },
+  "BER_20181211/subject2/nonzero/8": {
+    "conditional_high": 10147822299,
+    "errors": 4851,
+    "limits": {
+      "G2": 11824,
+      "cell": 12454,
+      "entropy": 45825,
+      "inverse": 6794,
+      "variation": 50238
+    },
+    "marginal_low": 2079436861291,
+    "mass_low": 123470230599,
+    "n": 3431098
+  },
+  "BER_20181211/subject2/primary/2": {
+    "conditional_high": 3033024427,
+    "errors": 1271,
+    "limits": {
+      "G2": 3103,
+      "cell": 3810,
+      "entropy": 12180,
+      "inverse": 1271,
+      "variation": 15055
+    },
+    "marginal_low": 693147048677,
+    "mass_low": 499743209282,
+    "n": 3440553
+  },
+  "BER_20181211/subject2/primary/4": {
+    "conditional_high": 3001879535,
+    "errors": 1341,
+    "limits": {
+      "G2": 3272,
+      "cell": 3947,
+      "entropy": 13879,
+      "inverse": 1391,
+      "variation": 14901
+    },
+    "marginal_low": 1386293662010,
+    "mass_low": 249408768281,
+    "n": 3440553
+  },
+  "BER_20181211/subject2/primary/8": {
+    "conditional_high": 11756896557,
+    "errors": 6111,
+    "limits": {
+      "G2": 14884,
+      "cell": 18241,
+      "entropy": 66489,
+      "inverse": 8196,
+      "variation": 58371
+    },
+    "marginal_low": 2079434268186,
+    "mass_low": 123092974326,
+    "n": 3440553
+  },
+  "BN_20181009/subject1/nonzero/2": {
+    "conditional_high": 754533225,
+    "errors": 257,
+    "limits": {
+      "G2": 627,
+      "cell": 770,
+      "entropy": 3205,
+      "inverse": 257,
+      "variation": 3624
+    },
+    "marginal_low": 693147158777,
+    "mass_low": 499895637781,
+    "n": 3329807
+  },
+  "BN_20181009/subject1/nonzero/4": {
+    "conditional_high": 3694023925,
+    "errors": 1471,
+    "limits": {
+      "G2": 3591,
+      "cell": 4152,
+      "entropy": 15658,
+      "inverse": 1712,
+      "variation": 17746
+    },
+    "marginal_low": 1386294053667,
+    "mass_low": 249607920358,
+    "n": 3329807
+  },
+  "BN_20181009/subject1/nonzero/8": {
+    "conditional_high": 10075680970,
+    "errors": 4666,
+    "limits": {
+      "G2": 11371,
+      "cell": 12490,
+      "entropy": 44185,
+      "inverse": 6530,
+      "variation": 48406
+    },
+    "marginal_low": 2079438987090,
+    "mass_low": 123869825271,
+    "n": 3329807
+  },
+  "BN_20181009/subject1/primary/2": {
+    "conditional_high": 1170602619,
+    "errors": 425,
+    "limits": {
+      "G2": 1037,
+      "cell": 1274,
+      "entropy": 4867,
+      "inverse": 425,
+      "variation": 5693
+    },
+    "marginal_low": 693147142916,
+    "mass_low": 499862806805,
+    "n": 3371159
+  },
+  "BN_20181009/subject1/primary/4": {
+    "conditional_high": 3891899585,
+    "errors": 1572,
+    "limits": {
+      "G2": 3837,
+      "cell": 4294,
+      "entropy": 18039,
+      "inverse": 1842,
+      "variation": 18929
+    },
+    "marginal_low": 1386293680783,
+    "mass_low": 249416760387,
+    "n": 3371159
+  },
+  "BN_20181009/subject1/primary/8": {
+    "conditional_high": 9561121391,
+    "errors": 4458,
+    "limits": {
+      "G2": 10868,
+      "cell": 11895,
+      "entropy": 52979,
+      "inverse": 6197,
+      "variation": 46505
+    },
+    "marginal_low": 2079437749289,
+    "mass_low": 123622975883,
+    "n": 3371159
+  },
+  "BN_20181009/subject2/nonzero/2": {
+    "conditional_high": 688788141,
+    "errors": 247,
+    "limits": {
+      "G2": 603,
+      "cell": 740,
+      "entropy": 3077,
+      "inverse": 247,
+      "variation": 3519
+    },
+    "marginal_low": 693147164287,
+    "mass_low": 499909797601,
+    "n": 3542111
+  },
+  "BN_20181009/subject2/nonzero/4": {
+    "conditional_high": 3626345257,
+    "errors": 1533,
+    "limits": {
+      "G2": 3742,
+      "cell": 4348,
+      "entropy": 18277,
+      "inverse": 1782,
+      "variation": 18532
+    },
+    "marginal_low": 1386293746390,
+    "mass_low": 249445594962,
+    "n": 3542111
+  },
+  "BN_20181009/subject2/nonzero/8": {
+    "conditional_high": 12554341268,
+    "errors": 6441,
+    "limits": {
+      "G2": 15693,
+      "cell": 18991,
+      "entropy": 59394,
+      "inverse": 9165,
+      "variation": 64171
+    },
+    "marginal_low": 2079434257461,
+    "mass_low": 123091568859,
+    "n": 3542111
+  },
+  "BN_20181009/subject2/primary/2": {
+    "conditional_high": 856112887,
+    "errors": 316,
+    "limits": {
+      "G2": 771,
+      "cell": 947,
+      "entropy": 4354,
+      "inverse": 316,
+      "variation": 4392
+    },
+    "marginal_low": 693147112408,
+    "mass_low": 499815403216,
+    "n": 3556411
+  },
+  "BN_20181009/subject2/primary/4": {
+    "conditional_high": 5919553592,
+    "errors": 2713,
+    "limits": {
+      "G2": 6620,
+      "cell": 7497,
+      "entropy": 24311,
+      "inverse": 3174,
+      "variation": 30373
+    },
+    "marginal_low": 1386293816357,
+    "mass_low": 249478098241,
+    "n": 3556411
+  },
+  "BN_20181009/subject2/primary/8": {
+    "conditional_high": 16564630124,
+    "errors": 9193,
+    "limits": {
+      "G2": 22356,
+      "cell": 25705,
+      "entropy": 89277,
+      "inverse": 13120,
+      "variation": 85009
+    },
+    "marginal_low": 2079431914119,
+    "mass_low": 122805967088,
+    "n": 3556411
+  },
+  "ERL_20181019/subject1/nonzero/2": {
+    "conditional_high": 2239164080,
+    "errors": 879,
+    "limits": {
+      "G2": 2146,
+      "cell": 2635,
+      "entropy": 10159,
+      "inverse": 879,
+      "variation": 10848
+    },
+    "marginal_low": 693146867544,
+    "mass_low": 499604389114,
+    "n": 3358101
+  },
+  "ERL_20181019/subject1/nonzero/4": {
+    "conditional_high": 6599639625,
+    "errors": 2850,
+    "limits": {
+      "G2": 6954,
+      "cell": 7660,
+      "entropy": 26820,
+      "inverse": 3408,
+      "variation": 31975
+    },
+    "marginal_low": 1386293166700,
+    "mass_low": 249227206401,
+    "n": 3358101
+  },
+  "ERL_20181019/subject1/nonzero/8": {
+    "conditional_high": 12252384281,
+    "errors": 6038,
+    "limits": {
+      "G2": 14707,
+      "cell": 16569,
+      "entropy": 58630,
+      "inverse": 8417,
+      "variation": 59363
+    },
+    "marginal_low": 2079437573570,
+    "mass_low": 123591435156,
+    "n": 3358101
+  },
+  "ERL_20181019/subject1/primary/2": {
+    "conditional_high": 1078888920,
+    "errors": 393,
+    "limits": {
+      "G2": 959,
+      "cell": 1178,
+      "entropy": 5572,
+      "inverse": 393,
+      "variation": 5316
+    },
+    "marginal_low": 693147026969,
+    "mass_low": 499722880039,
+    "n": 3415495
+  },
+  "ERL_20181019/subject1/primary/4": {
+    "conditional_high": 5690865610,
+    "errors": 2494,
+    "limits": {
+      "G2": 6086,
+      "cell": 7470,
+      "entropy": 27214,
+      "inverse": 2911,
+      "variation": 28045
+    },
+    "marginal_low": 1386292461929,
+    "mass_low": 249025528119,
+    "n": 3415495
+  },
+  "ERL_20181019/subject1/primary/8": {
+    "conditional_high": 8702456930,
+    "errors": 4039,
+    "limits": {
+      "G2": 9849,
+      "cell": 10937,
+      "entropy": 43975,
+      "inverse": 5587,
+      "variation": 42883
+    },
+    "marginal_low": 2079438377897,
+    "mass_low": 123742267350,
+    "n": 3415495
+  },
+  "ERL_20181019/subject2/nonzero/2": {
+    "conditional_high": 764004526,
+    "errors": 278,
+    "limits": {
+      "G2": 679,
+      "cell": 833,
+      "entropy": 3792,
+      "inverse": 278,
+      "variation": 3915
+    },
+    "marginal_low": 693147134253,
+    "mass_low": 499847837348,
+    "n": 3552145
+  },
+  "ERL_20181019/subject2/nonzero/4": {
+    "conditional_high": 6132249785,
+    "errors": 2837,
+    "limits": {
+      "G2": 6923,
+      "cell": 8497,
+      "entropy": 26486,
+      "inverse": 3306,
+      "variation": 31427
+    },
+    "marginal_low": 1386293473325,
+    "mass_low": 249333743708,
+    "n": 3552145
+  },
+  "ERL_20181019/subject2/nonzero/8": {
+    "conditional_high": 14430683768,
+    "errors": 7904,
+    "limits": {
+      "G2": 19220,
+      "cell": 21343,
+      "entropy": 72925,
+      "inverse": 10967,
+      "variation": 73963
+    },
+    "marginal_low": 2079435045652,
+    "mass_low": 123197775286,
+    "n": 3552145
+  },
+  "ERL_20181019/subject2/primary/2": {
+    "conditional_high": 763615861,
+    "errors": 280,
+    "limits": {
+      "G2": 683,
+      "cell": 839,
+      "entropy": 3854,
+      "inverse": 280,
+      "variation": 3943
+    },
+    "marginal_low": 693147131352,
+    "mass_low": 499843143464,
+    "n": 3579725
+  },
+  "ERL_20181019/subject2/primary/4": {
+    "conditional_high": 5339630044,
+    "errors": 2600,
+    "limits": {
+      "G2": 6342,
+      "cell": 7781,
+      "entropy": 26355,
+      "inverse": 2831,
+      "variation": 27577
+    },
+    "marginal_low": 1386293435983,
+    "mass_low": 249319876154,
+    "n": 3579725
+  },
+  "ERL_20181019/subject2/primary/8": {
+    "conditional_high": 7184630484,
+    "errors": 3614,
+    "limits": {
+      "G2": 8806,
+      "cell": 10023,
+      "entropy": 45144,
+      "inverse": 4631,
+      "variation": 37113
+    },
+    "marginal_low": 2079437155838,
+    "mass_low": 123519148583,
+    "n": 3579725
+  },
+  "ERL_20190226/subject1/nonzero/2": {
+    "conditional_high": 706992509,
+    "errors": 240,
+    "limits": {
+      "G2": 586,
+      "cell": 719,
+      "entropy": 3798,
+      "inverse": 240,
+      "variation": 3410
+    },
+    "marginal_low": 693147088053,
+    "mass_low": 499784933794,
+    "n": 3343158
+  },
+  "ERL_20190226/subject1/nonzero/4": {
+    "conditional_high": 2443895630,
+    "errors": 918,
+    "limits": {
+      "G2": 2241,
+      "cell": 2512,
+      "entropy": 12103,
+      "inverse": 1066,
+      "variation": 11787
+    },
+    "marginal_low": 1386294055727,
+    "mass_low": 249609236074,
+    "n": 3343158
+  },
+  "ERL_20190226/subject1/nonzero/8": {
+    "conditional_high": 9146174629,
+    "errors": 4228,
+    "limits": {
+      "G2": 10309,
+      "cell": 12128,
+      "entropy": 53602,
+      "inverse": 5822,
+      "variation": 44126
+    },
+    "marginal_low": 2079434887898,
+    "mass_low": 123176023323,
+    "n": 3343158
+  },
+  "ERL_20190226/subject1/primary/2": {
+    "conditional_high": 3633181525,
+    "errors": 1541,
+    "limits": {
+      "G2": 3762,
+      "cell": 4618,
+      "entropy": 14540,
+      "inverse": 1541,
+      "variation": 17795
+    },
+    "marginal_low": 693146963281,
+    "mass_low": 499670394974,
+    "n": 3394980
+  },
+  "ERL_20190226/subject1/primary/4": {
+    "conditional_high": 6974270829,
+    "errors": 3162,
+    "limits": {
+      "G2": 7712,
+      "cell": 8071,
+      "entropy": 26955,
+      "inverse": 3678,
+      "variation": 34160
+    },
+    "marginal_low": 1386293683048,
+    "mass_low": 249417732067,
+    "n": 3394980
+  },
+  "ERL_20190226/subject1/primary/8": {
+    "conditional_high": 13606907453,
+    "errors": 6870,
+    "limits": {
+      "G2": 16736,
+      "cell": 20019,
+      "entropy": 69238,
+      "inverse": 9738,
+      "variation": 66672
+    },
+    "marginal_low": 2079430095363,
+    "mass_low": 122607687642,
+    "n": 3394980
+  },
+  "ERL_20190226/subject2/nonzero/2": {
+    "conditional_high": 3360551707,
+    "errors": 1478,
+    "limits": {
+      "G2": 3608,
+      "cell": 4430,
+      "entropy": 13754,
+      "inverse": 1478,
+      "variation": 17257
+    },
+    "marginal_low": 693147049847,
+    "mass_low": 499744350879,
+    "n": 3559576
+  },
+  "ERL_20190226/subject2/nonzero/4": {
+    "conditional_high": 6122384445,
+    "errors": 2803,
+    "limits": {
+      "G2": 6839,
+      "cell": 7643,
+      "entropy": 26604,
+      "inverse": 3306,
+      "variation": 31441
+    },
+    "marginal_low": 1386293748468,
+    "mass_low": 249446532796,
+    "n": 3559576
+  },
+  "ERL_20190226/subject2/nonzero/8": {
+    "conditional_high": 14893280041,
+    "errors": 8125,
+    "limits": {
+      "G2": 19767,
+      "cell": 21889,
+      "entropy": 71357,
+      "inverse": 11430,
+      "variation": 76485
+    },
+    "marginal_low": 2079437982136,
+    "mass_low": 123665919073,
+    "n": 3559576
+  },
+  "ERL_20190226/subject2/primary/2": {
+    "conditional_high": 2758885980,
+    "errors": 1188,
+    "limits": {
+      "G2": 2900,
+      "cell": 3561,
+      "entropy": 11486,
+      "inverse": 1188,
+      "variation": 14256
+    },
+    "marginal_low": 693147077775,
+    "mass_low": 499773300920,
+    "n": 3581842
+  },
+  "ERL_20190226/subject2/primary/4": {
+    "conditional_high": 5925795233,
+    "errors": 2694,
+    "limits": {
+      "G2": 6573,
+      "cell": 6568,
+      "entropy": 25551,
+      "inverse": 3201,
+      "variation": 30622
+    },
+    "marginal_low": 1386293852351,
+    "mass_low": 249495634611,
+    "n": 3581842
+  },
+  "ERL_20190226/subject2/primary/8": {
+    "conditional_high": 8721145782,
+    "errors": 4167,
+    "limits": {
+      "G2": 10163,
+      "cell": 11154,
+      "entropy": 40368,
+      "inverse": 5872,
+      "variation": 45070
+    },
+    "marginal_low": 2079439581734,
+    "mass_low": 124010064184,
+    "n": 3581842
+  },
+  "ERL_20190618/subject1/nonzero/2": {
+    "conditional_high": 898990045,
+    "errors": 315,
+    "limits": {
+      "G2": 769,
+      "cell": 944,
+      "entropy": 3628,
+      "inverse": 315,
+      "variation": 4354
+    },
+    "marginal_low": 693147163888,
+    "mass_low": 499908698452,
+    "n": 3357033
+  },
+  "ERL_20190618/subject1/nonzero/4": {
+    "conditional_high": 4354556448,
+    "errors": 1917,
+    "limits": {
+      "G2": 4677,
+      "cell": 5700,
+      "entropy": 19798,
+      "inverse": 2090,
+      "variation": 21091
+    },
+    "marginal_low": 1386293689553,
+    "mass_low": 249420531756,
+    "n": 3357033
+  },
+  "ERL_20190618/subject1/nonzero/8": {
+    "conditional_high": 10334258918,
+    "errors": 4934,
+    "limits": {
+      "G2": 12020,
+      "cell": 12519,
+      "entropy": 54926,
+      "inverse": 6800,
+      "variation": 50058
+    },
+    "marginal_low": 2079436410061,
+    "mass_low": 123398185585,
+    "n": 3357033
+  },
+  "ERL_20190618/subject1/primary/2": {
+    "conditional_high": 2659363890,
+    "errors": 1082,
+    "limits": {
+      "G2": 2642,
+      "cell": 3243,
+      "entropy": 10444,
+      "inverse": 1082,
+      "variation": 13049
+    },
+    "marginal_low": 693147093903,
+    "mass_low": 499791845075,
+    "n": 3401330
+  },
+  "ERL_20190618/subject1/primary/4": {
+    "conditional_high": 5684311493,
+    "errors": 2442,
+    "limits": {
+      "G2": 5960,
+      "cell": 7315,
+      "entropy": 24284,
+      "inverse": 2894,
+      "variation": 27894
+    },
+    "marginal_low": 1386293851649,
+    "mass_low": 249495286769,
+    "n": 3401330
+  },
+  "ERL_20190618/subject1/primary/8": {
+    "conditional_high": 15896239167,
+    "errors": 8303,
+    "limits": {
+      "G2": 20201,
+      "cell": 22669,
+      "entropy": 72348,
+      "inverse": 11886,
+      "variation": 78016
+    },
+    "marginal_low": 2079435463781,
+    "mass_low": 123256741723,
+    "n": 3401330
+  },
+  "ERL_20190618/subject2/nonzero/2": {
+    "conditional_high": 876564088,
+    "errors": 324,
+    "limits": {
+      "G2": 791,
+      "cell": 971,
+      "entropy": 4508,
+      "inverse": 324,
+      "variation": 4491
+    },
+    "marginal_low": 693147103090,
+    "mass_low": 499803187976,
+    "n": 3551624
+  },
+  "ERL_20190618/subject2/nonzero/4": {
+    "conditional_high": 3701753355,
+    "errors": 1577,
+    "limits": {
+      "G2": 3849,
+      "cell": 4079,
+      "entropy": 18029,
+      "inverse": 1830,
+      "variation": 18967
+    },
+    "marginal_low": 1386293997915,
+    "mass_low": 249573851615,
+    "n": 3551624
+  },
+  "ERL_20190618/subject2/nonzero/8": {
+    "conditional_high": 11852748943,
+    "errors": 6119,
+    "limits": {
+      "G2": 14906,
+      "cell": 16387,
+      "entropy": 57905,
+      "inverse": 8542,
+      "variation": 60742
+    },
+    "marginal_low": 2079436311395,
+    "mass_low": 123382859802,
+    "n": 3551624
+  },
+  "ERL_20190618/subject2/primary/2": {
+    "conditional_high": 75779991,
+    "errors": 22,
+    "limits": {
+      "G2": 53,
+      "cell": 65,
+      "entropy": 496,
+      "inverse": 22,
+      "variation": 390
+    },
+    "marginal_low": 693147178558,
+    "mass_low": 499968361848,
+    "n": 3572150
+  },
+  "ERL_20190618/subject2/primary/4": {
+    "conditional_high": 4418313699,
+    "errors": 2066,
+    "limits": {
+      "G2": 5042,
+      "cell": 6166,
+      "entropy": 22249,
+      "inverse": 2263,
+      "variation": 22772
+    },
+    "marginal_low": 1386293387725,
+    "mass_low": 249302362955,
+    "n": 3572150
+  },
+  "ERL_20190618/subject2/primary/8": {
+    "conditional_high": 8216192866,
+    "errors": 4126,
+    "limits": {
+      "G2": 10057,
+      "cell": 12309,
+      "entropy": 46285,
+      "inverse": 5444,
+      "variation": 42349
+    },
+    "marginal_low": 2079438215617,
+    "mass_low": 123710414245,
+    "n": 3572150
+  },
+  "ES_20181008/subject1/nonzero/2": {
+    "conditional_high": 1514079041,
+    "errors": 560,
+    "limits": {
+      "G2": 1367,
+      "cell": 1679,
+      "entropy": 6290,
+      "inverse": 560,
+      "variation": 7268
+    },
+    "marginal_low": 693147108978,
+    "mass_low": 499810814977,
+    "n": 3327431
+  },
+  "ES_20181008/subject1/nonzero/4": {
+    "conditional_high": 3574454046,
+    "errors": 1422,
+    "limits": {
+      "G2": 3471,
+      "cell": 3510,
+      "entropy": 15642,
+      "inverse": 1646,
+      "variation": 17159
+    },
+    "marginal_low": 1386293855811,
+    "mass_low": 249497352563,
+    "n": 3327431
+  },
+  "ES_20181008/subject1/nonzero/8": {
+    "conditional_high": 13442582025,
+    "errors": 6707,
+    "limits": {
+      "G2": 16325,
+      "cell": 17383,
+      "entropy": 55486,
+      "inverse": 9375,
+      "variation": 64534
+    },
+    "marginal_low": 2079438357107,
+    "mass_low": 123738141680,
+    "n": 3327431
+  },
+  "ES_20181008/subject1/primary/2": {
+    "conditional_high": 2009973265,
+    "errors": 781,
+    "limits": {
+      "G2": 1907,
+      "cell": 2341,
+      "entropy": 8782,
+      "inverse": 781,
+      "variation": 9776
+    },
+    "marginal_low": 693147001427,
+    "mass_low": 499700723417,
+    "n": 3371466
+  },
+  "ES_20181008/subject1/primary/4": {
+    "conditional_high": 3019390563,
+    "errors": 1206,
+    "limits": {
+      "G2": 2944,
+      "cell": 3384,
+      "entropy": 14439,
+      "inverse": 1372,
+      "variation": 14687
+    },
+    "marginal_low": 1386293976178,
+    "mass_low": 249561284892,
+    "n": 3371466
+  },
+  "ES_20181008/subject1/primary/8": {
+    "conditional_high": 10236544587,
+    "errors": 4905,
+    "limits": {
+      "G2": 11955,
+      "cell": 14466,
+      "entropy": 45199,
+      "inverse": 6743,
+      "variation": 49794
+    },
+    "marginal_low": 2079438971918,
+    "mass_low": 123866474121,
+    "n": 3371466
+  },
+  "ES_20181008/subject2/nonzero/2": {
+    "conditional_high": 3262626861,
+    "errors": 1403,
+    "limits": {
+      "G2": 3425,
+      "cell": 4205,
+      "entropy": 13409,
+      "inverse": 1403,
+      "variation": 16450
+    },
+    "marginal_low": 693147011196,
+    "mass_low": 499708998328,
+    "n": 3494828
+  },
+  "ES_20181008/subject2/nonzero/4": {
+    "conditional_high": 8299812093,
+    "errors": 3866,
+    "limits": {
+      "G2": 9431,
+      "cell": 10597,
+      "entropy": 33742,
+      "inverse": 4656,
+      "variation": 41849
+    },
+    "marginal_low": 1386293198094,
+    "mass_low": 249237430039,
+    "n": 3494828
+  },
+  "ES_20181008/subject2/nonzero/8": {
+    "conditional_high": 13493053583,
+    "errors": 6744,
+    "limits": {
+      "G2": 16436,
+      "cell": 19416,
+      "entropy": 66693,
+      "inverse": 9901,
+      "variation": 68042
+    },
+    "marginal_low": 2079436403112,
+    "mass_low": 123397101401,
+    "n": 3494828
+  },
+  "ES_20181008/subject2/primary/2": {
+    "conditional_high": 169116672,
+    "errors": 52,
+    "limits": {
+      "G2": 127,
+      "cell": 155,
+      "entropy": 1315,
+      "inverse": 52,
+      "variation": 857
+    },
+    "marginal_low": 693147159449,
+    "mass_low": 499897260170,
+    "n": 3513764
+  },
+  "ES_20181008/subject2/primary/4": {
+    "conditional_high": 3310738773,
+    "errors": 1472,
+    "limits": {
+      "G2": 3592,
+      "cell": 4306,
+      "entropy": 13414,
+      "inverse": 1591,
+      "variation": 16783
+    },
+    "marginal_low": 1386294205977,
+    "mass_low": 249721483491,
+    "n": 3513764
+  },
+  "ES_20181008/subject2/primary/8": {
+    "conditional_high": 11870993130,
+    "errors": 6181,
+    "limits": {
+      "G2": 15057,
+      "cell": 17803,
+      "entropy": 63213,
+      "inverse": 8469,
+      "variation": 60191
+    },
+    "marginal_low": 2079435738897,
+    "mass_low": 123296652878,
+    "n": 3513764
+  },
+  "ES_20190813/subject1/nonzero/2": {
+    "conditional_high": 1455566903,
+    "errors": 528,
+    "limits": {
+      "G2": 1289,
+      "cell": 1583,
+      "entropy": 5873,
+      "inverse": 528,
+      "variation": 6886
+    },
+    "marginal_low": 693147123795,
+    "mass_low": 499831529015,
+    "n": 3279501
+  },
+  "ES_20190813/subject1/nonzero/4": {
+    "conditional_high": 5595072151,
+    "errors": 2351,
+    "limits": {
+      "G2": 5737,
+      "cell": 6623,
+      "entropy": 22929,
+      "inverse": 2739,
+      "variation": 26472
+    },
+    "marginal_low": 1386293580038,
+    "mass_low": 249375067247,
+    "n": 3279501
+  },
+  "ES_20190813/subject1/nonzero/8": {
+    "conditional_high": 8957296310,
+    "errors": 3977,
+    "limits": {
+      "G2": 9698,
+      "cell": 11375,
+      "entropy": 48684,
+      "inverse": 5562,
+      "variation": 42385
+    },
+    "marginal_low": 2079437068710,
+    "mass_low": 123504511812,
+    "n": 3279501
+  },
+  "ES_20190813/subject1/primary/2": {
+    "conditional_high": 847857650,
+    "errors": 291,
+    "limits": {
+      "G2": 710,
+      "cell": 872,
+      "entropy": 3683,
+      "inverse": 291,
+      "variation": 4049
+    },
+    "marginal_low": 693147145313,
+    "mass_low": 499867246571,
+    "n": 3310687
+  },
+  "ES_20190813/subject1/primary/4": {
+    "conditional_high": 3992281930,
+    "errors": 1616,
+    "limits": {
+      "G2": 3944,
+      "cell": 4552,
+      "entropy": 15253,
+      "inverse": 1863,
+      "variation": 19068
+    },
+    "marginal_low": 1386294211467,
+    "mass_low": 249726455770,
+    "n": 3310687
+  },
+  "ES_20190813/subject1/primary/8": {
+    "conditional_high": 9578272404,
+    "errors": 4543,
+    "limits": {
+      "G2": 11068,
+      "cell": 12287,
+      "entropy": 40376,
+      "inverse": 6092,
+      "variation": 45749
+    },
+    "marginal_low": 2079440314161,
+    "mass_low": 124216572008,
+    "n": 3310687
+  },
+  "ES_20190813/subject2/nonzero/2": {
+    "conditional_high": 3510551278,
+    "errors": 1512,
+    "limits": {
+      "G2": 3691,
+      "cell": 4532,
+      "entropy": 14713,
+      "inverse": 1512,
+      "variation": 17546
+    },
+    "marginal_low": 693146902380,
+    "mass_low": 499627052319,
+    "n": 3464294
+  },
+  "ES_20190813/subject2/nonzero/4": {
+    "conditional_high": 6549764834,
+    "errors": 2979,
+    "limits": {
+      "G2": 7266,
+      "cell": 7458,
+      "entropy": 26884,
+      "inverse": 3484,
+      "variation": 32736
+    },
+    "marginal_low": 1386293846907,
+    "mass_low": 249492943350,
+    "n": 3464294
+  },
+  "ES_20190813/subject2/nonzero/8": {
+    "conditional_high": 8982409836,
+    "errors": 4344,
+    "limits": {
+      "G2": 10591,
+      "cell": 12874,
+      "entropy": 50627,
+      "inverse": 5897,
+      "variation": 44902
+    },
+    "marginal_low": 2079436141496,
+    "mass_low": 123356804357,
+    "n": 3464294
+  },
+  "ES_20190813/subject2/primary/2": {
+    "conditional_high": 4145478281,
+    "errors": 1837,
+    "limits": {
+      "G2": 4484,
+      "cell": 5505,
+      "entropy": 16983,
+      "inverse": 1837,
+      "variation": 20813
+    },
+    "marginal_low": 693146901470,
+    "mass_low": 499626442812,
+    "n": 3480062
+  },
+  "ES_20190813/subject2/primary/4": {
+    "conditional_high": 9039843255,
+    "errors": 4258,
+    "limits": {
+      "G2": 10383,
+      "cell": 10334,
+      "entropy": 35586,
+      "inverse": 5133,
+      "variation": 45386
+    },
+    "marginal_low": 1386293903619,
+    "mass_low": 249521721372,
+    "n": 3480062
+  },
+  "ES_20190813/subject2/primary/8": {
+    "conditional_high": 16268706400,
+    "errors": 8638,
+    "limits": {
+      "G2": 21026,
+      "cell": 24572,
+      "entropy": 88496,
+      "inverse": 12548,
+      "variation": 81705
+    },
+    "marginal_low": 2079430393752,
+    "mass_low": 122639075622,
+    "n": 3480062
+  },
+  "HEI_20190205/subject1/nonzero/2": {
+    "conditional_high": 2213722494,
+    "errors": 877,
+    "limits": {
+      "G2": 2141,
+      "cell": 2629,
+      "entropy": 8669,
+      "inverse": 877,
+      "variation": 10840
+    },
+    "marginal_low": 693147121456,
+    "mass_low": 499828093127,
+    "n": 3394291
+  },
+  "HEI_20190205/subject1/nonzero/4": {
+    "conditional_high": 8822528621,
+    "errors": 4042,
+    "limits": {
+      "G2": 9860,
+      "cell": 11225,
+      "entropy": 34245,
+      "inverse": 4864,
+      "variation": 43204
+    },
+    "marginal_low": 1386293564700,
+    "mass_low": 249368961217,
+    "n": 3394291
+  },
+  "HEI_20190205/subject1/nonzero/8": {
+    "conditional_high": 12225170957,
+    "errors": 6069,
+    "limits": {
+      "G2": 14789,
+      "cell": 17642,
+      "entropy": 52262,
+      "inverse": 8477,
+      "variation": 59867
+    },
+    "marginal_low": 2079439441323,
+    "mass_low": 123975217868,
+    "n": 3394291
+  },
+  "HEI_20190205/subject1/primary/2": {
+    "conditional_high": 2237517282,
+    "errors": 894,
+    "limits": {
+      "G2": 2183,
+      "cell": 2680,
+      "entropy": 9282,
+      "inverse": 894,
+      "variation": 11035
+    },
+    "marginal_low": 693147064491,
+    "mass_low": 499759096549,
+    "n": 3418393
+  },
+  "HEI_20190205/subject1/primary/4": {
+    "conditional_high": 6611796720,
+    "errors": 2991,
+    "limits": {
+      "G2": 7297,
+      "cell": 8648,
+      "entropy": 31043,
+      "inverse": 3477,
+      "variation": 32609
+    },
+    "marginal_low": 1386293140754,
+    "mass_low": 249218857922,
+    "n": 3418393
+  },
+  "HEI_20190205/subject1/primary/8": {
+    "conditional_high": 15132155107,
+    "errors": 7663,
+    "limits": {
+      "G2": 18659,
+      "cell": 20902,
+      "entropy": 64129,
+      "inverse": 11210,
+      "variation": 74637
+    },
+    "marginal_low": 2079436318737,
+    "mass_low": 123383995229,
+    "n": 3418393
+  },
+  "HEI_20190205/subject2/nonzero/2": {
+    "conditional_high": 862038185,
+    "errors": 319,
+    "limits": {
+      "G2": 779,
+      "cell": 956,
+      "entropy": 4109,
+      "inverse": 319,
+      "variation": 4430
+    },
+    "marginal_low": 693147137870,
+    "mass_low": 499853900812,
+    "n": 3562681
+  },
+  "HEI_20190205/subject2/nonzero/4": {
+    "conditional_high": 7254488124,
+    "errors": 3504,
+    "limits": {
+      "G2": 8548,
+      "cell": 10170,
+      "entropy": 32646,
+      "inverse": 4045,
+      "variation": 37289
+    },
+    "marginal_low": 1386293225515,
+    "mass_low": 249246473328,
+    "n": 3562681
+  },
+  "HEI_20190205/subject2/nonzero/8": {
+    "conditional_high": 16360118419,
+    "errors": 8763,
+    "limits": {
+      "G2": 21328,
+      "cell": 22533,
+      "entropy": 74024,
+      "inverse": 12904,
+      "variation": 84094
+    },
+    "marginal_low": 2079438576132,
+    "mass_low": 123782307954,
+    "n": 3562681
+  },
+  "HEI_20190205/subject2/primary/2": {
+    "conditional_high": 833398086,
+    "errors": 308,
+    "limits": {
+      "G2": 752,
+      "cell": 923,
+      "entropy": 4339,
+      "inverse": 308,
+      "variation": 4294
+    },
+    "marginal_low": 693147107435,
+    "mass_low": 499808786839,
+    "n": 3571934
+  },
+  "HEI_20190205/subject2/primary/4": {
+    "conditional_high": 1764828210,
+    "errors": 701,
+    "limits": {
+      "G2": 1711,
+      "cell": 2069,
+      "entropy": 9359,
+      "inverse": 784,
+      "variation": 9095
+    },
+    "marginal_low": 1386293845392,
+    "mass_low": 249492196942,
+    "n": 3571934
+  },
+  "HEI_20190205/subject2/primary/8": {
+    "conditional_high": 9658047768,
+    "errors": 4896,
+    "limits": {
+      "G2": 11935,
+      "cell": 13940,
+      "entropy": 53950,
+      "inverse": 6653,
+      "variation": 49782
+    },
+    "marginal_low": 2079435859522,
+    "mass_low": 123314449965,
+    "n": 3571934
+  },
+  "JUL_20181212/subject1/nonzero/2": {
+    "conditional_high": 780250142,
+    "errors": 272,
+    "limits": {
+      "G2": 664,
+      "cell": 815,
+      "entropy": 3971,
+      "inverse": 272,
+      "variation": 3821
+    },
+    "marginal_low": 693147104396,
+    "mass_low": 499804853970,
+    "n": 3394911
+  },
+  "JUL_20181212/subject1/nonzero/4": {
+    "conditional_high": 2125311731,
+    "errors": 801,
+    "limits": {
+      "G2": 1955,
+      "cell": 2130,
+      "entropy": 9852,
+      "inverse": 922,
+      "variation": 10409
+    },
+    "marginal_low": 1386294240436,
+    "mass_low": 249754354024,
+    "n": 3394911
+  },
+  "JUL_20181212/subject1/nonzero/8": {
+    "conditional_high": 6324659499,
+    "errors": 2775,
+    "limits": {
+      "G2": 6769,
+      "cell": 7126,
+      "entropy": 34009,
+      "inverse": 3758,
+      "variation": 30981
+    },
+    "marginal_low": 2079438562523,
+    "mass_low": 123779517137,
+    "n": 3394911
+  },
+  "JUL_20181212/subject1/primary/2": {
+    "conditional_high": 2856422897,
+    "errors": 1185,
+    "limits": {
+      "G2": 2893,
+      "cell": 3552,
+      "entropy": 10981,
+      "inverse": 1185,
+      "variation": 14153
+    },
+    "marginal_low": 693147120633,
+    "mass_low": 499826900396,
+    "n": 3434467
+  },
+  "JUL_20181212/subject1/primary/4": {
+    "conditional_high": 4775077418,
+    "errors": 2092,
+    "limits": {
+      "G2": 5104,
+      "cell": 5362,
+      "entropy": 18760,
+      "inverse": 2381,
+      "variation": 23660
+    },
+    "marginal_low": 1386294245201,
+    "mass_low": 249759252320,
+    "n": 3434467
+  },
+  "JUL_20181212/subject1/primary/8": {
+    "conditional_high": 9715361003,
+    "errors": 4660,
+    "limits": {
+      "G2": 11359,
+      "cell": 12719,
+      "entropy": 47613,
+      "inverse": 6435,
+      "variation": 48142
+    },
+    "marginal_low": 2079439449651,
+    "mass_low": 123977251537,
+    "n": 3434467
+  },
+  "JUL_20190604/subject1/nonzero/2": {
+    "conditional_high": 646280098,
+    "errors": 221,
+    "limits": {
+      "G2": 539,
+      "cell": 662,
+      "entropy": 2758,
+      "inverse": 221,
+      "variation": 3171
+    },
+    "marginal_low": 693147166962,
+    "mass_low": 499917544116,
+    "n": 3401941
+  },
+  "JUL_20190604/subject1/nonzero/4": {
+    "conditional_high": 4677812946,
+    "errors": 2130,
+    "limits": {
+      "G2": 5196,
+      "cell": 6376,
+      "entropy": 20474,
+      "inverse": 2303,
+      "variation": 22959
+    },
+    "marginal_low": 1386293851627,
+    "mass_low": 249495275872,
+    "n": 3401941
+  },
+  "JUL_20190604/subject1/nonzero/8": {
+    "conditional_high": 8737206375,
+    "errors": 4174,
+    "limits": {
+      "G2": 10173,
+      "cell": 11607,
+      "entropy": 40248,
+      "inverse": 5589,
+      "variation": 42882
+    },
+    "marginal_low": 2079440003516,
+    "mass_low": 124123026843,
+    "n": 3401941
+  },
+  "JUL_20190604/subject1/primary/2": {
+    "conditional_high": 913743811,
+    "errors": 328,
+    "limits": {
+      "G2": 801,
+      "cell": 983,
+      "entropy": 3740,
+      "inverse": 328,
+      "variation": 4525
+    },
+    "marginal_low": 693147164976,
+    "mass_low": 499911727848,
+    "n": 3432614
+  },
+  "JUL_20190604/subject1/primary/4": {
+    "conditional_high": 3268159243,
+    "errors": 1335,
+    "limits": {
+      "G2": 3259,
+      "cell": 3674,
+      "entropy": 14237,
+      "inverse": 1531,
+      "variation": 16184
+    },
+    "marginal_low": 1386294207078,
+    "mass_low": 249722473523,
+    "n": 3432614
+  },
+  "JUL_20190604/subject1/primary/8": {
+    "conditional_high": 12720977219,
+    "errors": 6693,
+    "limits": {
+      "G2": 16288,
+      "cell": 18382,
+      "entropy": 65082,
+      "inverse": 9028,
+      "variation": 63010
+    },
+    "marginal_low": 2079435643757,
+    "mass_low": 123282745965,
+    "n": 3432614
+  },
+  "JUL_20190604/subject2/nonzero/2": {
+    "conditional_high": 1685502784,
+    "errors": 682,
+    "limits": {
+      "G2": 1665,
+      "cell": 2045,
+      "entropy": 8431,
+      "inverse": 682,
+      "variation": 8733
+    },
+    "marginal_low": 693146959290,
+    "mass_low": 499667381641,
+    "n": 3591205
+  },
+  "JUL_20190604/subject2/nonzero/4": {
+    "conditional_high": 8263258073,
+    "errors": 4002,
+    "limits": {
+      "G2": 9762,
+      "cell": 11301,
+      "entropy": 41207,
+      "inverse": 4761,
+      "variation": 42816
+    },
+    "marginal_low": 1386292093026,
+    "mass_low": 248935083597,
+    "n": 3591205
+  },
+  "JUL_20190604/subject2/nonzero/8": {
+    "conditional_high": 14064997119,
+    "errors": 7578,
+    "limits": {
+      "G2": 18454,
+      "cell": 21513,
+      "entropy": 64813,
+      "inverse": 10731,
+      "variation": 72884
+    },
+    "marginal_low": 2079434999248,
+    "mass_low": 123191349697,
+    "n": 3591205
+  },
+  "JUL_20190604/subject2/primary/2": {
+    "conditional_high": 723864870,
+    "errors": 266,
+    "limits": {
+      "G2": 649,
+      "cell": 797,
+      "entropy": 4100,
+      "inverse": 266,
+      "variation": 3769
+    },
+    "marginal_low": 693147095235,
+    "mass_low": 499793451040,
+    "n": 3609327
+  },
+  "JUL_20190604/subject2/primary/4": {
+    "conditional_high": 5479124735,
+    "errors": 2526,
+    "limits": {
+      "G2": 6165,
+      "cell": 7567,
+      "entropy": 24323,
+      "inverse": 2941,
+      "variation": 28531
+    },
+    "marginal_low": 1386293739749,
+    "mass_low": 249442608355,
+    "n": 3609327
+  },
+  "JUL_20190604/subject2/primary/8": {
+    "conditional_high": 9726153890,
+    "errors": 4779,
+    "limits": {
+      "G2": 11655,
+      "cell": 13817,
+      "entropy": 50967,
+      "inverse": 6779,
+      "variation": 50655
+    },
+    "marginal_low": 2079436880540,
+    "mass_low": 123473379576,
+    "n": 3609327
+  },
+  "MAG_20190114/subject1/nonzero/2": {
+    "conditional_high": 2812154833,
+    "errors": 1141,
+    "limits": {
+      "G2": 2785,
+      "cell": 3420,
+      "entropy": 11917,
+      "inverse": 1141,
+      "variation": 13656
+    },
+    "marginal_low": 693146910453,
+    "mass_low": 499632503778,
+    "n": 3366024
+  },
+  "MAG_20190114/subject1/nonzero/4": {
+    "conditional_high": 7965425822,
+    "errors": 3553,
+    "limits": {
+      "G2": 8668,
+      "cell": 9716,
+      "entropy": 36896,
+      "inverse": 4271,
+      "variation": 38685
+    },
+    "marginal_low": 1386292717226,
+    "mass_low": 249093387102,
+    "n": 3366024
+  },
+  "MAG_20190114/subject1/nonzero/8": {
+    "conditional_high": 13284624806,
+    "errors": 6442,
+    "limits": {
+      "G2": 15696,
+      "cell": 17530,
+      "entropy": 63442,
+      "inverse": 9362,
+      "variation": 64532
+    },
+    "marginal_low": 2079431866040,
+    "mass_low": 122800495528,
+    "n": 3366024
+  },
+  "MAG_20190114/subject1/primary/2": {
+    "conditional_high": 712692848,
+    "errors": 247,
+    "limits": {
+      "G2": 603,
+      "cell": 740,
+      "entropy": 4411,
+      "inverse": 247,
+      "variation": 3506
+    },
+    "marginal_low": 693147011132,
+    "mass_low": 499708943351,
+    "n": 3409991
+  },
+  "MAG_20190114/subject1/primary/4": {
+    "conditional_high": 4166877275,
+    "errors": 1749,
+    "limits": {
+      "G2": 4269,
+      "cell": 4994,
+      "entropy": 21409,
+      "inverse": 2017,
+      "variation": 20500
+    },
+    "marginal_low": 1386293490124,
+    "mass_low": 249340077318,
+    "n": 3409991
+  },
+  "MAG_20190114/subject1/primary/8": {
+    "conditional_high": 13687141840,
+    "errors": 7334,
+    "limits": {
+      "G2": 17831,
+      "cell": 20142,
+      "entropy": 70745,
+      "inverse": 9847,
+      "variation": 67351
+    },
+    "marginal_low": 2079433364593,
+    "mass_low": 122977985307,
+    "n": 3409991
+  },
+  "MAG_20190114/subject2/nonzero/2": {
+    "conditional_high": 3332338895,
+    "errors": 1473,
+    "limits": {
+      "G2": 3596,
+      "cell": 4415,
+      "entropy": 14224,
+      "inverse": 1473,
+      "variation": 17219
+    },
+    "marginal_low": 693146971145,
+    "mass_low": 499676414659,
+    "n": 3581750
+  },
+  "MAG_20190114/subject2/nonzero/4": {
+    "conditional_high": 9197539085,
+    "errors": 4454,
+    "limits": {
+      "G2": 10865,
+      "cell": 13329,
+      "entropy": 39572,
+      "inverse": 5395,
+      "variation": 47529
+    },
+    "marginal_low": 1386292934526,
+    "mass_low": 249155430911,
+    "n": 3581750
+  },
+  "MAG_20190114/subject2/nonzero/8": {
+    "conditional_high": 19242309139,
+    "errors": 11251,
+    "limits": {
+      "G2": 27315,
+      "cell": 31172,
+      "entropy": 99261,
+      "inverse": 16058,
+      "variation": 99451
+    },
+    "marginal_low": 2079432151176,
+    "mass_low": 122833147001,
+    "n": 3581750
+  },
+  "MAG_20190114/subject2/primary/2": {
+    "conditional_high": 106084848,
+    "errors": 32,
+    "limits": {
+      "G2": 78,
+      "cell": 95,
+      "entropy": 1189,
+      "inverse": 32,
+      "variation": 551
+    },
+    "marginal_low": 693147155385,
+    "mass_low": 499887806093,
+    "n": 3600922
+  },
+  "MAG_20190114/subject2/primary/4": {
+    "conditional_high": 4685845370,
+    "errors": 2244,
+    "limits": {
+      "G2": 5475,
+      "cell": 6688,
+      "entropy": 22003,
+      "inverse": 2443,
+      "variation": 24344
+    },
+    "marginal_low": 1386293622424,
+    "mass_low": 249392259968,
+    "n": 3600922
+  },
+  "MAG_20190114/subject2/primary/8": {
+    "conditional_high": 11043938135,
+    "errors": 5775,
+    "limits": {
+      "G2": 14071,
+      "cell": 16484,
+      "entropy": 52078,
+      "inverse": 7921,
+      "variation": 57378
+    },
+    "marginal_low": 2079438074536,
+    "mass_low": 123683348216,
+    "n": 3600922
+  },
+  "WUE_20190125/subject1/nonzero/2": {
+    "conditional_high": 768984938,
+    "errors": 265,
+    "limits": {
+      "G2": 647,
+      "cell": 794,
+      "entropy": 4408,
+      "inverse": 265,
+      "variation": 3729
+    },
+    "marginal_low": 693147032861,
+    "mass_low": 499728247405,
+    "n": 3361521
+  },
+  "WUE_20190125/subject1/nonzero/4": {
+    "conditional_high": 6638676147,
+    "errors": 2941,
+    "limits": {
+      "G2": 7176,
+      "cell": 8544,
+      "entropy": 28380,
+      "inverse": 3436,
+      "variation": 32197
+    },
+    "marginal_low": 1386293432792,
+    "mass_low": 249318704215,
+    "n": 3361521
+  },
+  "WUE_20190125/subject1/nonzero/8": {
+    "conditional_high": 10604568680,
+    "errors": 4990,
+    "limits": {
+      "G2": 12164,
+      "cell": 13998,
+      "entropy": 51588,
+      "inverse": 7028,
+      "variation": 51434
+    },
+    "marginal_low": 2079438120535,
+    "mass_low": 123692111465,
+    "n": 3361521
+  },
+  "WUE_20190125/subject1/primary/2": {
+    "conditional_high": 524647604,
+    "errors": 176,
+    "limits": {
+      "G2": 429,
+      "cell": 527,
+      "entropy": 3470,
+      "inverse": 176,
+      "variation": 2584
+    },
+    "marginal_low": 693147059400,
+    "mass_low": 499753870008,
+    "n": 3414875
+  },
+  "WUE_20190125/subject1/primary/4": {
+    "conditional_high": 7106432483,
+    "errors": 3266,
+    "limits": {
+      "G2": 7969,
+      "cell": 9779,
+      "entropy": 30920,
+      "inverse": 3783,
+      "variation": 35013
+    },
+    "marginal_low": 1386293173713,
+    "mass_low": 249229478458,
+    "n": 3414875
+  },
+  "WUE_20190125/subject1/primary/8": {
+    "conditional_high": 14279724162,
+    "errors": 7176,
+    "limits": {
+      "G2": 17473,
+      "cell": 17774,
+      "entropy": 55213,
+      "inverse": 10387,
+      "variation": 70356
+    },
+    "marginal_low": 2079439019043,
+    "mass_low": 123876915667,
+    "n": 3414875
+  },
+  "WUE_20190125/subject2/nonzero/2": {
+    "conditional_high": 1615063626,
+    "errors": 653,
+    "limits": {
+      "G2": 1594,
+      "cell": 1958,
+      "entropy": 7065,
+      "inverse": 653,
+      "variation": 8407
+    },
+    "marginal_low": 693147121026,
+    "mass_low": 499827468922,
+    "n": 3608053
+  },
+  "WUE_20190125/subject2/nonzero/4": {
+    "conditional_high": 3842371747,
+    "errors": 1655,
+    "limits": {
+      "G2": 4040,
+      "cell": 4353,
+      "entropy": 16221,
+      "inverse": 1942,
+      "variation": 20001
+    },
+    "marginal_low": 1386294033570,
+    "mass_low": 249595308827,
+    "n": 3608053
+  },
+  "WUE_20190125/subject2/nonzero/8": {
+    "conditional_high": 13907643704,
+    "errors": 7626,
+    "limits": {
+      "G2": 18556,
+      "cell": 20520,
+      "entropy": 72299,
+      "inverse": 10621,
+      "variation": 72402
+    },
+    "marginal_low": 2079436923652,
+    "mass_low": 123480456016,
+    "n": 3608053
+  },
+  "WUE_20190125/subject2/primary/2": {
+    "conditional_high": 1771569503,
+    "errors": 729,
+    "limits": {
+      "G2": 1780,
+      "cell": 2186,
+      "entropy": 8992,
+      "inverse": 729,
+      "variation": 9275
+    },
+    "marginal_low": 693146928636,
+    "mass_low": 499645088782,
+    "n": 3629080
+  },
+  "WUE_20190125/subject2/primary/4": {
+    "conditional_high": 4387844595,
+    "errors": 1938,
+    "limits": {
+      "G2": 4731,
+      "cell": 5807,
+      "entropy": 24192,
+      "inverse": 2280,
+      "variation": 22975
+    },
+    "marginal_low": 1386293346192,
+    "mass_low": 249287634963,
+    "n": 3629080
+  },
+  "WUE_20190125/subject2/primary/8": {
+    "conditional_high": 10148208468,
+    "errors": 5073,
+    "limits": {
+      "G2": 12367,
+      "cell": 14127,
+      "entropy": 51876,
+      "inverse": 7188,
+      "variation": 53146
+    },
+    "marginal_low": 2079435836541,
+    "mass_low": 123311044873,
+    "n": 3629080
+  },
+  "WUE_20190617/subject1/nonzero/2": {
+    "conditional_high": 2565598874,
+    "errors": 1050,
+    "limits": {
+      "G2": 2563,
+      "cell": 3148,
+      "entropy": 10341,
+      "inverse": 1050,
+      "variation": 12725
+    },
+    "marginal_low": 693147080629,
+    "mass_low": 499776470421,
+    "n": 3438029
+  },
+  "WUE_20190617/subject1/nonzero/4": {
+    "conditional_high": 3245286252,
+    "errors": 1371,
+    "limits": {
+      "G2": 3346,
+      "cell": 3904,
+      "entropy": 17826,
+      "inverse": 1521,
+      "variation": 16098
+    },
+    "marginal_low": 1386293634300,
+    "mass_low": 249397165076,
+    "n": 3438029
+  },
+  "WUE_20190617/subject1/nonzero/8": {
+    "conditional_high": 10096296648,
+    "errors": 4982,
+    "limits": {
+      "G2": 12141,
+      "cell": 14349,
+      "entropy": 50360,
+      "inverse": 6762,
+      "variation": 50080
+    },
+    "marginal_low": 2079437993946,
+    "mass_low": 123668134046,
+    "n": 3438029
+  },
+  "WUE_20190617/subject1/primary/2": {
+    "conditional_high": 1983466749,
+    "errors": 790,
+    "limits": {
+      "G2": 1929,
+      "cell": 2368,
+      "entropy": 8483,
+      "inverse": 790,
+      "variation": 9906
+    },
+    "marginal_low": 693147069988,
+    "mass_low": 499764870306,
+    "n": 3461924
+  },
+  "WUE_20190617/subject1/primary/4": {
+    "conditional_high": 4630809706,
+    "errors": 1962,
+    "limits": {
+      "G2": 4789,
+      "cell": 5378,
+      "entropy": 20503,
+      "inverse": 2316,
+      "variation": 23129
+    },
+    "marginal_low": 1386294074206,
+    "mass_low": 249621242894,
+    "n": 3461924
+  },
+  "WUE_20190617/subject1/primary/8": {
+    "conditional_high": 11580878531,
+    "errors": 5550,
+    "limits": {
+      "G2": 13528,
+      "cell": 14037,
+      "entropy": 50717,
+      "inverse": 8075,
+      "variation": 57843
+    },
+    "marginal_low": 2079439960288,
+    "mass_low": 124110789160,
+    "n": 3461924
+  },
+  "WUE_20190617/subject2/nonzero/2": {
+    "conditional_high": 3155278186,
+    "errors": 1405,
+    "limits": {
+      "G2": 3430,
+      "cell": 4211,
+      "entropy": 13582,
+      "inverse": 1405,
+      "variation": 16551
+    },
+    "marginal_low": 693147007991,
+    "mass_low": 499706257812,
+    "n": 3635852
+  },
+  "WUE_20190617/subject2/nonzero/4": {
+    "conditional_high": 6001565630,
+    "errors": 2892,
+    "limits": {
+      "G2": 7054,
+      "cell": 7185,
+      "entropy": 24777,
+      "inverse": 3298,
+      "variation": 31480
+    },
+    "marginal_low": 1386294084683,
+    "mass_low": 249628222586,
+    "n": 3635852
+  },
+  "WUE_20190617/subject2/nonzero/8": {
+    "conditional_high": 12155008890,
+    "errors": 6495,
+    "limits": {
+      "G2": 15826,
+      "cell": 18542,
+      "entropy": 70124,
+      "inverse": 9034,
+      "variation": 63777
+    },
+    "marginal_low": 2079433490163,
+    "mass_low": 122993570729,
+    "n": 3635852
+  },
+  "WUE_20190617/subject2/primary/2": {
+    "conditional_high": 3963105090,
+    "errors": 1831,
+    "limits": {
+      "G2": 4469,
+      "cell": 5487,
+      "entropy": 16973,
+      "inverse": 1831,
+      "variation": 20881
+    },
+    "marginal_low": 693146938711,
+    "mass_low": 499652258037,
+    "n": 3652138
+  },
+  "WUE_20190617/subject2/primary/4": {
+    "conditional_high": 5708408020,
+    "errors": 2717,
+    "limits": {
+      "G2": 6628,
+      "cell": 7687,
+      "entropy": 25952,
+      "inverse": 3124,
+      "variation": 30080
+    },
+    "marginal_low": 1386292994764,
+    "mass_low": 249173454208,
+    "n": 3652138
+  },
+  "WUE_20190617/subject2/primary/8": {
+    "conditional_high": 14730915103,
+    "errors": 7986,
+    "limits": {
+      "G2": 19443,
+      "cell": 20584,
+      "entropy": 82996,
+      "inverse": 11591,
+      "variation": 77640
+    },
+    "marginal_low": 2079430551061,
+    "mass_low": 122655792368,
+    "n": 3652138
+  }
+}

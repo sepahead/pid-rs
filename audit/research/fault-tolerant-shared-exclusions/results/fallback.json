@@ -1,0 +1,170 @@
+{
+  "test-random-1": {
+    "assignments": 31980,
+    "consistency_wins": {
+      "scaled_half": 1,
+      "scaled_prior": 1,
+      "unit_half": 1,
+      "unit_prior": 1
+    },
+    "fallback_change": "0.012930378999107",
+    "loss": {
+      "consistency": "0.257308864995237",
+      "scaled_half": "0.268684808356645",
+      "scaled_prior": "0.281615187355752",
+      "unit_half": "0.260395009471291",
+      "unit_prior": "0.273325388470398"
+    },
+    "unsupported": [
+      0,
+      483
+    ]
+  },
+  "test-random-2": {
+    "assignments": 143910,
+    "consistency_wins": {
+      "scaled_half": 1,
+      "scaled_prior": 1,
+      "unit_half": -1,
+      "unit_prior": -1
+    },
+    "fallback_change": "0.000000000000000",
+    "loss": {
+      "consistency": "0.546253233201480",
+      "scaled_half": "0.549025424436834",
+      "scaled_prior": "0.549025424436834",
+      "unit_half": "0.535082414065264",
+      "unit_prior": "0.535082414065264"
+    },
+    "unsupported": [
+      0,
+      0
+    ]
+  },
+  "test-stuck-1": {
+    "assignments": 10660,
+    "consistency_wins": {
+      "scaled_half": -1,
+      "scaled_prior": 1,
+      "unit_half": -1,
+      "unit_prior": 1
+    },
+    "fallback_change": "0.019433917071044",
+    "loss": {
+      "consistency": "0.186917390568618",
+      "scaled_half": "0.179273026022455",
+      "scaled_prior": "0.198706943093499",
+      "unit_half": "0.176810674397431",
+      "unit_prior": "0.196244591468475"
+    },
+    "unsupported": [
+      17,
+      251
+    ]
+  },
+  "test-stuck-2": {
+    "assignments": 15990,
+    "consistency_wins": {
+      "scaled_half": -1,
+      "scaled_prior": -1,
+      "unit_half": -1,
+      "unit_prior": -1
+    },
+    "fallback_change": "0.003533768173669",
+    "loss": {
+      "consistency": "0.280264576006780",
+      "scaled_half": "0.260803182626831",
+      "scaled_prior": "0.264336950800500",
+      "unit_half": "0.254937134761844",
+      "unit_prior": "0.258470902935513"
+    },
+    "unsupported": [
+      0,
+      66
+    ]
+  },
+  "test2-random-1": {
+    "assignments": 117024,
+    "consistency_wins": {
+      "scaled_half": 1,
+      "scaled_prior": 1,
+      "unit_half": -1,
+      "unit_prior": -1
+    },
+    "fallback_change": "-0.010197030964614",
+    "loss": {
+      "consistency": "0.330730655360056",
+      "scaled_half": "0.355241966417866",
+      "scaled_prior": "0.345044935453252",
+      "unit_half": "0.312915983768667",
+      "unit_prior": "0.302718952804052"
+    },
+    "unsupported": [
+      5460,
+      1504
+    ]
+  },
+  "test2-random-2": {
+    "assignments": 526608,
+    "consistency_wins": {
+      "scaled_half": 1,
+      "scaled_prior": 1,
+      "unit_half": -1,
+      "unit_prior": -1
+    },
+    "fallback_change": "0.000000000000000",
+    "loss": {
+      "consistency": "0.477980114531750",
+      "scaled_half": "0.483510277076717",
+      "scaled_prior": "0.483510277076717",
+      "unit_half": "0.457041608063662",
+      "unit_prior": "0.457041608063662"
+    },
+    "unsupported": [
+      0,
+      0
+    ]
+  },
+  "test2-stuck-1": {
+    "assignments": 39008,
+    "consistency_wins": {
+      "scaled_half": 1,
+      "scaled_prior": -1,
+      "unit_half": 1,
+      "unit_prior": -1
+    },
+    "fallback_change": "-0.035803205002936",
+    "loss": {
+      "consistency": "0.192125028735080",
+      "scaled_half": "0.198142840815070",
+      "scaled_prior": "0.162339635812135",
+      "unit_half": "0.200148223633462",
+      "unit_prior": "0.164345018630527"
+    },
+    "unsupported": [
+      4711,
+      869
+    ]
+  },
+  "test2-stuck-2": {
+    "assignments": 58512,
+    "consistency_wins": {
+      "scaled_half": -1,
+      "scaled_prior": -1,
+      "unit_half": -1,
+      "unit_prior": -1
+    },
+    "fallback_change": "-0.010180625886285",
+    "loss": {
+      "consistency": "0.330353779338094",
+      "scaled_half": "0.290195080704117",
+      "scaled_prior": "0.280014454817832",
+      "unit_half": "0.249345386601256",
+      "unit_prior": "0.239164760714971"
+    },
+    "unsupported": [
+      1750,
+      233
+    ]
+  }
+}

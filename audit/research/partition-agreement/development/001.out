@@ -1,0 +1,8 @@
+PartitionCell.lean:29:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+PartitionCell.lean:31:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PartitionCell.lean:50:27: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+PartitionCell.lean:67:48: error: unsolved goals
+x : ℝ
+h : 0 ≤ x
+u : x ≤ 1 / 2
+⊢ 0 < ?m.82

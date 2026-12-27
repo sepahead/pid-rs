@@ -1,0 +1,7 @@
+(set-logic QF_NRA)
+(declare-const t Real)
+(declare-const u Real)
+(check-sat)
+(assert (not (= (* 5 16 (- (* 3 (/ t 12) (/ t 12)) (/ u 120))) (/ (- (* 5 t t) (* 2 u)) 3))))
+(check-sat)
+(exit)
