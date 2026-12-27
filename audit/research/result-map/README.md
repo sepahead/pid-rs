@@ -16,6 +16,8 @@ continuous observations produces a new finite-alphabet question.
 
 ![Starting objects and ten groups of mathematical questions](research-routes.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/research-routes.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 The [topic register](topics.json) assigns each of 98 selected statements
 to one topic. It includes results from the literature and project work.
 This is a reading order. An arrow does not claim a logical implication.
@@ -46,6 +48,8 @@ proof or remaining obligations.
 
 ![From a scientific observation to a decision and a validation test](research-decisions.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/research-decisions.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 **Project boundaries.** The application map includes proposed tests.
 For neural data, recording only spikes would remove the variation of
 a binary spike target. For embodied control, a sensor change can change
@@ -68,7 +72,21 @@ It does not prove a statement or verify the source interpretation.
 
 ## How to count the results
 
-Use the [table in the reader guide](../../../README.md#what-the-counts-mean) for the selection in this revision. Count each title once per row. The second row requires R and excludes P. The last two rows count L and E separately. No label establishes scientific priority. The register is selective. For instance, [the order study](../../formal/lean-sx-dnf-order/EXPOSITION.md) has its own formal record.
+Use the [table in the reader guide](../../../README.md#what-the-counts-mean) for the selection in this revision. Count each title once per row. The second row requires R and excludes P. The last two rows count L and E separately. No label establishes scientific priority. The register is selective.
+
+**All 98 entries fall into four groups.** Label R means that the project gives a derivation. P identifies an earlier result or definition. With these two labels we can count each entry once.
+
+| Label combination | Theorems | Propositions | Lemmas | Corollaries | Total |
+|---|---:|---:|---:|---:|---:|
+| R without P | 28 | 40 | 4 | 10 | 82 |
+| R and P | 8 | 3 | 0 | 1 | 12 |
+| P without R | 0 | 2 | 1 | 0 | 3 |
+| Neither | 0 | 1 | 0 | 0 | 1 |
+| Total | 36 | 46 | 5 | 11 | 98 |
+
+Thus 94 entries have project derivations. Fifteen cite prior work in this table. The two sets share 12 entries. The remaining entry, [D8](SCOPE.md#d8), gives a bounded counterexample. Overlapping windows can violate a calculation that treats observations as independent. The label R alone does not establish that nobody proved the result before.
+
+**Why no grand total?** The [order study](../../formal/lean-sx-dnf-order/EXPOSITION.md) and entries A4–A7 cover related questions. A theorem used under different names can occur in more than one report. The reports also give results without a separate title here. For example, [D7](SCOPE.md#d7) bounds the error for one sample size under a common law. The [dependence report](../../../output/pdf/dependency-colored-sxpid-concentration.pdf) also controls repeated checks as the sample grows (Theorem 4.2, page 11). The [implementation study](../../../output/pdf/cross-implementation-reverification.pdf) gives a separate bound for omitting regions during a neighbour search (Lemma 2, page 8). Summing every occurrence would repeat results. Counting only the register would miss others. A complete total needs a comparison of the hypotheses and conclusions, including variants and special cases.
 
 **Which bounds?** 15 project derivations without P have “bound” or “bounds” as a word in their title. They cover elementary inequalities, two moments, changes in support, a third input, replacing or grouping inputs, independent labels, copied targets, finite training histories, symmetric responses, matching error after relabelling and an angular approximation. One further title with that word gives a counterexample to an independent-row argument. One statement can contain several inequalities. Other titles, such as “Sharp interval width for finite count tables”, also give bounds. Run the [count check](counts.py) to list the titles. This rule counts titles only.
 

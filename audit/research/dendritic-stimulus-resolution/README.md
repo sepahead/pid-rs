@@ -38,6 +38,8 @@ At acquisition, set $C=1$ when $B>A$ and $C=0$ otherwise. For an integer width $
 
 ![Nominal stimulus settings and spike-count classes. Every square is one setting. The dashed lines mark the groups used at width 100.](figures/stimulus-settings.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/stimulus-settings.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 <!-- page -->
 
 ## A decision that can be checked by counting
@@ -106,6 +108,8 @@ The zeros in the two $I_{\min}$ columns are exact integer-product comparisons. T
 
 ![Signed atoms and the minimum-specific-information comparator on the same 100-count data. Each offset and its sign have an explicit label.](figures/five-contributions.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/five-contributions.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 For the alternative PID, use Williams and Beer's target-specific information. For a source group with value $u$, let $n_{u,t}$ be its joint count with target $t$, and let $n_u$ and $n_t$ be its marginal counts. For each present $t$, its specific information from that group is
 $$
  \sum_{u:n_{u,t}>0}\frac{n_{u,t}}{n_t}\ln\!\frac{Nn_{u,t}}{n_un_t}.
@@ -130,6 +134,8 @@ Leave out all 21 settings of one basal level, or all 31 settings of one tuft lev
 Each correct count has denominator 651. For width 10 the two-input group is missing whenever its precise basal or tuft level is withheld. Both forecasts default to $1/3$ and predict class zero at each tie. At width 100 the two error counts favour omitting the bit. The probability scores favour keeping it by 0.001602 and 0.001221 nats per setting. At width 50 the corresponding probability scores favour omitting it. There is one published grid and no independent sample of neurons. These comparisons do not provide a population confidence interval. [Scoring probability forecasts](https://doi.org/10.1198/016214506000001437)
 
 ![Gains in held-level mean logarithmic score. The sign changes with stimulus recording resolution.](figures/prediction-gain.svg)
+
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/prediction-gain.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
 <!-- page -->
 

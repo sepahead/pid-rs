@@ -79,7 +79,7 @@ def check(source, tables):
 if __name__=="__main__":
     expected = printed()
     total = 0
-    for p in (HERE/"README.md", PROJECT/"MATHEMATICAL_RESULTS_GUIDE_CURRENT.md"):
+    for p in (HERE/"README.md", PROJECT/"audit/formal/latex/mathematical-results-guide-current/print.md.in"):
         content = p.read_text()
         check(content,expected)
         for i,t in enumerate(expected):

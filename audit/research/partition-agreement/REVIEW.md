@@ -101,8 +101,8 @@ A [new test on transfers](robot/RESULTS.md) starts with two records of
 the same task. The source paper identifies the two labellings. The
 force and torque values check the pairing. An identical measurement
 occurred twice. Both assignments were tested. The best common translation
-still lost 16 transfers out of 47. A free prediction of position from
-event lost 11. Restricting attention later to the 27 collisions removes
+still lost 16 transfers out of 47. Allowing several event types to give the same
+position as an answer lost 11. Restricting attention later to the 27 collisions removes
 20 easy successes and leaves those same numbers of errors. This is
 evidence of different groupings. It is not evidence that the underlying
 machine changed its label names or that an error in a live process

@@ -22,6 +22,8 @@ The source query is 000. Each of the three sources and the target has two states
 
 ![Inside each file the three sources and target are mutually independent. At source query 000 and target zero, the three files give the singleton source counts (112,64,16), (16,112,64) and (64,16,112). Each omitted file gives 15 false inclusions.](figures/product-source-counts.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/product-source-counts.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 For example, the event that source 1 matches has counts $(112,16,64)$ across the files. The corresponding counts for source 3 are $(16,64,112)$. Table 1 rules out the claim that a match on source 1 implies a match on source 3. Without it, the two remaining comparisons, $16\le64$ and $64\le112$, give the wrong answer. Table 3 rules out the reverse claim. The shapes label the tested source positions; the integer counts supply the comparison.
 
 **How to read the figure.** Each mark is the number of observations at target zero that match one specified source. A count of 112 means 112 of the 128 observations at that target in that file. Each row represents a separate distribution. The printed failure beside each omitted file is one of 15 false claims among the 324 ordered rule comparisons. [All 108 native count records](observed/stock-108.txt) · [Drawing source](figures/generate.py)

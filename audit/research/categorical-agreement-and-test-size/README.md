@@ -32,6 +32,8 @@ For the proof, a single branch on a set $J$ tests $J\subseteq A$. Start with all
 
 ![Counts before and after testing coordinate equality at the reference 000.](figures/query-agreement.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/query-agreement.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 The four observations above give 36 zero signed values, two targets at each of 18 rules. The whole source tuple still gives $\tfrac12\ln2$ nats of mutual information about the target. Half the observations identify their target. At the other half a fair binary choice remains. If distinct supported tuples always have distinct agreement sets, independence of the set does imply independence of the tuple. Binary sources with the query in each source alphabet meet this condition. A contingency table of the original labels detects what the equality test erased.
 
 <!-- page -->

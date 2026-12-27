@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import current_guide
 
-SOURCE = ROOT / "MATHEMATICAL_RESULTS_GUIDE_CURRENT.md"
+SOURCE = ROOT / "audit/formal/latex/mathematical-results-guide-current/print.md.in"
 STYLE = ROOT / "audit/formal/latex"
 PROFILE_DIR = STYLE / "mathematical-results-guide-current"
 COMMITTED = ROOT / "output/pdf/mathematical-results-guide-current.pdf"
@@ -29,7 +29,7 @@ def digest(path):
 
 
 def command(args, *, work=None, env=None):
-    # Each complete TeX pass now typesets 240 pages. The old 120-second
+    # Each complete TeX pass now typesets 245 pages. The old 120-second
     # budget for 86 pages expired while rendering the 94th page on a busy
     # host. A timeout is still a failure. Keep the shorter limit for readers.
     limit = 600 if args[0] == "lualatex" else 120
@@ -49,85 +49,88 @@ def inputs(profile):
 # Each page reference on the first page must end at the right subject.
 # For repeated headings name a phrase specific to the study as well.
 OPENING = (
-    ("pages 105–107", "Can one robot record replace the other?",
+    ("pages 110–112", "Can one robot record replace the other?",
      "What does the new bound add on these transfers?"),
-    ("Page 162", "Which applications matter most?"),
-    ("Pages 2–5", "A stored bit on 651 neuron simulation settings",
+    ("Page 167", "Which applications matter most?"),
+    ("Pages 7–10", "A stored bit on 651 neuron simulation settings",
      "A software check on measured force and torque"),
-    ("pages 26–32", "From a count file to 108 real information values",
+    ("pages 31–37", "From a count file to 108 real information values",
      "Can one small-number cutoff preserve the right sign?"),
-    ("49–73", "When optimal prediction cannot rank two pooling rules",
+    ("54–78", "When optimal prediction cannot rank two pooling rules",
      "Six report values can preserve less than five"),
-    ("74–81", "How many neural readings must be kept together?",
+    ("79–86", "How many neural readings must be kept together?",
      "What did the additional mathematics change?"),
-    ("82–93", "Does more synergy mean fewer mistakes?",
+    ("87–98", "Does more synergy mean fewer mistakes?",
      "These are constructed populations. There are two categorical inputs"),
-    ("94–113", "When is a different name harmless?",
+    ("99–118", "When is a different name harmless?",
      "expands a table to three integer columns"),
-    ("114–161", "Does a second reading improve a forecast?",
+    ("119–166", "Does a second reading improve a forecast?",
      "Which guarantees survive the change of acquisition?"),
-    ("Pages 163–178", "Should a platform pay for a second reading?",
+    ("Pages 168–183", "Should a platform pay for a second reading?",
      "What exactly did the formal checks establish?"),
-    ("Pages 179–202", "Can we trust the sign of a very small contribution?",
+    ("Pages 184–207", "Can we trust the sign of a very small contribution?",
      "These checks use finite joint counts and exact rational arithmetic"),
-    ("Page 203", "Why the nominal 95% range has coverage 64/81"),
-    ("Pages 204–232", "What did a proof or a test establish?",
+    ("Page 208", "Why the nominal 95% range has coverage 64/81"),
+    ("Pages 209–237", "What did a proof or a test establish?",
      "Availability-weighted gain"),
-    ("Pages 233–240", "How far can four atoms move when one input stops varying?",
+    ("Pages 238–245", "How far can four atoms move when one input stops varying?",
      "What the binary bound cannot guarantee"),
 )
 CROSS = (
-    (25, "on page 57", "Which part of a report does the proof check?"),
-    (59, "on page 49", "When optimal prediction cannot rank two pooling rules"),
-    (60, "on page 59", "A worse forecast can retain more information"),
-    (61, "on page 60", "A controller with only one threshold can choose differently"),
-    (62, "on page 58", "These comparisons use the"),
-    (93, "on page 84", "Derive both measures from the same cells"),
+    (6, "on page 2", "What is the information in one observation?"),
+    (7, "from page 5", "Why do five terms measure the addition of a third input?"),
+    (14, "Page 6", "Which statements transfer to data or software?"),
+    (30, "on page 62", "Which part of a report does the proof check?"),
+    (64, "on page 54", "When optimal prediction cannot rank two pooling rules"),
+    (65, "on page 64", "A worse forecast can retain more information"),
+    (66, "on page 65", "A controller with only one threshold can choose differently"),
+    (67, "on page 63", "These comparisons use the"),
+    (98, "on page 89", "Derive both measures from the same cells"),
 )
 
 
 # Ranges in the maintained entry points. Bind both ends to the printed subject.
 PORTALS = (
-    ("README.md", "pages 49–55 and 59–62", (49, 55, 59, 62)),
-    ("SESSION_HANDOFF.md", "pages 82–93", (82, 93)),
-    ("SESSION_HANDOFF.md", "pages 63–81", (63, 81)),
-    ("SESSION_HANDOFF.md", "pages 59–62", (59, 62)),
-    ("audit/research/independent-categorical-order/EVIDENCE.md", "guide page 38", (38,)),
-    ("audit/research/partition-agreement/README.md", "pages 94–113", (94, 113)),
-    ("audit/research/recorded-imaging/README.md", "from page 114", (114,)),
-    ("audit/research/symmetric-response/README.md", "pages 82–93", (82, 93)),
-    ("audit/research/symmetric-response/README.md", "equation on page 88", (88,)),
-    ("audit/research/symmetric-response/README.md", "Page 91 derives", (91,)),
-    ("audit/research/sensor-decisions/EXTENSION.md", "printed pages 63–81", (63, 81)),
-    ("audit/research/sensor-decisions/EXTENSION.md", "calculation on [page 70]", (70,)),
-    ("audit/research/sensor-decisions/README.md", "pages 49–58", (49, 58)),
-    ("audit/research/sensor-decisions/README.md", "pages 63–73", (63, 73)),
-    ("audit/research/sensor-decisions/README.md", "pages 74–80", (74, 80)),
-    ("audit/research/sensor-decisions/README.md", "statistical results on page 81", (81,)),
-    ("audit/research/result-map/binary/REVIEW.md", "pages 233–240", (233, 240)),
+    ("README.md", "pages 54–60 and 64–67", (54, 60, 64, 67)),
+    ("SESSION_HANDOFF.md", "pages 87–98", (87, 98)),
+    ("SESSION_HANDOFF.md", "pages 68–86", (68, 86)),
+    ("SESSION_HANDOFF.md", "pages 64–67", (64, 67)),
+    ("audit/research/independent-categorical-order/EVIDENCE.md", "guide page 43", (43,)),
+    ("audit/research/partition-agreement/README.md", "pages 99–118", (99, 118)),
+    ("audit/research/recorded-imaging/README.md", "from page 119", (119,)),
+    ("audit/research/symmetric-response/README.md", "pages 87–98", (87, 98)),
+    ("audit/research/symmetric-response/README.md", "equation on page 93", (93,)),
+    ("audit/research/symmetric-response/README.md", "Page 96 derives", (96,)),
+    ("audit/research/sensor-decisions/EXTENSION.md", "printed pages 68–86", (68, 86)),
+    ("audit/research/sensor-decisions/EXTENSION.md", "calculation on [page 75]", (75,)),
+    ("audit/research/sensor-decisions/README.md", "pages 54–63", (54, 63)),
+    ("audit/research/sensor-decisions/README.md", "pages 68–78", (68, 78)),
+    ("audit/research/sensor-decisions/README.md", "pages 79–85", (79, 85)),
+    ("audit/research/sensor-decisions/README.md", "statistical results on page 86", (86,)),
+    ("audit/research/result-map/binary/REVIEW.md", "pages 238–245", (238, 245)),
 )
 SUBJECT = {
-    38: "How many independent test tables do we need?",
-    49: "When optimal prediction cannot rank two pooling rules",
-    55: "Which sensor belongs at the third location?",
-    58: "These comparisons use the",
-    59: "A worse forecast can retain more information",
-    62: "A report is also an observation",
-    63: "How many readings must match?",
-    70: "Can the controller undo a poor forecast?",
-    73: "Six report values can preserve less than five",
-    74: "How many neural readings must be kept together?",
-    80: "What can the grouped result decide?",
-    81: "What did the additional mathematics change?",
-    82: "Does more synergy mean fewer mistakes?",
-    88: "The same BROJA atoms can conceal an alarm",
-    91: "A check on the symmetry assumption",
-    93: "on page 84",
-    94: "When is a different name harmless?",
-    113: OPENING[7][2],
-    114: "Does a second reading improve a forecast?",
-    233: OPENING[-1][1],
-    240: OPENING[-1][2],
+    43: "How many independent test tables do we need?",
+    54: "When optimal prediction cannot rank two pooling rules",
+    60: "Which sensor belongs at the third location?",
+    63: "These comparisons use the",
+    64: "A worse forecast can retain more information",
+    67: "A report is also an observation",
+    68: "How many readings must match?",
+    75: "Can the controller undo a poor forecast?",
+    78: "Six report values can preserve less than five",
+    79: "How many neural readings must be kept together?",
+    85: "What can the grouped result decide?",
+    86: "What did the additional mathematics change?",
+    87: "Does more synergy mean fewer mistakes?",
+    93: "The same BROJA atoms can conceal an alarm",
+    96: "A check on the symmetry assumption",
+    98: "on page 89",
+    99: "When is a different name harmless?",
+    118: OPENING[7][2],
+    119: "Does a second reading improve a forecast?",
+    238: OPENING[-1][1],
+    245: OPENING[-1][2],
 }
 
 
@@ -174,12 +177,12 @@ def test_references(pages):
     references(pages)
     entry_points(pages)
     for page, old, new, diagnostic in (
-        (1, "Pages 204–232", "Pages 204–231", "missing locator on page 1: Pages 204–232"),
-        (240, OPENING[-1][2], "No such result", "wrong destination on page 240: " + OPENING[-1][2]),
-        (1, "Page 162", "Page 126", "missing locator on page 1: Page 162"),
-        (60, "on page 59", "on page 52", "missing locator on page 60: on page 59"),
-        (49, OPENING[4][1], "Different example", "wrong destination on page 49: " + OPENING[4][1]),
-        (113, OPENING[7][2], "Unrelated task", "wrong destination on page 113: " + OPENING[7][2]),
+        (1, "Pages 209–237", "Pages 209–236", "missing locator on page 1: Pages 209–237"),
+        (245, OPENING[-1][2], "No such result", "wrong destination on page 245: " + OPENING[-1][2]),
+        (1, "Page 167", "Page 131", "missing locator on page 1: Page 167"),
+        (65, "on page 64", "on page 57", "missing locator on page 65: on page 64"),
+        (54, OPENING[4][1], "Different example", "wrong destination on page 54: " + OPENING[4][1]),
+        (118, OPENING[7][2], "Unrelated task", "wrong destination on page 118: " + OPENING[7][2]),
     ):
         changed = [" ".join(x.split()) for x in pages]
         if changed[page-1].count(old) != 1:
@@ -243,13 +246,13 @@ def test_targets():
 
 
 # Two measured layout readings of one exact PDF. Only the order in which
-# Poppler emits aligned text differs. See guide-extraction-2026-12-27.md.
+# Poppler emits aligned text differs. See web-and-print-2026-12-27.md.
 ORDERINGS = {
-    46: (("5,888 0.04494 Light + motion 0.222 5,738",
+    51: (("5,888 0.04494 Light + motion 0.222 5,738",
           "5,888 Light + motion 0.222 5,738 0.04494"),),
-    118: (("define ̄ 𝑠(𝑑) by", "define 𝑠(𝑑) ̄ by"),
+    123: (("define ̄ 𝑠(𝑑) by", "define 𝑠(𝑑) ̄ by"),
           ("[𝐻( ̄ 𝑠(𝑑𝑖 ))", "[𝐻(𝑠(𝑑 ̄ 𝑖 ))")),
-    170: (("𝛽 ̸ ⪯𝛼𝑓 The result", "̸ 𝑓 𝛽⪯𝛼 The result"),),
+    175: (("𝛽 ̸ ⪯𝛼𝑓 The result", "̸ 𝑓 𝛽⪯𝛼 The result"),),
 }
 
 
@@ -286,13 +289,13 @@ def test_pages(pages, rows):
     for correct in (primary, second):
         compare_pages(correct, primary, second)
         for page, old, new in (
-                (46, "0.04494 ", "0.04495 "),
-                (118, "̄", ""),
-                (170, "⪯", "⪰"),
-                (137, "0.64918", "0.64917"),
-                (137, "0.63939 1", "0.63939 0"),
-                (118, ORDERINGS[118][0][0], ORDERINGS[118][0][1]),
-                (46, ORDERINGS[46][0][0], ORDERINGS[46][0][1]),
+                (51, "0.04494 ", "0.04495 "),
+                (123, "̄", ""),
+                (175, "⪯", "⪰"),
+                (142, "0.64918", "0.64917"),
+                (142, "0.63939 1", "0.63939 0"),
+                (123, ORDERINGS[123][0][0], ORDERINGS[123][0][1]),
+                (51, ORDERINGS[51][0][0], ORDERINGS[51][0][1]),
                 (1, "for December 2026", "for December 2026 extra")):
             changed = correct.copy()
             text = correct[page - 1]
@@ -336,8 +339,8 @@ def verify(path, profile):
                  if line.strip()}
     test_targets()
     md_links = guide_targets(SOURCE.read_text(encoding="utf-8"))
-    if len(md_links) != 506:
-        raise ValueError("expected 506 inline links and figures")
+    if len(md_links) != 510:
+        raise ValueError("expected 510 inline links and figures")
     expected = {url if url.startswith("https://") else BASE + url for url in md_links}
     if pdf_links != expected or expected != set(profile["uri_targets"]):
         raise ValueError("PDF, Markdown and reviewed link destinations differ")

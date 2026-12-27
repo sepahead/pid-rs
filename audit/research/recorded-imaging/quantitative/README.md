@@ -160,6 +160,8 @@ For Berlin the lower limits on $g,L$ were 1.386293895475 nats and 0.249517483217
 
 ![Berlin, person 1. Reversing four bands gives the fewest errors on 3,284,501 positions with positive relaxation time. The entropy and G2 limits apply to an optimal translation. Source data from Völker. Calculations in pid-rs.](../figures/contrast-bands.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/contrast-bands.png"><img src="../../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 **Read panel A by row.** The time bands run from short to long across the page. The contrast bands run from low to high down the page. Each count gives the number of positions in both bands. Read the largest entries from the upper right to the lower left. Every other positive count is an error under reversal.
 
 **Read panel B from the same zero.** The first bar gives observed errors. The next two give maximum counts guaranteed for a best permutation. The entropy limit needs sufficiently large bands and sufficiently low uncertainty. G2 needs only the two informative means in this finite problem.

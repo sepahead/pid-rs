@@ -34,6 +34,8 @@ This includes both directions. Every legal state returns with its exact suffix, 
 
 ![The first nine bytes form a state with two tokens. A comma and byte 255 remain in the suffix. The second graph shows minimum and maximum state length for each token count.](figures/state-array-bytes.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/state-array-bytes.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 <!-- page -->
 
 ## Why the reader and encoder agree

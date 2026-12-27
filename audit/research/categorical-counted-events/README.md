@@ -24,6 +24,8 @@ Use three occupied keys. In each key the positions mean first source, second sou
 
 ![A fourteen-observation example with counts 2, 5 and 7. Requiring both source 1 and source 2 gives a source count of 7 and a joint count of 2. Allowing either source gives a source count of 14 and a joint count of 9. Both rules have a target count of 9.](figures/counted-event-example.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/counted-event-example.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 If one branch requires both sources 1 and 2, the first two rows match. Thus $U=2+5=7$. Only the first also has the query target, so $V=2$. The complete result in the order $(N,U,T,V)$ is $(14,7,9,2)$. If two branches instead allow source 1 **or** source 2, all three rows match because their first source is zero. The result becomes $(14,14,9,9)$. Adding the two branch counts would incorrectly count the first seven observations twice.
 
 Now query a target label absent from every row. Its target count and joint count are both zero. An absent *complete key* has a different effect. For instance, changing only the query's third source to an unobserved label still leaves all observations in the event “source 1 or source 2” and nine in its intersection with the target. This query has zero empirical weight. Both source and joint counts can still be positive. [Concrete model examples](stock/contract/EventFixtures.lean)

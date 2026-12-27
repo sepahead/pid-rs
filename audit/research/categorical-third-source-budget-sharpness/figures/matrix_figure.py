@@ -70,7 +70,7 @@ def draw(raw):
         "the same row and column counts. M is measured in nats. It sums the absolute values of the five signed mean atoms for which every source group contains source three. The target copies X and source two is constant.")
     add(root, "rect", {"x": 0, "y": 0, "width": 700, "height": 265, "fill": "#FFFFFF"})
     group = add(root, "g", {"font-family": "DejaVu Sans, sans-serif"})
-    label(group, 14, 20, "First source X, middle source constant, third source W, target X. Four observations per table.", 15, color=NAVY)
+    label(group, 14, 20, "Sources X, constant, W. Target copies X. Four observations per table.", 15, color=NAVY)
     for x, name, table, key in zip((38, 385), ("First table", "Second table"), report["counts"], ("first", "second")):
         panel(group, x, name, table, report[key]["exp_four_M"])
     label(group, 14, 229, "M is the sum of the absolute values of the five signed mean atoms whose groups all contain W.", 13)

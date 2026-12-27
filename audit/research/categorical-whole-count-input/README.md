@@ -24,6 +24,8 @@ The file starts with a fixed definition identifier. Its row list contains 1 thro
 
 ![The smallest input has 86 header bytes, one opening bracket, a 70-byte row, one closing bracket and 81 final bytes. Counts one and nine at the same occupied key have equal empirical probabilities and different digit bytes.](figures/count-input-boundaries.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/count-input-boundaries.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 To reproduce the upper panel, give each of the four states one token of one byte and set the count to one. The row has 47 fixed bytes outside the five fields. Its quoted count needs three bytes. Its four states each need five. Its length is $47+3+4\times5=70$ bytes. The header and ending use 86 and 81 bytes. The row brackets use two more, so the complete file uses $86+1+70+1+81=239$ bytes. Each admitted row must satisfy these lower bounds. Every admitted table contains a row. This proves the minimum. The suffix in the figure starts at offset 239 when offsets start at zero.
 
 Changing the only count to nine preserves the probability of one at that key. It changes ASCII digit 49 to digit 57. A reader that kept only normalized probabilities would identify these two different inputs. [Exact original examples](stock/observed/true-reference.txt)

@@ -123,7 +123,7 @@ def print_rows(text, averages, example_rows):
 
 def main():
     a,b = calculate()
-    for path in (HERE/"README.md", PROJECT/"MATHEMATICAL_RESULTS_GUIDE_CURRENT.md"):
+    for path in (HERE/"README.md", PROJECT/"audit/formal/latex/mathematical-results-guide-current/print.md.in"):
         text=path.read_text(encoding="utf-8")
         print_rows(text,a,b)
         for before,after,reason in [(a[0],a[0].replace("0.0633","0.0634"),"mean row"),

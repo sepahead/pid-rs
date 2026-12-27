@@ -22,6 +22,8 @@ Suppose that the source triple 000 occurs twice and 010 occurs once. In file A t
 
 ![Two three-observation files, their counts, and their different signed information products.](figures/count-products.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/count-products.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 Let $N$ denote the number of observations, $U$ the number that match the source rule, $T$ the number with the query target, and $V$ the number satisfying both conditions. The informative factor is $N/U$. Multiplying it once per observation gives $(3/2)^2(3/1)=27/4$ in both files. File A has $T=N$ and $V=U$ at both outcomes. The misinformative product is also $27/4$, so the signed quotient is one. In file B, $T=V$ at both outcomes. The misinformative product is one and the signed quotient is $27/4$.
 
 Taking the natural logarithm of each signed cumulative product and dividing by three gives the respective empirical means, zero and about 0.6365 nats. Logarithms turn multiplication into addition. In file B, source 2 alone already carries this mean. Requiring both sources adds zero after the lower contributions are removed. Page 11 shows the division. [File A](examples/uneven.json) · [File B](examples/revealing.json) · [All exact values in four worked files](examples/checked.json)
@@ -123,6 +125,8 @@ Give each source one bit. It is 1 if that source agrees with the query. A rule i
 
 ![The 20 by 20 grid counts four-source rules. Compare this with the 108 entries for three sources.](figures/count-rules.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/count-rules.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 **Count a second way.** Fix the fourth bit first at zero, then at one. The two remaining tables must each be monotone. Each yes in the first must also be a yes in the second. These conditions suffice because every single-bit change is now covered. There are 129 such ordered pairs of nonconstant three-source rules. Add 20 pairs with first table always no and 20 with second table always yes. One pair occurs twice. Thus $129+20+20-1=168$. Exclude the two constant answers to get 166 rules. [Gutknecht, Wibral and Makkeh, definition 1 and page 7](https://arxiv.org/abs/2008.09535v2)
 
 <!-- page -->
@@ -161,6 +165,8 @@ Choose a stage $s$, zero for cumulative and one for atom. Choose a component $b$
 Take the ordered triples 000 twice and 010 once. The middle source gives the target. For every rule in the figure all alternative groups contain source 2. Thus each selects the two copies together or the single remaining row. The cumulative signed product is $(3/2)^2\,3=27/4$. The other 13 rules each allow at least one group of constant sources. They always match, so their cumulative products are one.
 
 ![Five rules give the same total. Subtraction leaves the full mean at source 2 alone.](figures/middle-source.svg)
+
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/middle-source.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
 **Start with the least restrictive rules.** A rule below another accepts every pattern it accepts. Below any always-matching rule the products are again one. Their atom products therefore stay one by successive division. Each of the five displayed rules includes the contribution from source 2 alone. This is the lowest displayed rule. Its product stays $27/4$. For each of the other four, dividing once by that product leaves one. The two routes to the top do not count source 2 twice.
 
@@ -229,5 +235,7 @@ Take a signed mean atom in nats. A simple rule would set it to zero if its magni
 For each query divide its target fraction among matches by its fraction overall. For the first two queries this is $(1/2)/(2/3)=3/4$ each. For the third and the two new queries the fractions coincide. The atom product is $(3/4)^2=9/16$. The exact mean is $\ln(9/16)/N$. Its magnitude is less than $3\times10^{-18}$ nats. To check this, integrate $1/t$ from $t=1$ to $16/9$. The integrand stays strictly below one after the first endpoint. Thus $\ln(16/9)<7/9$. Divide by $N$.
 
 ![A rounding error at a true zero is larger than a genuine negative mean on another table.](figures/small-sign.svg)
+
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/small-sign.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
 The second value comes from counts. We did not run Rust on the expanded table. Check the product against one before rounding. A negative mean alone says nothing about statistical significance. [Calculation and adverse cases](checks/SMALL.md) · [Replay](checks/small.py)

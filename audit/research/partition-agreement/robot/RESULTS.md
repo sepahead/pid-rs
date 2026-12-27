@@ -2,11 +2,14 @@
 
 Sepehr Mahmoudian · 26 December 2026. Cite the study at its exact commit.
 
-**Keep both descriptions if both are needed.** The best single dictionary
-loses 16 of 47 records. Even a free lookup of position from event loses
-11. This result follows by counting. The new mathematical contribution
-is the guarantee available from two shared-exclusion averages alone.
-It needs no independence assumption.
+**Keep both descriptions if both are needed.** The two files describe
+the same 47 transfers. Each event type may have one position as its
+answer. If each position may serve only one event type, at least
+16 transfers fail. If several event types can use the same answer, at
+least 11 still fail. We choose the answers and count the errors on the
+same records. Direct counting suffices. The project theorem below gives
+a limit on the first error from two information averages when the table
+is unavailable. It does not improve the count or predict new trials.
 
 ## Can one robot record replace the other?
 
@@ -14,17 +17,19 @@ A robot transfers a part. Does the type of collision identify where the part end
 
 ![A one-to-one pairing keeps 31 transfers. Allowing several events to predict the same position keeps 36. Each dot counts one transfer.](../figures/robot-labels.svg)
 
-**Check the pairing first.** Each [file](https://doi.org/10.24432/C5M89N) contains 15 samples per record. Each sample has three force and three torque readings. All $47\times15\times6=4{,}230$ integers agree in order. Rows 45 and 46 are identical within each file. Both have a back collision and a slightly moved part. Interchanging them leaves the counts unchanged. The shared cases and equal measurements were already reported [elsewhere](https://www.mdpi.com/2076-3417/16/21/10719). There are no independent trial identifiers. Keep both records. Never use these two files as independent tests.
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/robot-labels.png"><img src="../../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
+**Check that the files describe the same transfers.** Each [file](https://doi.org/10.24432/C5M89N) contains 15 samples per record. Each sample has three force and three torque readings. All $47\times15\times6=4{,}230$ integers agree in order. Rows 45 and 46 are identical within each file. Both have a back collision and a slightly moved part. Interchanging them leaves the counts unchanged. The shared cases and equal measurements were already reported [elsewhere](https://www.mdpi.com/2076-3417/16/21/10719). There are no independent trial identifiers. Keep both records. Never use these two files as independent tests.
 
 ## Which information should the robot log?
 
 **One-to-one dictionary.** Select at most one cell per row and column of the preceding table. All counts are nonnegative, so any partial choice can be extended to four cells without losing a success. There are $5\times4\times3\times2=120$ full choices. In column order the largest counts are $20,5,4,2$. They sum to 31, an upper limit. OK needs normal, slight movement needs left and lost needs front. Of the three rows with four moved parts, only back remains. Thus exactly one pairing reaches 31. The next best keeps 30. The minimum error count is $47-31=16$. The pairing assigns a front collision to a lost part so that a back collision can use the moved column. This is a way to maximise total agreement. It is a poor account of a front collision considered alone.
 
-**Position from event.** Allow the same answer in several rows. Take each row maximum. This keeps $20+4+4+3+5=36$. The error count falls to 11. The front row recovers two cases. The unpaired right row recovers three. Three rows now use the moved column.
+**Position from event.** Allow the same answer in several rows. Take each row maximum. This keeps $20+4+4+3+5=36$. The error count falls to 11. The front row gains four moved cases and loses two lost cases. The right row gains three. Front, back and right all use moved.
 
 **Event from position.** Select the largest count in each column. This keeps $20+5+4+2=31$. The moved column ties at four for front, back and left. The one-to-one optimum uses back. A fixed guess without the other field keeps 20 in either direction. All these rules cost one per wrong case. A different cost for losing a part requires a different calculation.
 
-**How much does normal operation hide?** All 20 normal transfers have position OK, and no collision has that label. In the 27 collision records alone the one-to-one rule still misses 16. The free position lookup still misses 11. This subgroup was examined after inspecting the full table. Both rules were chosen and scored on these records. These are minimum errors on the table, with no estimate of future accuracy. No sensor signal was used to predict a future transfer.
+**How much does normal operation hide?** All 20 normal transfers have position OK, and no collision has that label. In the 27 collision records alone the one-to-one rule still misses 16. Taking the largest count in each row still misses 11. This subgroup was examined after inspecting the full table. Both rules were chosen and scored on these records. These are minimum errors on the table, with no estimate of future accuracy. No sensor signal was used to predict a future transfer.
 
 **Implication.** If both descriptions are needed, preserve both. The labels alone establish this conclusion by counting. The [new calculation](counts.json) tests a different use of the information bound below.
 

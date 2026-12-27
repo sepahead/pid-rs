@@ -9,7 +9,7 @@ of sensors replace the calculation on each sensor? Both questions require
 us to specify what survives the change.
 
 The [derivations](../../../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#how-many-readings-must-match)
-and [printed pages 63–81](../../../output/pdf/mathematical-results-guide-current.pdf)
+and [printed pages 68–86](../../../output/pdf/mathematical-results-guide-current.pdf)
 give the results. This record identifies the sources, attempts, checks and limits.
 Cite the guide and this record with their containing commit. The input revision was
 `0bac3cd9defb22b41a77a8042d791a23f8fcbdc0`. The [software citation](../../../CITATION.cff)
@@ -111,7 +111,7 @@ error over either constant decision at equal costs.
 Normalize the two error costs to sum to one. The saving is $1/60$ per case.
 Summing only positive differences at occupied pairs would give the false
 upper bound zero. The proved bound is $4/30$ at exact precision. The
-calculation on [page 70](../../../output/pdf/mathematical-results-guide-current.pdf)
+calculation on [page 75](../../../output/pdf/mathematical-results-guide-current.pdf)
 also allows uniform report error. The zero sum permits the addition of the
 same constant to every multiplier of $D$ only on the whole rectangle.
 [Literal counts and rejection case](pooling.py)

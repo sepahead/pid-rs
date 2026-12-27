@@ -7,7 +7,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-GUIDE = ROOT / "MATHEMATICAL_RESULTS_GUIDE_CURRENT.md"
+GUIDE = ROOT / "audit/formal/latex/mathematical-results-guide-current/print.md.in"
 SCOPE = HERE / "SCOPE.md"
 INTRO = "## What did a proof or a test establish?"
 END = "## How far can four atoms move when one input stops varying?"

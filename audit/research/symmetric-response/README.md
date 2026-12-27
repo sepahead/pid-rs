@@ -8,7 +8,7 @@ A recorder can read a neuron's input and a second signal from its surroundings. 
 
 Here partial information decomposition (PID) assigns four contributions to the information in the pair. They are redundancy, the two unique contributions and synergy. Each single input gives redundancy plus its unique contribution. The second input has no information alone. Its unique contribution is therefore about −0.415 bits. Its gain given the first input is its unique contribution plus synergy, which must sum to zero. This gives **positive synergy with no error left to prevent**.
 
-[Calculation and proofs](../../../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#does-more-synergy-mean-fewer-mistakes) · [Illustrated guide, pages 82–93](../../../output/pdf/mathematical-results-guide-current.pdf) · [Review and failures](REVIEW.md) · [Software citation](../../../CITATION.cff). Cite the exact commit used.
+[Calculation and proofs](../../../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#does-more-synergy-mean-fewer-mistakes) · [Illustrated guide, pages 87–98](../../../output/pdf/mathematical-results-guide-current.pdf) · [Review and failures](REVIEW.md) · [Software citation](../../../CITATION.cff). Cite the exact commit used.
 
 ## What changes with the definition?
 
@@ -22,21 +22,27 @@ At fixed group frequencies, MGW redundancy minus BROJA redundancy increases stri
 
 ![Increase in bits at 25 settings and the error probabilities for the best single input and the pair](figures/symmetric-response.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/symmetric-response.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 With one unit per error the best single input ties the pair throughout this family. This compares the minimum number of mistakes. Ties in a row can still change which mistakes occur. A probability forecast is a different task. The union usually moves probabilities toward one half. Scoring those probabilities can give a loss even when the most likely answer stays the same.
 
 ## When does the second reading pay?
 
 Suppose a false alarm costs four units, a miss one and a correct decision zero. If the probability of a positive response is 0.8, each action costs 0.8 in expectation. Above that probability, sound the alarm. Choose silence at equality. Pay for the second input before either reading. Assume known distributions and no effect of buying on the response.
 
-1. **If a report keeps both input–response tables and the joint information**, two different populations can give the same report. In the example below, only the second population justifies a price of 0.003 per observation. The signed MGW redundancy distinguishes these two alternatives. So does one simpler number, the fraction of cases in which the inputs agree. Denote that fraction by *q*. The second value is specified by the equal-information equation on page 88. Its interval is a mathematical enclosure, with no sampling claim.
+1. **If a report keeps both input–response tables and the joint information**, two different populations can give the same report. In the example below, only the second population justifies a price of 0.003 per observation. The signed MGW redundancy distinguishes these two alternatives. So does one simpler number, the fraction of cases in which the inputs agree. Denote that fraction by *q*. The second value is specified by the equal-information equation on page 93. Its interval is a mathematical enclosure, with no sampling claim.
 
 ![Pair forecasts at four observed pairs, with one alarm in the second population](figures/contextual-cost.svg)
+
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/contextual-cost.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
 2. **If the symmetry assumption fails**, even all three pairwise tables and all four averaged contributions under each of these three definitions can agree across populations. Reverse every sign in population A to obtain B. The positive label still means the same event, with the same cost for a miss. Either single input gives 32 units of loss. In A only the first row calls for an alarm. The two false alarms and 18 misses cost 26. In B no row calls for an alarm. Buying the second reading for four units across the 64 cases leaves a net saving of two units in A and adds four units to the cost in B.
 
 ![All outcomes of two 64-case populations with identical averaged decompositions and different purchase decisions](figures/equal-information.svg)
 
-**What to keep.** For these decisions the full counts suffice. For fair signs with fixed pairwise tables, one further number also suffices. Average the product of all three signs. Here that average is one eighth in A and minus one eighth in B. Page 91 derives the probability of every cell from the pairwise tables and this number. For a real alarm, establish the label, price, sampling scheme and error costs before testing on new episodes. These constructed distributions give no evidence of a learned response, a causal influence or a deployment gain.
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/equal-information.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
+**What to keep.** For these decisions the full counts suffice. For fair signs with fixed pairwise tables, one further number also suffices. Average the product of all three signs. Here that average is one eighth in A and minus one eighth in B. Page 96 derives the probability of every cell from the pairwise tables and this number. For a real alarm, establish the label, price, sampling scheme and error costs before testing on new episodes. These constructed distributions give no evidence of a learned response, a causal influence or a deployment gain.
 
 ## Rust implementation and computational cost
 

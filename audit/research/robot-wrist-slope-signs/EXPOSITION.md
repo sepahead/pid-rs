@@ -11,6 +11,8 @@
 
 ![LP1 to LP5 are five learning problems. Both conditional information gains for the recorded z components of force and torque are positive in each task. Comparing the best single sign with both signs gives 38 and 42 correct in LP1, 21 and 22 in LP2, 24 and 24 in LP3, 72 and 72 in LP4, and 49 and 52 in LP5.](figures/information-and-decisions.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/information-and-decisions.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 The figure compares changes in class probabilities with changes in the most frequent class. Each row uses the original labels and record count for one task. Some rows use the same underlying measurements.
 
 <!-- page -->

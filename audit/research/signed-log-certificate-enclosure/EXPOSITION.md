@@ -113,6 +113,8 @@ A producer supplies an interval for the same mean information. The interval test
 
 ![Two roles of outward logarithm bounds, with partial sums and an exact containment failure](figures/intervals.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/intervals.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 The left panel uses $x=1/3$ and $b=4$. The bar after the third included term ends at 15. One further unit gives the final upper endpoint 16. The circles mark the exact scaled partial sums. They are distinct from the stored integer endpoints.
 
 In the right panel take $t=2^{-2048}$, $Q=1+t$, $N=1$. The interval $[0,t]$ is valid because $0<\ln(1+t)<t$ for every $t>0$. Its endpoints meet this panel's representation rule and its width is comfortably below $2^{-160}$. In units of $2^{-2048}$ the true value lies strictly between grid points zero and one. The verifier at $p=2048$ gives $[0,2t]$. At each of its six earlier precisions its upper endpoint is $2^{-p}>t$. Every computed interval contains the true value and every one fails the producer-containment test. This scalar counterexample comes from the original reported finite schedule. Its existence does not require an empirical count table with this product. [Published schedule example and second limit](../three-source-six-certificate-observations/check_schedule.py)
@@ -298,6 +300,8 @@ $$
 The outer interval has width $1/324$. The inner interval has width $1/4860$, one fifteenth as large. The count verifier still uses its stated integer allowance. This example concerns the real error before rounding.
 
 ![The wider and narrower rational intervals for the same full logarithm error. Positions use the same linear scale.](figures/remainder-bounds.svg)
+
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/remainder-bounds.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
 A larger divisor can give a false upper bound. At $J=1$ and $x=1/2$, replacing $m=3$ by four in $U_J$ would give $1/24$. The first two omitted positive terms already sum to $1/24+1/160=23/480>1/24$. The finite check evaluates three rational enclosures at 24 specified inputs. It also verifies this counterexample. [Inputs, outputs and reproduction](EVIDENCE.md)
 

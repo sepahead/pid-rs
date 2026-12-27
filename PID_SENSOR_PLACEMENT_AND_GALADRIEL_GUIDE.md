@@ -38,6 +38,8 @@ a strong detector or placement optimizer may need no PID at all.
 
 ![Current Galadriel use and the separate proposed placement research lane.](audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/current-versus-proposed.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/current-versus-proposed.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 ## 1. Claim map
 
 The labels in this document have fixed meanings.
@@ -882,6 +884,8 @@ unequal costs, estimated gains or placement-dependent observation laws.
 
 ![Compare feasible locations on task loss. Use PID to examine the shortlisted sensors.](audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/placement-evidence-funnel.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/placement-evidence-funnel.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 ### 4.3 Recommended decision rule
 
 Use four stages:
@@ -1207,6 +1211,8 @@ Required outputs are more than atoms:
 - results on outer held-out sites, days, and missions, including negative results.
 
 ![Define the source labels before evaluation. Changes to the coding can change what the atoms measure.](audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/measurement-to-estimand.svg)
+
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/measurement-to-estimand.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
 ## 7. Rust implementation and computational cost
 
@@ -1606,6 +1612,8 @@ $-0.178691053+0.180249065=0.001558012$ nats: a substantial positive synergy
 nearly cancels against negative unique $\mathrm{CO}_2$ information.
 
 ![Later-recording signed MGW terms and their small CMI remainder, on one common linear scale in nats. These are descriptive categorical values.](audit/formal/latex/figures/real-occupancy-sensors/signed-cancellation.svg)
+
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/signed-cancellation.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
 Both probability predictors were fitted on training only. Each bin or bin-pair
 uses $(\mathrm{occupied}+1)/(\mathrm{total}+2)$; an unseen training cell predicts $1/2$. Their later

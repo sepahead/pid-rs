@@ -11,7 +11,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITION = ROOT / "audit/formal/latex/mathematical-results-guide-current/edition.json"
-EXPECTED = "e6a5f55cefbb63f3670516bff16e95a3643b6b848c9fc492c7c2319ba4bd2080"
+EXPECTED = "23fc26d5a30e7ee809317e1ed7ebfea211eb241f55be6c046ebbde355642de17"
 KEYS = {"edition", "scope", "inputs", "pdf_sha256", "pdfinfo",
         "embedded_font_entries", "page_text", "uri_targets"}
 FIELDS = {"Author", "Encrypted", "JavaScript", "Page size", "Pages", "Subject", "Tagged", "Title"}
@@ -34,21 +34,21 @@ def decode(raw):
     profile = json.loads(raw, object_pairs_hook=unique)
     require(type(profile) is dict and set(profile) == KEYS, "publication fields")
     inputs = profile["inputs"]
-    require(type(inputs) is dict and len(inputs) == 2686 and all(
+    require(type(inputs) is dict and len(inputs) == 2865 and all(
         type(digest) is str and re.fullmatch("[0-9a-f]{64}", digest)
         for digest in inputs.values()), "publication inputs")
     fields = profile["pdfinfo"]
-    require(type(fields) is dict and set(fields) == FIELDS and fields["Pages"] == "240",
+    require(type(fields) is dict and set(fields) == FIELDS and fields["Pages"] == "245",
             "publication metadata")
     fonts = profile["embedded_font_entries"]
     require(type(fonts) is int and fonts == 89, "publication font count")
     pages = profile["page_text"]
-    require(type(pages) is list and len(pages) == 240 and all(
+    require(type(pages) is list and len(pages) == 245 and all(
         type(row) is list and row and all(type(phrase) is str and phrase.strip() for phrase in row)
-        for row in pages) and sum(map(len, pages)) == 831, "publication phrases")
+        for row in pages) and sum(map(len, pages)) == 841, "publication phrases")
     urls = profile["uri_targets"]
     require(type(urls) is list and all(type(s) is str for s in urls)
-            and len(urls) == len(set(urls)) == 321, "publication destinations")
+            and len(urls) == len(set(urls)) == 322, "publication destinations")
     require(sha256(raw).hexdigest() == EXPECTED, "unreviewed publication record")
     return profile
 
@@ -78,8 +78,8 @@ def self_test():
         ("inputs", {k: v for k, v in profile["inputs"].items() if k != "README.md"}, "inputs"),
         ("pdfinfo", {}, "metadata"),
         ("embedded_font_entries", 89.0, "font count"),
-        ("page_text", [[] for _ in range(240)], "phrases"),
-        ("uri_targets", [profile["uri_targets"][0]] * 321, "destinations"),
+        ("page_text", [[] for _ in range(245)], "phrases"),
+        ("uri_targets", [profile["uri_targets"][0]] * 322, "destinations"),
     ):
         reject(json.dumps(profile | {key: value}).encode(), "publication " + reason)
     reject(raw.replace(profile["pdf_sha256"].encode(), b"0"*64), "unreviewed publication record")
@@ -87,7 +87,7 @@ def self_test():
     # The two constant ordered samples of four independent binary draws.
     p = Fraction(1, 3)
     probability = p**4 + (1 - p)**4
-    guide = "MATHEMATICAL_RESULTS_GUIDE_CURRENT.md"
+    guide = "audit/formal/latex/mathematical-results-guide-current/print.md.in"
     text = (ROOT / guide).read_bytes()
     correct = f"(1-p)^4+p^4={probability}".encode()
     require(text.count(correct) == 1, "sample probability in the guide")

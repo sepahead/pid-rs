@@ -56,6 +56,8 @@ estimate can add nothing to a decision.
 
 ![Separate evidence connections, an optional formal branch, and distinct inference and task-use questions.](output/figures/research-evidence-edges-20261010.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/research-evidence-edges-20261010.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 The figure is a reading map, not a mandatory pipeline or a claim that its
 connections have passed. Exploratory computation need not start with a new
 formal proof; descriptive task scoring need not assert population inference. Exact

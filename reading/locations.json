@@ -1,0 +1,396 @@
+{
+  "DEPENDENCY_COLORED_SXPID_CONCENTRATION.md": [
+    "article",
+    [
+      "audit/formal/latex/figures/dependency-colored-sxpid/width-three-color-chain.svg"
+    ]
+  ],
+  "NUMERICAL_ASSURANCE.md": [
+    "article",
+    [
+      "audit/formal/latex/figures/numerical-assurance/represented-sum-boundary.svg",
+      "audit/formal/latex/figures/numerical-assurance/quantizer-cardinality.svg"
+    ]
+  ],
+  "PID_DISCOVERY_VERIFICATION_AND_DURABILITY_BLUEPRINT.md": [
+    "print",
+    [
+      "audit/formal/latex/figures/pid-discovery-verification-and-durability-blueprint/semantic-transfer-firewall-source-card.svg",
+      "audit/formal/latex/figures/pid-discovery-verification-and-durability-blueprint/semantic-transfer-firewall-pid-card.svg",
+      "audit/formal/latex/figures/pid-discovery-verification-and-durability-blueprint/durable-promotion-state-machine-stages.svg",
+      "audit/formal/latex/figures/pid-discovery-verification-and-durability-blueprint/durable-promotion-state-machine-storage.svg"
+    ]
+  ],
+  "PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md": [
+    "article",
+    [
+      "audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/current-versus-proposed.svg",
+      "audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/placement-evidence-funnel.svg",
+      "audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/measurement-to-estimand.svg",
+      "audit/formal/latex/figures/real-occupancy-sensors/signed-cancellation.svg"
+    ]
+  ],
+  "README.md": [
+    "article",
+    [
+      "audit/research/partition-agreement/figures/robot-labels.svg",
+      "audit/research/partition-agreement/figures/renaming.svg",
+      "audit/research/categorical-decoded-inversion/figures/small-sign.svg",
+      "audit/research/result-map/research-routes.svg",
+      "audit/research/result-map/research-decisions.svg"
+    ]
+  ],
+  "RESEARCH_PROCESS_EVIDENCE_2026_10_10.md": [
+    "article",
+    [
+      "output/figures/research-evidence-edges-20261010.svg"
+    ]
+  ],
+  "SXPID3_SOURCE_MARGINAL_AND_BOUNDED_AUDIT.md": [
+    "article",
+    [
+      "audit/formal/latex/figures/sxpid3-source-marginal-and-bounded-audit/audit-coordinate-crosswalk.svg",
+      "audit/formal/latex/figures/sxpid3-source-marginal-and-bounded-audit/source-cylinder-factorization.svg"
+    ]
+  ],
+  "audit/evidence/dnf-order-formal-verification-2026-09-05/history/exposition-before-acceptance/EXPOSITION.md": [
+    "archive",
+    [
+      "audit/evidence/dnf-order-formal-verification-2026-09-05/history/exposition-before-acceptance/event-order.svg"
+    ]
+  ],
+  "audit/evidence/finite-target-copy-mgw-synergy.md": [
+    "archive",
+    [
+      "audit/formal/latex/figures/mgw-target-copy/event-union.svg"
+    ]
+  ],
+  "audit/evidence/mgw-fixed-world-added-information-2026-09-09.md": [
+    "archive",
+    [
+      "audit/formal/latex/figures/mgw-fixed-world/mgw-matched-comparison.svg",
+      "audit/formal/latex/figures/mgw-fixed-world/observation-maps.svg",
+      "audit/formal/latex/figures/mgw-fixed-world/shared-exclusion-events.svg"
+    ]
+  ],
+  "audit/evidence/post-publication-custody-2026-09-02.md": [
+    "archive",
+    [
+      "audit/formal/figures/post-publication-custody/state.pdf"
+    ]
+  ],
+  "audit/evidence/real-occupancy-sensors-example-2026-09-08.md": [
+    "archive",
+    [
+      "audit/formal/latex/figures/real-occupancy-sensors/recording-roles.svg",
+      "audit/formal/latex/figures/real-occupancy-sensors/signed-cancellation.svg",
+      "audit/formal/latex/figures/real-occupancy-sensors/or-event-pooling.svg"
+    ]
+  ],
+  "audit/formal/latex/prefix-mgw-mean/body.expected.md": [
+    "archive",
+    [
+      "audit/formal/latex/prefix-mgw-mean/retained-rank.pdf"
+    ]
+  ],
+  "audit/formal/lean-prefix-mgw-bias/EXPOSITION.md": [
+    "print",
+    [
+      "audit/formal/lean-prefix-mgw-bias/figures/signed-tail-envelope.svg",
+      "audit/formal/lean-prefix-mgw-bias/figures/overlapping-query-moment.svg",
+      "audit/formal/lean-prefix-mgw-bias/figures/independence-horizon-one.svg"
+    ]
+  ],
+  "audit/formal/lean-prefix-mgw-bias/archive/predecessor-package-2026-09-08/EXPOSITION.md": [
+    "archive",
+    [
+      "audit/formal/lean-prefix-mgw-bias/archive/predecessor-package-2026-09-08/figures/signed-tail-envelope.svg",
+      "audit/formal/lean-prefix-mgw-bias/archive/predecessor-package-2026-09-08/figures/overlapping-query-moment.svg",
+      "audit/formal/lean-prefix-mgw-bias/archive/predecessor-package-2026-09-08/figures/independence-horizon-one.svg"
+    ]
+  ],
+  "audit/formal/lean-prefix-mgw-mean/EXPOSITION.current.md": [
+    "print",
+    [
+      "audit/formal/lean-prefix-mgw-mean/retained-rank.svg"
+    ]
+  ],
+  "audit/formal/lean-prefix-mgw-mean/EXPOSITION.md": [
+    "archive",
+    [
+      "audit/formal/lean-prefix-mgw-mean/retained-rank.svg"
+    ]
+  ],
+  "audit/formal/lean-stopped-prefix-probability/EXPOSITION.md": [
+    "print",
+    [
+      "audit/formal/lean-stopped-prefix-probability/figures/first-hit-and-prefix-return.svg"
+    ]
+  ],
+  "audit/formal/lean-sx-dnf-order/EXPOSITION.md": [
+    "print",
+    [
+      "audit/formal/lean-sx-dnf-order/event-order.svg"
+    ]
+  ],
+  "audit/research/angular-four-moment-radius/EXPOSITION.md": [
+    "article",
+    [
+      "audit/research/angular-four-moment-radius/figures/radius-bracket.svg"
+    ]
+  ],
+  "audit/research/angular-quadrature-grid/EXPOSITION.md": [
+    "article",
+    [
+      "audit/research/angular-quadrature-grid/figures/angular-grid-coverage.svg"
+    ]
+  ],
+  "audit/research/angular-ray-monotonicity/EXPOSITION.md": [
+    "article",
+    [
+      "audit/research/angular-ray-monotonicity/figures/angular-ray-thresholds.svg"
+    ]
+  ],
+  "audit/research/angular-truncation-extremum/EXPOSITION.md": [
+    "article",
+    [
+      "audit/research/angular-truncation-extremum/figures/angular-truncation-directions.svg"
+    ]
+  ],
+  "audit/research/angular-unit-boundary/EXPOSITION.md": [
+    "article",
+    [
+      "audit/research/angular-unit-boundary/figures/angular-boundary-decisions.svg"
+    ]
+  ],
+  "audit/research/categorical-agreement-and-test-size/README.md": [
+    "article",
+    [
+      "audit/research/categorical-agreement-and-test-size/figures/query-agreement.svg"
+    ]
+  ],
+  "audit/research/categorical-agreement-and-test-size/noisy-parity/README.md": [
+    "article",
+    [
+      "audit/research/categorical-agreement-and-test-size/noisy-parity/figures/counts-and-implications.svg"
+    ]
+  ],
+  "audit/research/categorical-count-order/README.md": [
+    "article",
+    [
+      "audit/research/categorical-count-order/figures/count-order-chains.svg"
+    ]
+  ],
+  "audit/research/categorical-counted-events/README.md": [
+    "article",
+    [
+      "audit/research/categorical-counted-events/figures/counted-event-example.svg"
+    ]
+  ],
+  "audit/research/categorical-decoded-inversion/README.md": [
+    "article",
+    [
+      "audit/research/categorical-decoded-inversion/figures/count-products.svg",
+      "audit/research/categorical-decoded-inversion/figures/count-rules.svg",
+      "audit/research/categorical-decoded-inversion/figures/middle-source.svg",
+      "audit/research/categorical-decoded-inversion/figures/small-sign.svg"
+    ]
+  ],
+  "audit/research/categorical-decoded-product-checks/README.md": [
+    "article",
+    [
+      "audit/research/categorical-decoded-product-checks/figures/negative-atom.svg"
+    ]
+  ],
+  "audit/research/categorical-state-arrays/README.md": [
+    "article",
+    [
+      "audit/research/categorical-state-arrays/figures/state-array-bytes.svg"
+    ]
+  ],
+  "audit/research/categorical-state-token/README.md": [
+    "article",
+    [
+      "audit/research/categorical-state-token/figures/quoted-token-boundaries.svg"
+    ]
+  ],
+  "audit/research/categorical-target-replacement/README.md": [
+    "article",
+    [
+      "audit/research/categorical-target-replacement/figures/replacement-thresholds.svg"
+    ]
+  ],
+  "audit/research/categorical-third-source-budget-sharpness/EXPOSITION.md": [
+    "article",
+    [
+      "audit/research/categorical-third-source-budget-sharpness/figures/positive-budget-gap.svg",
+      "audit/research/categorical-third-source-budget-sharpness/figures/copy-target-counts.svg"
+    ]
+  ],
+  "audit/research/categorical-whole-count-input/README.md": [
+    "article",
+    [
+      "audit/research/categorical-whole-count-input/figures/count-input-boundaries.svg"
+    ]
+  ],
+  "audit/research/component-bounds/README.md": [
+    "article",
+    [
+      "audit/research/component-bounds/figures/component-precision.svg"
+    ]
+  ],
+  "audit/research/dendritic-stimulus-resolution/README.md": [
+    "article",
+    [
+      "audit/research/dendritic-stimulus-resolution/figures/stimulus-settings.svg",
+      "audit/research/dendritic-stimulus-resolution/figures/five-contributions.svg",
+      "audit/research/dendritic-stimulus-resolution/figures/prediction-gain.svg"
+    ]
+  ],
+  "audit/research/embodied-sensor-utility/EXPOSITION.md": [
+    "print",
+    [
+      "audit/research/embodied-sensor-utility/figures/loss-gap.svg",
+      "audit/research/embodied-sensor-utility/figures/availability-weighted-gain.svg",
+      "audit/research/embodied-sensor-utility/figures/signed-atoms-and-sensor-value.svg",
+      "audit/research/embodied-sensor-utility/figures/sensor-data-to-evidence.svg"
+    ]
+  ],
+  "audit/research/embodied-sensor-utility/OVERVIEW.md": [
+    "print",
+    [
+      "audit/research/embodied-sensor-utility/figures/signed-atoms-and-sensor-value.svg"
+    ]
+  ],
+  "audit/research/finite-prefix-mgw-gradient/EXPOSITION.md": [
+    "print",
+    [
+      "audit/research/finite-prefix-mgw-gradient/figures/prefix-score-experiment.svg"
+    ]
+  ],
+  "audit/research/independent-categorical-order/README.md": [
+    "article",
+    [
+      "audit/research/independent-categorical-order/figures/product-source-counts.svg"
+    ]
+  ],
+  "audit/research/independent-label-shared-exclusions/README.md": [
+    "article",
+    [
+      "audit/research/independent-label-shared-exclusions/figures/label-gap.svg"
+    ]
+  ],
+  "audit/research/nested-categorical-sources/EXPOSITION.md": [
+    "article",
+    [
+      "audit/research/nested-categorical-sources/figures/partitions-and-margin.svg"
+    ]
+  ],
+  "audit/research/partition-agreement/README.md": [
+    "article",
+    [
+      "audit/research/partition-agreement/figures/renaming.svg",
+      "audit/research/partition-agreement/figures/matching.svg",
+      "audit/research/partition-agreement/figures/robot-labels.svg",
+      "audit/research/partition-agreement/figures/spike-agreement.svg"
+    ]
+  ],
+  "audit/research/partition-agreement/robot/RESULTS.md": [
+    "article",
+    [
+      "audit/research/partition-agreement/figures/robot-labels.svg"
+    ]
+  ],
+  "audit/research/recorded-imaging/README.md": [
+    "article",
+    [
+      "audit/research/recorded-imaging/figures/trace-forecast.svg",
+      "audit/research/recorded-imaging/figures/stored-action.svg",
+      "audit/research/recorded-imaging/figures/face-forecast.svg"
+    ]
+  ],
+  "audit/research/recorded-imaging/quantitative/README.md": [
+    "article",
+    [
+      "audit/research/recorded-imaging/figures/contrast-bands.svg"
+    ]
+  ],
+  "audit/research/recorded-light-and-motion/README.md": [
+    "print",
+    [
+      "audit/research/recorded-light-and-motion/figures/measured-light-and-motion.svg"
+    ]
+  ],
+  "audit/research/result-map/README.md": [
+    "article",
+    [
+      "audit/research/result-map/research-routes.svg",
+      "audit/research/result-map/research-decisions.svg"
+    ]
+  ],
+  "audit/research/robot-wrist-copied-target/README.md": [
+    "article",
+    [
+      "audit/research/robot-wrist-copied-target/figures/force-copy-atoms.svg"
+    ]
+  ],
+  "audit/research/robot-wrist-slope-signs/EXPOSITION.md": [
+    "article",
+    [
+      "audit/research/robot-wrist-slope-signs/figures/information-and-decisions.svg"
+    ]
+  ],
+  "audit/research/sensor-decisions/README.md": [
+    "article",
+    [
+      "audit/research/sensor-decisions/reports.svg"
+    ]
+  ],
+  "audit/research/signed-log-certificate-enclosure/EXPOSITION.md": [
+    "article",
+    [
+      "audit/research/signed-log-certificate-enclosure/figures/intervals.svg",
+      "audit/research/signed-log-certificate-enclosure/figures/remainder-bounds.svg"
+    ]
+  ],
+  "audit/research/signed-motion-marginal-envelopes/README.md": [
+    "article",
+    [
+      "audit/research/signed-motion-marginal-envelopes/figures/motion-groups.svg"
+    ]
+  ],
+  "audit/research/source-coupling-compression/EXPOSITION.md": [
+    "print",
+    [
+      "audit/research/source-coupling-compression/figures/allocation-comparison.svg",
+      "audit/research/source-coupling-compression/figures/prediction-comparison-v2.svg",
+      "audit/research/source-coupling-compression/figures/office-recoding.svg"
+    ]
+  ],
+  "audit/research/strict-neighbour-count-geometry/README.md": [
+    "print",
+    [
+      "audit/research/strict-neighbour-count-geometry/figures/counts-and-distances.svg"
+    ]
+  ],
+  "audit/research/symmetric-response/README.md": [
+    "article",
+    [
+      "audit/research/symmetric-response/figures/symmetric-response.svg",
+      "audit/research/symmetric-response/figures/contextual-cost.svg",
+      "audit/research/symmetric-response/figures/equal-information.svg"
+    ]
+  ],
+  "audit/research/three-source-supported-states/README.md": [
+    "article",
+    [
+      "audit/research/three-source-supported-states/signed-order.svg"
+    ]
+  ],
+  "audit/research/two-source-synergy-bound-example/README.md": [
+    "print",
+    [
+      "audit/research/two-source-synergy-bound-example/support-bounds.svg"
+    ]
+  ]
+}

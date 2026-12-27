@@ -257,6 +257,8 @@ $$
 
 ![The 108-object vector is an audit expansion of the 18-position three-source lattice. The 166 positions belong to a separate four-source lattice.](audit/formal/latex/figures/sxpid3-source-marginal-and-bounded-audit/audit-coordinate-crosswalk.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/audit-coordinate-crosswalk.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 The exact audit registry is
 
 $$
@@ -516,6 +518,8 @@ I^{\mathrm{net}}_{\{\{1,2,3\}\}}:0\longrightarrow\log2.
 $$
 
 ![The source-column totals remain fixed while target allocation changes. The averaged informative component is preserved, but the target-conditioned components are not preserved in general.](audit/formal/latex/figures/sxpid3-source-marginal-and-bounded-audit/source-cylinder-factorization.svg)
+
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/source-cylinder-factorization.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
 This is not a missing proof for minus/net invariance. It is a counterexample to that invariance.
 

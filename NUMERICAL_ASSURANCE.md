@@ -194,6 +194,8 @@ bit patterns. The right side is one correctly rounded binary64 value, not an exa
 ![From represented inputs to one rounded result. The exact-accumulator claim begins only after the
 input bit patterns exist.](audit/formal/latex/figures/numerical-assurance/represented-sum-boundary.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/represented-sum-boundary.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 *Figure 1 — Scope of the exact-reduction result. Statistical estimation and earlier floating-point
 evaluation occur before the boundary on the left. The accumulator then sums the supplied finite
 binary64 operands exactly and rounds once, ties to even. This is one component sum in categorical SxPID. The signed value also
@@ -861,6 +863,8 @@ Only the observed set is populated by those rows, and none of the three sets is 
 claim.
 
 ![Nominal, reachable, and observed label sets are nested but have different meanings.](audit/formal/latex/figures/numerical-assurance/quantizer-cardinality.svg)
+
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/quantizer-cardinality.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
 *Figure 2 — Three finite-sample cardinalities for one fitted quantizer. Nominal labels are requested
 by the configuration, reachable labels have at least one finite binary64 preimage under the fitted

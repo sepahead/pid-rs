@@ -574,7 +574,18 @@ Use the [commands and their scope](MAINTAINER_REFERENCE.md#build--test--lint-mir
 When a change affects a result, method, limitation, or linked report described in the root README,
 update that entry in the same change. Check its number, method identity, source revision, and link
 against the files that will be published. Keep the [reading index](READING_INDEX.md)
-paired with the declared report sources. A report, claim, executable, study or
+paired with the declared report sources. For the two current guides
+edit the [results input](audit/formal/latex/mathematical-results-guide-current/print.md.in)
+or [foundations input](audit/formal/latex/mathematical-foundations/print.md.in).
+Keep the September and November inputs at their original bytes. Follow
+the [reproduction steps](reading/reproduction.md) for all formats.
+Preserve existing links when splitting a long guide. Compare the equations
+and figures in each rendered chapter with the corresponding print pages.
+A link can resolve while a hosting service omits the body of the file.
+Check both themes. Every new figure needs a caption, a large view that
+opens from the caption and a reproducible drawing with the source data.
+Test the source and zoom destinations against the same figure.
+State which records remain historical and link to their corrected versions. A report, claim, executable, study or
 entry point can be missing even when every existing link resolves. Stage both
 guides and the affected paths. Run the [guide and example checks](scripts/README.md#reader-guide).
 For release-specific commands test the actual release. For current examples
@@ -584,7 +595,11 @@ check the [count table](README.md#what-the-counts-mean) and [scope](audit/resear
 Update the topic register, both guides, maps and checks together. Recount each
 label from the source in both Python modes with [the count check](audit/research/result-map/counts.py).
 A project derivation may repeat a known result. A theorem can include several
-bounds. Explain the counting rule. Keep formal dependencies, solver obligations,
+bounds. Explain the counting rule. Explain whether a count covers a selection,
+a complete set of files, occurrences on paper or distinct statements with a
+specified meaning. When showing project derivations and prior work, show
+their overlap and every remaining entry. Never count examples, failed
+attempts or copies of a proof as separate confirmed results. Keep formal dependencies, solver obligations,
 statements and reports separate. Repeat the affected proofs and negative tests.
 Use the [line register](audit/research/result-map/LEAN.md) to find the formal
 declaration. Compare its actual hypotheses and conclusion with the

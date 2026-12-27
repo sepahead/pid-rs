@@ -124,7 +124,7 @@ python3 -I -B -c \
 }
 for path in \
     "$BUILDER" \
-    "$ROOT/MATHEMATICAL_RESULTS_GUIDE.md" \
+    "$ROOT/MATHEMATICAL_RESULTS_GUIDE_2026_09.md.in" \
     "$ROOT/audit/formal/latex/mathematical-results-guide/header.tex" \
     "$ROOT/audit/formal/latex/mathematical-results-guide/filter.lua" \
     "$ROOT/audit/formal/latex/mathematical-results-guide/tagpdf-openaction-compat.tex" \

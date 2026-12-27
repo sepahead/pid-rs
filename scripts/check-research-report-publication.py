@@ -27,8 +27,8 @@ REPORTS = {
         'What a recorded light level adds to a motion comparison', '6', 4,
         'Sepehr Mahmoudian 27 November 2026'),
     'mathematical-foundations-reader': (
-        'Mathematical results in pid-rs', '28', 9,
-        'Sepehr Mahmoudian Revised 27 November 2026'),
+        'Mathematical foundations of shared exclusions', '33', 4,
+        'Sepehr Mahmoudian Revised 27 December 2026'),
     'categorical-agreement-noisy-parity': (
         'When two source rules give the same target distribution', '4', 4,
         'Sepehr Mahmoudian 26 November 2026'),
@@ -67,10 +67,10 @@ REPORTS = {
         'Sepehr Mahmoudian 26 November 2026'),
     'categorical-third-source-budget-sharpness': (
         'When a third-source information bound is attained', '11', 4,
-        'Sepehr Mahmoudian 25 November 2026'),
+        'Sepehr Mahmoudian 27 December 2026'),
     'robot-wrist-copied-target': (
         'When a robot wrist signal is also the target', '6', 3,
-        'Sepehr Mahmoudian 26 November 2026'),
+        'Sepehr Mahmoudian 27 December 2026'),
     'categorical-state-arrays': (
         'Where does a categorical state end?', '5', 3,
         'Sepehr Mahmoudian 25 November 2026'),

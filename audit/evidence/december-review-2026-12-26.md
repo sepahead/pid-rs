@@ -1,5 +1,9 @@
 # Can we tell which results change a decision?
 
+**Reading note.** Page numbers in this review refer to the
+[240-page edition at 1b8faa3a](https://github.com/sepahead/pid-rs/blob/1b8faa3af089abda6bdfdc55502ba9afeda09a5c/output/pdf/mathematical-results-guide-current.pdf).
+The [later review](web-and-print-2026-12-27.md) gives the current page numbers.
+
 **Sepehr Mahmoudian · review of 26–27 December 2026.** Cite the containing
 revision. [Software citation](../../CITATION.cff) · [Results and
 calculations](../../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) ·

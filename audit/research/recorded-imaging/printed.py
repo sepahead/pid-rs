@@ -119,7 +119,7 @@ def main():
             and all(len(new_wins[k]) == len(winners[k]) for k in ("era", "eri")), "timing")
     require(counts == {(True, False): 32, (True, True): 10,
                        (False, True): 8, (False, False): 14}, "paired fish outcomes")
-    text = (HERE.parents[2] / "MATHEMATICAL_RESULTS_GUIDE_CURRENT.md").read_text()
+    text = (HERE.parents[2] / "audit/formal/latex/mathematical-results-guide-current/print.md.in").read_text()
     check(text, rows, counts)
     refuse("human cases", face_rows, {k: v for k, v in humans.items() if k != "f2pi"})
     refuse("fish cases", fish, {k: v for k, v in animals.items() if k != "z00"})

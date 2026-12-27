@@ -7,18 +7,22 @@ clusters found by two programs. A case must be the same cell in the
 two records. A **renaming** is one dictionary of label pairs for the
 whole table. Each label on either side gets at most one partner. Score
 one error for every case outside the chosen pairs, including labels
-without a partner. Keep case identities fixed. A **free lookup** gives
-one answer per input label and allows several inputs to give the same
-answer.
+without a partner. Keep case identities fixed. To recover one label from the other, give
+one answer per input label. Different inputs can now have the same
+answer. A rule with access to the whole count table can select a
+largest count in each input row. A tie gives the same number correct
+whichever of the tied labels it selects.
 
 ![Changing names, merging groups and splitting a group on the same four cases.](figures/renaming.svg)
+
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/renaming.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
 **An example.** Record A, A, B, C as 7, 7, 9, 9. Use 7 for A and
 9 for B. The last case fails. Giving 9 to C instead loses the third
 case. The best error is one in four. Now record 7, 8, 9, 4.
 A one-to-one pairing can use only one of 7 and 8 for A. The best
-error remains one in four. A free lookup can recover all four originals
-in this second example.
+error remains one in four. Allowing 7 and 8 both to mean A
+recovers all four originals in this second example.
 
 **Where this question arises.** [Lin and colleagues](https://doi.org/10.1038/s41374-021-00639-w)
 used the best one-to-one agreement to score clusters of single cells.
@@ -29,7 +33,7 @@ perfect agreement when every physical channel is wrong.
 
 **Project result.** The **sharp bound on disagreement after relabelling** converts two informative components of categorical shared exclusions into an upper limit on this error. A four-observation example separates that limit from all marginal and joint entropies of the two sources. The full counts give the exact answer directly. In the network application the identity of the affected channels still matters.
 
-[Proof, equality cases and applications](../../../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#can-two-records-agree-after-relabelling) · [Illustrated guide, pages 94–113](../../../output/pdf/mathematical-results-guide-current.pdf) · [Review, alternatives and failures](REVIEW.md) · [Software citation](../../../CITATION.cff). Cite the exact study commit and the original methods separately.
+[Proof, equality cases and applications](../../../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#can-two-records-agree-after-relabelling) · [Illustrated guide, pages 99–118](../../../output/pdf/mathematical-results-guide-current.pdf) · [Review, alternatives and failures](REVIEW.md) · [Software citation](../../../CITATION.cff). Cite the exact study commit and the original methods separately.
 
 ## What was already known?
 
@@ -52,6 +56,8 @@ The definition supplies a number in nats. It does not choose distinct partners f
 
 ![The two four-case tables and a best matching for each.](figures/matching.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/matching.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 In both tables above, the row counts and the column counts are 1, 1 and 2, and all four occupied cells have count one. The entropies alone cannot certify a tolerance of two errors per five cases. In the second table the four ratios inside the logarithm have product 9, so its upper limit is $\ln(9)/(4\ln4)$. It is strictly below two fifths because $9^5<4^8$. In the first table two cases must fail. A large upper limit alone cannot prove failure.
 
 **Limits of the result.** The direct matching uses the table and wins on precision. If the task is to guess one input from the other, a many-to-one guess can outperform every permutation. Even both unique means together need not determine $e$. The [examples](../../../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#what-remains-unknown-from-the-two-unique-parts) show the remaining ambiguity and how close to equality one can come as alphabet sizes increase. The contribution here is the relationship and its analysis. No first-in-literature, new PID definition or speed record is claimed.
@@ -71,11 +77,15 @@ errors arise and why this does not establish a future error rate.
 
 ![A best one-to-one dictionary uses four cells. A separate position guess in each row can keep five more cases.](figures/robot-labels.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/robot-labels.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 ## Application to spike delivery
 
 The [archived NEST and MUSIC study](https://github.com/sepahead/NCP/tree/479ae410bc30695eb531def32239f5ed33eb0a09/benchmarks/nest-campaign/music-threads) already detected a copy pattern in one software configuration. The simulator used a Brunel network with 1,000 cells. Its own recorder is the reference for that exchange. The peer received events through MUSIC. NCP software did not carry them. The 64 records cover eight seeds, four thread counts and two connection forms. The separate forms agreed in every paired comparison. They share inputs. The [new secondary analysis](observed.json) includes every run.
 
 ![Whole-train errors, activity bit errors and misses of active intervals in the same NEST run.](figures/spike-agreement.svg)
+
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/spike-agreement.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
 - Hold each channel fixed. Its labels are its two entire sequences of spike times, one at each end. Assign a common label to two equal lists. A translation can give zero errors even if every list changed. All that is needed for zero error is that two channels have equal lists at one end exactly when they do at the other. Compare channel identities, times and multiplicities separately.
 - For complete spike trains the error after the best relabelling was 0%, 50%, 75% and 87.5% at one, two, four and eight threads. Counting distinct received trains suffices because every local train was unique in each run. With $G$ channels sharing a received train at a uniformly selected channel, $D$ is the mean of $\ln G$. The upper limit under these extra assumptions $1-\exp(-D)$ holds here and is exact because every group has the same size within each run. The general upper limit gives no useful restriction at four and eight threads.

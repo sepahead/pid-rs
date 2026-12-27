@@ -91,6 +91,8 @@ For the angular polynomial, the sequence has degrees 36 down to zero. Both endpo
 
 ![Two thresholds for the strict relative error of four moments](figures/angular-ray-thresholds.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/angular-ray-thresholds.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 **Figure 1.** The horizontal coordinate gives total amplitude. The vertical entries name the three decisions. The first marker gives the end of the all-direction pass guarantee. The second marks the end of the existence of a passing direction. The plotted scale covers part of the admissible domain. Every direction continues to fail from the second marker through one. At the two thresholds, equality fails the strict tolerance.
 
 For a synthetic three-angle sensor system with the assigned fourth angle as target, a total amplitude of $0.33$ leaves a design choice. Some directions pass and some fail. At $0.35$ no change of relative amplitudes can achieve the tolerance with four moments. If the design must handle every admissible nonzero amplitude and all directions, the separate unit-boundary result instead requires at least 7,278 terms with the proper integrals exact. These are different computational specifications. They give test cases for a population evaluator. Fitting amplitudes from physical observations would add estimation and model errors.

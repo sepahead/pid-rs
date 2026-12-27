@@ -52,6 +52,8 @@ Dividing the new target-intersection difference by $p_t$ gives $(1-e)d_t+ed$. It
 
 ![False inclusions rise from zero to 6, 24 and 60 at exact endpoints.](figures/replacement-thresholds.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/replacement-thresholds.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 On all eight match patterns, 129 of the 324 ordered pairs are genuine inclusions. The remaining 195 start with a strict positive difference at some target. For each of these pairs the initial three integer differences have maximum $M$. Write $D$ for their sum. Its greatest joint-probability difference after replacement is $((1-e)M+eD/3)/9$. The minimum over the 195 pairs is $(1-5e/3)/9$ on the entire closed interval. The example on the preceding page attains this value. The exact comparison changes are 0, 6, 24 and 60 false inclusions on $[0,3/5)$, $[3/5,3/4)$, $[3/4,1)$ and $\{1\}$. The machine-readable record names every affected pair. [All pair thresholds](profiles.json) · [Separate truth-table check](check.py)
 
 <!-- page -->

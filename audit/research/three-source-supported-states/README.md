@@ -1,6 +1,6 @@
 # When are all 18 local shared-exclusion calculations finite?
 
-**Sepehr Mahmoudian · 22 November 2026**
+**Sepehr Mahmoudian · 27 December 2026**
 
 A finite table contains three categorical sources and one target. For which reference states can we evaluate both shared-exclusion logarithms at every one of the 18 nodes? Every pair is finite exactly when the records with all four reference labels have positive total weight. This criterion also covers a zero-weight record whose labels occur elsewhere in the table. In an eight-trial example, every proper source event occurs, yet a complete response is missing.
 
@@ -135,9 +135,11 @@ At key $(0,0,0;0)$, three rows match $X=0$ or $Y=0$. Two of those rows have targ
 
 ![Moving up from the two-branch family decreases one signed ratio and increases the other.](signed-order.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/signed-order.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 ## From cumulatives to atoms
 
-For the atom at node $i$, let $M$ be the inverse of the incidence matrix $Z$ in any fixed listing of the nodes, where $Z_{ij}=1$ when node $j\preceq i$ and zero otherwise. This inverse implements **Möbius inversion**, which subtracts lower-node contributions. Given the correct integer $M$, Equation (13) and Appendix A give the atom product $\prod_j(R_j^u)^{M_{ij}}$ over all 18 nodes. Its log divided by $N$ is the averaged atom. A product below, equal to, or above one gives a negative, zero, or positive information value, respectively. The 22 Lean statements cover integer predicates, equalities and inequalities. Verification of the full chain requires separate statements for regrouping, normalized probabilities, logs, the oriented inverse, all 108 coordinate identities, interval containment and the compiled verifier. [Paper, Equations (13), (A1) and (A2)](https://arxiv.org/pdf/2002.03356v5) · [Certificate obligations](https://github.com/sepahead/pid-rs/blob/5628bb6e2b6f14619a72a045a0dbb3ab8cbf6186/claims/SX-CERTIFIED-AVERAGED-PID3-001/obligations.md)
+For the atom at node $i$, let $M$ be the inverse of the incidence matrix $Z$ in any fixed listing of the nodes, where $Z_{ij}=1$ when node $j\preceq i$ and zero otherwise. This inverse implements **Möbius inversion**, which subtracts lower-node contributions. Given the correct integer $M$, Equation (13) and Appendix A give the atom product $\prod_j(R_j^u)^{M_{ij}}$ over all 18 nodes. Its log divided by $N$ is the averaged atom. A product below, equal to, or above one gives a negative, zero, or positive information value, respectively. Here 22 Lean statements concern integer counts. Later proofs connect accepted counts to [real means](../../formal/sxpid3-decoded-real-means/README.md) and check [intervals](../../formal/sxpid3-count-intervals/README.md) in reports that already have the required mathematical types. They cover $18$ nodes, three components and two layers, hence $108$ values. Agreement with a compiled reader remains open. [Paper, Equations (13), (A1) and (A2)](https://arxiv.org/pdf/2002.03356v5) · [Certificate obligations](https://github.com/sepahead/pid-rs/blob/5628bb6e2b6f14619a72a045a0dbb3ab8cbf6186/claims/SX-CERTIFIED-AVERAGED-PID3-001/obligations.md)
 
 ## Checking the evidence
 

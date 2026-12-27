@@ -166,6 +166,22 @@ def main() -> int:
         "$$\n" + r"\operatorname{supp}(P)" + "\n$$\n",
         forbidden_operator_message,
     )
+    expect_success("isolated-display", "Before\n\n$$F(q)=q^2.$$\n\nAfter\n")
+    expect_success("protected-inline", r"Let $`I_{\min}`$ be the value."+"\n")
+    expect_success("math-fence", "```math\nx^2\n```\n")
+    for number, line in enumerate(("$$a$$ text", "text $$a$$", "$$x$y$$", "$$$$", "$$a$$\nnext",
+                                   "before\n$$a$$", "$$`bad`$$", "$$\n$$x$$\n$$")):
+        expect_failure(f"mixed-display-{number}", line+"\n",
+                       "put each display-math delimiter on a line by itself")
+    expect_failure("empty isolated", "$$  $$\n", "display-math block is empty")
+    expect_failure("empty fenced", "```math\n   \n```\n", "empty math fence")
+    expect_failure("nested math", "```math\n$x$\n```\n", "unexpected delimiter in math fence")
+    expect_failure("bad backticks", "$``x``$\n", "invalid protected inline math")
+    expect_failure("protected overlength", "$`"+"x"*73+"`$\n",
+                   "inline math exceeds 72 characters; use display math")
+    for n, value in enumerate((r"$$\operatorname{f}$$", r"$`\operatorname{f}`$",
+                               "```math\n"+r"\operatorname{f}"+"\n```")):
+        expect_failure(f"operator-{n}", value+"\n", forbidden_operator_message)
     expect_failure(
         "math-as-code",
         "Assume `delta <= p_min/2`.\n",

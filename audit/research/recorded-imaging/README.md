@@ -16,7 +16,7 @@ The small-error condition for the inverse entropy method failed.
 These people, images and tasks are separate
 from the picture experiment below.
 
-[Derivations, time windows, counts and limitations](../../../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#does-a-second-reading-improve-a-forecast) · [Illustrated PDF, from page 114](../../../output/pdf/mathematical-results-guide-current.pdf) · [Scope and corrections](REVIEW.md) · [Software citation](../../../CITATION.cff). Cite the exact study revision and both original data sources separately.
+[Derivations, time windows, counts and limitations](../../../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#does-a-second-reading-improve-a-forecast) · [Illustrated PDF, from page 119](../../../output/pdf/mathematical-results-guide-current.pdf) · [Scope and corrections](REVIEW.md) · [Software citation](../../../CITATION.cff). Cite the exact study revision and both original data sources separately.
 
 ## What required the extra work?
 
@@ -30,6 +30,8 @@ Use the natural logarithm. A probability $p$ assigned to the observed outcome co
 
 ![What helped on the next volume in the ZAPBench recording](figures/trace-forecast.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/trace-forecast.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 We used the first 512 traces in groups of 64 under each of eight conditions. Compare the next volume with the training median. The inputs are a recent four-volume mean and the preceding four-volume mean, each compared with the same median. For each of the four queries, use the number of positive training outcomes plus one divided by the number of selected rows plus two. Select both matches for the pair forecast. Select either match for the pooled forecast. Compare the recent bit, the older bit, the last bit, the fitted rate, the pair, the pooled rule and a one-bit grouping selected on training only.
 
 - The pair won against recent in 42 of 64 comparisons. The pooled forecast won in 18. In 10 both won. The four exact pooled forecasts were distinct in 63 comparisons. In all 32 cases marked P the receiver could have recovered the pair and used its fitted probability instead.
@@ -38,6 +40,8 @@ We used the first 512 traces in groups of 64 under each of eight conditions. Com
 - There were 653 later times. The eight groups reused them. The 64 cells share a single animal and the original processing. There is no estimate of variation across animals, no online test and no claim about neural memory.
 
 ![A case where storing an extra decimal place merges the two reports that need different actions](figures/stored-action.svg)
+
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/stored-action.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
 The middle reports in the example are $27/58$ and $104/201$. They straddle one half. Nearest-integer rounding separates them. Both round to 0.5 at one decimal place. The bins at the two precisions are not nested. Compare all four inputs. If a single fixed action is the entire task, send that bit directly.
 
@@ -48,6 +52,8 @@ For the reverse case `z57`, the pair actions in order 00, 01, 10, 11 are 0, 1, 1
 ### Classifying pictures from human recordings
 
 ![Electrical and magnetic readings, then two boxes in functional magnetic resonance images. The shared term alone does not establish a gain on later runs.](figures/face-forecast.svg)
+
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/face-forecast.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
 We compared intact faces with scrambled pictures. The participant's task was to judge symmetry. Our classifier has access to signals after the stimulus. Use both signals from the same visit. Each participant has separate training and evaluation runs.
 

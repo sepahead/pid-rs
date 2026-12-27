@@ -668,8 +668,8 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
     ".github/workflows/ksg-m1a-composite-v12.yml": (
         "c4b658a58f5afa93a25d918183de2f4e53559050c64f0bd723b5ed8f39a5e318"
     ),
-    "AGENTS.md": "fc5de761e3ac7c1d7fc999ccceb7e49ef3be64b72d1626c61f69e6fadf3ae8fc",
-    "CHANGELOG.md": "786f47cbdc3e25f41ee86d45cb703f5a8253e3b1d9aa80a1d3a0cca4f99e1fe3",
+    "AGENTS.md": "5a46a6c371abea0dee03de152c7c60a2c86feebaa3174d48a582d6719cd0e7e8",
+    "CHANGELOG.md": "67e2f1feb24bd52408d8de11261b39b0a2c495c6c53804ad2a62b82cf38b07ef",
     "MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md": (
         "464d2efb68160d857972c23288a1742f094a36b879afc4a3710dab424a561715"
     ),
@@ -702,12 +702,12 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
     "output/pdf/mathematical-problem-solving-workflow.rendering-receipt.tsv": (
         "171076686a6a82c2003cec7fa14556dc8a864760a913192386d1fd5bc2fc2243"
     ),
-    "scripts/README.md": '0e690336c67a9a968e843685e56a760b550b70c2f15aa4b7064d1e4e405a6a33',
+    "scripts/README.md": 'd3a096a5db562cf8c58c87d9874101455da4d439886dd495d01dcaec156a2a44',
     "scripts/check-certified-sxpid2-claim-self-test.py": (
         "d148606d7e2772e204cd5f686672d2fd981ed49b05d84e7796622675245ab6ab"
     ),
     "scripts/check-certified-sxpid2-claim.py": (
-        'fbc75f091db0a709112692a6eee12a9150b55a696017fb7b6fb622cbf050c557'
+        '28eb6df8fb9de5f5bc4fd07b5b31ad3eb4664af215fe76125d0ae470cf9bb0fc'
     ),
     "scripts/check-cargo-deny-toolchain-self-test.sh": (
         "f1cf41670f187b622b1da2d5ca03faebad4cdc8111dfe6de6ac53e769f8c15cf"
@@ -716,7 +716,7 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
         "709b6ae98f0e88390260dcebfed8b3b87263ae8c578bd7cc2f45220678f5516e"
     ),
     "scripts/check-formal-pdf-set.sh": (
-        "0cdc5dc776c8668f3903302287c853898b74e7668446c0c3a91da99b03fa5c53"
+        "2a84a201e81bc74d6e8fe7fafaf451eb4540866a0ddc8b0668813d80f63c4b41"
     ),
     "scripts/build-finite-target-copy-mgw-pdf.py": (
         "e2a5e9fcbc367f9517da515b25b7517fce9267784641e2988a3d15a953cbdfa3"

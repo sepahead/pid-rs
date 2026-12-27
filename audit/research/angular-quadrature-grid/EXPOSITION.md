@@ -54,6 +54,8 @@ Let $i,j$ be integers from $-33$ through $33$. Set $a=3i/100$, $b=3j/100$. Ring 
 
 ![The two integer amplitude diamonds, the omitted boundary points and the excluded origin.](figures/angular-grid-coverage.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/angular-grid-coverage.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 At $i=-27$, $j=3$, the exact amplitudes are $-0.81$ and $0.09$, so the exact radius is $0.90$. The earlier construction used 67 equally spaced binary64 numbers from $-0.99$ to $0.99$. Binary64 is the 64-bit floating-point format used here. With the recorded version of NumPy, the Python package for numerical arrays, its second coordinate was $0.09000000000000008$. The computed sum was $0.9000000000000001$, outside the earlier filter. That filter took 1,852 pairs. Selecting integer rings before division takes all 1,860 and adds exactly the eight marked points. The origin belongs to neither test because both sides there are exactly zero. [Omitted index pairs](historical-grid.json)
 
 <!-- page -->

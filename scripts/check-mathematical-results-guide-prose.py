@@ -18,7 +18,7 @@ from typing import NamedTuple
 
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DEFAULT_SOURCE = ROOT / "MATHEMATICAL_RESULTS_GUIDE.md"
+DEFAULT_SOURCE = ROOT / "MATHEMATICAL_RESULTS_GUIDE_2026_09.md.in"
 BOUNDARY = (
     "selected pid-rs editorial checks only; "
     "not ASD-STE100 conformance, compliance, or certification"

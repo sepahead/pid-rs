@@ -65,7 +65,7 @@ LEGACY_TRAILER_RECEIPT_BASENAME = (
     "mathematical-results-guide-old-toolchain-trailer-id-observation-v1.json"
 )
 EXPECTED_WRAPPER_SHA256 = (
-    "6a831dae7bd51dc5bfcccfb64e46129bf51bdff9eab448b5c2291732ca78fb16"
+    "777983cdf96ac309b058984106d5af703cfb59786060d0ef6a2244bf1736544c"
 )
 EXPECTED_CAPTURE_FUNCTION_SHA256 = (
     "a9a7d694fd43cd9888605fc48db5e5dc67bccb59d1a1b9c328de25aff751a088"

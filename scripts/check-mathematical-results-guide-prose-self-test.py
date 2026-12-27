@@ -12,7 +12,7 @@ import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CHECKER_PATH = ROOT / "scripts/check-mathematical-results-guide-prose.py"
-SOURCE_PATH = ROOT / "MATHEMATICAL_RESULTS_GUIDE.md"
+SOURCE_PATH = ROOT / "MATHEMATICAL_RESULTS_GUIDE_2026_09.md.in"
 
 
 def load_checker():

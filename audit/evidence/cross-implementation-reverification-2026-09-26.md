@@ -224,10 +224,15 @@ $$
 I_{\mathrm{spec}}(S_a;t)=\sum_{s_a:\,p(s_a,t)>0} p(s_a\mid t)\log\frac{p(t\mid s_a)}{p(t)}.
 $$
 
-The Williams–Beer redundancy of an antichain is
-$I_{\min}(\alpha)=\sum_{t:p(t)>0} p(t)\min_{a\in\alpha}I_{\mathrm{spec}}(S_a;t)$. Its atoms follow from the
-same Möbius inversion. It is a different measure from shared exclusions; the two must not be
-pooled.
+For an antichain $\alpha$, Williams and Beer take the minimum over its groups for each target value.
+Averaging these minima gives the redundancy $I_{\min}$.
+
+$$
+I_{\min}(\alpha)=\sum_{t:p(t)>0} p(t)\min_{a\in\alpha}I_{\mathrm{spec}}(S_a;t).
+$$
+
+Apply the same Möbius inversion to obtain its atoms. This definition differs from shared
+exclusions. Keep the results separate.
 
 ## 3. Categorical checks
 

@@ -4,7 +4,7 @@
   <desc id="description">The first table has rows 100, 011 and 010. The second has rows 010, 101 and 010. A double outline marks the first table’s central occupied cell. Its row and column both have another occupied cell. The second table has no such cell. Both tables have the same row and column counts. M is measured in nats. It sums the absolute values of the five signed mean atoms for which every source group contains source three. The target copies X and source two is constant.</desc>
   <rect x="0" y="0" width="700" height="265" fill="#FFFFFF" />
   <g font-family="DejaVu Sans, sans-serif">
-    <text x="14" y="20" fill="#1F3F60" font-size="15" text-anchor="start" font-weight="400">First source X, middle source constant, third source W, target X. Four observations per table.</text>
+    <text x="14" y="20" fill="#1F3F60" font-size="15" text-anchor="start" font-weight="400">Sources X, constant, W. Target copies X. Four observations per table.</text>
     <text x="38" y="45" fill="#1F6968" font-size="16" text-anchor="start" font-weight="600">First table</text>
     <text x="38" y="69" fill="#2C3E50" font-size="13" text-anchor="start" font-weight="400">Row X</text>
     <text x="157" y="69" fill="#2C3E50" font-size="13" text-anchor="middle" font-weight="400">Column W</text>

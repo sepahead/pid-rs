@@ -95,7 +95,7 @@ printf '%s\n' \
   'Thus, SxPID3 has 18 net atoms.' \
   'The audit evaluates 2,197,584 products per route.' \
   'integration remains' \
-  >"$FIXTURE_REPO/MATHEMATICAL_RESULTS_GUIDE.md"
+  >"$FIXTURE_REPO/MATHEMATICAL_RESULTS_GUIDE_2026_09.md.in"
 printf '%s\n' '% fixture header' \
   '\input{mathematical-results-guide-tagpdf-openaction-compat.tex}' \
   '\input{mathematical-results-guide-l3pdffile-filespec-f-compat.tex}' \
@@ -177,7 +177,7 @@ write_preflight_pandoc() {
 write_preflight_pandoc
 
 required_sources=(
-  "$FIXTURE_REPO/MATHEMATICAL_RESULTS_GUIDE.md"
+  "$FIXTURE_REPO/MATHEMATICAL_RESULTS_GUIDE_2026_09.md.in"
   "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/header.tex"
   "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/filter.lua"
   "$FIXTURE_REPO/audit/formal/latex/mathematical-results-guide/tagpdf-openaction-compat.tex"
@@ -669,7 +669,7 @@ expect_argument_failure \
 
 expect_fast_failure \
   "exact source alias" \
-  "$FIXTURE_REPO/MATHEMATICAL_RESULTS_GUIDE.md" \
+  "$FIXTURE_REPO/MATHEMATICAL_RESULTS_GUIDE_2026_09.md.in" \
   "output aliases canonical source"
 expect_fast_failure \
   "lexically normalized source alias" \
@@ -682,7 +682,7 @@ expect_fast_failure \
   "$TEST_ROOT/repository-alias/audit/formal/latex/figures/mathematical-results-guide/semantic-firewall.svg" \
   "output aliases canonical source"
 
-ln "$FIXTURE_REPO/MATHEMATICAL_RESULTS_GUIDE.md" "$TEST_ROOT/hardlink-alias.pdf"
+ln "$FIXTURE_REPO/MATHEMATICAL_RESULTS_GUIDE_2026_09.md.in" "$TEST_ROOT/hardlink-alias.pdf"
 expect_fast_failure \
   "hard-link source alias" \
   "$TEST_ROOT/hardlink-alias.pdf" \

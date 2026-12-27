@@ -17,6 +17,8 @@ From this directory, run **python3 -I -B replay.py --self-test** for the exact c
 
 ![The amplitude range extends from zero to one half. Every nonzero radius through 583/2048 meets the tolerance in all directions. At 1197/4096 the first harmonic alone fails. The gap is 31/4096.](figures/radius-bracket.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/radius-bracket.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 <!-- page -->
 ## The joint law and the information atom
 

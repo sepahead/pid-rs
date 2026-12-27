@@ -338,6 +338,7 @@ def inspect(path: Path) -> list[Finding]:
     findings: list[Finding] = []
     fence_character: str | None = None
     fence_length = 0
+    equation_fence: int | None = None
     display_open_line: int | None = None
     display_has_content = False
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -352,18 +353,47 @@ def inspect(path: Path) -> list[Finding]:
             if fence_character is None:
                 fence_character = run[0]
                 fence_length = len(run)
+                if line[fence_match.end():].strip() == "math":
+                    equation_fence = number
+                    display_has_content = False
+                    if display_open_line is not None or rustdoc_readme:
+                        findings.append(Finding(path, number, "unexpected math fence"))
             elif (
                 run[0] == fence_character
                 and len(run) >= fence_length
                 and not line[fence_match.end() :].strip()
             ):
+                if equation_fence is not None and not display_has_content:
+                    findings.append(Finding(path, equation_fence, "empty math fence"))
+                equation_fence = None
                 fence_character = None
                 fence_length = 0
+            elif equation_fence is not None:
+                findings.append(Finding(path, number, "unexpected delimiter in math fence"))
             continue
         if fence_character is not None:
+            if equation_fence is not None:
+                reject_forbidden_math_commands(findings, path, number, line)
+                if "$" in line or any(contains_legacy_delimiter(line, d, display_math=True)
+                                      for d in LEGACY_DELIMITERS):
+                    findings.append(Finding(path, number, "unexpected delimiter in math fence"))
+                display_has_content |= bool(line.strip())
             continue
 
-        spans = code_spans(line)
+        # A GitHub math span can contain a single pair of protective backticks.
+        # Keep its TeX visible to *all* the inline checks below.
+        spans = []
+        visible = list(line)
+        for span in code_spans(line):
+            if (span.start and span.end < len(line)
+                    and line[span.start-1] == line[span.end] == "$"
+                    and not _is_escaped(line, span.start-1)):
+                if span.end-span.start != len(span.content)+2 or not span.content.strip() or "$" in span.content:
+                    findings.append(Finding(path, number, "invalid protected inline math"))
+                visible[span.start] = visible[span.end-1] = " "
+            else:
+                spans.append(span)
+        line = "".join(visible)
         if strict_code_spans:
             for span in spans:
                 if looks_like_math_code(span.content):
@@ -403,6 +433,16 @@ def inspect(path: Path) -> list[Finding]:
                 )
 
         if "$$" in prose:
+            # GitHub renders an isolated, complete one-line display. Check
+            # its contents. Do not admit text next to it or nested dollars.
+            single = re.fullmatch(r"\$\$([^$`]+)\$\$", lines[number-1])
+            if (single and display_open_line is None
+                    and (number == 1 or not lines[number-2].strip())
+                    and (number == len(lines) or not lines[number].strip())):
+                if not single[1].strip():
+                    findings.append(Finding(path, number, "display-math block is empty"))
+                reject_forbidden_math_commands(findings, path, number, single[1])
+                continue
             if prose.strip() != "$$":
                 findings.append(
                     Finding(

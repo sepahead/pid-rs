@@ -91,6 +91,8 @@ The limiting gap is $\tfrac12\ln(3/2)\simeq0.202733$ nat. The shared mean tends 
 
 ![Two exact-input comparisons of the mean unique term. The number and weights of label values determine each point.](figures/label-gap.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/label-gap.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 **Figure 1.** The left panel compares a deterministic copy with a noisy copy on common support. The right panel keeps the deterministic copy and compares two label distributions with the same number of occupied labels. Only the fixed-half sequence is nested. The equally weighted labels are separate designs at the same sizes. For example, two half-mass labels cannot be partitioned into three labels of mass one third. All points use occupied integer tables. The dashed line marks the positive limit. [Figure and integer calculation](draw.py)
 
 <!-- page -->

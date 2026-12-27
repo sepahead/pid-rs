@@ -4,8 +4,18 @@ Updated 27 December 2026 by project date. Start with the [reader guide](README.m
 
 ## Start here
 
+Use the [web and print review](audit/evidence/web-and-print-2026-12-27.md)
+for changes since the 240-page guide. The [reproduction steps](reading/reproduction.md)
+identify the two current inputs. Verify the served web chapters at the
+published commit. A successful local reconstruction cannot test the
+hosted display. Check each label in the [count explanation](audit/research/result-map/README.md#how-to-count-the-results).
+The list covers 98 selected entries. A complete inventory of results
+across the papers still requires a comparison of assumptions and conclusions.
+Keep any proposed wider count separate until its units and exclusions
+can be checked. Never add occurrences of proofs to results from the list.
+
 Read the [December review and open questions](audit/evidence/december-review-2026-12-26.md)
-first. It locates the calculations, alternative explanations, formal
+for the preceding edition. It locates the calculations, alternative explanations, formal
 scope and checks for each corrected claim. The
 [ranked results](README.md#ten-mathematical-results-and-what-they-let-us-decide)
 link the assumptions, prerequisite statements, comparisons and limitations.
@@ -33,9 +43,9 @@ link the assumptions, prerequisite statements, comparisons and limitations.
    prediction or imaging performance.
 4. Repeat the [reader checks](scripts/README.md#reader-guide) in ordinary
    and optimized Python. Inspect the final source and figures against the
-   240-page guide, including pages 46, 118 and 170 with [two observed
-   extraction orders](audit/evidence/guide-extraction-2026-12-27.md).
-   Compare the eight human rows on page 137 using
+   245-page guide, including pages 51, 123 and 175 with [two observed
+   extraction orders](audit/evidence/web-and-print-2026-12-27.md).
+   Compare the eight human rows on page 142 using
    [the frequency calculation](audit/research/recorded-imaging/printed.py).
    Keep the correction to the earlier, first-presentation MRI row.
    The main comparison remains zero. For 108, 168 and 166, compare
@@ -59,7 +69,7 @@ When a report changes, [read the installed files and compare the current tables]
 
 Before a new report build, [compare each reader record with its PDF](audit/evidence/reader-guide-2026-12-20.md#which-pdf-did-the-readers-see). The 20 December design change left two records for an older file. The next full build detected substituted fonts in three figures. Recheck both the input lists and the full production run. When changing the evidence, review the first three count lines in the reader guide as well as its tables. Keep each result with its exact commit.
 
-Check [pages 82–93](output/pdf/mathematical-results-guide-current.pdf) against the
+Check [pages 87–98](output/pdf/mathematical-results-guide-current.pdf) against the
 [derivation](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#does-more-synergy-mean-fewer-mistakes)
 and the [source records](audit/research/symmetric-response/README.md).
 The [finite-alphabet register](audit/research/result-map/LEAN.md) links 339
@@ -91,13 +101,13 @@ The current mathematical guide and the certified two-source check also rejected 
 for the affected clients and the guide. Check all hosted results on the
 exact revision before treating that revision as integrated.
 
-Read [pages 63–81](output/pdf/mathematical-results-guide-current.pdf) together with the [evidence and failure record](audit/research/sensor-decisions/EXTENSION.md). The project now connects three questions.
+Read [pages 68–86](output/pdf/mathematical-results-guide-current.pdf) together with the [evidence and failure record](audit/research/sensor-decisions/EXTENSION.md). The project now connects three questions.
 
 1. For a known categorical matching rule, a probability identity explains which sign and cost conclusions hold under independence of every proper input vector from the target. A comparison of 24-case models separates signed information from losses after storage.
 2. For a decomposition of grouped recordings, use both nonnegative components. The two signed-weight counterexamples concern the 2023 definition of representational complexity. They have no bearing on the separate continuous estimator.
 3. For an empirical probability table, justify the sampling plan before using the bounds in the [30,000-row example](audit/research/sensor-decisions/README.md#can-30000-observations-settle-the-sign). A sign of an atom cannot certify a controller.
 
-The derivations on pages 63–81 are written proofs and exact finite checks. The compiled checks compare the stable implementation at selected inputs. The [later formal work](audit/research/statement-proofs/README.md) has its own scope. No estimator, release or physical qualification follows from the examples. For the next application, test a fixed observation policy against a single input and the complete tuple using new episodes. Seek tighter bounds when the grouped interval cannot decide the question.
+The derivations on pages 68–86 are written proofs and exact finite checks. The compiled checks compare the stable implementation at selected inputs. The [later formal work](audit/research/statement-proofs/README.md) has its own scope. No estimator, release or physical qualification follows from the examples. For the next application, test a fixed observation policy against a single input and the complete tuple using new episodes. Seek tighter bounds when the grouped interval cannot decide the question.
 
 Also repeat the [count report checks](audit/formal/sxpid3-count-intervals/README.md#checking-the-evidence-readers). The older standalone checks could accept an extra column, a duplicate field or a floating node count. The new checks require the original bytes and types, each original diagnostic and all 97 commands. Compare the original 41 records and 43 graph arrows. Recheck the proof itself separately. The [Linux job](.github/workflows/real-log-library-read.yml) runs both modes and includes the new finite comparisons.
 
@@ -119,7 +129,7 @@ Two sensors report touch and motor current. A controller needs to decide whether
 - The conversion changes the order of the reports. For three units per miss and two per false alarm, a separate action at each report costs at least 72 and 78 units respectively. A single increasing threshold costs at least 89 and 85. All four minima are attained. These are totals for 102 equally likely cases per model.
 - The ranking depends on the allowed actions and on which numbers coincide. Exact distinct reports can identify every input pair. Rounding can combine them again.
 
-[Worked derivation, pages 59–62](output/pdf/mathematical-results-guide-current.pdf) · [Counts, implementation and limitations](audit/research/sensor-decisions/README.md) · [Review of the comparison](audit/research/sensor-decisions/REVIEW.md#decision-rules-on-13-december)
+[Worked derivation, pages 64–67](output/pdf/mathematical-results-guide-current.pdf) · [Counts, implementation and limitations](audit/research/sensor-decisions/README.md) · [Review of the comparison](audit/research/sensor-decisions/REVIEW.md#decision-rules-on-13-december)
 
 Makkeh, Gutknecht and Wibral define categorical shared exclusions. Blackwell's comparison of experiments and the decomposition of forecast scores are earlier results. The project supplies these tables, the conversion, the cost ranges and the checks. The gripper is a mathematical example. No device was tested. The [office recordings](audit/evidence/occupancy-fixed-predictor-loss-decomposition-2026-09-10.md) illustrate a related distinction between available information and attained prediction loss. They do not test the gripper conversion.
 

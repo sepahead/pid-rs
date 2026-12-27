@@ -104,6 +104,8 @@ The bound is attained for every $N\ge2$. Use two rows of sizes $u,v$. In one com
 
 ![The left panel groups eight three-bit readings at three levels. The right panel compares the least failed-map product for unrestricted alphabets (circles) and at most two fine labels (squares), for integer totals from two through twelve. The dashed line gives the unit product of a valid map.](figures/partitions-and-margin.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/partitions-and-margin.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 In the figure, the circles allow unrestricted finite alphabets. The next page proves the values of the squares for at most two fine labels. At $N=4$ the two row count vectors $(1,1,0)$ and $(1,0,1)$ give $G=9/4$. They attain the bound. Direction matters. At $N=3$ the rows $(1,1,0)$ and $(0,0,1)$ give $G=1$. Reversing the roles gives $G=4$. In contrast the first attempted direction check used a table whose two products both equaled 3. That example tested the bound, but could not detect an exchange of directions. [Original failing comparison and its replacement](EVIDENCE.md)
 
 **No fixed positive gap for arbitrary probabilities.** In one common column put mass $\delta$ in each of two rows. Give each row mass $1/2-\delta$ in its own pure column, with $0<\delta<1/2$. Then $D=2\delta\ln(1+2\delta)>0$ tends to zero with $\delta$. For integer counts the sharp gap in nats also tends to zero, with leading term $4/N^2$. Thus the finite gap depends on table size. A small observed value alone does not establish a population map.

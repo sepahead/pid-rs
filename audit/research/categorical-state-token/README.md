@@ -35,6 +35,8 @@ $$
 
 ![Accepted and rejected decimal byte words. Byte 44 is a valid suffix byte after a closing quote, and stops an unfinished token.](figures/quoted-token-boundaries.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/quoted-token-boundaries.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 The upper word returns the two bytes of `A1` and leaves the comma and byte 255 untouched. The lower word encounters a comma before the closing quote and fails. An application can use this distinction to test a parser before it accepts a field.
 
 <!-- page -->

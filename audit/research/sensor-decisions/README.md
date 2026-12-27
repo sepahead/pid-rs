@@ -79,7 +79,7 @@ Grouping stores complete tuples of responses as one variable. It reduces the num
 
 **Why this required a new argument.** A smaller degree need not give a smaller contribution when the atom is negative. The [worked project examples](../../../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#how-many-neural-readings-must-be-kept-together) disprove both proposed comparisons for signed categorical atoms. The replacement bounds use two existing nonnegative components. They allow unequal blocks. A copy example gives exactly one, while a noisy example gives an interval too wide to guide measurement. Count readings directly if the question is what to record. The [evidence review](EXTENSION.md) gives the checked version and limitations. No experiment on a trained network was repeated.
 
-The printed [results guide](../../../output/pdf/mathematical-results-guide-current.pdf) gives the probability and decision proofs on pages 63–73, the neural application on pages 74–80 and the role of the statistical results on page 81.
+The printed [results guide](../../../output/pdf/mathematical-results-guide-current.pdf) gives the probability and decision proofs on pages 68–78, the neural application on pages 79–85 and the role of the statistical results on page 86.
 
 ## Which third sensor can resolve an error?
 
@@ -92,6 +92,8 @@ produce each of the eight reports. Each sensor has two possible readings.
 
 ![Two copies leave four ambiguous reports. With three, the majority always identifies the contact state.](reports.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/reports.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 Every pair of intact readings determines the answer in both designs.
 Only the third copy permits recovery after any one unknown replacement.
 For example, both 000 and 110 can give 010 when the third bit varies
@@ -100,7 +102,7 @@ conclusion needs a complete list of possible inputs and fault paths.
 A common failure of several copies would change the problem.
 
 The [worked comparisons and proofs](../../../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#when-optimal-prediction-cannot-rank-two-pooling-rules)
-and [printed guide, pages 49–58](../../../output/pdf/mathematical-results-guide-current.pdf)
+and [printed guide, pages 54–63](../../../output/pdf/mathematical-results-guide-current.pdf)
 answer three separate questions.
 
 | Question | Calculation | What remains unknown |

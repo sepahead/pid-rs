@@ -13,6 +13,8 @@ Author: **Sepehr Mahmoudian**. See [authorship and citation](AUTHORSHIP.md).
   <strong>Shared-exclusions partial information decomposition and mutual-information estimators in Rust.</strong>
 </p>
 
+**[Start with one observation](reading/start.md)** · **[Mathematical results](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md)** · **[Foundations](MATHEMATICAL_FOUNDATIONS_2026_11.md)** · **[All figures and full-size views](reading/figures.md)**
+
 **[Ten mathematical results and what they let us decide](#ten-mathematical-results-and-what-they-let-us-decide)** · [Tests on recorded and simulated data](#what-worked-in-applications) · [Proof and calculation counts](#what-the-counts-mean)
 
 **[What was checked for each statement](audit/research/result-map/SCOPE.md)**
@@ -20,6 +22,8 @@ Author: **Sepehr Mahmoudian**. See [authorship and citation](AUTHORSHIP.md).
 - **98 selected statements** include 36 theorems, 46 propositions, 5 lemmas and 11 corollaries.
 - **82 have a project derivation without a prior-result label**. They include 28 theorems, 40 propositions, 4 lemmas and 10 corollaries. This count does not establish priority.
 - **32 carry a formal-check label, 33 carry an execution label and 12 carry both**. The finite-alphabet Lean project separately contains 246 named theorems among 339 declarations, including intermediate steps.
+
+**Is 98 the total?** It is the entire selection. **94 have a project derivation**. Of these, 82 have no prior-result label and 12 also credit earlier work. Of the remaining 4, three are prior results and one is a counterexample about overlapping observations. **The total of distinct results across all reports is unknown.** Several proofs can establish one result. A single theorem can give several bounds. [What else was counted](audit/research/result-map/README.md#how-to-count-the-results) · [Meaning and limits of each claim](audit/research/result-map/SCOPE.md)
 
 **What information does a sensor add, and when does it change a decision?**
 pid-rs is a safe Rust library with Python bindings for partial information decomposition (PID) and mutual information. A **source** is an input, such as a touch reading. A **target** is the quantity to explain, such as contact with an object. Mutual information measures how much the observations tell us about the target on average. For two sources, PID separates what the sources share, what each contributes alone and what they contribute together.
@@ -30,18 +34,32 @@ The [Mathematical Results Guide](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) ([PDF](o
 
 ## What worked in applications?
 
-**Can a robot discard a field from its log?** In [47 recorded transfers](https://sweet.ua.pt/lsl/pubs/CLI-1998-a-kluwer.pdf#page=8)
-the type of event and the final position of the part give different
-information. Keep both if both matter. The best lookup of position
-from event misses 11 transfers. In reverse it misses 16.
+**Can a robot discard a field from its log?** A record of a transfer
+names the event, such as a front collision. A second record of the
+**same transfer** says where the part ended up. Keep both fields if
+both facts matter. Even the best rule for recovering position from
+event makes 11 errors in [47 transfers](https://sweet.ua.pt/lsl/pubs/CLI-1998-a-kluwer.pdf#page=8).
+In reverse, the minimum is 16. Both rules use these same records to
+choose and score their answers.
 
-![The robot wrist comparison. A one-to-one pairing keeps 31 transfers. Allowing several events to predict the same position keeps 36.](audit/research/partition-agreement/figures/robot-labels.svg)
+**Two ways to count.** Fix the transfers in place. To test whether only
+the names changed, pair each event with at most one position. Each
+position can have at most one event. Count a transfer as correct only
+if its two labels form a selected pair. To recover position alone,
+choose the most common position in each event row. Now several rows
+can give the same answer. The first rule keeps 31 cases. The second
+keeps 36. No decomposition is needed to count them.
+
+![Of the same 47 robot transfers, 31 agree after a one-to-one pairing and 36 have the most common position in their event row.](audit/research/partition-agreement/figures/robot-labels.svg)
+
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/robot-labels.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
 **Read the dots.** A front collision left the part moved in four
 cases and lost in two. A rule for each event can answer “moved” for
 front, back and right collisions. A one-to-one change of names can
-use that answer only once. The best such pairing loses five more
-cases. [Full calculation and code](audit/research/partition-agreement/robot/RESULTS.md)
+use that answer only once. Changing the front answer from lost to
+moved gains four cases and loses two. The right row adds three
+successes. This accounts for all five extra correct answers. [Full calculation and code](audit/research/partition-agreement/robot/RESULTS.md)
 
 **What pid-rs added.** Direct counts give the exact 16 errors under
 one-to-one pairing. Suppose only two information averages remain.
@@ -231,7 +249,9 @@ errors, including labels without a partner. Let $e$ be the smallest
 possible fraction of errors. The theorem guarantees that a suitable
 dictionary exists. Finding it is a separate task.
 
-![One merge and one split each cost one case under the one-to-one rule. Only the merge prevents a free lookup of the original labels.](audit/research/partition-agreement/figures/renaming.svg)
+![After a split, two different codes can both stand for A. After a merge, one code cannot identify both B and C.](audit/research/partition-agreement/figures/renaming.svg)
+
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/renaming.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
 For A, A, B, C recorded as 7, 7, 9, 9, translate 7 to A. Either
 choice of B or C for 9 loses one of the four cases. On the right
@@ -363,7 +383,7 @@ $\min(6,8)=6$. In B every distinct report identifies one contact rate.
 | One increasing threshold, including constant actions | 12 | 12 |
 
 **Use.** Check which inputs share a code and whether they require the
-same action. A flag that separates the two groups repairs A. If the
+same action. One extra bit that separates the two groups repairs A. If the
 decision and costs are fixed and the sender can decide, send the action
 bit. In a separate test on **one fish**, whole-number rounding kept
 the fitted binary action for every one of four input pairs, while
@@ -517,6 +537,8 @@ to zero. A common cutoff large enough to remove the first error
 would remove the second value even with perfect arithmetic.
 
 ![Two different count tables. The error at zero exceeds the magnitude of the real negative mean.](audit/research/categorical-decoded-inversion/figures/small-sign.svg)
+
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/small-sign.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
 [Follow both calculations](audit/research/categorical-decoded-inversion/README.md#can-one-small-number-cutoff-preserve-the-right-sign) ·
 [Check the four exact cases](audit/research/categorical-decoded-inversion/checks/SMALL.md) ·
@@ -1054,11 +1076,11 @@ Why does the ranking change? In P, the smaller report 19/68 has contact rate 8/1
 | Use the contact rate for each number | 0.171332 | 0.166253 |
 | Loss due to the discrepancy between these two probabilities | 0.171982 | 0.165573 |
 
-P gives a worse probability forecast but retains more information. In fact, a conversion of P's numbers reproduces Q's joint distribution of reports and contact without seeing the contact label. The conversion changes the order of the numbers. This explains why a free choice of action can do at least as well in P, even when a threshold does worse.
+P gives a worse probability forecast but retains more information. In fact, a conversion of P's numbers reproduces Q's joint distribution of reports and contact without seeing the contact label. The conversion changes the order of the numbers. This explains why choosing an action separately at each reported value can do at least as well in P, even when a threshold does worse.
 
 Blackwell's comparison of experiments, as given by [Rauh and colleagues, Theorem 1](https://arxiv.org/pdf/1701.07602v3#page=2), and [Bröcker's decomposition of forecast scores](https://arxiv.org/abs/0806.0813v2) supply the general principles. **The project adds the conversion, the exact cost ranges and a test of rounding** for these pooled forecasts. The [calculation](audit/research/sensor-decisions/decoding.py) tries all 32 and 16 lookup rules and all six and five increasing thresholds. The [Rust comparison](audit/research/sensor-decisions/compiled.py) checks the information values. The [direct calculation](scripts/check-reader-examples.py) recalculates both tables from labelled cases. Direct scoring also answers the cost question. These are models. Test a fitted controller on new episodes at the precision of the device.
 
-[Counts and derivation](audit/research/sensor-decisions/README.md#which-number-should-the-controller-keep) · [Illustrated guide, pages 49–55 and 59–62](output/pdf/mathematical-results-guide-current.pdf) · [Checks and adverse examples](audit/research/sensor-decisions/REVIEW.md#decision-rules-on-13-december)
+[Counts and derivation](audit/research/sensor-decisions/README.md#which-number-should-the-controller-keep) · [Illustrated guide, pages 54–60 and 64–67](output/pdf/mathematical-results-guide-current.pdf) · [Checks and adverse examples](audit/research/sensor-decisions/REVIEW.md#decision-rules-on-13-december)
 
 ### Why the new mathematics and statistics matter
 
@@ -1092,7 +1114,11 @@ Start with the quantity to explain, the observations and the decision. The first
 
 ![From categorical matches or continuous reference measures to ten groups of mathematical results](audit/research/result-map/research-routes.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/research-routes.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 ![How neural trials, robot measurements, sensor placement, control and continuous signals use the results](audit/research/result-map/research-decisions.svg)
+
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/research-decisions.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
 ### What the counts mean
 
@@ -1317,7 +1343,7 @@ gives zero synergy in the empirical law and a small negative software result.
 Use an exact sign calculation before interpreting such a residual.
 
 The complete bit-width and rounding derivations, scoped counterexamples, rejected
-pointwise/$I_{\min}$ PID3 transfers, cost model, oracle boundary, practical examples, and migration
+transfers of local results and of $I_{\min}$ to the three-source method, cost model, oracle boundary, practical examples, and migration
 guidance are documented in the [numerical-assurance note](NUMERICAL_ASSURANCE.md) and its checked
 [PDF projection](output/pdf/numerical-assurance.pdf).
 
@@ -1856,7 +1882,7 @@ The [results guide](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) connects the results 
 
 The recovery record lists the 38 categorical checks and 20 application checks. A separate [count-table supplement](audit/research/categorical-agreement-and-test-size/noisy-parity/README.md) works through 42 false implications on each of two tables. [Recovered proofs, recorded sensor examples and original print editions](audit/evidence/categorical-proofs-and-print-editions-2026-12-01.md)
 
-The November PDF names the source as it stood in the linked original commit. Its present name is `MATHEMATICAL_FOUNDATIONS_2026_11.md`. The September file now uses the old name. See the [print comparison](audit/evidence/placement-and-editions-2026-12-21.md). The November foundation guide defines data rows, count-table rows, rule indices and inverse-matrix rows separately. It includes a revised diagram that connects each result to its evidence. The September edition keeps its original print and checks. [November foundation guide](MATHEMATICAL_FOUNDATIONS_2026_11.md) · [November PDF](output/pdf/mathematical-foundations-reader.pdf) · [Original November print inputs](https://github.com/sepahead/pid-rs/tree/7d129069df6e649a04a1c81770061526c01d0f40) · [September edition](MATHEMATICAL_RESULTS_GUIDE.md)
+The [revised foundations](MATHEMATICAL_FOUNDATIONS_2026_11.md) and [print edition](output/pdf/mathematical-foundations-reader.pdf) define all steps of the row experiment. They distinguish a density bound near the tested point from a global bound. The [earlier edition guide](MATHEMATICAL_RESULTS_GUIDE.md) explains the changes. See the [print comparison](audit/evidence/placement-and-editions-2026-12-21.md), [original November print inputs](https://github.com/sepahead/pid-rs/tree/7d129069df6e649a04a1c81770061526c01d0f40), [earlier November file](MATHEMATICAL_FOUNDATIONS_2026_11.md.in) and [September printing](output/pdf/mathematical-results-guide.pdf). Those inputs retain their original scope.
 
 ## References
 

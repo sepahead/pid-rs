@@ -82,7 +82,7 @@ MARKDOWN_SOURCES=(
   audit/research/dendritic-stimulus-resolution/README.md
   audit/research/categorical-third-source-budget-sharpness/EXPOSITION.md
   audit/research/robot-wrist-copied-target/README.md
-  MATHEMATICAL_RESULTS_GUIDE_CURRENT.md
+  audit/formal/latex/mathematical-results-guide-current/print.md.in
   FINITE_COPY_BOOTSTRAP_COVERAGE.md
   audit/research/three-source-alphabet-counts/README.md
   audit/research/three-source-w02/README.md
@@ -96,7 +96,7 @@ MARKDOWN_SOURCES=(
   audit/formal/lean-stopped-prefix-probability/EXPOSITION.md
   audit/research/fault-tolerant-shared-exclusions/EXPOSITION.md
   audit/research/source-coupling-compression/EXPOSITION.md
-  MATHEMATICAL_RESULTS_GUIDE.md
+  MATHEMATICAL_RESULTS_GUIDE_2026_09.md.in
   audit/evidence/finite-target-copy-mgw-synergy.md
   audit/research/finite-prefix-mgw-gradient/EXPOSITION.md
   audit/research/support-change-mi-cusp/EXPOSITION.md
@@ -123,7 +123,7 @@ MARKDOWN_SOURCES=(
   audit/research/independent-label-shared-exclusions/README.md
   audit/research/signed-motion-marginal-envelopes/README.md
   audit/research/recorded-light-and-motion/README.md
-  MATHEMATICAL_FOUNDATIONS_2026_11.md
+  audit/formal/latex/mathematical-foundations/print.md.in
 )
 STANDALONE=(
   angular-four-moment-radius

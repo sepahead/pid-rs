@@ -47,7 +47,7 @@ end
 
 function Pandoc(doc)
   if doc.blocks[1].t ~= "Header" or pandoc.utils.stringify(doc.blocks[1]) ~= title
-      or pandoc.utils.stringify(doc.blocks[2]) ~= "Sepehr Mahmoudian · 22 November 2026" then
+      or pandoc.utils.stringify(doc.blocks[2]) ~= "Sepehr Mahmoudian · 27 December 2026" then
     error("unexpected study title or byline")
   end
   doc.blocks:remove(1)

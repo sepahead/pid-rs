@@ -127,7 +127,7 @@ STANDALONE_MARKDOWN_SOURCES=(
   "audit/research/signed-log-certificate-enclosure/EXPOSITION.md"
   "audit/research/robot-wrist-slope-signs/EXPOSITION.md"
   "audit/research/robot-wrist-copied-target/README.md"
-  "MATHEMATICAL_RESULTS_GUIDE_CURRENT.md"
+  "audit/formal/latex/mathematical-results-guide-current/print.md.in"
   "FINITE_COPY_BOOTSTRAP_COVERAGE.md"
   "audit/research/three-source-alphabet-counts/README.md"
   "audit/research/three-source-w02/README.md"
@@ -141,7 +141,7 @@ STANDALONE_MARKDOWN_SOURCES=(
   "audit/formal/lean-stopped-prefix-probability/EXPOSITION.md"
   "audit/research/fault-tolerant-shared-exclusions/EXPOSITION.md"
   "audit/research/source-coupling-compression/EXPOSITION.md"
-  "MATHEMATICAL_RESULTS_GUIDE.md"
+  "MATHEMATICAL_RESULTS_GUIDE_2026_09.md.in"
   "audit/evidence/finite-target-copy-mgw-synergy.md"
   "audit/research/finite-prefix-mgw-gradient/EXPOSITION.md"
   "audit/research/support-change-mi-cusp/EXPOSITION.md"
@@ -158,7 +158,7 @@ STANDALONE_MARKDOWN_SOURCES=(
   "audit/research/independent-label-shared-exclusions/README.md"
   "audit/research/signed-motion-marginal-envelopes/README.md"
   "audit/research/recorded-light-and-motion/README.md"
-  "MATHEMATICAL_FOUNDATIONS_2026_11.md"
+  "audit/formal/latex/mathematical-foundations/print.md.in"
 )
 
 LATEX_RENDER_FRAGMENTS=(
@@ -361,7 +361,11 @@ python3 -O -I -B scripts/check-publication-links-self-test.py
 scripts/check-formal-pdf-set-self-test.sh
 python3 scripts/check-formal-pdf-style.py
 python3 scripts/check-formal-pdf-style-self-test.py
+python3 -I -S -B scripts/reader_pages.py --check
+python3 -O -I -S -B scripts/reader_pages.py --check
 if [[ "$MODE" == "--exact" ]]; then
+  python3 -I -S -B scripts/build-reader-foundations.py --check
+  python3 -O -I -S -B scripts/build-reader-foundations.py --check
   python3 -I -S -B scripts/build-current-mathematical-results-guide.py --check
 else
   python3 -I -S -B scripts/build-current-mathematical-results-guide.py --check-committed

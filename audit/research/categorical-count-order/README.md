@@ -24,6 +24,8 @@ Hold the source query at three zeroes. Read the rows for one target at a time. I
 
 ![For three target values, nine unit rows give source 1 AND source 2 counts of 2, 1 and 1. Source 1 alone gives 3, 1 and 2.](figures/count-order-chains.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/count-order-chains.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 For example, source 1 and source 2 both equal zero in rows 000 and 001 at target 1. Source 1 equals zero in all three rows at that target. At target 2, only row 000 matches source 1. The two resulting vectors are $(2,1,1)$ and $(3,1,2)$. Comparing each position gives the three true inequalities shown in the figure. The reverse comparison fails twice.
 
 Each group forms a **chain** of source agreement patterns. This means that one pattern is a subset of the next. Once a rule accepts one pattern, it accepts every pattern above it. The count specifies exactly which final part of that chain the rule accepts. Each of the six proper, nonempty agreement patterns occurs in one of the three groups. The empty pattern is rejected by every rule and the full pattern is accepted by every rule. The three counts therefore determine the acceptance of every pattern. The drawing program checks the exact input file. The two displayed count triples alone cannot establish all 324 comparisons. [Original bytes](finite/words/combined.json) · [Source of the figure](figures/generate.py)

@@ -29,6 +29,8 @@ The complete measured input is the following table. The first bit is the passive
 
 ![Four guaranteed atom decreases round down. The two attained changes are approximate. For any one retained source the total is at most 1.71176 nats.](figures/motion-groups.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/motion-groups.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 **Figure 1.** A drop means the old signed mean minus its value after both motion bits are set to zero. Left, each marginal sum is spread over the named number of full-system atoms. At least one drop is at least the group mean. Here $A$ and $B$ in the figure are the first and second motion bit. “Or” means agreement with a reference row on any named source. Right, both measured tables are identical. The upper bound applies to **one** retained source and need not be attained. For five-decimal guarantees, the four drops round down and the ceiling rounds up. At least one shared atom drops by at least 0.05363 nats. The total is at most 1.71176 nats. The two attained totals carry an approximation sign. [Integer endpoints](RESULT.json)
 
 The two motion bits have all four states and all four occupant counts occur with each state. There are 1,198 rows with some motion. Of the 8,931 rows without detected motion, 727 have occupants. These are counts from the same recording. [Original observations](https://archive.ics.uci.edu/static/public/864/room+occupancy+estimation.zip) · [All 18 changes per completion](DETAILS.json)

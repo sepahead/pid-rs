@@ -198,6 +198,23 @@ def check_tables(data, pdfs, verified):
           and others <= adverse and len(adverse) == 5
           and data[GUIDE].count("One further entry records a bounded counterexample. Five entries in all carry the counterexample label.") == 1,
           "origin and counterexample counts")
+    # Each entry belongs to exactly one of four disjoint origin classes.
+    classes = Counter((("R" in flags), ("P" in flags), kind) for kind, flags in entries.values())
+    origin_rows = []
+    for project, earlier, title in ((True, False, "R without P"), (True, True, "R and P"),
+                                    (False, True, "P without R"), (False, False, "Neither")):
+        values = [classes[project, earlier, k] for k in ORDER]
+        origin_rows.append("| " + title + " | " + " | ".join(map(str, values + [sum(values)])) + " |")
+    origin_rows.append("| Total | " + " | ".join(map(str, totals[0])) + " |")
+    check(data[DETAILS].count("\n".join(origin_rows)) == 1, "disjoint origin table")
+    count = len(entries)
+    derived = len(selected) + len(repeated)
+    check(count - derived == len(prior - repeated) + len(others) == 4 and len(prior - repeated) == 3,
+          "origin partition")
+    summary = (f"**Is {count} the total?** It is the entire selection. **{derived} have a project derivation**. "
+               f"Of these, {len(selected)} have no prior-result label and {len(repeated)} also credit earlier work. "
+               f"Of the remaining {count-derived}, three are prior results and one is a counterexample about "
+               "overlapping observations. **The total of distinct results across all reports is unknown.**")
     bounds = [t for t in entries if re.search(r"\bbounds?\b", t, re.I)]
     included = [t for t in bounds if t in selected]
     excluded = [t for t in bounds if t not in selected]
@@ -221,6 +238,9 @@ def check_tables(data, pdfs, verified):
           data[DETAILS].count(f"and {harmonic} [conditional arithmetic obligations]") == 1,
           "solver counts")
     headline(data[GUIDE], totals, overlap, names, declarations)
+    check(data[GUIDE].count(summary) == 1 and summary in "\n".join(data[GUIDE].splitlines()[:30])
+          and data[DETAILS].count(f"Thus {derived} entries have project derivations.") == 1,
+          "scope of total")
     return lines, sizes, included, excluded
 
 
@@ -299,7 +319,12 @@ def controls(data, pdfs, verified):
                      ("among 339 declarations", "among 338 declarations"),
                      ("- **98 selected", "\n"*26 + "- **98 selected")):
         reject("opening counts", GUIDE, old, new)
-    check(cases == 64, "control roster")
+    reject("disjoint origin table", DETAILS, "| R and P | 8 | 3 |", "| R and P | 7 | 4 |")
+    reject("disjoint origin table", DETAILS, "P without R | 0", "P without R | 1")
+    reject("scope of total", GUIDE, "94 have a project", "98 have a project")
+    reject("scope of total", GUIDE, "is unknown.**", "is 98.**")
+    reject("scope of total", DETAILS, "Thus 94 entries", "Thus 93 entries")
+    check(cases == 69, "control roster")
     print(cases, "incorrect counts or inputs rejected for their stated reasons")
 
 

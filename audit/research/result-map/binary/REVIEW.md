@@ -2,7 +2,7 @@
 
 **Sepehr Mahmoudian · 26 December 2026** · [Calculation plan](PLAN.md) ·
 [Full argument](../../../../output/BINARY_SXPID_ALLOCATION_BOUND_2026_10_13.md) ·
-[Guide, pages 233–240](../../../../output/pdf/mathematical-results-guide-current.pdf)
+[Guide, pages 238–245](../../../../output/pdf/mathematical-results-guide-current.pdf)
 
 No. We can reproduce all eleven displayed ratios with explicit
 distributions. Rounding hides information that we would need to

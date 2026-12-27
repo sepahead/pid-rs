@@ -1,0 +1,765 @@
+[
+  {
+    "source": "audit/evidence/dnf-order-formal-verification-2026-09-05/history/exposition-before-acceptance/event-order.svg",
+    "image": "event-order-previous.png",
+    "article": "audit/evidence/dnf-order-formal-verification-2026-09-05/history/exposition-before-acceptance/EXPOSITION.md",
+    "caption": "Earlier drawing. Matching both inputs implies matching at least one. Its original location preserves the version used in the earlier check.",
+    "title": "Earlier version of the two-input example"
+  },
+  {
+    "source": "audit/formal/figures/post-publication-custody/state.pdf",
+    "image": "state-print.png",
+    "article": "audit/evidence/post-publication-custody-2026-09-02.md",
+    "caption": "Earlier procedure. A check describes one revision at one time. A subsequent change requires a fresh observation. Do not treat the recorded outcome as a live check.",
+    "title": "What does a release record say?"
+  },
+  {
+    "source": "audit/formal/latex/figures/dependency-colored-sxpid/width-three-color-chain.svg",
+    "image": "width-three-color-chain.png",
+    "article": "DEPENDENCY_COLORED_SXPID_CONCENTRATION.md",
+    "caption": "Each row uses three successive independent inputs. Neighbouring rows share inputs. Taking every third row gives three groups, each independent within itself. The probability bound also uses the group sizes.",
+    "title": "Which rows are independent?"
+  },
+  {
+    "source": "audit/formal/latex/figures/mathematical-results-guide/common-radius-small-ball-bridge.svg",
+    "image": "common-radius-small-ball-bridge.png",
+    "article": "MATHEMATICAL_FOUNDATIONS_2026_11.md",
+    "caption": "Use the same radius for both source regions. The probability of their overlap must be negligible on the indicated scale, both with and without the target restriction, for this argument to discard those overlaps.",
+    "title": "When a continuous approximation can work"
+  },
+  {
+    "source": "audit/formal/latex/figures/mathematical-results-guide/result-evidence-map.svg",
+    "image": "result-evidence-map.png",
+    "article": "MATHEMATICAL_FOUNDATIONS_2026_11.md",
+    "caption": "Earlier inventory. Nine groups were organized by evidence and scope. The current guide uses a different set of questions. Do not add these groups to the present statement count.",
+    "title": "What did the earlier inventory cover?"
+  },
+  {
+    "source": "audit/formal/latex/figures/mgw-fixed-world/mgw-matched-comparison.svg",
+    "image": "mgw-matched-comparison.png",
+    "article": "audit/evidence/mgw-fixed-world-added-information-2026-09-09.md",
+    "caption": "Both choices give synergy equal to the natural logarithm of 4/3 in nats. Adding the unrelated bit gives no extra information. Adding the missing bit gives the natural logarithm of two. Direct conditional information also distinguishes them.",
+    "title": "Equal synergy, different added information"
+  },
+  {
+    "source": "audit/formal/latex/figures/mgw-fixed-world/observation-maps.svg",
+    "image": "observation-maps.png",
+    "article": "audit/evidence/mgw-fixed-world-added-information-2026-09-09.md",
+    "caption": "Three independent fair bits give eight equally likely outcomes. The target consists of the first two bits. After reading the first, add either the unrelated third bit or the missing second bit.",
+    "title": "The same starting population"
+  },
+  {
+    "source": "audit/formal/latex/figures/mgw-fixed-world/shared-exclusion-events.svg",
+    "image": "shared-exclusion-events.png",
+    "article": "audit/evidence/mgw-fixed-world-added-information-2026-09-09.md",
+    "caption": "At the highlighted observation, either choice of second input matches six of eight outcomes under the rule that accepts either match. Both outcomes with the required target are among the six.",
+    "title": "Count the matching outcomes"
+  },
+  {
+    "source": "audit/formal/latex/figures/mgw-target-copy/event-union.svg",
+    "image": "event-union.png",
+    "article": "audit/evidence/finite-target-copy-mgw-synergy.md",
+    "caption": "The two diagonal cells have probability 3/8 each. The two other cells have probability 1/8 each. Matching either input has probability 5/8 on the diagonal and 7/8 off it. Average the two local synergies with weights 3/4 and 1/4.",
+    "title": "If the target contains both inputs"
+  },
+  {
+    "source": "audit/formal/latex/figures/numerical-assurance/quantizer-cardinality.svg",
+    "image": "quantizer-cardinality.png",
+    "article": "NUMERICAL_ASSURANCE.md",
+    "caption": "A possible code, a code that the fitted program can produce and a code seen in the data answer three different questions. None alone identifies the values that have positive population probability.",
+    "title": "How many labels exist?"
+  },
+  {
+    "source": "audit/formal/latex/figures/numerical-assurance/represented-sum-boundary.svg",
+    "image": "represented-sum-boundary.png",
+    "article": "NUMERICAL_ASSURANCE.md",
+    "caption": "For a fixed list of finite stored floating-point numbers the accumulator can add exactly before rounding once. Errors already present in those stored numbers remain.",
+    "title": "When is an exact sum exact?"
+  },
+  {
+    "source": "audit/formal/latex/figures/pid-discovery-verification-and-durability-blueprint/durable-promotion-state-machine-stages.svg",
+    "image": "durable-promotion-state-machine-stages.png",
+    "article": "PID_DISCOVERY_VERIFICATION_AND_DURABILITY_BLUEPRINT.md",
+    "caption": "First stop changes, classify the work and verify the preserved copy and its successor. After removal check the remaining files again. These steps do not verify a theorem.",
+    "title": "When can a working copy be removed?"
+  },
+  {
+    "source": "audit/formal/latex/figures/pid-discovery-verification-and-durability-blueprint/durable-promotion-state-machine-storage.svg",
+    "image": "durable-promotion-state-machine-storage.png",
+    "article": "PID_DISCOVERY_VERIFICATION_AND_DURABILITY_BLUEPRINT.md",
+    "caption": "Keeping files, approving their use and showing how to recover them are different operations. One copy or a file identifier cannot settle all three.",
+    "title": "Can the work be retrieved?"
+  },
+  {
+    "source": "audit/formal/latex/figures/pid-discovery-verification-and-durability-blueprint/semantic-transfer-firewall-pid-card.svg",
+    "image": "semantic-transfer-firewall-pid-card.png",
+    "article": "PID_DISCOVERY_VERIFICATION_AND_DURABILITY_BLUEPRINT.md",
+    "caption": "The 108 entries describe two stages and three component choices at each of 18 rules. The diagram records a proposal at its stated revision. Individual proof results have their own dated evidence.",
+    "title": "What must a check of the program cover?"
+  },
+  {
+    "source": "audit/formal/latex/figures/pid-discovery-verification-and-durability-blueprint/semantic-transfer-firewall-source-card.svg",
+    "image": "semantic-transfer-firewall-source-card.png",
+    "article": "PID_DISCOVERY_VERIFICATION_AND_DURABILITY_BLUEPRINT.md",
+    "caption": "Before using a proof strategy from another subject, identify the source assumptions, the proposed mapping and what must still be proved. The example concerns the transfer of a checking procedure.",
+    "title": "What can another field contribute?"
+  },
+  {
+    "source": "audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/current-versus-proposed.svg",
+    "image": "current-versus-proposed.png",
+    "article": "PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md",
+    "caption": "The upper path shows the offline studies at the cited software revision. The lower path proposes choosing sensor locations. The proposal supplies no result on new missions.",
+    "title": "What the Galadriel study tested"
+  },
+  {
+    "source": "audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/measurement-to-estimand.svg",
+    "image": "measurement-to-estimand.png",
+    "article": "PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md",
+    "caption": "A reading needs a time window, a rule for absent values and a fixed set of labels. A change to this encoding changes the quantity being studied.",
+    "title": "When a physical reading becomes an input"
+  },
+  {
+    "source": "audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/placement-evidence-funnel.svg",
+    "image": "placement-evidence-funnel.png",
+    "article": "PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md",
+    "caption": "Compare placements on the actual task first. Test the extra analysis against simple placement rules on unused missions. Retain the decomposition for explanation alone if it does not improve the decision.",
+    "title": "When to use a decomposition for placement"
+  },
+  {
+    "source": "audit/formal/latex/figures/real-occupancy-sensors/or-event-pooling.svg",
+    "image": "or-event-pooling.png",
+    "article": "audit/evidence/real-occupancy-sensors-example-2026-09-08.md",
+    "caption": "With both light and carbon dioxide known, select each training row matching either bin once. Add one count for each occupancy class before dividing. This forecast still needs both readings.",
+    "title": "How one pair of readings selects training rows"
+  },
+  {
+    "source": "audit/formal/latex/figures/real-occupancy-sensors/recording-roles.svg",
+    "image": "recording-roles.png",
+    "article": "audit/evidence/real-occupancy-sensors-example-2026-09-08.md",
+    "caption": "Fit the bins on the middle recording of 8,143 rows. Apply the same bins to the earlier and later recordings. Times in one recording are repeated measurements.",
+    "title": "Which office recording is for training?"
+  },
+  {
+    "source": "audit/formal/latex/figures/real-occupancy-sensors/signed-cancellation.svg",
+    "image": "signed-cancellation.png",
+    "article": "PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md",
+    "caption": "On the later office recording, a negative contribution unique to carbon dioxide and a positive joint contribution almost cancel. About 0.00156 nats remain after light is known.",
+    "title": "A small difference can hide two large terms"
+  },
+  {
+    "source": "audit/formal/latex/figures/sxpid3-source-marginal-and-bounded-audit/audit-coordinate-crosswalk.svg",
+    "image": "audit-coordinate-crosswalk.png",
+    "article": "SXPID3_SOURCE_MARGINAL_AND_BOUNDED_AUDIT.md",
+    "caption": "For each of 18 rules, report the cumulative value and its individual contribution. Each has two nonnegative parts and their signed difference. These 108 entries cannot vary independently.",
+    "title": "What the 108 entries contain"
+  },
+  {
+    "source": "audit/formal/latex/figures/sxpid3-source-marginal-and-bounded-audit/source-cylinder-factorization.svg",
+    "image": "source-cylinder-factorization.png",
+    "article": "SXPID3_SOURCE_MARGINAL_AND_BOUNDED_AUDIT.md",
+    "caption": "Two input values each have mass one half. Changing a constant target to a copy of the input changes the target-conditioned term. The term from the inputs alone stays fixed.",
+    "title": "Keep all input counts fixed"
+  },
+  {
+    "source": "audit/formal/latex/prefix-mgw-mean/retained-rank.pdf",
+    "image": "retained-rank-print.png",
+    "article": "audit/formal/latex/prefix-mgw-mean/body.expected.md",
+    "caption": "Printed version. The first draw fails the target test, so raw step two has rank one among the retained draws. The two clocks have different denominators.",
+    "title": "Printed comparison of two clocks"
+  },
+  {
+    "source": "audit/formal/lean-prefix-mgw-bias/archive/predecessor-package-2026-09-08/figures/independence-horizon-one.svg",
+    "image": "independence-horizon-one-previous.png",
+    "article": "audit/formal/lean-prefix-mgw-bias/archive/predecessor-package-2026-09-08/EXPOSITION.md",
+    "caption": "Earlier drawing. The four equally likely pairs give one positive increment after subtraction. The mean is 1/4 although the input and target are independent.",
+    "title": "Earlier calculation with one new draw"
+  },
+  {
+    "source": "audit/formal/lean-prefix-mgw-bias/archive/predecessor-package-2026-09-08/figures/overlapping-query-moment.svg",
+    "image": "overlapping-query-moment-previous.png",
+    "article": "audit/formal/lean-prefix-mgw-bias/archive/predecessor-package-2026-09-08/EXPOSITION.md",
+    "caption": "Earlier drawing. The highlighted sets overlap without being the same. Their inverse probabilities need not average to an integer.",
+    "title": "Earlier example of overlapping matches"
+  },
+  {
+    "source": "audit/formal/lean-prefix-mgw-bias/archive/predecessor-package-2026-09-08/figures/signed-tail-envelope.svg",
+    "image": "signed-tail-envelope-previous.png",
+    "article": "audit/formal/lean-prefix-mgw-bias/archive/predecessor-package-2026-09-08/EXPOSITION.md",
+    "caption": "Earlier drawing. The difference of two nonnegative omitted terms can have either sign. Keep both limits.",
+    "title": "Earlier bound on a signed error"
+  },
+  {
+    "source": "audit/formal/lean-prefix-mgw-bias/figures/independence-horizon-one.svg",
+    "image": "independence-horizon-one.png",
+    "article": "audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
+    "caption": "With independent fair input and target bits, one fresh comparison has mean signed value 1/4 while the full mutual information is zero. This is a calculation of bias.",
+    "title": "Can a finite calculation suggest dependence?"
+  },
+  {
+    "source": "audit/formal/lean-prefix-mgw-bias/figures/overlapping-query-moment.svg",
+    "image": "overlapping-query-moment.png",
+    "article": "audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
+    "caption": "For two independent fair bits each reference accepts three of four pairs. Different references select overlapping sets. The average inverse match probability is 4/3.",
+    "title": "Why a set of matches need not be a partition"
+  },
+  {
+    "source": "audit/formal/lean-prefix-mgw-bias/figures/signed-tail-envelope.svg",
+    "image": "signed-tail-envelope.png",
+    "article": "audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
+    "caption": "The two omitted parts are nonnegative. Subtract them before bounding their difference. An expected error limit does not give a confidence interval for one observed sequence.",
+    "title": "How to bound the omitted signed contribution"
+  },
+  {
+    "source": "audit/formal/lean-prefix-mgw-mean/retained-rank.svg",
+    "image": "retained-rank.png",
+    "article": "audit/formal/lean-prefix-mgw-mean/EXPOSITION.current.md",
+    "caption": "The target first matches on raw step two. This gives it rank one among retained rows. The third step has rank two. The three signed increments sum to one third in this single example.",
+    "title": "Which clock counts a retained row?"
+  },
+  {
+    "source": "audit/formal/lean-stopped-prefix-probability/figures/first-hit-and-prefix-return.svg",
+    "image": "first-hit-and-prefix-return.png",
+    "article": "audit/formal/lean-stopped-prefix-probability/EXPOSITION.md",
+    "caption": "The first example gives two misses followed by a hit with probability 0.096. The second shows why seeing the entire reference row makes both later contributions vanish, with no sampling assumption needed for this step.",
+    "title": "When the complete row returns"
+  },
+  {
+    "source": "audit/formal/lean-sx-dnf-order/event-order.svg",
+    "image": "event-order.png",
+    "article": "audit/formal/lean-sx-dnf-order/EXPOSITION.md",
+    "caption": "A digit 1 means that an input equals its reference value. If both inputs match, at least one matches. Patterns 01 and 10 disprove the reverse implication.",
+    "title": "Does one match imply another?"
+  },
+  {
+    "source": "audit/research/angular-four-moment-radius/figures/radius-bracket.svg",
+    "image": "radius-bracket.png",
+    "article": "audit/research/angular-four-moment-radius/EXPOSITION.md",
+    "caption": "The radius is the sum of the two absolute amplitudes. Every direction passes through radius 583/2048, excluding zero. One direction fails by 1197/4096. This is a bound for one specified angular model.",
+    "title": "What can four even moments guarantee?"
+  },
+  {
+    "source": "audit/research/angular-quadrature-grid/figures/angular-grid-coverage.svg",
+    "image": "angular-grid-coverage.png",
+    "article": "audit/research/angular-quadrature-grid/EXPOSITION.md",
+    "caption": "The larger diamond contains 2,244 integer amplitude pairs outside the origin. The smaller contains 1,860. The marked boundary omissions concerned the numerical grid.",
+    "title": "Count the grid before testing it"
+  },
+  {
+    "source": "audit/research/angular-ray-monotonicity/figures/angular-ray-thresholds.svg",
+    "image": "angular-ray-thresholds.png",
+    "article": "audit/research/angular-ray-monotonicity/EXPOSITION.md",
+    "caption": "Four even moments are retained. The relative error must be below one part in a million. Filled and open endpoints distinguish equality from strict inequality as the amplitude changes.",
+    "title": "Where does the strict tolerance fail?"
+  },
+  {
+    "source": "audit/research/angular-truncation-extremum/figures/angular-truncation-directions.svg",
+    "image": "angular-truncation-directions.png",
+    "article": "audit/research/angular-truncation-extremum/EXPOSITION.md",
+    "caption": "At radius 0.30 the left panel divides each error by its own maximum. The scales differ. The right panel shows relative error when only the first harmonic varies.",
+    "title": "Can one direction be worst for both errors?"
+  },
+  {
+    "source": "audit/research/angular-unit-boundary/figures/angular-boundary-decisions.svg",
+    "image": "angular-boundary-decisions.png",
+    "article": "audit/research/angular-unit-boundary/EXPOSITION.md",
+    "caption": "At radius 0.30 the two axes give different decisions. At unit radius on the specified first axis, 7,277 even moments fail and 7,278 pass. The small signed excesses measure distance from the tolerance.",
+    "title": "What happens at the edge of the model?"
+  },
+  {
+    "source": "audit/research/categorical-agreement-and-test-size/figures/query-agreement.svg",
+    "image": "query-agreement.png",
+    "article": "audit/research/categorical-agreement-and-test-size/README.md",
+    "caption": "Inputs 100 and 200 both match the last two positions of 000. Only the first always gives target a. The reduced description combines a and b in equal numbers.",
+    "title": "What equality tests discard"
+  },
+  {
+    "source": "audit/research/categorical-agreement-and-test-size/noisy-parity/figures/counts-and-implications.svg",
+    "image": "counts-and-implications.png",
+    "article": "audit/research/categorical-agreement-and-test-size/noisy-parity/README.md",
+    "caption": "The first rule accepts fewer cases at each target value. Yet it accepts 011 and the second rule rejects it. A smaller total does not say which rows were counted.",
+    "title": "Why counts can hide a counterexample"
+  },
+  {
+    "source": "audit/research/categorical-count-order/figures/count-order-chains.svg",
+    "image": "count-order-chains.png",
+    "article": "audit/research/categorical-count-order/README.md",
+    "caption": "For target values 1, 2 and 3, matching both inputs gives counts 2, 1 and 1. Matching the first gives 3, 1 and 2. One rule implies the other on every row.",
+    "title": "Compare the same outcome first"
+  },
+  {
+    "source": "audit/research/categorical-counted-events/figures/counted-event-example.svg",
+    "image": "counted-event-example.png",
+    "article": "audit/research/categorical-counted-events/README.md",
+    "caption": "There are 14 observations of three inputs and a target. Seven match both of the first two inputs. All 14 match at least one. Of the nine with the target value, only two match both inputs.",
+    "title": "When do two matches count once?"
+  },
+  {
+    "source": "audit/research/categorical-decoded-inversion/figures/count-products.svg",
+    "image": "count-products.png",
+    "article": "audit/research/categorical-decoded-inversion/README.md",
+    "caption": "In each file there are three observations. At the rule requiring inputs 1 and 2, the signed total changes from zero to about 0.6365 nats. The contribution left after subtracting weaker rules is zero in both files.",
+    "title": "A total can change while its atom stays zero"
+  },
+  {
+    "source": "audit/research/categorical-decoded-inversion/figures/count-rules.svg",
+    "image": "count-rules.png",
+    "article": "audit/research/categorical-decoded-inversion/README.md",
+    "caption": "Four inputs give 168 yes or no rules that cannot reject an added match. Removing the two constant answers leaves 166. Three inputs give 18 such nonconstant rules and six reported quantities per rule.",
+    "title": "Why 168, 166 and 108 differ"
+  },
+  {
+    "source": "audit/research/categorical-decoded-inversion/figures/middle-source.svg",
+    "image": "middle-source.png",
+    "article": "audit/research/categorical-decoded-inversion/README.md",
+    "caption": "Five rules select the same observed cases. The contribution of input 2 alone accounts for the shared total. After removing it, each of the other four rules contributes zero.",
+    "title": "Where the common total occurs"
+  },
+  {
+    "source": "audit/research/categorical-decoded-inversion/figures/small-sign.svg",
+    "image": "small-sign.png",
+    "article": "audit/research/categorical-decoded-inversion/README.md",
+    "caption": "One computed error at a true zero exceeds the magnitude of another table’s exact negative mean. Setting both small numbers to zero would erase a real effect in this arithmetic example.",
+    "title": "Why a tolerance cannot decide every sign"
+  },
+  {
+    "source": "audit/research/categorical-decoded-product-checks/figures/negative-atom.svg",
+    "image": "negative-atom.png",
+    "article": "audit/research/categorical-decoded-product-checks/README.md",
+    "caption": "Count a match to input 2 or 3 once per observation. The informative and misinformative products are 9/4 and 4. Their ratio 9/16 is below one. Its natural logarithm divided by three is about −0.19179 nats.",
+    "title": "What a negative atom means"
+  },
+  {
+    "source": "audit/research/categorical-state-arrays/figures/state-array-bytes.svg",
+    "image": "state-array-bytes.png",
+    "article": "audit/research/categorical-state-arrays/README.md",
+    "caption": "The closing bracket ends the state after nine bytes. The next two bytes remain unread. The line plot gives the smallest and largest byte counts for a state with a specified number of words.",
+    "title": "Which bytes belong to one state?"
+  },
+  {
+    "source": "audit/research/categorical-state-token/figures/quoted-token-boundaries.svg",
+    "image": "quoted-token-boundaries.png",
+    "article": "audit/research/categorical-state-token/README.md",
+    "caption": "The byte with value 34 is a quotation mark. The byte with value 44 is a comma. The comma is allowed after a closing quote. It cannot replace that quote.",
+    "title": "Where does one word end?"
+  },
+  {
+    "source": "audit/research/categorical-target-replacement/figures/replacement-thresholds.svg",
+    "image": "replacement-thresholds.png",
+    "article": "audit/research/categorical-target-replacement/README.md",
+    "caption": "Replace each target independently from the specified distribution. At replacement probabilities 3/5, 3/4 and 1 the count test accepts 6, 24 and 60 false implications out of 195. The filled dot counts equality.",
+    "title": "What if target values are replaced?"
+  },
+  {
+    "source": "audit/research/categorical-third-source-budget-sharpness/figures/copy-target-counts.svg",
+    "image": "copy-target-counts.png",
+    "article": "audit/research/categorical-third-source-budget-sharpness/EXPOSITION.md",
+    "caption": "Each table has four observations. The first input is the target and the middle input is constant. The same subset entropies allow two different sums of absolute contributions from the third input.",
+    "title": "What the entropies leave out"
+  },
+  {
+    "source": "audit/research/categorical-third-source-budget-sharpness/figures/positive-budget-gap.svg",
+    "image": "positive-budget-gap.png",
+    "article": "audit/research/categorical-third-source-budget-sharpness/EXPOSITION.md",
+    "caption": "For six observations, two occupied third labels and freely chosen other alphabets, the smallest strictly positive gap is the natural logarithm of 256/81 divided by six. Fixing another alphabet can change this minimum.",
+    "title": "A lower limit when the third input varies"
+  },
+  {
+    "source": "audit/research/categorical-whole-count-input/figures/count-input-boundaries.svg",
+    "image": "count-input-boundaries.png",
+    "article": "audit/research/categorical-whole-count-input/README.md",
+    "caption": "A single observed combination has empirical probability one whether it occurs once or nine times. Both smallest files take 239 bytes in the specified format. Their count bytes differ.",
+    "title": "The same probability can have different encodings"
+  },
+  {
+    "source": "audit/research/component-bounds/figures/component-precision.svg",
+    "image": "component-precision.png",
+    "article": "audit/research/component-bounds/README.md",
+    "caption": "A calculation may settle the sign of a mean while its possible values still span a wide interval. The columns count different tasks. One compares 104 nonzero signed averages. The other compares 184 positive component means.",
+    "title": "How precisely have we found the contribution?"
+  },
+  {
+    "source": "audit/research/dendritic-stimulus-resolution/figures/five-contributions.svg",
+    "image": "five-contributions.png",
+    "article": "audit/research/dendritic-stimulus-resolution/README.md",
+    "caption": "Compare two definitions at the same grouping of stimulus counts. The five individual contributions differ. Their sums agree. Both with and without the bit, the best three-class decision is correct at 486 of 651 settings.",
+    "title": "Where the extra bit contributes"
+  },
+  {
+    "source": "audit/research/dendritic-stimulus-resolution/figures/prediction-gain.svg",
+    "image": "prediction-gain.png",
+    "article": "audit/research/dendritic-stimulus-resolution/README.md",
+    "caption": "Leave out one level at a time. Compare logarithmic loss on the same settings. The added bit helps at one grouping width, hurts at another and ties at the finest width shown.",
+    "title": "Will a held-out input level be easier to predict?"
+  },
+  {
+    "source": "audit/research/dendritic-stimulus-resolution/figures/stimulus-settings.svg",
+    "image": "stimulus-settings.png",
+    "article": "audit/research/dendritic-stimulus-resolution/README.md",
+    "caption": "A simulated neuron was evaluated at 651 input pairs. Give each setting equal weight. The extra bit says whether the basal input count exceeds the tuft input count. The bit can vary inside a box of settings.",
+    "title": "Which stimulus settings led to spikes?"
+  },
+  {
+    "source": "audit/research/embodied-sensor-utility/figures/availability-weighted-gain.svg",
+    "image": "availability-weighted-gain.png",
+    "article": "audit/research/embodied-sensor-utility/EXPOSITION.md",
+    "caption": "Only a working candidate can add information. If the baseline works too, use information conditional on it. If the baseline fails, use the candidate alone. The simple product weights require independent availability events.",
+    "title": "When each sensor is available"
+  },
+  {
+    "source": "audit/research/embodied-sensor-utility/figures/loss-gap.svg",
+    "image": "loss-gap.png",
+    "article": "audit/research/embodied-sensor-utility/EXPOSITION.md",
+    "caption": "An ideal forecast uses the actual conditional probabilities. Fitted forecasts can have extra logarithmic loss. Worse prediction after adding an input is possible even when the ideal gain is positive.",
+    "title": "The difference between information and model loss"
+  },
+  {
+    "source": "audit/research/embodied-sensor-utility/figures/sensor-data-to-evidence.svg",
+    "image": "sensor-data-to-evidence.png",
+    "article": "audit/research/embodied-sensor-utility/EXPOSITION.md",
+    "caption": "Choose what each sensor records, when it records and how the target is obtained. Fix the encoding and time alignment before evaluation. The diagram describes a possible study.",
+    "title": "From camera or microphone to a test"
+  },
+  {
+    "source": "audit/research/embodied-sensor-utility/figures/signed-atoms-and-sensor-value.svg",
+    "image": "signed-atoms-and-sensor-value.png",
+    "article": "audit/research/embodied-sensor-utility/EXPOSITION.md",
+    "caption": "An unrelated bit and the missing target bit have the same synergy. A copy of the baseline can still help if the baseline is sometimes unavailable. The example uses masks independent of the readings and target.",
+    "title": "Can a spare reading help?"
+  },
+  {
+    "source": "audit/research/finite-prefix-mgw-gradient/figures/prefix-score-experiment.svg",
+    "image": "prefix-score-experiment.png",
+    "article": "audit/research/finite-prefix-mgw-gradient/EXPOSITION.md",
+    "caption": "The probability law supplies both the reference and the comparison rows. The derivative includes the score of every draw, including the reference. A separate bound compares the finite calculation with the limiting derivative.",
+    "title": "What must change when differentiating a mean?"
+  },
+  {
+    "source": "audit/research/independent-categorical-order/figures/product-source-counts.svg",
+    "image": "product-source-counts.png",
+    "article": "audit/research/independent-categorical-order/README.md",
+    "caption": "Each file has 256 observations. Within a file the three inputs and target are independent. Omitting any one of these files leaves 15 false implications among 324 comparisons.",
+    "title": "Independent variables can still mislead this test"
+  },
+  {
+    "source": "audit/research/independent-label-shared-exclusions/figures/label-gap.svg",
+    "image": "label-gap.png",
+    "article": "audit/research/independent-label-shared-exclusions/README.md",
+    "caption": "Keep the target relationship fixed within each comparison. Vary how many values an independent label can take or how often they occur. The plotted mean contribution changes. The two vertical scales differ.",
+    "title": "Why extra labels affect a unique term"
+  },
+  {
+    "source": "audit/research/nested-categorical-sources/figures/partitions-and-margin.svg",
+    "image": "partitions-and-margin.png",
+    "article": "audit/research/nested-categorical-sources/EXPOSITION.md",
+    "caption": "Group each three-bit reading by its first bit, then its first two bits, then the whole word. In this example only three of 18 positions can contribute. A product above one witnesses a failed map.",
+    "title": "What nested readings permit"
+  },
+  {
+    "source": "audit/research/partition-agreement/figures/matching.svg",
+    "image": "matching.png",
+    "article": "audit/research/partition-agreement/README.md",
+    "caption": "Keep at most one marked cell per row and per column. Keeping two of four cases fails the 40 percent error limit. Keeping three passes. In the second table one upper bound also proves that it passes.",
+    "title": "When a bound answers the question"
+  },
+  {
+    "source": "audit/research/partition-agreement/figures/renaming.svg",
+    "image": "renaming.png",
+    "article": "audit/research/partition-agreement/README.md",
+    "caption": "Use one dictionary for all four cases. Each label can have at most one partner. A merge loses a distinction. A split allows recovery in only one direction. Permuting names alone loses no cases.",
+    "title": "Which differences are just new names?"
+  },
+  {
+    "source": "audit/research/partition-agreement/figures/robot-labels.svg",
+    "image": "robot-labels.png",
+    "article": "audit/research/partition-agreement/README.md",
+    "caption": "Among 47 transfers a one-to-one pairing keeps 31 cases. Choosing the most frequent result separately for each event keeps 36. This permits several events to predict the same result. Both rules were selected and scored on these transfers.",
+    "title": "What the robot event tells us"
+  },
+  {
+    "source": "audit/research/partition-agreement/figures/spike-agreement.svg",
+    "image": "spike-agreement.png",
+    "article": "audit/research/partition-agreement/README.md",
+    "caption": "Match complete trains by a one-to-one assignment of names. A perfect pairing can still hide changed times. Separately compare the activity of the same channel in the same millisecond. Misses use only originally active entries as the denominator. Bars average eight seeds.",
+    "title": "What a total spike count can hide"
+  },
+  {
+    "source": "audit/research/recorded-imaging/figures/contrast-bands.svg",
+    "image": "contrast-bands.png",
+    "article": "audit/research/recorded-imaging/quantitative/README.md",
+    "caption": "One brain scan at seven tesla gives 3,284,501 paired positions. Reversing four bands makes 1,857 errors. Two summaries give an upper limit of 4,532. An entropy calculation gives 2,064. Neither bound identifies the reversal.",
+    "title": "Can the contrast order be reversed?"
+  },
+  {
+    "source": "audit/research/recorded-imaging/figures/face-forecast.svg",
+    "image": "face-forecast.png",
+    "article": "audit/research/recorded-imaging/README.md",
+    "caption": "For each person subtract the fitted pair’s loss from each single loss. Both differences must be positive. This occurred for one of five people with electrical and magnetic readings and none with the two image regions.",
+    "title": "Do two brain readings beat both singles?"
+  },
+  {
+    "source": "audit/research/recorded-imaging/figures/stored-action.svg",
+    "image": "stored-action.png",
+    "article": "audit/research/recorded-imaging/README.md",
+    "caption": "Inputs 01 and 10 should give different actions. Their probabilities both round to 0.5 at one decimal place. A lookup can separate the two whole-number codes. If the sole aim is one fixed action, it can be stored directly.",
+    "title": "Can an extra decimal place hide an action?"
+  },
+  {
+    "source": "audit/research/recorded-imaging/figures/trace-forecast.svg",
+    "image": "trace-forecast.png",
+    "article": "audit/research/recorded-imaging/README.md",
+    "caption": "In one fish, using both bits lowered loss in 42 of 64 comparisons. Pooling matches to either bit did so in 18. Each column represents 64 consecutive traces. The comparisons share recordings.",
+    "title": "When does an earlier reading help?"
+  },
+  {
+    "source": "audit/research/recorded-light-and-motion/figures/measured-light-and-motion.svg",
+    "image": "measured-light-and-motion.png",
+    "article": "audit/research/recorded-light-and-motion/README.md",
+    "caption": "Four occupant counts are possible. With light and motion, the fitted rule gets 5,738 of the same 5,888 cases correct. With light alone it gets 5,594. These readings were taken at the time of the target.",
+    "title": "What changes on the later room dates?"
+  },
+  {
+    "source": "audit/research/result-map/research-decisions.svg",
+    "image": "research-decisions.png",
+    "article": "audit/research/result-map/README.md",
+    "caption": "The letters name groups in the current reading map. A row connects an observation to an argument and a separate application test. A proof about a table cannot establish performance on another recording.",
+    "title": "How the question determines the check"
+  },
+  {
+    "source": "audit/research/result-map/research-routes.svg",
+    "image": "research-routes.png",
+    "article": "audit/research/result-map/README.md",
+    "caption": "The current reading map groups 98 selected entries by question. Some come from earlier authors. The number of entries does not count new proofs.",
+    "title": "Where to start with the mathematics"
+  },
+  {
+    "source": "audit/research/robot-wrist-copied-target/figures/force-copy-atoms.svg",
+    "image": "force-copy-atoms.png",
+    "article": "audit/research/robot-wrist-copied-target/README.md",
+    "caption": "In 117 wrist episodes the target is the recorded force trend itself. Torque adds no conditional information. Its unique mean and the joint mean cancel. This control cannot test detection of an independent fault.",
+    "title": "A deliberately copied force label"
+  },
+  {
+    "source": "audit/research/robot-wrist-slope-signs/figures/information-and-decisions.svg",
+    "image": "information-and-decisions.png",
+    "article": "audit/research/robot-wrist-slope-signs/EXPOSITION.md",
+    "caption": "Use the signs of changes in force and torque on the vertical axis. Both conditional information gains are positive in each task. On the fourth task one sign and both signs each give 72 correct labels out of 117 on the same records.",
+    "title": "Five robot classification tasks"
+  },
+  {
+    "source": "audit/research/sensor-decisions/reports.svg",
+    "image": "reports.png",
+    "article": "audit/research/sensor-decisions/README.md",
+    "caption": "Two copies of the contact state and one unrelated bit leave four ambiguous reports. With three copies the majority identifies the state after at most one replacement. No fault likelihood is assumed.",
+    "title": "What if one reading can change?"
+  },
+  {
+    "source": "audit/research/signed-log-certificate-enclosure/figures/intervals.svg",
+    "image": "intervals.png",
+    "article": "audit/research/signed-log-certificate-enclosure/EXPOSITION.md",
+    "caption": "Round down for a lower limit and up for an upper limit. A wide interval can contain the true answer yet extend beyond the interval produced by a second correct calculation.",
+    "title": "How much rounding is safe?"
+  },
+  {
+    "source": "audit/research/signed-log-certificate-enclosure/figures/remainder-bounds.svg",
+    "image": "remainder-bounds.png",
+    "article": "audit/research/signed-log-certificate-enclosure/EXPOSITION.md",
+    "caption": "For the same logarithm error, one additional series term reduces the interval width from 1/324 to 1/4,860 before rounding. Both intervals include the error.",
+    "title": "Why one more term matters"
+  },
+  {
+    "source": "audit/research/signed-motion-marginal-envelopes/figures/motion-groups.svg",
+    "image": "motion-groups.png",
+    "article": "audit/research/signed-motion-marginal-envelopes/README.md",
+    "caption": "Replace both motion bits by zero. Some signed contributions must decrease, even with the remaining input unspecified. The right panel separates attainable totals from an upper bound.",
+    "title": "What if both motion inputs are removed?"
+  },
+  {
+    "source": "audit/research/source-coupling-compression/figures/allocation-comparison.svg",
+    "image": "allocation-comparison.png",
+    "article": "audit/research/source-coupling-compression/EXPOSITION.md",
+    "caption": "In the office comparison all observed pairs are recoverable. The sum of the absolute changes to the signed contributions still reaches about 0.582 nats. The room comparison uses different records.",
+    "title": "An information change with no joint loss"
+  },
+  {
+    "source": "audit/research/source-coupling-compression/figures/office-recoding.svg",
+    "image": "office-recoding.png",
+    "article": "audit/research/source-coupling-compression/EXPOSITION.md",
+    "caption": "In the three-input office table the light bit stays fixed. The diagram shows only inputs two and three. The new second bit copies temperature. The two observed pairs remain distinguishable but the second bit is no longer constant.",
+    "title": "Why joint recovery is insufficient"
+  },
+  {
+    "source": "audit/research/source-coupling-compression/figures/prediction-comparison-v2.svg",
+    "image": "prediction-comparison-v2.png",
+    "article": "audit/research/source-coupling-compression/EXPOSITION.md",
+    "caption": "Compare logarithmic losses on the same test rows within each recording. Lower means that more probability was assigned to recorded outcomes on a geometric-mean basis. Fitting again and reusing a fixed predictor give different answers.",
+    "title": "Does a fitted predictor benefit?"
+  },
+  {
+    "source": "audit/research/strict-neighbour-count-geometry/figures/counts-and-distances.svg",
+    "image": "counts-and-distances.png",
+    "article": "audit/research/strict-neighbour-count-geometry/README.md",
+    "caption": "Five observations include the reference. At rank two the displayed strict counts are three and four. Points exactly on a boundary do not enter its strict count. That choice affects the local term.",
+    "title": "Which neighbour counts are possible?"
+  },
+  {
+    "source": "audit/research/symmetric-response/figures/contextual-cost.svg",
+    "image": "contextual-cost.png",
+    "article": "audit/research/symmetric-response/README.md",
+    "caption": "A false alarm costs four units. A miss costs one. Sound the alarm above probability 4/5. Only one interval lies above this threshold in the second population, despite equal joint information.",
+    "title": "Where an alarm changes"
+  },
+  {
+    "source": "audit/research/symmetric-response/figures/equal-information.svg",
+    "image": "equal-information.png",
+    "article": "audit/research/symmetric-response/README.md",
+    "caption": "Across 64 cases the two readings save six units in population A and zero in B. They have the same average information in both populations. A price of four units leads to different purchases.",
+    "title": "Would the second reading pay for itself?"
+  },
+  {
+    "source": "audit/research/symmetric-response/figures/symmetric-response.svg",
+    "image": "symmetric-response.png",
+    "article": "audit/research/symmetric-response/README.md",
+    "caption": "For fair binary inputs and response with the stated symmetry, the comparison based on optimizing the joint law gives the smaller single-input information. Shared exclusions can give a larger value. With equal error costs the pair ties the better single input.",
+    "title": "What depends on the definition?"
+  },
+  {
+    "source": "audit/research/three-source-supported-states/signed-order.svg",
+    "image": "signed-order.png",
+    "article": "audit/research/three-source-supported-states/README.md",
+    "caption": "A signed factor is a positive ratio whose logarithm gives a signed value. From matching either input, requiring X lowers the factor from 4/3 to 1. Requiring Y raises it to 2.",
+    "title": "Why a signed value need not increase"
+  },
+  {
+    "source": "audit/research/two-source-synergy-bound-example/support-bounds.svg",
+    "image": "support-bounds.png",
+    "article": "audit/research/two-source-synergy-bound-example/README.md",
+    "caption": "Move 49 of 200 counts from 000 to 010. The sum of the absolute changes in probability, divided by two, is 49/200. Compare three upper limits in nats. None is a measured change in synergy.",
+    "title": "How far can synergy change?"
+  },
+  {
+    "source": "output/figures/research-evidence-edges-20261010.svg",
+    "image": "research-evidence-edges-20261010.png",
+    "article": "RESEARCH_PROCESS_EVIDENCE_2026_10_10.md",
+    "caption": "An exact specification, a proof, a program and a decision each need their own comparison. An arrow marks a correspondence to check. It conveys no automatic approval.",
+    "title": "How far does the evidence reach?"
+  },
+  {
+    "source": "reading/methods.svg",
+    "image": "methods.png",
+    "article": "MATHEMATICAL_FOUNDATIONS_2026_11.md",
+    "caption": "The first two rows distinguish categorical matching from continuous estimation. The next two compare definitions of shared and unique information. The last estimates mutual information. Agreement in one example does not identify two methods.",
+    "title": "Which method answers which question?"
+  },
+  {
+    "source": "audit/formal/latex/figures/mathematical-workflow/four-object-assurance-chain.svg",
+    "image": "four-object-assurance-chain.png",
+    "article": "MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md",
+    "caption": "Compare the written claim, formal statement, program and actual use. A proof can check its formal statement while an error in the translation remains.",
+    "title": "What does each check cover?"
+  },
+  {
+    "source": "audit/formal/latex/figures/mathematical-workflow/shared-oracle-correlated-routes.svg",
+    "image": "shared-oracle-correlated-routes.png",
+    "article": "MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md",
+    "caption": "An oracle here supplies expected answers. Two checks that use the same answer source can both accept a wrong result.",
+    "title": "Can separate checks share one error?"
+  },
+  {
+    "source": "audit/formal/latex/figures/mathematical-workflow/obligation-dag-minimal-cuts.svg",
+    "image": "obligation-dag-minimal-cuts.png",
+    "article": "MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md",
+    "caption": "Some conclusions require all inputs. Others have alternative sufficient inputs. Look for the smallest sets of failures under inclusion that break every available argument.",
+    "title": "Which failed step blocks a conclusion?"
+  },
+  {
+    "source": "audit/formal/latex/figures/mathematical-workflow/invalidation-publication-state-machine.svg",
+    "image": "invalidation-publication-state-machine.png",
+    "article": "MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md",
+    "caption": "When a premise changes, revisit each published conclusion that depends on it. Passing the new check does not change the result of a previous run.",
+    "title": "What happens after a correction?"
+  },
+  {
+    "source": "audit/formal/latex/figures/ksg-m1a-composite-v4-process/c4-r4-acyclic-custody.svg",
+    "image": "c4-r4-acyclic-custody.png",
+    "article": "audit/evidence/ksg-m1a-composite-v4-process-visual-receipt-2026-08-17.md",
+    "caption": "Historical procedure. The diagram distinguishes the revision to check from the subsequent record of its check. See the current handoff for the final outcome.",
+    "title": "How an earlier check avoided a circular dependency"
+  },
+  {
+    "source": "audit/formal/latex/figures/ksg-m1a-composite-v5-boundary/c4-failure-c5-r5.svg",
+    "image": "c4-failure-c5-r5.png",
+    "article": "audit/evidence/ksg-rev4-m1a-composite-v5-boundary-visual-receipt-2026-08-18.md",
+    "caption": "Historical procedure. A later procedure cannot issue the missing record for its predecessor. See the current handoff for the final outcome.",
+    "title": "An earlier check failed"
+  },
+  {
+    "source": "audit/formal/latex/figures/ksg-m1a-composite-v6-boundary/c5-failure-c6-r6.svg",
+    "image": "c5-failure-c6-r6.png",
+    "article": "audit/evidence/ksg-rev4-m1a-composite-v6-boundary-visual-receipt-2026-08-18.md",
+    "caption": "Historical procedure. The next procedure changed how the outputs were matched. Its result has to be judged separately. See the current handoff for the final outcome.",
+    "title": "A comparison between two toolchains failed"
+  },
+  {
+    "source": "audit/formal/latex/figures/ksg-m1a-composite-v7-boundary/c6-failure-c7-r7.svg",
+    "image": "c6-failure-c7-r7.png",
+    "article": "audit/evidence/ksg-rev4-m1a-composite-v7-boundary-visual-receipt-2026-08-18.md",
+    "caption": "Historical procedure. The proposed repair addressed two defects. Neither was a counterexample to the mathematical statement. See the current handoff for the final outcome.",
+    "title": "Two operational failures"
+  },
+  {
+    "source": "audit/formal/latex/figures/mathematical-results-guide/semantic-firewall.svg",
+    "image": "semantic-firewall.png",
+    "article": "MATHEMATICAL_RESULTS_GUIDE.md",
+    "caption": "Superseded. Its general warning against transferring conclusions does not rule out equality under a specified law. Use the corrected comparison of five methods.",
+    "title": "Earlier diagram with an overstatement"
+  },
+  {
+    "source": "audit/research/signed-motion-marginal-envelopes/history/nearest-rounded-figure.svg",
+    "image": "nearest-rounded-figure.png",
+    "article": "audit/research/signed-motion-marginal-envelopes/EVIDENCE.md",
+    "caption": "Rejected drawing. Rounding a lower limit to the nearest decimal can overstate it. The corrected motion figure rounds lower limits down and the upper limit up.",
+    "title": "Earlier limits with an invalid rounding rule"
+  },
+  {
+    "source": "audit/formal/figures/post-publication-custody/state-machine.svg",
+    "image": "state-machine.png",
+    "article": "audit/evidence/post-publication-custody-2026-09-02.md",
+    "caption": "Alternate source for the same illustration. Earlier procedure. A check describes one revision at one time. A subsequent change requires a fresh observation. Do not treat the recorded outcome as a live check.",
+    "title": "Source drawing · What does a release record say?"
+  },
+  {
+    "source": "audit/formal/latex/prefix-mgw-bias/render-svg/independence-horizon-one.svg",
+    "image": "independence-horizon-one-print-source.png",
+    "article": "audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
+    "caption": "Alternate source for the same illustration. With independent fair input and target bits, one fresh comparison has mean signed value 1/4 while the full mutual information is zero. This is a calculation of bias.",
+    "title": "Source drawing · Can a finite calculation suggest dependence?"
+  },
+  {
+    "source": "audit/formal/latex/prefix-mgw-bias/render-svg/overlapping-query-moment.svg",
+    "image": "overlapping-query-moment-print-source.png",
+    "article": "audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
+    "caption": "Alternate source for the same illustration. For two independent fair bits each reference accepts three of four pairs. Different references select overlapping sets. The average inverse match probability is 4/3.",
+    "title": "Source drawing · Why a set of matches need not be a partition"
+  },
+  {
+    "source": "audit/formal/latex/prefix-mgw-bias/render-svg/signed-tail-envelope.svg",
+    "image": "signed-tail-envelope-print-source.png",
+    "article": "audit/formal/lean-prefix-mgw-bias/EXPOSITION.md",
+    "caption": "Alternate source for the same illustration. The two omitted parts are nonnegative. Subtract them before bounding their difference. An expected error limit does not give a confidence interval for one observed sequence.",
+    "title": "Source drawing · How to bound the omitted signed contribution"
+  },
+  {
+    "source": "audit/research/result-map/research-decisions-source.svg",
+    "image": "research-decisions-source.png",
+    "article": "audit/research/result-map/README.md",
+    "caption": "Alternate source for the same illustration. The letters name groups in the current reading map. A row connects an observation to an argument and a separate application test. A proof about a table cannot establish performance on another recording.",
+    "title": "Source drawing · How the question determines the check"
+  },
+  {
+    "source": "audit/research/result-map/research-routes-source.svg",
+    "image": "research-routes-source.png",
+    "article": "audit/research/result-map/README.md",
+    "caption": "Alternate source for the same illustration. The current reading map groups 98 selected entries by question. Some come from earlier authors. The number of entries does not count new proofs.",
+    "title": "Source drawing · Where to start with the mathematics"
+  }
+]

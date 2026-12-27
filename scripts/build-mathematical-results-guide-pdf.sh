@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="$(CDPATH='' cd -- "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
-SOURCE="$ROOT/MATHEMATICAL_RESULTS_GUIDE.md"
+SOURCE="$ROOT/MATHEMATICAL_RESULTS_GUIDE_2026_09.md.in"
 HEADER="$ROOT/audit/formal/latex/mathematical-results-guide/header.tex"
 FILTER="$ROOT/audit/formal/latex/mathematical-results-guide/filter.lua"
 TAGPDF_OPENACTION_COMPAT="$ROOT/audit/formal/latex/mathematical-results-guide/tagpdf-openaction-compat.tex"

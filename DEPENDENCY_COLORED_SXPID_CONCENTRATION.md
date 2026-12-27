@@ -91,6 +91,8 @@ enters the SxPID definition, and `pid-rs` exposes no public color-map estimator 
 class-load, Janson-factor, empirical-law-radius, and deterministic SxPID-modulus
 chain.](audit/formal/latex/figures/dependency-colored-sxpid/width-three-color-chain.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/width-three-color-chain.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 *Figure 1. A width-three construction and the five logically distinct obligations in the proof.*
 The letters A, B, and C and their long-dash, dotted, and compound-dash outlines carry the class
 encoding; color is supplementary. Same-class innovation blocks are disjoint, whereas blocks in

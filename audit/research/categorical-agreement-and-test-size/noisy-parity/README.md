@@ -26,6 +26,8 @@ At reference 000 each singleton rule has target counts (8, 8). Matching source 1
 
 ![At reference 000, the first rule has lower counts at both targets. Sources 011 and 100 refute the two implication directions.](figures/counts-and-implications.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/counts-and-implications.png"><img src="../../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 **Figure 1.** Each horizontal bar counts observations accepted by its rule at one target. Rule F alone accepts source triple 011. Rule G alone accepts 100.
 
 There are 18 distinct nonconstant rules and 324 ordered pairs, including the 18 comparisons of a rule with itself. The count test accepts the 129 valid implications. Of the 195 invalid implications it accepts 42 and rejects 153. Equal conditional distributions are sufficient for a failure. Unequal distributions can also yield the wrong comparison. Matching source 1 alone gives (8, 8). Matching source 2, or matching sources 1 and 3 together, gives (9, 11). The former counts are smaller at both targets, although 011 matches the first rule only. The conditional distributions are (1/2, 1/2) and (9/20, 11/20). [Counts, ratios and every failing pair](expected.json)

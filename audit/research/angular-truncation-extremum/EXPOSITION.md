@@ -120,6 +120,8 @@ A second calculation sets $c=rw$, $u=\sqrt{1-c^2}$ and $\Phi_r(w)=\log((1+u)/2)+
 
 ![Both panels retain four even moments. The two error curves at fixed radius compare a pure second signal, mixtures and a pure first signal. The radial curve on the first axis crosses one part per million near 0.29204.](figures/angular-truncation-directions.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/angular-truncation-directions.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 Both panels retain four even moments in the joint term. In the left panel the amplitude radius is $0.30$. The horizontal coordinate is the share $|a|/r$. Each curve is divided by its own maximum over direction. Both absolute extrema have the same magnitude. The relative error is smaller at the left endpoint because its atom is larger. The right panel uses $b=0$ and increases $|a|$ from $0.20$ to $0.35$. Connecting lines guide the eye. The continuous claims follow from the proof. [Exact plotting intervals and parameter grid](figures/draw.py)
 
 **Example.** Suppose a numerical routine for this four-angle reference must keep its analytic truncation below one part per million. At $(a,b)=(1/8,-1/8)$, $r=1/4<R_*$. The density floor is $3/(4L^4)$ and $A\ge3/512$ nats. Every direction at this radius passes. At $(0.30,0)$, the radius exceeds $R_*$ and the exact four-moment approximation fails. A failure tells a developer to use more moments or bound another approximation. Rounding, integration and errors in the proper terms need their own bounds.

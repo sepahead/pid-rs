@@ -2066,7 +2066,8 @@ The exact and cross-toolchain aggregate modes use these respective operations. T
 [publication record](../audit/evidence/mathematical-results-guide-november-2026-11-19.md) describes the earlier four-page edition. The [20 November publication record](../audit/evidence/november-results-publication-2026-11-20.md) describes its five-page guide and both studies. The 21 November guide supplies the bootstrap ranks, the four-symbol distribution and the actual count assertions. The 23 November edition adds ten comparisons between a published method and a project result, with the assumptions, evidence and limits of each result. The 18-page [foundations report](../FOUNDATIONAL_SHARED_EXCLUSIONS_PID_AUDIT.md) checks the empty family, the log ratio and the determining-pair identity. The full 28-page foundation guide retains
 its previously qualified builder and stricter structural and hosted profiles.
 
-`build-mathematical-results-guide-pdf.sh` renders `MATHEMATICAL_RESULTS_GUIDE.md` through an
+`build-mathematical-results-guide-pdf.sh` renders the preserved September input
+`MATHEMATICAL_RESULTS_GUIDE_2026_09.md.in` through an
 isolated Pandoc/LuaLaTeX pipeline. Default `--exact` mode requires two isolated builds to be
 byte-identical. Explicit `--cross-toolchain` mode first attempts raw equality. Only raw comparison
 status 1 can invoke the narrow trailer-ID projection; an operational comparison error is fatal.
@@ -4341,6 +4342,13 @@ The cross-toolchain figure check reads every recorded count, rejection and SVG d
 
 ## Reader guide
 
+Use the [reproduction guide](../reading/reproduction.md) for both mathematical guides, their figures, the historical inputs and the verified
+page numbering. A web chapter and its printed pages use one input.
+Rebuild the chapters with `python3 -IBS scripts/reader_pages.py --write`.
+Check each changed drawing with its measurements. Then check the large views,
+captions and equations in both light and dark themes. Do not edit the
+generated text to fix an error in the scientific source.
+
 From the repository root, stage each finished path by name. Use the same
 Pandoc and pypdf as the [publication check](check-publication-links.py).
 The [guide check](check-reader-guide.py) reads the staged documents and
@@ -4353,6 +4361,9 @@ together. The [workflow](../.github/workflows/reader-guide.yml) runs these check
 ```bash
 for opt in '' -O; do
   python3 $opt -I -B scripts/check-reader-guide.py --self-test || exit 1
+  python3 $opt -I -S -B scripts/reader_pages.py --check || exit 1
+  python3 $opt -I -S -B scripts/check-markdown-math.py || exit 1
+  python3 $opt -I -S -B scripts/check-markdown-math-self-test.py || exit 1
   python3 $opt -I -S -B scripts/check-reader-examples.py || exit 1
   python3 $opt -I -S -B audit/research/result-map/check.py --self-test || exit 1
   python3 $opt -I -S -B audit/research/result-map/counts.py --self-test || exit 1
@@ -4371,9 +4382,10 @@ The [response study](../audit/research/symmetric-response/README.md#repeat-the-c
 gives the commands for the compiled comparisons and the two supplementary
 stock Lean replays. The read-only path above checks the records only.
 The [guide reader](build-current-mathematical-results-guide.py) compares
-all 240 pages and the source and printed link destinations. Two versions
+all 245 pages and the source and printed link destinations. Two versions
 of Poppler place the same text in different orders on three pages.
-The [recorded readings](../audit/evidence/guide-extraction-2026-12-27.md)
+The [current readings](../audit/evidence/web-and-print-2026-12-27.md) and
+[earlier readings](../audit/evidence/guide-extraction-2026-12-27.md) each
 apply to one PDF digest. A new reading needs a separate review of the
 printed text and any affected equations. Reordering every page or
 ignoring a misplaced mathematical operator can conceal an error.

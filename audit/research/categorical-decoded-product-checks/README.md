@@ -26,6 +26,8 @@ A separate input has three equally weighted observations. One of its signed atom
 
 ![Each observation is used as a reference for the source-2-or-source-3 rule. The figure shows the counts that produce a negative atom.](figures/negative-atom.svg)
 
+<a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/negative-atom.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
+
 <!-- page -->
 
 ## What the two programs check

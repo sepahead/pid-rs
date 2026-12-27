@@ -1,7 +1,8 @@
 # Can we check every page with both text readers?
 
 **Sepehr Mahmoudian · 27 December 2026.** This is a retrospective
-portability check of the [current results guide](../../output/pdf/mathematical-results-guide-current.pdf).
+portability check of the [240-page guide at 1b8faa3a](https://github.com/sepahead/pid-rs/blob/1b8faa3af089abda6bdfdc55502ba9afeda09a5c/output/pdf/mathematical-results-guide-current.pdf).
+For the current 245-page edition see [the later reading](web-and-print-2026-12-27.md).
 It gives no independent mathematical or empirical evidence.
 
 ## Bound before changing the reader

@@ -10,6 +10,10 @@ Each table pairs an installed report with the input listed by the [publication c
 
 ## Where to start
 
+[Results by question](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) · [Foundations](MATHEMATICAL_FOUNDATIONS_2026_11.md) · [Earlier editions and corrections](MATHEMATICAL_RESULTS_GUIDE.md) · [Figures by topic](reading/figures.md) · [Reproduce the views](reading/reproduction.md)
+
+Select **Zoom in** below a diagram to open a large image. For drawings in a preserved publication input use the figure collection. A number in the results guide refers to the current printed page.
+
 Choose an [application](README.md#what-worked-in-applications) or one of
 [ten results](README.md#ten-mathematical-results-and-what-they-let-us-decide).
 The [ranking criteria](audit/research/result-map/RANKING.md) explain the order.
@@ -26,8 +30,8 @@ to compare the statements that passed with the changes that failed.
 
 | Question or record | Input | Report |
 |---|---|---|
-| Current mathematical results guide | [Source](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) | [PDF](output/pdf/mathematical-results-guide-current.pdf) |
-| Which events are matched and which values are averaged? | [Source](MATHEMATICAL_FOUNDATIONS_2026_11.md) | [PDF](output/pdf/mathematical-foundations-reader.pdf) |
+| Current mathematical results guide | [Source](audit/formal/latex/mathematical-results-guide-current/print.md.in) | [PDF](output/pdf/mathematical-results-guide-current.pdf) |
+| Which events are matched and which values are averaged? | [Source](audit/formal/latex/mathematical-foundations/print.md.in) | [PDF](output/pdf/mathematical-foundations-reader.pdf) |
 | Which definitions and assumptions underlie categorical shared exclusions? | [TeX](audit/formal/latex/foundational-shared-exclusions-pid-audit.tex) | [PDF](output/pdf/foundational-shared-exclusions-pid-audit.pdf) |
 | Which estimator outputs and input refusals have a second calculation? | [Source](audit/evidence/cross-implementation-reverification-2026-09-26.md) | [PDF](output/pdf/cross-implementation-reverification.pdf) |
 | How are candidate proofs tested and failed attempts preserved? | [TeX](audit/formal/latex/mathematical-problem-solving-workflow.tex) | [PDF](output/pdf/mathematical-problem-solving-workflow.pdf) |
@@ -173,7 +177,7 @@ Use the [assurance registry](audit/evidence/assurance-registry.json) and [limits
 
 | Question or record | Input | Report |
 |---|---|---|
-| Earlier mathematical results guide | [Source](MATHEMATICAL_RESULTS_GUIDE.md) | [PDF](output/pdf/mathematical-results-guide.pdf) |
+| Earlier mathematical results guide | [Source](MATHEMATICAL_RESULTS_GUIDE_2026_09.md.in) | [PDF](output/pdf/mathematical-results-guide.pdf) |
 | Which files do the September and December checks cover? | [Source](audit/evidence/post-publication-custody-2026-09-02.md) | [PDF](output/pdf/post-publication-custody-2026-09-02.pdf) |
 | Which formal tools were considered in the earlier assessment? | [TeX](audit/formal/latex/formal-tool-adoption-audit.tex) | [PDF](output/pdf/formal-tool-adoption-audit.pdf) |
 | Historical KSG process, version 4 | [TeX](audit/formal/latex/ksg-m1a-composite-v4-process.tex) | [PDF](output/pdf/ksg-m1a-composite-v4-process.pdf) |

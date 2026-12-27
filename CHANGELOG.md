@@ -7,8 +7,22 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- [Read the full mathematical guides on the web and in print](audit/evidence/web-and-print-2026-12-27.md).
+  The previous results file exceeded the rendered view on GitHub.
+  Split the [results](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) and
+  [foundations](MATHEMATICAL_FOUNDATIONS_2026_11.md) by question. Define
+  the two robot decisions before comparing them. Show why a rational
+  count formula needs count assumptions, how the overlap changes the
+  continuous limit and how to compute the finite comparison statistic.
+  Keep the original editions. Add [large views](reading/figures.md)
+  with opaque backgrounds and checks on the equation delimiters, links
+  and captions. Correct the current input check for the discovery report.
+- [Explain what 98 counts](audit/research/result-map/README.md#how-to-count-the-results).
+  The 94 entries with a project argument include 12 that also identify
+  earlier results. Demonstrate why the reading list cannot give the total
+  of all distinct results in the reports.
 - [Connect the mathematical results to the decisions they support](audit/evidence/december-review-2026-12-26.md).
-  The [240-page guide](output/pdf/mathematical-results-guide-current.pdf)
+  The [240-page edition at 1b8faa3a](https://github.com/sepahead/pid-rs/blob/1b8faa3af089abda6bdfdc55502ba9afeda09a5c/output/pdf/mathematical-results-guide-current.pdf)
   works from a target copy to the prerequisites and evidence for 98
   selected statements. The [proof record](audit/research/statement-proofs/REVIEW.md)
   gives the checked types, direct uses, changed examples and solver cases.

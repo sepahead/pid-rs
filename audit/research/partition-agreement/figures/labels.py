@@ -46,9 +46,9 @@ def translation(item):
 def rename(rows):
     pic = Canvas(243, "ONE DICTIONARY    /    WHAT CAN A CHANGE OF NAMES FIX?",
                  "Cases stay in order. A merge loses an original label. A split needs two names for one original. "
-                 "Both cost one case under the one-to-one rule. Only the merge prevents a free lookup of the original.")
+                 "Both cost one case under the one-to-one rule. If several codes can mean the same thing, only the merge prevents recovery.")
     pic.text(14, 35, "Keep each case in its column. Give each label at most one partner.", 9.5, NAVY, bold=True)
-    pic.text(14, 48, "The upper row gives the original labels. The lower row gives the recorded labels. A cross marks an error.", 7.7)
+    pic.text(14, 48, "Original labels are above their recorded codes. A cross marks a case that the selected pairs miss.", 7.7)
     for k, item in enumerate(rows[:3]):
         start = 14 + 137 * k
         if k:
@@ -85,7 +85,7 @@ def rename(rows):
     pic.text(20, 200, f"Original  {rotation['x']}       Rotated  {rotation['y']}       All new  {unrelated['y']}",
              8.1, NAVY, bold=True)
     pic.text(20, 212, f"Both changes give {rotation['errors']} errors after renaming and {rotation['literal_errors']} errors if the names must stay fixed.", 7.65)
-    return pic.finish("pid-rs   ·   Constructed cases. All counts are errors out of four. The last two rules in each panel allow repeated answers.")
+    return pic.finish("pid-rs   ·   Constructed cases. All counts are errors out of four. In the last two rows, different inputs can give the same answer.")
 
 
 def robot(data):
@@ -105,21 +105,28 @@ def robot(data):
     kept = sum(single)
     delta = [a - b for a, b in zip(single, paired, strict=True)]
     need(kept + v["row_to_column_errors"] == n and sum(paired) == top, "rows kept")
-    pic = Canvas(255, f"ROBOT WRIST    /    TWO DESCRIPTIONS OF THE SAME {n} TRANSFERS",
-                 "Rows describe the transfer. Columns describe the part position. A best one-to-one matching "
-                 f"keeps {top}. Letting several event types predict the same position keeps {kept}.")
-    pic.text(14, 35, "Why a one-to-one rule gives up correct answers", 10.0, NAVY, bold=True)
-    pic.text(14, 48, "One dot per recorded transfer. Dark cells give the best pairing. Each row and column can use at most one.", 7.6)
-    pic.text(14, 64, "Event", 7.5, GREY, bold=True)
+    columns = [max(col) for col in zip(*t, strict=True)]
+    need(sum(columns) == n - v["column_to_row_errors"], "reverse lookup")
+    need(delta == [0, 2, 0, 3, 0], "net changes by event")
+    pic = Canvas(278, f"ROBOT WRIST    /    TWO DESCRIPTIONS OF THE SAME {n} TRANSFERS",
+                 "Rows give events and columns give final positions. Each dot is one recorded transfer. "
+                 f"Choosing at most one cell in each row and column recovers {top} positions. "
+                 f"Choosing a largest count in each row recovers {kept}. The difference is {sum(delta)}.")
+    pic.text(14, 35, "Can the event tell us where the part ended up?", 10.0, NAVY, bold=True)
+    pic.text(14, 48, "Each dot is one transfer. Each event has a row total. A column gives one final position.", 7.6)
+    pic.text(14, 60, "A pairing uses at most one cell per row and column. The dark cells together keep the most cases.", 7.6, TEAL)
+    pic.text(14, 72, "Allow columns to repeat and take each row maximum. The gain counts additional correct answers.", 7.6, NAVY)
+    pic.text(14, 88, "Event", 7.5, GREY, bold=True)
+    pic.text(74, 88, "Total", 7.5, GREY, "end", True)
     cell = 48
     origin = 81
     for i, label in enumerate(("OK", "Slight move", "Moved", "Lost")):
-        pic.text(origin + cell * (i + .5), 64, label, 7.5, GREY, "middle", True)
-    pic.box(284, 54, .7, 144, RULE)
-    for x, name in ((310, "Paired"), (351, "Free"), (395, "Extra")):
-        pic.text(x, 64, name, 7.5, GREY, "middle", True)
+        pic.text(origin + cell * (i + .5), 88, label, 7.5, GREY, "middle", True)
+    pic.box(278, 78, .7, 144, RULE)
+    for x, name in ((305, "Pairing"), (352, "Maximum"), (398, "Gain")):
+        pic.text(x, 88, name, 7.5, GREY, "middle", True)
     for i, (name, row) in enumerate(zip(("Normal", "Front", "Back", "Right", "Left"), t, strict=True)):
-        y = 70 + 21 * i
+        y = 94 + 21 * i
         pic.text(14, y + 12.5, name, 8.3, NAVY, bold=True)
         pic.text(74, y + 12.5, v["rows"][i], 7.3, GREY, "end")
         for j, count in enumerate(row):
@@ -134,19 +141,19 @@ def robot(data):
                     dot(pic, x + 20 + 5.2 * (a % 5), y + 3.5 + 4.15 * (a // 5), 1.45, color)
             else:
                 pic.text(x + 4, y + 13, count, 7.6, GREY)
-        for x, num, color in ((310, paired[i], TEAL), (351, single[i], NAVY), (395, delta[i], WINE)):
-            if x == 395 and num:
+        for x, num, color in ((305, paired[i], TEAL), (352, single[i], NAVY), (398, delta[i], WINE)):
+            if x == 398 and num:
                 pic.box(x - 14, y, 28, 19.5, PINK)
-            pic.text(x, y + 13, num, 9.0, color if num or x != 395 else GREY, "middle", True)
-    pic.box(14, 178, 403, .8, RULE)
-    pic.text(14, 191, "Total", 8.2, NAVY, bold=True)
-    pic.text(74, 191, n, 8.1, NAVY, "end", True)
+            pic.text(x, y + 13, num, 9.0, color if num or x != 398 else GREY, "middle", True)
+    pic.box(14, 202, 403, .8, RULE)
+    pic.text(14, 215, "Total", 8.2, NAVY, bold=True)
+    pic.text(74, 215, n, 8.1, NAVY, "end", True)
     for x, v0 in enumerate(v["columns"]):
-        pic.text(origin + cell * (x + .5), 191, v0, 8.4, NAVY, "middle", True)
-    for x, value, color in ((310, top, TEAL), (351, kept, NAVY), (395, sum(delta), WINE)):
-        pic.text(x, 191, value, 9.1, color, "middle", True)
-    pic.text(14, 209, f"Paired   {top} correct", 8.3, TEAL, bold=True)
-    pic.text(135, 209, f"Free   {kept} correct", 8.3, NAVY, bold=True)
-    pic.text(257, 209, f"Extra   {delta[1]} front + {delta[3]} right = {sum(delta)}", 8.3, WINE, bold=True)
-    pic.text(14, 223, "A free rule uses the largest count in each row. It can select Moved for several event types.", 7.6)
-    return pic.finish("pid-rs   ·   Robot Execution Failures, LP2 and LP3. The four directions are collisions. These counts describe the recorded cases.")
+        pic.text(origin + cell * (x + .5), 215, v0, 8.4, NAVY, "middle", True)
+    for x, value, color in ((305, top, TEAL), (352, kept, NAVY), (398, sum(delta), WINE)):
+        pic.text(x, 215, value, 9.1, color, "middle", True)
+    pic.text(14, 233, f"Pairing keeps {top}", 8.3, TEAL, bold=True)
+    pic.text(131, 233, f"Row maxima keep {kept}", 8.3, NAVY, bold=True)
+    pic.text(241, 233, f"Gain of {sum(delta)}   =   {delta[1]} front + {delta[3]} right", 8.3, WINE, bold=True)
+    pic.text(14, 247, "Use Moved for front, back and right. This gains four front cases, loses two and adds three right cases.", 7.6)
+    return pic.finish("pid-rs   ·   Robot Execution Failures. The four directions are collisions. Both rules use the same cases for selection and scoring.")

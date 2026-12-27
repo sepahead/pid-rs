@@ -130,6 +130,13 @@ The [control program](check.py) retains the [earlier 77 tests](development/befor
 
 ## Checking the printed wins
 
+**Current location.** The corrected comparison on page 137 of the
+240-page edition appears on page 142 of the
+[expanded guide](../../../output/pdf/mathematical-results-guide-current.pdf).
+The [print review](../../evidence/web-and-print-2026-12-27.md) covers
+the new reading. The original observation and plan below keep their
+own page numbers.
+
 **IM-PRINT-1, 27 December 2026.** A separate reader compared the
 [frequency tables](face-task/counts.json) with the guide and flagged the
 zero in the last column of the final row on physical page 137. The
