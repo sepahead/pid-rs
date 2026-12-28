@@ -1,6 +1,6 @@
 # Mathematical results guide
 
-**Sepehr Mahmoudian · Revised 27 December 2026**
+**Sepehr Mahmoudian · Revised 28 December 2026**
 
 If two sensors report different labels for the same cases, could a change of names fix the discrepancy? Suppose four cases have original labels A, A, B and C. Their codes are 7, 7, 9 and 9. A dictionary can send 7 to A. It cannot send 9 to both B and C. Even the best dictionary gets at least one of the four cases wrong.
 
@@ -38,7 +38,15 @@ The [counting argument](MATHEMATICAL_FOUNDATIONS_2026_11.md#lattice-positions-ve
 
 ## 2. Result map
 
-The [complete foundations](MATHEMATICAL_FOUNDATIONS_2026_11.md#2-result-map) give the nine original questions, the six related studies, assumptions, calculations, sources and limitations. The [current statement guide](reading/scope.md) groups 98 selected statements by question. The project gives derivations for 94, including 12 also labelled as prior work. There is no verified total of distinct results across all reports. Use the [reading index](READING_INDEX.md) for the individual reports.
+For a decision with a physical consequence, start with the
+[command that a simulator received](reading/recovery.md) or
+[what happened when an imitation rule took control](reading/readout.md).
+The first asks which records suffice to recover a command. The second
+tests a training objective derived from the disagreement bound. Read
+the [application comparisons](audit/research/result-map/APPLICATIONS.md)
+for the assumptions and simpler rules.
+
+The [complete foundations](MATHEMATICAL_FOUNDATIONS_2026_11.md#2-result-map) give the nine original questions, the six related studies, assumptions, calculations, sources and limitations. The [current statement guide](reading/scope.md) groups 103 selected statements by question. The project gives derivations for 99, including 12 also labelled as prior work. There is no verified total of distinct results across all reports. Use the [reading index](READING_INDEX.md) for the individual reports.
 
 | What do you need to decide? | Start here |
 |---|---|

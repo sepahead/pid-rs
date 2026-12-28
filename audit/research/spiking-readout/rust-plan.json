@@ -1,0 +1,15 @@
+{
+  "schema": "pid-rs/spiking-readout-mgw-1",
+  "date_utc": "2026-12-28",
+  "purpose": "A separate implementation check on shared tables. The ranks are already known. This check grants no training, priority, performance, formal or held-out status. Do not select or refit.",
+  "study": "bec2fb161356dd8b2a5d9e91bf917196d035f33525127a1aa77408f9ba65902c",
+  "inputs": "frozen training and diagnostic outputs of this study on each NEST runtime. Use all 224 settings and all four pooled diagnostic tables per condition, even when repeated.",
+  "pid_rs": "ffb2168bca9fc6683349d9621639403dee51800f",
+  "features": "pid-core default features, locked, offline, release",
+  "source_sha256": "88f656ee095b856045b542156400acfb702e547736aa19ac3b32b650f486c1c4",
+  "client": "audit/research/partition-agreement/read.rs",
+  "client_sha256": "04daace1ceed0ab581590f34e75e234ad3633bc52e30fb3cfa4488d9f2e31968",
+  "test": "Fresh Cargo artifact, Rust 1.91.1. On 236 tables per version check constant and injective pair targets on the same sources. Require every name in order and one reply per case, two runs per case and the exact support size. Compare the four informative means with a separate Decimal calculation and the sum of unique means with D. Use absolute tolerance 1e-11 nats. Require rejection of a repeated name, an empty run, missing or reordered output, and a changed unique value.",
+  "access": "Use the same Python environment, standard library and local dependency reader. A script can write only inside the study or fresh check directories. No new Rust code, external libraries or network. A fresh archive is required. Programs, observations and tests are under common local control.",
+  "limit": "Each build or execution has a 900 second limit. Two workers for Cargo. Stop at a mismatch. At most four corrected attempts. Record failures. Numerical agreement is not a proof of floating point accuracy."
+}

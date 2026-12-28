@@ -1,0 +1,8 @@
+{
+  "version": "wrist-schedules-1",
+  "parent": "330ef54864b6d367a3f29ef160c6e1403b73c35b4b27487fdd50c55738d68b55",
+  "status": "retrospective. The ten schedules, single-step examples and earlier results have been read.",
+  "question": "How many extra command labels would be necessary if the recorder only had to handle the observed trajectories? Compare copying only the previous step, any earlier step in the same run, and arbitrary group substitutions.",
+  "decision": "Use the 640 recorded rows of one version, check equality on the paired other version. Hide schedule, time and plan. The previous-step and any-earlier alternatives include unchanged rows, including the first. Allow one complete earlier group from the same run. In the arbitrary case use all 24 pairs. Enumerate every edge between differing commands that can reach a common first-four-field report, ignoring the label. Group D alone cannot make such a pair. Match the smallest exact colouring against an explicit lower bound. Do not infer performance outside these rows.",
+  "acceptance": "Verify the complete graph by a second calculation or by decoding every allowed assignment. Keep any gaps. No new run selection, statistical or independent credit. Compare true NEST projections in both Python modes, retain a reproducible first error, reject at least one invalid colouring. Same standard library, local inputs and other constraints as packet.json. Limit each command to 10 minutes, four launch corrections, use less than 256 MiB per process."
+}

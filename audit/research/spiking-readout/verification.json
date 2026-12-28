@@ -1,0 +1,13 @@
+{
+  "schema": "pid-rs/spiking-readout-public-projection-1",
+  "date_utc": "2026-12-28",
+  "scope": "Exploratory verification on already known results. No additional policy, episode or objective. Projection assembly compares the completed runtime results. Keep their session identities separate. Use the same selection, timing and costs. Preserve the earlier checks and their limits.",
+  "inputs": {
+    "loss_plan": "9ac1bab313de438cbebb675e019824b7a802653a214944200b041fab4e409768",
+    "metrics": "d335daa62971c154faace4adc71076885f4b229575e6e076d8b3d77ddcff590c",
+    "training": "7684e29bb538763c15d2e34a512cb443510120fa7e685b3c505cf1a5effb0356",
+    "evaluation": "e7bedb9aa2066ea7da592c8f4379680c5a32ddbb75cb6b4a39ee5123a4b55a80"
+  },
+  "extension": "Two separate retrospective critiques reconstructed the three triples on the same teacher data and found individual-start exceptions. One proposed a stronger condition for common prices across an arbitrary weighted sum of the three conditions. Verify its quadratic coefficients by a different derivation. Include the exceptional point and the exact boundary. Also verify the link between the two-feature counterexample, the finite labels in Lean and the threshold settings including empty labels. The link is a count calculation. It is not a Lean proof of the trainer.",
+  "check": "Use ordinary and optimized isolated Python 3.11.15 and fractions or integer sums for all six quadratic coefficients and all nine label cases. Require rejection of altered inputs and threshold settings. Use a short hand derivation for all nonnegative real weights. Stop on any mismatch. At most four development attempts for this extension, 180 seconds per finite check. The same project has access to all data and code. Neither independence nor prospective credit is available."
+}

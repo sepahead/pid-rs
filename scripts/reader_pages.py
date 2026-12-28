@@ -56,10 +56,14 @@ PARTS = (
      "Compare additional readings at the same cost. Separate absent measurements from wrong measurements."),
     (184, "precision", "Can we trust the sign of a very small value?",
      "Separate exact zero, uncertainty about rounding and the error from a finite sample."),
-    (209, "scope", "Which parts of 98 statements were checked?",
+    (209, "scope", "Which parts of 103 statements were checked?",
      "Use each letter and number to find the argument, its evidence and its limits. A letter is a topic, not a proof rating."),
     (238, "binary", "What happens when an input stops varying?",
      "Compute bounds for four contributions. Distinguish a binary input from one with more labels."),
+    (246, "recovery", "Can a reduced command record survive a stale field?",
+     "Count every possible explanation. Find the smallest label that preserves the requested acceleration, or return only certain answers."),
+    (269, "readout", "Can a disagreement bound train a useful controller?",
+     "Compare two ways to fit a rule to spikes. Check imitation and position separately, with and without gaps in the observations."),
 )
 # Page headings that already had incoming fragment links when the single
 # December page stopped rendering. Keep these headings in the index too.
@@ -137,7 +141,7 @@ def web_page(text, figures):
 def book(figures):
     src = read(PRINT).decode("utf-8").rstrip()
     pages = src.split("\n\n---\n\n")
-    need(len(pages) == 245 and src.count("![") == len(IMAGE.findall(src)) == 33, "print coverage")
+    need(len(pages) == 305 and src.count("![") == len(IMAGE.findall(src)) == 43, "print coverage")
     need(1 == PARTS[0][0] and sorted(set(p[0] for p in PARTS)) == [p[0] for p in PARTS],
          "chapter order")
     starts = [p[0] for p in PARTS] + [len(pages) + 1]
@@ -195,6 +199,11 @@ GROUPS = (
      "Match means equality to one fixed observation. Implication means that every case "
      "accepted by the first rule must also be accepted by the second. Test the same target value in each comparison.",
      (33, 42, 41, 40, 39, 50, 63, 23, 90, 91)),
+    ("feedback", "Can a good copy make a poor controller?",
+     "CREBAIN simulates a drone. The NEST simulator supplies spikes, the firing events of model neurons. "
+     "First recover a requested acceleration from an exported table. Then train a rule to copy commands. "
+     "A correct record, a close copy and a small position error are three different objectives.",
+     (110, 111, 112, 113, 114, 115, 116, 119, 117, 118)),
     ("counts", "How do counts give individual contributions?",
      "A cumulative value includes all weaker contributions. An atom is the remainder "
      "after removing them once each. Keep the signs. An exact sign for the observed "
@@ -270,7 +279,7 @@ KEY = (
 
 def gallery(rows):
     order = [n for *_, ids in GROUPS for n in ids]
-    need(len(rows) == 109 and sorted(order) == list(range(1, len(rows)+1)), "figure coverage")
+    need(len(rows) == 119 and sorted(order) == list(range(1, len(rows)+1)), "figure coverage")
     result = {}
     home = ["# Find a figure", "[Mathematical results](../"+GUIDE+") · "
             "[Reproduce the figures](reproduction.md)",
@@ -330,7 +339,7 @@ def load_figures():
     rows = json.loads(data, object_pairs_hook=unique)
     need(data == (json.dumps(rows, indent=2, ensure_ascii=False)+"\n").encode(), "figure record spelling")
     lines = read("reading/rendered.tsv").decode().splitlines()
-    need(len(rows) == len(lines) == 109, "figure manifest")
+    need(len(rows) == len(lines) == 119, "figure manifest")
     need(sha(read(BUTTON)) == "48a8945c01f45bbdca196fe82c3ffbc710a0cdccad7456147f1d0925233755da",
          "zoom button")
     for row, line in zip(rows, lines, strict=True):
@@ -390,7 +399,7 @@ def article_button(doc, entry):
 
 def articles():
     entries = json.loads(read("reading/locations.json"), object_pairs_hook=unique)
-    need(len(entries) == 59 and sum(len(s) for _, s in entries.values()) == 99,
+    need(len(entries) == 61 and sum(len(s) for _, s in entries.values()) == 109,
          "article inventory")
     for doc, (role, sources) in entries.items():
         need(role in {"article", "print", "archive"} and sources and doc.endswith(".md"), "article role")

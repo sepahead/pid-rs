@@ -3,9 +3,18 @@
     "Can a brain scan retain just one set of rank labels?": [
       "G2"
     ],
+    "Can a robot log replace one label with another?": [
+      "G2"
+    ],
     "Can a spare sensor repair a false reading?": [
       "J1",
-      "J2"
+      "J2",
+      "J6"
+    ],
+    "Can we recover a requested acceleration?": [
+      "J6",
+      "J7",
+      "J8"
     ],
     "Could a displayed tiny number be zero?": [
       "C5",
@@ -21,6 +30,11 @@
     "Do two brain measurements beat each one alone?": [
       "G3",
       "G9"
+    ],
+    "Does a better imitation steer better?": [
+      "G2",
+      "G14",
+      "G15"
     ],
     "Does audio help a simulated drone?": [
       "G9"
@@ -68,11 +82,14 @@
   },
   "contribution": {
     "Can a brain scan retain just one set of rank labels?": "Guarantee from two means.",
+    "Can a robot log replace one label with another?": "Limit from two averages.",
     "Can a spare sensor repair a false reading?": "Recovery condition.",
+    "Can we recover a requested acceleration?": "Recovery test.",
     "Could a displayed tiny number be zero?": "Arithmetic guarantee.",
     "Did a simulator preserve the spike trains?": "Error bound.",
     "Do repeated rows count as new trials?": "Statistical guarantee.",
     "Do two brain measurements beat each one alone?": "Forecast comparison.",
+    "Does a better imitation steer better?": "Training test.",
     "Does audio help a simulated drone?": "Target comparison.",
     "Does pooling help with a parity target?": "Sign theorem.",
     "Forecast the next calcium measurement": "Forecast comparison.",
@@ -91,17 +108,25 @@
       "audit/research/recorded-imaging/quantitative/README.md",
       "#other-recorded-data-and-simulations"
     ],
+    "Can a robot log replace one label with another?": [
+      "audit/research/partition-agreement/robot/RESULTS.md",
+      "#ten-applications-in-order-of-practical-importance"
+    ],
     "Can a spare sensor repair a false reading?": [
       "audit/research/sensor-decisions/README.md#which-third-sensor-can-resolve-an-error",
       "#what-the-mathematical-examples-establish"
     ],
+    "Can we recover a requested acceleration?": [
+      "audit/research/wrist-command/RESULTS.md",
+      "#ten-applications-in-order-of-practical-importance"
+    ],
     "Could a displayed tiny number be zero?": [
-      "audit/research/component-bounds/recount.json",
-      "#can-we-trust-the-numbers"
+      "audit/research/component-bounds/README.md#recorded-tables-and-results",
+      "#ten-applications-in-order-of-practical-importance"
     ],
     "Did a simulator preserve the spike trains?": [
       "audit/research/partition-agreement/README.md",
-      "#the-five-most-useful-results-in-order"
+      "#ten-applications-in-order-of-practical-importance"
     ],
     "Do repeated rows count as new trials?": [
       "audit/research/sensor-decisions/README.md#can-30000-observations-settle-the-sign",
@@ -109,7 +134,11 @@
     ],
     "Do two brain measurements beat each one alone?": [
       "audit/research/recorded-imaging/README.md#classifying-pictures-from-human-recordings",
-      "#the-five-most-useful-results-in-order"
+      "#other-recorded-data-and-simulations"
+    ],
+    "Does a better imitation steer better?": [
+      "audit/research/spiking-readout/RESULTS.md",
+      "#ten-applications-in-order-of-practical-importance"
     ],
     "Does audio help a simulated drone?": [
       "PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md",
@@ -125,11 +154,11 @@
     ],
     "How should a controller handle faulty readings?": [
       "audit/research/fault-tolerant-shared-exclusions/EXPOSITION.md",
-      "#the-five-most-useful-results-in-order"
+      "#ten-applications-in-order-of-practical-importance"
     ],
     "Neuron simulation by Shai and colleagues": [
       "audit/research/dendritic-stimulus-resolution/README.md",
-      "#other-recorded-data-and-simulations"
+      "#ten-applications-in-order-of-practical-importance"
     ],
     "Robot wrist forces and torques": [
       "audit/research/robot-wrist-slope-signs/EXPOSITION.md",
@@ -141,11 +170,11 @@
     ],
     "Should we add a sensor?": [
       "#occupancy-in-an-office",
-      "#the-five-most-useful-results-in-order"
+      "#ten-applications-in-order-of-practical-importance"
     ],
     "Storing fewer sensor values": [
       "audit/research/source-coupling-compression/EXPOSITION.md",
-      "#other-recorded-data-and-simulations"
+      "#ten-applications-in-order-of-practical-importance"
     ],
     "Two cameras and sound": [
       "audit/research/embodied-sensor-utility/OVERVIEW.md",
@@ -153,7 +182,7 @@
     ],
     "What must a sensor send?": [
       "audit/research/sensor-decisions/README.md",
-      "#the-five-most-useful-results-in-order"
+      "#ten-applications-in-order-of-practical-importance"
     ],
     "Which three sensors should we buy?": [
       "PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md#42-when-can-greedy-selection-miss-the-best-sensors",
@@ -216,6 +245,8 @@
     "G1": "#8-how-much-does-the-definition-matter",
     "G10": "#3-can-the-matching-rule-predict-the-sign",
     "G13": "#2-what-must-a-controller-retain",
+    "G14": "audit/research/result-map/SCOPE.md#g14",
+    "G15": "audit/research/result-map/SCOPE.md#g15",
     "G2": "#1-can-we-recover-the-labels",
     "G3": "MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#what-does-an-extra-observation-buy",
     "G4": "MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#what-does-an-extra-observation-buy",
@@ -225,7 +256,10 @@
     "J1": "MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#a-missing-value-differs-from-a-wrong-value",
     "J2": "#7-which-readings-could-be-genuine",
     "J3": "MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#how-much-information-does-that-rule-cost",
-    "J5": "#is-a-backup-worth-buying"
+    "J5": "#is-a-backup-worth-buying",
+    "J6": "audit/research/result-map/SCOPE.md#j6",
+    "J7": "audit/research/result-map/SCOPE.md#j7",
+    "J8": "audit/research/result-map/SCOPE.md#j8"
   },
   "order": [
     "G2",
@@ -240,15 +274,61 @@
     "D6"
   ],
   "return": {
-    "A13": "#can-we-trust-the-numbers",
-    "C5": "#can-we-trust-the-numbers",
+    "A13": "#ten-applications-in-order-of-practical-importance",
+    "C5": "#ten-applications-in-order-of-practical-importance",
     "D6": "#can-we-trust-the-numbers",
-    "E2": "#other-recorded-data-and-simulations",
-    "F7": "#other-recorded-data-and-simulations",
+    "E2": "#ten-applications-in-order-of-practical-importance",
+    "F7": "#ten-applications-in-order-of-practical-importance",
     "G1": "#what-the-mathematical-examples-establish",
     "G10": "#what-the-mathematical-examples-establish",
-    "G13": "#the-five-most-useful-results-in-order",
-    "G2": "#the-five-most-useful-results-in-order",
-    "J2": "#the-five-most-useful-results-in-order"
+    "G13": "#ten-applications-in-order-of-practical-importance",
+    "G2": "#ten-applications-in-order-of-practical-importance",
+    "J2": "#ten-applications-in-order-of-practical-importance"
+  },
+  "table_order": [
+    "Can we recover a requested acceleration?",
+    "Does a better imitation steer better?",
+    "What must a sensor send?",
+    "How should a controller handle faulty readings?",
+    "Did a simulator preserve the spike trains?",
+    "Can a robot log replace one label with another?",
+    "Could a displayed tiny number be zero?",
+    "Neuron simulation by Shai and colleagues",
+    "Should we add a sensor?",
+    "Storing fewer sensor values",
+    "Do two brain measurements beat each one alone?",
+    "Can a brain scan retain just one set of rank labels?",
+    "Forecast the next calcium measurement",
+    "Robot wrist forces and torques",
+    "Do repeated rows count as new trials?",
+    "Should a neuron or an alarm use a second signal?",
+    "Which three sensors should we buy?",
+    "Does audio help a simulated drone?",
+    "Can a spare sensor repair a false reading?",
+    "Does pooling help with a parity target?",
+    "Two cameras and sound"
+  ],
+  "table_sha256": {
+    "Can a brain scan retain just one set of rank labels?": "0dc692e7252a365471b4f919c71d152f2b952be7df653b24b8774d6d166367c4",
+    "Can a robot log replace one label with another?": "05662c9c4a0816d9c66ff9dc14b7b0bca0490b466fb2c171710253a1c883aa81",
+    "Can a spare sensor repair a false reading?": "a7f827be627b100a6ee23198cac2d2f6b6274af6b4be6e29309fd73bbb7a4938",
+    "Can we recover a requested acceleration?": "9e81a3e371b6f61f9940832455234a92c6fa111882c50f2657c144b115a0e05c",
+    "Could a displayed tiny number be zero?": "7a8ecc60d5453318566fd1289e9f83add859df02f8f74ad7f4f2d7b7e61f97bb",
+    "Did a simulator preserve the spike trains?": "d72b4112593be93e23d91f2535e4cd620ab9190b47394871e7940833e9a4aea7",
+    "Do repeated rows count as new trials?": "f340ff45b3f7bb856df15c2e18a614e28c28ddaad97475cf99786a5fc960a37c",
+    "Do two brain measurements beat each one alone?": "870ccf5c37d95d4a71bf21bc8d6c5d87fb3ae17a3d073713781755f2a4c75745",
+    "Does a better imitation steer better?": "4b9aa0299aaa91ceedb305f88d6880954d4c28fe7f854fc7af47c5a9e6e5293e",
+    "Does audio help a simulated drone?": "5c00cbc3f727e825e7398bace24e7e8b1eed58f0c3898e17a93e284d4f53e96f",
+    "Does pooling help with a parity target?": "3cf1c0a8e11a74003714e98ed45151a174f9dec74d24fc448cdf276f1b6b80d5",
+    "Forecast the next calcium measurement": "be6ab34c79a5aaa4e577e7206608cdad6fbf903dd2ae30cebd765c4cf35cf7be",
+    "How should a controller handle faulty readings?": "70181f736104ad88b7b1ec80fd934d03dffe10ff8aeef755eb2798acce3a293f",
+    "Neuron simulation by Shai and colleagues": "82b09f1147af9c607dc45bfe8dafa8174dcef27fc45c23881645536bd14243b5",
+    "Robot wrist forces and torques": "930c99c9fc926b0801358eeedb5a887e6007d575810e3389cf034a1f5576786f",
+    "Should a neuron or an alarm use a second signal?": "583c5c5b6be5be6ff4c373a068477d5f2624b4d8ea935ddd54d36bd366fbea08",
+    "Should we add a sensor?": "271302eefc74ffab87ac088b2580dd2aa72e57bae87c4afc2e7c2aa03b4c7f4f",
+    "Storing fewer sensor values": "42ca6799ac03779d6e91cc55153b052c3aabac7645207f6d823bde6baf07655b",
+    "Two cameras and sound": "6a15ee5ec1667ec9e90bb336947f9d7ea85cd0e5e38ece62e0a4ca6ce4eca67c",
+    "What must a sensor send?": "0263245e74fa37fa9cbd651642f72921f704f695601c043e850e3f2e0db84728",
+    "Which three sensors should we buy?": "c30175f3cacccb9a4ced0622885724cc848fa596515f74317acc17a4ecc4d596"
   }
 }

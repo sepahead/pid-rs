@@ -528,7 +528,7 @@
     "source": "audit/research/result-map/research-routes.svg",
     "image": "research-routes.png",
     "article": "audit/research/result-map/README.md",
-    "caption": "The current reading map groups 98 selected entries by question. Some come from earlier authors. The number of entries does not count new proofs.",
+    "caption": "The current reading map groups 103 selected entries by question. Some come from earlier authors. The number of entries does not count new proofs.",
     "title": "Where to start with the mathematics"
   },
   {
@@ -759,7 +759,77 @@
     "source": "audit/research/result-map/research-routes-source.svg",
     "image": "research-routes-source.png",
     "article": "audit/research/result-map/README.md",
-    "caption": "Alternate source for the same illustration. The current reading map groups 98 selected entries by question. Some come from earlier authors. The number of entries does not count new proofs.",
+    "caption": "Alternate source for the same illustration. The current reading map groups 103 selected entries by question. Some come from earlier authors. The number of entries does not count new proofs.",
     "title": "Source drawing · Where to start with the mathematics"
+  },
+  {
+    "source": "audit/research/wrist-command/figures/wrist-record.svg",
+    "image": "wrist-record.png",
+    "article": "audit/research/wrist-command/RESULTS.md",
+    "caption": "In a drone simulation one old field can turn two different requests into the same report. The correct accelerations are −1 and −2 metres per second squared. The substitutions are test inputs, not observed faults.",
+    "title": "Can two histories leave the same report?"
+  },
+  {
+    "source": "audit/research/wrist-command/figures/wrist-labels.svg",
+    "image": "wrist-labels.png",
+    "article": "audit/research/wrist-command/RESULTS.md",
+    "caption": "Allow a change in at most one group of fields. A label computed only from the clean command must distinguish every pair of commands that could explain one reading. The allowed replacements and cell counts change the answer.",
+    "title": "How many extra labels are necessary?"
+  },
+  {
+    "source": "audit/research/wrist-command/figures/wrist-rejection.svg",
+    "image": "wrist-rejection.png",
+    "article": "audit/research/wrist-command/RESULTS.md",
+    "caption": "Try each of four groups at 630 transitions. A copy can leave the values unchanged. Comparing two commands rejects 1,062 cases. Checking all possible explanations in the cell model rejects 728. Restricting the possibilities to the preceding values in these runs rejects 564. No count estimates a fault rate.",
+    "title": "Which requests can we recover without adding a field?"
+  },
+  {
+    "source": "audit/research/spiking-readout/figures/readout-step.svg",
+    "image": "readout-step.png",
+    "article": "audit/research/spiking-readout/RESULTS.md",
+    "caption": "A rule trained on other starts reads spikes from eight simulated neurons. In this example the two differences are 10 and 4. The eastward acceleration slows the drone. It does not reverse its velocity in one step.",
+    "title": "How can a drone move west while it accelerates east?"
+  },
+  {
+    "source": "audit/research/spiking-readout/figures/readout-grid.svg",
+    "image": "readout-grid.png",
+    "article": "audit/research/spiking-readout/RESULTS.md",
+    "caption": "The 224 rules are settings for converting spikes to commands. On the same teacher data, setting 84 has a smaller upper bound than 45 but makes 564 mistakes against 560. Both the bound and direct counting select setting 85.",
+    "title": "Does a smaller error bound mean fewer mistakes?"
+  },
+  {
+    "source": "audit/research/spiking-readout/figures/readout-gap.svg",
+    "image": "readout-gap.png",
+    "article": "audit/research/spiking-readout/RESULTS.md",
+    "caption": "In the first gap, withhold ten readings. With sensor loss the filter starts a new track and takes the true simulated velocity. When only the controller misses readings the filter continues to estimate velocity from position. The estimates differ after the gap.",
+    "title": "What happens after ten missing readings?"
+  },
+  {
+    "source": "audit/research/spiking-readout/figures/readout-prices.svg",
+    "image": "readout-prices.png",
+    "article": "audit/research/spiking-readout/RESULTS.md",
+    "caption": "Count missed, extra and reversed commands on the simulated teacher paths with sensor loss. The rule chosen by the bound beats both displayed alternatives only in a narrow price range. Reversing a command must cost less than missing it.",
+    "title": "Can different error costs change the choice?"
+  },
+  {
+    "source": "audit/research/spiking-readout/figures/readout-loss.svg",
+    "image": "readout-loss.png",
+    "article": "audit/research/spiking-readout/RESULTS.md",
+    "caption": "Compare the rule selected by the bound with the rule selected by variation of information. In both tests with gaps the first makes fewer imitation errors in total. The second keeps the simulated drone closer to the desired position on average at each of twelve starts.",
+    "title": "Which rule copies the teacher and which holds position?"
+  },
+  {
+    "source": "audit/research/spiking-readout/figures/readout-motion.svg",
+    "image": "readout-motion.png",
+    "article": "audit/research/spiking-readout/RESULTS.md",
+    "caption": "Each rule controls the drone on its own path for 300 steps. The simple sign rule changes acceleration often. One path shows the commands. A separate comparison uses all twelve starts.",
+    "title": "Can two similar position errors conceal different commands?"
+  },
+  {
+    "source": "audit/research/spiking-readout/figures/readout-availability.svg",
+    "image": "readout-availability.png",
+    "article": "audit/research/spiking-readout/RESULTS.md",
+    "caption": "A uses the bound. B uses variation of information. L uses the pair of spike differences. Prices give the cost of each error in copying the teacher. The shaded regions show when A can cost less for some choice of prices in the other two tests. With advance knowledge of sensor loss, B and L can take turns. Only the thin triangle remains. The listed totals use illustrative prices.",
+    "title": "Does advance warning of sensor loss change the choice?"
   }
 ]

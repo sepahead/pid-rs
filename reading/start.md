@@ -4,7 +4,7 @@
 
 # Mathematical results guide for December 2026
 
-**Sepehr Mahmoudian · 27 December 2026**
+**Sepehr Mahmoudian · 28 December 2026**
 
 A robot transfers a part. A log says that the arm struck something in front. Can we recover the final position from that description? Four of six such parts moved. Two were lost. Even with the complete table, a single answer will be wrong at least twice in these six cases.
 
@@ -12,11 +12,11 @@ A robot transfers a part. A log says that the arm struck something in front. Can
 
 **Check by hand.** Four back collisions also gave moved parts. A one-to-one translation cannot use moved twice. Assigning lost to front and moved to back gives six correct in the two groups. Over all 47 transfers the best translation gets 31 right. Prediction without this restriction gets 36. We chose and scored both rules on the same records. Future accuracy is unknown.
 
-**What did the mathematics add?** Direct counting suffices with the full table. A letter and number identify a statement in the register. G2 gives an error limit from two information averages. Here it guarantees at most 21 translation errors. A comparison using conditional entropies guarantees at most 37. Neither finds the exact count of 16. See pages 110–112. C5 concerns exact values in a three-input information report. Page 167 ranks five applications and reports the limits.
+**What did the mathematics add?** Direct counting suffices with the full table. A letter and number identify a statement in the register. G2 gives an error limit from two information averages. Here it guarantees at most 21 translation errors. A comparison using conditional entropies guarantees at most 37. Neither finds the exact count of 16. See pages 110–112. C5 concerns exact values in a three-input information report. Page 167 ranks ten applications and reports the limits.
 
 ## How to use this guide
 
-Read the next five pages in order for the definitions. Pages 7–10 compare neural responses and robot records. Read pages 31–37 for exact signs, 54–78 for matching and decisions, 79–86 for neural bounds, 87–98 for synergy and cost, 99–118 for labels and spike delivery, and 119–166 for brain recordings. Pages 168–183 test sensor choices and proofs. Pages 184–207 explain exact zeros and tiny values. Page 208 explains coverage. Pages 209–237 give the limits of 98 statements. Pages 238–245 bound a sensor change.
+Read the next five pages in order for the definitions. Pages 7–10 compare neural responses and robot records. Read pages 31–37 for exact signs, 54–78 for matching and decisions, 79–86 for neural bounds, 87–98 for synergy and cost, 99–118 for labels and spike delivery, and 119–166 for brain recordings. Pages 168–183 test sensor choices and proofs. Pages 184–207 explain exact zeros and tiny values. Page 208 explains coverage. Pages 209–237 give the limits of 103 statements. Pages 238–245 bound a sensor change. Pages 246–268 test command recovery. Pages 269–305 compare imitation with control.
 
 A reference to a page means a physical page in this edition. The [foundation guide](../MATHEMATICAL_FOUNDATIONS_2026_11.md) explains earlier results. For an exact citation, name the commit or release. A project result here is a proof, check or calculation made in pid-rs. The phrase does not establish priority. A program check and a mathematical proof answer different questions.
 

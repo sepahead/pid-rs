@@ -23,7 +23,7 @@ ROWS = (
 def totals(path):
     raw = path.read_bytes()
     if sha256(raw).hexdigest() != PIN:
-        raise ValueError("office comparison revision")
+        raise ValueError("component comparison revision")
     d = json.loads(raw)["office"]
     rows = d["cases"]
     ids = {(law, node) for law, node, _, _ in rows}
@@ -64,7 +64,7 @@ def comparison(path):
     n, m, zeros, measures = totals(path)
     fig = Canvas(
         201,
-        "OFFICE COUNTS    /    SIGN AND PRECISION",
+        "OFFICE AND ROOM DATA    /    SIGN AND PRECISION",
         f"Six ways to check {n} nonzero signed averages and {m} positive component means. "
         "Two series terms settle every sign. Five also give the requested precision on every positive mean.",
     )

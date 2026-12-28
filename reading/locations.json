@@ -367,6 +367,18 @@
       "audit/research/source-coupling-compression/figures/office-recoding.svg"
     ]
   ],
+  "audit/research/spiking-readout/RESULTS.md": [
+    "article",
+    [
+      "audit/research/spiking-readout/figures/readout-step.svg",
+      "audit/research/spiking-readout/figures/readout-grid.svg",
+      "audit/research/spiking-readout/figures/readout-gap.svg",
+      "audit/research/spiking-readout/figures/readout-prices.svg",
+      "audit/research/spiking-readout/figures/readout-availability.svg",
+      "audit/research/spiking-readout/figures/readout-loss.svg",
+      "audit/research/spiking-readout/figures/readout-motion.svg"
+    ]
+  ],
   "audit/research/strict-neighbour-count-geometry/README.md": [
     "print",
     [
@@ -391,6 +403,14 @@
     "print",
     [
       "audit/research/two-source-synergy-bound-example/support-bounds.svg"
+    ]
+  ],
+  "audit/research/wrist-command/RESULTS.md": [
+    "article",
+    [
+      "audit/research/wrist-command/figures/wrist-record.svg",
+      "audit/research/wrist-command/figures/wrist-labels.svg",
+      "audit/research/wrist-command/figures/wrist-rejection.svg"
     ]
   ]
 }

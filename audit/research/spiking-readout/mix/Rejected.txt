@@ -1,0 +1,33 @@
+Bad.lean:3:91: error: Tactic `decide` proved that the proposition
+  atPrices small 1 28 1 20 1 10 1 1 1 < atPrices lookup 1 28 1 20 1 10 1 1 1
+is false
+Bad.lean:4:54: error: Tactic `decide` proved that the proposition
+  knowSensor 1 22 1 15 1 5 1 1 1 = 7802
+is false
+Bad.lean:5:91: error: Tactic `decide` proved that the proposition
+  atPrices small 0 21 0 16 0 15 0 0 0 < atPrices lookup 0 21 0 16 0 15 0 0 0
+is false
+Bad.lean:6:93: error: Tactic `decide` proved that the proposition
+  atPrices small 0 0 0 79 0 0 0 165 84 < atPrices lookup 0 0 0 79 0 0 0 165 84
+is false
+Bad.lean:7:63: error: Tactic `decide` proved that the proposition
+  small drop 109 189 30 < lookup drop 109 189 30
+is false
+Bad.lean:8:36: error: Tactic `decide` proved that the proposition
+  288 * 15 < 270 * 16
+is false
+Bad.lean:9:36: error: Tactic `decide` proved that the proposition
+  274 * 22 < 594 * 10
+is false
+Bad.lean:10:64: error: Tactic `decide` proved that the proposition
+  atPrices small 1 278 1 210 1 189 1 1 1 = 121372
+is false
+Bad.lean:11:52: error: Tactic `decide` proved that the proposition
+  pooled variation 1 1 1 1 1 1 = 1823
+is false
+Bad.lean:12:30: error: Tactic `decide` proved that the proposition
+  s 1 1 1 = 147
+is false
+Bad.lean:13:29: error: Tactic `decide` proved that the proposition
+  t 1 1 1 = 91
+is false

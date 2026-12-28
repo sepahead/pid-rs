@@ -1,0 +1,16 @@
+{
+  "schema": "pid-rs/spiking-readout-conditional-arithmetic-1",
+  "date_utc": "2026-12-28",
+  "purpose": "Check the ten-row counterexample and the arithmetic sensitivity to the cost of choosing the opposite sign. Retrospective. Three triples per rule were read on the first runtime. The second runtime must be checked separately. Do not select or refit a policy.",
+  "inputs": {
+    "ReadoutModel.lean": "4fecafb51914ca0a787045d3c3d9cbc8c8e5415762f86e37c5af27c24078787c",
+    "ReadoutChecks.lean": "c55ee6e814559c1219f5b9f4691360eebc56c5f9f3fbb575f671c2655087ef9e",
+    "readout-pairs.json": "8f8363b2ce85005a9f51e6099ed61a1a249eb9f55a3ba43813a3d9b5a5dee32c",
+    "results/metrics.json": "d335daa62971c154faace4adc71076885f4b229575e6e076d8b3d77ddcff590c"
+  },
+  "statement": "Use the six types in ReadoutChecks.lean. Count all settings as pairs of labels on the two inputs. The fifth and fourth powers of four classify the split and constant products respectively. For both label pairs, strict product order is exactly opposite to strict error order. The global minima are disjoint. A cost counts a missed command and a false move as one each, a reversal as p/q with p a nonnegative integer and q a positive integer. Verify the three scaled cost comparisons. The multiplied identities also hold at q zero, which has no ratio interpretation.",
+  "write": "Only ReadoutProof.lean for the proof payload. Fixed ReadoutModel imports only Lean Init. No additional imports, tactics from external libraries, axioms, definitions or options. No admitted or unsafe declarations, native decision procedures or external code. No network. Separate artifacts for tests, output and witness checks.",
+  "evidence": "Stock Lean 4.33.0 d8b18978322de05a8f3dba51ef03cf5461676c17, trust 0, warnings fatal. Require all six named proofs, imported statement consumers, printed terms and their transitive axioms restricted to propext, Quot.sound and Classical.choice, and fresh stock leanchecker. All eight positive controls must work and every altered claim must fail because decide proves it false. No missing or unexpected diagnostics. Trust the imported core, loader and toolchain.",
+  "second_route": "Separate plain integer checks using Z3 4.16.0 and cvc5 1.4.2. Compare the nine finite cases with independent counts and all six choices. Reject any failure of the three scaled price comparisons on nonnegative integral numerators and positive denominators. Require a satisfiable equality witness and a satisfiable control when each equality threshold is changed. Also require a witness of the split and constant reversal. Both solvers must return exactly the designated results.",
+  "limits": "180 seconds per command, up to 6 numbered proof development attempts. Preserve failed attempts and frozen inputs. Python 3.11.15 standard library and local tests. Stop on any failure of the final check. No claim about the floating point implementation, simulator, user utility, or conversion of the rational inequalities to logarithms in Lean. No claim of independent authority, data or human review."
+}

@@ -14,9 +14,9 @@ An **input** is a reading. The **target** is the quantity to predict. Partial in
 
 ## Where to start with the mathematics
 
-![The current reading map groups 98 selected entries by question. Some come from earlier authors. The number of entries does not count new proofs.](../assets/figures/research-routes.png)
+![The current reading map groups 103 selected entries by question. Some come from earlier authors. The number of entries does not count new proofs.](../assets/figures/research-routes.png)
 
-[![Zoom in](../assets/zoom.svg)](https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/research-routes.png) The current reading map groups 98 selected entries by question. Some come from earlier authors. The number of entries does not count new proofs. [Original figure](../audit/research/result-map/research-routes.svg) · [Read the study](../audit/research/result-map/README.md)
+[![Zoom in](../assets/zoom.svg)](https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/research-routes.png) The current reading map groups 103 selected entries by question. Some come from earlier authors. The number of entries does not count new proofs. [Original figure](../audit/research/result-map/research-routes.svg) · [Read the study](../audit/research/result-map/README.md)
 
 ## How the question determines the check
 

@@ -54,8 +54,8 @@ An **input** is a reading. The **target** is the quantity to predict. Partial in
 
 ## Source drawing · Where to start with the mathematics
 
-![Alternate source for the same illustration. The current reading map groups 98 selected entries by question. Some come from earlier authors. The number of entries does not count new proofs.](../assets/figures/research-routes-source.png)
+![Alternate source for the same illustration. The current reading map groups 103 selected entries by question. Some come from earlier authors. The number of entries does not count new proofs.](../assets/figures/research-routes-source.png)
 
-[![Zoom in](../assets/zoom.svg)](https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/research-routes-source.png) Alternate source for the same illustration. The current reading map groups 98 selected entries by question. Some come from earlier authors. The number of entries does not count new proofs. [Original figure](../audit/research/result-map/research-routes-source.svg) · [Read the study](../audit/research/result-map/README.md)
+[![Zoom in](../assets/zoom.svg)](https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/research-routes-source.png) Alternate source for the same illustration. The current reading map groups 103 selected entries by question. Some come from earlier authors. The number of entries does not count new proofs. [Original figure](../audit/research/result-map/research-routes-source.svg) · [Read the study](../audit/research/result-map/README.md)
 
 [All figures](figures.md) · [Results and definitions](../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md)

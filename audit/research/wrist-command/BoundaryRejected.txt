@@ -1,0 +1,21 @@
+Bad.lean:3:53: error: Tactic `decide` proved that the proposition
+  selectAnswer 50 60 true false = none
+is false
+Bad.lean:4:55: error: Tactic `decide` proved that the proposition
+  selectAnswer 50 60 true true = some 50
+is false
+Bad.lean:5:56: error: Tactic `decide` proved that the proposition
+  selectAnswer 30 40 false true = some 30
+is false
+Bad.lean:6:57: error: Tactic `decide` proved that the proposition
+  selectAnswer 50 50 false false = some 50
+is false
+Bad.lean:7:42: error: Tactic `decide` proved that the proposition
+  residue 0 5 = residue 0 6
+is false
+Bad.lean:8:37: error: Tactic `decide` proved that the proposition
+  (0 + 0) % 50 ≠ (50 + 0) % 50
+is false
+Bad.lean:9:33: error: Tactic `decide` proved that the proposition
+  upper 19 ≥ 15000
+is false

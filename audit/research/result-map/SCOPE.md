@@ -11,7 +11,7 @@ for worked calculations, the [opening guide](../../../README.md#ten-mathematical
 for the ten longer introductions and the [research map](README.md)
 for the counting rule.
 
-The 98 headings correspond one to one to the [topic register](topics.json).
+The 103 headings correspond one to one to the [topic register](topics.json).
 A heading records a selected mathematical statement. It does not assert
 that the project first discovered it. The letters have the same meaning
 as in the [research map](README.md). P marks prior work, R a derivation
@@ -19,12 +19,17 @@ in this project, X a counterexample, B a bounded check, E execution, O an
 open obligation and T the supplementary symmetric-response derivation.
 The labels can overlap.
 
-**How to read L.** In 32 entries a formal check supports a specified part.
+**How to read L.** In 37 entries a formal check supports a specified part.
 Inspect the actual hypotheses, definitions, proof terms and import
 assumptions. No entry claims that a tool verified every sentence, source
 attribution, rounding operation and application. A blank in that category
 does not rule out a related formal calculation. The 79 [direct applications](USES.md)
-connect specific declarations to 23 headings. The [finite-alphabet register](LEAN.md)
+connect specific declarations to 23 headings. For G14, G15 and J6 to J8,
+[the decision proofs](decisions/REPLAY.md) identify each additional check and
+its limits. In G14 the two rules are fitted by minimizing either the limit
+in G2 or the actual number of errors. The experiment selects the same
+weights. The constructed example separates the two choices.
+The [finite-alphabet register](LEAN.md)
 serves another purpose. It counts definitions and proof steps. The
 [dependency graph](../../formal/sxpid3-count-intervals/DEPENDENCIES.md)
 does the same for selected count and interval steps.
@@ -318,7 +323,7 @@ Overlapping windows can share an observation. One finite counterexample defeats 
 
 ### E1
 
-**Five positions.** Proposition. R,E. [Argument and scope](../finite-three-source-controls/README.md)
+**Five positions.** Proposition. R,E. [Argument and scope](../categorical-third-source-budget-sharpness/EXPOSITION.md)
 
 The pair down-set contains the node for the first two readings together and all nodes below it. The five other nodes require the third reading in every group. These positions need not have positive contributions.
 
@@ -504,7 +509,7 @@ The formal steps include a deterministic extra observation and the conditional g
 
 **Sign of the mean gain for a fixed family.** Theorem. R. [Argument and scope](../sensor-decisions/README.md)
 
-Keep the fitted family and data law fixed. Compare the two expected log losses on the same cases. A gain in one family is not a guarantee of higher conditional information.
+Fix the groups before scoring. Deleting any one input must leave all remaining inputs together independent of the target. The signed count of covers classifies the mean log gain over the prior. It does not rank fitted predictors.
 
 ### G11
 
@@ -523,6 +528,18 @@ Check the set of allowable decisions, the cost of each error, precision, ties an
 **Matching local information and different costs.** Proposition. R,X. [Argument and scope](../sensor-decisions/README.md)
 
 The two examples match on the specified information summaries when the target name is withheld. Their decision costs differ. A full labelled table resolves the question by ordinary counting.
+
+### G14
+
+**A smaller disagreement bound can select a rule with more errors.** Proposition. R,X,L,E. [Argument and scope](../spiking-readout/RESULTS.md) · [Formal checks](decisions/REPLAY.md)
+
+G2 bounds errors after the best change of names. On ten constructed observations, constant labels give a limit of four and four errors. Distinct labels give a limit of five but only three errors. Lean checks the integer products, assignments and two classes of settings. Interpreting the products as logarithmic scores uses the written proof. On the simulated training data, minimizing the bound and minimizing the error count select the same setting.
+
+### G15
+
+**Error prices, averaging and advance knowledge can reverse a choice.** Proposition. R,X,L,E. [Argument and scope](../spiking-readout/RESULTS.md) · [Formal checks](decisions/REPLAY.md)
+
+Compare three fixed rules on the same recorded inputs to a simulated teacher. For the stated prices, adding costs favors the small rule. Giving each condition equal weight favors a lookup. Knowing in advance whether a sensor will fail also changes the choice. Lean checks cost inequalities and examples. The prices and the recorded counts are inputs. They do not measure physical harm.
 
 ## H. Finite sequences
 
@@ -655,3 +672,21 @@ The formal probability inequality uses a supported true state and label under th
 **Availability-weighted gain.** Proposition. R,L. [Argument and scope](../statement-proofs/README.md) · [Direct Lean uses](USES.md#j5-availability-weighted-gain)
 
 The expected gain uses the distribution of the observed availability mask. The independence assumption concerns the entire mask and data. The formula using products of delivery rates assumes mutually independent deliveries.
+
+### J6
+
+**When intersections of surviving fields determine the target.** Theorem. R,L. [Argument and scope](../wrist-command/RESULTS.md) · [Formal checks](decisions/REPLAY.md)
+
+Mark the fields that remain exact for each possible fault. Allow arbitrary changes elsewhere, including no change. Recovery under a hidden fault is possible exactly when, for each pair of faults, agreement on their common exact fields forces the same target. Include each fault paired with itself. Lean proves this equivalence. Requiring a recorded donor can remove a conflict.
+
+### J7
+
+**Minimum extra labels for recovering a requested acceleration.** Proposition. R,L,E. [Argument and scope](../wrist-command/RESULTS.md) · [Formal checks](decisions/REPLAY.md)
+
+Allow one of four groups to change. On the 186 possible input pairs the minimum is 31 labels. On the wider 561 pairs the minimum is 52 if the writer sees only the command and 51 if it sees both inputs. Lean checks the constructions and lower bounds. The earlier 52-label design is credited in the study. Which inputs occur depends on the simulator and the declared plans.
+
+### J8
+
+**Which command reports can be resolved without an extra label.** Proposition. R,L,E. [Argument and scope](../wrist-command/RESULTS.md) · [Formal checks](decisions/REPLAY.md)
+
+List all possible clean inputs. Keep the command if exactly one value can explain the report. With the four allowed groups this needs two tests. Lean proves the list rule. Python checks the full received domain for two supports. Among the same 623,271 possible reports, 6,000 are ambiguous on the smaller support and 23,255 on the wider one. These counts give no fault probabilities.

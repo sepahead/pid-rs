@@ -30,6 +30,9 @@ if __name__ == "__main__":
         ("matched", "(11, 9)", "(10, 10)", "literal half"),
         ("matched", "7, 16), \"pool counts\"", "6, 16), \"pool counts\"", "pool counts"),
         ("matched", "a_tagged != b_tagged", "a_tagged == b_tagged", "scope of event"),
+        ("groups", "0 if a == b else ", "", "conditional sign"),
+        ("matched", "min(4*u, 1-4*u)", "min(4*u, 1-3*u)", "hundredths"),
+        ("matched", "min(6*u-4, 3-4*u)", "min(6*u-4, 3-3*u)", "hundredths"),
         ("groups", "(-1)**(r+1)", "(-1)**r", "coefficient"),
         ("groups", "return any(all(", "return all(all(", "pooled deviation"),
         ("complexity", "lo / negative[a]**hi", "lo / negative[a]**lo", "group bounds"),
@@ -39,7 +42,7 @@ if __name__ == "__main__":
         ("pooling", "q[s] <= pi", "q[s] < pi", "reverse at prior"),
         ("pooling", "0) for s in grid) == 4", "0) for s in cells) == 4", "include empty cells"),
     ]
-    if len(tests) != 12:
+    if len(tests) != 15:
         raise RuntimeError("challenge census")
     with tempfile.TemporaryDirectory() as work:
         for arguments in tests:

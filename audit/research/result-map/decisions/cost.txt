@@ -1,0 +1,15 @@
+unsat
+sat
+unsat
+unsat
+unsat
+unsat
+unsat
+unsat
+sat
+sat
+sat
+sat
+sat
+sat
+sat

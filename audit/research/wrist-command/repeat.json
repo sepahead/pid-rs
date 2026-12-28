@@ -1,0 +1,17 @@
+{
+  "schema": "pid-rs/wrist-command/repeat-1",
+  "parent": "ace0a8979257e9ef56fb73267b06208888b9fcae1c7f2eacd8d12bae20cf8cda",
+  "date_utc": "2026-12-28",
+  "purpose": "Rebuild the two NEST environments from the recorded package lists. Repeat every clean plan from the parent and test a fresh export with the published reader. No new empirical conclusions.",
+  "inherit": "Same roles, model, input program, quotas, controls, dependencies and restrictions as the parent. Replace only the Python installations with fresh environments on the same machine. Reuse the original compiled body, routes, NCP software and ephemeral pipes. No changes to the loop.",
+  "pins": {
+    "nest310-macos-arm64.txt": "3f101298f186703e369b1e1a76a2f922a44a5ebaf122862faf028f690599c926",
+    "nest311-macos-arm64.txt": "9d001cf033c66362047e7e115d44ca3ffb1c14984a0f4396b4bf609734f31cec",
+    "runs.py": "4c2935cc14b21c020ddd3969eec4a776011b6c0c7b70e0201f6273c670606903",
+    "observations.json": "311e6cbcb83478faee1050baa56e8e155e71eb3472faa762d136836af02cb0ce",
+    "export_cost.py": "a9ab6d37e48d448c49c7ae9d0a84e864a37f11796ac66017c3373f29f8912ae5"
+  },
+  "export": "CREBAIN 9e72281f0f6dd298504c757b8b61243d8f93b325. Require 392 completed tables, 1652 steps, 8260 rows, 16520 route contributions, 1494 clips.",
+  "predicate": "Reject absent or extra rows. Require byte-identical observations in the regular live driver and optimized readback. Run export checks in both Python modes. Recording bytes may differ. No selection. No timing comparison. Shared host, author and programs. Same-clock measurements and deterministic repeats are not independent trials.",
+  "limits": "One attempt with up to two setup corrections. Preserve all failures. End within four hours for live and three hours for readback plus export. No changes to the model. Isolated output directories only."
+}

@@ -195,8 +195,8 @@ def check_tables(data, pdfs, verified):
     adverse = {title for title, (_, labels) in entries.items() if "X" in labels}
     check(data[GUIDE].count(f"Of the {len(prior)} entries marked as prior results, the project also derives {len(repeated)}.") == 1
           and others == {"Overlapping windows invalidate the independent-row bound"}
-          and others <= adverse and len(adverse) == 5
-          and data[GUIDE].count("One further entry records a bounded counterexample. Five entries in all carry the counterexample label.") == 1,
+          and others <= adverse and len(adverse) == 7
+          and data[GUIDE].count("One further entry records a bounded counterexample. Seven entries in all carry the counterexample label.") == 1,
           "origin and counterexample counts")
     # Each entry belongs to exactly one of four disjoint origin classes.
     classes = Counter((("R" in flags), ("P" in flags), kind) for kind, flags in entries.values())
@@ -277,12 +277,12 @@ def controls(data, pdfs, verified):
         reject("matching source digest", PART + path, "\n", "\r\n")
     reject("matching summary", DETAILS, "Six definitions", "Sixteen definitions")
     reject("study table", DETAILS, "| 15 | Thirteen", "| 14 | Thirteen")
-    reject("selection table", GUIDE, "28 | 40", "29 | 39")
+    reject("selection table", GUIDE, "29 | 44", "29 | 39")
     reject("selection table", GUIDE, "Lemmas | Corollaries", "Corollaries | Lemmas")
     reject("selection table", TOPICS, '"P,R"', '"R"')
-    reject("overlap", GUIDE, "share 12 statements", "share 7 statements")
+    reject("overlap", GUIDE, "share 16 statements", "share 7 statements")
     reject("origin and counterexample counts", GUIDE, "derives 12.", "derives 15.")
-    reject("origin and counterexample counts", GUIDE, "Five entries in all", "Six entries in all")
+    reject("origin and counterexample counts", GUIDE, "Seven entries in all", "Six entries in all")
     reject("bound titles", TOPICS, "Averaged atom bounds", "Averaged atom estimates")
     reject("duplicate key", TOPICS, "{", '{"A":0,')
     reject("label", TOPICS, '"P,R"', '"R,R"')
@@ -308,22 +308,22 @@ def controls(data, pdfs, verified):
     reject("finite count", DETAILS, "339 declarations", "338 declarations")
     reject("solver counts", DETAILS, "5 [PID algebra", "6 [PID algebra")
     reject("solver counts", DETAILS, "4 [conditional arithmetic", "3 [conditional arithmetic")
-    for old, new in (("98 selected statements**", "94 selected statements**"),
-                     ("36 theorems, 46", "34 theorems, 45"),
-                     ("82 have a project", "78 have a project"),
-                     ("28 theorems, 40", "26 theorems, 39"),
-                     ("32 carry a formal", "9 carry a formal"),
-                     ("33 carry an execution", "29 carry an execution"),
-                     ("12 carry both**", "7 carry both**"),
+    for old, new in (("103 selected statements**", "94 selected statements**"),
+                     ("37 theorems, 50", "34 theorems, 45"),
+                     ("87 have a project", "78 have a project"),
+                     ("29 theorems, 44", "26 theorems, 39"),
+                     ("37 carry a formal", "9 carry a formal"),
+                     ("37 carry an execution", "29 carry an execution"),
+                     ("16 carry both**", "7 carry both**"),
                      ("contains 246 named", "contains 247 named"),
                      ("among 339 declarations", "among 338 declarations"),
-                     ("- **98 selected", "\n"*26 + "- **98 selected")):
+                     ("- **103 selected", "\n"*26 + "- **103 selected")):
         reject("opening counts", GUIDE, old, new)
     reject("disjoint origin table", DETAILS, "| R and P | 8 | 3 |", "| R and P | 7 | 4 |")
     reject("disjoint origin table", DETAILS, "P without R | 0", "P without R | 1")
-    reject("scope of total", GUIDE, "94 have a project", "98 have a project")
+    reject("scope of total", GUIDE, "99 have a project", "98 have a project")
     reject("scope of total", GUIDE, "is unknown.**", "is 98.**")
-    reject("scope of total", DETAILS, "Thus 94 entries", "Thus 93 entries")
+    reject("scope of total", DETAILS, "Thus 99 entries", "Thus 93 entries")
     check(cases == 69, "control roster")
     print(cases, "incorrect counts or inputs rejected for their stated reasons")
 

@@ -1,0 +1,71 @@
+{
+  "schema": "pid-rs/wrist-command/lag-1",
+  "date_utc": "2026-12-28",
+  "parent": "ace0a8979257e9ef56fb73267b06208888b9fcae1c7f2eacd8d12bae20cf8cda",
+  "prior_results": "351b3abdcbea9d600352772dbdca017016b38339da23094cadbfa84cfe3080a1",
+  "scope": "Exploratory finite search after seeing the ten schedules. No estimate of risk or generic impossibility. All software, resources and trust limits from packet.json except the additions specified here.",
+  "purpose": "Can the raw low five bits confuse two clean commands when a faulty group can copy only its own earlier values from the same 64-step trajectory? Restrict to whole-group replacement. Does the ambiguity persist with the same tick? With the same run? Earlier rows and plan are hidden from the decoder. Whole histories, proof of a unique replay or a trusted source table can settle different questions.",
+  "assumption": "Only group A versus C can conflict, since common u excludes a 32-unit gap. For A copy u,v from a strictly earlier row of its trajectory. For C copy q from an earlier row of its own trajectory. The pair of explanations may have different currents. Track whether the two explanations occur within a single run, at the same time index across plans, or with lag one. Reversal with equal v and u differing by 32 requires a two-count first-drive difference and a three-count brake difference. A trajectory can switch count near an integer number of firing periods per window. Search near those changes.",
+  "screen": "Rust 1.91.1 standard library safe code only, 64 unaltered steps and same schedule model. Approximate analytic free updates, recorder delay and two scalar position and velocity filters, omitting gating. Check against retained paired counts and feedback. Not a simulator. Record mismatches. No rejection of NEST results on surrogate grounds. Enumerate deterministic grid below, retaining a bounded selection by traversal order. Save search counts and all selected guesses.",
+  "x_inclusive_start_end_stride": [
+    [
+      414,
+      464,
+      2
+    ],
+    [
+      638,
+      702,
+      2
+    ]
+  ],
+  "y": [
+    0,
+    490,
+    550,
+    600,
+    630,
+    655,
+    676,
+    680,
+    685,
+    700,
+    720,
+    765,
+    820,
+    880,
+    950,
+    1150,
+    1250,
+    1550,
+    2000
+  ],
+  "b0": [
+    440,
+    450,
+    465,
+    480,
+    500,
+    530,
+    560,
+    600,
+    630,
+    650,
+    660,
+    680,
+    698
+  ],
+  "b1_inclusive_start_end_stride": [
+    400,
+    465,
+    5
+  ],
+  "trim": [
+    0,
+    1100,
+    2000
+  ],
+  "traversal": "Drive 0, drive 1, brake 0, brake 1, trim, earlier step, current step. For each possible observed pair of reducer values, request, replacement type and tick retain the nearest earlier candidate of the first plan. Also search for a reversal in one trajectory before discarding that trajectory. Track separately lag-one, same-plan and common-tick cases. Select the first candidate in each class by lexicographic order of its two plans, then ticks. For each class report any failed validation and do not substitute after failures.",
+  "verification": "Verify the selected plans and the five first control schedules through both versions with the same commands as runs.py and individual event recomputation in trains.py. Recheck the claimed common report with exact values, time, fields and different clean targets. Report failure or absence at full resolution and keep the wider result separate. Raw five, ranked five and independent label-free controls. Fail on incomplete checks or unadmitted data. Affirm only actual verified trajectories at their exact steps.",
+  "limits": "At most 650,000 screened plans and 24 new live plans per version, 1 CPU for screen, 30 minutes for screen, 60 minutes for live validation, 3 GiB local, at most four corrected launches per step. Deterministic enumeration, no random search or model selection credit."
+}

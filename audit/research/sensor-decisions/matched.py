@@ -94,13 +94,30 @@ def verify(rows, system):
         table = groups(rows, key)
         require(5*best(table, F(4, 5)) == cost, ("fixed cost", table))
         require(all(a < 4*b or b == 0 for a, b in table.values()), "all errors are misses")
-    # The minimum changes slope only at a group frequency or a stated breakpoint.
-    points = sorted({F(0), F(1), F(2, 3), F(3, 4), F(4, 5)} |
-                    {F(a, a+b) for d in (full, reports) for a, b in d.values()})
+    # Each group's cheaper action changes at its contact frequency.
+    # The two constant rules meet at one half. Increasing cuts can meet elsewhere.
+    counts = groups(rows, lambda i, j: pool[i, j])
+    bit = groups(rows, lambda i, j: (q[i, j], ratio[i, j] > F(1, 4)))
+    tenth = groups(rows, lambda i, j: round(q[i, j], 1))
+    fine = groups(rows, lambda i, j: round(q[i, j], 2))
+    knots = {F(0), F(1), F(1, 8), F(1, 4), F(1, 2), F(2, 3), F(7, 10), F(3, 4), F(4, 5)}
+    for table in (full, reports, counts, bit, tenth, fine):
+        knots.update(F(a, a+b) for a, b in table.values())
+    for m, f in cuts:
+        for a, b in cuts:
+            d = f - m - b + a
+            if d and 0 <= F(a-m, d) <= 1:
+                knots.add(F(a-m, d))
+    points = sorted(knots)
     for u in points + [(a+b)/2 for a, b in pairwise(points)]:
         extra = 0 if system else max(0, min(6*u-4, 2-2*u))
         require(best(reports, u) - best(full, u) == extra, ("lookup", u))
         require(min((1-u)*a+u*b for a, b in cuts) == 12*min(u, 1-u), "constant")
+        require(best(counts, u) == best(reports, u), ("pool counts", u))
+        require(best(bit, u) == best(full, u), ("separating bit", u))
+        rounding = max(0, min(6*u-4, 3-4*u) if system else min(4*u, 1-4*u))
+        require(best(fine, u) - best(reports, u) == rounding, ("hundredths", u))
+        require(best(tenth, u) == min(11*(1-u), 3*u)+min(1-u, 9*u), ("tenths", u))
     return local, labelled, q, pooled, decoded
 
 

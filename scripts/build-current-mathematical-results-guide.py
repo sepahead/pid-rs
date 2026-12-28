@@ -29,7 +29,7 @@ def digest(path):
 
 
 def command(args, *, work=None, env=None):
-    # Each complete TeX pass now typesets 245 pages. The old 120-second
+    # Each complete TeX pass now typesets 305 pages. The old 120-second
     # budget for 86 pages expired while rendering the 94th page on a busy
     # host. A timeout is still a failure. Keep the shorter limit for readers.
     limit = 600 if args[0] == "lualatex" else 120
@@ -75,6 +75,10 @@ OPENING = (
      "Availability-weighted gain"),
     ("Pages 238–245", "How far can four atoms move when one input stops varying?",
      "What the binary bound cannot guarantee"),
+    ("Pages 246–268", "Can we recover the acceleration a simulator requested?",
+     "What does it cost to check the export?"),
+    ("Pages 269–305", "Can a bound on disagreement train a useful controller?",
+     "What must be stored during and after training?"),
 )
 CROSS = (
     (6, "on page 2", "What is the information in one observation?"),
@@ -108,6 +112,8 @@ PORTALS = (
     ("audit/research/sensor-decisions/README.md", "pages 79–85", (79, 85)),
     ("audit/research/sensor-decisions/README.md", "statistical results on page 86", (86,)),
     ("audit/research/result-map/binary/REVIEW.md", "pages 238–245", (238, 245)),
+    ("audit/research/wrist-command/REPLAY.md", "pages 246–268", (246, 268)),
+    ("audit/research/spiking-readout/REPLAY.md", "pages 269–305", (269, 305)),
 )
 SUBJECT = {
     43: "How many independent test tables do we need?",
@@ -129,8 +135,12 @@ SUBJECT = {
     99: "When is a different name harmless?",
     118: OPENING[7][2],
     119: "Does a second reading improve a forecast?",
-    238: OPENING[-1][1],
-    245: OPENING[-1][2],
+    238: OPENING[-3][1],
+    245: OPENING[-3][2],
+    246: OPENING[-2][1],
+    268: OPENING[-2][2],
+    269: OPENING[-1][1],
+    305: OPENING[-1][2],
 }
 
 
@@ -149,7 +159,7 @@ def entry_points(pages):
                 if n > len(flat) or SUBJECT[n] not in flat[n - 1]:
                     raise ValueError(f"wrong guide topic on page {n}")
 
-    if len(PORTALS) != 17 or {n for _, _, group in PORTALS for n in group} != set(SUBJECT):
+    if len(PORTALS) != 19 or {n for _, _, group in PORTALS for n in group} != set(SUBJECT):
         raise ValueError("guide entry roster")
     check(PORTALS, texts)
     for name, label, positions in PORTALS:
@@ -178,7 +188,13 @@ def test_references(pages):
     entry_points(pages)
     for page, old, new, diagnostic in (
         (1, "Pages 209–237", "Pages 209–236", "missing locator on page 1: Pages 209–237"),
-        (245, OPENING[-1][2], "No such result", "wrong destination on page 245: " + OPENING[-1][2]),
+        (245, OPENING[-3][2], "No such result", "wrong destination on page 245: " + OPENING[-3][2]),
+        (1, "Pages 246–268", "Pages 246–267", "missing locator on page 1: Pages 246–268"),
+        (1, "Pages 269–305", "Pages 269–304", "missing locator on page 1: Pages 269–305"),
+        (246, OPENING[-2][1], "Different example", "wrong destination on page 246: " + OPENING[-2][1]),
+        (268, OPENING[-2][2], "No such result", "wrong destination on page 268: " + OPENING[-2][2]),
+        (269, OPENING[-1][1], "Different example", "wrong destination on page 269: " + OPENING[-1][1]),
+        (305, OPENING[-1][2], "No such result", "wrong destination on page 305: " + OPENING[-1][2]),
         (1, "Page 167", "Page 131", "missing locator on page 1: Page 167"),
         (65, "on page 64", "on page 57", "missing locator on page 65: on page 64"),
         (54, OPENING[4][1], "Different example", "wrong destination on page 54: " + OPENING[4][1]),
@@ -339,8 +355,8 @@ def verify(path, profile):
                  if line.strip()}
     test_targets()
     md_links = guide_targets(SOURCE.read_text(encoding="utf-8"))
-    if len(md_links) != 510:
-        raise ValueError("expected 510 inline links and figures")
+    if len(md_links) != 656:
+        raise ValueError("expected 656 inline links and figures")
     expected = {url if url.startswith("https://") else BASE + url for url in md_links}
     if pdf_links != expected or expected != set(profile["uri_targets"]):
         raise ValueError("PDF, Markdown and reviewed link destinations differ")
@@ -364,6 +380,16 @@ def build_figures(work, env):
     sheet.write_text('text { font-family: "Source Sans Pro"; }\n', encoding="utf-8")
     render_env = {**env, "FONTCONFIG_FILE": str(config), "PANGOCAIRO_BACKEND": "fc"}
     for study, diagram in (
+        ("wrist-command", "wrist-record"),
+        ("wrist-command", "wrist-labels"),
+        ("wrist-command", "wrist-rejection"),
+        ("spiking-readout", "readout-step"),
+        ("spiking-readout", "readout-grid"),
+        ("spiking-readout", "readout-gap"),
+        ("spiking-readout", "readout-prices"),
+        ("spiking-readout", "readout-availability"),
+        ("spiking-readout", "readout-loss"),
+        ("spiking-readout", "readout-motion"),
         ("recorded-imaging", "trace-forecast"),
         ("recorded-imaging", "stored-action"),
         ("recorded-imaging", "face-forecast"),

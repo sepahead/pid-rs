@@ -1,0 +1,6 @@
+'Readout.tenRows' does not depend on any axioms
+'Readout.reversed' does not depend on any axioms
+'Readout.optima' depends on axioms: [propext, Quot.sound]
+'Readout.clean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readout.sensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readout.mask' depends on axioms: [propext, Classical.choice, Quot.sound]

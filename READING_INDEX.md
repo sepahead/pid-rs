@@ -40,6 +40,8 @@ to compare the statements that passed with the changes that failed.
 
 ## Recorded data and decisions
 
+[Ten applications, alternatives and limits](audit/research/result-map/APPLICATIONS.md) · [Which robot labels survive?](audit/research/partition-agreement/robot/RESULTS.md) · [Recovering a command](audit/research/wrist-command/RESULTS.md) · [Imitating a teacher and steering](audit/research/spiking-readout/RESULTS.md) · [Proofs for control and recovery](audit/research/result-map/decisions/REPLAY.md)
+
 | Question or record | Input | Report |
 |---|---|---|
 | Does carbon dioxide improve the fitted probability of binary office occupancy? | [Source](audit/evidence/real-occupancy-sensors-example-2026-09-08.md) | [PDF](output/pdf/recorded-office-sensors.pdf) |

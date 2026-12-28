@@ -1,0 +1,19 @@
+{
+  "schema": "pid-rs/closed-readout-evaluation-1",
+  "date_utc": "2026-12-28",
+  "status": "Recorded after training, before evaluation. No change of objectives or settings. The training rules coincide for bound, error, information and majority. The mode equals zero. Run every policy anyway. These repetitions check the route, not a population.",
+  "revision": "bec2fb161356dd8b2a5d9e91bf917196d035f33525127a1aa77408f9ba65902c",
+  "source_list_sha256": "5a119716fdbce3ac1e5e7c1ea69a29c20bcbf57549de9cd2ae79c1f30b6f09b3",
+  "training_records_sha256": "7684e29bb538763c15d2e34a512cb443510120fa7e685b3c505cf1a5effb0356",
+  "ranks_sha256": "caa2f0d6b0cd5f471f5cc4d8878c2cb2784ee3fc8b96bd523bbea893f6c21736",
+  "frozen_sha256": {
+    "3.11.0": "4910a12031d7e9b8fa28d4f95326897348078640599206f9d2e0eb67e8bf6479",
+    "3.10.0": "7966d4f0d1bffc50fd4569a2915f5135e6e1ee998cb623c33c952dba46221437"
+  },
+  "budget": "One episode per runtime, condition, policy and start, 468 per runtime. Stop under the parent rules. Retain all recordings. No search. The 12 training episodes per runtime are fixed. The same models control every start.",
+  "summaries": [
+    "On teacher runs apply every discrete rule on those exact readings. Pool per condition over all starts for diagnostic remapping. Count per-start disagreement without diagnostic remapping. Report per-class counts and mean over present classes. Include masked cases in physical outcomes only. List differences in reported values, spike keys and commands separately.",
+    "For position compare unrounded mean episode root mean square errors and the 12 paired differences under each condition. Keep all steps including skips. Command variation counts unequal numerical acceleration values at consecutive steps without an extra step zero. Terminal means use absolute final speed and position. Report disagreement on a policy's own observations separately from matched imitation. Only the pre-specified comparisons have primary status.",
+    "Require equal observed paths for fixed identical policies within a runtime and initial condition. Compare model predictions and physical trajectories under drop and mask to numerical tolerance as stated. Source identities and clock fields must remain distinct where appropriate. No assumed cross-version equality. Include adverse controls for the checker and preserve failed observations."
+  ]
+}

@@ -1,4 +1,4 @@
-[Previous · Which parts of 98 statements were checked?](scope.md) · [Guide](../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) · [PDF pp. 238–245](../output/pdf/mathematical-results-guide-current.pdf)
+[Previous · Which parts of 103 statements were checked?](scope.md) · [Guide](../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) · [PDF pp. 238–245](../output/pdf/mathematical-results-guide-current.pdf) · [Next · Can a reduced command record survive a stale field?](recovery.md)
 
 # What happens when an input stops varying?
 
@@ -220,4 +220,4 @@ With $`N`$ rows and $`k`$ target labels there are at most $`4k`$ occupied triple
 
 ---
 
-[Previous · Which parts of 98 statements were checked?](scope.md) · [Guide](../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) · [PDF pp. 238–245](../output/pdf/mathematical-results-guide-current.pdf)
+[Previous · Which parts of 103 statements were checked?](scope.md) · [Guide](../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) · [PDF pp. 238–245](../output/pdf/mathematical-results-guide-current.pdf) · [Next · Can a reduced command record survive a stale field?](recovery.md)

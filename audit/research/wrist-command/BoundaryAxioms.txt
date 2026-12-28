@@ -1,0 +1,7 @@
+'ExportCheck.answerSet' depends on axioms: [propext]
+'ExportCheck.partialRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExportCheck.differentCopies' depends on axioms: [propext]
+'ExportCheck.twoInputUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExportCheck.twoInputLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExportCheck.moreThanCommand' depends on axioms: [propext, Quot.sound]
+'ExportCheck.attainableEnvelope' depends on axioms: [propext, Quot.sound]

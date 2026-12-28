@@ -1,0 +1,45 @@
+{
+  "schema": "pid-rs/decision-proofs-1",
+  "date": "28 December 2026",
+  "scope": "This is a fixed, retrospective formal check of the calculations for two application articles. Inputs are in the adjacent source studies. Prior claims are kept. A correct proof applies only to its displayed hypotheses. There is no new empirical selection, claim of priority, model access restriction, Rust or Python translation proof or controller performance claim. The proofs use the already selected definitions and trust stock Lean 4.33.0 default library including Std. This check is separate from previous versions and their diagnostic records.",
+  "inputs": {
+    "wrist-command/ProjectionModel.lean": "4c1d9a54f38dce7eebe63d78e7f2e96230af085cb1f3484f947c9eaa2c95ce34",
+    "wrist-command/ProjectionProof.lean": "a7c3abe653cf4f57763aa01a08dba3543e34f2b8a184880fbddc90ac9750c53d",
+    "wrist-command/PolicyModel.lean": "ff44aee83ab81f7a1ba6c0687521ef8d98a5cbcd9741f1816a7b7c753af8afc4",
+    "wrist-command/PolicyProof.lean": "59e2cb9a07bfcf76de9cdf5597662b2109b90cf905a5996c8c15c6e54f595d77",
+    "wrist-command/BoundaryModel.lean": "c998b986ededa43490afc4da08ebf25b1dcbd5f014a821e4fb41bc7901a8f599",
+    "wrist-command/BoundaryProof.lean": "286ca75f978cc80298107d3311795e01ce1367740d532794da4b095480e50c95",
+    "spiking-readout/ReadoutModel.lean": "4fecafb51914ca0a787045d3c3d9cbc8c8e5415762f86e37c5af27c24078787c",
+    "spiking-readout/ReadoutProof.lean": "3bb5cd84fc0728c60f0b6e9d55f431cf0fecb01c4a3969a373a4a9c6b5f3344b",
+    "spiking-readout/loss/Prices.lean": "523c83bc4d986ffd7773325abf6d2236bc6ed83ac968d33235b331a35a0f6938",
+    "spiking-readout/mix/MixModel.lean": "10608007f893a1f0281572197adea25f0245a47f030e4087e57cef0add9ae87e",
+    "result-map/decisions/DecisionModel.lean": "fb92473116f555b15ba4aed27c269cb6f841ff93204711bfed5508bdc18fa449",
+    "result-map/decisions/DecisionChecks.lean": "151d7b0e1ab556db4e671a9e31a420001d501b810c0a367534ac22b5ecd0baf2",
+    "result-map/decisions/controls.json": "3642862ecb74a37509a5aea3d0ec62faf3e7ed75542601488ee21eb222c62a9a"
+  },
+  "declarations": [
+    "rankSuffices",
+    "needDistinct",
+    "sentTest",
+    "recomputeTest",
+    "onlyOne",
+    "sharpRetention",
+    "gridSize",
+    "threshold",
+    "differentOptima",
+    "earlier",
+    "later",
+    "weightInterval",
+    "ties",
+    "changeOfOrder"
+  ],
+  "claims": [
+    "Use the prior report semantics. Any label that can use the two original inputs on the restricted support still needs 31 different values, and the same earlier code suffices.",
+    "Remove the two Boolean premises from the earlier partial recovery algorithm by implementing them on an arbitrary list of allowed pairs. An output has exactly one explanation value, a refusal has no explanation or at least two values. Include empty and repeated lists. This is the Lean algorithm, not a proof about a parser or the Python function.",
+    "Recover both classes of the actual small decision grid at two distinct inputs. Connect the earlier construction on label pairs to strict order and to opposite optimal choices. Sorting is irrelevant for the number of grid settings and this existence claim. This check covers neither logarithms nor neural reachability.",
+    "Verify how weighting the same command prices changes the order, both exact endpoints and the two finite evaluations. No assertion about an actual distribution of commands or physical cost."
+  ],
+  "alternatives": "Leave the steps as assumptions, cite only the earlier conditional proofs, list only experimental checks, check tables with a solver, model a single witness, specialize to the two supports, prove correctness only on reachable reports, use an arbitrary finite specification, implement both tests in Lean with a general proof, compare against direct enumeration in Python, derive linear constraints over the reals, repeat the earlier Lean proofs under the extended checks. Keep the general list proof and the simple numerical cases. Use the same model modules as before. Do not equate program outputs with a proof of implementation correspondence.",
+  "attempt": "At most eight numbered Lean development trials. The only candidate text is DecisionProof.lean. Preserve failed attempts separately before any further trial. Keep these files frozen. Any change to the statements or definitions requires a new plan and original evidence. A missed antecedent, build failure, timeout, term change, unused proof, incomplete test, unexpected diagnostic or any solver uncertainty fails that trial. At most four assembly and four solver trials. No network or new data in the proof runs. Use no prior compilation output.",
+  "judge": "Default Init and Std through the fixed imports, stock Lean 4.33.0 release d8b18978322de05a8f3dba51ef03cf5461676c17, CPython 3.11.15 and standard library only. At most 240 seconds per subprocess, 2 Lean threads. Compile each with --trust=0, fatal warnings. Require fresh compilation and leanchecker --fresh --verbose of the complete consumer and true controls. Print each type and proof and its axiom dependencies, with only propext, Quot.sound and Classical.choice permitted. Reject extra declarations, unreviewed imports, unsafe code, partial definitions, native decision procedures and new axioms in the payload. Every true example must pass. Each false example must fail on its own line with the exact decide statement and falsity message. Check the averaging inequalities separately using the declared analytic model over the nonnegative reals in both Z3 4.16.0 and cvc5 1.4.2. Include both boundaries, strict examples and an altered count, requiring each expected status in order. Retain the successful terms, axioms, exact refusals and answer streams. Require all steps in ordinary and optimized execution. Run the prior study checks separately. Shared local custody and tools, known outcomes, no third-party authority. This is a retrospective extension."
+}

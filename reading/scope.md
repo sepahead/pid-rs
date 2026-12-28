@@ -1,6 +1,6 @@
 [Previous · Can we trust the sign of a very small value?](precision.md) · [Guide](../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) · [PDF pp. 209–237](../output/pdf/mathematical-results-guide-current.pdf) · [Next · What happens when an input stops varying?](binary.md)
 
-# Which parts of 98 statements were checked?
+# Which parts of 103 statements were checked?
 
 Use each letter and number to find the argument, its evidence and its limits. A letter is a topic, not a proof rating.
 
@@ -12,7 +12,7 @@ Use each letter and number to find the argument, its evidence and its limits. A 
 
 **Choose a question before counting results.** Can we trust the sign on this count table? Read C5 and C11. Does it carry over to new trials? Read D6 to D8 for the sampling assumptions. Does the sign decide whether to buy a sensor? Read G and J. The loss of a missed contact may matter more than average information. A proof for one question cannot settle the others by itself.
 
-**Reading key.** The next pages cover all 98 selected statements. The letter and number identify a row in the [register](../audit/research/result-map/README.md). An entry names its type, evidence, argument and main limitation. Read the letters after its type together. The types describe how the results are stated. Evidence marks can overlap. They are selective. For example, B2 has an open question even though no entry has the letter O.
+**Reading key.** The next pages cover all 103 selected statements. The letter and number identify a row in the [register](../audit/research/result-map/README.md). An entry names its type, evidence, argument and main limitation. Read the letters after its type together. The types describe how the results are stated. Evidence marks can overlap. They are selective. For example, B2 has an open question even though no entry has the letter O.
 
 | Mark | Meaning in this register |
 |:---|:---|
@@ -27,11 +27,11 @@ Use each letter and number to find the argument, its evidence and its limits. A 
 
 **Check the correspondence.** The Lean proof assistant checks a statement under precise definitions. Compare the definitions with the source paper. A program that reads a sensor log may use different labels, ordering, arithmetic or units. A solver checks the formula sent to it. An omitted premise or a change of quantifier can change the answer.
 
-**Is 98 the total?** It is the entire selection. The register includes 36 theorems, 46 propositions, 5 lemmas and 11 corollaries. Of its 94 entries with a project derivation, 82 carry R without P and 12 carry both. Three others carry P without R. The remaining entry D8 gives a counterexample to treating overlapping observations as independent.
+**Is 103 the total?** It is the entire selection. The register includes 37 theorems, 50 propositions, 5 lemmas and 11 corollaries. Of its 99 entries with a project derivation, 87 carry R without P and 12 carry both. Three others carry P without R. The remaining entry D8 gives a counterexample to treating overlapping observations as independent.
 
 The [dependence report](../output/pdf/dependency-colored-sxpid-concentration.pdf) also proves a separate bound for checking repeated sample sizes on page 11. D7 concerns a fixed sample size. Counting only the register misses other statements. Counting all appearances would repeat results. The total of distinct results across all reports is unknown.
 
-Of the 98 statements, 32 carry L and 33 carry E. Twelve carry both. The [79 direct uses of proofs](../audit/research/result-map/USES.md) concern 23 headings. Each use has a changed version with an expected diagnostic. Even a weaker conclusion can fail when one tries to use a proof with the wrong type. That failure does not show the conclusion is false.
+Of the 103 statements, 37 carry L and 37 carry E. Sixteen carry both. The [79 direct uses of proofs](../audit/research/result-map/USES.md) concern 23 headings. Each use has a changed version with an expected diagnostic. Even a weaker conclusion can fail when one tries to use a proof with the wrong type. That failure does not show the conclusion is false.
 
 Read the [individual limitations](../audit/research/result-map/SCOPE.md), [proof declarations](../audit/research/result-map/LEAN.md) and [input dependencies](../audit/formal/sxpid3-count-intervals/DEPENDENCIES.md) separately. One mathematical result may need many declarations. The counts give no total of original discoveries.
 
@@ -255,7 +255,7 @@ Overlapping windows can share an observation. One finite counterexample defeats 
 
 ## E1–E4. A third source
 
-**E1. Five positions.** Proposition. R,E. [Source](../audit/research/finite-three-source-controls/README.md)
+**E1. Five positions.** Proposition. R,E. [Source](../audit/research/categorical-third-source-budget-sharpness/EXPOSITION.md)
 
 The pair down-set contains the node for the first two readings together and all nodes below it. The five other nodes require the third reading in every group. These positions need not have positive contributions.
 
@@ -381,7 +381,7 @@ Under log loss and unrestricted conditional probabilities, the ideal risk reduct
 
 ---
 
-## G5–G7. Prediction and matching
+## G5–G8. Prediction and matching
 
 **G5. Same synergy, different conditional information.** Proposition. R. [Source](../audit/formal/lean-mgw-fixed-world/PUBLICATION.md)
 
@@ -395,13 +395,13 @@ An independently generated label can affect the exclusion event. Check independe
 
 The bound varies the independent label alphabet under the given law. A label selected using the target or fitted from the same observation needs a new argument.
 
----
-
-## G8–G10. Prediction and matching
-
 **G8. Target-copy identity and bounds.** Theorem. R. [Source](../audit/formal/lean-mgw-target-copy/PUBLICATION.md)
 
 The target copies the named input. The formal identities and bounds need the relevant positive probabilities. This special law does not model a noisy target.
+
+---
+
+## G9–G12. Prediction and matching
 
 **G9. Ideal gain is conditional information.** Proposition. P,L. [Source](../audit/research/statement-proofs/README.md)
 
@@ -409,11 +409,7 @@ The formal steps include a deterministic extra observation and the conditional g
 
 **G10. Sign of the mean gain for a fixed family.** Theorem. R. [Source](../audit/research/sensor-decisions/README.md)
 
-Keep the fitted family and data law fixed. Compare the two expected log losses on the same cases. A gain in one family is not a guarantee of higher conditional information.
-
----
-
-## G11–G13. Prediction and matching
+Fix the groups before scoring. Deleting any one input must leave all remaining inputs together independent of the target. The signed count of covers classifies the mean log gain over the prior. It does not rank fitted predictors.
 
 **G11. Cost of using the reported probability.** Proposition. R. [Source](../audit/research/sensor-decisions/README.md)
 
@@ -423,9 +419,21 @@ A stored report can identify an input pair even if its numerical probability is 
 
 Check the set of allowable decisions, the cost of each error, precision, ties and the allowed readings. Extra precision can alter the action when the device applies a fixed threshold.
 
+---
+
+## G13–G15. Prediction and matching
+
 **G13. Matching local information and different costs.** Proposition. R,X. [Source](../audit/research/sensor-decisions/README.md)
 
 The two examples match on the specified information summaries when the target name is withheld. Their decision costs differ. A full labelled table resolves the question by ordinary counting.
+
+**G14. A smaller disagreement bound can select a rule with more errors.** Proposition. R,X,L,E. [Source](../audit/research/spiking-readout/RESULTS.md)
+
+G2 bounds errors after the best change of names. On ten constructed observations, constant labels give a limit of four and four errors. Distinct labels give a limit of five but only three errors. Lean checks the integer products, assignments and two classes of settings. Interpreting the products as logarithmic scores uses the written proof. On the simulated training data, minimizing the bound and minimizing the error count select the same setting.
+
+**G15. Error prices, averaging and advance knowledge can reverse a choice.** Proposition. R,X,L,E. [Source](../audit/research/spiking-readout/RESULTS.md)
+
+Compare three fixed rules on the same recorded inputs to a simulated teacher. For the stated prices, adding costs favors the small rule. Giving each condition equal weight favors a lookup. Knowing in advance whether a sensor will fail also changes the choice. Lean checks cost inequalities and examples. The prices and the recorded counts are inputs. They do not measure physical harm.
 
 ---
 
@@ -513,7 +521,7 @@ The formal integer feasibility step concerns attainable pairs of counts. The geo
 
 ---
 
-## J1–J3. Sensor faults and availability
+## J1–J4. Sensor faults and availability
 
 **J1. MGW events are fault-consistency sets.** Theorem. R,L. [Source](../audit/research/fault-tolerant-shared-exclusions/EXPOSITION.md)
 
@@ -527,17 +535,29 @@ Requiring a surviving group of the given size gives a ball of at most the allowe
 
 On the clean supported law the signed cumulative term equals a mean log-score gain. The cost uses the complementary atoms. A fitted, smoothed forecast under faults has a different loss.
 
----
-
-## J4–J5. Sensor faults and availability
-
 **J4. Validity under tolerated faults.** Theorem. R,L. [Source](../audit/research/fault-tolerant-shared-exclusions/EXPOSITION.md)
 
 The formal probability inequality uses a supported true state and label under the same law, with an allowed report. It prevents zero probability for the truth. It cannot certify minimax optimality.
 
+---
+
+## J5–J8. Sensor faults and availability
+
 **J5. Availability-weighted gain.** Proposition. R,L. [Source](../audit/research/statement-proofs/README.md)
 
 The expected gain uses the distribution of the observed availability mask. The independence assumption concerns the entire mask and data. The formula using products of delivery rates assumes mutually independent deliveries.
+
+**J6. When intersections of surviving fields determine the target.** Theorem. R,L. [Source](../audit/research/wrist-command/RESULTS.md)
+
+Mark the fields that remain exact for each possible fault. Allow arbitrary changes elsewhere, including no change. Recovery under a hidden fault is possible exactly when, for each pair of faults, agreement on their common exact fields forces the same target. Include each fault paired with itself. Lean proves this equivalence. Requiring a recorded donor can remove a conflict.
+
+**J7. Minimum extra labels for recovering a requested acceleration.** Proposition. R,L,E. [Source](../audit/research/wrist-command/RESULTS.md)
+
+Allow one of four groups to change. On the 186 possible input pairs the minimum is 31 labels. On the wider 561 pairs the minimum is 52 if the writer sees only the command and 51 if it sees both inputs. Lean checks the constructions and lower bounds. The earlier 52-label design is credited in the study. Which inputs occur depends on the simulator and the declared plans.
+
+**J8. Which command reports can be resolved without an extra label.** Proposition. R,L,E. [Source](../audit/research/wrist-command/RESULTS.md)
+
+List all possible clean inputs. Keep the command if exactly one value can explain the report. With the four allowed groups this needs two tests. Lean proves the list rule. Python checks the full received domain for two supports. Among the same 623,271 possible reports, 6,000 are ambiguous on the smaller support and 23,255 on the wider one. These counts give no fault probabilities.
 
 ---
 

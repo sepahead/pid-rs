@@ -1,0 +1,9 @@
+[
+  ["small clean 1 1 1 = 628", "small clean 1 1 1 = 627"],
+  ["variation drop 1 1 1 = 580", "variation drop 1 1 1 = 581"],
+  ["lookup mask 1 1 1 = 530", "lookup mask 1 1 1 = 531"],
+  ["7 * 572 + 11 * 444 < 18 * 494", "7 * 572 + 11 * 444 < 18 * 493"],
+  ["small drop 8 14 1 = 4680", "small drop 8 14 1 = 4681"],
+  ["variation drop 8 14 1 = 4688", "variation drop 8 14 1 = 4687"],
+  ["lookup drop 8 14 1 = 4686", "lookup drop 8 14 1 = 4685"]
+]

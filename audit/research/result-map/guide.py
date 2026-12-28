@@ -1,4 +1,4 @@
-"""Tie the 98 reader entries to the register, source notes and current guide."""
+"""Tie the 103 reader entries to the register, source notes and current guide."""
 from pathlib import Path
 import json
 import re
@@ -19,10 +19,10 @@ BATCHES = {
     "D": (4, 4),
     "E": (4, 3, 3),
     "F": (4, 4, 3),
-    "G": (4, 3, 3, 3),
+    "G": (4, 4, 4, 3),
     "H": (4, 3),
     "I": (3, 3, 3),
-    "J": (3, 2),
+    "J": (4, 4),
 }
 
 
@@ -40,7 +40,7 @@ def create(topics, source):
     data = json.loads(topics)
     require(list(data) == list(BATCHES), "topic sequence")
     rows = re.split(r"^### ", source, flags=re.MULTILINE)[1:]
-    require(len(rows) == 98, "scope size")
+    require(len(rows) == 103, "scope size")
     cursor, pages = 0, []
     for letter, batches in BATCHES.items():
         group = data[letter]
@@ -103,6 +103,8 @@ def main():
         ("### H1\n", "", "scope size"),
         ("**Gibbs inequality.** Lemma. P,L.", "**Gibbs inequality.** Lemma. R,L.", "heading A1"),
         ("### E1\n", "### E11\n", "entry structure E1"),
+        ("### G15\n", "### G14\n", "entry structure G15"),
+        ("### J8\n", "### J7\n", "entry structure J8"),
     ]:
         require(src.count(old) == 1 and old != new, "negative input")
         try:
@@ -117,7 +119,8 @@ def main():
         require(str(ex) == "missing or repeated end marker", "different end diagnostic")
     else:
         raise ValueError("missed deleted register boundary")
-    for old, new in (("**C5. ", "**C6. "), ("**G2. ", "**G3. "), ("**A1. ", "")):
+    for old, new in (("**C5. ", "**C6. "), ("**G2. ", "**G3. "), ("**A1. ", ""),
+                     ("**G14. ", "**G15. "), ("**J6. ", "**J7. ")):
         require(expected.count(old) == 1 and guide.count(expected) == 1, "guide alteration")
         try:
             compare(guide.replace(expected, expected.replace(old, new)), expected)
@@ -125,7 +128,7 @@ def main():
             require(str(ex) == "guide register", "different guide diagnostic")
         else:
             raise ValueError("missed guide change")
-    print("98 source entries on 28 pages. Rejected four source changes and four guide changes.")
+    print("103 source entries on 28 pages. Rejected six source changes and six guide changes.")
 
 
 if __name__ == "__main__":

@@ -10,17 +10,27 @@ Compare additional readings at the same cost. Separate absent measurements from 
 
 ## Which applications matter most?
 
-This order is a judgement about practical use. A decision comes first. Next ask which method changed the conclusion on the same inputs and whether the test is repeatable. A rank gives no statistical confidence. No study establishes a state-of-the-art predictor or a better deployed controller.
+I rank a change to a working reader first, then a direct test of training in a feedback loop. Next come storage, faults and checks on the numbers. These ranks express a judgement. No study establishes a performance record.
 
-**1. Decide what to transmit.** A gripper can send a forecast, a code for a lookup or a fixed action. These choices give different costs even at the same precision. In [one recording from a zebrafish](../audit/research/recorded-imaging/README.md), the receiver knew the training table and assigned a tie to the low action. Of 64 comparisons, 51 permitted a lookup for every input with whole numbers alone. Three permitted it with tenths alone. Both worked in four. Neither worked in six. Test what a stored value merges. For one fixed decision, try sending the action bit first.
+**1. Recover a command.** The [CREBAIN study](../audit/research/wrist-command/RESULTS.md) led to a check against complete recordings. We found no mixed steps there. Allow one of four groups to change in an exported table. Among 186 possible inputs to the simulated controller, the last five command bits left 48 conflicting pairs of rows. A different five-bit label left none. See J6–J8 and pages 246–268.
 
-**2. Specify what a sensor failure can do.** A [project extension](../audit/research/fault-tolerant-shared-exclusions/EXPOSITION.md) pooled clean rows consistent with a given fault limit. On office records with random or stuck faults added and the number of selected fields given, its mean log loss was lower in 39 of 40 comparisons with five simple forecasts. Eight intervals from 720-row blocks included zero. The two fitted rules using the fault mechanism won 9 of 16 comparisons. They ranked on opposite sides of consistency in five of eight cases. Holding one choice fixed at a time traced three reversals to the count added for each label and two to the fallback forecast. Against worst-case faults the constant forecast beat the extension in all four tests.
+**2. Test the controller.** With [sensor gaps](../audit/research/spiking-readout/RESULTS.md), two rules made 552 and 580 imitation errors on the same 3,240 decisions. In control the first gave worse position error at all 12 starts. The mean root mean square errors were 2.561 and 2.472 metres. A sign rule gave 2.257. Minimizing the G2 bound and counting errors selected the same rule in training. See G14–G15 and pages 269–305.
 
-**3. Check spike delivery.** In [a simulation](../audit/research/partition-agreement/README.md) with four threads, only 250 distinct trains arrived for 1,000 distinct inputs. No translation can undo that loss. The new sharp bound improves on the entropy bound for the activity bits. It gives no useful limit for those whole trains. Counting the groups gives the exact answer.
+**3. Decide what to store.** In [one zebrafish recording](../audit/research/recorded-imaging/README.md), 51 of 64 comparisons allowed recovery of all fitted actions from whole numbers alone. Three worked with tenths alone. Both worked in four. Neither worked in six. G13 explains why the test is needed.
 
-**4. Check a second sensor on a new recording.** [In the office](../audit/evidence/occupancy-fixed-predictor-loss-decomposition-2026-09-10.md), adding carbon dioxide to light helped the earlier probability forecast and hurt the later one. All four extra correct calls later required calling ties occupied. The signed contributions explain why a large joint contribution can leave little additional information. Scoring the fitted probabilities answers the practical question.
+**4. Specify the fault.** With [office faults added](../audit/research/fault-tolerant-shared-exclusions/EXPOSITION.md), pooling compatible rows won 39 of 40 log-loss comparisons with simple rules. The rule knew how many fields were selected. Eight intervals from 720-row blocks included zero. Rules using the fault mechanism beat pooling in 9 of 16 comparisons. A constant beat it in all four worst cases.
 
-**5. Test the combination for each person.** In the [face study](../audit/research/recorded-imaging/README.md), the exact pair beat both singles for 1 of 5 people with electrical and magnetic readings and 0 of 5 with functional MRI. Matching either input beat both singles in 2 and 3 people respectively. All ten primary evaluation tables gave positive signed shared information. That sign alone cannot select a better forecast for later runs.
+**5. Check spike delivery.** A [four-thread simulation](../audit/research/partition-agreement/README.md) delivered 250 distinct trains for 1,000 distinct inputs. Counting settles this. G2 helped with activity bits only.
+
+**6. Keep both robot labels.** In [47 transfers](../audit/research/partition-agreement/robot/RESULTS.md) a one-to-one pairing lost 16. Predicting position without this restriction lost 11. G2 guaranteed at most 21 pairing errors from two averages.
+
+**7. Check tiny values.** Exact products gave [four zeros](../audit/research/component-bounds/README.md) on room tables. See C5, A13 and pages 184–207.
+
+**8. Score the extra bit.** In the [neuron simulation](../audit/research/dendritic-stimulus-resolution/README.md) on page 7, both fitted log losses fell at width 100. Both error counts rose. E2 splits the information gain.
+
+**9. Retest a sensor.** Adding carbon dioxide to light helped the earlier [office forecast](../audit/evidence/occupancy-fixed-predictor-loss-decomposition-2026-09-10.md) and hurt the later one. All four extra correct calls later required calling ties occupied.
+
+**10. Test recoding.** With [fewer stored values](../audit/research/source-coupling-compression/EXPOSITION.md) and refitting, log loss fell in the office and rose in the room. F7 concerns a change in explanation. Direct scores decide prediction.
 
 ---
 

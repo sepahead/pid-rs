@@ -1,0 +1,118 @@
+{
+  "any": {
+    "ambiguous_reports": 51,
+    "assignments": 80640,
+    "distinct_reports_including_clean": 165,
+    "rejected": {
+      "agreement": 23498,
+      "broad": 16827,
+      "exact_for_this_scheme": 14816,
+      "limited": 16827,
+      "unequal_or_agreement": 17284
+    },
+    "wrong_acceptances": {
+      "agreement": 0,
+      "broad": 0,
+      "exact_for_this_scheme": 0,
+      "limited": 0,
+      "unequal_or_agreement": 0
+    }
+  },
+  "broad": {
+    "all": {
+      "ambiguous_reports": 23255,
+      "assignments": 439824,
+      "distinct_reports_including_clean": 294821,
+      "rejected": {
+        "agreement": 401610,
+        "broad": 50835,
+        "exact_for_this_scheme": 50835,
+        "unequal_or_agreement": 83680
+      },
+      "wrong_acceptances": {
+        "agreement": 0,
+        "broad": 0,
+        "exact_for_this_scheme": 0,
+        "unequal_or_agreement": 0
+      }
+    },
+    "clean_donor": {
+      "ambiguous_reports": 23255,
+      "assignments": 1258884,
+      "distinct_reports_including_clean": 266271,
+      "rejected": {
+        "agreement": 841240,
+        "broad": 453960,
+        "exact_for_this_scheme": 453960,
+        "unequal_or_agreement": 575110
+      },
+      "wrong_acceptances": {
+        "agreement": 0,
+        "broad": 0,
+        "exact_for_this_scheme": 0,
+        "unequal_or_agreement": 0
+      }
+    }
+  },
+  "limited": {
+    "all": {
+      "ambiguous_reports": 6000,
+      "assignments": 145824,
+      "distinct_reports_including_clean": 131796,
+      "rejected": {
+        "agreement": 142370,
+        "exact_for_this_scheme": 12510,
+        "limited": 12510,
+        "unequal_or_agreement": 29755
+      },
+      "wrong_acceptances": {
+        "agreement": 0,
+        "exact_for_this_scheme": 0,
+        "limited": 0,
+        "unequal_or_agreement": 0
+      }
+    },
+    "clean_donor": {
+      "ambiguous_reports": 6000,
+      "assignments": 138384,
+      "distinct_reports_including_clean": 40176,
+      "rejected": {
+        "agreement": 96630,
+        "exact_for_this_scheme": 56550,
+        "limited": 56550,
+        "unequal_or_agreement": 68310
+      },
+      "wrong_acceptances": {
+        "agreement": 0,
+        "exact_for_this_scheme": 0,
+        "limited": 0,
+        "unequal_or_agreement": 0
+      }
+    }
+  },
+  "one": {
+    "ambiguous_reports": 21,
+    "assignments": 2520,
+    "distinct_reports_including_clean": 120,
+    "rejected": {
+      "agreement": 1062,
+      "broad": 728,
+      "exact_for_this_scheme": 564,
+      "limited": 728,
+      "unequal_or_agreement": 749
+    },
+    "wrong_acceptances": {
+      "agreement": 0,
+      "broad": 0,
+      "exact_for_this_scheme": 0,
+      "limited": 0,
+      "unequal_or_agreement": 0
+    }
+  },
+  "two_inputs": {
+    "assignments": 467874,
+    "rejected": 0,
+    "symbols": 51,
+    "wrong": 0
+  }
+}

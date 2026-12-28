@@ -18,11 +18,11 @@ continuous observations produces a new finite-alphabet question.
 
 <a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/research-routes.png"><img src="../../../assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
-The [topic register](topics.json) assigns each of 98 selected statements
+The [topic register](topics.json) assigns each of 103 selected statements
 to one topic. It includes results from the literature and project work.
 This is a reading order. An arrow does not claim a logical implication.
 For formal dependencies use the [graph of 41 checked statements](../../formal/sxpid3-count-intervals/DEPENDENCIES.md).
-Those statements are proof components. Keep them separate from the 98. The [first 94 titles](../statement-proofs/development/first-94.json) already included the relabelling bound. A12 to A15 extend group A. Group letters and other numbers are unchanged from those 94.
+Those statements are proof components. Keep them separate from the 103. The [first 94 titles](../statement-proofs/development/first-94.json) already included the relabelling bound. A12 to A15 extend group A. The [next five entries](decisions/REPLAY.md) are G14 and G15 on choosing a control rule, and J6 to J8 on recovering a command. J6 was already proved in writing in [the earlier guide](https://github.com/sepahead/pid-rs/blob/ffb2168bca9fc6683349d9621639403dee51800f/reading/decisions.md#when-can-the-target-survive-a-false-reading). It has a separate identifier because a test of all explanations is stronger than describing the explanations of one report. The first 98 identifiers have the same titles and evidence labels.
 
 | Group | Start with | What else to check |
 |---|---|---|
@@ -70,29 +70,47 @@ the printed words visually. A list of hashes alone cannot detect an incorrect
 figure if the list changed at the same time.
 It does not prove a statement or verify the source interpretation.
 
+**Recreate the maps.** Run the following in this directory with
+[the drawing program](draw_maps.py). Supply the named bold font from
+TeX Live 2024. The program checks the fonts and compares four files.
+To save them elsewhere, add `--out` followed by a new directory name.
+
+```sh
+bold=/usr/local/texlive/2024/texmf-dist/fonts/opentype/adobe/sourcesanspro/SourceSansPro-Bold.otf
+python3 -IBS draw_maps.py "$bold"
+python3 -OIBS draw_maps.py "$bold"
+```
+
+The comparison used Python 3.11.15 on macOS 26.5.1, librsvg 2.62.3,
+Cairo 1.18.4, Pango 1.57.1, Fontconfig 2.18.1 and HarfBuzz 14.2.1.
+Rendering versions can change the outlines. In the first drawing the
+count for G changed from 13 to 15 and the count for J from five to
+eight. The total rose from 98 to 103. Use [the review](APPLICATIONS.md)
+for the five additions and the separate order of applications.
+
 ## How to count the results
 
 Use the [table in the reader guide](../../../README.md#what-the-counts-mean) for the selection in this revision. Count each title once per row. The second row requires R and excludes P. The last two rows count L and E separately. No label establishes scientific priority. The register is selective.
 
-**All 98 entries fall into four groups.** Label R means that the project gives a derivation. P identifies an earlier result or definition. With these two labels we can count each entry once.
+**All 103 entries fall into four groups.** Label R means that the project gives a derivation. P identifies an earlier result or definition. With these two labels we can count each entry once.
 
 | Label combination | Theorems | Propositions | Lemmas | Corollaries | Total |
 |---|---:|---:|---:|---:|---:|
-| R without P | 28 | 40 | 4 | 10 | 82 |
+| R without P | 29 | 44 | 4 | 10 | 87 |
 | R and P | 8 | 3 | 0 | 1 | 12 |
 | P without R | 0 | 2 | 1 | 0 | 3 |
 | Neither | 0 | 1 | 0 | 0 | 1 |
-| Total | 36 | 46 | 5 | 11 | 98 |
+| Total | 37 | 50 | 5 | 11 | 103 |
 
-Thus 94 entries have project derivations. Fifteen cite prior work in this table. The two sets share 12 entries. The remaining entry, [D8](SCOPE.md#d8), gives a bounded counterexample. Overlapping windows can violate a calculation that treats observations as independent. The label R alone does not establish that nobody proved the result before.
+Thus 99 entries have project derivations. Fifteen cite prior work in this table. The two sets share 12 entries. The remaining entry, [D8](SCOPE.md#d8), gives a bounded counterexample. Overlapping windows can violate a calculation that treats observations as independent. The label R alone does not establish that nobody proved the result before.
 
 **Why no grand total?** The [order study](../../formal/lean-sx-dnf-order/EXPOSITION.md) and entries A4–A7 cover related questions. A theorem used under different names can occur in more than one report. The reports also give results without a separate title here. For example, [D7](SCOPE.md#d7) bounds the error for one sample size under a common law. The [dependence report](../../../output/pdf/dependency-colored-sxpid-concentration.pdf) also controls repeated checks as the sample grows (Theorem 4.2, page 11). The [implementation study](../../../output/pdf/cross-implementation-reverification.pdf) gives a separate bound for omitting regions during a neighbour search (Lemma 2, page 8). Summing every occurrence would repeat results. Counting only the register would miss others. A complete total needs a comparison of the hypotheses and conclusions, including variants and special cases.
 
-**Which bounds?** 15 project derivations without P have “bound” or “bounds” as a word in their title. They cover elementary inequalities, two moments, changes in support, a third input, replacing or grouping inputs, independent labels, copied targets, finite training histories, symmetric responses, matching error after relabelling and an angular approximation. One further title with that word gives a counterexample to an independent-row argument. One statement can contain several inequalities. Other titles, such as “Sharp interval width for finite count tables”, also give bounds. Run the [count check](counts.py) to list the titles. This rule counts titles only.
+**Which bounds?** 16 project derivations without P have “bound” or “bounds” as a word in their title. They cover elementary inequalities, two moments, changes in support, a third input, replacing or grouping inputs, independent labels, copied targets, finite training histories, symmetric responses, matching error after relabelling, a counterexample to training by that bound and an angular approximation. One further title with that word gives a counterexample to an independent-row argument. One statement can contain several inequalities. Other titles, such as “Sharp interval width for finite count tables”, also give bounds. Run the [count check](counts.py) to list the titles. This rule counts titles only.
 
 **Why are there more proof steps than results?** The [complete finite-alphabet register](LEAN.md) links each declaration to the line that defines it. For instance, limits, signs and sums require separate proofs. Several steps can support one statement. The [new replay](../symmetric-response/README.md) checks those modules and a separate real-variable comparison. It does not certify the choice of a statistical model.
 
-**Which statements carry L?** The [statement review](SCOPE.md) gives the precise scope. The [79 direct uses](USES.md) link the new checks to the positive example, altered input and diagnostic. Group A has 15, with checks of events, components and error bounds. The three entries G3, G4 and G9 concern optimal forecasts under logarithmic loss. The five entries J1 to J5 concern faulty readings and availability. See the [direct uses](../statement-proofs/README.md) and [component proofs](../component-bounds/README.md). In group B the test of all three-source rule comparisons has a formal component. In group C the six entries concern a state reader, a count table, event counts, real means, a remainder and an exact sign. In group G the [symmetric-response study](../symmetric-response/REVIEW.md) checks four statements about a real function. The probability interpretation and the purchase decision require separate arguments. The second entry in G concerns relabelling. The [Lean proof](../partition-agreement/PartitionProof.lean) gives a matching with a guaranteed mass. Identifying its cost with the informative part of a particular decomposition requires the calculation in the guide. The L label neither counts theorem names nor lists all the proofs in the repository.
+**Which statements carry L?** The [statement review](SCOPE.md) gives the precise scope. The [79 direct uses](USES.md) link the new checks to the positive example, altered input and diagnostic. Group A has 15, with checks of events, components and error bounds. The three entries G3, G4 and G9 concern optimal forecasts under logarithmic loss. The five entries J1 to J5 concern faulty readings and availability. See the [direct uses](../statement-proofs/README.md) and [component proofs](../component-bounds/README.md). In group B the test of all three-source rule comparisons has a formal component. In group C the six entries concern a state reader, a count table, event counts, real means, a remainder and an exact sign. In group G the [symmetric-response study](../symmetric-response/REVIEW.md) checks four statements about a real function. The probability interpretation and the purchase decision require separate arguments. The second entry in G concerns relabelling. The [Lean proof](../partition-agreement/PartitionProof.lean) gives a matching with a guaranteed mass. Identifying its cost with the informative part of a particular decomposition requires the calculation in the guide. The [two new studies](decisions/REPLAY.md) give the remaining five entries with L. Lean checks the constructed disagreement example and price inequalities for [G14 and G15](../spiking-readout/RESULTS.md). For [J6 to J8](../wrist-command/RESULTS.md) it checks the intersection criterion, minimum alphabet sizes and acceptance on a list of possible inputs. The L label neither counts theorem names nor lists all the proofs in the repository.
 
 **Which formal checks?** Lean is a proof assistant. These records describe different tasks. A declaration gives a name and a type to a mathematical statement. The recorded proof must establish that type under its assumptions. The integer series and signed rounding studies also supply material to the count and interval proof. Keep each count with its study.
 
@@ -113,6 +131,12 @@ The last three groups contain 393 theorem declarations among 568 distinct names.
 A second kind of check uses a satisfiability modulo theories (SMT) solver. It can search for a counterexample to a specified algebraic formula. The Z3 solver checks 5 [PID algebra obligations](../../../scripts/check-z3-pid2-algebra.py) and 4 [conditional arithmetic obligations](../../../scripts/check-z3-ksg-integer-harmonic.py) in the two suites shown here. Each asks if the assumptions can hold while the conclusion fails. The answer was no for each formula. These checks cover exact arithmetic. They give no guarantee for sampled data or compiled floating-point code. Neither the number of declarations nor the number of solver calls measures the number of discoveries.
 
 Two further suites use **both Z3 and cvc5**. The [finite comparisons](../statement-proofs/BRIDGE-PLAN.md) have 16 contradictions and 12 examples. The [component comparisons](../component-bounds/smt/PLAN.md) have 20 contradictions and 12 examples. These give 60 cases per solver. Each contradiction asks if the assumptions allow the specified violation. Check the assumptions for feasibility first. A feasible example supplies no proof of a universal implication. Both solvers receive the same formulas. Neither checks the translation from a paper.
+
+The [two new applications and their supplementary checks](APPLICATIONS.md#which-checks-support-the-two-new-studies)
+give 59 named Lean statements, 65 pairs of example tests and 111 main
+questions per solver. These totals have a different scope from the three
+earlier groups above. They cover steps in five additional entries. They
+are not counts of new scientific results.
 
 **Which documents?** The [report index](../../../READING_INDEX.md) pairs each of 70 top-level PDF files with its source. That list includes historical reports. The two PDF files in subdirectories are an [eight-page angular error supplement](../../../output/pdf/angular-relative-bound-20261005/relative-error.pdf) and a [failed draft](../../../output/pdf/research-reader-contract-v2-draft/STATUS.md). They bring the file count to 72. A document can contain several results or revisit an earlier one.
 

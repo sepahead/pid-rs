@@ -1,4 +1,4 @@
-[Previous · Applications, faults and backup sensors](sensors.md) · [Guide](../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) · [PDF pp. 184–208](../output/pdf/mathematical-results-guide-current.pdf) · [Next · Which parts of 98 statements were checked?](scope.md)
+[Previous · Applications, faults and backup sensors](sensors.md) · [Guide](../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) · [PDF pp. 184–208](../output/pdf/mathematical-results-guide-current.pdf) · [Next · Which parts of 103 statements were checked?](scope.md)
 
 # Can we trust the sign of a very small value?
 
@@ -10,7 +10,7 @@ Separate exact zero, uncertainty about rounding and the error from a finite samp
 
 ## Can we trust the sign of a very small contribution?
 
-A report gives a value of $`10^{-80}`$ nats for an information component. Is that evidence of a positive contribution? One answer is to print more digits. A stronger answer is to find out which terms must be zero before computing any logarithm. This distinction changes four entries in an office calculation.
+A report gives a value of $`10^{-80}`$ nats for an information component. Is that evidence of a positive contribution? One answer is to print more digits. A stronger answer is to find out which terms must be zero before computing any logarithm. In four entries the recorded decimals were nonzero. Exact products gave zero in each case. All four entries came from the room study (UCI 864). None came from the office study (UCI 357). See pages 201–207 for the counts and checks.
 
 **Definitions.** A pattern lists **all** the input positions at which a row agrees with the observation being explained. A rule is a list of alternative groups of positions. All positions within one group must agree. Any one group suffices. A rule **covers** a pattern if the pattern contains such a group. A contribution specific to one rule after subtracting contributions of the weaker rules is an **atom**. Here each atom has an informative component and a misinformative component. Subtract the second from the first to obtain the signed atom.
 
@@ -505,7 +505,7 @@ The integration variables for the box cannot have this asymmetric sum.
 
 ---
 
-## A check on two office data sets
+## A check on office and room data
 
 Use the [retained joint counts](../audit/archive/retained-worktree-fragments-20261113/payload/shared-pending-v1/output/data/component-bound-screen-20261011/input-analysis.json.txt). The three inputs in order are light, carbon dioxide and temperature. Each has four labels. A row is a combination of the three labels and one target value, with its observed count. Use each table as its own probability distribution, dividing every count by its table total. No new predictors are fitted.
 
@@ -618,7 +618,7 @@ This argument and the density argument use the same definitions and are part of 
 
 These checks use finite joint counts and exact rational arithmetic around logarithms. The stable Rust function `pid_core::stable::categorical::discrete_sxpid_n_averaged` computes categorical shared exclusions for two to four aligned sources and one aligned target without an optional feature. It gives floating-point values. The [implementation](../crates/pid-core/src/sxpid.rs) and the [cost reference](../RUST_IMPLEMENTATION_AND_COST.md) describe that computation. The new interval comparisons are offline research programs. No new Rust bound, online guarantee or learner is claimed.
 
-For $`s`$ occupied rows, $`n`$ sources and $`m_0`$ rules, comparing all ordered pairs of rows takes order $`ns^2`$ symbol comparisons. A direct array of masses for one query has $`2^n`$ entries. Each rule can be checked against each pattern by trying its groups. Retain possible patterns with zero counts. The office check has $`n=3`$ and $`m_0=18`$. Given the $`k`$ widths, their powers and product take order $`k`$ operations. The two polynomial numerators can be evaluated by multiplying by the next linear factor and keeping the even and odd parts separately. This takes order $`k`$ operations.
+For $`s`$ occupied rows, $`n`$ sources and $`m_0`$ rules, comparing all ordered pairs of rows takes order $`ns^2`$ symbol comparisons. A direct array of masses for one query has $`2^n`$ entries. Each rule can be checked against each pattern by trying its groups. Retain possible patterns with zero counts. The office and room check has $`n=3`$ and $`m_0=18`$. Given the $`k`$ widths, their powers and product take order $`k`$ operations. The two polynomial numerators can be evaluated by multiplying by the next linear factor and keeping the even and odd parts separately. This takes order $`k`$ operations.
 
 The general alternating product uses $`2^k`$ factors. The three closed forms avoid that expansion here. A rescaled logarithm costs $`j`$ series terms per argument. These counts omit integer bit costs, input storage, rule generation and output vectors of length $`m_0`$. Multiplicities can make products large. There is no timing claim. A stopped calculation, unsupported input or failed check produces no valid conclusion.
 
@@ -652,4 +652,4 @@ Both constant samples give $`[0,0]`$. Their probability is $`(1-p)^4+p^4=17/81`$
 
 ---
 
-[Previous · Applications, faults and backup sensors](sensors.md) · [Guide](../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) · [PDF pp. 184–208](../output/pdf/mathematical-results-guide-current.pdf) · [Next · Which parts of 98 statements were checked?](scope.md)
+[Previous · Applications, faults and backup sensors](sensors.md) · [Guide](../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) · [PDF pp. 184–208](../output/pdf/mathematical-results-guide-current.pdf) · [Next · Which parts of 103 statements were checked?](scope.md)

@@ -1,0 +1,24 @@
+Bad.lean:3:52: error: Tactic `decide` proved that the proposition
+  band 5 neg neg ∧ errors neg neg = 4
+is false
+Bad.lean:4:54: error: Tactic `decide` proved that the proposition
+  band 5 idle pos ∧ errors idle pos = 4
+is false
+Bad.lean:5:39: error: Tactic `decide` proved that the proposition
+  below idle neg pos pos
+is false
+Bad.lean:6:65: error: Tactic `decide` proved that the proposition
+  num neg pos * 2470629 = den neg pos * 2621440001
+is false
+Bad.lean:7:49: error: Tactic `decide` proved that the proposition
+  errors idle pos ≥ errors pos pos
+is false
+Bad.lean:8:58: error: Tactic `decide` proved that the proposition
+  cost 542 60 26 12 13 < cost 626 0 0 12 13
+is false
+Bad.lean:9:56: error: Tactic `decide` proved that the proposition
+  cost 482 58 12 10 3 > cost 572 8 0 10 3
+is false
+Bad.lean:10:56: error: Tactic `decide` proved that the proposition
+  cost 522 44 10 26 5 < cost 612 6 0 26 5
+is false

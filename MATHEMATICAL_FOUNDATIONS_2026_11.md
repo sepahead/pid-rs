@@ -1,6 +1,6 @@
 # Mathematical foundations of shared exclusions
 
-**Sepehr Mahmoudian · Revised 27 December 2026**
+**Sepehr Mahmoudian · Revised 28 December 2026**
 
 A sensor already reads one of two switches. Should a second sensor read the other switch? Suppose the two switches are independent and equally likely to be on or off. We want their two values in order. Take a third fair switch independent of the pair. It cannot tell us the missing value. Reading the other switch tells us exactly. Yet one measure of what the sensors contribute together gives the same answer for both choices.
 

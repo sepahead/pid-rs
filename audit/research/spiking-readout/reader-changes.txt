@@ -1,0 +1,297 @@
+--- a/projection.py
++++ b/projection.py
+@@ -5,15 +5,14 @@
+ from collections import Counter
+ from copy import deepcopy
+ from pathlib import Path
+-import re
+ import sys
+-import uuid
+
+ sys.path.insert(0,str(Path(__file__).resolve().parent))
+ import challenge
+ import collect
+ import filter_check
+ import model as m
++import receipt_checks as guard
+ import recording as rec
+ import reinforce
+
+@@ -34,9 +33,9 @@
+     report = stats["phase"]
+     frozen = pre["frozen_sha256"][version]
+     expected = dict(programs=collect.programs(), agenda=collect.plan(version,test), version=version,
+-                    phase=name, fit=frozen if test else None, runtime_sha256=inputs["runtime_sha256"],
++                    phase=name, fit=frozen if test else None, runtime_sha256=guard.RUNTIMES[version],
+                     host=rev["host_sha256"], body=rev["body_sha256"])
+-    m.need(re.fullmatch("[0-9a-f]{64}",expected["runtime_sha256"]), "runtime identifier")
++    m.need(inputs["runtime_sha256"]==guard.RUNTIMES[version], "runtime identifier")
+     rec.same(inputs,expected,"launch record")
+     rec.same(report,dict(episodes=count,version=version,dataset=m.digest(m.HERE/"results"/(name+".jsonl.xz")),
+                           frozen=frozen,receipts=rec.identity(receipts),inputs=rec.identity(inputs),
+@@ -50,15 +49,8 @@
+     totals,stream = Counter(),[]
+     for entry,item,setting in zip(data,receipts,inputs["agenda"],strict=True):
+         rec.same([entry[k] for k in ("method","condition","x","v")],setting,"planned run")
+-        m.need(set(item)=={"result","requests","sessions","sha256"} and item["requests"]==[304,303,304]
+-               and len(item["sha256"])==3 and all(re.fullmatch("[0-9a-f]{64}",h) for h in item["sha256"]),
+-               "file identities")
++        seen.add(item)
+         m.need(item["result"]==rec.identity(entry),"observations versus receipt")
+-        for session in item["sessions"]:
+-            m.need(str(uuid.UUID(session))==session and session not in seen and
+-                   uuid.UUID(session).int!=0,"session identity")
+-            seen.add(session)
+-        m.need(len(item["sessions"])==3, "session count")
+         rows = entry["rows"]
+         totals.update(episodes=1,frames=len(rows)+1,requests=sum(item["requests"]),
+                       innovations=sum(v is not None for _,v in filter_check.derive(entry)),
+@@ -70,31 +62,29 @@
+     m.need(set(stats["maxima"])=={"filter position","filter velocity","innovation","innovation covariance",
+                                  "squared normalized innovation"} and
+            all(m.finite(v) and 0<=v<=1e-10 for v in stats["maxima"].values()), "error limits")
+-    m.need([sum(x.values()) for x in stats["tests"]]==([7,31,7] if test else [7]), "filter controls")
+
+
+ def verify(bundle, data):
+-    seen=set()
++    seen=guard.Ledger()
+     m.need(set(bundle)==set(VERSIONS.values()),"runtime roster")
+     for version,entry in bundle.items():
+         m.need(set(entry)=={"checks","training","evaluation"}, "version record")
+-        tests=entry["checks"]
+-        m.need(len(tests["tests"])==19 and tests["version"]==version and
+-               tests["cleanup"]=="deliberate close failure", "early controls")
+-        rec.same(tests["examples"],challenge.examples(),"adverse examples")
++        guard.check_examples(entry["checks"],version,challenge.examples())
+         for name in PHASES:
+             phase=entry[name]
++            guard.check_phase(phase, name=="evaluation")
+             plate(version,name,phase["inputs"],phase["summary"],phase["receipts"],data[name],seen)
+         m.need(entry["training"]["inputs"]["runtime_sha256"]==entry["evaluation"]["inputs"]["runtime_sha256"],
+                "runtime executable")
+-    m.need(len(seen)==2880,"session coverage")
++    seen.require(2880)
++    return seen
+
+
+ def controls(bundle, data):
+     version="3.10.0"
+     phase=bundle[version]["evaluation"]
+     def test(target,rows,expected):
+-        seen=set()
++        seen=guard.Ledger()
+         challenge.reject(expected,lambda:plate(version,"evaluation",target["inputs"],target["summary"],
+                                                target["receipts"],rows,seen))
+     other=deepcopy(phase)
+@@ -122,7 +112,53 @@
+     changed=deepcopy(bundle)
+     changed[version]["checks"]["examples"][1]["scores"][0]+=1
+     challenge.reject("adverse examples",lambda:verify(changed,data))
+-    return 8
++    errors = 8
++
++    def reject_changed(mutate,reason):
++        nonlocal errors
++        altered=deepcopy(bundle[version])
++        mutate(altered)
++        m.need(m.pack(altered)!=m.pack(bundle[version]),"unchanged test")
++        challenge.reject(reason,lambda:verify({version:altered,"3.11.0":bundle["3.11.0"]},data))
++        errors+=1
++
++    reject_changed(lambda e:e["checks"].update(tests=[None]*19),"early outcomes")
++    reject_changed(lambda e:e["checks"]["tests"].reverse(),"early outcomes")
++    reject_changed(lambda e:e["checks"]["tests"][15].__setitem__(0,False),"early outcomes")
++    reject_changed(lambda e:e["checks"].update(extra=True),"early fields")
++    reject_changed(lambda e:e["evaluation"].update(extra=True),"phase fields")
++    reject_changed(lambda e:e["training"]["summary"].update(extra=True),"summary fields")
++    reject_changed(lambda e:e["training"]["summary"]["phase"].update(raw_bytes=True),"recording budget")
++    reject_changed(lambda e:e["evaluation"]["summary"].update(
++        tests=[{"dummy":k} for k in (7,31,7)]),"filter controls")
++    reject_changed(lambda e:e["training"]["summary"]["tests"][0].update(innovation=True),"filter controls")
++
++    def runtime(e):
++        v=e["evaluation"]
++        v["inputs"]["runtime_sha256"]="f"*64
++        v["summary"]["phase"]["inputs"]=rec.identity(v["inputs"])
++
++    reject_changed(runtime,"runtime identifier")
++
++    def receipts(edit,reason):
++        def changed(e):
++            v=e["evaluation"]
++            edit(v["receipts"])
++            v["summary"]["phase"]["receipts"]=rec.identity(v["receipts"])
++            streams=[[item["sha256"],row["events_sha256"],item["result"]]
++                     for item,row in zip(v["receipts"],data["evaluation"],strict=True)]
++            v["summary"]["stream"]=rec.identity(streams)
++        reject_changed(changed,reason)
++
++    receipts(lambda rr:rr[0]["sha256"].__setitem__(0,"0"*64),"file identity")
++    receipts(lambda rr:rr[1]["sha256"].__setitem__(2,rr[0]["sha256"][0]),"repeated file")
++    receipts(lambda rr:rr[0]["requests"].__setitem__(1,303.),"request counts")
++    receipts(lambda rr:rr[0].update(extra=True),"receipt fields")
++    receipts(lambda rr:rr[0]["sessions"].pop(),"recording counts")
++    receipts(lambda rr:rr[0]["sessions"].__setitem__(0,"00000000-0000-0000-0000-000000000000"),
++             "session identity")
++    m.need(errors==24,"record control count")
++    return errors
+
+
+ def assemble(root):
+@@ -137,6 +173,7 @@
+             raw=root/phase/tag
+             m.need((raw/"records.jsonl.xz").read_bytes()==(path/(name+".jsonl.xz")).read_bytes(), "dataset")
+             files=rec.read(raw/"receipts.json")
++            guard.raw_bytes(raw,summary[name],PHASES[name][1])
+             rec.same(rec.read(raw/"complete.json"),summary[name]["phase"],"completion record")
+             for i,item in enumerate(files):
+                 run=raw/f"{i:03d}"
+--- a/comparison.py
++++ b/comparison.py
+@@ -4,9 +4,7 @@
+ import argparse
+ from copy import deepcopy
+ from pathlib import Path
+-import re
+ import sys
+-import uuid
+
+ sys.path.insert(0,str(Path(__file__).resolve().parent))
+ import build
+@@ -14,6 +12,7 @@
+ import collect
+ import model as m
+ import projection
++import receipt_checks as guard
+ import recording as r
+ import replicate
+
+@@ -22,16 +21,21 @@
+
+ def validate(entry,version,original,seen):
+     programs=replicate.credential()["programs"]
++    m.need(set(entry)=={"attempt","tests","record"} and
++           set(entry["record"])==set(projection.PHASES),"repetition fields")
+     src=entry["attempt"]
++    m.need(src["runtime"]==guard.RUNTIMES[version] and
++           all(original[ph]["inputs"]["runtime_sha256"]==src["runtime"] for ph in projection.PHASES),
++           "interpreter identity")
+     required=dict(design=m.REVISION,protocol=build.PLAN,profile=replicate.PROFILE,
+                   launcher=m.digest(m.HERE/"replicate.py"),package=m.digest(m.HERE/"build.py"),
+                   version=version,runtime=src["runtime"],programs=collect.programs(),reference=r.identity(original))
+     r.same(src,required,"repetition launcher")
+-    m.need(re.fullmatch("[0-9a-f]{64}",src["runtime"]), "interpreter identity")
+     r.same(entry["tests"],original["checks"],"same adverse outcomes")
+     for phase in projection.PHASES:
+         ref=original[phase]
+         new=entry["record"][phase]
++        guard.check_phase(new,phase=="evaluation")
+         expected=dict(ref["inputs"],host=programs[build.APPS[0]],body=programs[build.APPS[1]],
+                       runtime_sha256=src["runtime"])
+         r.same(new["inputs"],expected,"repetition inputs")
+@@ -41,16 +45,10 @@
+         stream=[]
+         for data,prior,row in zip(digests,ref["receipts"],collect.decompress(BASE/(phase+".jsonl.xz")),strict=True):
+             m.need(data["result"]==prior["result"]==r.identity(row),"paired episode")
+-            m.need(set(data)==set(prior) and data["requests"]==prior["requests"] and
+-                   len(data["sessions"])==len(data["sha256"])==3, "recording counts")
+-            for session,file,old in zip(data["sessions"],data["sha256"],prior["sha256"],strict=True):
+-                m.need(str(uuid.UUID(session))==session and uuid.UUID(session).int and
+-                       session not in seen and re.fullmatch("[0-9a-f]{64}",file) and file!=old, "fresh identity")
+-                seen.add(session)
++            seen.add(data)
+             stream.append([data["sha256"],row["events_sha256"],r.identity(row)])
+         actual=new["summary"]
+         n=actual["phase"]["raw_bytes"]
+-        m.need(0<n<40*2**30,"recording budget")
+         reported=dict(ref["summary"]["phase"],raw_bytes=n,receipts=r.identity(digests),inputs=r.identity(expected))
+         r.same(actual,dict(ref["summary"],phase=reported,stream=r.identity(stream)),"paired totals")
+
+@@ -58,29 +56,69 @@
+ def verify(repeated):
+     original=r.read(BASE/"recordings.json")
+     m.need(set(repeated)==set(original)==set(projection.VERSIONS.values()),"both runtimes")
+-    seen={uid for v in original.values() for ph in projection.PHASES for rec in v[ph]["receipts"]
+-          for uid in rec["sessions"]}
+-    m.need(len(seen)==2880,"original identifiers")
++    seen=projection.verify(original,projection.read_public(BASE))
+     for version,entry in repeated.items():
+         validate(entry,version,original[version],seen)
+-    m.need(len(seen)==5760,"identifiers across campaigns")
+-    return seen
++    seen.require(5760)
++    return seen.sessions
+
+
+ def controls(record):
+     version="3.11.0"
+-    original=r.read(BASE/"recordings.json")[version]
++    pool=r.read(BASE/"recordings.json")
++    original=pool[version]
++    ledger=projection.verify(pool,projection.read_public(BASE))
++    tests=0
++
++    def reject_entry(entry,why):
++        nonlocal tests
++        m.need(m.pack(entry)!=m.pack(record[version]),"unchanged challenge")
++        challenge.reject(why,lambda:validate(entry,version,original,deepcopy(ledger)))
++        tests+=1
++
+     def challenge_one(change,why):
+         entry=deepcopy(record[version])
+         change(entry["record"]["training"])
+-        challenge.reject(why,lambda:validate(entry,version,original,set()))
++        reject_entry(entry,why)
+     challenge_one(lambda section:section["inputs"].update(host=original["training"]["inputs"]["host"]),
+                   "repetition inputs")
+     challenge_one(lambda section:section["receipts"][0].update(result="0"*64),"paired episode")
+     challenge_one(lambda section:section["receipts"][1].update(sessions=section["receipts"][0]["sessions"]),
+-                  "fresh identity")
++                  "session identity")
+     challenge_one(lambda section:section["summary"]["totals"].update(episodes=11),"paired totals")
+-    return 4
++    challenge_one(lambda section:section.update(extra=True),"phase fields")
++    challenge_one(lambda section:section["receipts"][0].update(extra=True),"receipt fields")
++    challenge_one(lambda section:section["summary"].update(tests=[{"dummy":7}]),"filter controls")
++    entry=deepcopy(record[version])
++    entry["tests"]["tests"]=[None]*19
++    reject_entry(entry,"same adverse outcomes")
++    entry=deepcopy(record[version])
++    entry["record"]["extra"]={}
++    reject_entry(entry,"repetition fields")
++    entry=deepcopy(record[version])
++    entry["attempt"]["runtime"]="0"*64
++    for part in entry["record"].values():
++        part["inputs"]["runtime_sha256"]="0"*64
++        part["summary"]["phase"]["inputs"]=r.identity(part["inputs"])
++    reject_entry(entry,"interpreter identity")
++    rows=collect.decompress(BASE/"training.jsonl.xz")
++
++    def rewrite(key,value,why):
++        entry=deepcopy(record[version])
++        part=entry["record"]["training"]
++        rr=part["receipts"]
++        rr[0][key][0]=value
++        part["summary"]["phase"]["receipts"]=r.identity(rr)
++        part["summary"]["stream"]=r.identity([[item["sha256"],row["events_sha256"],item["result"]]
++                                              for item,row in zip(rr,rows,strict=True)])
++        reject_entry(entry,why)
++
++    rewrite("sha256","0"*64,"file identity")
++    rewrite("sha256",record[version]["record"]["training"]["receipts"][1]["sha256"][2],"repeated file")
++    rewrite("sha256",pool["3.10.0"]["evaluation"]["receipts"][-1]["sha256"][2],"repeated file")
++    rewrite("sessions",pool["3.10.0"]["evaluation"]["receipts"][-1]["sessions"][2],"session identity")
++    m.need(tests==14,"replication rejection count")
++    return tests
+
+
+ def read_raw(root):
+@@ -93,6 +131,7 @@
+             m.need((source/"records.jsonl.xz").read_bytes()==(BASE/(phase+".jsonl.xz")).read_bytes(),
+                    "identical observations")
+             block=report[phase]
++            guard.raw_bytes(source,block["summary"],projection.PHASES[phase][1])
+             r.same(block["inputs"],r.read(source/"inputs.json"),"launch inputs")
+             r.same(block["summary"]["phase"],r.read(source/"complete.json"),"completed phase")
+             r.same(block["receipts"],r.read(source/"receipts.json"),"verified sessions")

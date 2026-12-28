@@ -1,0 +1,12 @@
+{
+  "schema": "pid-rs/spiking-readout-totals-and-means-1",
+  "utc": "2026-12-28",
+  "scope": "Exact arithmetic check of the displayed positive example from the two price plans. We knew the outcomes before this check. No new sample, fit, claim of utility, or independent review.",
+  "inputs": {
+    "calculation.json": "e71f63f4c8535e0ac8594490889ad67223c00252587c02f706ea207f86cfde05",
+    "metrics.json": "d335daa62971c154faace4adc71076885f4b229575e6e076d8b3d77ddcff590c",
+    "protocol.json": "fdd976da65e078972ae4793d50c3b3eb4b66750f389f46041b8a51221ae12b30"
+  },
+  "contract": "Same complete teacher paths. Add raw costs at triples (1,22,1), (15,1,5), (1,1,1). A wins against B and L if and only if 187/191 < relative no-gap weight < 641/631 when the two remaining weights are one each. Totals give A. Equal weights on the three per-decision averages give L. Require both exact scaled sums, both endpoints, the effect of normalizing a 21/16 price, and reject swapped totals and wrong denominators in both ordinary and optimized execution. Scores, comparisons, weights and prices use integers or fractions. No empirical promotion.",
+  "method": "Read all nine confusion matrices directly. A separate script must agree with the recorded by-condition totals. Use CPython 3.11.15 and its standard library. Freeze the original inputs. Preserve failure, stop after at most three attempts of 60 seconds each. No changes to the proof files or simulation procedure. The two calculations share the same recordings and local authority."
+}

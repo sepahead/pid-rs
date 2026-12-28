@@ -1,0 +1,20 @@
+OtherNegative.lean:3:32: error: Tactic `decide` proved that the proposition
+  level 50 4 = 50
+is false
+OtherNegative.lean:4:83: error: Tactic `decide` proved that the proposition
+  (fill fun i =>
+      if
+          (match i with
+            | Field.request => true
+            | x => false) =
+            true then
+        none
+      else some 0) =
+    none
+is false
+OtherNegative.lean:5:47: error: Tactic `decide` proved that the proposition
+  (fill fun x => none) = some 50
+is false
+OtherNegative.lean:6:50: error: Tactic `decide` proved that the proposition
+  (fill fun x => some 40) = some 50
+is false

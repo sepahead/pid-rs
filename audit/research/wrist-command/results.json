@@ -1,0 +1,2069 @@
+{
+  "broad": {
+    "codes": {
+      "absent": {
+        "all_intersections": {
+          "conflicting_rows": 561,
+          "entropy": "3.858421736461761",
+          "informative": "1.882158537184900",
+          "loss": "1.976263199276861",
+          "misinformative": "0.000000000000000",
+          "shared": "1.882158537184900"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 561,
+          "entropy": "3.858421736461761",
+          "informative": "2.218847041349385",
+          "loss": "3.102877571236992",
+          "misinformative": "1.463302876124616",
+          "shared": "0.755544165224769"
+        },
+        "different_command_conflicts": 13790,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": false,
+        "one_field": false,
+        "recover": false,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 510,
+            "ambiguous": 22400,
+            "tried": 314721
+          },
+          "B": {
+            "affected_clean_rows": 561,
+            "ambiguous": 5180,
+            "tried": 67881
+          },
+          "C": {
+            "affected_clean_rows": 561,
+            "ambiguous": 23255,
+            "tried": 56661
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 561
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "3.858421736461761",
+          "informative": "5.321724612586377",
+          "loss": "0.000000000000000",
+          "misinformative": "1.463302876124616",
+          "shared": "3.858421736461761"
+        },
+        "symbols": 1,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "3.858421736461761",
+          "informative": "3.858421736461761",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.858421736461761"
+        },
+        "two_fields": false,
+        "used": 1
+      },
+      "copy": {
+        "all_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "3.858421736461761",
+          "informative": "3.858421736461761",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.858421736461761"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "3.858421736461761",
+          "informative": "5.321724612586377",
+          "loss": "0.000000000000000",
+          "misinformative": "1.463302876124616",
+          "shared": "3.858421736461761"
+        },
+        "different_command_conflicts": 0,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": true,
+        "one_field": true,
+        "recover": true,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 314721
+          },
+          "B": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 67881
+          },
+          "C": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 56661
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 56661
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "3.858421736461761",
+          "informative": "5.321724612586377",
+          "loss": "0.000000000000000",
+          "misinformative": "1.463302876124616",
+          "shared": "3.858421736461761"
+        },
+        "symbols": 101,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "3.858421736461761",
+          "informative": "3.858421736461761",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.858421736461761"
+        },
+        "two_fields": false,
+        "used": 101
+      },
+      "mod51": {
+        "all_intersections": {
+          "conflicting_rows": 20,
+          "entropy": "3.858421736461761",
+          "informative": "3.854205019457118",
+          "loss": "0.004216717004643",
+          "misinformative": "0.000000000000000",
+          "shared": "3.854205019457118"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 20,
+          "entropy": "3.858421736461761",
+          "informative": "5.309255197873316",
+          "loss": "0.012469414713061",
+          "misinformative": "1.463302876124616",
+          "shared": "3.845952321748699"
+        },
+        "different_command_conflicts": 15,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": false,
+        "one_field": true,
+        "recover": false,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 314721
+          },
+          "B": {
+            "affected_clean_rows": 20,
+            "ambiguous": 30,
+            "tried": 67881
+          },
+          "C": {
+            "affected_clean_rows": 20,
+            "ambiguous": 20,
+            "tried": 56661
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 28611
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "3.858421736461761",
+          "informative": "5.321724612586377",
+          "loss": "0.000000000000000",
+          "misinformative": "1.463302876124616",
+          "shared": "3.858421736461761"
+        },
+        "symbols": 51,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "3.858421736461761",
+          "informative": "3.858421736461761",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.858421736461761"
+        },
+        "two_fields": false,
+        "used": 51
+      },
+      "raw5": {
+        "all_intersections": {
+          "conflicting_rows": 283,
+          "entropy": "3.858421736461761",
+          "informative": "3.748306533149956",
+          "loss": "0.110115203311805",
+          "misinformative": "0.000000000000000",
+          "shared": "3.748306533149956"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 283,
+          "entropy": "3.858421736461761",
+          "informative": "4.999165908238700",
+          "loss": "0.322558704347677",
+          "misinformative": "1.463302876124616",
+          "shared": "3.535863032114084"
+        },
+        "different_command_conflicts": 159,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": false,
+        "one_field": false,
+        "recover": false,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 256,
+            "ambiguous": 266,
+            "tried": 314721
+          },
+          "B": {
+            "affected_clean_rows": 36,
+            "ambiguous": 52,
+            "tried": 67881
+          },
+          "C": {
+            "affected_clean_rows": 283,
+            "ambiguous": 289,
+            "tried": 56661
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 17952
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "3.858421736461761",
+          "informative": "5.321724612586377",
+          "loss": "0.000000000000000",
+          "misinformative": "1.463302876124616",
+          "shared": "3.858421736461761"
+        },
+        "symbols": 32,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "3.858421736461761",
+          "informative": "3.858421736461761",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.858421736461761"
+        },
+        "two_fields": false,
+        "used": 32
+      },
+      "raw6": {
+        "all_intersections": {
+          "conflicting_rows": 14,
+          "entropy": "3.858421736461761",
+          "informative": "3.854954232702571",
+          "loss": "0.003467503759190",
+          "misinformative": "0.000000000000000",
+          "shared": "3.854954232702571"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 14,
+          "entropy": "3.858421736461761",
+          "informative": "5.312755531193649",
+          "loss": "0.008969081392728",
+          "misinformative": "1.463302876124616",
+          "shared": "3.849452655069033"
+        },
+        "different_command_conflicts": 10,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": false,
+        "one_field": true,
+        "recover": false,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 314721
+          },
+          "B": {
+            "affected_clean_rows": 14,
+            "ambiguous": 20,
+            "tried": 67881
+          },
+          "C": {
+            "affected_clean_rows": 14,
+            "ambiguous": 14,
+            "tried": 56661
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 35904
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "3.858421736461761",
+          "informative": "5.321724612586377",
+          "loss": "0.000000000000000",
+          "misinformative": "1.463302876124616",
+          "shared": "3.858421736461761"
+        },
+        "symbols": 64,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "3.858421736461761",
+          "informative": "3.858421736461761",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.858421736461761"
+        },
+        "two_fields": false,
+        "used": 64
+      },
+      "reserve": {
+        "all_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "3.858421736461761",
+          "informative": "3.858421736461761",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.858421736461761"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "3.858421736461761",
+          "informative": "5.321724612586377",
+          "loss": "0.000000000000000",
+          "misinformative": "1.463302876124616",
+          "shared": "3.858421736461761"
+        },
+        "different_command_conflicts": 0,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": false,
+        "one_field": true,
+        "recover": true,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 314721
+          },
+          "B": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 67881
+          },
+          "C": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 56661
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 29172
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "3.858421736461761",
+          "informative": "5.321724612586377",
+          "loss": "0.000000000000000",
+          "misinformative": "1.463302876124616",
+          "shared": "3.858421736461761"
+        },
+        "symbols": 52,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "3.858421736461761",
+          "informative": "3.858421736461761",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.858421736461761"
+        },
+        "two_fields": false,
+        "used": 52
+      },
+      "sign": {
+        "all_intersections": {
+          "conflicting_rows": 555,
+          "entropy": "3.858421736461761",
+          "informative": "2.134889351587915",
+          "loss": "1.723532384873846",
+          "misinformative": "0.000000000000000",
+          "shared": "2.134889351587915"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 555,
+          "entropy": "3.858421736461761",
+          "informative": "2.516689755284536",
+          "loss": "2.805034857301841",
+          "misinformative": "1.463302876124616",
+          "shared": "1.053386879159920"
+        },
+        "different_command_conflicts": 10345,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": false,
+        "one_field": false,
+        "recover": false,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 504,
+            "ambiguous": 17800,
+            "tried": 314721
+          },
+          "B": {
+            "affected_clean_rows": 545,
+            "ambiguous": 2890,
+            "tried": 67881
+          },
+          "C": {
+            "affected_clean_rows": 555,
+            "ambiguous": 16955,
+            "tried": 56661
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 1683
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "3.858421736461761",
+          "informative": "5.321724612586377",
+          "loss": "0.000000000000000",
+          "misinformative": "1.463302876124616",
+          "shared": "3.858421736461761"
+        },
+        "symbols": 3,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "3.858421736461761",
+          "informative": "3.858421736461761",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.858421736461761"
+        },
+        "two_fields": false,
+        "used": 3
+      }
+    },
+    "direct_options": {
+      "mask": [
+        127
+      ],
+      "modulus": [
+        101
+      ]
+    },
+    "distinct_pairs": 561,
+    "weighted_rows": 561
+  },
+  "limited": {
+    "codes": {
+      "absent": {
+        "all_intersections": {
+          "conflicting_rows": 186,
+          "entropy": "3.988948095107504",
+          "informative": "1.569389052334870",
+          "loss": "2.419559042772634",
+          "misinformative": "0.000000000000000",
+          "shared": "1.569389052334870"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 186,
+          "entropy": "3.988948095107504",
+          "informative": "1.642227735257091",
+          "loss": "3.583518938456110",
+          "misinformative": "1.236798578605698",
+          "shared": "0.405429156651394"
+        },
+        "different_command_conflicts": 3255,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": false,
+        "one_field": false,
+        "recover": false,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 186,
+            "ambiguous": 5580,
+            "tried": 104346
+          },
+          "B": {
+            "affected_clean_rows": 186,
+            "ambiguous": 930,
+            "tried": 22506
+          },
+          "C": {
+            "affected_clean_rows": 186,
+            "ambiguous": 6000,
+            "tried": 18786
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 186
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "5.225746673713201",
+          "loss": "0.000000000000000",
+          "misinformative": "1.236798578605698",
+          "shared": "3.988948095107504"
+        },
+        "symbols": 1,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "3.988948095107504",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.988948095107504"
+        },
+        "two_fields": false,
+        "used": 1
+      },
+      "copy": {
+        "all_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "3.988948095107504",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.988948095107504"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "5.225746673713201",
+          "loss": "0.000000000000000",
+          "misinformative": "1.236798578605698",
+          "shared": "3.988948095107504"
+        },
+        "different_command_conflicts": 0,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": true,
+        "one_field": true,
+        "recover": true,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 104346
+          },
+          "B": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 22506
+          },
+          "C": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 18786
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 18786
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "5.225746673713201",
+          "loss": "0.000000000000000",
+          "misinformative": "1.236798578605698",
+          "shared": "3.988948095107504"
+        },
+        "symbols": 101,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "3.988948095107504",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.988948095107504"
+        },
+        "two_fields": false,
+        "used": 61
+      },
+      "mod51": {
+        "all_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "3.988948095107504",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.988948095107504"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "5.225746673713201",
+          "loss": "0.000000000000000",
+          "misinformative": "1.236798578605698",
+          "shared": "3.988948095107504"
+        },
+        "different_command_conflicts": 0,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": false,
+        "one_field": true,
+        "recover": true,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 104346
+          },
+          "B": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 22506
+          },
+          "C": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 18786
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 9486
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "5.225746673713201",
+          "loss": "0.000000000000000",
+          "misinformative": "1.236798578605698",
+          "shared": "3.988948095107504"
+        },
+        "symbols": 51,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "3.988948095107504",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.988948095107504"
+        },
+        "two_fields": false,
+        "used": 36
+      },
+      "rank": {
+        "all_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "3.988948095107504",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.988948095107504"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "5.225746673713201",
+          "loss": "0.000000000000000",
+          "misinformative": "1.236798578605698",
+          "shared": "3.988948095107504"
+        },
+        "different_command_conflicts": 0,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": true,
+        "one_field": true,
+        "recover": true,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 104346
+          },
+          "B": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 22506
+          },
+          "C": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 18786
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 11346
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "5.225746673713201",
+          "loss": "0.000000000000000",
+          "misinformative": "1.236798578605698",
+          "shared": "3.988948095107504"
+        },
+        "symbols": 61,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "3.988948095107504",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.988948095107504"
+        },
+        "two_fields": false,
+        "used": 61
+      },
+      "rank31": {
+        "all_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "3.988948095107504",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.988948095107504"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "5.225746673713201",
+          "loss": "0.000000000000000",
+          "misinformative": "1.236798578605698",
+          "shared": "3.988948095107504"
+        },
+        "different_command_conflicts": 0,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": false,
+        "one_field": true,
+        "recover": true,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 104346
+          },
+          "B": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 22506
+          },
+          "C": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 18786
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 5766
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "5.225746673713201",
+          "loss": "0.000000000000000",
+          "misinformative": "1.236798578605698",
+          "shared": "3.988948095107504"
+        },
+        "symbols": 31,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "3.988948095107504",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.988948095107504"
+        },
+        "two_fields": false,
+        "used": 31
+      },
+      "rank32": {
+        "all_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "3.988948095107504",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.988948095107504"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "5.225746673713201",
+          "loss": "0.000000000000000",
+          "misinformative": "1.236798578605698",
+          "shared": "3.988948095107504"
+        },
+        "different_command_conflicts": 0,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": false,
+        "one_field": true,
+        "recover": true,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 104346
+          },
+          "B": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 22506
+          },
+          "C": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 18786
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 5952
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "5.225746673713201",
+          "loss": "0.000000000000000",
+          "misinformative": "1.236798578605698",
+          "shared": "3.988948095107504"
+        },
+        "symbols": 32,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "3.988948095107504",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.988948095107504"
+        },
+        "two_fields": false,
+        "used": 32
+      },
+      "raw5": {
+        "all_intersections": {
+          "conflicting_rows": 96,
+          "entropy": "3.988948095107504",
+          "informative": "3.839872269118619",
+          "loss": "0.149075825988885",
+          "misinformative": "0.000000000000000",
+          "shared": "3.839872269118619"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 96,
+          "entropy": "3.988948095107504",
+          "informative": "4.867993290198391",
+          "loss": "0.357753383514810",
+          "misinformative": "1.236798578605698",
+          "shared": "3.631194711592693"
+        },
+        "different_command_conflicts": 48,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": false,
+        "one_field": false,
+        "recover": false,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 96,
+            "ambiguous": 96,
+            "tried": 104346
+          },
+          "B": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 22506
+          },
+          "C": {
+            "affected_clean_rows": 96,
+            "ambiguous": 96,
+            "tried": 18786
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 5952
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "5.225746673713201",
+          "loss": "0.000000000000000",
+          "misinformative": "1.236798578605698",
+          "shared": "3.988948095107504"
+        },
+        "symbols": 32,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "3.988948095107504",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.988948095107504"
+        },
+        "two_fields": false,
+        "used": 32
+      },
+      "raw6": {
+        "all_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "3.988948095107504",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.988948095107504"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "5.225746673713201",
+          "loss": "0.000000000000000",
+          "misinformative": "1.236798578605698",
+          "shared": "3.988948095107504"
+        },
+        "different_command_conflicts": 0,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": false,
+        "one_field": true,
+        "recover": true,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 104346
+          },
+          "B": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 22506
+          },
+          "C": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 18786
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 11904
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "5.225746673713201",
+          "loss": "0.000000000000000",
+          "misinformative": "1.236798578605698",
+          "shared": "3.988948095107504"
+        },
+        "symbols": 64,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "3.988948095107504",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.988948095107504"
+        },
+        "two_fields": false,
+        "used": 53
+      },
+      "reserve": {
+        "all_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "3.988948095107504",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.988948095107504"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "5.225746673713201",
+          "loss": "0.000000000000000",
+          "misinformative": "1.236798578605698",
+          "shared": "3.988948095107504"
+        },
+        "different_command_conflicts": 0,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": false,
+        "one_field": true,
+        "recover": true,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 104346
+          },
+          "B": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 22506
+          },
+          "C": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 18786
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 9672
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "5.225746673713201",
+          "loss": "0.000000000000000",
+          "misinformative": "1.236798578605698",
+          "shared": "3.988948095107504"
+        },
+        "symbols": 52,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "3.988948095107504",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.988948095107504"
+        },
+        "two_fields": false,
+        "used": 37
+      },
+      "sign": {
+        "all_intersections": {
+          "conflicting_rows": 180,
+          "entropy": "3.988948095107504",
+          "informative": "1.996136192640123",
+          "loss": "1.992811902467380",
+          "misinformative": "0.000000000000000",
+          "shared": "1.996136192640123"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 180,
+          "entropy": "3.988948095107504",
+          "informative": "2.171338706289288",
+          "loss": "3.054407967423913",
+          "misinformative": "1.236798578605698",
+          "shared": "0.934540127683591"
+        },
+        "different_command_conflicts": 2130,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": false,
+        "one_field": false,
+        "recover": false,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 180,
+            "ambiguous": 3780,
+            "tried": 104346
+          },
+          "B": {
+            "affected_clean_rows": 168,
+            "ambiguous": 480,
+            "tried": 22506
+          },
+          "C": {
+            "affected_clean_rows": 180,
+            "ambiguous": 3936,
+            "tried": 18786
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 558
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "5.225746673713201",
+          "loss": "0.000000000000000",
+          "misinformative": "1.236798578605698",
+          "shared": "3.988948095107504"
+        },
+        "symbols": 3,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "3.988948095107504",
+          "informative": "3.988948095107504",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "3.988948095107504"
+        },
+        "two_fields": false,
+        "used": 3
+      }
+    },
+    "direct_options": {
+      "mask": [
+        63,
+        127
+      ],
+      "modulus": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101
+      ]
+    },
+    "distinct_pairs": 186,
+    "weighted_rows": 186
+  },
+  "observed": {
+    "codes": {
+      "absent": {
+        "all_intersections": {
+          "conflicting_rows": 640,
+          "entropy": "2.389302720502233",
+          "informative": "0.928069869884802",
+          "loss": "1.461232850617431",
+          "misinformative": "0.000000000000000",
+          "shared": "0.928069869884802"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 640,
+          "entropy": "2.389302720502233",
+          "informative": "0.956786630314752",
+          "loss": "1.596925964436404",
+          "misinformative": "0.164409874248923",
+          "shared": "0.792376756065829"
+        },
+        "different_command_conflicts": 72,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": false,
+        "one_field": false,
+        "recover": false,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 24,
+            "ambiguous": 114,
+            "tried": 13464
+          },
+          "B": {
+            "affected_clean_rows": 19,
+            "ambiguous": 30,
+            "tried": 2904
+          },
+          "C": {
+            "affected_clean_rows": 24,
+            "ambiguous": 134,
+            "tried": 2424
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 24
+          }
+        },
+        "same_run_stale": {
+          "any": {
+            "ambiguous": 14816,
+            "ambiguous_unique": 51,
+            "changed": 23794,
+            "tried": 80640
+          },
+          "one": {
+            "ambiguous": 564,
+            "ambiguous_unique": 21,
+            "changed": 1073,
+            "tried": 2520
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.553712594751156",
+          "loss": "0.000000000000000",
+          "misinformative": "0.164409874248923",
+          "shared": "2.389302720502233"
+        },
+        "symbols": 1,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.389302720502233",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "2.389302720502233"
+        },
+        "two_fields": false,
+        "used": 1
+      },
+      "copy": {
+        "all_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.389302720502233",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "2.389302720502233"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.553712594751156",
+          "loss": "0.000000000000000",
+          "misinformative": "0.164409874248923",
+          "shared": "2.389302720502233"
+        },
+        "different_command_conflicts": 0,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": true,
+        "one_field": true,
+        "recover": true,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 13464
+          },
+          "B": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 2904
+          },
+          "C": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 2424
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 2424
+          }
+        },
+        "same_run_stale": {
+          "any": {
+            "ambiguous": 0,
+            "ambiguous_unique": 0,
+            "changed": 32288,
+            "tried": 80640
+          },
+          "one": {
+            "ambiguous": 0,
+            "ambiguous_unique": 0,
+            "changed": 1442,
+            "tried": 2520
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.553712594751156",
+          "loss": "0.000000000000000",
+          "misinformative": "0.164409874248923",
+          "shared": "2.389302720502233"
+        },
+        "symbols": 101,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.389302720502233",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "2.389302720502233"
+        },
+        "two_fields": false,
+        "used": 19
+      },
+      "mod51": {
+        "all_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.389302720502233",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "2.389302720502233"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.553712594751156",
+          "loss": "0.000000000000000",
+          "misinformative": "0.164409874248923",
+          "shared": "2.389302720502233"
+        },
+        "different_command_conflicts": 0,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": true,
+        "one_field": true,
+        "recover": true,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 13464
+          },
+          "B": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 2904
+          },
+          "C": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 2424
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 1224
+          }
+        },
+        "same_run_stale": {
+          "any": {
+            "ambiguous": 0,
+            "ambiguous_unique": 0,
+            "changed": 32288,
+            "tried": 80640
+          },
+          "one": {
+            "ambiguous": 0,
+            "ambiguous_unique": 0,
+            "changed": 1442,
+            "tried": 2520
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.553712594751156",
+          "loss": "0.000000000000000",
+          "misinformative": "0.164409874248923",
+          "shared": "2.389302720502233"
+        },
+        "symbols": 51,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.389302720502233",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "2.389302720502233"
+        },
+        "two_fields": false,
+        "used": 19
+      },
+      "rank": {
+        "all_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.389302720502233",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "2.389302720502233"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.553712594751156",
+          "loss": "0.000000000000000",
+          "misinformative": "0.164409874248923",
+          "shared": "2.389302720502233"
+        },
+        "different_command_conflicts": 0,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": true,
+        "one_field": true,
+        "recover": true,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 13464
+          },
+          "B": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 2904
+          },
+          "C": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 2424
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 1464
+          }
+        },
+        "same_run_stale": {
+          "any": {
+            "ambiguous": 0,
+            "ambiguous_unique": 0,
+            "changed": 32288,
+            "tried": 80640
+          },
+          "one": {
+            "ambiguous": 0,
+            "ambiguous_unique": 0,
+            "changed": 1442,
+            "tried": 2520
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.553712594751156",
+          "loss": "0.000000000000000",
+          "misinformative": "0.164409874248923",
+          "shared": "2.389302720502233"
+        },
+        "symbols": 61,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.389302720502233",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "2.389302720502233"
+        },
+        "two_fields": false,
+        "used": 19
+      },
+      "rank31": {
+        "all_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.389302720502233",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "2.389302720502233"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.553712594751156",
+          "loss": "0.000000000000000",
+          "misinformative": "0.164409874248923",
+          "shared": "2.389302720502233"
+        },
+        "different_command_conflicts": 0,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": true,
+        "one_field": true,
+        "recover": true,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 13464
+          },
+          "B": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 2904
+          },
+          "C": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 2424
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 744
+          }
+        },
+        "same_run_stale": {
+          "any": {
+            "ambiguous": 0,
+            "ambiguous_unique": 0,
+            "changed": 32288,
+            "tried": 80640
+          },
+          "one": {
+            "ambiguous": 0,
+            "ambiguous_unique": 0,
+            "changed": 1442,
+            "tried": 2520
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.553712594751156",
+          "loss": "0.000000000000000",
+          "misinformative": "0.164409874248923",
+          "shared": "2.389302720502233"
+        },
+        "symbols": 31,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.389302720502233",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "2.389302720502233"
+        },
+        "two_fields": false,
+        "used": 19
+      },
+      "rank32": {
+        "all_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.389302720502233",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "2.389302720502233"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.553712594751156",
+          "loss": "0.000000000000000",
+          "misinformative": "0.164409874248923",
+          "shared": "2.389302720502233"
+        },
+        "different_command_conflicts": 0,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": false,
+        "one_field": true,
+        "recover": true,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 13464
+          },
+          "B": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 2904
+          },
+          "C": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 2424
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 768
+          }
+        },
+        "same_run_stale": {
+          "any": {
+            "ambiguous": 0,
+            "ambiguous_unique": 0,
+            "changed": 32288,
+            "tried": 80640
+          },
+          "one": {
+            "ambiguous": 0,
+            "ambiguous_unique": 0,
+            "changed": 1442,
+            "tried": 2520
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.553712594751156",
+          "loss": "0.000000000000000",
+          "misinformative": "0.164409874248923",
+          "shared": "2.389302720502233"
+        },
+        "symbols": 32,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.389302720502233",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "2.389302720502233"
+        },
+        "two_fields": false,
+        "used": 17
+      },
+      "raw5": {
+        "all_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.389302720502233",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "2.389302720502233"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.553712594751156",
+          "loss": "0.000000000000000",
+          "misinformative": "0.164409874248923",
+          "shared": "2.389302720502233"
+        },
+        "different_command_conflicts": 0,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": false,
+        "one_field": true,
+        "recover": true,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 13464
+          },
+          "B": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 2904
+          },
+          "C": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 2424
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 768
+          }
+        },
+        "same_run_stale": {
+          "any": {
+            "ambiguous": 0,
+            "ambiguous_unique": 0,
+            "changed": 32288,
+            "tried": 80640
+          },
+          "one": {
+            "ambiguous": 0,
+            "ambiguous_unique": 0,
+            "changed": 1442,
+            "tried": 2520
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.553712594751156",
+          "loss": "0.000000000000000",
+          "misinformative": "0.164409874248923",
+          "shared": "2.389302720502233"
+        },
+        "symbols": 32,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.389302720502233",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "2.389302720502233"
+        },
+        "two_fields": false,
+        "used": 17
+      },
+      "raw6": {
+        "all_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.389302720502233",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "2.389302720502233"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.553712594751156",
+          "loss": "0.000000000000000",
+          "misinformative": "0.164409874248923",
+          "shared": "2.389302720502233"
+        },
+        "different_command_conflicts": 0,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": true,
+        "one_field": true,
+        "recover": true,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 13464
+          },
+          "B": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 2904
+          },
+          "C": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 2424
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 1536
+          }
+        },
+        "same_run_stale": {
+          "any": {
+            "ambiguous": 0,
+            "ambiguous_unique": 0,
+            "changed": 32288,
+            "tried": 80640
+          },
+          "one": {
+            "ambiguous": 0,
+            "ambiguous_unique": 0,
+            "changed": 1442,
+            "tried": 2520
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.553712594751156",
+          "loss": "0.000000000000000",
+          "misinformative": "0.164409874248923",
+          "shared": "2.389302720502233"
+        },
+        "symbols": 64,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.389302720502233",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "2.389302720502233"
+        },
+        "two_fields": false,
+        "used": 19
+      },
+      "reserve": {
+        "all_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.389302720502233",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "2.389302720502233"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.553712594751156",
+          "loss": "0.000000000000000",
+          "misinformative": "0.164409874248923",
+          "shared": "2.389302720502233"
+        },
+        "different_command_conflicts": 0,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": true,
+        "one_field": true,
+        "recover": true,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 13464
+          },
+          "B": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 2904
+          },
+          "C": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 2424
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 1248
+          }
+        },
+        "same_run_stale": {
+          "any": {
+            "ambiguous": 0,
+            "ambiguous_unique": 0,
+            "changed": 32288,
+            "tried": 80640
+          },
+          "one": {
+            "ambiguous": 0,
+            "ambiguous_unique": 0,
+            "changed": 1442,
+            "tried": 2520
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.553712594751156",
+          "loss": "0.000000000000000",
+          "misinformative": "0.164409874248923",
+          "shared": "2.389302720502233"
+        },
+        "symbols": 52,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.389302720502233",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "2.389302720502233"
+        },
+        "two_fields": false,
+        "used": 19
+      },
+      "sign": {
+        "all_intersections": {
+          "conflicting_rows": 582,
+          "entropy": "2.389302720502233",
+          "informative": "1.356086354455069",
+          "loss": "1.033216366047164",
+          "misinformative": "0.000000000000000",
+          "shared": "1.356086354455069"
+        },
+        "decisive_intersections": {
+          "conflicting_rows": 582,
+          "entropy": "2.389302720502233",
+          "informative": "1.454056729946434",
+          "loss": "1.099655864804722",
+          "misinformative": "0.164409874248923",
+          "shared": "1.289646855697511"
+        },
+        "different_command_conflicts": 43,
+        "known_group": true,
+        "linked_request_and_label": false,
+        "no_west": false,
+        "one_field": false,
+        "recover": false,
+        "replacements": {
+          "A": {
+            "affected_clean_rows": 20,
+            "ambiguous": 70,
+            "tried": 13464
+          },
+          "B": {
+            "affected_clean_rows": 13,
+            "ambiguous": 16,
+            "tried": 2904
+          },
+          "C": {
+            "affected_clean_rows": 21,
+            "ambiguous": 81,
+            "tried": 2424
+          },
+          "D": {
+            "affected_clean_rows": 0,
+            "ambiguous": 0,
+            "tried": 72
+          }
+        },
+        "same_run_stale": {
+          "any": {
+            "ambiguous": 10494,
+            "ambiguous_unique": 39,
+            "changed": 26061,
+            "tried": 80640
+          },
+          "one": {
+            "ambiguous": 382,
+            "ambiguous_unique": 16,
+            "changed": 1181,
+            "tried": 2520
+          }
+        },
+        "survivors": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.553712594751156",
+          "loss": "0.000000000000000",
+          "misinformative": "0.164409874248923",
+          "shared": "2.389302720502233"
+        },
+        "symbols": 3,
+        "two_clean_reports": {
+          "conflicting_rows": 0,
+          "entropy": "2.389302720502233",
+          "informative": "2.389302720502233",
+          "loss": "0.000000000000000",
+          "misinformative": "0.000000000000000",
+          "shared": "2.389302720502233"
+        },
+        "two_fields": false,
+        "used": 3
+      }
+    },
+    "direct_options": {
+      "mask": [
+        31,
+        55,
+        61,
+        63,
+        93,
+        95,
+        119,
+        125,
+        127
+      ],
+      "modulus": [
+        14,
+        18,
+        19,
+        21,
+        22,
+        28,
+        29,
+        31,
+        32,
+        35,
+        36,
+        37,
+        38,
+        39,
+        41,
+        42,
+        43,
+        44,
+        47,
+        48,
+        49,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101
+      ]
+    },
+    "distinct_pairs": 24,
+    "weighted_rows": 640
+  }
+}

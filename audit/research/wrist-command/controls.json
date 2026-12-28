@@ -1,0 +1,46 @@
+[
+  [
+    "upper 19 = 14757",
+    "upper 19 = 15000"
+  ],
+  [
+    "step 0 = 841",
+    "step 0 = 840"
+  ],
+  [
+    "level 50 5 = 50",
+    "level 50 5 = min 100 (50 + 10*5 - (10*5 + 5))"
+  ],
+  [
+    "level 14 7 = 100",
+    "level 14 7 = 106"
+  ],
+  [
+    "¬ limited 14 7",
+    "limited 14 7"
+  ],
+  [
+    "limited 32 0",
+    "¬ limited 32 0"
+  ],
+  [
+    "level 0 0 % 32 = level 32 0 % 32",
+    "level 0 0 % 32 ≠ level 32 0 % 32"
+  ],
+  [
+    "code (level 0 0) ≠ code (level 32 0)",
+    "code (level 0 0) = code (level 32 0)"
+  ],
+  [
+    "code (level 1 0) = code (level 1 6)",
+    "code (level 1 0) ≠ code (level 1 6)"
+  ],
+  [
+    "reserve 100 ≠ reserve 49",
+    "100 % 51 ≠ 49 % 51"
+  ],
+  [
+    "level 14 0 % 64 = level 14 7 % 64",
+    "level 14 0 % 64 ≠ level 14 7 % 64"
+  ]
+]

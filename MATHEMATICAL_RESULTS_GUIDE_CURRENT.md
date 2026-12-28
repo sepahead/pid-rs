@@ -1,6 +1,6 @@
 # Mathematical results guide for December 2026
 
-**Sepehr Mahmoudian · 27 December 2026**
+**Sepehr Mahmoudian · 28 December 2026**
 
 Can the event in a robot log tell us where the part ended up? Four of six front collisions moved it. In two cases the part was lost. [Count the errors in all 47 transfers](reading/robot.md). If you have the full table, counting suffices. [What can two averages tell you if the table is gone?](reading/labels.md)
 
@@ -82,13 +82,21 @@ Compare additional readings at the same cost. Separate absent measurements from 
 
 Separate exact zero, uncertainty about rounding and the error from a finite sample.
 
-**[Which parts of 98 statements were checked?](reading/scope.md)** · pp. 209–237
+**[Which parts of 103 statements were checked?](reading/scope.md)** · pp. 209–237
 
 Use each letter and number to find the argument, its evidence and its limits. A letter is a topic, not a proof rating.
 
 **[What happens when an input stops varying?](reading/binary.md)** · pp. 238–245
 
 Compute bounds for four contributions. Distinguish a binary input from one with more labels.
+
+**[Can a reduced command record survive a stale field?](reading/recovery.md)** · pp. 246–268
+
+Count every possible explanation. Find the smallest label that preserves the requested acceleration, or return only certain answers.
+
+**[Can a disagreement bound train a useful controller?](reading/readout.md)** · pp. 269–305
+
+Compare two ways to fit a rule to spikes. Check imitation and position separately, with and without gaps in the observations.
 
 ## Find a calculation by its printed heading
 

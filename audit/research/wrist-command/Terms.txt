@@ -1,0 +1,1000 @@
+theorem ExportCheck.survivors : ∀ {S I V G T : Type} (read : S → I → V) (target : S → T) (keep : G → I → Prop),
+  ExportCheck.UniqueTarget read target keep ↔ ExportCheck.Intersections read target keep :=
+fun {S I V G T} read target keep =>
+  {
+    mp := fun unique s t a b agree =>
+      unique s t a b (fun i => if keep a i then read s i else read t i) (fun i hi => if_pos hi) fun i hi =>
+        if k : keep a i then Eq.trans (if_pos k) (agree i k hi) else if_neg k,
+    mpr := fun separate s t a b row left right =>
+      separate s t a b fun i hi hj => Eq.trans (Eq.symm (left i hi)) (right i hj) }
+theorem ExportCheck.recharge : ∀ (n : Nat) (m : Nat → Nat),
+  m 0 = 0 → (∀ (i : Nat), i < n → m (i + 1) ≤ ExportCheck.step (m i)) → 15000 ≤ m n → 20 ≤ n :=
+fun n m h0 hs h =>
+  have bound := fun k =>
+    Nat.recAux (motive := fun k => k ≤ n → m k ≤ ExportCheck.upper k)
+      (fun a => of_eq_true (Eq.trans (congrFun' (congrArg LE.le h0) 0) (Std.le_refl._simp_1 0)))
+      (fun k ih hk =>
+        Nat.le_trans (hs k hk)
+          (ExportCheck.stepMono✝ (ih (Decidable.byContradiction fun a => ExportCheck.recharge._proof_1_4 n m k hk a))))
+      k;
+  Classical.byContradiction fun short =>
+    have earlier := fun j hj =>
+      Nat.le.rec (Nat.le_refl (ExportCheck.upper n)) (fun {m} a ih => Nat.le_trans ih (ExportCheck.grows✝ m)) hj;
+    have at19 := of_decide_eq_true (id (Eq.refl true));
+    have ha := bound n (Nat.le_refl n);
+    have hb := earlier 19 (Decidable.byContradiction fun a => ExportCheck.recharge._proof_1_5 n m short a);
+    ExportCheck.recharge._proof_1_6 n m h at19 ha hb
+theorem ExportCheck.noSix : ∀ (a b c d e f lo hi : Nat),
+  lo < a →
+    f ≤ hi →
+      hi ≤ lo + 200 →
+        ExportCheck.Refires a b →
+          ExportCheck.Refires b c →
+            ExportCheck.Refires c d → ExportCheck.Refires d e → ExportCheck.Refires e f → False :=
+fun a b c d e f lo hi hl hh hw p q r s t =>
+  have ab := ExportCheck.spacing✝ p;
+  have bc := ExportCheck.spacing✝ q;
+  have cd := ExportCheck.spacing✝ r;
+  have de := ExportCheck.spacing✝ s;
+  have ef := ExportCheck.spacing✝ t;
+  ExportCheck.noSix._proof_1_1 a b c d e f lo hi hl hh hw ab bc cd de ef
+theorem ExportCheck.ordered : ∀ (x y z : Nat),
+  min 100 (50 - 10 * z - x + 10 * y) = ExportCheck.level (min 50 (x + 10 * z)) (min 10 y) :=
+fun x y z => id (Decidable.byContradiction fun a => ExportCheck.ordered._proof_1_1 x y z a)
+theorem ExportCheck.possiblePairs : ∀ (u v : Nat),
+  ExportCheck.limited u v ↔ ∃ x y z, x ≤ 5 ∧ y ≤ 5 ∧ z ≤ 10 ∧ u = min 50 (x + 10 * z) ∧ v = min 10 y :=
+fun u v =>
+  id
+    {
+      mp := fun a =>
+        And.casesOn a fun hu right =>
+          And.casesOn right fun hx hv =>
+            Exists.intro (u % 10)
+              (Exists.intro v
+                (Exists.intro (u / 10)
+                  ⟨hx,
+                    ⟨hv,
+                      ⟨Decidable.byContradiction fun a => ExportCheck.possiblePairs._proof_1_1 u v hu hx a,
+                        ⟨Decidable.byContradiction fun a => ExportCheck.possiblePairs._proof_1_2 u v hu a,
+                          Decidable.byContradiction fun a => ExportCheck.possiblePairs._proof_1_3 u v hv a⟩⟩⟩⟩)),
+      mpr := fun a =>
+        Exists.casesOn a fun x h =>
+          Exists.casesOn h fun y h =>
+            Exists.casesOn h fun z h =>
+              And.casesOn h fun hx right =>
+                And.casesOn right fun hy right =>
+                  And.casesOn right fun hz right =>
+                    And.casesOn right fun left right =>
+                      Eq.symm left ▸
+                        Eq.symm right ▸
+                          if h : x + 10 * z < 50 then
+                            Eq.mpr
+                              (id
+                                (congrArg (fun _a => _a ≤ 50 ∧ _a % 10 ≤ 5 ∧ min 10 y ≤ 5)
+                                  (Nat.min_eq_right
+                                    (Decidable.byContradiction fun a =>
+                                      ExportCheck.possiblePairs._proof_1_4 x y z h a))))
+                              (Decidable.byContradiction fun a => ExportCheck.possiblePairs._proof_1_5 x y z hx hy h a)
+                          else
+                            Eq.mpr
+                              (id
+                                (congrArg (fun _a => _a ≤ 50 ∧ _a % 10 ≤ 5 ∧ min 10 y ≤ 5)
+                                  (Nat.min_eq_left
+                                    (Decidable.byContradiction fun a =>
+                                      ExportCheck.possiblePairs._proof_1_6 x y z h a))))
+                              (Decidable.byContradiction fun a => ExportCheck.possiblePairs._proof_1_7 x y z hy a) }
+theorem ExportCheck.twoTests : ∀ (D : ExportCheck.Domain) (f : Nat → Nat),
+  ExportCheck.Recovers D f ↔ ExportCheck.TestBoth D f :=
+fun D f =>
+  id
+    (Eq.mpr
+      (id
+        (congrArg (fun _a => _a ↔ ExportCheck.TestBoth D f)
+          (propext (ExportCheck.survivors (ExportCheck.fields f) ExportCheck.command ExportCheck.kept))))
+      {
+        mp := fun h s t same hc =>
+          Or.casesOn same
+            (fun hu =>
+              h s t ExportCheck.Group.drive ExportCheck.Group.request fun i =>
+                ExportCheck.Field.casesOn (motive := fun t_1 =>
+                  i = t_1 →
+                    ExportCheck.kept ExportCheck.Group.drive i →
+                      ExportCheck.kept ExportCheck.Group.request i →
+                        ExportCheck.fields f s i = ExportCheck.fields f t i)
+                  i
+                  (fun h =>
+                    Eq.ndrec (motive := fun i =>
+                      ExportCheck.kept ExportCheck.Group.drive i →
+                        ExportCheck.kept ExportCheck.Group.request i →
+                          ExportCheck.fields f s i = ExportCheck.fields f t i)
+                      (of_eq_true
+                        (Eq.trans
+                          (implies_congr (Eq.refl True)
+                            (Eq.trans
+                              (implies_congr (Eq.refl True) (Eq.trans (congrFun' (congrArg Eq hu) t.u) (eq_self t.u)))
+                              imp_self._simp_1))
+                          imp_self._simp_1))
+                      (Eq.symm h))
+                  (fun h =>
+                    Eq.ndrec (motive := fun i =>
+                      ExportCheck.kept ExportCheck.Group.drive i →
+                        ExportCheck.kept ExportCheck.Group.request i →
+                          ExportCheck.fields f s i = ExportCheck.fields f t i)
+                      (of_eq_true
+                        (Eq.trans (implies_congr (Eq.refl False) (forall_const._simp_1 True))
+                          (false_implies (s.v = t.v))))
+                      (Eq.symm h))
+                  (fun h =>
+                    Eq.ndrec (motive := fun i =>
+                      ExportCheck.kept ExportCheck.Group.drive i →
+                        ExportCheck.kept ExportCheck.Group.request i →
+                          ExportCheck.fields f s i = ExportCheck.fields f t i)
+                      (of_eq_true
+                        (Eq.trans (implies_congr (Eq.refl False) (forall_const._simp_1 True))
+                          (false_implies (s.v = t.v))))
+                      (Eq.symm h))
+                  (fun h =>
+                    Eq.ndrec (motive := fun i =>
+                      ExportCheck.kept ExportCheck.Group.drive i →
+                        ExportCheck.kept ExportCheck.Group.request i →
+                          ExportCheck.fields f s i = ExportCheck.fields f t i)
+                      (of_eq_true
+                        (Eq.trans
+                          (implies_congr (Eq.refl True) (false_implies (ExportCheck.command s = ExportCheck.command t)))
+                          imp_self._simp_1))
+                      (Eq.symm h))
+                  (fun h =>
+                    Eq.ndrec (motive := fun i =>
+                      ExportCheck.kept ExportCheck.Group.drive i →
+                        ExportCheck.kept ExportCheck.Group.request i →
+                          ExportCheck.fields f s i = ExportCheck.fields f t i)
+                      (of_eq_true
+                        (Eq.trans
+                          (implies_congr (Eq.refl True)
+                            (Eq.trans
+                              (implies_congr (Eq.refl True)
+                                (Eq.trans (congrFun' (congrArg Eq hc) (f (ExportCheck.command t)))
+                                  (eq_self (f (ExportCheck.command t)))))
+                              imp_self._simp_1))
+                          imp_self._simp_1))
+                      (Eq.symm h))
+                  (Eq.refl i))
+            fun hv =>
+            h s t ExportCheck.Group.east ExportCheck.Group.request fun i =>
+              ExportCheck.Field.casesOn (motive := fun t_1 =>
+                i = t_1 →
+                  ExportCheck.kept ExportCheck.Group.east i →
+                    ExportCheck.kept ExportCheck.Group.request i → ExportCheck.fields f s i = ExportCheck.fields f t i)
+                i
+                (fun h =>
+                  Eq.ndrec (motive := fun i =>
+                    ExportCheck.kept ExportCheck.Group.east i →
+                      ExportCheck.kept ExportCheck.Group.request i →
+                        ExportCheck.fields f s i = ExportCheck.fields f t i)
+                    (of_eq_true
+                      (Eq.trans (implies_congr (Eq.refl False) (forall_const._simp_1 True))
+                        (false_implies (s.u = t.u))))
+                    (Eq.symm h))
+                (fun h =>
+                  Eq.ndrec (motive := fun i =>
+                    ExportCheck.kept ExportCheck.Group.east i →
+                      ExportCheck.kept ExportCheck.Group.request i →
+                        ExportCheck.fields f s i = ExportCheck.fields f t i)
+                    (of_eq_true
+                      (Eq.trans
+                        (implies_congr (Eq.refl False)
+                          (Eq.trans
+                            (implies_congr (Eq.refl True) (Eq.trans (congrFun' (congrArg Eq hv) t.v) (eq_self t.v)))
+                            imp_self._simp_1))
+                        (implies_true False)))
+                    (Eq.symm h))
+                (fun h =>
+                  Eq.ndrec (motive := fun i =>
+                    ExportCheck.kept ExportCheck.Group.east i →
+                      ExportCheck.kept ExportCheck.Group.request i →
+                        ExportCheck.fields f s i = ExportCheck.fields f t i)
+                    (of_eq_true
+                      (Eq.trans
+                        (implies_congr (Eq.refl True)
+                          (Eq.trans
+                            (implies_congr (Eq.refl True) (Eq.trans (congrFun' (congrArg Eq hv) t.v) (eq_self t.v)))
+                            imp_self._simp_1))
+                        imp_self._simp_1))
+                    (Eq.symm h))
+                (fun h =>
+                  Eq.ndrec (motive := fun i =>
+                    ExportCheck.kept ExportCheck.Group.east i →
+                      ExportCheck.kept ExportCheck.Group.request i →
+                        ExportCheck.fields f s i = ExportCheck.fields f t i)
+                    (of_eq_true
+                      (Eq.trans
+                        (implies_congr (Eq.refl True) (false_implies (ExportCheck.command s = ExportCheck.command t)))
+                        imp_self._simp_1))
+                    (Eq.symm h))
+                (fun h =>
+                  Eq.ndrec (motive := fun i =>
+                    ExportCheck.kept ExportCheck.Group.east i →
+                      ExportCheck.kept ExportCheck.Group.request i →
+                        ExportCheck.fields f s i = ExportCheck.fields f t i)
+                    (of_eq_true
+                      (Eq.trans
+                        (implies_congr (Eq.refl True)
+                          (Eq.trans
+                            (implies_congr (Eq.refl True)
+                              (Eq.trans (congrFun' (congrArg Eq hc) (f (ExportCheck.command t)))
+                                (eq_self (f (ExportCheck.command t)))))
+                            imp_self._simp_1))
+                        imp_self._simp_1))
+                    (Eq.symm h))
+                (Eq.refl i),
+        mpr := fun criterion s t a b same =>
+          have hu := same ExportCheck.Field.first;
+          have hv := same ExportCheck.Field.second;
+          have hw := same ExportCheck.Field.west;
+          have hr := same ExportCheck.Field.request;
+          have hc := same ExportCheck.Field.label;
+          have h := criterion s t;
+          have inputs := fun u v =>
+            of_eq_true
+              (Eq.trans (congrFun' (congrArg Eq (congr (congrArg ExportCheck.level u) v)) (ExportCheck.level t.u t.v))
+                (eq_self (ExportCheck.level t.u t.v)));
+          ExportCheck.Group.casesOn (motive := fun t_1 => a = t_1 → ExportCheck.command s = ExportCheck.command t) a
+            (fun h_1 =>
+              Eq.ndrec (motive := fun a =>
+                (∀ (i : ExportCheck.Field),
+                    ExportCheck.kept a i → ExportCheck.kept b i → ExportCheck.fields f s i = ExportCheck.fields f t i) →
+                  (ExportCheck.kept a ExportCheck.Field.first →
+                      ExportCheck.kept b ExportCheck.Field.first →
+                        ExportCheck.fields f s ExportCheck.Field.first =
+                          ExportCheck.fields f t ExportCheck.Field.first) →
+                    (ExportCheck.kept a ExportCheck.Field.second →
+                        ExportCheck.kept b ExportCheck.Field.second →
+                          ExportCheck.fields f s ExportCheck.Field.second =
+                            ExportCheck.fields f t ExportCheck.Field.second) →
+                      (ExportCheck.kept a ExportCheck.Field.west →
+                          ExportCheck.kept b ExportCheck.Field.west →
+                            ExportCheck.fields f s ExportCheck.Field.west =
+                              ExportCheck.fields f t ExportCheck.Field.west) →
+                        (ExportCheck.kept a ExportCheck.Field.request →
+                            ExportCheck.kept b ExportCheck.Field.request →
+                              ExportCheck.fields f s ExportCheck.Field.request =
+                                ExportCheck.fields f t ExportCheck.Field.request) →
+                          (ExportCheck.kept a ExportCheck.Field.label →
+                              ExportCheck.kept b ExportCheck.Field.label →
+                                ExportCheck.fields f s ExportCheck.Field.label =
+                                  ExportCheck.fields f t ExportCheck.Field.label) →
+                            ExportCheck.command s = ExportCheck.command t)
+                (fun same hu hv hw hr hc =>
+                  ExportCheck.Group.casesOn (motive := fun t_1 =>
+                    b = t_1 → ExportCheck.command s = ExportCheck.command t) b
+                    (fun h =>
+                      Eq.ndrec (motive := fun b =>
+                        (∀ (i : ExportCheck.Field),
+                            ExportCheck.kept ExportCheck.Group.east i →
+                              ExportCheck.kept b i → ExportCheck.fields f s i = ExportCheck.fields f t i) →
+                          (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.first →
+                              ExportCheck.kept b ExportCheck.Field.first →
+                                ExportCheck.fields f s ExportCheck.Field.first =
+                                  ExportCheck.fields f t ExportCheck.Field.first) →
+                            (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.second →
+                                ExportCheck.kept b ExportCheck.Field.second →
+                                  ExportCheck.fields f s ExportCheck.Field.second =
+                                    ExportCheck.fields f t ExportCheck.Field.second) →
+                              (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.west →
+                                  ExportCheck.kept b ExportCheck.Field.west →
+                                    ExportCheck.fields f s ExportCheck.Field.west =
+                                      ExportCheck.fields f t ExportCheck.Field.west) →
+                                (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.request →
+                                    ExportCheck.kept b ExportCheck.Field.request →
+                                      ExportCheck.fields f s ExportCheck.Field.request =
+                                        ExportCheck.fields f t ExportCheck.Field.request) →
+                                  (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.label →
+                                      ExportCheck.kept b ExportCheck.Field.label →
+                                        ExportCheck.fields f s ExportCheck.Field.label =
+                                          ExportCheck.fields f t ExportCheck.Field.label) →
+                                    ExportCheck.command s = ExportCheck.command t)
+                        (fun same hu hv hw hr hc => ExportCheck.twoTests._proof_1_16 D s t hr) (Eq.symm h) same hu hv hw
+                        hr hc)
+                    (fun h =>
+                      Eq.ndrec (motive := fun b =>
+                        (∀ (i : ExportCheck.Field),
+                            ExportCheck.kept ExportCheck.Group.east i →
+                              ExportCheck.kept b i → ExportCheck.fields f s i = ExportCheck.fields f t i) →
+                          (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.first →
+                              ExportCheck.kept b ExportCheck.Field.first →
+                                ExportCheck.fields f s ExportCheck.Field.first =
+                                  ExportCheck.fields f t ExportCheck.Field.first) →
+                            (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.second →
+                                ExportCheck.kept b ExportCheck.Field.second →
+                                  ExportCheck.fields f s ExportCheck.Field.second =
+                                    ExportCheck.fields f t ExportCheck.Field.second) →
+                              (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.west →
+                                  ExportCheck.kept b ExportCheck.Field.west →
+                                    ExportCheck.fields f s ExportCheck.Field.west =
+                                      ExportCheck.fields f t ExportCheck.Field.west) →
+                                (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.request →
+                                    ExportCheck.kept b ExportCheck.Field.request →
+                                      ExportCheck.fields f s ExportCheck.Field.request =
+                                        ExportCheck.fields f t ExportCheck.Field.request) →
+                                  (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.label →
+                                      ExportCheck.kept b ExportCheck.Field.label →
+                                        ExportCheck.fields f s ExportCheck.Field.label =
+                                          ExportCheck.fields f t ExportCheck.Field.label) →
+                                    ExportCheck.command s = ExportCheck.command t)
+                        (fun same hu hv hw hr hc => ExportCheck.twoTests._proof_1_16 D s t hr) (Eq.symm h) same hu hv hw
+                        hr hc)
+                    (fun h_2 =>
+                      Eq.ndrec (motive := fun b =>
+                        (∀ (i : ExportCheck.Field),
+                            ExportCheck.kept ExportCheck.Group.east i →
+                              ExportCheck.kept b i → ExportCheck.fields f s i = ExportCheck.fields f t i) →
+                          (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.first →
+                              ExportCheck.kept b ExportCheck.Field.first →
+                                ExportCheck.fields f s ExportCheck.Field.first =
+                                  ExportCheck.fields f t ExportCheck.Field.first) →
+                            (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.second →
+                                ExportCheck.kept b ExportCheck.Field.second →
+                                  ExportCheck.fields f s ExportCheck.Field.second =
+                                    ExportCheck.fields f t ExportCheck.Field.second) →
+                              (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.west →
+                                  ExportCheck.kept b ExportCheck.Field.west →
+                                    ExportCheck.fields f s ExportCheck.Field.west =
+                                      ExportCheck.fields f t ExportCheck.Field.west) →
+                                (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.request →
+                                    ExportCheck.kept b ExportCheck.Field.request →
+                                      ExportCheck.fields f s ExportCheck.Field.request =
+                                        ExportCheck.fields f t ExportCheck.Field.request) →
+                                  (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.label →
+                                      ExportCheck.kept b ExportCheck.Field.label →
+                                        ExportCheck.fields f s ExportCheck.Field.label =
+                                          ExportCheck.fields f t ExportCheck.Field.label) →
+                                    ExportCheck.command s = ExportCheck.command t)
+                        (fun same hu hv hw hr hc => ExportCheck.twoTests._proof_1_17 D f s t h hw hc) (Eq.symm h_2) same
+                        hu hv hw hr hc)
+                    (fun h =>
+                      Eq.ndrec (motive := fun b =>
+                        (∀ (i : ExportCheck.Field),
+                            ExportCheck.kept ExportCheck.Group.east i →
+                              ExportCheck.kept b i → ExportCheck.fields f s i = ExportCheck.fields f t i) →
+                          (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.first →
+                              ExportCheck.kept b ExportCheck.Field.first →
+                                ExportCheck.fields f s ExportCheck.Field.first =
+                                  ExportCheck.fields f t ExportCheck.Field.first) →
+                            (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.second →
+                                ExportCheck.kept b ExportCheck.Field.second →
+                                  ExportCheck.fields f s ExportCheck.Field.second =
+                                    ExportCheck.fields f t ExportCheck.Field.second) →
+                              (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.west →
+                                  ExportCheck.kept b ExportCheck.Field.west →
+                                    ExportCheck.fields f s ExportCheck.Field.west =
+                                      ExportCheck.fields f t ExportCheck.Field.west) →
+                                (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.request →
+                                    ExportCheck.kept b ExportCheck.Field.request →
+                                      ExportCheck.fields f s ExportCheck.Field.request =
+                                        ExportCheck.fields f t ExportCheck.Field.request) →
+                                  (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.label →
+                                      ExportCheck.kept b ExportCheck.Field.label →
+                                        ExportCheck.fields f s ExportCheck.Field.label =
+                                          ExportCheck.fields f t ExportCheck.Field.label) →
+                                    ExportCheck.command s = ExportCheck.command t)
+                        (fun same hu hv hw hr hc => ExportCheck.twoTests._proof_1_16 D s t hr) (Eq.symm h) same hu hv hw
+                        hr hc)
+                    (Eq.refl b))
+                (Eq.symm h_1) same hu hv hw hr hc)
+            (fun h_1 =>
+              Eq.ndrec (motive := fun a =>
+                (∀ (i : ExportCheck.Field),
+                    ExportCheck.kept a i → ExportCheck.kept b i → ExportCheck.fields f s i = ExportCheck.fields f t i) →
+                  (ExportCheck.kept a ExportCheck.Field.first →
+                      ExportCheck.kept b ExportCheck.Field.first →
+                        ExportCheck.fields f s ExportCheck.Field.first =
+                          ExportCheck.fields f t ExportCheck.Field.first) →
+                    (ExportCheck.kept a ExportCheck.Field.second →
+                        ExportCheck.kept b ExportCheck.Field.second →
+                          ExportCheck.fields f s ExportCheck.Field.second =
+                            ExportCheck.fields f t ExportCheck.Field.second) →
+                      (ExportCheck.kept a ExportCheck.Field.west →
+                          ExportCheck.kept b ExportCheck.Field.west →
+                            ExportCheck.fields f s ExportCheck.Field.west =
+                              ExportCheck.fields f t ExportCheck.Field.west) →
+                        (ExportCheck.kept a ExportCheck.Field.request →
+                            ExportCheck.kept b ExportCheck.Field.request →
+                              ExportCheck.fields f s ExportCheck.Field.request =
+                                ExportCheck.fields f t ExportCheck.Field.request) →
+                          (ExportCheck.kept a ExportCheck.Field.label →
+                              ExportCheck.kept b ExportCheck.Field.label →
+                                ExportCheck.fields f s ExportCheck.Field.label =
+                                  ExportCheck.fields f t ExportCheck.Field.label) →
+                            ExportCheck.command s = ExportCheck.command t)
+                (fun same hu hv hw hr hc =>
+                  ExportCheck.Group.casesOn (motive := fun t_1 =>
+                    b = t_1 → ExportCheck.command s = ExportCheck.command t) b
+                    (fun h =>
+                      Eq.ndrec (motive := fun b =>
+                        (∀ (i : ExportCheck.Field),
+                            ExportCheck.kept ExportCheck.Group.drive i →
+                              ExportCheck.kept b i → ExportCheck.fields f s i = ExportCheck.fields f t i) →
+                          (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.first →
+                              ExportCheck.kept b ExportCheck.Field.first →
+                                ExportCheck.fields f s ExportCheck.Field.first =
+                                  ExportCheck.fields f t ExportCheck.Field.first) →
+                            (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.second →
+                                ExportCheck.kept b ExportCheck.Field.second →
+                                  ExportCheck.fields f s ExportCheck.Field.second =
+                                    ExportCheck.fields f t ExportCheck.Field.second) →
+                              (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.west →
+                                  ExportCheck.kept b ExportCheck.Field.west →
+                                    ExportCheck.fields f s ExportCheck.Field.west =
+                                      ExportCheck.fields f t ExportCheck.Field.west) →
+                                (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.request →
+                                    ExportCheck.kept b ExportCheck.Field.request →
+                                      ExportCheck.fields f s ExportCheck.Field.request =
+                                        ExportCheck.fields f t ExportCheck.Field.request) →
+                                  (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.label →
+                                      ExportCheck.kept b ExportCheck.Field.label →
+                                        ExportCheck.fields f s ExportCheck.Field.label =
+                                          ExportCheck.fields f t ExportCheck.Field.label) →
+                                    ExportCheck.command s = ExportCheck.command t)
+                        (fun same hu hv hw hr hc => ExportCheck.twoTests._proof_1_16 D s t hr) (Eq.symm h) same hu hv hw
+                        hr hc)
+                    (fun h =>
+                      Eq.ndrec (motive := fun b =>
+                        (∀ (i : ExportCheck.Field),
+                            ExportCheck.kept ExportCheck.Group.drive i →
+                              ExportCheck.kept b i → ExportCheck.fields f s i = ExportCheck.fields f t i) →
+                          (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.first →
+                              ExportCheck.kept b ExportCheck.Field.first →
+                                ExportCheck.fields f s ExportCheck.Field.first =
+                                  ExportCheck.fields f t ExportCheck.Field.first) →
+                            (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.second →
+                                ExportCheck.kept b ExportCheck.Field.second →
+                                  ExportCheck.fields f s ExportCheck.Field.second =
+                                    ExportCheck.fields f t ExportCheck.Field.second) →
+                              (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.west →
+                                  ExportCheck.kept b ExportCheck.Field.west →
+                                    ExportCheck.fields f s ExportCheck.Field.west =
+                                      ExportCheck.fields f t ExportCheck.Field.west) →
+                                (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.request →
+                                    ExportCheck.kept b ExportCheck.Field.request →
+                                      ExportCheck.fields f s ExportCheck.Field.request =
+                                        ExportCheck.fields f t ExportCheck.Field.request) →
+                                  (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.label →
+                                      ExportCheck.kept b ExportCheck.Field.label →
+                                        ExportCheck.fields f s ExportCheck.Field.label =
+                                          ExportCheck.fields f t ExportCheck.Field.label) →
+                                    ExportCheck.command s = ExportCheck.command t)
+                        (fun same hu hv hw hr hc => ExportCheck.twoTests._proof_1_16 D s t hr) (Eq.symm h) same hu hv hw
+                        hr hc)
+                    (fun h_2 =>
+                      Eq.ndrec (motive := fun b =>
+                        (∀ (i : ExportCheck.Field),
+                            ExportCheck.kept ExportCheck.Group.drive i →
+                              ExportCheck.kept b i → ExportCheck.fields f s i = ExportCheck.fields f t i) →
+                          (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.first →
+                              ExportCheck.kept b ExportCheck.Field.first →
+                                ExportCheck.fields f s ExportCheck.Field.first =
+                                  ExportCheck.fields f t ExportCheck.Field.first) →
+                            (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.second →
+                                ExportCheck.kept b ExportCheck.Field.second →
+                                  ExportCheck.fields f s ExportCheck.Field.second =
+                                    ExportCheck.fields f t ExportCheck.Field.second) →
+                              (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.west →
+                                  ExportCheck.kept b ExportCheck.Field.west →
+                                    ExportCheck.fields f s ExportCheck.Field.west =
+                                      ExportCheck.fields f t ExportCheck.Field.west) →
+                                (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.request →
+                                    ExportCheck.kept b ExportCheck.Field.request →
+                                      ExportCheck.fields f s ExportCheck.Field.request =
+                                        ExportCheck.fields f t ExportCheck.Field.request) →
+                                  (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.label →
+                                      ExportCheck.kept b ExportCheck.Field.label →
+                                        ExportCheck.fields f s ExportCheck.Field.label =
+                                          ExportCheck.fields f t ExportCheck.Field.label) →
+                                    ExportCheck.command s = ExportCheck.command t)
+                        (fun same hu hv hw hr hc => ExportCheck.twoTests._proof_1_18 D f s t h hu hc) (Eq.symm h_2) same
+                        hu hv hw hr hc)
+                    (fun h =>
+                      Eq.ndrec (motive := fun b =>
+                        (∀ (i : ExportCheck.Field),
+                            ExportCheck.kept ExportCheck.Group.drive i →
+                              ExportCheck.kept b i → ExportCheck.fields f s i = ExportCheck.fields f t i) →
+                          (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.first →
+                              ExportCheck.kept b ExportCheck.Field.first →
+                                ExportCheck.fields f s ExportCheck.Field.first =
+                                  ExportCheck.fields f t ExportCheck.Field.first) →
+                            (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.second →
+                                ExportCheck.kept b ExportCheck.Field.second →
+                                  ExportCheck.fields f s ExportCheck.Field.second =
+                                    ExportCheck.fields f t ExportCheck.Field.second) →
+                              (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.west →
+                                  ExportCheck.kept b ExportCheck.Field.west →
+                                    ExportCheck.fields f s ExportCheck.Field.west =
+                                      ExportCheck.fields f t ExportCheck.Field.west) →
+                                (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.request →
+                                    ExportCheck.kept b ExportCheck.Field.request →
+                                      ExportCheck.fields f s ExportCheck.Field.request =
+                                        ExportCheck.fields f t ExportCheck.Field.request) →
+                                  (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.label →
+                                      ExportCheck.kept b ExportCheck.Field.label →
+                                        ExportCheck.fields f s ExportCheck.Field.label =
+                                          ExportCheck.fields f t ExportCheck.Field.label) →
+                                    ExportCheck.command s = ExportCheck.command t)
+                        (fun same hu hv hw hr hc => ExportCheck.twoTests._proof_1_16 D s t hr) (Eq.symm h) same hu hv hw
+                        hr hc)
+                    (Eq.refl b))
+                (Eq.symm h_1) same hu hv hw hr hc)
+            (fun h_1 =>
+              Eq.ndrec (motive := fun a =>
+                (∀ (i : ExportCheck.Field),
+                    ExportCheck.kept a i → ExportCheck.kept b i → ExportCheck.fields f s i = ExportCheck.fields f t i) →
+                  (ExportCheck.kept a ExportCheck.Field.first →
+                      ExportCheck.kept b ExportCheck.Field.first →
+                        ExportCheck.fields f s ExportCheck.Field.first =
+                          ExportCheck.fields f t ExportCheck.Field.first) →
+                    (ExportCheck.kept a ExportCheck.Field.second →
+                        ExportCheck.kept b ExportCheck.Field.second →
+                          ExportCheck.fields f s ExportCheck.Field.second =
+                            ExportCheck.fields f t ExportCheck.Field.second) →
+                      (ExportCheck.kept a ExportCheck.Field.west →
+                          ExportCheck.kept b ExportCheck.Field.west →
+                            ExportCheck.fields f s ExportCheck.Field.west =
+                              ExportCheck.fields f t ExportCheck.Field.west) →
+                        (ExportCheck.kept a ExportCheck.Field.request →
+                            ExportCheck.kept b ExportCheck.Field.request →
+                              ExportCheck.fields f s ExportCheck.Field.request =
+                                ExportCheck.fields f t ExportCheck.Field.request) →
+                          (ExportCheck.kept a ExportCheck.Field.label →
+                              ExportCheck.kept b ExportCheck.Field.label →
+                                ExportCheck.fields f s ExportCheck.Field.label =
+                                  ExportCheck.fields f t ExportCheck.Field.label) →
+                            ExportCheck.command s = ExportCheck.command t)
+                (fun same hu hv hw hr hc =>
+                  ExportCheck.Group.casesOn (motive := fun t_1 =>
+                    b = t_1 → ExportCheck.command s = ExportCheck.command t) b
+                    (fun h_2 =>
+                      Eq.ndrec (motive := fun b =>
+                        (∀ (i : ExportCheck.Field),
+                            ExportCheck.kept ExportCheck.Group.request i →
+                              ExportCheck.kept b i → ExportCheck.fields f s i = ExportCheck.fields f t i) →
+                          (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.first →
+                              ExportCheck.kept b ExportCheck.Field.first →
+                                ExportCheck.fields f s ExportCheck.Field.first =
+                                  ExportCheck.fields f t ExportCheck.Field.first) →
+                            (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.second →
+                                ExportCheck.kept b ExportCheck.Field.second →
+                                  ExportCheck.fields f s ExportCheck.Field.second =
+                                    ExportCheck.fields f t ExportCheck.Field.second) →
+                              (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.west →
+                                  ExportCheck.kept b ExportCheck.Field.west →
+                                    ExportCheck.fields f s ExportCheck.Field.west =
+                                      ExportCheck.fields f t ExportCheck.Field.west) →
+                                (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.request →
+                                    ExportCheck.kept b ExportCheck.Field.request →
+                                      ExportCheck.fields f s ExportCheck.Field.request =
+                                        ExportCheck.fields f t ExportCheck.Field.request) →
+                                  (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.label →
+                                      ExportCheck.kept b ExportCheck.Field.label →
+                                        ExportCheck.fields f s ExportCheck.Field.label =
+                                          ExportCheck.fields f t ExportCheck.Field.label) →
+                                    ExportCheck.command s = ExportCheck.command t)
+                        (fun same hu hv hw hr hc => ExportCheck.twoTests._proof_1_17 D f s t h hw hc) (Eq.symm h_2) same
+                        hu hv hw hr hc)
+                    (fun h_2 =>
+                      Eq.ndrec (motive := fun b =>
+                        (∀ (i : ExportCheck.Field),
+                            ExportCheck.kept ExportCheck.Group.request i →
+                              ExportCheck.kept b i → ExportCheck.fields f s i = ExportCheck.fields f t i) →
+                          (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.first →
+                              ExportCheck.kept b ExportCheck.Field.first →
+                                ExportCheck.fields f s ExportCheck.Field.first =
+                                  ExportCheck.fields f t ExportCheck.Field.first) →
+                            (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.second →
+                                ExportCheck.kept b ExportCheck.Field.second →
+                                  ExportCheck.fields f s ExportCheck.Field.second =
+                                    ExportCheck.fields f t ExportCheck.Field.second) →
+                              (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.west →
+                                  ExportCheck.kept b ExportCheck.Field.west →
+                                    ExportCheck.fields f s ExportCheck.Field.west =
+                                      ExportCheck.fields f t ExportCheck.Field.west) →
+                                (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.request →
+                                    ExportCheck.kept b ExportCheck.Field.request →
+                                      ExportCheck.fields f s ExportCheck.Field.request =
+                                        ExportCheck.fields f t ExportCheck.Field.request) →
+                                  (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.label →
+                                      ExportCheck.kept b ExportCheck.Field.label →
+                                        ExportCheck.fields f s ExportCheck.Field.label =
+                                          ExportCheck.fields f t ExportCheck.Field.label) →
+                                    ExportCheck.command s = ExportCheck.command t)
+                        (fun same hu hv hw hr hc => ExportCheck.twoTests._proof_1_18 D f s t h hu hc) (Eq.symm h_2) same
+                        hu hv hw hr hc)
+                    (fun h =>
+                      Eq.ndrec (motive := fun b =>
+                        (∀ (i : ExportCheck.Field),
+                            ExportCheck.kept ExportCheck.Group.request i →
+                              ExportCheck.kept b i → ExportCheck.fields f s i = ExportCheck.fields f t i) →
+                          (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.first →
+                              ExportCheck.kept b ExportCheck.Field.first →
+                                ExportCheck.fields f s ExportCheck.Field.first =
+                                  ExportCheck.fields f t ExportCheck.Field.first) →
+                            (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.second →
+                                ExportCheck.kept b ExportCheck.Field.second →
+                                  ExportCheck.fields f s ExportCheck.Field.second =
+                                    ExportCheck.fields f t ExportCheck.Field.second) →
+                              (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.west →
+                                  ExportCheck.kept b ExportCheck.Field.west →
+                                    ExportCheck.fields f s ExportCheck.Field.west =
+                                      ExportCheck.fields f t ExportCheck.Field.west) →
+                                (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.request →
+                                    ExportCheck.kept b ExportCheck.Field.request →
+                                      ExportCheck.fields f s ExportCheck.Field.request =
+                                        ExportCheck.fields f t ExportCheck.Field.request) →
+                                  (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.label →
+                                      ExportCheck.kept b ExportCheck.Field.label →
+                                        ExportCheck.fields f s ExportCheck.Field.label =
+                                          ExportCheck.fields f t ExportCheck.Field.label) →
+                                    ExportCheck.command s = ExportCheck.command t)
+                        (fun same hu hv hw hr hc => ExportCheck.twoTests._proof_1_19 D s t inputs hu hv) (Eq.symm h)
+                        same hu hv hw hr hc)
+                    (fun h =>
+                      Eq.ndrec (motive := fun b =>
+                        (∀ (i : ExportCheck.Field),
+                            ExportCheck.kept ExportCheck.Group.request i →
+                              ExportCheck.kept b i → ExportCheck.fields f s i = ExportCheck.fields f t i) →
+                          (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.first →
+                              ExportCheck.kept b ExportCheck.Field.first →
+                                ExportCheck.fields f s ExportCheck.Field.first =
+                                  ExportCheck.fields f t ExportCheck.Field.first) →
+                            (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.second →
+                                ExportCheck.kept b ExportCheck.Field.second →
+                                  ExportCheck.fields f s ExportCheck.Field.second =
+                                    ExportCheck.fields f t ExportCheck.Field.second) →
+                              (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.west →
+                                  ExportCheck.kept b ExportCheck.Field.west →
+                                    ExportCheck.fields f s ExportCheck.Field.west =
+                                      ExportCheck.fields f t ExportCheck.Field.west) →
+                                (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.request →
+                                    ExportCheck.kept b ExportCheck.Field.request →
+                                      ExportCheck.fields f s ExportCheck.Field.request =
+                                        ExportCheck.fields f t ExportCheck.Field.request) →
+                                  (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.label →
+                                      ExportCheck.kept b ExportCheck.Field.label →
+                                        ExportCheck.fields f s ExportCheck.Field.label =
+                                          ExportCheck.fields f t ExportCheck.Field.label) →
+                                    ExportCheck.command s = ExportCheck.command t)
+                        (fun same hu hv hw hr hc => ExportCheck.twoTests._proof_1_19 D s t inputs hu hv) (Eq.symm h)
+                        same hu hv hw hr hc)
+                    (Eq.refl b))
+                (Eq.symm h_1) same hu hv hw hr hc)
+            (fun h =>
+              Eq.ndrec (motive := fun a =>
+                (∀ (i : ExportCheck.Field),
+                    ExportCheck.kept a i → ExportCheck.kept b i → ExportCheck.fields f s i = ExportCheck.fields f t i) →
+                  (ExportCheck.kept a ExportCheck.Field.first →
+                      ExportCheck.kept b ExportCheck.Field.first →
+                        ExportCheck.fields f s ExportCheck.Field.first =
+                          ExportCheck.fields f t ExportCheck.Field.first) →
+                    (ExportCheck.kept a ExportCheck.Field.second →
+                        ExportCheck.kept b ExportCheck.Field.second →
+                          ExportCheck.fields f s ExportCheck.Field.second =
+                            ExportCheck.fields f t ExportCheck.Field.second) →
+                      (ExportCheck.kept a ExportCheck.Field.west →
+                          ExportCheck.kept b ExportCheck.Field.west →
+                            ExportCheck.fields f s ExportCheck.Field.west =
+                              ExportCheck.fields f t ExportCheck.Field.west) →
+                        (ExportCheck.kept a ExportCheck.Field.request →
+                            ExportCheck.kept b ExportCheck.Field.request →
+                              ExportCheck.fields f s ExportCheck.Field.request =
+                                ExportCheck.fields f t ExportCheck.Field.request) →
+                          (ExportCheck.kept a ExportCheck.Field.label →
+                              ExportCheck.kept b ExportCheck.Field.label →
+                                ExportCheck.fields f s ExportCheck.Field.label =
+                                  ExportCheck.fields f t ExportCheck.Field.label) →
+                            ExportCheck.command s = ExportCheck.command t)
+                (fun same hu hv hw hr hc =>
+                  ExportCheck.Group.casesOn (motive := fun t_1 =>
+                    b = t_1 → ExportCheck.command s = ExportCheck.command t) b
+                    (fun h =>
+                      Eq.ndrec (motive := fun b =>
+                        (∀ (i : ExportCheck.Field),
+                            ExportCheck.kept ExportCheck.Group.journal i →
+                              ExportCheck.kept b i → ExportCheck.fields f s i = ExportCheck.fields f t i) →
+                          (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.first →
+                              ExportCheck.kept b ExportCheck.Field.first →
+                                ExportCheck.fields f s ExportCheck.Field.first =
+                                  ExportCheck.fields f t ExportCheck.Field.first) →
+                            (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.second →
+                                ExportCheck.kept b ExportCheck.Field.second →
+                                  ExportCheck.fields f s ExportCheck.Field.second =
+                                    ExportCheck.fields f t ExportCheck.Field.second) →
+                              (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.west →
+                                  ExportCheck.kept b ExportCheck.Field.west →
+                                    ExportCheck.fields f s ExportCheck.Field.west =
+                                      ExportCheck.fields f t ExportCheck.Field.west) →
+                                (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.request →
+                                    ExportCheck.kept b ExportCheck.Field.request →
+                                      ExportCheck.fields f s ExportCheck.Field.request =
+                                        ExportCheck.fields f t ExportCheck.Field.request) →
+                                  (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.label →
+                                      ExportCheck.kept b ExportCheck.Field.label →
+                                        ExportCheck.fields f s ExportCheck.Field.label =
+                                          ExportCheck.fields f t ExportCheck.Field.label) →
+                                    ExportCheck.command s = ExportCheck.command t)
+                        (fun same hu hv hw hr hc => ExportCheck.twoTests._proof_1_16 D s t hr) (Eq.symm h) same hu hv hw
+                        hr hc)
+                    (fun h =>
+                      Eq.ndrec (motive := fun b =>
+                        (∀ (i : ExportCheck.Field),
+                            ExportCheck.kept ExportCheck.Group.journal i →
+                              ExportCheck.kept b i → ExportCheck.fields f s i = ExportCheck.fields f t i) →
+                          (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.first →
+                              ExportCheck.kept b ExportCheck.Field.first →
+                                ExportCheck.fields f s ExportCheck.Field.first =
+                                  ExportCheck.fields f t ExportCheck.Field.first) →
+                            (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.second →
+                                ExportCheck.kept b ExportCheck.Field.second →
+                                  ExportCheck.fields f s ExportCheck.Field.second =
+                                    ExportCheck.fields f t ExportCheck.Field.second) →
+                              (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.west →
+                                  ExportCheck.kept b ExportCheck.Field.west →
+                                    ExportCheck.fields f s ExportCheck.Field.west =
+                                      ExportCheck.fields f t ExportCheck.Field.west) →
+                                (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.request →
+                                    ExportCheck.kept b ExportCheck.Field.request →
+                                      ExportCheck.fields f s ExportCheck.Field.request =
+                                        ExportCheck.fields f t ExportCheck.Field.request) →
+                                  (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.label →
+                                      ExportCheck.kept b ExportCheck.Field.label →
+                                        ExportCheck.fields f s ExportCheck.Field.label =
+                                          ExportCheck.fields f t ExportCheck.Field.label) →
+                                    ExportCheck.command s = ExportCheck.command t)
+                        (fun same hu hv hw hr hc => ExportCheck.twoTests._proof_1_16 D s t hr) (Eq.symm h) same hu hv hw
+                        hr hc)
+                    (fun h =>
+                      Eq.ndrec (motive := fun b =>
+                        (∀ (i : ExportCheck.Field),
+                            ExportCheck.kept ExportCheck.Group.journal i →
+                              ExportCheck.kept b i → ExportCheck.fields f s i = ExportCheck.fields f t i) →
+                          (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.first →
+                              ExportCheck.kept b ExportCheck.Field.first →
+                                ExportCheck.fields f s ExportCheck.Field.first =
+                                  ExportCheck.fields f t ExportCheck.Field.first) →
+                            (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.second →
+                                ExportCheck.kept b ExportCheck.Field.second →
+                                  ExportCheck.fields f s ExportCheck.Field.second =
+                                    ExportCheck.fields f t ExportCheck.Field.second) →
+                              (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.west →
+                                  ExportCheck.kept b ExportCheck.Field.west →
+                                    ExportCheck.fields f s ExportCheck.Field.west =
+                                      ExportCheck.fields f t ExportCheck.Field.west) →
+                                (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.request →
+                                    ExportCheck.kept b ExportCheck.Field.request →
+                                      ExportCheck.fields f s ExportCheck.Field.request =
+                                        ExportCheck.fields f t ExportCheck.Field.request) →
+                                  (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.label →
+                                      ExportCheck.kept b ExportCheck.Field.label →
+                                        ExportCheck.fields f s ExportCheck.Field.label =
+                                          ExportCheck.fields f t ExportCheck.Field.label) →
+                                    ExportCheck.command s = ExportCheck.command t)
+                        (fun same hu hv hw hr hc => ExportCheck.twoTests._proof_1_19 D s t inputs hu hv) (Eq.symm h)
+                        same hu hv hw hr hc)
+                    (fun h =>
+                      Eq.ndrec (motive := fun b =>
+                        (∀ (i : ExportCheck.Field),
+                            ExportCheck.kept ExportCheck.Group.journal i →
+                              ExportCheck.kept b i → ExportCheck.fields f s i = ExportCheck.fields f t i) →
+                          (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.first →
+                              ExportCheck.kept b ExportCheck.Field.first →
+                                ExportCheck.fields f s ExportCheck.Field.first =
+                                  ExportCheck.fields f t ExportCheck.Field.first) →
+                            (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.second →
+                                ExportCheck.kept b ExportCheck.Field.second →
+                                  ExportCheck.fields f s ExportCheck.Field.second =
+                                    ExportCheck.fields f t ExportCheck.Field.second) →
+                              (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.west →
+                                  ExportCheck.kept b ExportCheck.Field.west →
+                                    ExportCheck.fields f s ExportCheck.Field.west =
+                                      ExportCheck.fields f t ExportCheck.Field.west) →
+                                (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.request →
+                                    ExportCheck.kept b ExportCheck.Field.request →
+                                      ExportCheck.fields f s ExportCheck.Field.request =
+                                        ExportCheck.fields f t ExportCheck.Field.request) →
+                                  (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.label →
+                                      ExportCheck.kept b ExportCheck.Field.label →
+                                        ExportCheck.fields f s ExportCheck.Field.label =
+                                          ExportCheck.fields f t ExportCheck.Field.label) →
+                                    ExportCheck.command s = ExportCheck.command t)
+                        (fun same hu hv hw hr hc => ExportCheck.twoTests._proof_1_19 D s t inputs hu hv) (Eq.symm h)
+                        same hu hv hw hr hc)
+                    (Eq.refl b))
+                (Eq.symm h) same hu hv hw hr hc)
+            (Eq.refl a) })
+theorem ExportCheck.ranking : ∀ (s : ExportCheck.State ExportCheck.limited),
+  ExportCheck.command s = 50 + 10 * s.v - s.u ∧
+    ExportCheck.index (ExportCheck.command s) = 30 + 6 * s.v - (6 * (s.u / 10) + s.u % 10) ∧
+      ExportCheck.index (ExportCheck.command s) ≤ 60 ∧
+        ExportCheck.input (60 - ExportCheck.index (ExportCheck.command s)) = 100 - ExportCheck.command s :=
+fun s =>
+  And.casesOn s.valid fun hu right =>
+    And.casesOn right fun hx hv =>
+      have first := id (id (Decidable.byContradiction fun a => ExportCheck.ranking._proof_1_1 s hu hv a));
+      have ceil := Decidable.byContradiction fun a => ExportCheck.ranking._proof_1_2 s hu hx hv first a;
+      have eq :=
+        id
+          (Eq.mpr
+            (id (congrArg (fun _a => ExportCheck.command s - 4 * _a = 30 + 6 * s.v - (6 * (s.u / 10) + s.u % 10)) ceil))
+            (Decidable.byContradiction fun a => ExportCheck.ranking._proof_1_3 s hu hx hv first ceil a));
+      ⟨first,
+        ⟨eq,
+          ⟨Decidable.byContradiction fun a => ExportCheck.ranking._proof_1_4 s hu hx hv eq a,
+            id
+              (have k := Decidable.byContradiction fun a => ExportCheck.ranking._proof_1_5 s hu hx hv eq a;
+              Decidable.byContradiction fun a => ExportCheck.ranking._proof_1_6 s hu hx hv first ceil eq k a)⟩⟩⟩
+theorem ExportCheck.thirtyOne : (∀ (q : Nat), ExportCheck.code q < 31) ∧
+  ExportCheck.Recovers ExportCheck.limited ExportCheck.code :=
+⟨fun q => Nat.mod_lt (ExportCheck.index q) (of_decide_eq_true (id (Eq.refl true))),
+  (ExportCheck.twoTests ExportCheck.limited ExportCheck.code).mpr fun s t same hc =>
+    And.casesOn (ExportCheck.ranking s) fun hs right =>
+      And.casesOn right fun es right =>
+        And.casesOn right fun bs invs =>
+          And.casesOn (ExportCheck.ranking t) fun ht right =>
+            And.casesOn right fun et right =>
+              And.casesOn right fun bt invt =>
+                have us := ExportCheck.atMostThirty✝ s;
+                have ut := ExportCheck.atMostThirty✝ t;
+                have vs := s.valid.right.right;
+                have vt := t.valid.right.right;
+                have eq :=
+                  Or.casesOn same
+                    (fun h =>
+                      Decidable.byContradiction fun a =>
+                        ExportCheck.thirtyOne._proof_1_1 s t hc
+                          (Eq.mp
+                            (congrArg
+                              (fun _a =>
+                                ExportCheck.index (ExportCheck.command s) = 30 + 6 * s.v - (6 * (_a / 10) + _a % 10))
+                              h)
+                            es)
+                          bs ht et bt ut vs vt a)
+                    fun h =>
+                    Decidable.byContradiction fun a =>
+                      ExportCheck.thirtyOne._proof_1_2 s t hc
+                        (Eq.mp
+                          (congrArg
+                            (fun _a =>
+                              ExportCheck.index (ExportCheck.command s) = 30 + 6 * _a - (6 * (s.u / 10) + s.u % 10))
+                            h)
+                          es)
+                        bs ht et bt us ut vt a;
+                Decidable.byContradiction fun a =>
+                  ExportCheck.thirtyOne._proof_1_3 s t hc hs es
+                    (Eq.mp (congrArg (fun _a => ExportCheck.input (60 - _a) = 100 - ExportCheck.command s) eq) invs) ht
+                    et bt invt us ut vs vt eq a⟩
+theorem ExportCheck.needThirtyOne : ∀ (f : Nat → Nat),
+  ExportCheck.Recovers ExportCheck.limited f →
+    ∀ (i j : Fin 31), f (50 - ExportCheck.input ↑i) = f (50 - ExportCheck.input ↑j) → i = j :=
+fun f h i j equal =>
+  have same :=
+    (ExportCheck.twoTests ExportCheck.limited f).mp h (ExportCheck.atZero✝ i) (ExportCheck.atZero✝ j) (Or.inr rfl);
+  have eq :=
+    Eq.mp
+      (congrArg (fun _a => f (50 - ExportCheck.input ↑i) = f _a → 50 - ExportCheck.input ↑i = _a)
+        (ExportCheck.fromZero✝ j))
+      (Eq.mp
+        (congrArg
+          (fun _a =>
+            f _a = f (ExportCheck.command (ExportCheck.atZero✝ j)) → _a = ExportCheck.command (ExportCheck.atZero✝ j))
+          (ExportCheck.fromZero✝ i))
+        same)
+      equal;
+  Fin.ext (Decidable.byContradiction fun a => ExportCheck.needThirtyOne._proof_1_1 f i j eq a)
+theorem ExportCheck.lowBits : (ExportCheck.Recovers ExportCheck.limited fun n => n % 64) ∧
+  ¬ExportCheck.Recovers ExportCheck.limited fun n => n % 32 :=
+⟨(ExportCheck.twoTests ExportCheck.limited fun n => n % 64).mpr fun s t same hc =>
+    have hs := (ExportCheck.ranking s).left;
+    have ht := (ExportCheck.ranking t).left;
+    And.casesOn s.valid fun us right =>
+      And.casesOn right fun left vs =>
+        And.casesOn t.valid fun ut right =>
+          And.casesOn right fun left vt =>
+            id
+              (fun hc =>
+                Decidable.byContradiction fun a => ExportCheck.lowBits._proof_1_1 s t same hs ht us vs ut vt hc a)
+              hc,
+  fun h =>
+  have falseEq :=
+    (ExportCheck.twoTests ExportCheck.limited fun n => n % 32).mp h
+      { u := 0, v := 0, valid := id (of_decide_eq_true (id (Eq.refl true))) }
+      { u := 32, v := 0, valid := id (of_decide_eq_true (id (Eq.refl true))) } (Or.inr rfl)
+      (of_decide_eq_true (id (Eq.refl true)));
+  of_decide_eq_true (id (Eq.refl true)) falseEq⟩
+theorem ExportCheck.fiftyTwo : (∀ (q : Nat), ExportCheck.reserve q < 52) ∧
+  ExportCheck.Recovers ExportCheck.broad ExportCheck.reserve :=
+⟨fun q =>
+  id
+    (Decidable.casesOn (instDecidableEqNat q 100)
+      (fun h =>
+        Eq.mpr (id (congrFun' (congrArg LT.lt (if_neg h)) 52))
+          (Decidable.byContradiction fun a => ExportCheck.fiftyTwo._proof_1_2 q a))
+      fun h =>
+      Eq.mpr (id (congrFun' (congrArg LT.lt (if_pos h)) 52))
+        (Decidable.byContradiction fun a => ExportCheck.fiftyTwo._proof_1_1 q a)),
+  (ExportCheck.twoTests ExportCheck.broad ExportCheck.reserve).mpr fun s t same hc =>
+    And.casesOn s.valid fun us vs =>
+      And.casesOn t.valid fun ut vt =>
+        id
+          (id
+            (Decidable.casesOn (instDecidableEqNat (min 100 (50 + 10 * s.v - s.u)) 100)
+              (fun h =>
+                Decidable.casesOn (instDecidableEqNat (min 100 (50 + 10 * t.v - t.u)) 100)
+                  (fun h_1 =>
+                    Decidable.byContradiction fun a =>
+                      ExportCheck.fiftyTwo._proof_1_6 s t same us vs ut vt h h_1
+                        (Eq.mp (congrArg (Eq (min 100 (50 + 10 * s.v - s.u) % 51)) (if_neg h_1))
+                          (Eq.mp
+                            (congrFun' (congrArg Eq (if_neg h))
+                              (if min 100 (50 + 10 * t.v - t.u) = 100 then 51 else min 100 (50 + 10 * t.v - t.u) % 51))
+                            hc))
+                        a)
+                  fun h_1 =>
+                  Decidable.byContradiction fun a =>
+                    ExportCheck.fiftyTwo._proof_1_5 s t
+                      (Eq.mp (congrArg (Eq (min 100 (50 + 10 * s.v - s.u) % 51)) (if_pos h_1))
+                        (Eq.mp
+                          (congrFun' (congrArg Eq (if_neg h))
+                            (if min 100 (50 + 10 * t.v - t.u) = 100 then 51 else min 100 (50 + 10 * t.v - t.u) % 51))
+                          hc)))
+              fun h =>
+              Decidable.casesOn (instDecidableEqNat (min 100 (50 + 10 * t.v - t.u)) 100)
+                (fun h_1 =>
+                  Decidable.byContradiction fun a =>
+                    ExportCheck.fiftyTwo._proof_1_4 s t
+                      (Eq.mp (congrArg (Eq 51) (if_neg h_1))
+                        (Eq.mp
+                          (congrFun' (congrArg Eq (if_pos h))
+                            (if min 100 (50 + 10 * t.v - t.u) = 100 then 51 else min 100 (50 + 10 * t.v - t.u) % 51))
+                          hc)))
+                fun h_1 => Decidable.byContradiction fun a => ExportCheck.fiftyTwo._proof_1_3 s t h h_1 a))⟩
+theorem ExportCheck.needFiftyTwo : ∀ (f : Nat → Nat),
+  ExportCheck.Recovers ExportCheck.broad f → (∀ (i j : Fin 51), f ↑i = f ↑j → i = j) ∧ ∀ (i : Fin 51), f ↑i ≠ f 100 :=
+fun f h =>
+  have rule := (ExportCheck.twoTests ExportCheck.broad f).mp h;
+  ⟨fun i j =>
+    have e := rule (ExportCheck.low✝ i) (ExportCheck.low✝ j) (Or.inr rfl);
+    fun h' =>
+    Fin.ext
+      (Eq.mp (congrArg (fun _a => f ↑i = f _a → ↑i = _a) (ExportCheck.fromLow✝ j))
+        (Eq.mp
+          (congrArg
+            (fun _a =>
+              f _a = f (ExportCheck.command (ExportCheck.low✝ j)) → _a = ExportCheck.command (ExportCheck.low✝ j))
+            (ExportCheck.fromLow✝ i))
+          e)
+        h'),
+    fun i eq =>
+    have e := rule (ExportCheck.low✝ i) (ExportCheck.high✝ i) (Or.inl rfl);
+    have this :=
+      Eq.mp (congrArg (fun _a => f ↑i = f _a → ↑i = _a) (ExportCheck.fromHigh✝ i))
+        (Eq.mp
+          (congrArg
+            (fun _a =>
+              f _a = f (ExportCheck.command (ExportCheck.high✝ i)) → _a = ExportCheck.command (ExportCheck.high✝ i))
+            (ExportCheck.fromLow✝ i))
+          e)
+        eq;
+    ExportCheck.needFiftyTwo._proof_1_1 f i this⟩
+theorem ExportCheck.outside : (¬ExportCheck.Recovers ExportCheck.broad fun n => n % 64) ∧
+  ¬ExportCheck.Recovers ExportCheck.broad ExportCheck.code :=
+⟨fun h =>
+  have falseEq :=
+    (ExportCheck.twoTests ExportCheck.broad fun n => n % 64).mp h
+      { u := 14, v := 0, valid := id (of_decide_eq_true (id (Eq.refl true))) }
+      { u := 14, v := 7, valid := id (of_decide_eq_true (id (Eq.refl true))) } (Or.inl rfl)
+      (of_decide_eq_true (id (Eq.refl true)));
+  of_decide_eq_true (id (Eq.refl true)) falseEq,
+  fun h =>
+  have falseEq :=
+    (ExportCheck.twoTests ExportCheck.broad ExportCheck.code).mp h
+      { u := 1, v := 0, valid := id (of_decide_eq_true (id (Eq.refl true))) }
+      { u := 1, v := 6, valid := id (of_decide_eq_true (id (Eq.refl true))) } (Or.inl rfl)
+      (of_decide_eq_true (id (Eq.refl true)));
+  of_decide_eq_true (id (Eq.refl true)) falseEq⟩

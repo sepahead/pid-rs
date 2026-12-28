@@ -1,0 +1,26 @@
+{
+  "schema": "pid-rs/spiking-readout-audit-1",
+  "date_utc": "2026-12-28",
+  "scope": "Supplementary retrospective checks on the existing recordings. Written during collection after training and after the first clean runs began. No change of launch rules, objectives, stopping rule, tie breaks or primary outcomes. Preserve original outcomes. Do not select or refit a policy.",
+  "revision": "bec2fb161356dd8b2a5d9e91bf917196d035f33525127a1aa77408f9ba65902c",
+  "evaluation": "d438c74389b6b2ba3f6c6dcbe5579319294ffa32d563bbc84287aa1515323f32",
+  "initial_commitments": {
+    "3.11.0": {
+      "training_inputs": "5a76ba46f09f4bc217e033cb32621d58bf175f4a97db6196620274c5f13f861d",
+      "training_receipts": "d7c5ed575c92de417115021f548ae3c90e2f9e74ada4e97f9362358b7f9fa593"
+    },
+    "3.10.0": {
+      "training_inputs": "fdba38f87e050e7e56db7e0217677e1888b94672d9fa712510073dbefa2d5bcd",
+      "training_receipts": "891abf29a522c481c83671b5a2510b2a683847e4e2c6105fffee89eb67e23595"
+    }
+  },
+  "evidence": "Two reviews on the same training inputs preceded this extension. Both read the pinned model and the training code. They independently reproduced the winning settings. One also inspected the raw sessions for the first start in each runtime, and one found a strict reversal on the training grid. These are exploratory checks without a separate human reviewer or new observations.",
+  "predicates": [
+    "Independently reconstruct the filter on every retained physical path. Use the covariance recursions from the source with the scalar simplification for the diagonal axes. Compare the prior observation, all hidden predictions, innovations, innovation covariance and normalized squared innovations, deletion, starts and final estimates to absolute 1e-10 in the recorded units. Give extra tests near gaps and false positive controls. No general calibration claim.",
+    "Check time bins at and just beyond each limit. Reproduce the counts from direct NEST calls in the main route. Check the distinct sender and time digest from that second route and re-execute that route on fresh directories. Never infer identity of individual event streams from aggregate counts.",
+    "Verify the two possible quantization ties and adjacent values. Check actual tie cases, every fixed trained rule and the ranking reversals for all pairs. Test missing and changed fields, altered masks and decision or estimate changes on public observations. Keep the weaker predicates and state their limits.",
+    "Check mirror symmetry, all starts, no overlap of starts across the split, agreement of equal policies and agreement of the drop and mask physical paths through the first restart. A comparison of a case with its mirror is descriptive. Report exceptions without removal. Verify trajectory statistics by another calculation.",
+    "Compare every retained commitment including the full run inputs and receipts to the actual bytes and independently count records. Require complete checks in ordinary and optimized Python. Record external budgets across the campaign. Do not reuse the output of a failed check as evidence."
+  ],
+  "budget": "Use the same imported tools and raw material. No new closed-loop runs. One separate direct neural replay for each trajectory with the original duration limit, up to three corrected verification attempts. Keep temporary output in an unused path. Retain the parent campaign budget. No promotion or formal status from this check."
+}

@@ -13,7 +13,15 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 OLD = "a2ea26824557068077a73aea59deb6fbeee6148386b43d4d28757877c5e65c9a"
-NEW = "94d302bc40b28b04de39391979f41d6d1136438d366885f322f42f8124c5ca13"
+PREVIOUS = "94d302bc40b28b04de39391979f41d6d1136438d366885f322f42f8124c5ca13"
+NEW = "9ad261cccf2bcd2f3f06c57e215ea1e166ab16ce0e790746cb99dd0448eb405e"
+DECISIONS = {
+    "G14": ["proposition", "A smaller disagreement bound can select a rule with more errors", "R,X,L,E"],
+    "G15": ["proposition", "Error prices, averaging and advance knowledge can reverse a choice", "R,X,L,E"],
+    "J6": ["theorem", "When intersections of surviving fields determine the target", "R,L"],
+    "J7": ["proposition", "Minimum extra labels for recovering a requested acceleration", "R,L,E"],
+    "J8": ["proposition", "Which command reports can be resolved without an extra label", "R,L,E"],
+}
 ORDER = ("theorem", "proposition", "lemma", "corollary")
 STUDIES = ("statement-proofs", "statement-proofs/extensions", "component-bounds")
 SITES = (("Applications", "Changed"), ("Checks", "ExtWrong"), ("BoxChecks", "BoxWrong"))
@@ -133,7 +141,7 @@ def selection(old, new):
     require(digest(old) == OLD, "initial statement list")
     prior = read_rows(old)
     current = read_rows(new)
-    require(len(prior) == 94 and len(current) == 98 and len(MARKED) == 23, "scope")
+    require(len(prior) == 94 and len(current) == 103 and len(MARKED) == 23, "scope")
     require(list(prior) == [k for k in current if k in prior], "original positions")
     for key, (kind, title, labels) in prior.items():
         flags = labels.split(",")
@@ -144,6 +152,13 @@ def selection(old, new):
     kinds = ("theorem", "theorem", "proposition", "corollary")
     for i, (kind, title) in enumerate(zip(kinds, ADDITIONS, strict=True), 12):
         require(current.get("A" + str(i)) == [kind, title, "R,L,E"], "new entry " + str(i))
+    for code, row in DECISIONS.items():
+        require(current.get(code) == row, "decision " + code)
+    before = json.loads(new)
+    del before["J"]["statements"][5:]
+    del before["G"]["statements"][13:]
+    restored = (json.dumps(before, ensure_ascii=False, indent=2) + "\n").encode()
+    require(digest(restored) == PREVIOUS, "previous 98 entries")
     require(digest(new) == NEW, "current statement list")
     return current
 
@@ -285,7 +300,7 @@ def audit(old, new, main, details, write=False, controls=False):
         path.write_text(expected)
     actual = path.read_bytes().decode()
     provisions(main, details, actual, expected, totals)
-    print("98 selected statements, 23 entries mapped to 79 direct and 79 changed uses")
+    print("103 selected statements, 23 entries mapped to 79 direct and 79 changed uses")
     print("568 names including 393 theorem declarations, 36 contradictions and 24 examples per solver")
     print("Stored records only. No compiler, kernel or solver execution.")
     if controls:
@@ -320,6 +335,14 @@ def adversarial(old, new, main, details, actual, expected, totals, calls):
     d["A"]["statements"][11], d["A"]["statements"][12] = (
         d["A"]["statements"][12], d["A"]["statements"][11])
     refuse("new entry 12", selection, old, json.dumps(d).encode())
+    for code in DECISIONS:
+        d = json.loads(new)
+        row = d[code[0]]["statements"][int(code[1:])-1]
+        row[2] = row[2].replace(",L", "")
+        refuse("decision " + code, selection, old, json.dumps(d).encode())
+    d = json.loads(new)
+    d["G"]["topic"] += " "
+    refuse("previous 98 entries", selection, old, json.dumps(d).encode())
     for spec, root, index, clean, altered, log, a, b in calls:
         def bad(msg, x=spec, s=clean, t=altered, u=log):
             refuse(msg, associate, x, root, index, s, t, u, a, b)
@@ -341,7 +364,7 @@ def adversarial(old, new, main, details, actual, expected, totals, calls):
            actual, expected, totals)
     refuse("printed uses", provisions, main, details, actual.replace("before_iff", "before"),
            expected, totals)
-    require(count == 27, "control roster")
+    require(count == 33, "control roster")
     print(count, "changes rejected for their stated reasons")
 
 

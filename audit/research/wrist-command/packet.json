@@ -1,0 +1,121 @@
+{
+  "schema": "pid-rs/wrist-command/1",
+  "date_utc": "2026-12-28",
+  "status": "retrospective-public-exploration",
+  "project": "ffb2168bca9fc6683349d9621639403dee51800f",
+  "study": "audit/research/wrist-command",
+  "sources": {
+    "crebain": "89ef72fe93ef155a39794dee6f580e0a23848308",
+    "ncp": "52716db0f7448b1caf7ddc1bb9ddd788d34f69a0",
+    "rust": "1.91.1",
+    "macos_arch": "arm64",
+    "runtimes": [
+      {
+        "nest": "3.11.0",
+        "python": "3.11.15"
+      },
+      {
+        "nest": "3.10.0",
+        "python": "3.14.10"
+      }
+    ],
+    "crebain_files": {
+      "test_routes.py": "16f88db669a9c1326f7b2df987220b7efa4ff4d39e557a74cd7cb1b17e441417",
+      "route_plan.py": "11ce10fba743031ac0ebf3419da2247f6655c49aa34aa9076b5ca74adfcb3d77",
+      "routes.py": "d75963d250df13412779d4cb59b2a508acac13f43914f762812866f5248fb241",
+      "exchange.py": "a6c9fbfc2f04b559c00fadc4ff58deae1124b1db0a6b786ad064deef96c8e8ee",
+      "spikes.py": "aa777ff5837bfad4e90f29a63a0e030a2333362ee56b4066a3c2c202a8a87ea8",
+      "examples/many-to-many.json": "5d356990456a05b81ec61397e178a31018b8f9cbf4ffe8bbc0603a00150dbfff"
+    },
+    "body_sha256": "95fad6c108dc895c07075dd99a73026fac339ceec675a3e6829a9c9cdafce6b7",
+    "iaf_psc_alpha_cpp_sha256": {
+      "3.10": "8bbce9465f288bd9bc710ddc432a86a3b9d9d2ed42fe92569a662ea3318f90a6",
+      "3.11": "cbce95c855dbedcfe78752aaecbd1b9113a5ab845caa51e858981e904b7a83d3"
+    },
+    "prior_material": {
+      "plan": "4d7a10de1f876d3cac22d97bfa34a1f14e41f7766d7740586f943c0a6a0d54b6",
+      "inputs_sha256": "42bd0c44be193cc9ff1e1d42cc4d2edf71762549dccf7b6a7c054c8761a315ea",
+      "lean": "31d0774831364b8dcbea081936eaf1f1a0f80e7e9270679624461e2bb2370cbf",
+      "reader": "d59bc326c55acbbdee645120c0f82d087a644108c32bd742a5210a76e906e50a",
+      "exports": "bea27524f99504982f6d97fe1e0b37fd1ee3ed242fb1ce74b0706f75f8058f76",
+      "projection": "6f92fbc67592c9939d4f406a64ad1d156e578a2d446e18ed6a667e7829245b1f"
+    }
+  },
+  "claim": "For the specified normalized projection the broad, independent u=0..50 and v=0..10 case requires and admits 52 extra symbols. With x,y at most five it requires and admits 31. Show sufficient dynamics conditions and test reachability. No assurance credit for hidden data, selection, binary refinement or physical performance.",
+  "model": "A clean row is (u=min(50,x+10z),v=min(10,y),w=v,q=min(100,50-u+10v),c=f(q)). x,y count drive cells 0,1 and z both brake cells in the same completed window. One arbitrary replacement in (u,v), (v,w), (q), or (c) including unchanged fields. Trusted routing and alignment. Only these five integer fields available to decoder. For narrow clean rows use x,y=0..5, z=0..10, also test broad replacement ranges. Reject impossible rows.",
+  "definitions": "Use the surviving intersections of pid-rs reading/decisions.md. Compare each distinct target at fixed u and fixed v. Broad f(100)=51 else q mod 51. Narrow f(q)=(q - 4*ceil(q/10)) mod 31. Test raw and ranked truncation, all plain moduli, projection of single bits, lossless rank, signs, controls and common failures. Test spread of at most five spikes per half-open 200-step window under at least 20 skipped and 20 active steps per new spike. Upper recurrence U(0)=0, U(k+1)=ceil(991 U(k)/1000)+841 microvolts, threshold 15000.",
+  "limits": {
+    "simulation_hours": 4,
+    "simulations_per_version": 196,
+    "readback_hours": 3,
+    "study_gib": 12,
+    "formal_hours": 3,
+    "formal_single_seconds": 600,
+    "failed_revisions_per_launch_stage": 6
+  },
+  "tick_ms": 20,
+  "first_window": {
+    "steps": 1,
+    "currents_by_count_pa": [
+      0,
+      600,
+      800,
+      1100,
+      1500,
+      2000
+    ],
+    "construction": "Enumerate z=0..4,x=0..5 or z=5,x=0. Cross y=0..5. For brake set first count z and second 0. Set trim current to 0. Check count and timestamps before 19 ms inclusive."
+  },
+  "paired": {
+    "steps": 64,
+    "inputs_pa": [
+      [
+        0,
+        1200,
+        900,
+        600,
+        1100
+      ],
+      [
+        2000,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2000,
+        0,
+        0,
+        2000
+      ],
+      [
+        2000,
+        0,
+        2000,
+        2000,
+        1200
+      ],
+      [
+        1200,
+        1600,
+        0,
+        900,
+        600
+      ]
+    ],
+    "seeds": [
+      20261228,
+      20261229,
+      20261230,
+      20261231,
+      20261232
+    ],
+    "draw": "random.Random(seed), five randrange(0,2001,100) calls per seed, same on both versions. Recheck reported records. Rerun. No statistical extrapolation."
+  },
+  "permitted": "Python standard library, pinned simulator and NCP SDK dependencies, local study modules, Lean 4.33.0 (Std only; propext, Classical.choice, Quot.sound allowed), Lean 4.35.0 for prior R1, Rust standard library for checks and explicit solver versions in separate replay records. Trust stock binaries, stable sources, recordings, local clocks and operating system conditionally. No edits to external inputs, no network during runs, no hardware.",
+  "scope": "Candidates confined to the study directory and separate new local output directories. Judge: independent derivation, count and event comparisons, replay and negative controls on fixed inputs in both ordinary and optimized Python. Shared machine, dependencies, author and custody. Prior summaries, support and proposed solution exposed. Treat deterministic checks as development evidence only.",
+  "selection": "No fit. One planned code per support plus listed controls. Keep counterexamples even when no fault occurs. Never drop a failed run. No averaging discrete correctness. Test all runs and both releases.",
+  "acceptance": "All expected shapes, observations, verified capture, source versions, command and journal, decoder and simulator projections, direct fault enumeration, bounds and exact negative controls must match their declared scope. Require no unexpected axiom, warnings, skips, or diagnostics. Stop affected attempt on mismatch, partial set, timeout or drift, keep failure and rerun corrected code under new ID. Record an unexpected empirical outcome as such. Use a new protocol for changed claims."
+}

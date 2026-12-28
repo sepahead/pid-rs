@@ -1,0 +1,51 @@
+Bad.lean:3:32: error: Tactic `decide` proved that the proposition
+  stored 0 0 = 31
+is false
+Bad.lean:4:30: error: Tactic `decide` proved that the proposition
+  input 30 = 49
+is false
+Bad.lean:5:54: error: Tactic `decide` proved that the proposition
+  possible [(0, 0), (1, 0)] 1 0 50 = false
+is false
+Bad.lean:6:47: error: Tactic `decide` proved that the proposition
+  available [(1, 0)] 1 0 1 = true
+is false
+Bad.lean:7:52: error: Tactic `decide` proved that the proposition
+  decode [(1, 0)] 1 0 0 100 = some 100
+is false
+Bad.lean:8:57: error: Tactic `decide` proved that the proposition
+  decode [(1, 0), (1, 6)] 1 0 0 100 = some 49
+is false
+Bad.lean:9:56: error: Tactic `decide` proved that the proposition
+  decode [(1, 0), (0, 0)] 1 0 0 50 = some 50
+is false
+Bad.lean:10:45: error: Tactic `decide` proved that the proposition
+  decode [] 1 0 0 49 = some 49
+is false
+Bad.lean:11:52: error: Tactic `decide` proved that the proposition
+  (List.filter constant grid).length = 197
+is false
+Bad.lean:12:44: error: Tactic `decide` proved that the proposition
+  classify 4 2 4 (-1) 0 = neg
+is false
+Bad.lean:13:44: error: Tactic `decide` proved that the proposition
+  classify 4 2 3 (-1) 0 = pos
+is false
+Bad.lean:14:38: error: Tactic `decide` proved that the proposition
+  errors idle idle = 10
+is false
+Bad.lean:15:35: error: Tactic `decide` proved that the proposition
+  errors neg pos = 4
+is false
+Bad.lean:16:65: error: Tactic `decide` proved that the proposition
+  combined small 187 191 < combined lookup 187 191
+is false
+Bad.lean:17:68: error: Tactic `decide` proved that the proposition
+  combined small 641 631 < combined variation 641 631
+is false
+Bad.lean:18:57: error: Tactic `decide` proved that the proposition
+  combined lookup 1 1 < combined small 1 1
+is false
+Bad.lean:19:59: error: Tactic `decide` proved that the proposition
+  combined small 9 10 < combined lookup 9 10
+is false

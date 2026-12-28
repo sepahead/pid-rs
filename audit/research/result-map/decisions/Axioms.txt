@@ -1,0 +1,14 @@
+'Application.rankSuffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Application.needDistinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Application.sentTest' depends on axioms: [propext, Quot.sound]
+'Application.recomputeTest' depends on axioms: [propext, Quot.sound]
+'Application.onlyOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Application.sharpRetention' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Application.gridSize' does not depend on any axioms
+'Application.threshold' depends on axioms: [propext, Quot.sound]
+'Application.differentOptima' depends on axioms: [propext, Quot.sound]
+'Application.earlier' depends on axioms: [propext, Quot.sound]
+'Application.later' depends on axioms: [propext, Quot.sound]
+'Application.weightInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Application.ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Application.changeOfOrder' does not depend on any axioms

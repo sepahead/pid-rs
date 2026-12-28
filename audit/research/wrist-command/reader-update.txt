@@ -1,0 +1,148 @@
+--- a/decision.py
++++ b/decision.py
+@@ -5,0 +6 @@
++from fractions import Fraction
+@@ -60,0 +62,41 @@
++def frozen_rows(rows, width=5):
++    """Snapshot each finite row as it arrives, even if a generator reuses its buffer."""
++    result = []
++    for r in rows:
++        need(type(r) in (tuple, list) and len(r) == width, "row")
++        values = tuple(r)
++        need(all(type(k) is int and k >= 0 for k in values), "row")
++        result.append(values)
++    need(result, "empty design")
++    return tuple(result)
++
++
++def projections(subsets):
++    """No tests is an error. One empty set still tests whether the target is constant."""
++    result = []
++    for s in subsets:
++        subset = tuple(s)
++        need(all(type(k) is int and k in ALL for k in subset), "group")
++        result.append(tuple(sorted(set(subset))))
++    need(result, "no groups")
++    return tuple(result)
++
++
++def clean_rows(rows, sizes):
++    frozen = frozen_rows(rows, len(sizes))
++    labels = {}
++    for row in frozen:
++        u, v, w, q = row[:4]
++        need(all(k < n for k, n in zip(row, sizes, strict=True))
++             and v == w and q == min(100, 50-u+10*v), "model")
++        if len(row) == 5:
++            need(labels.setdefault((u, v), row[4]) == row[4], "label")
++    return frozen
++
++
++def report_fields(row, sizes):
++    need(type(row) is tuple and len(row) == len(sizes) and
++         all(type(v) is int and 0 <= v < size
++             for v, size in zip(row, sizes, strict=True)), "field")
++
++
+@@ -61,0 +104 @@
++    rows = frozen_rows(rows)
+@@ -63 +106 @@
+-    for group in subsets:
++    for group in projections(subsets):
+@@ -75,0 +119 @@
++    groups = projections(groups)
+@@ -84 +128 @@
+-        need(rows and symbols > 0, "empty design")
++        need(type(symbols) is int and symbols > 0, "symbols")
+@@ -86,2 +130,4 @@
+-        self.lookup = tables(rows, SURVIVE)
+-        need(unique(rows, SURVIVE), "known group insufficient")
++        self.rows = clean_rows(rows, self.sizes)
++        self.lookup = tables(self.rows, SURVIVE)
++        need(all(len(options) == 1 for index in self.lookup for options in index.values()),
++             "known group insufficient")
+@@ -89,0 +136 @@
++        report_fields(row, self.sizes)
+@@ -96,2 +142,0 @@
+-        need(type(row) is tuple and len(row) == 5 and
+-             all(type(v) is int and 0 <= v < size for v, size in zip(row, self.sizes)), "field")
+@@ -105,0 +151 @@
++    rows = reader.rows
+@@ -118 +164 @@
+-                possible = reader.candidates(fields)
++                possible = reader.candidates(tuple(fields))
+@@ -120 +166,5 @@
+-                conflicts += int(len(possible) > 1)
++                if len(possible) > 1:
++                    refuse("ambiguous", lambda: reader.recover(tuple(fields)))
++                    conflicts += 1
++                else:
++                    need(reader.recover(tuple(fields)) == row[3], "wrong recovery")
+@@ -128,0 +179 @@
++    rows = frozen_rows(rows)
+@@ -137 +188 @@
+-        return _score(rows, groups)
++        return _score(frozen_rows(rows), projections(groups))
+@@ -250,0 +302,4 @@
++    shared = {"absent", "sign", "raw5", "raw6", "mod51", "reserve", "copy"}
++    expected = {"limited": shared | {"rank", "rank31", "rank32"}, "broad": shared}
++    for domain, names in expected.items():
++        need(set(results[domain]["codes"]) == names, "Rust comparison roster")
+@@ -265 +320,2 @@
+-                need(count == record["different_command_conflicts"], "Rust pair count")
++                need(type(record["different_command_conflicts"]) is int and
++                     count == record["different_command_conflicts"] >= 0, "Rust pair count")
+@@ -269 +325,4 @@
+-                    need(actual.is_finite() and abs(actual-Decimal(direct[field])) <= Decimal("1e-10"),
++                    reported = Decimal(direct[field])
++                    need(all(x.is_finite() and abs(x.as_tuple().exponent) <= 5000
++                             for x in (actual, reported)) and
++                         abs(Fraction(actual) - Fraction(reported)) <= Fraction(1, 10**10),
+--- a/boundary.py
++++ b/boundary.py
+@@ -13 +13 @@
+-from decision import Decoder, refuse
++from decision import Decoder, clean_rows, refuse, report_fields
+@@ -72,0 +73,2 @@
++    sizes = (51, 11, 11, 101)
++
+@@ -73,0 +76 @@
++        rows = clean_rows(rows, self.sizes)
+@@ -77 +80,2 @@
+-        require(rows and all(v == w and q == command(u, v) for u, v, w, q in rows), "model")
++        require(len(self.pairs) == len(set(rows)) and
++                all(v == w and q == command(u, v) for u, v, w, q in rows), "model")
+@@ -79,0 +84 @@
++        report_fields(record, self.sizes)
+@@ -94 +99 @@
+-def audit(rows, scheme, decoders, size):
++def audit(rows, scheme, decoders, size, names):
+@@ -96 +101,14 @@
+-    clean = rows if scheme in ("all", "donor") else [r for track in rows for r in track]
++    require(type(size) is int and size > 0 and decoders, "empty audit")
++    require(tuple(decoders) == names, "decoder roster")
++    require(scheme in ("all", "donor", "one", "any"), "replacement scheme")
++    if scheme in ("all", "donor"):
++        rows = clean = clean_rows(rows, Partial.sizes)
++    else:
++        rows = tuple(clean_rows(track, Partial.sizes) for track in rows)
++        clean = [r for track in rows for r in track]
++    require(clean, "empty design")
++    support = {(u, v) for u, v, _, _ in clean}
++    for rule in decoders.values():
++        require(support <= rule.pairs, "missing clean pair")
++        if scheme == "all":
++            require(support == rule.pairs, "wrong support")
+@@ -105,0 +124 @@
++    require(len(set(policies)) == len(policies), "duplicate policy")
+@@ -119 +138 @@
+-            if scheme == "all" and len(rule.pairs) == len(rows):
++            if scheme == "all":
+@@ -178,2 +197,2 @@
+-        a = audit(rows, "all", available, len(rows)*784)
+-        b = audit(rows, "donor", available, len(rows)*len(rows)*4)
++        a = audit(rows, "all", available, len(rows)*784, (domain,))
++        b = audit(rows, "donor", available, len(rows)*len(rows)*4, (domain,))
+@@ -191 +210 @@
+-        result = audit(schedules, scheme, controls, n)
++        result = audit(schedules, scheme, controls, n, ("broad", "limited"))

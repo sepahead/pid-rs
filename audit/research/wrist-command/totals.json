@@ -1,0 +1,131 @@
+{
+  "first_steps": [
+    [],
+    [
+      99
+    ],
+    [
+      64,
+      148
+    ],
+    [
+      42,
+      104,
+      166
+    ],
+    [
+      29,
+      78,
+      127,
+      176
+    ],
+    [
+      21,
+      62,
+      103,
+      144,
+      185
+    ]
+  ],
+  "runs_by_version_and_length": {
+    "3.10.0": {
+      "1": {
+        "at_right_edge": 0,
+        "commands": 61,
+        "commands_at_maximum": 1,
+        "commands_at_minimum": 1,
+        "completed_spikes": 1305,
+        "final_clip_incorrect": 0,
+        "from_previous_period": 0,
+        "maximum_x_y_z": [
+          5,
+          5,
+          5
+        ],
+        "min_gap_steps": 41,
+        "min_threshold_distance_1e-12_mV": 7466309621,
+        "pairs": 186,
+        "steps": 186
+      },
+      "64": {
+        "at_right_edge": 54,
+        "commands": 19,
+        "commands_at_maximum": 51,
+        "commands_at_minimum": 64,
+        "completed_spikes": 8237,
+        "final_clip_incorrect": 256,
+        "from_previous_period": 408,
+        "maximum_x_y_z": [
+          5,
+          5,
+          10
+        ],
+        "min_gap_steps": 40,
+        "min_threshold_distance_1e-12_mV": 121254248,
+        "pairs": 24,
+        "steps": 640
+      }
+    },
+    "3.11.0": {
+      "1": {
+        "at_right_edge": 0,
+        "commands": 61,
+        "commands_at_maximum": 1,
+        "commands_at_minimum": 1,
+        "completed_spikes": 1305,
+        "final_clip_incorrect": 0,
+        "from_previous_period": 0,
+        "maximum_x_y_z": [
+          5,
+          5,
+          5
+        ],
+        "min_gap_steps": 41,
+        "min_threshold_distance_1e-12_mV": 7466309621,
+        "pairs": 186,
+        "steps": 186
+      },
+      "64": {
+        "at_right_edge": 54,
+        "commands": 19,
+        "commands_at_maximum": 51,
+        "commands_at_minimum": 64,
+        "completed_spikes": 8237,
+        "final_clip_incorrect": 256,
+        "from_previous_period": 408,
+        "maximum_x_y_z": [
+          5,
+          5,
+          10
+        ],
+        "min_gap_steps": 40,
+        "min_threshold_distance_1e-12_mV": 121254248,
+        "pairs": 24,
+        "steps": 640
+      }
+    }
+  },
+  "upper_microvolts": [
+    0,
+    841,
+    1675,
+    2501,
+    3320,
+    4132,
+    4936,
+    5733,
+    6523,
+    7306,
+    8082,
+    8851,
+    9613,
+    10368,
+    11116,
+    11857,
+    12592,
+    13320,
+    14042,
+    14757,
+    15466
+  ]
+}

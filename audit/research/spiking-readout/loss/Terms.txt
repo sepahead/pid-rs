@@ -1,0 +1,28 @@
+theorem Price.common : ∀ (c : Price.Case) (m f r : Nat),
+  0 < m + f + r → m ≤ r → Price.certificate (Price.small c m f r) (Price.variation c m f r) (Price.lookup c m f r) :=
+fun c m f r live price =>
+  Price.Case.casesOn (motive := fun t =>
+    c = t → Price.certificate (Price.small c m f r) (Price.variation c m f r) (Price.lookup c m f r)) c
+    (fun h => Eq.symm h ▸ id (Decidable.byContradiction fun a => Price.common._proof_1_12 m f r live a))
+    (fun h => Eq.symm h ▸ id (Decidable.byContradiction fun a => Price.common._proof_1_13 m f r live price a))
+    (fun h => Eq.symm h ▸ id (Decidable.byContradiction fun a => Price.common._proof_1_14 m f r live a)) (Eq.refl c)
+theorem Price.alternative : ∀ (a b l : Nat), Price.certificate a b l → b < a ∨ l < a :=
+fun a b l h => Decidable.byContradiction fun a_1 => Price.alternative._proof_1_1 a b l h a_1
+theorem Price.restriction : ∀ (c : Price.Case) (m f r : Nat),
+  Price.wins c m f r → c = Price.Case.drop ∧ 109 * r < 30 * m :=
+fun c m f r h =>
+  Price.Case.casesOn (motive := fun t => c = t → c = Price.Case.drop ∧ 109 * r < 30 * m) c
+    (fun h_1 =>
+      Eq.ndrec (motive := fun c => Price.wins c m f r → c = Price.Case.drop ∧ 109 * r < 30 * m)
+        (fun h => Decidable.byContradiction fun a => Price.restriction._proof_1_12 m f r h) (Eq.symm h_1) h)
+    (fun h_1 =>
+      Eq.ndrec (motive := fun c => Price.wins c m f r → c = Price.Case.drop ∧ 109 * r < 30 * m)
+        (fun h => ⟨rfl, Decidable.byContradiction fun a => Price.restriction._proof_1_13 m f r h a⟩) (Eq.symm h_1) h)
+    (fun h_1 =>
+      Eq.ndrec (motive := fun c => Price.wins c m f r → c = Price.Case.drop ∧ 109 * r < 30 * m)
+        (fun h => Decidable.byContradiction fun a => Price.restriction._proof_1_14 m f r h) (Eq.symm h_1) h)
+    (Eq.refl c)
+theorem Price.edge : Price.wins Price.Case.drop 8 14 1 ∧
+  Price.small Price.Case.drop 109 189 30 = Price.variation Price.Case.drop 109 189 30 ∧
+    Price.small Price.Case.drop 109 189 30 = Price.lookup Price.Case.drop 109 189 30 :=
+id (of_decide_eq_true (id (Eq.refl true)))

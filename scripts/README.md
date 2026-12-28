@@ -4362,6 +4362,15 @@ source and printed report on one row using the registered build inputs.
 Update the reader, topic register, image sources, images, checks and review
 together. The [workflow](../.github/workflows/reader-guide.yml) runs these checks.
 
+The [reader table](../audit/research/result-map/APPLICATIONS.md) covers
+21 decisions in this edition. The [register](../audit/research/result-map/applications.json)
+supplies the ten ranked applications first, then the remaining eleven.
+Check the words, numbers, costs and source data before updating a row
+digest. The digest covers the UTF-8 bytes of one line without its line
+ending. The script checks order, rank numbers and wording separately.
+It cannot validate the science behind a row. Its 59 changes include
+altering a win count, swapping two rows and reversing two position errors.
+
 ```bash
 for opt in '' -O; do
   python3 $opt -I -B scripts/check-reader-guide.py --self-test || exit 1
@@ -4372,6 +4381,7 @@ for opt in '' -O; do
   python3 $opt -I -S -B audit/research/result-map/check.py --self-test || exit 1
   python3 $opt -I -S -B audit/research/result-map/counts.py --self-test || exit 1
   python3 $opt -I -S -B audit/research/result-map/register.py || exit 1
+  python3 $opt -I -S -B audit/research/result-map/articles.py || exit 1
   python3 $opt -I -S -B audit/research/symmetric-response/check.py || exit 1
   python3 $opt -I -S -B audit/research/symmetric-response/replay.py --read-only || exit 1
   python3 $opt -I -S -B scripts/check-reader-rust.py || exit 1
@@ -4386,10 +4396,11 @@ The [response study](../audit/research/symmetric-response/README.md#repeat-the-c
 gives the commands for the compiled comparisons and the two supplementary
 stock Lean replays. The read-only path above checks the records only.
 The [guide reader](build-current-mathematical-results-guide.py) compares
-all 245 pages and the source and printed link destinations. Two versions
+all 305 pages and the source and printed link destinations. Two versions
 of Poppler place the same text in different orders on three pages.
-The [current readings](../audit/evidence/web-and-print-2026-12-27.md) and
-[earlier readings](../audit/evidence/guide-extraction-2026-12-27.md) each
+The [current review](../audit/research/result-map/APPLICATIONS.md), the
+[245-page reading](../audit/evidence/web-and-print-2026-12-27.md) and the
+[240-page reading](../audit/evidence/guide-extraction-2026-12-27.md) each
 apply to one PDF digest. A new reading needs a separate review of the
 printed text and any affected equations. Reordering every page or
 ignoring a misplaced mathematical operator can conceal an error.

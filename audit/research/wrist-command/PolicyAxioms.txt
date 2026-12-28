@@ -1,0 +1,4 @@
+'ExportCheck.unchanged' does not depend on any axioms
+'ExportCheck.accepted' depends on axioms: [propext]
+'ExportCheck.erasure' depends on axioms: [propext]
+'ExportCheck.jointError' does not depend on any axioms

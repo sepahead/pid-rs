@@ -53,6 +53,8 @@ def required(paths):
         if parts[:2] in {("audit", "formal"), ("audit", "research")}:
             if len(parts) == 3 and p.suffix == ".md":
                 result.add(name)
+            if parts[1] == "research" and p.name == "RESULTS.md":
+                result.add(name)
             if len(parts) == 4 and p.name in {"EXPOSITION.md", "OVERVIEW.md", "PUBLICATION.md",
                                              "SUMMARY.md", "EXPOSITION.current.md"}:
                 result.add(name)
@@ -112,7 +114,7 @@ def extract(pandoc, name, text):
 
 
 APPLICATIONS = MAP + "applications.json"
-ROUTES = "546dc3274ca5410c1ed4155aafbacf1c22cf5f8ff554391aeaf3063051a14e86"
+ROUTES = "646651314e65c08cd5628de4e603b79b43b2e740369c130edbb86033877c181c"
 
 
 def check_applications(raw, topics, source, visible, headings):
@@ -121,7 +123,8 @@ def check_applications(raw, topics, source, visible, headings):
     titles = {group + str(i): statement[1] for group, topic in topics.items()
               for i, statement in enumerate(topic["statements"], 1)}
     uses, links, order = routes["applications"], routes["links"], routes["order"]
-    require(len(uses) == 18 and set(uses) == set(routes["contribution"]) and
+    require(len(uses) == 21 and set(routes["table_sha256"]) == set(uses) and
+            Counter(routes["table_order"]) == Counter(uses.keys()) and set(uses) == set(routes["contribution"]) and
             set(routes["explain"]) == set(order) and len(set(order)) == len(order) == 10 and
             set(routes["return"]) == set(order) <= set(links) <= titles.keys() and
             set(uses) == set(routes["decisions"]) and
@@ -140,7 +143,7 @@ def check_applications(raw, topics, source, visible, headings):
     end = heading("## Two shorter decision examples")
     require(end < heading("## What pid-rs adds to shared exclusions"), "decision examples")
     require(start < table < evidence < end, "application order")
-    seen = []
+    seen, material = [], []
     section = None
     for i in range(start + 1, table):
         if lines[i].startswith("### "):
@@ -156,10 +159,19 @@ def check_applications(raw, topics, source, visible, headings):
         role = routes["contribution"][title]
         require(lines[i].count(" | **" + role + "** ") == 1, "application role " + title)
         seen.append(title)
+        material.append(lines[i])
         got = [(match[1], url) for label, url, _ in row
                if (match := re.match(r"^([A-J][1-9]\d*)\b", label))]
         require(got == [(code, links[code]) for code in uses[title]], "application results " + title)
     require(Counter(seen) == Counter(uses.keys()), "application rows")
+    require(seen == routes["table_order"], "application order in table")
+    for pos, (title, line) in enumerate(zip(seen, material, strict=True), 1):
+        lead = f"| **{pos}. [" if pos <= 10 else "| ["
+        require(line.startswith(lead + title + "]("), "application rank " + title)
+        # Bind the reviewed conclusions as well as the decision and links.
+        # This detects drift. The numerical studies must be checked separately.
+        require(sha256(line.encode()).hexdigest() == routes["table_sha256"][title],
+                "application wording " + title)
 
     ranks = [i for i in range(table + 1, evidence) if lines[i].startswith("| ") and "](" in lines[i]]
     starts = [i for i in range(evidence + 1, end) if lines[i].startswith("### ")]
@@ -313,7 +325,7 @@ def self_test(paths, data, pandoc):
     reject("print edition", INDEX, "earlier print, later rebuilt", "current formal proof")
     reject("application register", APPLICATIONS, '"G13"', '"G2"')
     reject("application evidence", README, "[What must a sensor send?]", "[What can we predict?]")
-    app, = [v for v in data[README].splitlines() if v.startswith("| **3. [Did a simulator")]
+    app, = [v for v in data[README].splitlines() if v.startswith("| **5. [Did a simulator")]
     reject("application rows", README, app + "\n", "")
     reject("application rows", README, app, app + "\n" + app)
     target = "[G2 limits disagreement after renaming](#1-can-we-recover-the-labels)"
@@ -324,7 +336,7 @@ def self_test(paths, data, pandoc):
     reject("rank route", README, "| 1 | [G2. Can we recover", "| 1 | [G1. Can we recover")
     reject("rank count", README, "### 2. What must a controller retain?", "## 2. What must a controller retain?")
     reject("rank statement", README, "**G2. Sharp bound", "**G2. Loose bound")
-    reject("application return", README, "[simulation of spike delivery](#the-five-most-useful-results-in-order)",
+    reject("application return", README, "[simulation of spike delivery](#ten-applications-in-order-of-practical-importance)",
            "[simulation of spike delivery](#can-we-trust-the-numbers)")
     reject("application role", README, " | **Error bound.** ", " | **Proof of failure.** ")
     reject("prerequisite paragraph", README, "**Explain first.** Show an example",
@@ -342,7 +354,16 @@ def self_test(paths, data, pandoc):
     reject("application results", README, "[G2 bounds the best error]",
            "[G1 bounds the best error]")
     reject("application evidence", README, mri, mri.replace("quantitative/README.md", "README.md"))
-    require(tests == 52, "wrong control total")
+    first, second = [next(line for line in data[README].splitlines()
+                          if line.startswith(f"| **{i}. [")) for i in (1, 2)]
+    reject("application rank", README, first, first.replace("**1.", "**7."))
+    reject("application order in table", README, first + "\n" + second, second + "\n" + first)
+    reject("application wording", README, "Better in 39 of 40", "Better in 40 of 40")
+    reject("application wording", README, "refused 1,062 cases", "refused 1,061 cases")
+    reject("application wording", README, "2.561 versus 2.472", "2.472 versus 2.561")
+    reject("application wording", README, "in 1 of 5 people", "in 4 of 5 people")
+    reject("missing route", add="audit/research/partition-agreement/new/RESULTS.md")
+    require(tests == 59, "wrong control total")
     print(tests, "guide changes rejected for the expected reasons")
 
 

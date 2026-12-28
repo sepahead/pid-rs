@@ -1,0 +1,17 @@
+{
+  "schema": "pid-rs/spiking-readout-receipt-correction-1",
+  "date_utc": "2026-12-28",
+  "scope": "Retrospective checks of the public record. The original acquisition and replication rules and simulator code stay fixed. New records do not upgrade the original verdict. Do not select or refit policies. This change strengthens evidence checks only.",
+  "prior": {
+    "projection.py": "894743edbebc50e5dd0de5bedce0e7712ca1e952a4aa33fa3fa773c815a2025b",
+    "comparison.py": "9ce6752636214034da83706f97e19b8e2c2dd54e3aa41330555b6dcc33fd0c9a",
+    "recordings": "2676daebe20546dfbc1b36ca8116693c9c3ac404bf7eb7ddf48159460bb6e1f0",
+    "observations": [
+      "With the count unchanged, projection.verify accepted a list of nineteen nulls instead of the rejection names. The same checker accepted only dummy counts 7,31,7 for the filter and an extra field in the early tests.",
+      "A changed interpreter identity and repeated null file hashes passed the standalone comparison.validate on a deliberately altered copy whose self-reported digests were updated. The complete comparison would reject reused session identifiers. The old digest list would reject changed files. Neither is the missing semantic test.",
+      "Both failures were reproduced with isolated CPython 3.11.15 and optimized readback. The changed copies were not simulation results."
+    ]
+  },
+  "test": "Require an exact ordered list of nineteen altered paths or indices and expected failure reasons, exact rejection counts for every named filter test and no extra fields. Require exact interpreter file identities from the original run on both sides, the same source versions and separate recorded builds, unique nonzero file and session identities across the campaigns and complete entry-level equality. Explicitly require the first wrong check to fail for its stated reason in each mode. Compare the retained runtime package lists to local installation metadata as a separate check, with altered files and changed versions rejected. State which files were read and what remains unverified.",
+  "limits": "Keep the old input files unchanged during acquisition. Stage the new checks in a separate copy. Use up to four development attempts before the final raw and projection verification. Stop on discrepancy. No authority to change results or rerun collection. Preserve unsuccessful checks."
+}

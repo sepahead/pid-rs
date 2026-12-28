@@ -1,15 +1,25 @@
 # Session handoff for pid-rs
 
-Updated 27 December 2026 by project date. Start with the [reader guide](README.md), the [current results](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) and [instructions for contributors](AGENTS.md). Use the [method catalog](METHODS.md) for definitions and the [assurance registry](audit/evidence/assurance-registry.json) for decisions about specific claims.
+Updated 28 December 2026 by project date. Start with the [reader guide](README.md), the [current results](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) and [instructions for contributors](AGENTS.md). Use the [method catalog](METHODS.md) for definitions and the [assurance registry](audit/evidence/assurance-registry.json) for decisions about specific claims.
 
 ## Start here
 
-Use the [web and print review](audit/evidence/web-and-print-2026-12-27.md)
-for changes since the 240-page guide. The [reproduction steps](reading/reproduction.md)
+Read the [applications and corrections](audit/research/result-map/APPLICATIONS.md)
+for this 305-page edition. The [command](audit/research/wrist-command/REPLAY.md)
+and [control](audit/research/spiking-readout/REPLAY.md) checks have
+different models, recordings and decisions. The [additional proof checks](audit/research/result-map/decisions/REPLAY.md)
+test individual logical steps. They do not prove the physical model
+or a general gain in control performance. Check the [rejected routes](audit/research/wrist-command/REVIEW.md)
+and [pricing example](audit/research/spiking-readout/REVIEW.md#why-the-prices-required-another-check)
+before using the measured results. Repeat both Python modes. A reader
+check alone runs no simulator and proves no new statement.
+
+The [previous web and print review](audit/evidence/web-and-print-2026-12-27.md)
+covers the change from 240 to 245 pages. The [reproduction steps](reading/reproduction.md)
 identify the two current inputs. Verify the served web chapters at the
 published commit. A successful local reconstruction cannot test the
 hosted display. Check each label in the [count explanation](audit/research/result-map/README.md#how-to-count-the-results).
-The list covers 98 selected entries. A complete inventory of results
+The list covers 103 selected entries. A complete inventory of results
 across the papers still requires a comparison of assumptions and conclusions.
 Keep any proposed wider count separate until its units and exclusions
 can be checked. Never add occurrences of proofs to results from the list.
@@ -26,7 +36,7 @@ link the assumptions, prerequisite statements, comparisons and limitations.
    records below belong to their original commits. An intermediate
    publication can have no hosted run. Keep that status separate from
    local reproduction and from a release.
-2. Start a mathematical review at the [98 statements](audit/research/result-map/SCOPE.md).
+2. Start a mathematical review at the [103 statements](audit/research/result-map/SCOPE.md).
    The [formal inventory](audit/research/result-map/USES.md) and
    [proof replays](audit/research/statement-proofs/README.md) separate
    typed statements from printed titles. Repeat the kernel and solver
@@ -43,7 +53,7 @@ link the assumptions, prerequisite statements, comparisons and limitations.
    prediction or imaging performance.
 4. Repeat the [reader checks](scripts/README.md#reader-guide) in ordinary
    and optimized Python. Inspect the final source and figures against the
-   245-page guide, including pages 51, 123 and 175 with [two observed
+   305-page guide, including pages 51, 123 and 175 with [two observed
    extraction orders](audit/evidence/web-and-print-2026-12-27.md).
    Compare the eight human rows on page 142 using
    [the frequency calculation](audit/research/recorded-imaging/printed.py).
@@ -93,7 +103,7 @@ Use the [question index](READING_INDEX.md) for all installed reports and the
 later edits, repeat the [guide checks](scripts/README.md#reader-guide). The
 [correction record](audit/evidence/reader-guide-2026-12-20.md) distinguishes the
 review tag, the two controller loss functions, two occupancy data sets and the
-scope of the 93 statements selected on 20 December. The [current selection](audit/research/result-map/README.md) adds the sharp bound on disagreement after relabelling and four results on component intervals. No release or claim was promoted.
+scope of the 93 statements selected on 20 December. The [current selection](audit/research/result-map/README.md) adds the sharp bound on disagreement after relabelling, four results on component intervals, two on the choice of a control rule and three on command recovery. No release or claim was promoted.
 
 The first guide preflight could not link the three programs on Rust 1.100.1.
 The current mathematical guide and the certified two-source check also rejected changed documentation. Follow

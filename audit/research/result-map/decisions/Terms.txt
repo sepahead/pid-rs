@@ -1,0 +1,475 @@
+theorem Application.rankSuffices : (∀ (u v : Nat), Application.stored u v < 31) ∧
+  ExportCheck.UniqueTarget (Application.report Application.stored) ExportCheck.command ExportCheck.kept :=
+⟨fun u v => ExportCheck.thirtyOne.left (ExportCheck.level u v),
+  have eq :=
+    funext fun r =>
+      funext fun i =>
+        ExportCheck.Field.casesOn (motive := fun t =>
+          i = t → Application.report Application.stored r i = ExportCheck.fields ExportCheck.code r i) i
+          (fun h => Eq.symm h ▸ Eq.refl (Application.report Application.stored r ExportCheck.Field.first))
+          (fun h => Eq.symm h ▸ Eq.refl (Application.report Application.stored r ExportCheck.Field.second))
+          (fun h => Eq.symm h ▸ Eq.refl (Application.report Application.stored r ExportCheck.Field.west))
+          (fun h => Eq.symm h ▸ Eq.refl (Application.report Application.stored r ExportCheck.Field.request))
+          (fun h => Eq.symm h ▸ Eq.refl (Application.report Application.stored r ExportCheck.Field.label)) (Eq.refl i);
+  Eq.mpr (id (congrArg (fun _a => ExportCheck.UniqueTarget _a ExportCheck.command ExportCheck.kept) eq))
+    ExportCheck.thirtyOne.right⟩
+theorem Application.needDistinct : ∀ (g : Nat → Nat → Nat),
+  ExportCheck.UniqueTarget (Application.report g) ExportCheck.command ExportCheck.kept →
+    ∀ (i j : Fin 31), g (ExportCheck.input ↑i) 0 = g (ExportCheck.input ↑j) 0 → i = j :=
+fun g h i j eq =>
+  let s :=
+    { u := ExportCheck.input ↑i, v := 0,
+      valid := id (id (Decidable.byContradiction fun a => Application.needDistinct._proof_1_1 g i j a)) };
+  let t :=
+    { u := ExportCheck.input ↑j, v := 0,
+      valid := id (id (Decidable.byContradiction fun a => Application.needDistinct._proof_1_2 g i j a)) };
+  have same :=
+    Eq.mp
+      (congrArg (fun _a => _a)
+        (propext (ExportCheck.survivors (Application.report g) ExportCheck.command ExportCheck.kept)))
+      h s t ExportCheck.Group.east ExportCheck.Group.request fun k =>
+      ExportCheck.Field.casesOn (motive := fun t_1 =>
+        k = t_1 →
+          ExportCheck.kept ExportCheck.Group.east k →
+            ExportCheck.kept ExportCheck.Group.request k → Application.report g s k = Application.report g t k)
+        k
+        (fun h =>
+          Eq.ndrec (motive := fun k =>
+            ExportCheck.kept ExportCheck.Group.east k →
+              ExportCheck.kept ExportCheck.Group.request k → Application.report g s k = Application.report g t k)
+            (of_eq_true
+              (Eq.trans (implies_congr (Eq.refl False) (forall_const._simp_1 True))
+                (false_implies (ExportCheck.input ↑i = ExportCheck.input ↑j))))
+            (Eq.symm h))
+        (fun h =>
+          Eq.ndrec (motive := fun k =>
+            ExportCheck.kept ExportCheck.Group.east k →
+              ExportCheck.kept ExportCheck.Group.request k → Application.report g s k = Application.report g t k)
+            (of_eq_true
+              (Eq.trans
+                (implies_congr (Eq.refl False) (Eq.trans (implies_congr (Eq.refl True) (eq_self 0)) imp_self._simp_1))
+                (implies_true False)))
+            (Eq.symm h))
+        (fun h =>
+          Eq.ndrec (motive := fun k =>
+            ExportCheck.kept ExportCheck.Group.east k →
+              ExportCheck.kept ExportCheck.Group.request k → Application.report g s k = Application.report g t k)
+            (of_eq_true
+              (Eq.trans
+                (implies_congr (Eq.refl True) (Eq.trans (implies_congr (Eq.refl True) (eq_self 0)) imp_self._simp_1))
+                imp_self._simp_1))
+            (Eq.symm h))
+        (fun h =>
+          Eq.ndrec (motive := fun k =>
+            ExportCheck.kept ExportCheck.Group.east k →
+              ExportCheck.kept ExportCheck.Group.request k → Application.report g s k = Application.report g t k)
+            (of_eq_true
+              (Eq.trans
+                (implies_congr (Eq.refl True)
+                  (false_implies
+                    (ExportCheck.command
+                        { u := ExportCheck.input ↑i, v := 0,
+                          valid :=
+                            id (id (Decidable.byContradiction fun a => Application.needDistinct._proof_1_1 g i j a)) } =
+                      ExportCheck.command
+                        { u := ExportCheck.input ↑j, v := 0,
+                          valid :=
+                            id
+                              (id (Decidable.byContradiction fun a => Application.needDistinct._proof_1_2 g i j a)) })))
+                imp_self._simp_1))
+            (Eq.symm h))
+        (fun h =>
+          Eq.ndrec (motive := fun k =>
+            ExportCheck.kept ExportCheck.Group.east k →
+              ExportCheck.kept ExportCheck.Group.request k → Application.report g s k = Application.report g t k)
+            (of_eq_true
+              (Eq.trans
+                (implies_congr (Eq.refl True)
+                  (Eq.trans
+                    (implies_congr (Eq.refl True)
+                      (Eq.trans (congrFun' (congrArg Eq eq) (g (ExportCheck.input ↑j) 0))
+                        (eq_self (g (ExportCheck.input ↑j) 0))))
+                    imp_self._simp_1))
+                imp_self._simp_1))
+            (Eq.symm h))
+        (Eq.refl k);
+  id (fun same => Fin.ext (Decidable.byContradiction fun a => Application.needDistinct._proof_1_6 g i j same a)) same
+theorem Application.sentTest : ∀ (rows : Application.Samples) (u v w q : Nat),
+  Application.possible rows u w q = true ↔ ExportCheck.Sent (Application.inTable rows) (Application.received u v w q) :=
+fun rows u v w q =>
+  Eq.mpr
+    (id
+      (congrFun'
+        (congrArg Iff
+          (Eq.trans Application.sentTest._simp_1_2
+            (congrArg Exists
+              (funext fun x =>
+                congrArg (And (x ∈ rows))
+                  (Eq.trans (Bool.and_eq_true (w == x.snd || u == x.fst) (q == ExportCheck.level x.fst x.snd))
+                    (congr
+                      (congrArg And
+                        (Eq.trans (Bool.or_eq_true (w == x.snd) (u == x.fst))
+                          (congr (congrArg Or Application.sentTest._simp_1_3) Application.sentTest._simp_1_3)))
+                      Application.sentTest._simp_1_3))))))
+        (ExportCheck.Sent (Application.inTable rows) (Application.received u v w q))))
+    {
+      mp := fun a =>
+        Exists.casesOn a fun w_1 h =>
+          Prod.casesOn (motive := fun x =>
+            x ∈ rows ∧ (w = x.snd ∨ u = x.fst) ∧ q = ExportCheck.level x.fst x.snd →
+              ExportCheck.Sent (Application.inTable rows) (Application.received u v w q))
+            w_1
+            (fun x y h =>
+              And.casesOn h fun hp right =>
+                And.casesOn right fun h hq => Exists.intro { u := x, v := y, valid := hp } ⟨h, hq⟩)
+            h,
+      mpr := fun a =>
+        Exists.casesOn a fun w_1 h =>
+          ExportCheck.State.casesOn (motive := fun x =>
+            (Application.received u v w q ExportCheck.Field.west = x.v ∨
+                  Application.received u v w q ExportCheck.Field.first = x.u) ∧
+                Application.received u v w q ExportCheck.Field.request = ExportCheck.command x →
+              ∃ x, x ∈ rows ∧ (w = x.snd ∨ u = x.fst) ∧ q = ExportCheck.level x.fst x.snd)
+            w_1 (fun x y hp h => And.casesOn h fun h hq => Exists.intro (x, y) ⟨hp, ⟨h, hq⟩⟩) h }
+theorem Application.recomputeTest : ∀ (rows : Application.Samples) (u v w q : Nat),
+  Application.available rows u v w = true ↔
+    ExportCheck.Calculable (Application.inTable rows) (Application.received u v w q) :=
+fun rows u v w q =>
+  of_eq_true
+    (Eq.trans
+      (congrFun'
+        (congrArg Iff
+          (Eq.trans
+            (Eq.trans (congrFun' (congrArg Eq (congrArg (v == w).and (List.contains_eq_mem (u, v) rows))) true)
+              (Bool.and_eq_true (v == w) (decide ((u, v) ∈ rows))))
+            (congr (congrArg And beq_iff_eq._simp_1) decide_eq_true_eq)))
+        (v = w ∧ (u, v) ∈ rows))
+      (iff_self (v = w ∧ (u, v) ∈ rows)))
+theorem Application.onlyOne : ∀ (rows : Application.Samples) (u v w q a : Nat),
+  Application.decode rows u v w q = some a ↔
+    ExportCheck.OnlyAnswer (Application.inTable rows) (Application.received u v w q) a :=
+fun rows u v w q a =>
+  ExportCheck.partialRecovery (Application.inTable rows) (Application.received u v w q) rfl
+    (Application.possible rows u w q) (Application.available rows u v w) (Application.sentTest rows u v w q)
+    (Application.recomputeTest rows u v w q) a
+theorem Application.sharpRetention : ∀ (rows : Application.Samples) (u v w q : Nat),
+  Application.decode rows u v w q = none ↔
+    (¬∃ a, ExportCheck.Supplies (Application.inTable rows) (Application.received u v w q) a) ∨
+      ∃ a b,
+        ExportCheck.Supplies (Application.inTable rows) (Application.received u v w q) a ∧
+          ExportCheck.Supplies (Application.inTable rows) (Application.received u v w q) b ∧ a ≠ b :=
+fun rows u v w q =>
+  {
+    mp := fun hn =>
+      if h : ∃ a, ExportCheck.Supplies (Application.inTable rows) (Application.received u v w q) a then
+        Exists.casesOn h fun a ha =>
+          if un :
+              ∀ (b : Nat), ExportCheck.Supplies (Application.inTable rows) (Application.received u v w q) b → b = a then
+            have val := (Application.onlyOne rows u v w q a).mpr ⟨ha, un⟩;
+            False.elim (noConfusion_of_Nat Option.ctorIdx (Eq.mp (congrArg (fun _a => _a = some a) hn) val))
+          else
+            Or.inr
+              (Classical.byContradiction fun miss =>
+                un fun b hb =>
+                  Classical.byContradiction fun diff => miss (Exists.intro b (Exists.intro a ⟨hb, ⟨ha, diff⟩⟩)))
+      else Or.inl h,
+    mpr := fun bad =>
+      Option.casesOn (motive := fun t => Application.decode rows u v w q = t → Application.decode rows u v w q = none)
+        (Application.decode rows u v w q)
+        (fun h =>
+          Eq.ndrec (motive := fun x => Application.decode rows u v w q = x → x = none) (fun h => Eq.refl none)
+            (Eq.symm h) (Eq.refl (Application.decode rows u v w q)))
+        (fun a h =>
+          Eq.ndrec (motive := fun x => Application.decode rows u v w q = x → x = none)
+            (fun h =>
+              And.casesOn ((Application.onlyOne rows u v w q a).mp h) fun ha un =>
+                Or.casesOn bad (fun empty => False.elim (empty (Exists.intro a ha))) fun h =>
+                  Exists.casesOn h fun b h =>
+                    Exists.casesOn h fun c h =>
+                      And.casesOn h fun hb right =>
+                        And.casesOn right fun hc ne => False.elim (ne (Eq.trans (un b hb) (Eq.symm (un c hc)))))
+            (Eq.symm h) (Eq.refl (Application.decode rows u v w q)))
+        (Eq.refl (Application.decode rows u v w q)) }
+theorem Application.gridSize : Application.grid.length = 224 ∧
+  (List.filter Application.constant Application.grid).length = 198 ∧
+    (List.filter (fun k => !Application.constant k) Application.grid).length = 26 :=
+Application.gridSize._proof_1_1
+theorem Application.threshold : ∀ (i j h : Nat),
+  (Application.classify i j h (-1) 0 = Application.classify i j h 1 0 ↔ i ≤ h) ∧
+    (i > h →
+      Application.classify i j h (-1) 0 = Readout.Label.neg ∧ Application.classify i j h 1 0 = Readout.Label.pos) :=
+fun i j h =>
+  have no := fun a => Application.threshold._proof_1_1 i h a;
+  have yes := fun a => Application.threshold._proof_1_2 i h no a;
+  if le : i ≤ h then
+    have a := fun a => Application.threshold._proof_1_3 i h le a;
+    have b := fun a => Application.threshold._proof_1_4 i h le a;
+    of_eq_true
+      (Eq.trans
+        (congr
+          (congrArg And
+            (Eq.trans
+              (congr
+                (congrArg Iff
+                  (Eq.trans
+                    (congr
+                      (congrArg Eq
+                        (Eq.trans
+                          (ite_cond_eq_false Readout.Label.pos
+                            (if ↑i * -1 + ↑j * 0 < -↑h then Readout.Label.neg else Readout.Label.idle)
+                            (Eq.trans
+                              (Eq.trans
+                                (congrFun'
+                                  (congrArg GT.gt
+                                    (Eq.trans (congr (congrArg HAdd.hAdd (Int.mul_neg_one ↑i)) (Int.mul_zero ↑j))
+                                      (Int.add_zero (-↑i))))
+                                  ↑h)
+                                gt_iff_lt._simp_1)
+                              (eq_false no)))
+                          (ite_cond_eq_false Readout.Label.neg Readout.Label.idle
+                            (Eq.trans
+                              (congrFun'
+                                (congrArg LT.lt
+                                  (Eq.trans (congr (congrArg HAdd.hAdd (Int.mul_neg_one ↑i)) (Int.mul_zero ↑j))
+                                    (Int.add_zero (-↑i))))
+                                (-↑h))
+                              (eq_false a)))))
+                      (Eq.trans
+                        (ite_cond_eq_false Readout.Label.pos
+                          (if ↑i * 1 + ↑j * 0 < -↑h then Readout.Label.neg else Readout.Label.idle)
+                          (Eq.trans
+                            (Eq.trans
+                              (congrFun'
+                                (congrArg GT.gt
+                                  (Eq.trans (congr (congrArg HAdd.hAdd (Int.mul_one ↑i)) (Int.mul_zero ↑j))
+                                    (Int.add_zero ↑i)))
+                                ↑h)
+                              gt_iff_lt._simp_1)
+                            (eq_false b)))
+                        (ite_cond_eq_false Readout.Label.neg Readout.Label.idle
+                          (Eq.trans
+                            (congrFun'
+                              (congrArg LT.lt
+                                (Eq.trans (congr (congrArg HAdd.hAdd (Int.mul_one ↑i)) (Int.mul_zero ↑j))
+                                  (Int.add_zero ↑i)))
+                              (-↑h))
+                            (eq_false yes)))))
+                    (eq_self Readout.Label.idle)))
+                (eq_true le))
+              (iff_self True)))
+          (Eq.trans
+            (implies_congr (Eq.trans gt_iff_lt._simp_1 (eq_false (Nat.not_lt_of_le le)))
+              (Eq.trans
+                (congr
+                  (congrArg And
+                    (Eq.trans
+                      (congrFun'
+                        (congrArg Eq
+                          (Eq.trans
+                            (ite_cond_eq_false Readout.Label.pos
+                              (if ↑i * -1 + ↑j * 0 < -↑h then Readout.Label.neg else Readout.Label.idle)
+                              (Eq.trans
+                                (Eq.trans
+                                  (congrFun'
+                                    (congrArg GT.gt
+                                      (Eq.trans (congr (congrArg HAdd.hAdd (Int.mul_neg_one ↑i)) (Int.mul_zero ↑j))
+                                        (Int.add_zero (-↑i))))
+                                    ↑h)
+                                  gt_iff_lt._simp_1)
+                                (eq_false no)))
+                            (ite_cond_eq_false Readout.Label.neg Readout.Label.idle
+                              (Eq.trans
+                                (congrFun'
+                                  (congrArg LT.lt
+                                    (Eq.trans (congr (congrArg HAdd.hAdd (Int.mul_neg_one ↑i)) (Int.mul_zero ↑j))
+                                      (Int.add_zero (-↑i))))
+                                  (-↑h))
+                                (eq_false a)))))
+                        Readout.Label.neg)
+                      (eq_false' fun h => False.elim (noConfusion_of_Nat Readout.Label.ctorIdx h))))
+                  (Eq.trans
+                    (congrFun'
+                      (congrArg Eq
+                        (Eq.trans
+                          (ite_cond_eq_false Readout.Label.pos
+                            (if ↑i * 1 + ↑j * 0 < -↑h then Readout.Label.neg else Readout.Label.idle)
+                            (Eq.trans
+                              (Eq.trans
+                                (congrFun'
+                                  (congrArg GT.gt
+                                    (Eq.trans (congr (congrArg HAdd.hAdd (Int.mul_one ↑i)) (Int.mul_zero ↑j))
+                                      (Int.add_zero ↑i)))
+                                  ↑h)
+                                gt_iff_lt._simp_1)
+                              (eq_false b)))
+                          (ite_cond_eq_false Readout.Label.neg Readout.Label.idle
+                            (Eq.trans
+                              (congrFun'
+                                (congrArg LT.lt
+                                  (Eq.trans (congr (congrArg HAdd.hAdd (Int.mul_one ↑i)) (Int.mul_zero ↑j))
+                                    (Int.add_zero ↑i)))
+                                (-↑h))
+                              (eq_false yes)))))
+                      Readout.Label.pos)
+                    (eq_false' fun h => False.elim (noConfusion_of_Nat Readout.Label.ctorIdx h))))
+                (and_self False)))
+            imp_self._simp_1))
+        (and_self True))
+  else
+    have a := Decidable.byContradiction fun a => Application.threshold._proof_1_6 i h le a;
+    have b := Decidable.byContradiction fun a => Application.threshold._proof_1_7 i h le a;
+    of_eq_true
+      (Eq.trans
+        (congr
+          (congrArg And
+            (Eq.trans
+              (congr
+                (congrArg Iff
+                  (Eq.trans
+                    (congr
+                      (congrArg Eq
+                        (Eq.trans
+                          (ite_cond_eq_false Readout.Label.pos
+                            (if ↑i * -1 + ↑j * 0 < -↑h then Readout.Label.neg else Readout.Label.idle)
+                            (Eq.trans
+                              (Eq.trans
+                                (congrFun'
+                                  (congrArg GT.gt
+                                    (Eq.trans (congr (congrArg HAdd.hAdd (Int.mul_neg_one ↑i)) (Int.mul_zero ↑j))
+                                      (Int.add_zero (-↑i))))
+                                  ↑h)
+                                gt_iff_lt._simp_1)
+                              (eq_false no)))
+                          (ite_cond_eq_true Readout.Label.neg Readout.Label.idle
+                            (Eq.trans
+                              (congrFun'
+                                (congrArg LT.lt
+                                  (Eq.trans (congr (congrArg HAdd.hAdd (Int.mul_neg_one ↑i)) (Int.mul_zero ↑j))
+                                    (Int.add_zero (-↑i))))
+                                (-↑h))
+                              (eq_true a)))))
+                      (ite_cond_eq_true Readout.Label.pos
+                        (if ↑i * 1 + ↑j * 0 < -↑h then Readout.Label.neg else Readout.Label.idle)
+                        (Eq.trans
+                          (Eq.trans
+                            (congrFun'
+                              (congrArg GT.gt
+                                (Eq.trans (congr (congrArg HAdd.hAdd (Int.mul_one ↑i)) (Int.mul_zero ↑j))
+                                  (Int.add_zero ↑i)))
+                              ↑h)
+                            gt_iff_lt._simp_1)
+                          (eq_true b))))
+                    (eq_false' fun h => False.elim (noConfusion_of_Nat Readout.Label.ctorIdx h))))
+                (eq_false le))
+              (iff_self False)))
+          (Eq.trans
+            (implies_congr gt_iff_lt._simp_1
+              (Eq.trans
+                (congr
+                  (congrArg And
+                    (Eq.trans
+                      (congrFun'
+                        (congrArg Eq
+                          (Eq.trans
+                            (ite_cond_eq_false Readout.Label.pos
+                              (if ↑i * -1 + ↑j * 0 < -↑h then Readout.Label.neg else Readout.Label.idle)
+                              (Eq.trans
+                                (Eq.trans
+                                  (congrFun'
+                                    (congrArg GT.gt
+                                      (Eq.trans (congr (congrArg HAdd.hAdd (Int.mul_neg_one ↑i)) (Int.mul_zero ↑j))
+                                        (Int.add_zero (-↑i))))
+                                    ↑h)
+                                  gt_iff_lt._simp_1)
+                                (eq_false no)))
+                            (ite_cond_eq_true Readout.Label.neg Readout.Label.idle
+                              (Eq.trans
+                                (congrFun'
+                                  (congrArg LT.lt
+                                    (Eq.trans (congr (congrArg HAdd.hAdd (Int.mul_neg_one ↑i)) (Int.mul_zero ↑j))
+                                      (Int.add_zero (-↑i))))
+                                  (-↑h))
+                                (eq_true a)))))
+                        Readout.Label.neg)
+                      (eq_self Readout.Label.neg)))
+                  (Eq.trans
+                    (congrFun'
+                      (congrArg Eq
+                        (ite_cond_eq_true Readout.Label.pos
+                          (if ↑i * 1 + ↑j * 0 < -↑h then Readout.Label.neg else Readout.Label.idle)
+                          (Eq.trans
+                            (Eq.trans
+                              (congrFun'
+                                (congrArg GT.gt
+                                  (Eq.trans (congr (congrArg HAdd.hAdd (Int.mul_one ↑i)) (Int.mul_zero ↑j))
+                                    (Int.add_zero ↑i)))
+                                ↑h)
+                              gt_iff_lt._simp_1)
+                            (eq_true b))))
+                      Readout.Label.pos)
+                    (eq_self Readout.Label.pos)))
+                (and_self True)))
+            (implies_true (h < i))))
+        (and_self True))
+theorem Application.differentOptima : ∀ (i j h : Nat),
+  have a := Application.classify i j h (-1) 0;
+  have b := Application.classify i j h 1 0;
+  ((∀ (k l : Readout.Label), ¬Readout.below k l a b) ↔ i ≤ h) ∧
+    ((∀ (k l : Readout.Label), Readout.errors a b ≤ Readout.errors k l) ↔ h < i) :=
+fun i j h =>
+  id
+    (Eq.mp
+      (congr
+        (congrArg And
+          (congrArg
+            (Iff
+              (∀ (k l : Readout.Label),
+                ¬Readout.below k l (Application.classify i j h (-1) 0) (Application.classify i j h 1 0)))
+            (propext (Application.threshold i j h).left)))
+        (congrArg
+          (Iff
+            (∀ (k l : Readout.Label),
+              Readout.errors (Application.classify i j h (-1) 0) (Application.classify i j h 1 0) ≤ Readout.errors k l))
+          (Eq.trans (congrArg Not (propext (Application.threshold i j h).left)) Application.differentOptima._simp_1_1)))
+      (Readout.optima (Application.classify i j h (-1) 0) (Application.classify i j h 1 0)))
+theorem Application.earlier : ∀ (i j h : Nat),
+  i ≤ h →
+    have a := Application.classify i j h (-1) 0;
+    have b := Application.classify i j h 1 0;
+    Readout.band 4 a b ∧ Readout.errors a b = 4 :=
+fun i j h hle =>
+  have pair :=
+    (Readout.tenRows (Application.classify i j h (-1) 0) (Application.classify i j h 1 0)).left
+      ((Application.threshold i j h).left.mpr hle);
+  ⟨pair.left, pair.right.left⟩
+theorem Application.later : ∀ (i j h : Nat),
+  h < i →
+    have a := Application.classify i j h (-1) 0;
+    have b := Application.classify i j h 1 0;
+    Readout.band 5 a b ∧ Readout.errors a b = 3 :=
+fun i j h hlt =>
+  have diff := mt (Application.threshold i j h).left.mp (Nat.not_le.mpr hlt);
+  have pair := (Readout.tenRows (Application.classify i j h (-1) 0) (Application.classify i j h 1 0)).right diff;
+  ⟨pair.left, pair.right.left⟩
+theorem Application.weightInterval : ∀ (x y : Nat),
+  Application.combined Price.small x y < Application.combined Price.variation x y ∧
+      Application.combined Price.small x y < Application.combined Price.lookup x y ↔
+    187 * y < 191 * x ∧ 631 * x < 641 * y :=
+fun x y => id (Decidable.byContradiction fun a => Application.weightInterval._proof_1_12 x y a)
+theorem Application.ties : ∀ (x y : Nat),
+  (Application.combined Price.small x y = Application.combined Price.lookup x y ↔ 191 * x = 187 * y) ∧
+    (Application.combined Price.small x y = Application.combined Price.variation x y ↔ 631 * x = 641 * y) :=
+fun x y => id (Decidable.byContradiction fun a => Application.ties._proof_1_12 x y a)
+theorem Application.changeOfOrder : Application.combined Price.small 1 1 = 9812 ∧
+  Application.combined Price.variation 1 1 = 9832 ∧
+    Application.combined Price.lookup 1 1 = 9828 ∧
+      Application.combined Price.small 1 1 < Application.combined Price.lookup 1 1 ∧
+        Application.combined Price.small 1 1 < Application.combined Price.variation 1 1 ∧
+          9 * 3600 = 32400 ∧
+            10 * 3240 = 32400 ∧
+              Application.combined Price.small 9 10 = 96232 ∧
+                Application.combined Price.variation 9 10 = 97694 ∧
+                  Application.combined Price.lookup 9 10 = 95628 ∧
+                    Application.combined Price.lookup 9 10 < Application.combined Price.small 9 10 ∧
+                      Application.combined Price.lookup 9 10 < Application.combined Price.variation 9 10 :=
+of_decide_eq_true (id (Eq.refl true))

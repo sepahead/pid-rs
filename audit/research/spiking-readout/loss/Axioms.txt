@@ -1,0 +1,4 @@
+'Price.common' depends on axioms: [propext, Quot.sound]
+'Price.alternative' depends on axioms: [propext, Quot.sound]
+'Price.restriction' depends on axioms: [propext, Quot.sound]
+'Price.edge' does not depend on any axioms

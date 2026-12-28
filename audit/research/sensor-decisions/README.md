@@ -128,7 +128,7 @@ for mode in '' -O; do
 done
 ```
 
-[pooling.py](pooling.py) checks the deletion premise, cutoffs and finite action costs. [groups.py](groups.py) evaluates every grouping of two through four inputs on the stated fixtures. [matched.py](matched.py) checks the pair of 24-case distributions. [complexity.py](complexity.py) checks the component bounds and reconstructs the degree-weighted sum by two routes. These checks are finite. The proofs carry the universal claims. [challenge.py](challenge.py) tests that twelve specific errors in the checks are detected. These include omitting empty cells from a bound and counting the wrong numbers of misses and false alarms at the same total cost.
+[pooling.py](pooling.py) checks the deletion premise, cutoffs and finite action costs. [groups.py](groups.py) evaluates every grouping of two through four inputs on the stated fixtures. [matched.py](matched.py) checks the pair of 24-case distributions. [complexity.py](complexity.py) checks the component bounds and reconstructs the degree-weighted sum by two routes. These checks are finite. The proofs carry the universal claims. [challenge.py](challenge.py) tests that fifteen specific errors in the checks are detected. These include omitting empty cells from a bound and counting the wrong numbers of misses and false alarms at the same total cost.
 
 [check.py](check.py) uses fractions for the products and tests the displayed
 bounds before taking any floating-point logarithm. It enumerates report

@@ -61,6 +61,7 @@ def counts(table, x, family):
 
 
 def totals(table):
+    require(bool(table), "empty table")
     length = len(next(iter(table)))
     require(all(len(s) == length and len(freq) == 2 and sum(freq) > 0 and
                 all(type(c) is int and c >= 0 for c in freq) for s, freq in table.items()),
@@ -148,7 +149,10 @@ def challenge(table):
             require(d-c == k*(b-a), "pooled deviation")
             if k <= 2:
                 score = F(2*c, c+d)**a * F(2*d, c+d)**b
-                require((score > 1)-(score < 1) == (k > 0)-(k < 0), "conditional sign")
+                # This check requires a balanced prior. A cell with equal
+                # label counts reports that prior even when k is nonzero.
+                expected = 0 if a == b else (k > 0)-(k < 0)
+                require((score > 1)-(score < 1) == expected, "conditional sign")
     return dict(sorted(census.items()))
 
 
@@ -163,7 +167,26 @@ def cost(table, group, miss, alarm):
     return lost, false, miss*lost + alarm*false
 
 
+def equality_cases():
+    flat = {x: (1, 1) for x in product(range(2), repeat=2)}
+    mixed = {(0, 0): (2, 1), (0, 1): (1, 2), (1, 0): (1, 2), (1, 1): (2, 1), (2, 0): (1, 1)}
+    for rows in (flat, mixed, {(-7 + 4*i, 9-j): pair for (i,j),pair in mixed.items()},
+                 {x: (2*a, 2*b) for x, (a,b) in mixed.items()}, {(0,): (1, 1)}):
+        expect = {1: 1} if len(rows) == 1 else {-1: 1, 0: 2, 1: 1}
+        require(challenge(rows) == expect, "equality census")
+    for data, reason in (({}, "empty table"),
+                         ({(0, 0): (1, 0), (1, 1): (0, 1)}, "deletion failed"),
+                         ({(0, 0): (2, 1)}, "balanced prior")):
+        try:
+            challenge(data)
+        except ArithmeticError as exc:
+            require(str(exc) == reason, "unexpected rejection")
+        else:
+            raise ArithmeticError("invalid input accepted")
+
+
 def check(compiled):
+    equality_cases()
     for n in (2, 3, 4):
         parity = cube(n)
         histogram = challenge(parity)

@@ -1,0 +1,33 @@
+Negative.lean:3:33: error: Tactic `decide` proved that the proposition
+  upper 19 = 15000
+is false
+Negative.lean:4:29: error: Tactic `decide` proved that the proposition
+  step 0 = 840
+is false
+Negative.lean:5:62: error: Tactic `decide` proved that the proposition
+  level 50 5 = min 100 (50 + 10 * 5 - (10 * 5 + 5))
+is false
+Negative.lean:6:33: error: Tactic `decide` proved that the proposition
+  level 14 7 = 106
+is false
+Negative.lean:7:45: error: Tactic `decide` proved that the proposition
+  14 ≤ 50 ∧ 14 % 10 ≤ 5 ∧ 7 ≤ 5
+is false
+Negative.lean:8:47: error: Tactic `decide` proved that the proposition
+  ¬(32 ≤ 50 ∧ 32 % 10 ≤ 5 ∧ 0 ≤ 5)
+is false
+Negative.lean:9:49: error: Tactic `decide` proved that the proposition
+  level 0 0 % 32 ≠ level 32 0 % 32
+is false
+Negative.lean:10:53: error: Tactic `decide` proved that the proposition
+  code (level 0 0) = code (level 32 0)
+is false
+Negative.lean:11:52: error: Tactic `decide` proved that the proposition
+  code (level 1 0) ≠ code (level 1 6)
+is false
+Negative.lean:12:35: error: Tactic `decide` proved that the proposition
+  100 % 51 ≠ 49 % 51
+is false
+Negative.lean:13:50: error: Tactic `decide` proved that the proposition
+  level 14 0 % 64 ≠ level 14 7 % 64
+is false

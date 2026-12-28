@@ -1,0 +1,123 @@
+{
+  "schema": "pid-rs/spiking-readout-study-v1",
+  "status": "exploratory-public-deterministic",
+  "proposal_sha256": "2cdc256d0f99c833680445efeec8f78a84bf6760e6aa1c7fbba32c4aee32b949",
+  "question": "Does minimizing the G2 ceiling select the same best readout as direct matching? Do the paired clean rankings agree for imitation and position?",
+  "claim": "Report only the measured differences for the specified resets, exact finite table comparisons, counterexamples and same-table G2 inequalities.",
+  "definition": "PLAN.md",
+  "project": "ffb2168bca9fc6683349d9621639403dee51800f",
+  "study": "audit/research/spiking-readout",
+  "sources": {
+    "crebain": "89ef72fe93ef155a39794dee6f580e0a23848308",
+    "engram": "a54cf5c52a4fb37fd046fc7c93c2e5f55ed22e06",
+    "ncp": "52716db0f7448b1caf7ddc1bb9ddd788d34f69a0",
+    "rust": "1.91.1",
+    "macos_arch": "arm64",
+    "runtimes": [
+      {
+        "python": "3.11.15",
+        "nest": "3.11.0",
+        "contract": "1.1.0"
+      },
+      {
+        "python": "3.14.10",
+        "nest": "3.10.0",
+        "contract": "1.0.0"
+      }
+    ]
+  },
+  "permitted_imports": [
+    "Python standard library",
+    "NEST Python API with its supplied dependencies",
+    "Engram engram_ncp2_nest",
+    "NCP ncp",
+    "CREBAIN pinned files",
+    "local study modules"
+  ],
+  "proof_assumptions": "No new axiom, postulate or formal result. Use the existing G2 statement and the stated finite table calculation. Trust named dependencies, Python runtime and integer arithmetic. Check model agreement by distinct calculations.",
+  "steps": 300,
+  "tick_ms": 20,
+  "command_mps2": [
+    -2,
+    0,
+    2
+  ],
+  "fit_positions_m": [
+    -6,
+    -2,
+    2,
+    6
+  ],
+  "fit_speeds_mps": [
+    -1,
+    0,
+    1
+  ],
+  "test_positions_m": [
+    -8,
+    -4,
+    -1,
+    1,
+    4,
+    8
+  ],
+  "test_speeds_mps": [
+    -0.5,
+    0.5
+  ],
+  "conditions": [
+    "clean",
+    "drop",
+    "mask"
+  ],
+  "missing_steps_inclusive": [
+    [
+      40,
+      49
+    ],
+    [
+      110,
+      119
+    ],
+    [
+      180,
+      189
+    ]
+  ],
+  "seed": 42,
+  "settings": 224,
+  "permutations": 6,
+  "policies": [
+    "teacher",
+    "bound",
+    "variation",
+    "information",
+    "error",
+    "majority",
+    "pair",
+    "eight",
+    "mode",
+    "zero",
+    "sign",
+    "continuous",
+    "observer"
+  ],
+  "candidate_write_scope": "Within the named study folder, the readout, controller and host adapter. Each launch writes only its own run directory. Keep committed simulator sources and fixed inputs unchanged. No network during experiments. No credentials. No hardware commands.",
+  "judge": "A separate replay program checks the transcript, episode rules and physical step equations. A second calculation checks all objective rankings and adverse controls. Record the exact source identities in execution records. These checks are controlled by the same author and cannot confer independent or confirmatory status.",
+  "selection": "Use the fixed objectives and tie order, independent of the test results. Freeze a fit before testing each runtime. No search over starting grids, dynamics, controller gains, input weights or budgets.",
+  "acceptance": "Require full sets and no missing observations except the fixed omissions, no abnormal child exit, all required checks in PLAN.md, matching objectives with direct enumeration and rejection of changed cases for the stated reason. No best-run selection. Treat nonmatches as findings or failed runs, never as passes.",
+  "timeouts_seconds": {
+    "episode": 180,
+    "nest_session": 120,
+    "external_check": 180
+  },
+  "limits": {
+    "episodes_per_runtime": 480,
+    "complete_campaigns": 2,
+    "attempts_per_failed_step": 4,
+    "total_retained_gib": 40,
+    "simulation_wall_hours": 10
+  },
+  "stopping": "Stop each attempt on its first failed prerequisite, incomplete comparison, mismatched verification or resource bound. Retain the failure. Start a new numbered attempt before a correction, with fixed rules. A semantic change needs a separate plan version. Software smoke tests on abstract rows or a separate one-step setup are diagnostic and cannot count toward outcomes.",
+  "evidence": "Every attempt is exploratory. The in-repository projection records commands, input identities, outcomes and scope. No separate authority can isolate the judge on this host. A tool cannot establish application benefit from an exact product inequality."
+}

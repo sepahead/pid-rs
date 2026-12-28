@@ -1,0 +1,70 @@
+[
+  [
+    "stored 0 0 = 30",
+    "stored 0 0 = 31"
+  ],
+  [
+    "input 30 = 50",
+    "input 30 = 49"
+  ],
+  [
+    "possible [(0,0),(1,0)] 1 0 50 = true",
+    "possible [(0,0),(1,0)] 1 0 50 = false"
+  ],
+  [
+    "available [(1,0)] 1 0 1 = false",
+    "available [(1,0)] 1 0 1 = true"
+  ],
+  [
+    "decode [(1,0)] 1 0 0 100 = some 49",
+    "decode [(1,0)] 1 0 0 100 = some 100"
+  ],
+  [
+    "decode [(1,0),(1,6)] 1 0 0 100 = none",
+    "decode [(1,0),(1,6)] 1 0 0 100 = some 49"
+  ],
+  [
+    "decode [(1,0),(0,0)] 1 0 0 50 = none",
+    "decode [(1,0),(0,0)] 1 0 0 50 = some 50"
+  ],
+  [
+    "decode [] 1 0 0 49 = none",
+    "decode [] 1 0 0 49 = some 49"
+  ],
+  [
+    "(grid.filter constant).length = 198",
+    "(grid.filter constant).length = 197"
+  ],
+  [
+    "classify 4 2 4 (-1) 0 = idle",
+    "classify 4 2 4 (-1) 0 = neg"
+  ],
+  [
+    "classify 4 2 3 (-1) 0 = neg",
+    "classify 4 2 3 (-1) 0 = pos"
+  ],
+  [
+    "errors idle idle = 4",
+    "errors idle idle = 10"
+  ],
+  [
+    "errors neg pos = 3",
+    "errors neg pos = 4"
+  ],
+  [
+    "combined small 187 191 = combined lookup 187 191",
+    "combined small 187 191 < combined lookup 187 191"
+  ],
+  [
+    "combined small 641 631 = combined variation 641 631",
+    "combined small 641 631 < combined variation 641 631"
+  ],
+  [
+    "combined small 1 1 < combined lookup 1 1",
+    "combined lookup 1 1 < combined small 1 1"
+  ],
+  [
+    "combined lookup 9 10 < combined small 9 10",
+    "combined small 9 10 < combined lookup 9 10"
+  ]
+]

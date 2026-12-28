@@ -3,7 +3,7 @@ function Pandoc(doc)
   if doc.blocks[1].t ~= "Header" or pandoc.utils.stringify(doc.blocks[1]) ~= "Mathematical foundations of shared exclusions" then
     error("unexpected foundation title")
   end
-  if pandoc.utils.stringify(doc.blocks[2]) ~= "Sepehr Mahmoudian · Revised 27 December 2026" then
+  if pandoc.utils.stringify(doc.blocks[2]) ~= "Sepehr Mahmoudian · Revised 28 December 2026" then
     error("unexpected foundation byline")
   end
   doc.blocks:remove(1)

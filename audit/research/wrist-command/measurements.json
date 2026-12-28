@@ -1,0 +1,1416 @@
+{
+  "machine": "arm64",
+  "python": "3.11.15",
+  "reader": {
+    "export_rows.py": "5da21a85c83efc4c61e9d60562d70ee5a19ff6425dd668d404a4004f47ed2e1c",
+    "test_export.py": "584dbc48460422d4a6a883a6c2af6ff1202730487413ea5157fa7dbc5bc54774"
+  },
+  "release": "25.5.0",
+  "schedules": [
+    {
+      "key": "3.10.0-00",
+      "recording": "9864935df38d9a7d47d59d156b8d62902e346afea40323e8284d221530ff0b09",
+      "repetitions": [
+        {
+          "ns": {
+            "check": 46960667,
+            "export": 47125333,
+            "verify": 39820042
+          },
+          "order": [
+            "verify",
+            "export",
+            "check"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47297459,
+            "export": 47165041,
+            "verify": 39896875
+          },
+          "order": [
+            "verify",
+            "check",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 46725416,
+            "export": 46682291,
+            "verify": 39731834
+          },
+          "order": [
+            "export",
+            "verify",
+            "check"
+          ]
+        },
+        {
+          "ns": {
+            "check": 46877208,
+            "export": 47019709,
+            "verify": 39809708
+          },
+          "order": [
+            "export",
+            "check",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47240250,
+            "export": 47359042,
+            "verify": 39769000
+          },
+          "order": [
+            "check",
+            "verify",
+            "export"
+          ]
+        }
+      ],
+      "table_bytes": 449574,
+      "table_sha256": "89b31a90fb3c70b75f2cc266c1df7bde93f4d804c71e14f8dfa3ac0396d3c5f0"
+    },
+    {
+      "key": "3.10.0-01",
+      "recording": "6b7e5f48971b26db7e96bd17bb4e891d06232f4aaeac552ded2902a2ab0a3db5",
+      "repetitions": [
+        {
+          "ns": {
+            "check": 41711542,
+            "export": 41627875,
+            "verify": 34473959
+          },
+          "order": [
+            "verify",
+            "check",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 40918917,
+            "export": 41380792,
+            "verify": 33992833
+          },
+          "order": [
+            "export",
+            "verify",
+            "check"
+          ]
+        },
+        {
+          "ns": {
+            "check": 41034750,
+            "export": 42145459,
+            "verify": 35128750
+          },
+          "order": [
+            "export",
+            "check",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 41794917,
+            "export": 41922959,
+            "verify": 34911542
+          },
+          "order": [
+            "check",
+            "verify",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 41792375,
+            "export": 42209291,
+            "verify": 35870667
+          },
+          "order": [
+            "check",
+            "export",
+            "verify"
+          ]
+        }
+      ],
+      "table_bytes": 448630,
+      "table_sha256": "281be82f79c1a9ba0c71f5608cb44915e5ee31128f5b8e7b2ff8eaf5bda5a038"
+    },
+    {
+      "key": "3.10.0-02",
+      "recording": "d47895611c3f064749006c4987461bf2b58089f74773fc34636b6c7fc9cb9f44",
+      "repetitions": [
+        {
+          "ns": {
+            "check": 43478084,
+            "export": 44405750,
+            "verify": 36928458
+          },
+          "order": [
+            "export",
+            "verify",
+            "check"
+          ]
+        },
+        {
+          "ns": {
+            "check": 43261959,
+            "export": 44002666,
+            "verify": 36811583
+          },
+          "order": [
+            "export",
+            "check",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 43864250,
+            "export": 44331709,
+            "verify": 36362667
+          },
+          "order": [
+            "check",
+            "verify",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 43153625,
+            "export": 43973667,
+            "verify": 36579292
+          },
+          "order": [
+            "check",
+            "export",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 43798292,
+            "export": 44564792,
+            "verify": 36490458
+          },
+          "order": [
+            "verify",
+            "export",
+            "check"
+          ]
+        }
+      ],
+      "table_bytes": 448872,
+      "table_sha256": "e0b3ce8fdff1ff32e676226f9aa0192938ddce375f9098b3e6ad356d29c44500"
+    },
+    {
+      "key": "3.10.0-03",
+      "recording": "bb00bc9336139d396705551696ae16d1fc0f74c927994d9b846a3a392c0aa616",
+      "repetitions": [
+        {
+          "ns": {
+            "check": 48035750,
+            "export": 48166833,
+            "verify": 40058125
+          },
+          "order": [
+            "export",
+            "check",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 46638041,
+            "export": 46965458,
+            "verify": 39699417
+          },
+          "order": [
+            "check",
+            "verify",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 46239542,
+            "export": 47399375,
+            "verify": 39569791
+          },
+          "order": [
+            "check",
+            "export",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47326959,
+            "export": 47553459,
+            "verify": 39768875
+          },
+          "order": [
+            "verify",
+            "export",
+            "check"
+          ]
+        },
+        {
+          "ns": {
+            "check": 46895625,
+            "export": 47715792,
+            "verify": 39071459
+          },
+          "order": [
+            "verify",
+            "check",
+            "export"
+          ]
+        }
+      ],
+      "table_bytes": 449512,
+      "table_sha256": "7ddd049bb161582987630b51b05213b8f0cd189f67beee4c07cfcf402ac99528"
+    },
+    {
+      "key": "3.10.0-04",
+      "recording": "1e42e5b94e48bf5a52df2d9253ff3c8bd43995f4ce730be063197bb822e99b40",
+      "repetitions": [
+        {
+          "ns": {
+            "check": 44881125,
+            "export": 44805708,
+            "verify": 36775333
+          },
+          "order": [
+            "check",
+            "verify",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 46863083,
+            "export": 45793875,
+            "verify": 37003500
+          },
+          "order": [
+            "check",
+            "export",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 43775041,
+            "export": 44733458,
+            "verify": 37305708
+          },
+          "order": [
+            "verify",
+            "export",
+            "check"
+          ]
+        },
+        {
+          "ns": {
+            "check": 44325333,
+            "export": 45068542,
+            "verify": 37503708
+          },
+          "order": [
+            "verify",
+            "check",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 44500791,
+            "export": 44773667,
+            "verify": 36980917
+          },
+          "order": [
+            "export",
+            "verify",
+            "check"
+          ]
+        }
+      ],
+      "table_bytes": 449422,
+      "table_sha256": "35b223e858d028a3521e9ba7f7bbb3da92a6e67eb4edf749a0f484a1d221f2de"
+    },
+    {
+      "key": "3.10.0-05",
+      "recording": "434be70ae1fac9262dbd3342463e8ab40d5d05610ab6919961804b14d33a79e9",
+      "repetitions": [
+        {
+          "ns": {
+            "check": 47725833,
+            "export": 48106167,
+            "verify": 39968792
+          },
+          "order": [
+            "check",
+            "export",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47611791,
+            "export": 47694250,
+            "verify": 40415584
+          },
+          "order": [
+            "verify",
+            "export",
+            "check"
+          ]
+        },
+        {
+          "ns": {
+            "check": 48081917,
+            "export": 48606500,
+            "verify": 40892334
+          },
+          "order": [
+            "verify",
+            "check",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47453500,
+            "export": 48212458,
+            "verify": 40298750
+          },
+          "order": [
+            "export",
+            "verify",
+            "check"
+          ]
+        },
+        {
+          "ns": {
+            "check": 46956459,
+            "export": 48375958,
+            "verify": 40389167
+          },
+          "order": [
+            "export",
+            "check",
+            "verify"
+          ]
+        }
+      ],
+      "table_bytes": 449631,
+      "table_sha256": "ac00c863a8e5555dba7bd624e1772077181ed7dbd0ad3c42169c3c982da67479"
+    },
+    {
+      "key": "3.10.0-06",
+      "recording": "e290103ed9eeee7b1e8190be2be1719968449af027cf33ad0570b6d45fe7c5b1",
+      "repetitions": [
+        {
+          "ns": {
+            "check": 46830083,
+            "export": 48182625,
+            "verify": 40354584
+          },
+          "order": [
+            "verify",
+            "export",
+            "check"
+          ]
+        },
+        {
+          "ns": {
+            "check": 48048416,
+            "export": 47706666,
+            "verify": 40301625
+          },
+          "order": [
+            "verify",
+            "check",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47470750,
+            "export": 48025917,
+            "verify": 40228584
+          },
+          "order": [
+            "export",
+            "verify",
+            "check"
+          ]
+        },
+        {
+          "ns": {
+            "check": 48129750,
+            "export": 47876792,
+            "verify": 40590083
+          },
+          "order": [
+            "export",
+            "check",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 46898542,
+            "export": 47833583,
+            "verify": 40301000
+          },
+          "order": [
+            "check",
+            "verify",
+            "export"
+          ]
+        }
+      ],
+      "table_bytes": 449705,
+      "table_sha256": "095be4896223326ab5d2b9358a58348d1fcade057d626a34e3fe6e86389bdf31"
+    },
+    {
+      "key": "3.10.0-07",
+      "recording": "614caba674627ce671cc0523d50a3f7602f16357c2e3c2bd08d55f6c9a407d74",
+      "repetitions": [
+        {
+          "ns": {
+            "check": 47380250,
+            "export": 47565375,
+            "verify": 40482209
+          },
+          "order": [
+            "verify",
+            "check",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47238166,
+            "export": 47560875,
+            "verify": 39680708
+          },
+          "order": [
+            "export",
+            "verify",
+            "check"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47774916,
+            "export": 48238042,
+            "verify": 40712041
+          },
+          "order": [
+            "export",
+            "check",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47603792,
+            "export": 47313209,
+            "verify": 40129709
+          },
+          "order": [
+            "check",
+            "verify",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47179084,
+            "export": 48159583,
+            "verify": 40198500
+          },
+          "order": [
+            "check",
+            "export",
+            "verify"
+          ]
+        }
+      ],
+      "table_bytes": 449480,
+      "table_sha256": "7a7048baeb8a241ded6d58e4bb8ac45d98023ffc8a7a2553101129ba4eb7f40c"
+    },
+    {
+      "key": "3.10.0-08",
+      "recording": "66f8b564365830087160c19dd597b40b7c410181c6f8b99506e6839c2c7bdad3",
+      "repetitions": [
+        {
+          "ns": {
+            "check": 47213875,
+            "export": 47015000,
+            "verify": 40230875
+          },
+          "order": [
+            "export",
+            "verify",
+            "check"
+          ]
+        },
+        {
+          "ns": {
+            "check": 46702042,
+            "export": 47288500,
+            "verify": 40210500
+          },
+          "order": [
+            "export",
+            "check",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 46871917,
+            "export": 47380458,
+            "verify": 40150417
+          },
+          "order": [
+            "check",
+            "verify",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47476708,
+            "export": 48597958,
+            "verify": 40824083
+          },
+          "order": [
+            "check",
+            "export",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47000666,
+            "export": 47931042,
+            "verify": 40414167
+          },
+          "order": [
+            "verify",
+            "export",
+            "check"
+          ]
+        }
+      ],
+      "table_bytes": 449501,
+      "table_sha256": "36dd65ab6de003dff75469818c9c42f2913247c1f7d62db474c599c8043db103"
+    },
+    {
+      "key": "3.10.0-09",
+      "recording": "cb416973227c602bb9b7dfd0da90c03e501593fb285fe3c50fbba58c1306c5a4",
+      "repetitions": [
+        {
+          "ns": {
+            "check": 47601708,
+            "export": 48792041,
+            "verify": 41133875
+          },
+          "order": [
+            "export",
+            "check",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 48231375,
+            "export": 49647792,
+            "verify": 41138542
+          },
+          "order": [
+            "check",
+            "verify",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 49898209,
+            "export": 49969500,
+            "verify": 41334875
+          },
+          "order": [
+            "check",
+            "export",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 48573375,
+            "export": 49338500,
+            "verify": 41292834
+          },
+          "order": [
+            "verify",
+            "export",
+            "check"
+          ]
+        },
+        {
+          "ns": {
+            "check": 48424208,
+            "export": 48566125,
+            "verify": 41781459
+          },
+          "order": [
+            "verify",
+            "check",
+            "export"
+          ]
+        }
+      ],
+      "table_bytes": 449437,
+      "table_sha256": "af73350c256bbf1ec54b70cbbc4f247cd6617d0546a48ff39d3ed65105275030"
+    },
+    {
+      "key": "3.11.0-00",
+      "recording": "3da1b57533230a6aa0fdc41f197f09b6f2ed7da1a10809e376904c8ea851ed91",
+      "repetitions": [
+        {
+          "ns": {
+            "check": 46784792,
+            "export": 47543542,
+            "verify": 40133583
+          },
+          "order": [
+            "verify",
+            "check",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47251334,
+            "export": 47877834,
+            "verify": 39579584
+          },
+          "order": [
+            "export",
+            "verify",
+            "check"
+          ]
+        },
+        {
+          "ns": {
+            "check": 46689250,
+            "export": 47277417,
+            "verify": 40077958
+          },
+          "order": [
+            "export",
+            "check",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 46942750,
+            "export": 47832458,
+            "verify": 40052791
+          },
+          "order": [
+            "check",
+            "verify",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47629125,
+            "export": 47698208,
+            "verify": 39585083
+          },
+          "order": [
+            "check",
+            "export",
+            "verify"
+          ]
+        }
+      ],
+      "table_bytes": 449574,
+      "table_sha256": "51e6127c826f10ce3e2d5e409ed548cb57cc6466cbb86aae6152a52afbe47d7e"
+    },
+    {
+      "key": "3.11.0-01",
+      "recording": "ef93c9f0d228f7c9d721d8cbface5cc085680bc490efa220d15755b73def9ff5",
+      "repetitions": [
+        {
+          "ns": {
+            "check": 41964667,
+            "export": 41720167,
+            "verify": 34832000
+          },
+          "order": [
+            "export",
+            "verify",
+            "check"
+          ]
+        },
+        {
+          "ns": {
+            "check": 41253416,
+            "export": 42520208,
+            "verify": 34937958
+          },
+          "order": [
+            "export",
+            "check",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 41663792,
+            "export": 41881833,
+            "verify": 34987041
+          },
+          "order": [
+            "check",
+            "verify",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 41711291,
+            "export": 42322458,
+            "verify": 34575875
+          },
+          "order": [
+            "check",
+            "export",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 41447417,
+            "export": 42181584,
+            "verify": 34712667
+          },
+          "order": [
+            "verify",
+            "export",
+            "check"
+          ]
+        }
+      ],
+      "table_bytes": 448630,
+      "table_sha256": "12ccd276ae918b6766aa40027048337c5aee024b77a0188e9028cc91a14dbe5a"
+    },
+    {
+      "key": "3.11.0-02",
+      "recording": "185b5889de682fee365ee19f84f6f532761d21913bca02944ec7abbddd70ec40",
+      "repetitions": [
+        {
+          "ns": {
+            "check": 43723083,
+            "export": 44099209,
+            "verify": 36872125
+          },
+          "order": [
+            "export",
+            "check",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 43370542,
+            "export": 44835333,
+            "verify": 37233625
+          },
+          "order": [
+            "check",
+            "verify",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 44418625,
+            "export": 44390334,
+            "verify": 37018500
+          },
+          "order": [
+            "check",
+            "export",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 43979416,
+            "export": 43868375,
+            "verify": 36505750
+          },
+          "order": [
+            "verify",
+            "export",
+            "check"
+          ]
+        },
+        {
+          "ns": {
+            "check": 44070250,
+            "export": 44143333,
+            "verify": 37191583
+          },
+          "order": [
+            "verify",
+            "check",
+            "export"
+          ]
+        }
+      ],
+      "table_bytes": 448872,
+      "table_sha256": "59c8ef21b39960b76b405e3e049373647b4198b37fe359d792573b81fc5380ba"
+    },
+    {
+      "key": "3.11.0-03",
+      "recording": "1dea1dab874e2a01b2f26c2833f752fc57504394ad9f2a98fdd8fdd2ca0831f9",
+      "repetitions": [
+        {
+          "ns": {
+            "check": 46208166,
+            "export": 47363708,
+            "verify": 39600792
+          },
+          "order": [
+            "check",
+            "verify",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 46079000,
+            "export": 47574583,
+            "verify": 42347834
+          },
+          "order": [
+            "check",
+            "export",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47061375,
+            "export": 47728791,
+            "verify": 40291375
+          },
+          "order": [
+            "verify",
+            "export",
+            "check"
+          ]
+        },
+        {
+          "ns": {
+            "check": 46828250,
+            "export": 47070417,
+            "verify": 40252750
+          },
+          "order": [
+            "verify",
+            "check",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47191958,
+            "export": 46386083,
+            "verify": 39684042
+          },
+          "order": [
+            "export",
+            "verify",
+            "check"
+          ]
+        }
+      ],
+      "table_bytes": 449512,
+      "table_sha256": "40f5c4967fd95b3c3493550252c408bf2d9a88b91445db8fdcf717973606c376"
+    },
+    {
+      "key": "3.11.0-04",
+      "recording": "d2732fa8e9b05216f0b98db07cbfc7610157d80b10f49f6705d03370fb03a858",
+      "repetitions": [
+        {
+          "ns": {
+            "check": 44001958,
+            "export": 45445375,
+            "verify": 39562500
+          },
+          "order": [
+            "check",
+            "export",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 44359917,
+            "export": 44708709,
+            "verify": 36924291
+          },
+          "order": [
+            "verify",
+            "export",
+            "check"
+          ]
+        },
+        {
+          "ns": {
+            "check": 44775583,
+            "export": 44488000,
+            "verify": 37328792
+          },
+          "order": [
+            "verify",
+            "check",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 44802417,
+            "export": 44889750,
+            "verify": 37530792
+          },
+          "order": [
+            "export",
+            "verify",
+            "check"
+          ]
+        },
+        {
+          "ns": {
+            "check": 44471833,
+            "export": 45117958,
+            "verify": 37455667
+          },
+          "order": [
+            "export",
+            "check",
+            "verify"
+          ]
+        }
+      ],
+      "table_bytes": 449422,
+      "table_sha256": "7301a511024a09091170590085f82874384c4559bb8440dfb0589a4145ccc090"
+    },
+    {
+      "key": "3.11.0-05",
+      "recording": "a229b76890050848057b352b729037d8fcfe53d587cce0676209739b26a943f8",
+      "repetitions": [
+        {
+          "ns": {
+            "check": 47111792,
+            "export": 48658166,
+            "verify": 40534417
+          },
+          "order": [
+            "verify",
+            "export",
+            "check"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47565875,
+            "export": 47747917,
+            "verify": 40413917
+          },
+          "order": [
+            "verify",
+            "check",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47723791,
+            "export": 47919291,
+            "verify": 40213917
+          },
+          "order": [
+            "export",
+            "verify",
+            "check"
+          ]
+        },
+        {
+          "ns": {
+            "check": 48499375,
+            "export": 48566500,
+            "verify": 40811292
+          },
+          "order": [
+            "export",
+            "check",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 52088958,
+            "export": 49387791,
+            "verify": 46373834
+          },
+          "order": [
+            "check",
+            "verify",
+            "export"
+          ]
+        }
+      ],
+      "table_bytes": 449631,
+      "table_sha256": "6c6b6504232c80739c548a0b1dbc6043c526e8d64456dab4a421fe51090f305e"
+    },
+    {
+      "key": "3.11.0-06",
+      "recording": "e89bd979ddd7484cbc20c385e9ae032acdf4497a55a9004f650105dffdd428b1",
+      "repetitions": [
+        {
+          "ns": {
+            "check": 48145417,
+            "export": 48075291,
+            "verify": 39811333
+          },
+          "order": [
+            "verify",
+            "check",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47056333,
+            "export": 47965250,
+            "verify": 39106792
+          },
+          "order": [
+            "export",
+            "verify",
+            "check"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47010750,
+            "export": 47351333,
+            "verify": 39969459
+          },
+          "order": [
+            "export",
+            "check",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47046625,
+            "export": 48059375,
+            "verify": 39686959
+          },
+          "order": [
+            "check",
+            "verify",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47174375,
+            "export": 48376458,
+            "verify": 40124458
+          },
+          "order": [
+            "check",
+            "export",
+            "verify"
+          ]
+        }
+      ],
+      "table_bytes": 449705,
+      "table_sha256": "836201a742cee07a5343a5245f6e64057534f2f9e27465cbed04c4f0f7f77247"
+    },
+    {
+      "key": "3.11.0-07",
+      "recording": "8736f5fe34172a3dfa482f2fd28b5319ad88b34863ef159606d203c2c5e42884",
+      "repetitions": [
+        {
+          "ns": {
+            "check": 47732875,
+            "export": 48463041,
+            "verify": 40401833
+          },
+          "order": [
+            "export",
+            "verify",
+            "check"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47764666,
+            "export": 47961458,
+            "verify": 39969125
+          },
+          "order": [
+            "export",
+            "check",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47138583,
+            "export": 47237250,
+            "verify": 40050583
+          },
+          "order": [
+            "check",
+            "verify",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 46614292,
+            "export": 47526292,
+            "verify": 39940750
+          },
+          "order": [
+            "check",
+            "export",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47580625,
+            "export": 50434125,
+            "verify": 40565958
+          },
+          "order": [
+            "verify",
+            "export",
+            "check"
+          ]
+        }
+      ],
+      "table_bytes": 449480,
+      "table_sha256": "76358eb572ee6d6e8383c77623862b19b5834a5f95fd22d653ef42312861c8f5"
+    },
+    {
+      "key": "3.11.0-08",
+      "recording": "c6f2e8b489f3135915310a2b938f5422202d8908f0f5fd1a2a55a60ebcee8f99",
+      "repetitions": [
+        {
+          "ns": {
+            "check": 46939334,
+            "export": 47679417,
+            "verify": 40108000
+          },
+          "order": [
+            "export",
+            "check",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47432125,
+            "export": 47959416,
+            "verify": 41139917
+          },
+          "order": [
+            "check",
+            "verify",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 46747167,
+            "export": 47793959,
+            "verify": 40016042
+          },
+          "order": [
+            "check",
+            "export",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 46926833,
+            "export": 47540833,
+            "verify": 39785875
+          },
+          "order": [
+            "verify",
+            "export",
+            "check"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47161333,
+            "export": 47837541,
+            "verify": 40290250
+          },
+          "order": [
+            "verify",
+            "check",
+            "export"
+          ]
+        }
+      ],
+      "table_bytes": 449501,
+      "table_sha256": "4d261c65fe38ed26e5cc20689750194b9cbd8cda53642706744968474b9f4484"
+    },
+    {
+      "key": "3.11.0-09",
+      "recording": "edc3bca96fae66f273fa5e3e0f15c868f0bf4865e1d09336f3e89084fc82e267",
+      "repetitions": [
+        {
+          "ns": {
+            "check": 55006083,
+            "export": 49157000,
+            "verify": 40973250
+          },
+          "order": [
+            "check",
+            "verify",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 48849667,
+            "export": 48648833,
+            "verify": 42046666
+          },
+          "order": [
+            "check",
+            "export",
+            "verify"
+          ]
+        },
+        {
+          "ns": {
+            "check": 48151417,
+            "export": 48862541,
+            "verify": 41393584
+          },
+          "order": [
+            "verify",
+            "export",
+            "check"
+          ]
+        },
+        {
+          "ns": {
+            "check": 48167375,
+            "export": 48710125,
+            "verify": 41432125
+          },
+          "order": [
+            "verify",
+            "check",
+            "export"
+          ]
+        },
+        {
+          "ns": {
+            "check": 47925459,
+            "export": 48764875,
+            "verify": 40949250
+          },
+          "order": [
+            "export",
+            "verify",
+            "check"
+          ]
+        }
+      ],
+      "table_bytes": 449437,
+      "table_sha256": "123eb55493f850ccbbb7e20f481acb29319de759b479732d1366c4ebce91e38c"
+    }
+  ],
+  "summary": {
+    "3.10.0-check": {
+      "max_ns": 49898209,
+      "mean_ns": 46195366.66,
+      "median_ns": 46958563.0,
+      "min_ns": 40918917,
+      "total_ns": 2309768333
+    },
+    "3.10.0-export": {
+      "max_ns": 49969500,
+      "mean_ns": 46657549.18,
+      "median_ns": 47389916.5,
+      "min_ns": 41380792,
+      "total_ns": 2332877459
+    },
+    "3.10.0-verify": {
+      "max_ns": 41781459,
+      "mean_ns": 39075395.96,
+      "median_ns": 39932833.5,
+      "min_ns": 33992833,
+      "total_ns": 1953769798
+    },
+    "3.11.0-check": {
+      "max_ns": 55006083,
+      "mean_ns": 46364826.64,
+      "median_ns": 46976750.0,
+      "min_ns": 41253416,
+      "total_ns": 2318241332
+    },
+    "3.11.0-export": {
+      "max_ns": 50434125,
+      "mean_ns": 46752994.9,
+      "median_ns": 47627000.0,
+      "min_ns": 41720167,
+      "total_ns": 2337649745
+    },
+    "3.11.0-verify": {
+      "max_ns": 46373834,
+      "mean_ns": 39307690.88,
+      "median_ns": 39969292.0,
+      "min_ns": 34575875,
+      "total_ns": 1965384544
+    }
+  },
+  "system": "Darwin"
+}

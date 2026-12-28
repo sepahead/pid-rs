@@ -1,0 +1,18 @@
+{
+  "schema": "pid-rs/spiking-readout-replication-1",
+  "date_utc": "2026-12-28",
+  "status": "One separate source replication of known outcomes. Original verification, inputs and binary digests in revision.json stay unchanged. No extra sample size, no choice between builds, no promotion of an alternate build to the original check.",
+  "purpose": "Rust release binaries can include the build machine's local package paths. A different installation need not reproduce the original file digests. Test an additional reproducible build with canonical paths. Check the program and receipts against this separate specification and preserve the original rejection of different binaries.",
+  "profiles": "Use two fresh builds in different work directories. Require exact agreement on both executables before use, no original host root in either executable, the pinned Rust compiler and Cargo 1.91.1, the CREBAIN Cargo.lock, locked offline release build and the same three Git exports. Freeze the second profile and its tool identities before starting a closed-loop session. Never select by simulation output. Reject any other build on this route. Report platform limits.",
+  "pins": {
+    "parent": "bec2fb161356dd8b2a5d9e91bf917196d035f33525127a1aa77408f9ba65902c",
+    "verification": "66679a371a7caad4d549b02b2d2cf98a3c83a3ee9f130bad5d089b512a7791a1",
+    "crebain.tar": "b4046899058e1b87d9687894d2d718b4f2bd9f027ad9cba408b36fdd03a07880",
+    "engram.tar": "049d9c48a42deb7da821ce1a05a57f2a92761d213d7049984d50b26bf9d89e48",
+    "sdk.tar": "58d1019c97a5ad2fedef496095c4b41c8e14598341ceeb615c85006bdffcfcca",
+    "nest310-macos-arm64.txt": "3f101298f186703e369b1e1a76a2f922a44a5ebaf122862faf028f690599c926",
+    "nest311-macos-arm64.txt": "9d001cf033c66362047e7e115d44ca3ffb1c14984a0f4396b4bf609734f31cec"
+  },
+  "method": "Keep all original training and evaluation programs, rules, model and order. The study identifier still refers to the same scientific design. Use a separate launcher and receipt for the distinct compiled binaries. Test wrong identities in each direction and changed inputs before collection. No patches to original code. Require every original numerical check and all adverse controls. Retain the launch inputs, distinct session and file identities, direct NEST comparisons and per-episode receipts. Compare physical and neural data, frozen rules, ranks, diagnostics and scores with the published first campaign byte for byte. Treat any difference as a failure of exact repetition. Preserve the differences.",
+  "limits": "Inherit the study budget. This is the second and final complete campaign. No new starts. One exact replay per training and evaluation case on each NEST runtime. At most four build or setup attempts. Stop on any failed prerequisite. No hardware commands, network or credentials in the runs. Same machine and interpreters, common data, author, programs and local authority. No independent reproduction or empirical confirmation claim."
+}

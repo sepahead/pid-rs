@@ -277,7 +277,7 @@ event tables and seven complexity comparisons. The small binary count test
 visits all 6,560 nonempty tables with each of eight joint counts at most two.
 Of these, 352 meet the premise and 82 of those have informative pairs. The
 test made 144,560 comparisons at cutoffs and cost endpoints. The separate
-[challenge program](challenge.py) checks twelve specific wrong computations.
+[challenge program](challenge.py) checks fifteen specific wrong computations.
 The ten earlier alternative programs and four rounding programs were run in both modes. Each pair of
 outputs agreed. Counts from different programs overlap.
 
@@ -289,6 +289,52 @@ The exact products settle the selected signs. Agreement to floating-point
 tolerances gives an implementation check on those inputs. No formal proof
 connects these programs to the new written arguments. A kernel proof of
 another claim cannot fill that gap.
+
+### Equal counts and price changes
+
+**Can one cell have zero gain when another has a strict gain?** Yes.
+For this check use binary targets with equal total counts. Suppose
+deleting any input leaves the target independent of all remaining
+inputs together. Fix one family of matching groups. At one observed
+input, let `a` and `b` count outcomes zero and one. Let `c` and `d`
+count these outcomes in the pool. Let `k` be the signed count of
+covers in [G10](../result-map/SCOPE.md#g10). Inclusion and exclusion
+give `d − c = k(b − a)`. If `a = b`, the pool has equal counts
+too. Both forecasts then assign probability one half to each outcome.
+The log score change is zero even when `k` is nonzero.
+
+The [old check](https://github.com/sepahead/pid-rs/blob/51b6029b5db0611a3a50f72113d496141ba24ceb/audit/research/sensor-decisions/groups.py#L145-L151)
+required the sign of `k` for every occupied cell in its test for
+`k ≤ 2`. Give all four binary input pairs one count of each outcome.
+The full match has `k = 1`. The old check rejected this valid table.
+It also missed the distinction between an informative pair and one
+cell whose forecast never changes. [The repair](groups.py) tests
+the constant table, a mixture of equal and unequal cells, changed
+names, doubled counts and one input. It rejects empty data, failure
+of the deletion condition and an unbalanced prior for this particular
+calculation. G10 itself allows more general priors.
+
+**Do the cost formulas hold between the printed prices?** Use a miss
+price of one minus `u` and a false alarm price of `u`, with `u`
+from zero through one. For a report group with `a` contacts and `b`
+noncontacts, the two costs are `a(1 − u)` and `bu`. They meet at
+`a/(a + b)`. For increasing cutoffs, two rules with respective error
+counts `(m,f)` and `(r,s)` meet when
+`(f − m − s + r)u = r − m`. Equal slopes give either no crossing or
+identical costs. The [earlier grid](https://github.com/sepahead/pid-rs/blob/51b6029b5db0611a3a50f72113d496141ba24ceb/audit/research/sensor-decisions/matched.py#L97-L108)
+covered only some of these prices. [The revised comparison](matched.py)
+uses every group frequency for each encoding, every relevant crossing
+of cutoffs, both endpoints and the breakpoints of the formulas being
+tested. On each interval the two sides are linear. Agreement at both
+ends gives agreement throughout. The test also checks the midpoint.
+This covers the two specified models. Prices and the count conventions
+in this paragraph apply to that cost test only.
+
+The two Python modes reproduced the published numbers. Removing the
+case of equal counts and altering the two hundredth-precision formulas
+separately each caused its intended failure. These three extra controls
+bring [the challenge program](challenge.py) from twelve to fifteen tests.
+See the [application review](../result-map/APPLICATIONS.md) for scope.
 
 ## Which checks could pass incorrectly?
 

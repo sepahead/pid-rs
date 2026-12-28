@@ -1,0 +1,190 @@
+theorem ExportCheck.unchanged : ∀ {D : ExportCheck.Domain} (s : ExportCheck.State D),
+  ExportCheck.CheckRow (ExportCheck.fields (fun x => 0) s) :=
+fun {D} s => Eq.refl (ExportCheck.fields (fun x => 0) s ExportCheck.Field.request)
+theorem ExportCheck.accepted : ∀ {D : ExportCheck.Domain} (s : ExportCheck.State D) (a : ExportCheck.Group)
+  (r : ExportCheck.Field → Nat),
+  ExportCheck.Fits s a r → ExportCheck.CheckRow r → r ExportCheck.Field.request = ExportCheck.command s :=
+fun {D} s a r h ok =>
+  ExportCheck.Group.casesOn (motive := fun t => a = t → r ExportCheck.Field.request = ExportCheck.command s) a
+    (fun h_1 =>
+      Eq.ndrec (motive := fun a => ExportCheck.Fits s a r → r ExportCheck.Field.request = ExportCheck.command s)
+        (fun h => h ExportCheck.Field.request trivial) (Eq.symm h_1) h)
+    (fun h_1 =>
+      Eq.ndrec (motive := fun a => ExportCheck.Fits s a r → r ExportCheck.Field.request = ExportCheck.command s)
+        (fun h => h ExportCheck.Field.request trivial) (Eq.symm h_1) h)
+    (fun h_1 =>
+      Eq.ndrec (motive := fun a => ExportCheck.Fits s a r → r ExportCheck.Field.request = ExportCheck.command s)
+        (fun h =>
+          have u := h ExportCheck.Field.first trivial;
+          have v := h ExportCheck.Field.second trivial;
+          Eq.mp
+            (congrArg
+              (fun _a =>
+                r ExportCheck.Field.request =
+                  ExportCheck.level (ExportCheck.fields (fun x => 0) s ExportCheck.Field.first) _a)
+              v)
+            (Eq.mp
+              (congrArg (fun _a => r ExportCheck.Field.request = ExportCheck.level _a (r ExportCheck.Field.second)) u)
+              ok))
+        (Eq.symm h_1) h)
+    (fun h_1 =>
+      Eq.ndrec (motive := fun a => ExportCheck.Fits s a r → r ExportCheck.Field.request = ExportCheck.command s)
+        (fun h => h ExportCheck.Field.request trivial) (Eq.symm h_1) h)
+    (Eq.refl a)
+theorem ExportCheck.erasure : ∀ {D : ExportCheck.Domain} (s : ExportCheck.State D) (a : ExportCheck.Group)
+  (r : ExportCheck.Field → Option Nat), ExportCheck.Erased s a r → ExportCheck.fill r = some (ExportCheck.command s) :=
+fun {D} s a r h =>
+  ExportCheck.Group.casesOn (motive := fun t => a = t → ExportCheck.fill r = some (ExportCheck.command s)) a
+    (fun h_1 =>
+      Eq.ndrec (motive := fun a => ExportCheck.Erased s a r → ExportCheck.fill r = some (ExportCheck.command s))
+        (fun h =>
+          Eq.mpr (id (congrArg (fun _a => _a = some (ExportCheck.command s)) (ExportCheck.fill.eq_1 r)))
+            (Eq.mpr
+              (id
+                (congrArg
+                  (fun _a =>
+                    (match _a with
+                      | some q => some q
+                      | none => do
+                        let __do_lift ← r ExportCheck.Field.first
+                        let __do_lift_1 ← r ExportCheck.Field.second
+                        pure (ExportCheck.level __do_lift __do_lift_1)) =
+                      some (ExportCheck.command s))
+                  ((h ExportCheck.Field.request).left trivial)))
+              (Eq.refl
+                (match some (ExportCheck.fields (fun x => 0) s ExportCheck.Field.request) with
+                | some q => some q
+                | none => do
+                  let __do_lift ← r ExportCheck.Field.first
+                  let __do_lift_1 ← r ExportCheck.Field.second
+                  pure (ExportCheck.level __do_lift __do_lift_1)))))
+        (Eq.symm h_1) h)
+    (fun h_1 =>
+      Eq.ndrec (motive := fun a => ExportCheck.Erased s a r → ExportCheck.fill r = some (ExportCheck.command s))
+        (fun h =>
+          Eq.mpr (id (congrArg (fun _a => _a = some (ExportCheck.command s)) (ExportCheck.fill.eq_1 r)))
+            (Eq.mpr
+              (id
+                (congrArg
+                  (fun _a =>
+                    (match _a with
+                      | some q => some q
+                      | none => do
+                        let __do_lift ← r ExportCheck.Field.first
+                        let __do_lift_1 ← r ExportCheck.Field.second
+                        pure (ExportCheck.level __do_lift __do_lift_1)) =
+                      some (ExportCheck.command s))
+                  ((h ExportCheck.Field.request).left trivial)))
+              (Eq.refl
+                (match some (ExportCheck.fields (fun x => 0) s ExportCheck.Field.request) with
+                | some q => some q
+                | none => do
+                  let __do_lift ← r ExportCheck.Field.first
+                  let __do_lift_1 ← r ExportCheck.Field.second
+                  pure (ExportCheck.level __do_lift __do_lift_1)))))
+        (Eq.symm h_1) h)
+    (fun h_1 =>
+      Eq.ndrec (motive := fun a => ExportCheck.Erased s a r → ExportCheck.fill r = some (ExportCheck.command s))
+        (fun h =>
+          have u := (h ExportCheck.Field.first).left trivial;
+          have v := (h ExportCheck.Field.second).left trivial;
+          Or.casesOn (h ExportCheck.Field.request).right
+            (fun missing =>
+              Eq.mpr (id (congrArg (fun _a => _a = some (ExportCheck.command s)) (ExportCheck.fill.eq_1 r)))
+                (Eq.mpr
+                  (id
+                    (congrArg
+                      (fun _a =>
+                        (match _a with
+                          | some q => some q
+                          | none => do
+                            let __do_lift ← r ExportCheck.Field.first
+                            let __do_lift_1 ← r ExportCheck.Field.second
+                            pure (ExportCheck.level __do_lift __do_lift_1)) =
+                          some (ExportCheck.command s))
+                      missing))
+                  (Eq.mpr
+                    (id
+                      (congrArg
+                        (fun _a =>
+                          (match none with
+                            | some q => some q
+                            | none => do
+                              let __do_lift ← _a
+                              let __do_lift_1 ← r ExportCheck.Field.second
+                              pure (ExportCheck.level __do_lift __do_lift_1)) =
+                            some (ExportCheck.command s))
+                        u))
+                    (Eq.mpr
+                      (id
+                        (congrArg
+                          (fun _a =>
+                            (match none with
+                              | some q => some q
+                              | none => do
+                                let __do_lift ← some (ExportCheck.fields (fun x => 0) s ExportCheck.Field.first)
+                                let __do_lift_1 ← _a
+                                pure (ExportCheck.level __do_lift __do_lift_1)) =
+                              some (ExportCheck.command s))
+                          v))
+                      (Eq.refl
+                        (match none with
+                        | some q => some q
+                        | none => do
+                          let __do_lift ← some (ExportCheck.fields (fun x => 0) s ExportCheck.Field.first)
+                          let __do_lift_1 ← some (ExportCheck.fields (fun x => 0) s ExportCheck.Field.second)
+                          pure (ExportCheck.level __do_lift __do_lift_1)))))))
+            fun present =>
+            Eq.mpr (id (congrArg (fun _a => _a = some (ExportCheck.command s)) (ExportCheck.fill.eq_1 r)))
+              (Eq.mpr
+                (id
+                  (congrArg
+                    (fun _a =>
+                      (match _a with
+                        | some q => some q
+                        | none => do
+                          let __do_lift ← r ExportCheck.Field.first
+                          let __do_lift_1 ← r ExportCheck.Field.second
+                          pure (ExportCheck.level __do_lift __do_lift_1)) =
+                        some (ExportCheck.command s))
+                    present))
+                (Eq.refl
+                  (match some (ExportCheck.fields (fun x => 0) s ExportCheck.Field.request) with
+                  | some q => some q
+                  | none => do
+                    let __do_lift ← r ExportCheck.Field.first
+                    let __do_lift_1 ← r ExportCheck.Field.second
+                    pure (ExportCheck.level __do_lift __do_lift_1)))))
+        (Eq.symm h_1) h)
+    (fun h_1 =>
+      Eq.ndrec (motive := fun a => ExportCheck.Erased s a r → ExportCheck.fill r = some (ExportCheck.command s))
+        (fun h =>
+          Eq.mpr (id (congrArg (fun _a => _a = some (ExportCheck.command s)) (ExportCheck.fill.eq_1 r)))
+            (Eq.mpr
+              (id
+                (congrArg
+                  (fun _a =>
+                    (match _a with
+                      | some q => some q
+                      | none => do
+                        let __do_lift ← r ExportCheck.Field.first
+                        let __do_lift_1 ← r ExportCheck.Field.second
+                        pure (ExportCheck.level __do_lift __do_lift_1)) =
+                      some (ExportCheck.command s))
+                  ((h ExportCheck.Field.request).left trivial)))
+              (Eq.refl
+                (match some (ExportCheck.fields (fun x => 0) s ExportCheck.Field.request) with
+                | some q => some q
+                | none => do
+                  let __do_lift ← r ExportCheck.Field.first
+                  let __do_lift_1 ← r ExportCheck.Field.second
+                  pure (ExportCheck.level __do_lift __do_lift_1)))))
+        (Eq.symm h_1) h)
+    (Eq.refl a)
+theorem ExportCheck.jointError : ∃ s r,
+  r ExportCheck.Field.west = s.v ∧ ExportCheck.CheckRow r ∧ r ExportCheck.Field.request ≠ ExportCheck.command s :=
+let s := { u := 0, v := 0, valid := id (of_decide_eq_true (id (Eq.refl true))) };
+let t := { u := 1, v := 0, valid := id (of_decide_eq_true (id (Eq.refl true))) };
+Exists.intro s
+  (Exists.intro (ExportCheck.fields (fun x => 0) t)
+    ⟨rfl, ⟨ExportCheck.unchanged t, id (of_decide_eq_true (id (Eq.refl true)))⟩⟩)

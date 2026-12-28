@@ -1,5 +1,9 @@
 # Which results change a decision?
 
+For the 28 December edition see [the application order and the five
+additions](APPLICATIONS.md). The following record describes the earlier
+choice of mathematical results.
+
 26 December 2026. Retrospective reader navigation. Use the register by topic
 and the 94-row frozen selection with the proposed four additions in
 `statement-proofs/SELECTION.md`. This is a question about communication,

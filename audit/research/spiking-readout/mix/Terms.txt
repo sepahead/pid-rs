@@ -1,0 +1,363 @@
+theorem Price.expandPrices : ∀ (x y z m f r : Nat),
+  (Price.s x y z + Price.t x y z) * Price.pooled Price.small x y z m f r + y * y * (120 * m) =
+    Price.s x y z * Price.pooled Price.lookup x y z m f r + Price.t x y z * Price.pooled Price.variation x y z m f r +
+        Price.rest x y z m r +
+      y * y * (436 * r) :=
+fun x y z m f r => id (id (id (id (id (Price.expandPrices._proof_1_11 x y z m f r)))))
+theorem Price.commonLimit : ∀ (x y z m f r : Nat),
+  Price.pooled Price.small x y z m f r < Price.pooled Price.variation x y z m f r →
+    Price.pooled Price.small x y z m f r < Price.pooled Price.lookup x y z m f r → 0 < y ∧ 109 * r < 30 * m :=
+fun x y z m f r beatsB beatsL =>
+  have active :=
+    Nat.pos_of_ne_zero fun fail =>
+      have hx := Decidable.byContradiction fun a => Price.commonLimit._proof_1_1 x y z m f r fail a;
+      have hy := Decidable.byContradiction fun a => Price.commonLimit._proof_1_2 x y z m f r fail hx a;
+      have hz := Decidable.byContradiction fun a => Price.commonLimit._proof_1_3 x y z m f r fail hx a;
+      False.elim
+        (Eq.mp
+          (Eq.trans
+            (congr
+              (congrArg LT.lt
+                (congr
+                  (congrArg HAdd.hAdd
+                    (congr
+                      (congrArg HAdd.hAdd
+                        (Eq.trans (congrFun' (congrArg HMul.hMul hx) (Price.small Price.Case.clean m f r))
+                          (Nat.zero_mul (Price.small Price.Case.clean m f r))))
+                      (Eq.trans (congrFun' (congrArg HMul.hMul hy) (Price.small Price.Case.drop m f r))
+                        (Nat.zero_mul (Price.small Price.Case.drop m f r)))))
+                  (Eq.trans (congrFun' (congrArg HMul.hMul hz) (Price.small Price.Case.mask m f r))
+                    (Nat.zero_mul (Price.small Price.Case.mask m f r)))))
+              (congr
+                (congrArg HAdd.hAdd
+                  (congr
+                    (congrArg HAdd.hAdd
+                      (Eq.trans (congrFun' (congrArg HMul.hMul hx) (Price.lookup Price.Case.clean m f r))
+                        (Nat.zero_mul (Price.lookup Price.Case.clean m f r))))
+                    (Eq.trans (congrFun' (congrArg HMul.hMul hy) (Price.lookup Price.Case.drop m f r))
+                      (Nat.zero_mul (Price.lookup Price.Case.drop m f r)))))
+                (Eq.trans (congrFun' (congrArg HMul.hMul hz) (Price.lookup Price.Case.mask m f r))
+                  (Nat.zero_mul (Price.lookup Price.Case.mask m f r)))))
+            (Nat.lt_irrefl._simp_1 0))
+          beatsL);
+  have hs := id (Decidable.byContradiction fun a => Price.commonLimit._proof_1_5 x y z m f r active a);
+  have ht := id (Decidable.byContradiction fun a => Price.commonLimit._proof_1_6 x y z m f r active a);
+  have strict := Nat.add_lt_add (Nat.mul_lt_mul_of_pos_left beatsL hs) (Nat.mul_lt_mul_of_pos_left beatsB ht);
+  have exp := Price.expandPrices x y z m f r;
+  have only :=
+    Decidable.byContradiction fun a =>
+      Price.commonLimit._proof_1_7 x y z m f r
+        (Eq.mp
+          (congrArg
+            (fun _a =>
+              _a <
+                Price.s x y z * Price.pooled Price.lookup x y z m f r +
+                  Price.t x y z * Price.pooled Price.variation x y z m f r)
+            (Eq.symm (Nat.add_mul (Price.s x y z) (Price.t x y z) (Price.pooled Price.small x y z m f r))))
+          strict)
+        exp a;
+  ⟨Nat.casesAuxOn (motive := fun a => y = a → 0 < y) y
+      (fun h =>
+        Eq.ndrec (motive := fun y =>
+          Price.pooled Price.small x y z m f r < Price.pooled Price.variation x y z m f r →
+            Price.pooled Price.small x y z m f r < Price.pooled Price.lookup x y z m f r →
+              0 < x + y + z →
+                0 < Price.s x y z →
+                  0 < Price.t x y z →
+                    (Price.s x y z + Price.t x y z) * Price.pooled Price.small x y z m f r <
+                        Price.s x y z * Price.pooled Price.lookup x y z m f r +
+                          Price.t x y z * Price.pooled Price.variation x y z m f r →
+                      (Price.s x y z + Price.t x y z) * Price.pooled Price.small x y z m f r + y * y * (120 * m) =
+                          Price.s x y z * Price.pooled Price.lookup x y z m f r +
+                                Price.t x y z * Price.pooled Price.variation x y z m f r +
+                              Price.rest x y z m r +
+                            y * y * (436 * r) →
+                        y * y * (436 * r) < y * y * (120 * m) → 0 < y)
+          (fun beatsB beatsL active hs ht strict exp only =>
+            False.elim
+              (Eq.mp
+                (Eq.trans (congr (congrArg LT.lt (Nat.zero_mul (436 * r))) (Nat.zero_mul (120 * m)))
+                  (Nat.lt_irrefl._simp_1 0))
+                only))
+          (Eq.symm h) beatsB beatsL active hs ht
+          (Eq.mp
+            (congrArg
+              (fun _a =>
+                _a <
+                  Price.s x y z * Price.pooled Price.lookup x y z m f r +
+                    Price.t x y z * Price.pooled Price.variation x y z m f r)
+              (Eq.symm (Nat.add_mul (Price.s x y z) (Price.t x y z) (Price.pooled Price.small x y z m f r))))
+            strict)
+          exp only)
+      (fun n h =>
+        Eq.ndrec (motive := fun y =>
+          Price.pooled Price.small x y z m f r < Price.pooled Price.variation x y z m f r →
+            Price.pooled Price.small x y z m f r < Price.pooled Price.lookup x y z m f r →
+              0 < x + y + z →
+                0 < Price.s x y z →
+                  0 < Price.t x y z →
+                    (Price.s x y z + Price.t x y z) * Price.pooled Price.small x y z m f r <
+                        Price.s x y z * Price.pooled Price.lookup x y z m f r +
+                          Price.t x y z * Price.pooled Price.variation x y z m f r →
+                      (Price.s x y z + Price.t x y z) * Price.pooled Price.small x y z m f r + y * y * (120 * m) =
+                          Price.s x y z * Price.pooled Price.lookup x y z m f r +
+                                Price.t x y z * Price.pooled Price.variation x y z m f r +
+                              Price.rest x y z m r +
+                            y * y * (436 * r) →
+                        y * y * (436 * r) < y * y * (120 * m) → 0 < y)
+          (fun beatsB beatsL active hs ht strict exp only => Nat.succ_pos n) (Eq.symm h) beatsB beatsL active hs ht
+          (Eq.mp
+            (congrArg
+              (fun _a =>
+                _a <
+                  Price.s x y z * Price.pooled Price.lookup x y z m f r +
+                    Price.t x y z * Price.pooled Price.variation x y z m f r)
+              (Eq.symm (Nat.add_mul (Price.s x y z) (Price.t x y z) (Price.pooled Price.small x y z m f r))))
+            strict)
+          exp only)
+      (Eq.refl y),
+    have h := Nat.lt_of_mul_lt_mul_left only;
+    Decidable.byContradiction fun a => Price.commonLimit._proof_1_8 x y z m f r h a⟩
+theorem Price.commonWitness : ∀ (m r : Nat),
+  Price.wins Price.Case.drop (109 * m) (189 * m) (109 * r) ↔ 109 * r < 30 * m :=
+fun m r => id (Decidable.byContradiction fun a => Price.commonWitness._proof_1_12 m r a)
+theorem Price.tieFamily : ∀ (a b c m f r u v w : Nat),
+  15 * m ≤ 16 * r →
+    (Price.atPrices Price.small a b c m f r u v w ≤ Price.atPrices Price.variation a b c m f r u v w ∧
+        Price.atPrices Price.small a b c m f r u v w ≤ Price.atPrices Price.lookup a b c m f r u v w ↔
+      a = 0 ∧ c = 0 ∧ f = 0 ∧ u = 0 ∧ v = 0 ∧ w = 0 ∧ 16 * r = 15 * m ∧ 16 * b = 21 * m) :=
+fun a b c m f r u v w bound =>
+  id (Decidable.byContradiction fun a_1 => Price.tieFamily._proof_1_12 a b c m f r u v w bound a_1)
+theorem Price.variableWitness : ∀ (m r : Nat),
+  Price.fixedWin 0 (21 * m) 0 (16 * m) 0 (16 * r) 0 0 0 ↔ 16 * r < 15 * m :=
+fun m r => id (Decidable.byContradiction fun a => Price.variableWitness._proof_1_13 m r a)
+theorem Price.sensorNeeded : ∀ (a b c m f r u v w : Nat), Price.fixedWin a b c m f r u v w → Price.feasible m f r :=
+fun a b c m f r u v w h =>
+  id (Decidable.byContradiction fun a_1 => Price.sensorNeeded._proof_1_13 a b c m f r u v w h a_1)
+theorem Price.sensorEnough : ∀ (m f r : Nat),
+  Price.feasible m f r → ∃ k a b, 0 < k ∧ Price.fixedWin a b 0 (k * m) (k * f) (k * r) 0 0 0 :=
+fun m f r h =>
+  let a₀ := Price.small Price.Case.drop m f r;
+  let b₀ := Price.variation Price.Case.drop m f r;
+  let l₀ := Price.lookup Price.Case.drop m f r;
+  if hb : b₀ ≤ a₀ then
+    Exists.intro 9744
+      (Exists.intro (58 * (a₀ - b₀) + 84 * (l₀ - a₀))
+        (Exists.intro 0
+          ⟨of_decide_eq_true (id (Eq.refl true)),
+            Eq.mpr
+              (id
+                (congr
+                  (congrArg And
+                    (congr
+                      (congrArg LT.lt
+                        (congrFun'
+                          (congrArg HAdd.hAdd
+                            (congrFun'
+                              (congrArg HAdd.hAdd
+                                (congrFun'
+                                  (congrArg HAdd.hAdd
+                                    (congrFun'
+                                      (congrArg HAdd.hAdd
+                                        (congrArg (HMul.hMul 542)
+                                          (congr
+                                            (congrArg HAdd.hAdd
+                                              (congrArg (HMul.hMul 58)
+                                                (congr (congrArg HSub.hSub (Price.small.eq_2 m f r))
+                                                  (Price.variation.eq_2 m f r))))
+                                            (congrArg (HMul.hMul 84)
+                                              (congr (congrArg HSub.hSub (Price.lookup.eq_2 m f r))
+                                                (Price.small.eq_2 m f r))))))
+                                      (60 * 0)))
+                                  (26 * 0)))
+                              (482 * (9744 * m) + 58 * (9744 * f) + 12 * (9744 * r))))
+                          (522 * 0 + 44 * 0 + 10 * 0)))
+                      (congrFun'
+                        (congrArg HAdd.hAdd
+                          (congrFun'
+                            (congrArg HAdd.hAdd
+                              (congrFun'
+                                (congrArg HAdd.hAdd
+                                  (congrFun'
+                                    (congrArg HAdd.hAdd
+                                      (congrArg (HMul.hMul 626)
+                                        (congr
+                                          (congrArg HAdd.hAdd
+                                            (congrArg (HMul.hMul 58)
+                                              (congr (congrArg HSub.hSub (Price.small.eq_2 m f r))
+                                                (Price.variation.eq_2 m f r))))
+                                          (congrArg (HMul.hMul 84)
+                                            (congr (congrArg HSub.hSub (Price.lookup.eq_2 m f r))
+                                              (Price.small.eq_2 m f r))))))
+                                    (0 * 0)))
+                                (0 * 0)))
+                            (572 * (9744 * m) + 8 * (9744 * f) + 0 * (9744 * r))))
+                        (612 * 0 + 6 * 0 + 0 * 0))))
+                  (congr
+                    (congrArg LT.lt
+                      (congrFun'
+                        (congrArg HAdd.hAdd
+                          (congrFun'
+                            (congrArg HAdd.hAdd
+                              (congrFun'
+                                (congrArg HAdd.hAdd
+                                  (congrFun'
+                                    (congrArg HAdd.hAdd
+                                      (congrArg (HMul.hMul 542)
+                                        (congr
+                                          (congrArg HAdd.hAdd
+                                            (congrArg (HMul.hMul 58)
+                                              (congr (congrArg HSub.hSub (Price.small.eq_2 m f r))
+                                                (Price.variation.eq_2 m f r))))
+                                          (congrArg (HMul.hMul 84)
+                                            (congr (congrArg HSub.hSub (Price.lookup.eq_2 m f r))
+                                              (Price.small.eq_2 m f r))))))
+                                    (60 * 0)))
+                                (26 * 0)))
+                            (482 * (9744 * m) + 58 * (9744 * f) + 12 * (9744 * r))))
+                        (522 * 0 + 44 * 0 + 10 * 0)))
+                    (congrFun'
+                      (congrArg HAdd.hAdd
+                        (congrFun'
+                          (congrArg HAdd.hAdd
+                            (congrFun'
+                              (congrArg HAdd.hAdd
+                                (congrFun'
+                                  (congrArg HAdd.hAdd
+                                    (congrArg (HMul.hMul 484)
+                                      (congr
+                                        (congrArg HAdd.hAdd
+                                          (congrArg (HMul.hMul 58)
+                                            (congr (congrArg HSub.hSub (Price.small.eq_2 m f r))
+                                              (Price.variation.eq_2 m f r))))
+                                        (congrArg (HMul.hMul 84)
+                                          (congr (congrArg HSub.hSub (Price.lookup.eq_2 m f r))
+                                            (Price.small.eq_2 m f r))))))
+                                  (98 * 0)))
+                              (12 * 0)))
+                          (434 * (9744 * m) + 86 * (9744 * f) + 10 * (9744 * r))))
+                      (454 * 0 + 68 * 0 + 8 * 0)))))
+              (Decidable.byContradiction fun a =>
+                Price.sensorEnough._proof_1_13 m f r h
+                  (Eq.mp (congr (congrArg LE.le (Price.variation.eq_2 m f r)) (Price.small.eq_2 m f r)) hb) a)⟩))
+  else
+    if hl : l₀ ≤ a₀ then
+      Exists.intro 4560
+        (Exists.intro 0
+          (Exists.intro (60 * (a₀ - l₀) + 38 * (b₀ - a₀))
+            ⟨of_decide_eq_true (id (Eq.refl true)),
+              Eq.mpr
+                (id
+                  (congr
+                    (congrArg And
+                      (congr
+                        (congrArg LT.lt
+                          (congrFun'
+                            (congrArg HAdd.hAdd
+                              (congrFun'
+                                (congrArg HAdd.hAdd
+                                  (congrFun'
+                                    (congrArg HAdd.hAdd
+                                      (congrArg (HAdd.hAdd (542 * 0))
+                                        (congrArg (HMul.hMul 60)
+                                          (congr
+                                            (congrArg HAdd.hAdd
+                                              (congrArg (HMul.hMul 60)
+                                                (congr (congrArg HSub.hSub (Price.small.eq_2 m f r))
+                                                  (Price.lookup.eq_2 m f r))))
+                                            (congrArg (HMul.hMul 38)
+                                              (congr (congrArg HSub.hSub (Price.variation.eq_2 m f r))
+                                                (Price.small.eq_2 m f r)))))))
+                                    (26 * 0)))
+                                (482 * (4560 * m) + 58 * (4560 * f) + 12 * (4560 * r))))
+                            (522 * 0 + 44 * 0 + 10 * 0)))
+                        (congrFun'
+                          (congrArg HAdd.hAdd
+                            (congrFun'
+                              (congrArg HAdd.hAdd
+                                (congrFun'
+                                  (congrArg HAdd.hAdd
+                                    (congrArg (HAdd.hAdd (626 * 0))
+                                      (congrArg (HMul.hMul 0)
+                                        (congr
+                                          (congrArg HAdd.hAdd
+                                            (congrArg (HMul.hMul 60)
+                                              (congr (congrArg HSub.hSub (Price.small.eq_2 m f r))
+                                                (Price.lookup.eq_2 m f r))))
+                                          (congrArg (HMul.hMul 38)
+                                            (congr (congrArg HSub.hSub (Price.variation.eq_2 m f r))
+                                              (Price.small.eq_2 m f r)))))))
+                                  (0 * 0)))
+                              (572 * (4560 * m) + 8 * (4560 * f) + 0 * (4560 * r))))
+                          (612 * 0 + 6 * 0 + 0 * 0))))
+                    (congr
+                      (congrArg LT.lt
+                        (congrFun'
+                          (congrArg HAdd.hAdd
+                            (congrFun'
+                              (congrArg HAdd.hAdd
+                                (congrFun'
+                                  (congrArg HAdd.hAdd
+                                    (congrArg (HAdd.hAdd (542 * 0))
+                                      (congrArg (HMul.hMul 60)
+                                        (congr
+                                          (congrArg HAdd.hAdd
+                                            (congrArg (HMul.hMul 60)
+                                              (congr (congrArg HSub.hSub (Price.small.eq_2 m f r))
+                                                (Price.lookup.eq_2 m f r))))
+                                          (congrArg (HMul.hMul 38)
+                                            (congr (congrArg HSub.hSub (Price.variation.eq_2 m f r))
+                                              (Price.small.eq_2 m f r)))))))
+                                  (26 * 0)))
+                              (482 * (4560 * m) + 58 * (4560 * f) + 12 * (4560 * r))))
+                          (522 * 0 + 44 * 0 + 10 * 0)))
+                      (congrFun'
+                        (congrArg HAdd.hAdd
+                          (congrFun'
+                            (congrArg HAdd.hAdd
+                              (congrFun'
+                                (congrArg HAdd.hAdd
+                                  (congrArg (HAdd.hAdd (484 * 0))
+                                    (congrArg (HMul.hMul 98)
+                                      (congr
+                                        (congrArg HAdd.hAdd
+                                          (congrArg (HMul.hMul 60)
+                                            (congr (congrArg HSub.hSub (Price.small.eq_2 m f r))
+                                              (Price.lookup.eq_2 m f r))))
+                                        (congrArg (HMul.hMul 38)
+                                          (congr (congrArg HSub.hSub (Price.variation.eq_2 m f r))
+                                            (Price.small.eq_2 m f r)))))))
+                                (12 * 0)))
+                            (434 * (4560 * m) + 86 * (4560 * f) + 10 * (4560 * r))))
+                        (454 * 0 + 68 * 0 + 8 * 0)))))
+                (Decidable.byContradiction fun a =>
+                  Price.sensorEnough._proof_1_14 m f r h
+                    (Eq.mp (congr (congrArg LE.le (Price.lookup.eq_2 m f r)) (Price.small.eq_2 m f r)) hl) a)⟩))
+    else
+      Exists.intro 1
+        (Exists.intro 0
+          (Exists.intro 0
+            ⟨of_decide_eq_true (id (Eq.refl true)),
+              id
+                (Decidable.byContradiction fun a =>
+                  Price.sensorEnough._proof_1_15 m f r
+                    (Eq.mp (congrArg Not (congr (congrArg LE.le (Price.variation.eq_2 m f r)) (Price.small.eq_2 m f r)))
+                      hb)
+                    (Eq.mp (congrArg Not (congr (congrArg LE.le (Price.lookup.eq_2 m f r)) (Price.small.eq_2 m f r)))
+                      hl)
+                    a)⟩))
+theorem Price.recognition : ∀ (a b c m f r u v w : Nat),
+  Price.atPrices Price.small a b c m f r u v w < Price.knowSensor a b c m f r u v w →
+    Price.wins Price.Case.drop m f r ∧ 109 * r < 30 * m :=
+fun a b c m f r u v w h =>
+  id (Decidable.byContradiction fun a_1 => Price.recognition._proof_1_14 a b c m f r u v w h a_1)
+theorem Price.extraLimit : ∀ (a b c m f r u v w : Nat),
+  28 * b ≤ 55 * c → 28 * f ≤ 55 * r → 28 * v ≤ 55 * w → ¬Price.fixedWin a b c m f r u v w :=
+fun a b c m f r u v w cleanPrice sensorPrice controlPrice =>
+  id fun a_1 => Price.extraLimit._proof_1_13 a b c m f r u v w cleanPrice sensorPrice controlPrice a_1
+theorem Price.extraWitness : ∀ (v w : Nat), Price.fixedWin 0 0 0 (79 * v) 0 0 0 (165 * v) (165 * w) ↔ 55 * w < 28 * v :=
+fun v w => id (Decidable.byContradiction fun a => Price.extraWitness._proof_1_13 v w a)
+theorem Price.positiveExample : Price.fixedWin 1 22 1 15 1 5 1 1 1 ∧
+  Price.atPrices Price.small 1 22 1 15 1 5 1 1 1 = 9812 ∧
+    Price.knowSensor 1 22 1 15 1 5 1 1 1 = 7890 ∧ ¬Price.fixedWin 1 28 1 20 1 10 1 1 1 :=
+id (of_decide_eq_true (id (Eq.refl true)))

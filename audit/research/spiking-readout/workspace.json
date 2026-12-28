@@ -1,0 +1,38 @@
+{
+  "schema": "pid-rs/spiking-readout-compilation-2",
+  "parent": "c0dbf00e927fe9849635d41f0dc2dd3d812566a9d8e7ecbd1fef5c958c99a324",
+  "first": {
+    "state": "Different bytes. Both built and passed 18 tests. Neither was used to run a study episode.",
+    "records": [
+      {
+        "lock": "3169b07c275a4e62e0e6a26d67436dbb9a241ba877de9f4d09ffbbb390187b72",
+        "programs": {
+          "crebain-ncp-loop": "300334c736d970575c597657d9b8b0d9324aa73c1b2c4d9a1a21dbdc08fc72c0",
+          "crebain-ncp-simulation": "44b6ae3513abad81753c30e69c755fbbb2c12d5123b7845d72c94994902ba0f3"
+        },
+        "protocol": "c0dbf00e927fe9849635d41f0dc2dd3d812566a9d8e7ecbd1fef5c958c99a324",
+        "toolchain": {
+          "cargo": "cargo 1.91.1 (ea2d97820 2025-10-10)",
+          "rustc": "rustc 1.91.1 (ed61e7d7e 2025-11-07)"
+        }
+      },
+      {
+        "lock": "3169b07c275a4e62e0e6a26d67436dbb9a241ba877de9f4d09ffbbb390187b72",
+        "programs": {
+          "crebain-ncp-loop": "68e534e69337ddd995fd00289ee99ec649b3470475bec02deea8381edc9a8cd6",
+          "crebain-ncp-simulation": "c728fee3c2ae1d85b549d3cc0b7775bf034660411a0fdbf8fbf86a5855eb6b1f"
+        },
+        "protocol": "c0dbf00e927fe9849635d41f0dc2dd3d812566a9d8e7ecbd1fef5c958c99a324",
+        "toolchain": {
+          "cargo": "cargo 1.91.1 (ea2d97820 2025-10-10)",
+          "rustc": "rustc 1.91.1 (ed61e7d7e 2025-11-07)"
+        }
+      }
+    ],
+    "builder": "\"\"\"Build the distinct source replication. Never change the original executable pins.\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport os\nfrom pathlib import Path\nimport subprocess\nimport sys\nimport tarfile\n\nsys.path.insert(0,str(Path(__file__).resolve().parent))\nimport model as m\n\nPLAN=\"c0dbf00e927fe9849635d41f0dc2dd3d812566a9d8e7ecbd1fef5c958c99a324\"\nLOCK=\"3169b07c275a4e62e0e6a26d67436dbb9a241ba877de9f4d09ffbbb390187b72\"\nCRATE=\"src-tauri/crates/ncp-simulation\"\nAPPS=(\"crebain-ncp-loop\",\"crebain-ncp-simulation\")\n\n\ndef pins():\n    p=m.HERE/\"repeat.json\"\n    m.need(m.digest(p)==PLAN,\"rebuild protocol\")\n    spec=m.decode(p.read_bytes())[\"pins\"]\n    m.need(spec[\"parent\"]==m.REVISION and\n           spec[\"verification\"]==m.digest(m.HERE/\"verification.json\"),\"study version\")\n    for tag in (\"310\",\"311\"):\n        name=f\"nest{tag}-macos-arm64.txt\"\n        m.need(m.digest(m.HERE.parent/\"wrist-command\"/name)==spec[name],\"package inventory\")\n    return spec\n\n\ndef export(source,root,write=False):\n    for project in (\"crebain\",\"engram\",\"sdk\"):\n        name=project+\".tar\"\n        path=source/name\n        m.need(m.digest(path)==pins()[name],\"changed \"+name)\n        here=root/project\n        names=set()\n        if write:\n            here.mkdir()\n        with tarfile.open(path,\"r:\") as data:\n            for item in data:\n                if item.isdir():\n                    continue\n                target=here/item.name\n                m.need(item.isfile() and target.is_relative_to(here) and \"..\" not in target.parts\n                       and target not in names and target.resolve()==target,\"archive member\")\n                raw=data.extractfile(item).read()\n                if write:\n                    target.parent.mkdir(parents=True,exist_ok=True)\n                    with target.open(\"xb\") as out:\n                        out.write(raw)\n                m.need(target.read_bytes()==raw,\"changed source \"+item.name)\n                names.add(target)\n        m.need(names=={p for p in here.rglob(\"*\") if not p.is_dir()} and\n               len(names)=={\"crebain\":126,\"engram\":23,\"sdk\":21}[project],\"archive roster\")\n\n\ndef build(source,root):\n    root.mkdir()\n    export(source,root,True)\n    crate=root/\"crebain\"/CRATE\n    cargo_home=Path(os.environ.get(\"CARGO_HOME\",Path.home()/\".cargo\")).resolve(strict=True)\n    env=dict(os.environ)\n    m.need(not any(env.get(k) for k in (\"RUSTC\",\"RUSTFLAGS\",\"RUSTC_WRAPPER\",\"RUSTC_WORKSPACE_WRAPPER\",\n               \"CARGO_ENCODED_RUSTFLAGS\")),\"compiler overrides\")\n    env.update(RUSTUP_TOOLCHAIN=\"1.91.1\",CARGO_NET_OFFLINE=\"true\",CARGO_BUILD_JOBS=\"2\",\n               CARGO_TARGET_DIR=str(root/\"target\"),CARGO_HOME=str(cargo_home),\n               CARGO_ENCODED_RUSTFLAGS=\"\\x1f\".join([f\"--remap-path-prefix={cargo_home}=/cargo\",\n                                                    f\"--remap-path-prefix={root}=/work\"]))\n    tools={}\n    for prog in (\"rustc\",\"cargo\"):\n        version=subprocess.check_output([prog,\"--version\"],env=env,cwd=crate,timeout=60).decode().strip()\n        m.need(version.split()[:2]==[prog,\"1.91.1\"],\"compiler version\")\n        tools[prog]=version\n    m.need(m.digest(crate/\"Cargo.lock\")==LOCK,\"lock\")\n    for operation in ([\"build\",\"--bins\"],[\"test\"]):\n        subprocess.run([\"cargo\",*operation,\"--release\",\"--locked\",\"--offline\"],env=env,cwd=crate,\n                       check=True,timeout=900)\n    export(source,root)\n    binaries={}\n    for app in APPS:\n        path=root/\"target\"/\"release\"/app\n        data=path.read_bytes()\n        m.need(all(str(p).encode() not in data for p in (root,Path.home(),cargo_home)),\"local build path\")\n        binaries[app]=m.digest(path)\n    record=dict(protocol=PLAN,lock=LOCK,toolchain=tools,programs=binaries)\n    m.save(root/\"build.json\",record)\n    print(m.pack(record))\n\n\nif __name__==\"__main__\":\n    parser=argparse.ArgumentParser(description=__doc__)\n    parser.add_argument(\"archives\",type=Path)\n    parser.add_argument(\"fresh\",type=Path)\n    options=parser.parse_args()\n    build(options.archives.resolve(strict=True),options.fresh.resolve())\n",
+    "candidate_launcher_sha256": "df2700f911c43c5257d3e80d32b4391b78bd64151ab6906b12f22ddf54853001"
+  },
+  "observation": "After remapping file names the local Rust dependency outside the workspace still received a different Cargo identifier in each build. The two host executables also differed in size. No inference that one behaves differently.",
+  "protocol": "Keep the exact Git exports. In a separate build copy move only the workspace declaration to the common parent of the two crates. Include both and keep resolver 2, the simulator as sole selected package and the exact original lock. Keep all crate sources and settings. Compare the selected feature tree and every input file before and after the builds. Require every original integration test and byte identity of both executables in different fresh directories. Retain the parent limits and use only a separately pinned replication profile. Never repin the original check.",
+  "attempts": "Begin the second build setup. No training until these conditions and the earlier controls hold. Four setup attempts at most in total."
+}

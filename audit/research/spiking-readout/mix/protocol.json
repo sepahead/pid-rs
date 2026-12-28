@@ -1,0 +1,26 @@
+{
+  "schema": "pid-rs/prices-varying-check-1",
+  "inputs": {
+    "plan.json": "f4c1b17d9595acf6ba1f2e124b9fda1fc2d1cd73fb6419b0367846fecdcfe4aa",
+    "extension.json": "07d2437d41036e7184891bcc661358131cee0a8727aae5599ef4050c339d3c02",
+    "Prices.lean": "523c83bc4d986ffd7773325abf6d2236bc6ed83ac968d33235b331a35a0f6938",
+    "MixModel.lean": "10608007f893a1f0281572197adea25f0245a47f030e4087e57cef0add9ae87e",
+    "MixChecks.lean": "cd40a0ff5694dfce9a8d6db46016ba90637766522c7fd6c40c465986d58d30cb",
+    "controls.json": "9e7f00f13acbe0bc517fce044d173bfc78000421354e553b2e8224dc67cddbaa"
+  },
+  "payload": "MixProof.lean",
+  "declarations": [
+    "expandPrices",
+    "commonLimit",
+    "commonWitness",
+    "tieFamily",
+    "variableWitness",
+    "sensorNeeded",
+    "sensorEnough",
+    "recognition",
+    "extraLimit",
+    "extraWitness",
+    "positiveExample"
+  ],
+  "checks": "Require exact imported Prices.lean and joint consumption against MixChecks.lean. Default Init only, Lean 4.33.0 release d8b18978322de05a8f3dba51ef03cf5461676c17, zero trust on compilation, warnings fatal, axiom and proof-term review, eleven pairs of true/false examples. Require the exact false decide diagnostics in order and stock leanchecker --fresh --verbose on the joint modules. Preserve each attempt and bound stated in the two plans. The comparison with reals and the extraction of counts require separate checks."
+}

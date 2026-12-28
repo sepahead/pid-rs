@@ -1,0 +1,445 @@
+theorem Readout.tenRows : ∀ (i j : Readout.Label),
+  (i = j → Readout.band 4 i j ∧ Readout.errors i j = 4 ∧ Readout.num i j * 11664 = Readout.den i j * 9765625) ∧
+    (i ≠ j → Readout.band 5 i j ∧ Readout.errors i j = 3 ∧ Readout.num i j * 2470629 = Readout.den i j * 2621440000) :=
+fun i j =>
+  Readout.Label.casesOn (motive := fun t =>
+    i = t →
+      (i = j → Readout.band 4 i j ∧ Readout.errors i j = 4 ∧ Readout.num i j * 11664 = Readout.den i j * 9765625) ∧
+        (i ≠ j →
+          Readout.band 5 i j ∧ Readout.errors i j = 3 ∧ Readout.num i j * 2470629 = Readout.den i j * 2621440000))
+    i
+    (fun h =>
+      Eq.symm h ▸
+        Readout.Label.casesOn (motive := fun t =>
+          j = t →
+            (Readout.Label.neg = j →
+                Readout.band 4 Readout.Label.neg j ∧
+                  Readout.errors Readout.Label.neg j = 4 ∧
+                    Readout.num Readout.Label.neg j * 11664 = Readout.den Readout.Label.neg j * 9765625) ∧
+              (Readout.Label.neg ≠ j →
+                Readout.band 5 Readout.Label.neg j ∧
+                  Readout.errors Readout.Label.neg j = 3 ∧
+                    Readout.num Readout.Label.neg j * 2470629 = Readout.den Readout.Label.neg j * 2621440000))
+          j (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+          (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+          (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl j))
+    (fun h =>
+      Eq.symm h ▸
+        Readout.Label.casesOn (motive := fun t =>
+          j = t →
+            (Readout.Label.idle = j →
+                Readout.band 4 Readout.Label.idle j ∧
+                  Readout.errors Readout.Label.idle j = 4 ∧
+                    Readout.num Readout.Label.idle j * 11664 = Readout.den Readout.Label.idle j * 9765625) ∧
+              (Readout.Label.idle ≠ j →
+                Readout.band 5 Readout.Label.idle j ∧
+                  Readout.errors Readout.Label.idle j = 3 ∧
+                    Readout.num Readout.Label.idle j * 2470629 = Readout.den Readout.Label.idle j * 2621440000))
+          j (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+          (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+          (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl j))
+    (fun h =>
+      Eq.symm h ▸
+        Readout.Label.casesOn (motive := fun t =>
+          j = t →
+            (Readout.Label.pos = j →
+                Readout.band 4 Readout.Label.pos j ∧
+                  Readout.errors Readout.Label.pos j = 4 ∧
+                    Readout.num Readout.Label.pos j * 11664 = Readout.den Readout.Label.pos j * 9765625) ∧
+              (Readout.Label.pos ≠ j →
+                Readout.band 5 Readout.Label.pos j ∧
+                  Readout.errors Readout.Label.pos j = 3 ∧
+                    Readout.num Readout.Label.pos j * 2470629 = Readout.den Readout.Label.pos j * 2621440000))
+          j (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+          (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+          (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl j))
+    (Eq.refl i)
+theorem Readout.reversed : ∀ (i j k l : Readout.Label),
+  Readout.below i j k l ↔ Readout.errors k l < Readout.errors i j :=
+fun i j k l =>
+  Readout.Label.casesOn (motive := fun t => i = t → (Readout.below i j k l ↔ Readout.errors k l < Readout.errors i j)) i
+    (fun h =>
+      Eq.symm h ▸
+        Readout.Label.casesOn (motive := fun t =>
+          j = t → (Readout.below Readout.Label.neg j k l ↔ Readout.errors k l < Readout.errors Readout.Label.neg j)) j
+          (fun h =>
+            Eq.symm h ▸
+              Readout.Label.casesOn (motive := fun t =>
+                k = t →
+                  (Readout.below Readout.Label.neg Readout.Label.neg k l ↔
+                    Readout.errors k l < Readout.errors Readout.Label.neg Readout.Label.neg))
+                k
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.neg Readout.Label.neg Readout.Label.neg l ↔
+                          Readout.errors Readout.Label.neg l < Readout.errors Readout.Label.neg Readout.Label.neg))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.neg Readout.Label.neg Readout.Label.idle l ↔
+                          Readout.errors Readout.Label.idle l < Readout.errors Readout.Label.neg Readout.Label.neg))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.neg Readout.Label.neg Readout.Label.pos l ↔
+                          Readout.errors Readout.Label.pos l < Readout.errors Readout.Label.neg Readout.Label.neg))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (Eq.refl k))
+          (fun h =>
+            Eq.symm h ▸
+              Readout.Label.casesOn (motive := fun t =>
+                k = t →
+                  (Readout.below Readout.Label.neg Readout.Label.idle k l ↔
+                    Readout.errors k l < Readout.errors Readout.Label.neg Readout.Label.idle))
+                k
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.neg Readout.Label.idle Readout.Label.neg l ↔
+                          Readout.errors Readout.Label.neg l < Readout.errors Readout.Label.neg Readout.Label.idle))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.neg Readout.Label.idle Readout.Label.idle l ↔
+                          Readout.errors Readout.Label.idle l < Readout.errors Readout.Label.neg Readout.Label.idle))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.neg Readout.Label.idle Readout.Label.pos l ↔
+                          Readout.errors Readout.Label.pos l < Readout.errors Readout.Label.neg Readout.Label.idle))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (Eq.refl k))
+          (fun h =>
+            Eq.symm h ▸
+              Readout.Label.casesOn (motive := fun t =>
+                k = t →
+                  (Readout.below Readout.Label.neg Readout.Label.pos k l ↔
+                    Readout.errors k l < Readout.errors Readout.Label.neg Readout.Label.pos))
+                k
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.neg Readout.Label.pos Readout.Label.neg l ↔
+                          Readout.errors Readout.Label.neg l < Readout.errors Readout.Label.neg Readout.Label.pos))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.neg Readout.Label.pos Readout.Label.idle l ↔
+                          Readout.errors Readout.Label.idle l < Readout.errors Readout.Label.neg Readout.Label.pos))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.neg Readout.Label.pos Readout.Label.pos l ↔
+                          Readout.errors Readout.Label.pos l < Readout.errors Readout.Label.neg Readout.Label.pos))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (Eq.refl k))
+          (Eq.refl j))
+    (fun h =>
+      Eq.symm h ▸
+        Readout.Label.casesOn (motive := fun t =>
+          j = t → (Readout.below Readout.Label.idle j k l ↔ Readout.errors k l < Readout.errors Readout.Label.idle j)) j
+          (fun h =>
+            Eq.symm h ▸
+              Readout.Label.casesOn (motive := fun t =>
+                k = t →
+                  (Readout.below Readout.Label.idle Readout.Label.neg k l ↔
+                    Readout.errors k l < Readout.errors Readout.Label.idle Readout.Label.neg))
+                k
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.idle Readout.Label.neg Readout.Label.neg l ↔
+                          Readout.errors Readout.Label.neg l < Readout.errors Readout.Label.idle Readout.Label.neg))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.idle Readout.Label.neg Readout.Label.idle l ↔
+                          Readout.errors Readout.Label.idle l < Readout.errors Readout.Label.idle Readout.Label.neg))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.idle Readout.Label.neg Readout.Label.pos l ↔
+                          Readout.errors Readout.Label.pos l < Readout.errors Readout.Label.idle Readout.Label.neg))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (Eq.refl k))
+          (fun h =>
+            Eq.symm h ▸
+              Readout.Label.casesOn (motive := fun t =>
+                k = t →
+                  (Readout.below Readout.Label.idle Readout.Label.idle k l ↔
+                    Readout.errors k l < Readout.errors Readout.Label.idle Readout.Label.idle))
+                k
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.idle Readout.Label.idle Readout.Label.neg l ↔
+                          Readout.errors Readout.Label.neg l < Readout.errors Readout.Label.idle Readout.Label.idle))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.idle Readout.Label.idle Readout.Label.idle l ↔
+                          Readout.errors Readout.Label.idle l < Readout.errors Readout.Label.idle Readout.Label.idle))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.idle Readout.Label.idle Readout.Label.pos l ↔
+                          Readout.errors Readout.Label.pos l < Readout.errors Readout.Label.idle Readout.Label.idle))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (Eq.refl k))
+          (fun h =>
+            Eq.symm h ▸
+              Readout.Label.casesOn (motive := fun t =>
+                k = t →
+                  (Readout.below Readout.Label.idle Readout.Label.pos k l ↔
+                    Readout.errors k l < Readout.errors Readout.Label.idle Readout.Label.pos))
+                k
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.idle Readout.Label.pos Readout.Label.neg l ↔
+                          Readout.errors Readout.Label.neg l < Readout.errors Readout.Label.idle Readout.Label.pos))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.idle Readout.Label.pos Readout.Label.idle l ↔
+                          Readout.errors Readout.Label.idle l < Readout.errors Readout.Label.idle Readout.Label.pos))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.idle Readout.Label.pos Readout.Label.pos l ↔
+                          Readout.errors Readout.Label.pos l < Readout.errors Readout.Label.idle Readout.Label.pos))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (Eq.refl k))
+          (Eq.refl j))
+    (fun h =>
+      Eq.symm h ▸
+        Readout.Label.casesOn (motive := fun t =>
+          j = t → (Readout.below Readout.Label.pos j k l ↔ Readout.errors k l < Readout.errors Readout.Label.pos j)) j
+          (fun h =>
+            Eq.symm h ▸
+              Readout.Label.casesOn (motive := fun t =>
+                k = t →
+                  (Readout.below Readout.Label.pos Readout.Label.neg k l ↔
+                    Readout.errors k l < Readout.errors Readout.Label.pos Readout.Label.neg))
+                k
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.pos Readout.Label.neg Readout.Label.neg l ↔
+                          Readout.errors Readout.Label.neg l < Readout.errors Readout.Label.pos Readout.Label.neg))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.pos Readout.Label.neg Readout.Label.idle l ↔
+                          Readout.errors Readout.Label.idle l < Readout.errors Readout.Label.pos Readout.Label.neg))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.pos Readout.Label.neg Readout.Label.pos l ↔
+                          Readout.errors Readout.Label.pos l < Readout.errors Readout.Label.pos Readout.Label.neg))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (Eq.refl k))
+          (fun h =>
+            Eq.symm h ▸
+              Readout.Label.casesOn (motive := fun t =>
+                k = t →
+                  (Readout.below Readout.Label.pos Readout.Label.idle k l ↔
+                    Readout.errors k l < Readout.errors Readout.Label.pos Readout.Label.idle))
+                k
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.pos Readout.Label.idle Readout.Label.neg l ↔
+                          Readout.errors Readout.Label.neg l < Readout.errors Readout.Label.pos Readout.Label.idle))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.pos Readout.Label.idle Readout.Label.idle l ↔
+                          Readout.errors Readout.Label.idle l < Readout.errors Readout.Label.pos Readout.Label.idle))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.pos Readout.Label.idle Readout.Label.pos l ↔
+                          Readout.errors Readout.Label.pos l < Readout.errors Readout.Label.pos Readout.Label.idle))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (Eq.refl k))
+          (fun h =>
+            Eq.symm h ▸
+              Readout.Label.casesOn (motive := fun t =>
+                k = t →
+                  (Readout.below Readout.Label.pos Readout.Label.pos k l ↔
+                    Readout.errors k l < Readout.errors Readout.Label.pos Readout.Label.pos))
+                k
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.pos Readout.Label.pos Readout.Label.neg l ↔
+                          Readout.errors Readout.Label.neg l < Readout.errors Readout.Label.pos Readout.Label.pos))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.pos Readout.Label.pos Readout.Label.idle l ↔
+                          Readout.errors Readout.Label.idle l < Readout.errors Readout.Label.pos Readout.Label.pos))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (fun h =>
+                  Eq.symm h ▸
+                    Readout.Label.casesOn (motive := fun t =>
+                      l = t →
+                        (Readout.below Readout.Label.pos Readout.Label.pos Readout.Label.pos l ↔
+                          Readout.errors Readout.Label.pos l < Readout.errors Readout.Label.pos Readout.Label.pos))
+                      l (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true)))
+                      (fun h => Eq.symm h ▸ of_decide_eq_true (id (Eq.refl true))) (Eq.refl l))
+                (Eq.refl k))
+          (Eq.refl j))
+    (Eq.refl i)
+theorem Readout.optima : ∀ (i j : Readout.Label),
+  ((∀ (k l : Readout.Label), ¬Readout.below k l i j) ↔ i = j) ∧
+    ((∀ (k l : Readout.Label), Readout.errors i j ≤ Readout.errors k l) ↔ i ≠ j) :=
+fun i j =>
+  have high := of_decide_eq_true (id (Eq.refl true));
+  have low := of_decide_eq_true (id (Eq.refl true));
+  have bound := fun x y =>
+    if h : x = y then
+      Eq.mpr (id (congrArg (fun _a => 3 ≤ _a ∧ _a ≤ 4) ((Readout.tenRows x y).left h).right.left))
+        (of_decide_eq_true (id (Eq.refl true)))
+    else
+      Eq.mpr (id (congrArg (fun _a => 3 ≤ _a ∧ _a ≤ 4) ((Readout.tenRows x y).right h).right.left))
+        (of_decide_eq_true (id (Eq.refl true)));
+  ⟨{
+      mp := fun h =>
+        if hn : i = j then hn
+        else
+          have impossible := h Readout.Label.neg Readout.Label.neg;
+          Decidable.byContradiction fun a =>
+            Readout.optima._proof_1_1
+              (Eq.mp (congrArg (fun _a => ¬3 < _a) high)
+                (Eq.mp
+                  (congrArg (fun _a => ¬_a < Readout.errors Readout.Label.neg Readout.Label.neg)
+                    ((Readout.tenRows i j).right hn).right.left)
+                  (Eq.mp (congrArg (fun _a => ¬_a) (propext (Readout.reversed Readout.Label.neg Readout.Label.neg i j)))
+                    impossible))),
+      mpr := fun h k l =>
+        Eq.mpr (id (congrArg (fun _a => ¬_a) (propext (Readout.reversed k l i j))))
+          (Eq.mpr (id (congrArg (fun _a => ¬_a < Readout.errors k l) ((Readout.tenRows i j).left h).right.left))
+            (Nat.not_lt_of_ge (bound k l).right)) },
+    {
+      mp := fun h hEq =>
+        have impossible := h Readout.Label.neg Readout.Label.pos;
+        Readout.optima._proof_1_2
+          (Eq.mp (congrArg (fun _a => 4 ≤ _a) low)
+            (Eq.mp
+              (congrArg (fun _a => _a ≤ Readout.errors Readout.Label.neg Readout.Label.pos)
+                ((Readout.tenRows i j).left hEq).right.left)
+              impossible)),
+      mpr := fun h k l =>
+        Eq.mpr (id (congrArg (fun _a => _a ≤ Readout.errors k l) ((Readout.tenRows i j).right h).right.left))
+          (bound k l).left }⟩
+theorem Readout.clean : ∀ (p q : Nat),
+  (Readout.cost 542 60 26 p q < Readout.cost 626 0 0 p q ↔ 13 * p < 12 * q) ∧
+    (Readout.cost 542 60 26 p q = Readout.cost 626 0 0 p q ↔ 13 * p = 12 * q) :=
+fun p q => id (Decidable.byContradiction fun a => Readout.clean._proof_1_1 p q a)
+theorem Readout.sensor : ∀ (p q : Nat),
+  (Readout.cost 482 58 12 p q < Readout.cost 572 8 0 p q ↔ 3 * p < 10 * q) ∧
+    (Readout.cost 482 58 12 p q = Readout.cost 572 8 0 p q ↔ 3 * p = 10 * q) :=
+fun p q => id (Decidable.byContradiction fun a => Readout.sensor._proof_1_1 p q a)
+theorem Readout.mask : ∀ (p q : Nat),
+  (Readout.cost 522 44 10 p q < Readout.cost 612 6 0 p q ↔ 5 * p < 26 * q) ∧
+    (Readout.cost 522 44 10 p q = Readout.cost 612 6 0 p q ↔ 5 * p = 26 * q) :=
+fun p q => id (Decidable.byContradiction fun a => Readout.mask._proof_1_1 p q a)

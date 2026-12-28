@@ -1,0 +1,21 @@
+{
+  "schema": "pid-rs/spiking-readout-revision-2",
+  "date_utc": "2026-12-28",
+  "status": "Amended before any fit. The parent proposal preceded the more specific study. The earlier packet is read with the amendments below. Use this plan and these rules for all computations. Public exploratory design, no blind assessment.",
+  "parent_sha256": "aa50bbf964ab2810f6b30d731bd604884e869b49dcea5359a771fcac86684c15",
+  "previous_plan_sha256": "c399429749e84c1ee1c424a62bd164683039d8ae18e661dfb6ec4609df51f83b",
+  "plan_sha256": "fffca8cf4e87d07fb3682bf3c12e83d8144676fdc479c13fa9f5f7a581773950",
+  "inputs": "Inherit parent sources, limits, allowed imports, candidates, order, rejection rules and stopping. Freeze launch programs before each phase. Record exact hashes. Use independent one-step diagnostics before collection. No simulation result or time claim from a diagnostic.",
+  "host_sha256": "eda2f5ac3f8a967de8a79b9bf07d91c40ff4e4a70014e5fd897e11f4357a09c7",
+  "body_sha256": "95fad6c108dc895c07075dd99a73026fac339ceec675a3e6829a9c9cdafce6b7",
+  "corrections": [
+    "The question concerns minimizing the unrounded training D. Parent command set refers to discrete policies. Continuous acceleration clipped to [-2,2] m/s^2 is a separate physical baseline.",
+    "Exact velocity is supplied at every track birth. A matched mask is applied only at the controller input after receipt, before encoding and policy access. Keep the two kinds of availability distinct. Drop counts require hidden estimates during the first four missed observations and no estimate at the fifth. Verify new internal track after each birth, using the next accepted update. Keep estimator variance distinct from actual error.",
+    "On teacher trajectories the observer keeps advancing with its own commands, including zeros. Expect the same physical path for its drop and mask tests. Contrast trajectories to numerical tolerance.",
+    "Diagnostic fitted permutations are pooled across all test starts once per condition for each of the four permutation-fitted rules. Do not select among them. Include all candidate training ties and the role of unused symbols. Count sequence equality separately from score equality. Report an integer-bound tie case and the constructed strict reversal from the separate mathematical critique. No claim that these tables arise in the control loop.",
+    "Validate the three request chains jointly. Close the neural context before acknowledging the last controller proposal. A closed controller alone does not establish a successful child process. Demand complete neural end times, terminal response and child exit. Test missing and swapped transcripts and inject a cleanup failure on an abstract last-step test.",
+    "Use binary64 actions and currents for the actual messages. Require exact identity within a message and of forwarded values. Check the physical equations and measurement resets to 1e-10 absolute in the displayed SI unit. The independent neural comparison uses the identical applied current sequences with direct NEST calls, sender and timestamp counts and the specified half-open windows. Keep raw observations in isolated run directories and durable compressed numerical projections. No hardware or network trials.",
+    "The sensor mask and the teacher quantization apply to the numeric values in the received message. Use strict comparisons at the two cut points. A zero current or zero acceleration has canonical positive zero. Check all affected steps. Clean histories can contain zero-valued reports. Their presence cannot flag a loss."
+  ],
+  "review": "Independent written mathematical and interface critiques of the previous design converged on the velocity reset and local mask. Source reinspection confirmed them. Same local data and tools, no independent human confirmation."
+}

@@ -7,6 +7,26 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- [Check whether an exported command can still be recovered](audit/research/wrist-command/RESULTS.md)
+  and [test a trained rule in its own feedback loop](audit/research/spiking-readout/RESULTS.md).
+  The shortened record needs 31 label values to handle one allowed group
+  replacement on 186 possible inputs without refusing a command. An
+  alternative reader can keep fewer fields and refuse ambiguous cases.
+  Better imitation of a controller did not guarantee better position control.
+  Both studies give the arithmetic, simulations, code, adverse cases and
+  [additional formal checks](audit/research/result-map/decisions/REPLAY.md).
+- [Explain the ten applications](audit/research/result-map/APPLICATIONS.md)
+  and give all 21 questions with their limits. The [results guide](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md)
+  adds 60 pages. The [map](audit/research/result-map/README.md)
+  adds five titles for 103 selected statements. A previously printed general
+  recovery criterion now has its own entry. Verify rank, order, every outcome
+  and nested reports in the reader checks.
+- [Correct two checks of matching and cost](audit/research/sensor-decisions/EXTENSION.md#equal-counts-and-price-changes).
+  Include equal counts in the sign test and compare the storage rules at
+  every change of slope. The results of the earlier examples stand.
+  [Identify the office and room data separately](audit/research/component-bounds/README.md).
+  The four values shown to be zero came from the room data.
+
 - [Check the saved PDF identifiers](audit/evidence/web-and-print-2026-12-27.md#a-pdf-can-look-correct-after-its-source-changes).
   Rebuild the numerical and placement reports after the web links
   changed. Verify the altered files in two publication tests.

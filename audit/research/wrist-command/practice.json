@@ -1,0 +1,16 @@
+{
+  "schema": "pid-rs/wrist-command/practice-1",
+  "parent": "ace0a8979257e9ef56fb73267b06208888b9fcae1c7f2eacd8d12bae20cf8cda",
+  "date_utc": "2026-12-28",
+  "question": "Does this example justify changing a running simulator or adding a check label? Test the simpler engineering alternatives first.",
+  "scope": "Retrospective two added policies. Keep previous studies and execution results. This does not change their acceptance predicates. No frequency, field deployment, safety or fault prevention claim. No new controller. Trusted group identity and correct fresh entries. Only one group can fail.",
+  "sources": "Same projection, plan, four groups, two NEST versions and system implementations as packet.json. Use separate Lean PolicyModel and fixed checks importing the same ProjectionModel. Make no new imports or axiom assumptions beyond those in the parent. All assumptions and restrictions in the parent apply except for the supplemental quotas below.",
+  "tests": [
+    "If rejection is allowed, accept q only when recomputing it from u,v agrees. Require zero incorrect acceptances on every in-range single-group assignment and reject a real disagreement. Permit a false acceptance under a joint input and command change and show one.",
+    "If missing entries are visible with all other values intact, require exact recovery of every projected command with no additional field. Compare with known erasure markers in every subset of one group, including no missing entries. Show why replacing a missing value with the previous one before this check can give a wrong result.",
+    "Take the original many-to-many layout, inject one wrong source tick after a recorded response in a separate process, and check whether any world received a step. Use the unmodified run as control. Check a changed copy of the tick journal. Execute on both NEST versions and require all cases and intended rejection causes in ordinary and optimized readers.",
+    "Compare the fixed formal consumer types, term prints, axiom reports, true and false cases and stock replay. No trust in an exit code without exact output. Leave the original attempts unchanged."
+  ],
+  "selection": "No fit. All cases. Allow up to four attempts per stage to correct implementation errors. Record any change to the scientific question separately.",
+  "limits": "Two hours total, 12 one-step or four-step runs per installation maximum, 1 GiB for inputs and output logs, 600 seconds per formal process. Python standard library and pinned local dependencies, no network in tests."
+}

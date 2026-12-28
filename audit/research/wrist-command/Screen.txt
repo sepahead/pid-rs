@@ -1,0 +1,9 @@
+plans 612066 A 146 C 229
+class 0 keys 22 common 0
+0 within absent
+0 tick absent
+0 pool absent
+class 1 keys 0 common 0
+1 within absent
+1 tick absent
+1 pool absent

@@ -1,0 +1,46 @@
+[
+  [
+    "atPrices small 1 22 1 15 1 5 1 1 1 < atPrices lookup 1 22 1 15 1 5 1 1 1",
+    "atPrices small 1 28 1 20 1 10 1 1 1 < atPrices lookup 1 28 1 20 1 10 1 1 1"
+  ],
+  [
+    "knowSensor 1 22 1 15 1 5 1 1 1 = 7890",
+    "knowSensor 1 22 1 15 1 5 1 1 1 = 7802"
+  ],
+  [
+    "atPrices small 0 21 0 16 0 14 0 0 0 < atPrices lookup 0 21 0 16 0 14 0 0 0",
+    "atPrices small 0 21 0 16 0 15 0 0 0 < atPrices lookup 0 21 0 16 0 15 0 0 0"
+  ],
+  [
+    "atPrices small 0 0 0 79 0 0 0 165 83 < atPrices lookup 0 0 0 79 0 0 0 165 83",
+    "atPrices small 0 0 0 79 0 0 0 165 84 < atPrices lookup 0 0 0 79 0 0 0 165 84"
+  ],
+  [
+    "small drop 109 189 29 < lookup drop 109 189 29",
+    "small drop 109 189 30 < lookup drop 109 189 30"
+  ],
+  [
+    "288 * 14 < 270 * 16",
+    "288 * 15 < 270 * 16"
+  ],
+  [
+    "274 * 2 < 594 * 1",
+    "274 * 22 < 594 * 10"
+  ],
+  [
+    "atPrices small 1 278 1 210 1 189 1 1 1 = 121370",
+    "atPrices small 1 278 1 210 1 189 1 1 1 = 121372"
+  ],
+  [
+    "pooled variation 1 1 1 1 1 1 = 1824",
+    "pooled variation 1 1 1 1 1 1 = 1823"
+  ],
+  [
+    "s 1 1 1 = 148",
+    "s 1 1 1 = 147"
+  ],
+  [
+    "t 1 1 1 = 90",
+    "t 1 1 1 = 91"
+  ]
+]

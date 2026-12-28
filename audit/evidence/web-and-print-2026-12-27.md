@@ -1,5 +1,9 @@
 # Can a reader recover the decision, the equations and the figures?
 
+The [application review](../research/result-map/APPLICATIONS.md) covers
+the next edition. The counts, file identities and timings below concern
+the 245-page edition.
+
 **Sepehr Mahmoudian · 27 December 2026.** Refer to the commit that
 contains this note. Cite the original methods separately. The starting
 edition is [1b8faa3a](https://github.com/sepahead/pid-rs/tree/1b8faa3af089abda6bdfdc55502ba9afeda09a5c).

@@ -1,0 +1,30 @@
+[
+  [
+    "selectAnswer 50 60 true false = some 50",
+    "selectAnswer 50 60 true false = none"
+  ],
+  [
+    "selectAnswer 50 60 true true = none",
+    "selectAnswer 50 60 true true = some 50"
+  ],
+  [
+    "selectAnswer 30 40 false true = some 40",
+    "selectAnswer 30 40 false true = some 30"
+  ],
+  [
+    "selectAnswer 50 50 false false = none",
+    "selectAnswer 50 50 false false = some 50"
+  ],
+  [
+    "residue 0 5 ≠ residue 0 6",
+    "residue 0 5 = residue 0 6"
+  ],
+  [
+    "(0+0)%50 = (50+0)%50",
+    "(0+0)%50 ≠ (50+0)%50"
+  ],
+  [
+    "upper 19 < 15000",
+    "upper 19 ≥ 15000"
+  ]
+]

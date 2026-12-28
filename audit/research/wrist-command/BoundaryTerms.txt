@@ -1,0 +1,1760 @@
+theorem ExportCheck.answerSet : ∀ (D : ExportCheck.Domain) (r : ExportCheck.Field → Nat),
+  r ExportCheck.Field.label = 0 →
+    ∀ (q : Nat),
+      ExportCheck.Supplies D r q ↔
+        ExportCheck.Sent D r ∧ r ExportCheck.Field.request = q ∨
+          ExportCheck.Calculable D r ∧ ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = q :=
+fun D r absent q =>
+  {
+    mp := fun a =>
+      Exists.casesOn a fun s h =>
+        Exists.casesOn h fun a h =>
+          And.casesOn h fun h right =>
+            right ▸
+              ExportCheck.Group.casesOn (motive := fun t =>
+                a = t →
+                  ExportCheck.Sent D r ∧ r ExportCheck.Field.request = ExportCheck.command s ∨
+                    ExportCheck.Calculable D r ∧
+                      ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) =
+                        ExportCheck.command s)
+                a
+                (fun h_1 =>
+                  Eq.ndrec (motive := fun a =>
+                    ExportCheck.Fits s a r →
+                      ExportCheck.Sent D r ∧ r ExportCheck.Field.request = ExportCheck.command s ∨
+                        ExportCheck.Calculable D r ∧
+                          ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) =
+                            ExportCheck.command s)
+                    (fun h =>
+                      Or.inl
+                        ⟨Exists.intro s
+                            ⟨Or.inl (h ExportCheck.Field.west trivial), h ExportCheck.Field.request trivial⟩,
+                          h ExportCheck.Field.request trivial⟩)
+                    (Eq.symm h_1) h)
+                (fun h_1 =>
+                  Eq.ndrec (motive := fun a =>
+                    ExportCheck.Fits s a r →
+                      ExportCheck.Sent D r ∧ r ExportCheck.Field.request = ExportCheck.command s ∨
+                        ExportCheck.Calculable D r ∧
+                          ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) =
+                            ExportCheck.command s)
+                    (fun h =>
+                      Or.inl
+                        ⟨Exists.intro s
+                            ⟨Or.inr (h ExportCheck.Field.first trivial), h ExportCheck.Field.request trivial⟩,
+                          h ExportCheck.Field.request trivial⟩)
+                    (Eq.symm h_1) h)
+                (fun h_1 =>
+                  Eq.ndrec (motive := fun a =>
+                    ExportCheck.Fits s a r →
+                      ExportCheck.Sent D r ∧ r ExportCheck.Field.request = ExportCheck.command s ∨
+                        ExportCheck.Calculable D r ∧
+                          ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) =
+                            ExportCheck.command s)
+                    (fun h =>
+                      have x := h ExportCheck.Field.first trivial;
+                      have y := h ExportCheck.Field.second trivial;
+                      have z := h ExportCheck.Field.west trivial;
+                      Or.inr
+                        ⟨⟨Eq.trans y (Eq.symm z),
+                            Eq.mpr (id (congrArg (fun _a => D _a (r ExportCheck.Field.second)) x))
+                              (Eq.mpr (id (congrArg (fun _a => D s.u _a) y)) s.valid)⟩,
+                          Eq.mpr
+                            (id
+                              (congrArg
+                                (fun _a => ExportCheck.level _a (r ExportCheck.Field.second) = ExportCheck.command s)
+                                x))
+                            (Eq.mpr (id (congrArg (fun _a => ExportCheck.level s.u _a = ExportCheck.command s) y))
+                              (Eq.refl (ExportCheck.level s.u s.v)))⟩)
+                    (Eq.symm h_1) h)
+                (fun h_1 =>
+                  Eq.ndrec (motive := fun a =>
+                    ExportCheck.Fits s a r →
+                      ExportCheck.Sent D r ∧ r ExportCheck.Field.request = ExportCheck.command s ∨
+                        ExportCheck.Calculable D r ∧
+                          ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) =
+                            ExportCheck.command s)
+                    (fun h =>
+                      Or.inl
+                        ⟨Exists.intro s
+                            ⟨Or.inr (h ExportCheck.Field.first trivial), h ExportCheck.Field.request trivial⟩,
+                          h ExportCheck.Field.request trivial⟩)
+                    (Eq.symm h_1) h)
+                (Eq.refl a),
+    mpr := fun a =>
+      Or.casesOn a
+        (fun h =>
+          And.casesOn h fun left hq =>
+            Exists.casesOn left fun s h =>
+              And.casesOn h fun left hr =>
+                Or.casesOn left
+                  (fun hw =>
+                    Exists.intro s
+                      (Exists.intro ExportCheck.Group.east
+                        ⟨fun i =>
+                          ExportCheck.Field.casesOn (motive := fun t =>
+                            i = t →
+                              ExportCheck.kept ExportCheck.Group.east i → r i = ExportCheck.fields (fun x => 0) s i)
+                            i
+                            (fun h =>
+                              Eq.ndrec (motive := fun i =>
+                                ExportCheck.kept ExportCheck.Group.east i → r i = ExportCheck.fields (fun x => 0) s i)
+                                (of_eq_true (false_implies (r ExportCheck.Field.first = s.u))) (Eq.symm h))
+                            (fun h =>
+                              Eq.ndrec (motive := fun i =>
+                                ExportCheck.kept ExportCheck.Group.east i → r i = ExportCheck.fields (fun x => 0) s i)
+                                (of_eq_true (false_implies (r ExportCheck.Field.second = s.v))) (Eq.symm h))
+                            (fun h =>
+                              Eq.ndrec (motive := fun i =>
+                                ExportCheck.kept ExportCheck.Group.east i → r i = ExportCheck.fields (fun x => 0) s i)
+                                (of_eq_true
+                                  (Eq.trans
+                                    (implies_congr (Eq.refl True)
+                                      (Eq.trans (congrFun' (congrArg Eq hw) s.v) (eq_self s.v)))
+                                    imp_self._simp_1))
+                                (Eq.symm h))
+                            (fun h =>
+                              Eq.ndrec (motive := fun i =>
+                                ExportCheck.kept ExportCheck.Group.east i → r i = ExportCheck.fields (fun x => 0) s i)
+                                (of_eq_true
+                                  (Eq.trans
+                                    (implies_congr (Eq.refl True)
+                                      (Eq.trans (congrFun' (congrArg Eq hr) (ExportCheck.command s))
+                                        (eq_self (ExportCheck.command s))))
+                                    imp_self._simp_1))
+                                (Eq.symm h))
+                            (fun h =>
+                              Eq.ndrec (motive := fun i =>
+                                ExportCheck.kept ExportCheck.Group.east i → r i = ExportCheck.fields (fun x => 0) s i)
+                                (of_eq_true
+                                  (Eq.trans
+                                    (implies_congr (Eq.refl True)
+                                      (Eq.trans (congrFun' (congrArg Eq absent) 0) (eq_self 0)))
+                                    imp_self._simp_1))
+                                (Eq.symm h))
+                            (Eq.refl i),
+                          Eq.trans (Eq.symm hr) hq⟩))
+                  fun hu =>
+                  Exists.intro s
+                    (Exists.intro ExportCheck.Group.drive
+                      ⟨fun i =>
+                        ExportCheck.Field.casesOn (motive := fun t =>
+                          i = t →
+                            ExportCheck.kept ExportCheck.Group.drive i → r i = ExportCheck.fields (fun x => 0) s i)
+                          i
+                          (fun h =>
+                            Eq.ndrec (motive := fun i =>
+                              ExportCheck.kept ExportCheck.Group.drive i → r i = ExportCheck.fields (fun x => 0) s i)
+                              (of_eq_true
+                                (Eq.trans
+                                  (implies_congr (Eq.refl True)
+                                    (Eq.trans (congrFun' (congrArg Eq hu) s.u) (eq_self s.u)))
+                                  imp_self._simp_1))
+                              (Eq.symm h))
+                          (fun h =>
+                            Eq.ndrec (motive := fun i =>
+                              ExportCheck.kept ExportCheck.Group.drive i → r i = ExportCheck.fields (fun x => 0) s i)
+                              (of_eq_true (false_implies (r ExportCheck.Field.second = s.v))) (Eq.symm h))
+                          (fun h =>
+                            Eq.ndrec (motive := fun i =>
+                              ExportCheck.kept ExportCheck.Group.drive i → r i = ExportCheck.fields (fun x => 0) s i)
+                              (of_eq_true (false_implies (r ExportCheck.Field.west = s.v))) (Eq.symm h))
+                          (fun h =>
+                            Eq.ndrec (motive := fun i =>
+                              ExportCheck.kept ExportCheck.Group.drive i → r i = ExportCheck.fields (fun x => 0) s i)
+                              (of_eq_true
+                                (Eq.trans
+                                  (implies_congr (Eq.refl True)
+                                    (Eq.trans (congrFun' (congrArg Eq hr) (ExportCheck.command s))
+                                      (eq_self (ExportCheck.command s))))
+                                  imp_self._simp_1))
+                              (Eq.symm h))
+                          (fun h =>
+                            Eq.ndrec (motive := fun i =>
+                              ExportCheck.kept ExportCheck.Group.drive i → r i = ExportCheck.fields (fun x => 0) s i)
+                              (of_eq_true
+                                (Eq.trans
+                                  (implies_congr (Eq.refl True)
+                                    (Eq.trans (congrFun' (congrArg Eq absent) 0) (eq_self 0)))
+                                  imp_self._simp_1))
+                              (Eq.symm h))
+                          (Eq.refl i),
+                        Eq.trans (Eq.symm hr) hq⟩))
+        fun h =>
+        And.casesOn h fun left hq =>
+          And.casesOn left fun he hv =>
+            Exists.intro { u := r ExportCheck.Field.first, v := r ExportCheck.Field.second, valid := hv }
+              (Exists.intro ExportCheck.Group.request
+                ⟨fun i =>
+                  ExportCheck.Field.casesOn (motive := fun t =>
+                    i = t →
+                      ExportCheck.kept ExportCheck.Group.request i →
+                        r i =
+                          ExportCheck.fields (fun x => 0)
+                            { u := r ExportCheck.Field.first, v := r ExportCheck.Field.second, valid := hv } i)
+                    i
+                    (fun h =>
+                      Eq.ndrec (motive := fun i =>
+                        ExportCheck.kept ExportCheck.Group.request i →
+                          r i =
+                            ExportCheck.fields (fun x => 0)
+                              { u := r ExportCheck.Field.first, v := r ExportCheck.Field.second, valid := hv } i)
+                        (of_eq_true
+                          (Eq.trans (implies_congr (Eq.refl True) (eq_self (r ExportCheck.Field.first)))
+                            imp_self._simp_1))
+                        (Eq.symm h))
+                    (fun h =>
+                      Eq.ndrec (motive := fun i =>
+                        ExportCheck.kept ExportCheck.Group.request i →
+                          r i =
+                            ExportCheck.fields (fun x => 0)
+                              { u := r ExportCheck.Field.first, v := r ExportCheck.Field.second, valid := hv } i)
+                        (of_eq_true
+                          (Eq.trans
+                            (implies_congr (Eq.refl True)
+                              (Eq.trans (congr (congrArg Eq he) he) (eq_self (r ExportCheck.Field.west))))
+                            imp_self._simp_1))
+                        (Eq.symm h))
+                    (fun h =>
+                      Eq.ndrec (motive := fun i =>
+                        ExportCheck.kept ExportCheck.Group.request i →
+                          r i =
+                            ExportCheck.fields (fun x => 0)
+                              { u := r ExportCheck.Field.first, v := r ExportCheck.Field.second, valid := hv } i)
+                        (of_eq_true
+                          (Eq.trans
+                            (implies_congr (Eq.refl True)
+                              (Eq.trans (congrArg (Eq (r ExportCheck.Field.west)) he)
+                                (eq_self (r ExportCheck.Field.west))))
+                            imp_self._simp_1))
+                        (Eq.symm h))
+                    (fun h =>
+                      Eq.ndrec (motive := fun i =>
+                        ExportCheck.kept ExportCheck.Group.request i →
+                          r i =
+                            ExportCheck.fields (fun x => 0)
+                              { u := r ExportCheck.Field.first, v := r ExportCheck.Field.second, valid := hv } i)
+                        (of_eq_true
+                          (Eq.trans
+                            (implies_congr (Eq.refl False)
+                              (congrArg (Eq (r ExportCheck.Field.request))
+                                (congrArg ExportCheck.command
+                                  (ExportCheck.State.mk.congr_simp (r ExportCheck.Field.first)
+                                    (r ExportCheck.Field.first) (Eq.refl (r ExportCheck.Field.first))
+                                    (r ExportCheck.Field.second) (r ExportCheck.Field.west) he hv))))
+                            (false_implies
+                              (r ExportCheck.Field.request =
+                                ExportCheck.command
+                                  { u := r ExportCheck.Field.first, v := r ExportCheck.Field.west,
+                                    valid := he ▸ hv }))))
+                        (Eq.symm h))
+                    (fun h =>
+                      Eq.ndrec (motive := fun i =>
+                        ExportCheck.kept ExportCheck.Group.request i →
+                          r i =
+                            ExportCheck.fields (fun x => 0)
+                              { u := r ExportCheck.Field.first, v := r ExportCheck.Field.second, valid := hv } i)
+                        (of_eq_true
+                          (Eq.trans
+                            (implies_congr (Eq.refl True) (Eq.trans (congrFun' (congrArg Eq absent) 0) (eq_self 0)))
+                            imp_self._simp_1))
+                        (Eq.symm h))
+                    (Eq.refl i),
+                  hq⟩) }
+theorem ExportCheck.partialRecovery : ∀ (D : ExportCheck.Domain) (r : ExportCheck.Field → Nat),
+  r ExportCheck.Field.label = 0 →
+    ∀ (sent eligible : Bool),
+      (sent = true ↔ ExportCheck.Sent D r) →
+        (eligible = true ↔ ExportCheck.Calculable D r) →
+          ∀ (q : Nat),
+            ExportCheck.selectAnswer (r ExportCheck.Field.request)
+                  (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second)) sent eligible =
+                some q ↔
+              ExportCheck.OnlyAnswer D r q :=
+fun D r absent sent eligible hs hc q =>
+  id
+    (Eq.mpr
+      (id
+        (congrArg
+          (Iff
+            (ExportCheck.selectAnswer (r ExportCheck.Field.request)
+                (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second)) sent eligible =
+              some q))
+          (congr
+            (congrArg And
+              (Eq.trans ((fun q => propext (ExportCheck.answerSet D r absent q)) q)
+                (congr (congrArg Or (congrFun' (congrArg And (Eq.symm (propext hs))) (r ExportCheck.Field.request = q)))
+                  (congrFun' (congrArg And (Eq.symm (propext hc)))
+                    (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = q)))))
+            (forall_congr fun p =>
+              implies_congr
+                (Eq.trans ((fun q => propext (ExportCheck.answerSet D r absent q)) p)
+                  (congr
+                    (congrArg Or (congrFun' (congrArg And (Eq.symm (propext hs))) (r ExportCheck.Field.request = p)))
+                    (congrFun' (congrArg And (Eq.symm (propext hc)))
+                      (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = p))))
+                (Eq.refl (p = q))))))
+      {
+        mp := fun h =>
+          Bool.casesOn (motive := fun t =>
+            sent = t →
+              (sent = true ∧ r ExportCheck.Field.request = q ∨
+                  eligible = true ∧ ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = q) ∧
+                ∀ (p : Nat),
+                  sent = true ∧ r ExportCheck.Field.request = p ∨
+                      eligible = true ∧ ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = p →
+                    p = q)
+            sent
+            (fun h_1 =>
+              Eq.ndrec (motive := fun sent =>
+                (sent = true ↔ ExportCheck.Sent D r) →
+                  ExportCheck.selectAnswer (r ExportCheck.Field.request)
+                        (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second)) sent eligible =
+                      some q →
+                    (sent = true ∧ r ExportCheck.Field.request = q ∨
+                        eligible = true ∧
+                          ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = q) ∧
+                      ∀ (p : Nat),
+                        sent = true ∧ r ExportCheck.Field.request = p ∨
+                            eligible = true ∧
+                              ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = p →
+                          p = q)
+                (fun hs h =>
+                  Bool.casesOn (motive := fun t =>
+                    eligible = t →
+                      (false = true ∧ r ExportCheck.Field.request = q ∨
+                          eligible = true ∧
+                            ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = q) ∧
+                        ∀ (p : Nat),
+                          false = true ∧ r ExportCheck.Field.request = p ∨
+                              eligible = true ∧
+                                ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = p →
+                            p = q)
+                    eligible
+                    (fun h_2 =>
+                      Eq.ndrec (motive := fun eligible =>
+                        (eligible = true ↔ ExportCheck.Calculable D r) →
+                          ExportCheck.selectAnswer (r ExportCheck.Field.request)
+                                (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second)) false
+                                eligible =
+                              some q →
+                            (false = true ∧ r ExportCheck.Field.request = q ∨
+                                eligible = true ∧
+                                  ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = q) ∧
+                              ∀ (p : Nat),
+                                false = true ∧ r ExportCheck.Field.request = p ∨
+                                    eligible = true ∧
+                                      ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = p →
+                                  p = q)
+                        (fun hc h =>
+                          False.elim
+                            (Eq.mp
+                              (Eq.trans
+                                (congrFun'
+                                  (congrArg Eq
+                                    (Eq.trans
+                                      (ite_cond_eq_false
+                                        (if
+                                            (false &&
+                                                r ExportCheck.Field.request !=
+                                                  ExportCheck.level (r ExportCheck.Field.first)
+                                                    (r ExportCheck.Field.second)) =
+                                              true then
+                                          none
+                                        else some (r ExportCheck.Field.request))
+                                        (if false = true then
+                                          some
+                                            (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second))
+                                        else none)
+                                        Bool.false_eq_true)
+                                      (ite_cond_eq_false
+                                        (some
+                                          (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second)))
+                                        none Bool.false_eq_true)))
+                                  (some q))
+                                (eq_false' fun h => False.elim (noConfusion_of_Nat Option.ctorIdx h)))
+                              h))
+                        (Eq.symm h_2) hc h)
+                    (fun h_2 =>
+                      Eq.ndrec (motive := fun eligible =>
+                        (eligible = true ↔ ExportCheck.Calculable D r) →
+                          ExportCheck.selectAnswer (r ExportCheck.Field.request)
+                                (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second)) false
+                                eligible =
+                              some q →
+                            (false = true ∧ r ExportCheck.Field.request = q ∨
+                                eligible = true ∧
+                                  ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = q) ∧
+                              ∀ (p : Nat),
+                                false = true ∧ r ExportCheck.Field.request = p ∨
+                                    eligible = true ∧
+                                      ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = p →
+                                  p = q)
+                        (fun hc h =>
+                          Eq.mpr
+                            (id
+                              (Eq.trans
+                                (congr
+                                  (congrArg And
+                                    (Eq.trans
+                                      (congr
+                                        (congrArg Or
+                                          (Eq.trans
+                                            (congrFun' (congrArg And Bool.false_eq_true)
+                                              (r ExportCheck.Field.request = q))
+                                            (false_and (r ExportCheck.Field.request = q))))
+                                        (Eq.trans
+                                          (congrFun' (congrArg And (eq_self true))
+                                            (ExportCheck.level (r ExportCheck.Field.first)
+                                                (r ExportCheck.Field.second) =
+                                              q))
+                                          (true_and
+                                            (ExportCheck.level (r ExportCheck.Field.first)
+                                                (r ExportCheck.Field.second) =
+                                              q))))
+                                      (false_or
+                                        (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) =
+                                          q))))
+                                  (Eq.trans
+                                    (forall_congr fun p =>
+                                      implies_congr
+                                        (Eq.trans
+                                          (congr
+                                            (congrArg Or
+                                              (Eq.trans
+                                                (congrFun' (congrArg And Bool.false_eq_true)
+                                                  (r ExportCheck.Field.request = p))
+                                                (false_and (r ExportCheck.Field.request = p))))
+                                            (Eq.trans
+                                              (congrFun' (congrArg And (eq_self true))
+                                                (ExportCheck.level (r ExportCheck.Field.first)
+                                                    (r ExportCheck.Field.second) =
+                                                  p))
+                                              (true_and
+                                                (ExportCheck.level (r ExportCheck.Field.first)
+                                                    (r ExportCheck.Field.second) =
+                                                  p))))
+                                          (false_or
+                                            (ExportCheck.level (r ExportCheck.Field.first)
+                                                (r ExportCheck.Field.second) =
+                                              p)))
+                                        (Eq.refl (p = q)))
+                                    forall_eq'._simp_1))
+                                (and_self
+                                  (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = q))))
+                            (ExportCheck.partialRecovery._proof_1_2 r q
+                              (Eq.mp
+                                (Eq.trans
+                                  (congrFun'
+                                    (congrArg Eq
+                                      (Eq.trans
+                                        (ite_cond_eq_false
+                                          (if
+                                              (true &&
+                                                  r ExportCheck.Field.request !=
+                                                    ExportCheck.level (r ExportCheck.Field.first)
+                                                      (r ExportCheck.Field.second)) =
+                                                true then
+                                            none
+                                          else some (r ExportCheck.Field.request))
+                                          (if true = true then
+                                            some
+                                              (ExportCheck.level (r ExportCheck.Field.first)
+                                                (r ExportCheck.Field.second))
+                                          else none)
+                                          Bool.false_eq_true)
+                                        (ite_cond_eq_true
+                                          (some
+                                            (ExportCheck.level (r ExportCheck.Field.first)
+                                              (r ExportCheck.Field.second)))
+                                          none (eq_self true))))
+                                    (some q))
+                                  (Option.some.injEq
+                                    (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second)) q))
+                                h)))
+                        (Eq.symm h_2) hc h)
+                    (Eq.refl eligible))
+                (Eq.symm h_1) hs h)
+            (fun h_1 =>
+              Eq.ndrec (motive := fun sent =>
+                (sent = true ↔ ExportCheck.Sent D r) →
+                  ExportCheck.selectAnswer (r ExportCheck.Field.request)
+                        (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second)) sent eligible =
+                      some q →
+                    (sent = true ∧ r ExportCheck.Field.request = q ∨
+                        eligible = true ∧
+                          ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = q) ∧
+                      ∀ (p : Nat),
+                        sent = true ∧ r ExportCheck.Field.request = p ∨
+                            eligible = true ∧
+                              ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = p →
+                          p = q)
+                (fun hs h =>
+                  Bool.casesOn (motive := fun t =>
+                    eligible = t →
+                      (true = true ∧ r ExportCheck.Field.request = q ∨
+                          eligible = true ∧
+                            ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = q) ∧
+                        ∀ (p : Nat),
+                          true = true ∧ r ExportCheck.Field.request = p ∨
+                              eligible = true ∧
+                                ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = p →
+                            p = q)
+                    eligible
+                    (fun h_2 =>
+                      Eq.ndrec (motive := fun eligible =>
+                        (eligible = true ↔ ExportCheck.Calculable D r) →
+                          ExportCheck.selectAnswer (r ExportCheck.Field.request)
+                                (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second)) true
+                                eligible =
+                              some q →
+                            (true = true ∧ r ExportCheck.Field.request = q ∨
+                                eligible = true ∧
+                                  ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = q) ∧
+                              ∀ (p : Nat),
+                                true = true ∧ r ExportCheck.Field.request = p ∨
+                                    eligible = true ∧
+                                      ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = p →
+                                  p = q)
+                        (fun hc h =>
+                          Eq.mpr
+                            (id
+                              (Eq.trans
+                                (congr
+                                  (congrArg And
+                                    (Eq.trans
+                                      (congr
+                                        (congrArg Or
+                                          (Eq.trans
+                                            (congrFun' (congrArg And (eq_self true)) (r ExportCheck.Field.request = q))
+                                            (true_and (r ExportCheck.Field.request = q))))
+                                        (Eq.trans
+                                          (congrFun' (congrArg And Bool.false_eq_true)
+                                            (ExportCheck.level (r ExportCheck.Field.first)
+                                                (r ExportCheck.Field.second) =
+                                              q))
+                                          (false_and
+                                            (ExportCheck.level (r ExportCheck.Field.first)
+                                                (r ExportCheck.Field.second) =
+                                              q))))
+                                      (or_false (r ExportCheck.Field.request = q))))
+                                  (Eq.trans
+                                    (forall_congr fun p =>
+                                      implies_congr
+                                        (Eq.trans
+                                          (congr
+                                            (congrArg Or
+                                              (Eq.trans
+                                                (congrFun' (congrArg And (eq_self true))
+                                                  (r ExportCheck.Field.request = p))
+                                                (true_and (r ExportCheck.Field.request = p))))
+                                            (Eq.trans
+                                              (congrFun' (congrArg And Bool.false_eq_true)
+                                                (ExportCheck.level (r ExportCheck.Field.first)
+                                                    (r ExportCheck.Field.second) =
+                                                  p))
+                                              (false_and
+                                                (ExportCheck.level (r ExportCheck.Field.first)
+                                                    (r ExportCheck.Field.second) =
+                                                  p))))
+                                          (or_false (r ExportCheck.Field.request = p)))
+                                        (Eq.refl (p = q)))
+                                    forall_eq'._simp_1))
+                                (and_self (r ExportCheck.Field.request = q))))
+                            (ExportCheck.partialRecovery._proof_1_3 r q
+                              (Eq.mp
+                                (Eq.trans
+                                  (congrFun'
+                                    (congrArg Eq
+                                      (Eq.trans
+                                        (ite_cond_eq_true
+                                          (if
+                                              (false &&
+                                                  r ExportCheck.Field.request !=
+                                                    ExportCheck.level (r ExportCheck.Field.first)
+                                                      (r ExportCheck.Field.second)) =
+                                                true then
+                                            none
+                                          else some (r ExportCheck.Field.request))
+                                          (if false = true then
+                                            some
+                                              (ExportCheck.level (r ExportCheck.Field.first)
+                                                (r ExportCheck.Field.second))
+                                          else none)
+                                          (eq_self true))
+                                        (ite_cond_eq_false none (some (r ExportCheck.Field.request))
+                                          (Eq.trans
+                                            (congrFun'
+                                              (congrArg Eq
+                                                (Bool.false_and
+                                                  (r ExportCheck.Field.request !=
+                                                    ExportCheck.level (r ExportCheck.Field.first)
+                                                      (r ExportCheck.Field.second))))
+                                              true)
+                                            Bool.false_eq_true))))
+                                    (some q))
+                                  (Option.some.injEq (r ExportCheck.Field.request) q))
+                                h)))
+                        (Eq.symm h_2) hc h)
+                    (fun h_2 =>
+                      Eq.ndrec (motive := fun eligible =>
+                        (eligible = true ↔ ExportCheck.Calculable D r) →
+                          ExportCheck.selectAnswer (r ExportCheck.Field.request)
+                                (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second)) true
+                                eligible =
+                              some q →
+                            (true = true ∧ r ExportCheck.Field.request = q ∨
+                                eligible = true ∧
+                                  ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = q) ∧
+                              ∀ (p : Nat),
+                                true = true ∧ r ExportCheck.Field.request = p ∨
+                                    eligible = true ∧
+                                      ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = p →
+                                  p = q)
+                        (fun hc h =>
+                          Eq.mpr
+                            (id
+                              (congr
+                                (congrArg And
+                                  (congr
+                                    (congrArg Or
+                                      (Eq.trans
+                                        (congrFun' (congrArg And (eq_self true)) (r ExportCheck.Field.request = q))
+                                        (true_and (r ExportCheck.Field.request = q))))
+                                    (Eq.trans
+                                      (congrFun' (congrArg And (eq_self true))
+                                        (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) =
+                                          q))
+                                      (true_and
+                                        (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) =
+                                          q)))))
+                                (forall_congr fun p =>
+                                  implies_congr
+                                    (congr
+                                      (congrArg Or
+                                        (Eq.trans
+                                          (congrFun' (congrArg And (eq_self true)) (r ExportCheck.Field.request = p))
+                                          (true_and (r ExportCheck.Field.request = p))))
+                                      (Eq.trans
+                                        (congrFun' (congrArg And (eq_self true))
+                                          (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) =
+                                            p))
+                                        (true_and
+                                          (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) =
+                                            p))))
+                                    (Eq.refl (p = q)))))
+                            (ExportCheck.partialRecovery._proof_1_4 r q
+                              (Eq.mp
+                                (Eq.trans
+                                  (Eq.trans
+                                    (congrFun'
+                                      (congrArg Eq
+                                        (Eq.trans
+                                          (ite_cond_eq_true
+                                            (if
+                                                (true &&
+                                                    r ExportCheck.Field.request !=
+                                                      ExportCheck.level (r ExportCheck.Field.first)
+                                                        (r ExportCheck.Field.second)) =
+                                                  true then
+                                              none
+                                            else some (r ExportCheck.Field.request))
+                                            (if true = true then
+                                              some
+                                                (ExportCheck.level (r ExportCheck.Field.first)
+                                                  (r ExportCheck.Field.second))
+                                            else none)
+                                            (eq_self true))
+                                          (Eq.trans
+                                            (ite_congr
+                                              (Eq.trans
+                                                (congrFun'
+                                                  (congrArg Eq
+                                                    (Bool.true_and
+                                                      (r ExportCheck.Field.request !=
+                                                        ExportCheck.level (r ExportCheck.Field.first)
+                                                          (r ExportCheck.Field.second))))
+                                                  true)
+                                                bne_iff_ne._simp_1)
+                                              (fun a => Eq.refl none) fun a =>
+                                              Eq.refl (some (r ExportCheck.Field.request)))
+                                            (ite_not
+                                              (r ExportCheck.Field.request =
+                                                ExportCheck.level (r ExportCheck.Field.first)
+                                                  (r ExportCheck.Field.second))
+                                              none (some (r ExportCheck.Field.request))))))
+                                      (some q))
+                                    Option.ite_none_right_eq_some._simp_1)
+                                  (congrArg
+                                    (And
+                                      (r ExportCheck.Field.request =
+                                        ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second)))
+                                    (Option.some.injEq (r ExportCheck.Field.request) q)))
+                                h)))
+                        (Eq.symm h_2) hc h)
+                    (Eq.refl eligible))
+                (Eq.symm h_1) hs h)
+            (Eq.refl sent),
+        mpr := fun a =>
+          And.casesOn a fun someQ unique =>
+            have left := fun h => unique (r ExportCheck.Field.request) (Or.inl ⟨h, rfl⟩);
+            have right := fun h =>
+              unique (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second)) (Or.inr ⟨h, rfl⟩);
+            Bool.casesOn (motive := fun t =>
+              sent = t →
+                ExportCheck.selectAnswer (r ExportCheck.Field.request)
+                    (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second)) sent eligible =
+                  some q)
+              sent
+              (fun h =>
+                Eq.ndrec (motive := fun sent =>
+                  (sent = true ↔ ExportCheck.Sent D r) →
+                    sent = true ∧ r ExportCheck.Field.request = q ∨
+                        eligible = true ∧
+                          ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = q →
+                      (∀ (p : Nat),
+                          sent = true ∧ r ExportCheck.Field.request = p ∨
+                              eligible = true ∧
+                                ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = p →
+                            p = q) →
+                        (sent = true → r ExportCheck.Field.request = q) →
+                          ExportCheck.selectAnswer (r ExportCheck.Field.request)
+                              (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second)) sent
+                              eligible =
+                            some q)
+                  (fun hs someQ unique left =>
+                    Bool.casesOn (motive := fun t =>
+                      eligible = t →
+                        ExportCheck.selectAnswer (r ExportCheck.Field.request)
+                            (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second)) false
+                            eligible =
+                          some q)
+                      eligible
+                      (fun h =>
+                        Eq.ndrec (motive := fun eligible =>
+                          (eligible = true ↔ ExportCheck.Calculable D r) →
+                            (eligible = true →
+                                ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = q) →
+                              false = true ∧ r ExportCheck.Field.request = q ∨
+                                  eligible = true ∧
+                                    ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = q →
+                                (∀ (p : Nat),
+                                    false = true ∧ r ExportCheck.Field.request = p ∨
+                                        eligible = true ∧
+                                          ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) =
+                                            p →
+                                      p = q) →
+                                  ExportCheck.selectAnswer (r ExportCheck.Field.request)
+                                      (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second)) false
+                                      eligible =
+                                    some q)
+                          (fun hc right someQ unique =>
+                            False.elim
+                              (Eq.mp
+                                (Eq.trans
+                                  (congr
+                                    (congrArg Or
+                                      (Eq.trans
+                                        (congrFun' (congrArg And Bool.false_eq_true) (r ExportCheck.Field.request = q))
+                                        (false_and (r ExportCheck.Field.request = q))))
+                                    (Eq.trans
+                                      (congrFun' (congrArg And Bool.false_eq_true)
+                                        (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) =
+                                          q))
+                                      (false_and
+                                        (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) =
+                                          q))))
+                                  (or_self False))
+                                someQ))
+                          (Eq.symm h) hc right someQ unique)
+                      (fun h =>
+                        Eq.ndrec (motive := fun eligible =>
+                          (eligible = true ↔ ExportCheck.Calculable D r) →
+                            (eligible = true →
+                                ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = q) →
+                              false = true ∧ r ExportCheck.Field.request = q ∨
+                                  eligible = true ∧
+                                    ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = q →
+                                (∀ (p : Nat),
+                                    false = true ∧ r ExportCheck.Field.request = p ∨
+                                        eligible = true ∧
+                                          ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) =
+                                            p →
+                                      p = q) →
+                                  ExportCheck.selectAnswer (r ExportCheck.Field.request)
+                                      (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second)) false
+                                      eligible =
+                                    some q)
+                          (fun hc right someQ unique =>
+                            Eq.mpr
+                              (id
+                                (Eq.trans
+                                  (congrFun'
+                                    (congrArg Eq
+                                      (Eq.trans
+                                        (ite_cond_eq_false
+                                          (if
+                                              (true &&
+                                                  r ExportCheck.Field.request !=
+                                                    ExportCheck.level (r ExportCheck.Field.first)
+                                                      (r ExportCheck.Field.second)) =
+                                                true then
+                                            none
+                                          else some (r ExportCheck.Field.request))
+                                          (if true = true then
+                                            some
+                                              (ExportCheck.level (r ExportCheck.Field.first)
+                                                (r ExportCheck.Field.second))
+                                          else none)
+                                          Bool.false_eq_true)
+                                        (ite_cond_eq_true
+                                          (some
+                                            (ExportCheck.level (r ExportCheck.Field.first)
+                                              (r ExportCheck.Field.second)))
+                                          none (eq_self true))))
+                                    (some q))
+                                  (Option.some.injEq
+                                    (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second)) q)))
+                              (ExportCheck.partialRecovery._proof_1_5 r q
+                                (Eq.mp
+                                  (Eq.trans
+                                    (congr
+                                      (congrArg Or
+                                        (Eq.trans
+                                          (congrFun' (congrArg And Bool.false_eq_true)
+                                            (r ExportCheck.Field.request = q))
+                                          (false_and (r ExportCheck.Field.request = q))))
+                                      (Eq.trans
+                                        (congrFun' (congrArg And (eq_self true))
+                                          (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) =
+                                            q))
+                                        (true_and
+                                          (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) =
+                                            q))))
+                                    (false_or
+                                      (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = q)))
+                                  someQ)))
+                          (Eq.symm h) hc right someQ unique)
+                      (Eq.refl eligible))
+                  (Eq.symm h) hs someQ unique left)
+              (fun h =>
+                Eq.ndrec (motive := fun sent =>
+                  (sent = true ↔ ExportCheck.Sent D r) →
+                    sent = true ∧ r ExportCheck.Field.request = q ∨
+                        eligible = true ∧
+                          ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = q →
+                      (∀ (p : Nat),
+                          sent = true ∧ r ExportCheck.Field.request = p ∨
+                              eligible = true ∧
+                                ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = p →
+                            p = q) →
+                        (sent = true → r ExportCheck.Field.request = q) →
+                          ExportCheck.selectAnswer (r ExportCheck.Field.request)
+                              (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second)) sent
+                              eligible =
+                            some q)
+                  (fun hs someQ unique left =>
+                    Bool.casesOn (motive := fun t =>
+                      eligible = t →
+                        ExportCheck.selectAnswer (r ExportCheck.Field.request)
+                            (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second)) true eligible =
+                          some q)
+                      eligible
+                      (fun h =>
+                        Eq.ndrec (motive := fun eligible =>
+                          (eligible = true ↔ ExportCheck.Calculable D r) →
+                            (eligible = true →
+                                ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = q) →
+                              true = true ∧ r ExportCheck.Field.request = q ∨
+                                  eligible = true ∧
+                                    ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = q →
+                                (∀ (p : Nat),
+                                    true = true ∧ r ExportCheck.Field.request = p ∨
+                                        eligible = true ∧
+                                          ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) =
+                                            p →
+                                      p = q) →
+                                  ExportCheck.selectAnswer (r ExportCheck.Field.request)
+                                      (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second)) true
+                                      eligible =
+                                    some q)
+                          (fun hc right someQ unique =>
+                            Eq.mpr
+                              (id
+                                (Eq.trans
+                                  (congrFun'
+                                    (congrArg Eq
+                                      (Eq.trans
+                                        (ite_cond_eq_true
+                                          (if
+                                              (false &&
+                                                  r ExportCheck.Field.request !=
+                                                    ExportCheck.level (r ExportCheck.Field.first)
+                                                      (r ExportCheck.Field.second)) =
+                                                true then
+                                            none
+                                          else some (r ExportCheck.Field.request))
+                                          (if false = true then
+                                            some
+                                              (ExportCheck.level (r ExportCheck.Field.first)
+                                                (r ExportCheck.Field.second))
+                                          else none)
+                                          (eq_self true))
+                                        (ite_cond_eq_false none (some (r ExportCheck.Field.request))
+                                          (Eq.trans
+                                            (congrFun'
+                                              (congrArg Eq
+                                                (Bool.false_and
+                                                  (r ExportCheck.Field.request !=
+                                                    ExportCheck.level (r ExportCheck.Field.first)
+                                                      (r ExportCheck.Field.second))))
+                                              true)
+                                            Bool.false_eq_true))))
+                                    (some q))
+                                  (Option.some.injEq (r ExportCheck.Field.request) q)))
+                              (ExportCheck.partialRecovery._proof_1_6 r q
+                                (Eq.mp
+                                  (Eq.trans
+                                    (congr
+                                      (congrArg Or
+                                        (Eq.trans
+                                          (congrFun' (congrArg And (eq_self true)) (r ExportCheck.Field.request = q))
+                                          (true_and (r ExportCheck.Field.request = q))))
+                                      (Eq.trans
+                                        (congrFun' (congrArg And Bool.false_eq_true)
+                                          (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) =
+                                            q))
+                                        (false_and
+                                          (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) =
+                                            q))))
+                                    (or_false (r ExportCheck.Field.request = q)))
+                                  someQ)))
+                          (Eq.symm h) hc right someQ unique)
+                      (fun h =>
+                        Eq.ndrec (motive := fun eligible =>
+                          (eligible = true ↔ ExportCheck.Calculable D r) →
+                            (eligible = true →
+                                ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = q) →
+                              true = true ∧ r ExportCheck.Field.request = q ∨
+                                  eligible = true ∧
+                                    ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) = q →
+                                (∀ (p : Nat),
+                                    true = true ∧ r ExportCheck.Field.request = p ∨
+                                        eligible = true ∧
+                                          ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) =
+                                            p →
+                                      p = q) →
+                                  ExportCheck.selectAnswer (r ExportCheck.Field.request)
+                                      (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second)) true
+                                      eligible =
+                                    some q)
+                          (fun hc right someQ unique =>
+                            Eq.mpr
+                              (id
+                                (Eq.trans
+                                  (Eq.trans
+                                    (congrFun'
+                                      (congrArg Eq
+                                        (Eq.trans
+                                          (ite_cond_eq_true
+                                            (if
+                                                (true &&
+                                                    r ExportCheck.Field.request !=
+                                                      ExportCheck.level (r ExportCheck.Field.first)
+                                                        (r ExportCheck.Field.second)) =
+                                                  true then
+                                              none
+                                            else some (r ExportCheck.Field.request))
+                                            (if true = true then
+                                              some
+                                                (ExportCheck.level (r ExportCheck.Field.first)
+                                                  (r ExportCheck.Field.second))
+                                            else none)
+                                            (eq_self true))
+                                          (Eq.trans
+                                            (ite_congr
+                                              (Eq.trans
+                                                (congrFun'
+                                                  (congrArg Eq
+                                                    (Bool.true_and
+                                                      (r ExportCheck.Field.request !=
+                                                        ExportCheck.level (r ExportCheck.Field.first)
+                                                          (r ExportCheck.Field.second))))
+                                                  true)
+                                                bne_iff_ne._simp_1)
+                                              (fun a => Eq.refl none) fun a =>
+                                              Eq.refl (some (r ExportCheck.Field.request)))
+                                            (ite_not
+                                              (r ExportCheck.Field.request =
+                                                ExportCheck.level (r ExportCheck.Field.first)
+                                                  (r ExportCheck.Field.second))
+                                              none (some (r ExportCheck.Field.request))))))
+                                      (some q))
+                                    Option.ite_none_right_eq_some._simp_1)
+                                  (congrArg
+                                    (And
+                                      (r ExportCheck.Field.request =
+                                        ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second)))
+                                    (Option.some.injEq (r ExportCheck.Field.request) q))))
+                              (ExportCheck.partialRecovery._proof_1_7 r q
+                                (Eq.mp
+                                  (Eq.trans (implies_congr (eq_self true) (Eq.refl (r ExportCheck.Field.request = q)))
+                                    (forall_const._simp_1 True))
+                                  left)
+                                (Eq.mp
+                                  (Eq.trans
+                                    (implies_congr (eq_self true)
+                                      (Eq.refl
+                                        (ExportCheck.level (r ExportCheck.Field.first) (r ExportCheck.Field.second) =
+                                          q)))
+                                    (forall_const._simp_1 True))
+                                  right)))
+                          (Eq.symm h) hc right someQ unique)
+                      (Eq.refl eligible))
+                  (Eq.symm h) hs someQ unique left)
+              (Eq.refl sent) })
+theorem ExportCheck.differentCopies : ∀ {D : ExportCheck.Domain} (s : ExportCheck.State D) (a : ExportCheck.Group)
+  (r : ExportCheck.Field → Nat),
+  ExportCheck.Fits s a r →
+    ExportCheck.CheckRow r ∨ r ExportCheck.Field.second ≠ r ExportCheck.Field.west →
+      r ExportCheck.Field.request = ExportCheck.command s :=
+fun {D} s a r h ok =>
+  Or.casesOn ok (fun agrees => ExportCheck.accepted s a r h agrees) fun distinct =>
+    ExportCheck.Group.casesOn (motive := fun t => a = t → r ExportCheck.Field.request = ExportCheck.command s) a
+      (fun h_1 =>
+        Eq.ndrec (motive := fun a => ExportCheck.Fits s a r → r ExportCheck.Field.request = ExportCheck.command s)
+          (fun h => h ExportCheck.Field.request trivial) (Eq.symm h_1) h)
+      (fun h_1 =>
+        Eq.ndrec (motive := fun a => ExportCheck.Fits s a r → r ExportCheck.Field.request = ExportCheck.command s)
+          (fun h => h ExportCheck.Field.request trivial) (Eq.symm h_1) h)
+      (fun h_1 =>
+        Eq.ndrec (motive := fun a => ExportCheck.Fits s a r → r ExportCheck.Field.request = ExportCheck.command s)
+          (fun h =>
+            have same := Eq.trans (h ExportCheck.Field.second trivial) (Eq.symm (h ExportCheck.Field.west trivial));
+            False.elim (distinct same))
+          (Eq.symm h_1) h)
+      (fun h_1 =>
+        Eq.ndrec (motive := fun a => ExportCheck.Fits s a r → r ExportCheck.Field.request = ExportCheck.command s)
+          (fun h => h ExportCheck.Field.request trivial) (Eq.symm h_1) h)
+      (Eq.refl a)
+theorem ExportCheck.twoInputUpper : (∀ (u v : Nat), ExportCheck.residue u v < 51) ∧
+  ExportCheck.TwoInput ExportCheck.residue :=
+⟨fun x x_1 => Nat.mod_lt (x + x_1) (of_decide_eq_true (id (Eq.refl true))),
+  id
+    (Eq.mpr
+      (id
+        (congrArg (fun _a => _a)
+          (propext
+            (ExportCheck.survivors (ExportCheck.flexible ExportCheck.residue) ExportCheck.command ExportCheck.kept))))
+      fun s t a b same =>
+      have hu := same ExportCheck.Field.first;
+      have hv := same ExportCheck.Field.second;
+      have hw := same ExportCheck.Field.west;
+      have hr := same ExportCheck.Field.request;
+      have hc := same ExportCheck.Field.label;
+      have agree := fun u v =>
+        of_eq_true
+          (Eq.trans (congrFun' (congrArg Eq (congr (congrArg ExportCheck.level u) v)) (ExportCheck.level t.u t.v))
+            (eq_self (ExportCheck.level t.u t.v)));
+      have latin := fun fixed equal =>
+        And.casesOn s.valid fun x y =>
+          And.casesOn t.valid fun u v =>
+            agree (Decidable.byContradiction fun a => ExportCheck.twoInputUpper._proof_1_1 s t fixed equal x u a)
+              (Decidable.byContradiction fun a => ExportCheck.twoInputUpper._proof_1_2 s t fixed equal y v a);
+      ExportCheck.Group.casesOn (motive := fun t_1 => a = t_1 → ExportCheck.command s = ExportCheck.command t) a
+        (fun h =>
+          Eq.ndrec (motive := fun a =>
+            (∀ (i : ExportCheck.Field),
+                ExportCheck.kept a i →
+                  ExportCheck.kept b i →
+                    ExportCheck.flexible ExportCheck.residue s i = ExportCheck.flexible ExportCheck.residue t i) →
+              (ExportCheck.kept a ExportCheck.Field.first →
+                  ExportCheck.kept b ExportCheck.Field.first →
+                    ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.first =
+                      ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.first) →
+                (ExportCheck.kept a ExportCheck.Field.second →
+                    ExportCheck.kept b ExportCheck.Field.second →
+                      ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.second =
+                        ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.second) →
+                  (ExportCheck.kept a ExportCheck.Field.west →
+                      ExportCheck.kept b ExportCheck.Field.west →
+                        ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.west =
+                          ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.west) →
+                    (ExportCheck.kept a ExportCheck.Field.request →
+                        ExportCheck.kept b ExportCheck.Field.request →
+                          ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.request =
+                            ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.request) →
+                      (ExportCheck.kept a ExportCheck.Field.label →
+                          ExportCheck.kept b ExportCheck.Field.label →
+                            ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.label =
+                              ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.label) →
+                        ExportCheck.command s = ExportCheck.command t)
+            (fun same hu hv hw hr hc =>
+              ExportCheck.Group.casesOn (motive := fun t_1 => b = t_1 → ExportCheck.command s = ExportCheck.command t) b
+                (fun h =>
+                  Eq.ndrec (motive := fun b =>
+                    (∀ (i : ExportCheck.Field),
+                        ExportCheck.kept ExportCheck.Group.east i →
+                          ExportCheck.kept b i →
+                            ExportCheck.flexible ExportCheck.residue s i =
+                              ExportCheck.flexible ExportCheck.residue t i) →
+                      (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.first →
+                          ExportCheck.kept b ExportCheck.Field.first →
+                            ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.first =
+                              ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.first) →
+                        (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.second →
+                            ExportCheck.kept b ExportCheck.Field.second →
+                              ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.second =
+                                ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.second) →
+                          (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.west →
+                              ExportCheck.kept b ExportCheck.Field.west →
+                                ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.west =
+                                  ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.west) →
+                            (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.request →
+                                ExportCheck.kept b ExportCheck.Field.request →
+                                  ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.request =
+                                    ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.request) →
+                              (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.label →
+                                  ExportCheck.kept b ExportCheck.Field.label →
+                                    ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.label =
+                                      ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.label) →
+                                ExportCheck.command s = ExportCheck.command t)
+                    (fun same hu hv hw hr hc => ExportCheck.twoInputUpper._proof_1_6 s t hr) (Eq.symm h) same hu hv hw
+                    hr hc)
+                (fun h =>
+                  Eq.ndrec (motive := fun b =>
+                    (∀ (i : ExportCheck.Field),
+                        ExportCheck.kept ExportCheck.Group.east i →
+                          ExportCheck.kept b i →
+                            ExportCheck.flexible ExportCheck.residue s i =
+                              ExportCheck.flexible ExportCheck.residue t i) →
+                      (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.first →
+                          ExportCheck.kept b ExportCheck.Field.first →
+                            ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.first =
+                              ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.first) →
+                        (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.second →
+                            ExportCheck.kept b ExportCheck.Field.second →
+                              ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.second =
+                                ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.second) →
+                          (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.west →
+                              ExportCheck.kept b ExportCheck.Field.west →
+                                ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.west =
+                                  ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.west) →
+                            (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.request →
+                                ExportCheck.kept b ExportCheck.Field.request →
+                                  ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.request =
+                                    ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.request) →
+                              (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.label →
+                                  ExportCheck.kept b ExportCheck.Field.label →
+                                    ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.label =
+                                      ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.label) →
+                                ExportCheck.command s = ExportCheck.command t)
+                    (fun same hu hv hw hr hc => ExportCheck.twoInputUpper._proof_1_6 s t hr) (Eq.symm h) same hu hv hw
+                    hr hc)
+                (fun h =>
+                  Eq.ndrec (motive := fun b =>
+                    (∀ (i : ExportCheck.Field),
+                        ExportCheck.kept ExportCheck.Group.east i →
+                          ExportCheck.kept b i →
+                            ExportCheck.flexible ExportCheck.residue s i =
+                              ExportCheck.flexible ExportCheck.residue t i) →
+                      (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.first →
+                          ExportCheck.kept b ExportCheck.Field.first →
+                            ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.first =
+                              ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.first) →
+                        (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.second →
+                            ExportCheck.kept b ExportCheck.Field.second →
+                              ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.second =
+                                ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.second) →
+                          (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.west →
+                              ExportCheck.kept b ExportCheck.Field.west →
+                                ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.west =
+                                  ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.west) →
+                            (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.request →
+                                ExportCheck.kept b ExportCheck.Field.request →
+                                  ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.request =
+                                    ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.request) →
+                              (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.label →
+                                  ExportCheck.kept b ExportCheck.Field.label →
+                                    ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.label =
+                                      ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.label) →
+                                ExportCheck.command s = ExportCheck.command t)
+                    (fun same hu hv hw hr hc => ExportCheck.twoInputUpper._proof_1_7 s t latin hw hc) (Eq.symm h) same
+                    hu hv hw hr hc)
+                (fun h =>
+                  Eq.ndrec (motive := fun b =>
+                    (∀ (i : ExportCheck.Field),
+                        ExportCheck.kept ExportCheck.Group.east i →
+                          ExportCheck.kept b i →
+                            ExportCheck.flexible ExportCheck.residue s i =
+                              ExportCheck.flexible ExportCheck.residue t i) →
+                      (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.first →
+                          ExportCheck.kept b ExportCheck.Field.first →
+                            ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.first =
+                              ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.first) →
+                        (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.second →
+                            ExportCheck.kept b ExportCheck.Field.second →
+                              ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.second =
+                                ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.second) →
+                          (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.west →
+                              ExportCheck.kept b ExportCheck.Field.west →
+                                ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.west =
+                                  ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.west) →
+                            (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.request →
+                                ExportCheck.kept b ExportCheck.Field.request →
+                                  ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.request =
+                                    ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.request) →
+                              (ExportCheck.kept ExportCheck.Group.east ExportCheck.Field.label →
+                                  ExportCheck.kept b ExportCheck.Field.label →
+                                    ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.label =
+                                      ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.label) →
+                                ExportCheck.command s = ExportCheck.command t)
+                    (fun same hu hv hw hr hc => ExportCheck.twoInputUpper._proof_1_6 s t hr) (Eq.symm h) same hu hv hw
+                    hr hc)
+                (Eq.refl b))
+            (Eq.symm h) same hu hv hw hr hc)
+        (fun h =>
+          Eq.ndrec (motive := fun a =>
+            (∀ (i : ExportCheck.Field),
+                ExportCheck.kept a i →
+                  ExportCheck.kept b i →
+                    ExportCheck.flexible ExportCheck.residue s i = ExportCheck.flexible ExportCheck.residue t i) →
+              (ExportCheck.kept a ExportCheck.Field.first →
+                  ExportCheck.kept b ExportCheck.Field.first →
+                    ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.first =
+                      ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.first) →
+                (ExportCheck.kept a ExportCheck.Field.second →
+                    ExportCheck.kept b ExportCheck.Field.second →
+                      ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.second =
+                        ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.second) →
+                  (ExportCheck.kept a ExportCheck.Field.west →
+                      ExportCheck.kept b ExportCheck.Field.west →
+                        ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.west =
+                          ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.west) →
+                    (ExportCheck.kept a ExportCheck.Field.request →
+                        ExportCheck.kept b ExportCheck.Field.request →
+                          ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.request =
+                            ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.request) →
+                      (ExportCheck.kept a ExportCheck.Field.label →
+                          ExportCheck.kept b ExportCheck.Field.label →
+                            ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.label =
+                              ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.label) →
+                        ExportCheck.command s = ExportCheck.command t)
+            (fun same hu hv hw hr hc =>
+              ExportCheck.Group.casesOn (motive := fun t_1 => b = t_1 → ExportCheck.command s = ExportCheck.command t) b
+                (fun h =>
+                  Eq.ndrec (motive := fun b =>
+                    (∀ (i : ExportCheck.Field),
+                        ExportCheck.kept ExportCheck.Group.drive i →
+                          ExportCheck.kept b i →
+                            ExportCheck.flexible ExportCheck.residue s i =
+                              ExportCheck.flexible ExportCheck.residue t i) →
+                      (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.first →
+                          ExportCheck.kept b ExportCheck.Field.first →
+                            ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.first =
+                              ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.first) →
+                        (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.second →
+                            ExportCheck.kept b ExportCheck.Field.second →
+                              ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.second =
+                                ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.second) →
+                          (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.west →
+                              ExportCheck.kept b ExportCheck.Field.west →
+                                ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.west =
+                                  ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.west) →
+                            (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.request →
+                                ExportCheck.kept b ExportCheck.Field.request →
+                                  ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.request =
+                                    ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.request) →
+                              (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.label →
+                                  ExportCheck.kept b ExportCheck.Field.label →
+                                    ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.label =
+                                      ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.label) →
+                                ExportCheck.command s = ExportCheck.command t)
+                    (fun same hu hv hw hr hc => ExportCheck.twoInputUpper._proof_1_6 s t hr) (Eq.symm h) same hu hv hw
+                    hr hc)
+                (fun h =>
+                  Eq.ndrec (motive := fun b =>
+                    (∀ (i : ExportCheck.Field),
+                        ExportCheck.kept ExportCheck.Group.drive i →
+                          ExportCheck.kept b i →
+                            ExportCheck.flexible ExportCheck.residue s i =
+                              ExportCheck.flexible ExportCheck.residue t i) →
+                      (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.first →
+                          ExportCheck.kept b ExportCheck.Field.first →
+                            ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.first =
+                              ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.first) →
+                        (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.second →
+                            ExportCheck.kept b ExportCheck.Field.second →
+                              ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.second =
+                                ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.second) →
+                          (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.west →
+                              ExportCheck.kept b ExportCheck.Field.west →
+                                ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.west =
+                                  ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.west) →
+                            (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.request →
+                                ExportCheck.kept b ExportCheck.Field.request →
+                                  ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.request =
+                                    ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.request) →
+                              (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.label →
+                                  ExportCheck.kept b ExportCheck.Field.label →
+                                    ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.label =
+                                      ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.label) →
+                                ExportCheck.command s = ExportCheck.command t)
+                    (fun same hu hv hw hr hc => ExportCheck.twoInputUpper._proof_1_6 s t hr) (Eq.symm h) same hu hv hw
+                    hr hc)
+                (fun h =>
+                  Eq.ndrec (motive := fun b =>
+                    (∀ (i : ExportCheck.Field),
+                        ExportCheck.kept ExportCheck.Group.drive i →
+                          ExportCheck.kept b i →
+                            ExportCheck.flexible ExportCheck.residue s i =
+                              ExportCheck.flexible ExportCheck.residue t i) →
+                      (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.first →
+                          ExportCheck.kept b ExportCheck.Field.first →
+                            ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.first =
+                              ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.first) →
+                        (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.second →
+                            ExportCheck.kept b ExportCheck.Field.second →
+                              ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.second =
+                                ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.second) →
+                          (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.west →
+                              ExportCheck.kept b ExportCheck.Field.west →
+                                ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.west =
+                                  ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.west) →
+                            (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.request →
+                                ExportCheck.kept b ExportCheck.Field.request →
+                                  ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.request =
+                                    ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.request) →
+                              (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.label →
+                                  ExportCheck.kept b ExportCheck.Field.label →
+                                    ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.label =
+                                      ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.label) →
+                                ExportCheck.command s = ExportCheck.command t)
+                    (fun same hu hv hw hr hc => ExportCheck.twoInputUpper._proof_1_8 s t latin hu hc) (Eq.symm h) same
+                    hu hv hw hr hc)
+                (fun h =>
+                  Eq.ndrec (motive := fun b =>
+                    (∀ (i : ExportCheck.Field),
+                        ExportCheck.kept ExportCheck.Group.drive i →
+                          ExportCheck.kept b i →
+                            ExportCheck.flexible ExportCheck.residue s i =
+                              ExportCheck.flexible ExportCheck.residue t i) →
+                      (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.first →
+                          ExportCheck.kept b ExportCheck.Field.first →
+                            ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.first =
+                              ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.first) →
+                        (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.second →
+                            ExportCheck.kept b ExportCheck.Field.second →
+                              ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.second =
+                                ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.second) →
+                          (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.west →
+                              ExportCheck.kept b ExportCheck.Field.west →
+                                ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.west =
+                                  ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.west) →
+                            (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.request →
+                                ExportCheck.kept b ExportCheck.Field.request →
+                                  ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.request =
+                                    ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.request) →
+                              (ExportCheck.kept ExportCheck.Group.drive ExportCheck.Field.label →
+                                  ExportCheck.kept b ExportCheck.Field.label →
+                                    ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.label =
+                                      ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.label) →
+                                ExportCheck.command s = ExportCheck.command t)
+                    (fun same hu hv hw hr hc => ExportCheck.twoInputUpper._proof_1_6 s t hr) (Eq.symm h) same hu hv hw
+                    hr hc)
+                (Eq.refl b))
+            (Eq.symm h) same hu hv hw hr hc)
+        (fun h =>
+          Eq.ndrec (motive := fun a =>
+            (∀ (i : ExportCheck.Field),
+                ExportCheck.kept a i →
+                  ExportCheck.kept b i →
+                    ExportCheck.flexible ExportCheck.residue s i = ExportCheck.flexible ExportCheck.residue t i) →
+              (ExportCheck.kept a ExportCheck.Field.first →
+                  ExportCheck.kept b ExportCheck.Field.first →
+                    ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.first =
+                      ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.first) →
+                (ExportCheck.kept a ExportCheck.Field.second →
+                    ExportCheck.kept b ExportCheck.Field.second →
+                      ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.second =
+                        ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.second) →
+                  (ExportCheck.kept a ExportCheck.Field.west →
+                      ExportCheck.kept b ExportCheck.Field.west →
+                        ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.west =
+                          ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.west) →
+                    (ExportCheck.kept a ExportCheck.Field.request →
+                        ExportCheck.kept b ExportCheck.Field.request →
+                          ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.request =
+                            ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.request) →
+                      (ExportCheck.kept a ExportCheck.Field.label →
+                          ExportCheck.kept b ExportCheck.Field.label →
+                            ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.label =
+                              ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.label) →
+                        ExportCheck.command s = ExportCheck.command t)
+            (fun same hu hv hw hr hc =>
+              ExportCheck.Group.casesOn (motive := fun t_1 => b = t_1 → ExportCheck.command s = ExportCheck.command t) b
+                (fun h =>
+                  Eq.ndrec (motive := fun b =>
+                    (∀ (i : ExportCheck.Field),
+                        ExportCheck.kept ExportCheck.Group.request i →
+                          ExportCheck.kept b i →
+                            ExportCheck.flexible ExportCheck.residue s i =
+                              ExportCheck.flexible ExportCheck.residue t i) →
+                      (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.first →
+                          ExportCheck.kept b ExportCheck.Field.first →
+                            ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.first =
+                              ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.first) →
+                        (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.second →
+                            ExportCheck.kept b ExportCheck.Field.second →
+                              ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.second =
+                                ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.second) →
+                          (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.west →
+                              ExportCheck.kept b ExportCheck.Field.west →
+                                ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.west =
+                                  ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.west) →
+                            (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.request →
+                                ExportCheck.kept b ExportCheck.Field.request →
+                                  ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.request =
+                                    ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.request) →
+                              (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.label →
+                                  ExportCheck.kept b ExportCheck.Field.label →
+                                    ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.label =
+                                      ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.label) →
+                                ExportCheck.command s = ExportCheck.command t)
+                    (fun same hu hv hw hr hc => ExportCheck.twoInputUpper._proof_1_7 s t latin hw hc) (Eq.symm h) same
+                    hu hv hw hr hc)
+                (fun h =>
+                  Eq.ndrec (motive := fun b =>
+                    (∀ (i : ExportCheck.Field),
+                        ExportCheck.kept ExportCheck.Group.request i →
+                          ExportCheck.kept b i →
+                            ExportCheck.flexible ExportCheck.residue s i =
+                              ExportCheck.flexible ExportCheck.residue t i) →
+                      (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.first →
+                          ExportCheck.kept b ExportCheck.Field.first →
+                            ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.first =
+                              ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.first) →
+                        (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.second →
+                            ExportCheck.kept b ExportCheck.Field.second →
+                              ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.second =
+                                ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.second) →
+                          (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.west →
+                              ExportCheck.kept b ExportCheck.Field.west →
+                                ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.west =
+                                  ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.west) →
+                            (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.request →
+                                ExportCheck.kept b ExportCheck.Field.request →
+                                  ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.request =
+                                    ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.request) →
+                              (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.label →
+                                  ExportCheck.kept b ExportCheck.Field.label →
+                                    ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.label =
+                                      ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.label) →
+                                ExportCheck.command s = ExportCheck.command t)
+                    (fun same hu hv hw hr hc => ExportCheck.twoInputUpper._proof_1_8 s t latin hu hc) (Eq.symm h) same
+                    hu hv hw hr hc)
+                (fun h =>
+                  Eq.ndrec (motive := fun b =>
+                    (∀ (i : ExportCheck.Field),
+                        ExportCheck.kept ExportCheck.Group.request i →
+                          ExportCheck.kept b i →
+                            ExportCheck.flexible ExportCheck.residue s i =
+                              ExportCheck.flexible ExportCheck.residue t i) →
+                      (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.first →
+                          ExportCheck.kept b ExportCheck.Field.first →
+                            ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.first =
+                              ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.first) →
+                        (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.second →
+                            ExportCheck.kept b ExportCheck.Field.second →
+                              ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.second =
+                                ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.second) →
+                          (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.west →
+                              ExportCheck.kept b ExportCheck.Field.west →
+                                ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.west =
+                                  ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.west) →
+                            (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.request →
+                                ExportCheck.kept b ExportCheck.Field.request →
+                                  ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.request =
+                                    ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.request) →
+                              (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.label →
+                                  ExportCheck.kept b ExportCheck.Field.label →
+                                    ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.label =
+                                      ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.label) →
+                                ExportCheck.command s = ExportCheck.command t)
+                    (fun same hu hv hw hr hc => ExportCheck.twoInputUpper._proof_1_9 s t agree hu hv) (Eq.symm h) same
+                    hu hv hw hr hc)
+                (fun h =>
+                  Eq.ndrec (motive := fun b =>
+                    (∀ (i : ExportCheck.Field),
+                        ExportCheck.kept ExportCheck.Group.request i →
+                          ExportCheck.kept b i →
+                            ExportCheck.flexible ExportCheck.residue s i =
+                              ExportCheck.flexible ExportCheck.residue t i) →
+                      (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.first →
+                          ExportCheck.kept b ExportCheck.Field.first →
+                            ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.first =
+                              ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.first) →
+                        (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.second →
+                            ExportCheck.kept b ExportCheck.Field.second →
+                              ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.second =
+                                ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.second) →
+                          (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.west →
+                              ExportCheck.kept b ExportCheck.Field.west →
+                                ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.west =
+                                  ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.west) →
+                            (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.request →
+                                ExportCheck.kept b ExportCheck.Field.request →
+                                  ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.request =
+                                    ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.request) →
+                              (ExportCheck.kept ExportCheck.Group.request ExportCheck.Field.label →
+                                  ExportCheck.kept b ExportCheck.Field.label →
+                                    ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.label =
+                                      ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.label) →
+                                ExportCheck.command s = ExportCheck.command t)
+                    (fun same hu hv hw hr hc => ExportCheck.twoInputUpper._proof_1_9 s t agree hu hv) (Eq.symm h) same
+                    hu hv hw hr hc)
+                (Eq.refl b))
+            (Eq.symm h) same hu hv hw hr hc)
+        (fun h =>
+          Eq.ndrec (motive := fun a =>
+            (∀ (i : ExportCheck.Field),
+                ExportCheck.kept a i →
+                  ExportCheck.kept b i →
+                    ExportCheck.flexible ExportCheck.residue s i = ExportCheck.flexible ExportCheck.residue t i) →
+              (ExportCheck.kept a ExportCheck.Field.first →
+                  ExportCheck.kept b ExportCheck.Field.first →
+                    ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.first =
+                      ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.first) →
+                (ExportCheck.kept a ExportCheck.Field.second →
+                    ExportCheck.kept b ExportCheck.Field.second →
+                      ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.second =
+                        ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.second) →
+                  (ExportCheck.kept a ExportCheck.Field.west →
+                      ExportCheck.kept b ExportCheck.Field.west →
+                        ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.west =
+                          ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.west) →
+                    (ExportCheck.kept a ExportCheck.Field.request →
+                        ExportCheck.kept b ExportCheck.Field.request →
+                          ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.request =
+                            ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.request) →
+                      (ExportCheck.kept a ExportCheck.Field.label →
+                          ExportCheck.kept b ExportCheck.Field.label →
+                            ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.label =
+                              ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.label) →
+                        ExportCheck.command s = ExportCheck.command t)
+            (fun same hu hv hw hr hc =>
+              ExportCheck.Group.casesOn (motive := fun t_1 => b = t_1 → ExportCheck.command s = ExportCheck.command t) b
+                (fun h =>
+                  Eq.ndrec (motive := fun b =>
+                    (∀ (i : ExportCheck.Field),
+                        ExportCheck.kept ExportCheck.Group.journal i →
+                          ExportCheck.kept b i →
+                            ExportCheck.flexible ExportCheck.residue s i =
+                              ExportCheck.flexible ExportCheck.residue t i) →
+                      (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.first →
+                          ExportCheck.kept b ExportCheck.Field.first →
+                            ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.first =
+                              ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.first) →
+                        (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.second →
+                            ExportCheck.kept b ExportCheck.Field.second →
+                              ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.second =
+                                ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.second) →
+                          (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.west →
+                              ExportCheck.kept b ExportCheck.Field.west →
+                                ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.west =
+                                  ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.west) →
+                            (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.request →
+                                ExportCheck.kept b ExportCheck.Field.request →
+                                  ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.request =
+                                    ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.request) →
+                              (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.label →
+                                  ExportCheck.kept b ExportCheck.Field.label →
+                                    ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.label =
+                                      ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.label) →
+                                ExportCheck.command s = ExportCheck.command t)
+                    (fun same hu hv hw hr hc => ExportCheck.twoInputUpper._proof_1_6 s t hr) (Eq.symm h) same hu hv hw
+                    hr hc)
+                (fun h =>
+                  Eq.ndrec (motive := fun b =>
+                    (∀ (i : ExportCheck.Field),
+                        ExportCheck.kept ExportCheck.Group.journal i →
+                          ExportCheck.kept b i →
+                            ExportCheck.flexible ExportCheck.residue s i =
+                              ExportCheck.flexible ExportCheck.residue t i) →
+                      (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.first →
+                          ExportCheck.kept b ExportCheck.Field.first →
+                            ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.first =
+                              ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.first) →
+                        (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.second →
+                            ExportCheck.kept b ExportCheck.Field.second →
+                              ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.second =
+                                ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.second) →
+                          (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.west →
+                              ExportCheck.kept b ExportCheck.Field.west →
+                                ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.west =
+                                  ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.west) →
+                            (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.request →
+                                ExportCheck.kept b ExportCheck.Field.request →
+                                  ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.request =
+                                    ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.request) →
+                              (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.label →
+                                  ExportCheck.kept b ExportCheck.Field.label →
+                                    ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.label =
+                                      ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.label) →
+                                ExportCheck.command s = ExportCheck.command t)
+                    (fun same hu hv hw hr hc => ExportCheck.twoInputUpper._proof_1_6 s t hr) (Eq.symm h) same hu hv hw
+                    hr hc)
+                (fun h =>
+                  Eq.ndrec (motive := fun b =>
+                    (∀ (i : ExportCheck.Field),
+                        ExportCheck.kept ExportCheck.Group.journal i →
+                          ExportCheck.kept b i →
+                            ExportCheck.flexible ExportCheck.residue s i =
+                              ExportCheck.flexible ExportCheck.residue t i) →
+                      (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.first →
+                          ExportCheck.kept b ExportCheck.Field.first →
+                            ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.first =
+                              ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.first) →
+                        (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.second →
+                            ExportCheck.kept b ExportCheck.Field.second →
+                              ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.second =
+                                ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.second) →
+                          (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.west →
+                              ExportCheck.kept b ExportCheck.Field.west →
+                                ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.west =
+                                  ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.west) →
+                            (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.request →
+                                ExportCheck.kept b ExportCheck.Field.request →
+                                  ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.request =
+                                    ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.request) →
+                              (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.label →
+                                  ExportCheck.kept b ExportCheck.Field.label →
+                                    ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.label =
+                                      ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.label) →
+                                ExportCheck.command s = ExportCheck.command t)
+                    (fun same hu hv hw hr hc => ExportCheck.twoInputUpper._proof_1_9 s t agree hu hv) (Eq.symm h) same
+                    hu hv hw hr hc)
+                (fun h =>
+                  Eq.ndrec (motive := fun b =>
+                    (∀ (i : ExportCheck.Field),
+                        ExportCheck.kept ExportCheck.Group.journal i →
+                          ExportCheck.kept b i →
+                            ExportCheck.flexible ExportCheck.residue s i =
+                              ExportCheck.flexible ExportCheck.residue t i) →
+                      (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.first →
+                          ExportCheck.kept b ExportCheck.Field.first →
+                            ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.first =
+                              ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.first) →
+                        (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.second →
+                            ExportCheck.kept b ExportCheck.Field.second →
+                              ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.second =
+                                ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.second) →
+                          (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.west →
+                              ExportCheck.kept b ExportCheck.Field.west →
+                                ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.west =
+                                  ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.west) →
+                            (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.request →
+                                ExportCheck.kept b ExportCheck.Field.request →
+                                  ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.request =
+                                    ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.request) →
+                              (ExportCheck.kept ExportCheck.Group.journal ExportCheck.Field.label →
+                                  ExportCheck.kept b ExportCheck.Field.label →
+                                    ExportCheck.flexible ExportCheck.residue s ExportCheck.Field.label =
+                                      ExportCheck.flexible ExportCheck.residue t ExportCheck.Field.label) →
+                                ExportCheck.command s = ExportCheck.command t)
+                    (fun same hu hv hw hr hc => ExportCheck.twoInputUpper._proof_1_9 s t agree hu hv) (Eq.symm h) same
+                    hu hv hw hr hc)
+                (Eq.refl b))
+            (Eq.symm h) same hu hv hw hr hc)
+        (Eq.refl a))⟩
+theorem ExportCheck.twoInputLower : ∀ (g : Nat → Nat → Nat),
+  ExportCheck.TwoInput g → ∀ (i j : Fin 51), g (↑i) 0 = g (↑j) 0 → i = j :=
+fun g h i j he =>
+  let s :=
+    { u := ↑i, v := 0, valid := id (Decidable.byContradiction fun a => ExportCheck.twoInputLower._proof_1_1 g i j a) };
+  let t :=
+    { u := ↑j, v := 0, valid := id (Decidable.byContradiction fun a => ExportCheck.twoInputLower._proof_1_2 g i j a) };
+  have eq :=
+    Eq.mp
+      (congrArg (fun _a => _a)
+        (propext (ExportCheck.survivors (ExportCheck.flexible g) ExportCheck.command ExportCheck.kept)))
+      h s t ExportCheck.Group.east ExportCheck.Group.request fun k =>
+      ExportCheck.Field.casesOn (motive := fun t_1 =>
+        k = t_1 →
+          ExportCheck.kept ExportCheck.Group.east k →
+            ExportCheck.kept ExportCheck.Group.request k → ExportCheck.flexible g s k = ExportCheck.flexible g t k)
+        k
+        (fun h =>
+          Eq.ndrec (motive := fun k =>
+            ExportCheck.kept ExportCheck.Group.east k →
+              ExportCheck.kept ExportCheck.Group.request k → ExportCheck.flexible g s k = ExportCheck.flexible g t k)
+            (of_eq_true
+              (Eq.trans (implies_congr (Eq.refl False) (forall_const._simp_1 True)) (false_implies (↑i = ↑j))))
+            (Eq.symm h))
+        (fun h =>
+          Eq.ndrec (motive := fun k =>
+            ExportCheck.kept ExportCheck.Group.east k →
+              ExportCheck.kept ExportCheck.Group.request k → ExportCheck.flexible g s k = ExportCheck.flexible g t k)
+            (of_eq_true
+              (Eq.trans
+                (implies_congr (Eq.refl False) (Eq.trans (implies_congr (Eq.refl True) (eq_self 0)) imp_self._simp_1))
+                (implies_true False)))
+            (Eq.symm h))
+        (fun h =>
+          Eq.ndrec (motive := fun k =>
+            ExportCheck.kept ExportCheck.Group.east k →
+              ExportCheck.kept ExportCheck.Group.request k → ExportCheck.flexible g s k = ExportCheck.flexible g t k)
+            (of_eq_true
+              (Eq.trans
+                (implies_congr (Eq.refl True) (Eq.trans (implies_congr (Eq.refl True) (eq_self 0)) imp_self._simp_1))
+                imp_self._simp_1))
+            (Eq.symm h))
+        (fun h =>
+          Eq.ndrec (motive := fun k =>
+            ExportCheck.kept ExportCheck.Group.east k →
+              ExportCheck.kept ExportCheck.Group.request k → ExportCheck.flexible g s k = ExportCheck.flexible g t k)
+            (of_eq_true
+              (Eq.trans
+                (implies_congr (Eq.refl True)
+                  (false_implies
+                    (ExportCheck.command
+                        { u := ↑i, v := 0,
+                          valid :=
+                            id (Decidable.byContradiction fun a => ExportCheck.twoInputLower._proof_1_1 g i j a) } =
+                      ExportCheck.command
+                        { u := ↑j, v := 0,
+                          valid :=
+                            id (Decidable.byContradiction fun a => ExportCheck.twoInputLower._proof_1_2 g i j a) })))
+                imp_self._simp_1))
+            (Eq.symm h))
+        (fun h =>
+          Eq.ndrec (motive := fun k =>
+            ExportCheck.kept ExportCheck.Group.east k →
+              ExportCheck.kept ExportCheck.Group.request k → ExportCheck.flexible g s k = ExportCheck.flexible g t k)
+            (of_eq_true
+              (Eq.trans
+                (implies_congr (Eq.refl True)
+                  (Eq.trans
+                    (implies_congr (Eq.refl True)
+                      (Eq.trans (congrFun' (congrArg Eq he) (g (↑j) 0)) (eq_self (g (↑j) 0))))
+                    imp_self._simp_1))
+                imp_self._simp_1))
+            (Eq.symm h))
+        (Eq.refl k);
+  id (fun eq => Fin.ext (Decidable.byContradiction fun a => ExportCheck.twoInputLower._proof_1_6 g i j eq a)) eq
+theorem ExportCheck.moreThanCommand : ¬∃ f,
+    ∀ (s : ExportCheck.State ExportCheck.broad), ExportCheck.residue s.u s.v = f (ExportCheck.command s) :=
+fun a =>
+  Exists.casesOn a fun f h =>
+    have s := h { u := 0, v := 5, valid := id (of_decide_eq_true (id (Eq.refl true))) };
+    have t := h { u := 0, v := 6, valid := id (of_decide_eq_true (id (Eq.refl true))) };
+    ExportCheck.moreThanCommand._proof_1_1 f s t
+theorem ExportCheck.attainableEnvelope : ExportCheck.upper 20 = 15466 ∧ ExportCheck.Refires 0 40 :=
+have k := of_decide_eq_true (id (Eq.refl true));
+⟨k,
+  Exists.intro 20
+    (Exists.intro ExportCheck.upper
+      ⟨of_decide_eq_true (id (Eq.refl true)),
+        ⟨rfl,
+          ⟨fun x x_1 => Nat.le_refl (ExportCheck.upper (x + 1)),
+            Decidable.byContradiction fun a => ExportCheck.attainableEnvelope._proof_1_1 k a⟩⟩⟩)⟩

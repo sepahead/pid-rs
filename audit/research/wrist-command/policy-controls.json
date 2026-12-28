@@ -1,0 +1,18 @@
+[
+  [
+    "level 50 4 = 40",
+    "level 50 4 = 50"
+  ],
+  [
+    "fill (fun i => if i matches .request then none else some 0) = some 50",
+    "fill (fun i => if i matches .request then none else some 0) = none"
+  ],
+  [
+    "fill (fun _ => none) = none",
+    "fill (fun _ => none) = some 50"
+  ],
+  [
+    "fill (fun _ => some 40) = some 40",
+    "fill (fun _ => some 40) = some 50"
+  ]
+]

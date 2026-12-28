@@ -19,11 +19,11 @@ Author: **Sepehr Mahmoudian**. See [authorship and citation](AUTHORSHIP.md).
 
 **[What was checked for each statement](audit/research/result-map/SCOPE.md)**
 
-- **98 selected statements** include 36 theorems, 46 propositions, 5 lemmas and 11 corollaries.
-- **82 have a project derivation without a prior-result label**. They include 28 theorems, 40 propositions, 4 lemmas and 10 corollaries. This count does not establish priority.
-- **32 carry a formal-check label, 33 carry an execution label and 12 carry both**. The finite-alphabet Lean project separately contains 246 named theorems among 339 declarations, including intermediate steps.
+- **103 selected statements** include 37 theorems, 50 propositions, 5 lemmas and 11 corollaries.
+- **87 have a project derivation without a prior-result label**. They include 29 theorems, 44 propositions, 4 lemmas and 10 corollaries. This count does not establish priority.
+- **37 carry a formal-check label, 37 carry an execution label and 16 carry both**. The finite-alphabet Lean project separately contains 246 named theorems among 339 declarations, including intermediate steps.
 
-**Is 98 the total?** It is the entire selection. **94 have a project derivation**. Of these, 82 have no prior-result label and 12 also credit earlier work. Of the remaining 4, three are prior results and one is a counterexample about overlapping observations. **The total of distinct results across all reports is unknown.** Several proofs can establish one result. A single theorem can give several bounds. [What else was counted](audit/research/result-map/README.md#how-to-count-the-results) · [Meaning and limits of each claim](audit/research/result-map/SCOPE.md)
+**Is 103 the total?** It is the entire selection. **99 have a project derivation**. Of these, 87 have no prior-result label and 12 also credit earlier work. Of the remaining 4, three are prior results and one is a counterexample about overlapping observations. **The total of distinct results across all reports is unknown.** Several proofs can establish one result. A single theorem can give several bounds. [What else was counted](audit/research/result-map/README.md#how-to-count-the-results) · [Meaning and limits of each claim](audit/research/result-map/SCOPE.md)
 
 **What information does a sensor add, and when does it change a decision?**
 pid-rs is a safe Rust library with Python bindings for partial information decomposition (PID) and mutual information. A **source** is an input, such as a touch reading. A **target** is the quantity to explain, such as contact with an object. Mutual information measures how much the observations tell us about the target on average. For two sources, PID separates what the sources share, what each contributes alone and what they contribute together.
@@ -88,7 +88,7 @@ priority would require a separate comparison with earlier work.
   marginal and joint entropies cannot distinguish it from a failing table.
 - **An exact sign from counts.** The [count and sign result, C5](#4-can-we-check-a-reported-sign),
   connects each of 108 three-source report positions to an exact product.
-  In a [recount of room data](audit/research/component-bounds/recount.json),
+  In a [recount of room data](audit/research/component-bounds/README.md#recorded-tables-and-results),
   one informative, two misinformative and one signed mean were exactly
   zero despite tiny stored decimals. The earlier sign decisions stood.
   This used the product identity on tables. It did not test a file reader.
@@ -105,7 +105,7 @@ errors and the spike-train copies. It also implements the office fault
 rule. The new proofs explain what a stored summary can guarantee.
 The separate comparisons below test particular rules on particular data.
 
-### The five most useful results, in order
+### Ten applications in order of practical importance
 
 **Read the last column first to trace the mathematics.** Each last column names what pid-rs contributed. A new bound can settle a
 question for a whole class of inputs. A prediction comparison instead
@@ -117,17 +117,22 @@ probabilities can achieve. For the fitted rules we must measure the
 loss on the same evaluation cases. The new tests in pid-rs distinguish
 these questions.
 
-This is a judgement about practical use. I give most weight to a specific decision, a comparison on the same inputs and a result that changes what a user can conclude. I give more weight to a repeatable test than to a large difference on one recording. The ranks do not measure statistical significance.
+**Why this order?** I put a demonstrated change to a working reader first. Next comes a direct test of a training objective in a feedback loop. Then come decisions about what to store, when to distrust a forecast and what to check after transmission. I give more weight to a repeatable comparison on the same inputs than to a large difference on one recording. These ranks express a judgement about practical use. They do not measure statistical significance. [Selection, checks and limits](audit/research/result-map/APPLICATIONS.md)
 
 For finite labels, [Makkeh, Gutknecht and Wibral (MGW)](https://doi.org/10.1103/PhysRevE.103.032149) pool cases that match **either** reading. A double match counts once. **Log loss** is minus the natural logarithm of the probability given to the observed outcome. Its unit is the nat. Lower loss means a better probability forecast. The best action can stay the same when loss changes.
 
 | Rank and decision | What changed? | Which statement or test led to the conclusion? |
 |---|---|---|
-| **1. [What must a sensor send?](audit/research/sensor-decisions/README.md)** | **An extra decimal place can erase the action.** In [one zebrafish recording](audit/research/recorded-imaging/README.md#one-larval-zebrafish), a lookup recovered the fitted action for all four inputs with whole numbers alone in 51 of 64 comparisons and with tenths alone in three. Both worked in four. Neither worked in six. Action ties give the low action. | **Storage test.** MGW supplies the pooled probability. In one case 27/58 and 104/201 round to 0 and 1, but both round to 0.5. The bins cross. If a single fixed action is all that matters, send its bit. [G13 shows why a single report can lose the decision](#2-what-must-a-controller-retain). The recording needs a separate lookup test. |
-| **2. [How should a controller handle faulty readings?](audit/research/fault-tolerant-shared-exclusions/EXPOSITION.md)** | **Better in 39 of 40 comparisons** against five simple forecasts on office records with random or stuck faults added. It knew the number of fields selected. A selected value could stay high. Eight intervals from 720-row blocks included zero. | **Rule tested.** Counting differences gives the same set of inputs. The project tested a forecast that pools each allowed row once. Two rules using the fault mechanism beat it in 9 of 16 comparisons. The added count decided three reversals. The fallback for unsupported reports decided two. The constant forecast beat it in all four worst cases. Possible errors alone do not give their probabilities. [J2 gives the pooling rule](#7-which-readings-could-be-genuine). [J3 explains the clean score](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#how-much-information-does-that-rule-cost). The simulation tests the fitted rule. |
-| **3. [Did a simulator preserve the spike trains?](audit/research/partition-agreement/README.md)** | **Totals concealed a failure.** In one four-thread NEST–MUSIC run the totals differed by 30 spikes. Only 250 distinct trains arrived for 1,000 distinct inputs. At most a quarter can agree after one-to-one renaming. | **Error bound.** The new bound improves on an entropy bound for activity bits. For these whole trains at four threads it gives no useful limit. Counting the groups gives the exact answer. [G2 limits disagreement after renaming](#1-can-we-recover-the-labels). The original copy fault was already visible without PID. |
-| **4. [Should we add a sensor?](#occupancy-in-an-office)** | **The answer reversed.** Adding carbon dioxide to light lowered log loss on the earlier office file and raised it on the later file. All four extra correct calls later depended on calling ties occupied. In a [different room study](#how-many-people-are-in-a-room), motion gained 149 correct calls and lost five in 5,888 later rows. | **Explanation.** Direct scoring found the changes. The project showed how large opposite signed contributions leave little extra information, then separated that information from the error of the fitted forecasts. No later room row had one person. [G4 gives the ideal gain](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#what-does-an-extra-observation-buy). [G3 separates it from forecast error](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#what-does-an-extra-observation-buy). [G5 shows why synergy alone cannot rank sensors](#does-equal-synergy-imply-equal-value). |
-| **5. [Do two brain measurements beat each one alone?](audit/research/recorded-imaging/README.md#classifying-pictures-from-human-recordings)** | **It depends on the rule.** In the main face task the fitted exact pair beat both singles on later runs in 1 of 5 people with electrical and magnetic recordings and 0 of 5 with functional magnetic resonance imaging at 3 tesla. Pooling either match beat both singles in 2 and 3 people respectively. | **Forecast comparison.** Each comparison within a visit used the same pictures. Positive mean shared information in every primary test table did not guarantee lower log loss. One structural image per person could not distinguish pictures within that person. This is a small retrospective test. [G3 applies to forecast loss](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#what-does-an-extra-observation-buy). [G9 explains why a constant image adds nothing within one person](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#what-does-an-extra-observation-buy). Direct scores give the wins. The [storage check](audit/research/recorded-imaging/README.md#which-distinctions-survive-storage) asks a different question. |
+| **1. [Can we recover a requested acceleration?](audit/research/wrist-command/RESULTS.md)** | **Keep each complete recording.** The CREBAIN simulator now has an [offline check](https://github.com/sepahead/crebain/blob/9e72281f0f6dd298504c757b8b61243d8f93b325/docs/NATIVE_NCP_SIMULATION.md#export-complete-rows-for-analysis). We found no mixed steps in the original logs. If only a table survives, allow one of four groups of fields to change. On the 186 possible input pairs of this neural model, keeping the last five command bits leaves 48 conflicting pairs of rows. A different five-bit label leaves none. | **Recovery test.** [J6 compares possible reports](audit/research/result-map/SCOPE.md#j6). [J7 proves that 31 labels suffice and fewer fail](audit/research/result-map/SCOPE.md#j7). Without extra bits, [J8 keeps a command only if every explanation agrees](audit/research/result-map/SCOPE.md#j8). On 2,520 constructed copies from the previous step, a simple agreement check refused 1,062 cases. A count check cut this to 749. Testing all explanations cut it to 728. Direct enumeration suffices. These are imposed faults. |
+| **2. [Does a better imitation steer better?](audit/research/spiking-readout/RESULTS.md)** | **No in this simulation.** Two rules used the same eight simulated neurons. With 30 missing readings per 300 steps, the first made 552 errors against the teacher and the second 580 on the same 3,240 scored steps. When each controlled its own path, mean position error was worse for the first, 2.561 versus 2.472 metres. A simple sign rule gave 2.257. We averaged the root mean square error over 12 starts. | **Training test.** The first rule minimized the [G2 bound on disagreement](#1-can-we-recover-the-labels). Counting training errors selected the same rule here. [G14 shows how those choices can differ](audit/research/result-map/SCOPE.md#g14). The second minimized the sum of two conditional entropies. [G15 tests how costs and averaging change a choice](audit/research/result-map/SCOPE.md#g15). Only running the loop tested steering. |
+| **3. [What must a sensor send?](audit/research/sensor-decisions/README.md)** | **An extra decimal place can erase the action.** In [one zebrafish recording](audit/research/recorded-imaging/README.md#one-larval-zebrafish), a lookup recovered the fitted action for all four inputs with whole numbers alone in 51 of 64 comparisons and with tenths alone in three. Both worked in four. Neither worked in six. Action ties give the low action. | **Storage test.** MGW supplies the pooled probability. In one case 27/58 and 104/201 round to 0 and 1, but both round to 0.5. The bins cross. If a single fixed action is all that matters, send its bit. [G13 shows why a single report can lose the decision](#2-what-must-a-controller-retain). The recording needs a separate lookup test. |
+| **4. [How should a controller handle faulty readings?](audit/research/fault-tolerant-shared-exclusions/EXPOSITION.md)** | **Better in 39 of 40 comparisons** against five simple forecasts on office records with random or stuck faults added. It knew the number of fields selected. A selected value could stay high. Eight intervals from 720-row blocks included zero. | **Rule tested.** Counting differences gives the same set of inputs. The project tested a forecast that pools each allowed row once. Two rules using the fault mechanism beat it in 9 of 16 comparisons. The added count decided three reversals. The fallback for unsupported reports decided two. The constant forecast beat it in all four worst cases. Possible errors alone do not give their probabilities. [J2 gives the pooling rule](#7-which-readings-could-be-genuine). [J3 explains the clean score](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#how-much-information-does-that-rule-cost). The simulation tests the fitted rule. |
+| **5. [Did a simulator preserve the spike trains?](audit/research/partition-agreement/README.md)** | **Totals concealed a failure.** In one four-thread NEST–MUSIC run the totals differed by 30 spikes. Only 250 distinct trains arrived for 1,000 distinct inputs. At most a quarter can agree after one-to-one renaming. | **Error bound.** The new bound improves on an entropy bound for activity bits. For these whole trains at four threads it gives no useful limit. Counting the groups gives the exact answer. [G2 limits disagreement after renaming](#1-can-we-recover-the-labels). The original copy fault was already visible without PID. |
+| **6. [Can a robot log replace one label with another?](audit/research/partition-agreement/robot/RESULTS.md)** | **Keep both.** Pairing event and position names one to one lost 16 of 47 transfers. Allowing several events to predict one position lost 11. Two records have identical measurements and labels. Both are retained. The same records supplied and tested the answers. | **Limit from two averages.** [G2 limits the best one-to-one error](#1-can-we-recover-the-labels) to 21 here. A comparison from conditional entropies gives 37. With the full table direct counting gives 16. The labels describe different facts about one transfer. |
+| **7. [Could a displayed tiny number be zero?](audit/research/component-bounds/README.md#recorded-tables-and-results)** | **All four tiny residues were exact zeros** in the room study. The check used 12 room and two office tables. Eight of the 14 tables each had just one occupied cell. The earlier reference signs did not change. | **Arithmetic guarantee.** [C5 justifies comparison by exact products](#4-can-we-check-a-reported-sign). [A13 gave a different way to resolve the signs](#5-when-do-shorter-calculations-decide-the-sign). The calculation starts with tables from two studies, without a test of the file reader. |
+| **8. [Neuron simulation by Shai and colleagues](audit/research/dendritic-stimulus-resolution/README.md)** | **Mixed.** An extra stimulus bit improved log loss on both tests with groups of 100 inputs but hurt both with groups of 50. At width 100 the best count on all settings stayed at 486 of 651. Holding out basal or tuft levels in turn, correct predictions fell from 465 to 464 or from 461 to 454 with ties assigned to the lowest class. | **Explanation.** The project compared 651 settings at three resolutions. Signed terms cancel under MGW. The Williams–Beer definition assigns the gain at width 100 to the three inputs together. [E2 isolates five contributions from the extra bit](#6-what-does-an-extra-stimulus-bit-add). Direct scoring measures prediction. |
+| **9. [Should we add a sensor?](#occupancy-in-an-office)** | **The answer reversed.** Adding carbon dioxide to light lowered log loss on the earlier office file and raised it on the later file. All four extra correct calls later depended on calling ties occupied. In a [different room study](#how-many-people-are-in-a-room), motion gained 149 correct calls and lost five in 5,888 later rows. | **Explanation.** Direct scoring found the changes. The project showed how large opposite signed contributions leave little extra information, then separated that information from the error of the fitted forecasts. No later room row had one person. [G4 gives the ideal gain](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#what-does-an-extra-observation-buy). [G3 separates it from forecast error](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#what-does-an-extra-observation-buy). [G5 shows why synergy alone cannot rank sensors](#does-equal-synergy-imply-equal-value). |
+| **10. [Storing fewer sensor values](audit/research/source-coupling-compression/EXPOSITION.md)** | **A different explanation can accompany a lower loss.** After recoding and refitting, mean loss fell from 0.312825 to 0.267742 nats in the office and rose from 0.204922 to 0.258447 in the room. Even in the office it rose from 0.148113 to 0.188528 on occupied rows. | **Lower bound.** These tests reuse the recordings above. [F7 bounds movement of the atoms](#9-did-recoding-change-the-explanation). Use [G3 to distinguish fitting error](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#what-does-an-extra-observation-buy) from the information change. |
 
 **When other summaries cannot decide.** On [two 102-case gripper models](#what-pid-rs-adds-to-shared-exclusions), signed MGW redundancy tells whether the pooled forecast beats the overall rate. All subset entropies and the Williams–Beer and Bertschinger decompositions agree across models. The new examples establish what these summaries miss. The MGW formula itself gives the log loss difference. Even the local MGW terms can miss a difference in action cost if the target name is omitted. See [G13 and its separate 24-case pair](#2-what-must-a-controller-retain). Full counts settle both questions without PID.
 
@@ -135,17 +140,15 @@ For finite labels, [Makkeh, Gutknecht and Wibral (MGW)](https://doi.org/10.1103/
 
 | Question and evidence | What improved or failed? | What did pid-rs add? |
 |---|---|---|
+| [Do two brain measurements beat each one alone?](audit/research/recorded-imaging/README.md#classifying-pictures-from-human-recordings) | **It depends on the rule.** In the main face task the fitted exact pair beat both singles on later runs in 1 of 5 people with electrical and magnetic recordings and 0 of 5 with functional magnetic resonance imaging at 3 tesla. Pooling either match beat both singles in 2 and 3 people respectively. | **Forecast comparison.** Each comparison within a visit used the same pictures. Positive mean shared information in every primary test table did not guarantee lower log loss. One structural image per person could not distinguish pictures within that person. This is a small retrospective test. [G3 applies to forecast loss](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#what-does-an-extra-observation-buy). [G9 explains why a constant image adds nothing within one person](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#what-does-an-extra-observation-buy). Direct scores give the wins. The [storage check](audit/research/recorded-imaging/README.md#which-distinctions-survive-storage) asks a different question. |
 | [Can a brain scan retain just one set of rank labels?](audit/research/recorded-imaging/quantitative/README.md) | **Reversing the names worked best.** Two images from one acquisition gave 0.0633% mean four-band error across 25 visits at 7 tesla. [Changing the acquisition](audit/research/recorded-imaging/quantitative/transfer/README.md) gave 52.5372% on covered positions across 12 visits. On those same positions the first rule gave 0.0574%. Two people contributed all scans. | **Guarantee from two means.** [G2 bounds the best error](#1-can-we-recover-the-labels) when only the informative means remain. Direct counts gave the translation. An entropy calculation gave a tighter limit in all 150 original tables. Its small-error condition failed on all 36 tables for the other acquisition. G2 added no pass at a planned tolerance. No accuracy claim about scanners follows. |
 | [Forecast the next calcium measurement](audit/research/recorded-imaging/README.md#one-larval-zebrafish) | **Better probabilities, four more errors.** Mean log loss fell from 0.471142 to 0.461758 nats with an older reading. With ties called low, errors rose from 791 to 795. | **Forecast comparison.** The 5,224 test windows reuse 653 times from one animal. The second input improved log loss even on 12 test tables with only one input pair. Different training probabilities explain those wins. [G3 explains the calibration difference](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#what-does-an-extra-observation-buy). [G4 concerns ideal forecasts](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#what-does-an-extra-observation-buy). Neither determines the fitted error count. |
-| [Storing fewer sensor values](audit/research/source-coupling-compression/EXPOSITION.md) | **Mixed.** After recoding and refitting, mean loss fell from 0.312825 to 0.267742 nats in the office and rose from 0.204922 to 0.258447 in the room. Even in the office it rose from 0.148113 to 0.188528 on occupied rows. | **Lower bound.** These tests reuse the recordings above. [F7 bounds movement of the atoms](#9-did-recoding-change-the-explanation). Use [G3 to distinguish fitting error](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#what-does-an-extra-observation-buy) from the information change. |
 | [Robot wrist forces and torques](audit/research/robot-wrist-slope-signs/EXPOSITION.md) | **Three gains and two ties** in correct classifications on the same records, relative to the better single trend. No new robot trials. | **Exact signs.** Exact products showed that probabilities changed on all five tasks. A [copied target](audit/research/robot-wrist-copied-target/README.md) tests cancellation when the second trend adds no information. [C11 tests the signs](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#exact-signs-from-a-supplied-two-source-count-table). For a target copied in software, [G8 gives a two-input calculation](audit/evidence/finite-target-copy-mgw-synergy.md) and [E5 explains cancellation with a constant middle input](audit/research/categorical-third-source-budget-sharpness/README.md#a-copied-target-and-two-matched-tables). |
-| [Neuron simulation by Shai and colleagues](audit/research/dendritic-stimulus-resolution/README.md) | **Mixed.** An extra stimulus bit improved log loss on both tests with groups of 100 inputs but hurt both with groups of 50. At width 100 it reduced correct classifications in both tests. | **Explanation.** The project compared 651 settings at three resolutions. Signed terms cancel under MGW. The Williams–Beer definition assigns the gain at width 100 to the three inputs together. [E2 isolates five contributions from the extra bit](#6-what-does-an-extra-stimulus-bit-add). Direct scoring measures prediction. |
 
 ### Can we trust the numbers?
 
 | Question | What the check showed | Statement used |
 |---|---|---|
-| [Could a displayed tiny number be zero?](audit/research/component-bounds/recount.json) | Four entries near zero on room tables were exactly zero. Eight of the 14 tables each had just one occupied cell. The earlier reference signs did not change. | **Arithmetic guarantee.** [C5 justifies comparison by exact products](#4-can-we-check-a-reported-sign). [A13 gave a different way to resolve the signs](#5-when-do-shorter-calculations-decide-the-sign). The calculation starts with tables from two studies, without a test of the file reader. |
 | [Do repeated rows count as new trials?](audit/research/sensor-decisions/README.md#can-30000-observations-settle-the-sign) | The same hypothetical counts gave a positive lower bound under one sampling plan and an inconclusive result under the other. | **Statistical guarantee.** [D6 bounds average change](#10-what-if-a-rare-case-is-missing). [D7 supplies the sampling step](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#from-dependent-observations-to-a-bound-on-averaged-atoms). Counting alone cannot supply either guarantee. |
 
 ### What the mathematical examples establish
@@ -155,7 +158,7 @@ For finite labels, [Makkeh, Gutknecht and Wibral (MGW)](https://doi.org/10.1103/
 | [Should a neuron or an alarm use a second signal?](audit/research/symmetric-response/README.md) | **It depends on the cost.** With equal costs the best single signal ties the pair throughout the stated symmetric family. Outside it, equal mean decompositions can hide opposite purchase decisions. | **Sharp comparison.** Full joint counts still suffice. [G1 bounds the difference between definitions](#8-how-much-does-the-definition-matter). Equal-cost decisions need a separate error calculation. |
 | [Which three sensors should we buy?](PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md#42-when-can-greedy-selection-miss-the-best-sensors) | **Greedy selection lost.** Taking the largest immediate gain made 12 false alarms and 12 misses in 64 cases. Another triple made none. | **Counterexample.** The project checked every subset and all six greedy orders. A direct search finds the best triple without PID. [Reproduction and assumptions](audit/evidence/placement-and-editions-2026-12-21.md) [G9 prices an ideal log-loss gain for one step](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#what-does-an-extra-observation-buy). The [parity construction](PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md#42-when-can-greedy-selection-miss-the-best-sensors) shows that the best first step can lose over three steps. |
 | [Does audio help a simulated drone?](PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md) | **Only for one of two targets.** With equal costs and ties called no entry, adding audio removed eight misses in 64 cases for the three-dimensional target. It added nothing for the horizontal target. | **Target comparison.** The same simulated readings let the project check each target separately. Conditional mutual information already detects the difference. Galadriel's three studies are offline tests. [G9 requires one fixed target](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#what-does-an-extra-observation-buy). Direct counting gives the eight misses. |
-| [Can a spare sensor repair a false reading?](audit/research/sensor-decisions/README.md#which-third-sensor-can-resolve-an-error) | **Yes in the copy example.** A third copy adds no information on clean rows but permits recovery from one unknown replacement. | **Recovery condition.** A majority vote suffices here. A joint failure can defeat it. [J1 identifies possible inputs](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#a-missing-value-differs-from-a-wrong-value). [J2 specializes this to one bad field](#7-which-readings-could-be-genuine). Label recovery also requires a [separation test](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#when-can-the-target-survive-a-false-reading). |
+| [Can a spare sensor repair a false reading?](audit/research/sensor-decisions/README.md#which-third-sensor-can-resolve-an-error) | **Yes in the copy example.** A third copy adds no information on clean rows but permits recovery from one unknown replacement. | **Recovery condition.** A majority vote suffices here. A joint failure can defeat it. [J1 identifies possible inputs](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#a-missing-value-differs-from-a-wrong-value). [J2 specializes this to one bad field](#7-which-readings-could-be-genuine). [J6 tests whether different answers can produce one report](audit/research/result-map/SCOPE.md#j6). |
 | [Does pooling help with a parity target?](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#which-part-of-the-match-rule-sets-the-direction) | **The gain changes sign.** For independent fair bits the target records whether the number of ones is odd. Matching any one input hurts the mean log score with two bits and helps with three. | **Sign theorem.** Direct counts solve each case. [G10 classifies whole families of matching rules](#3-can-the-matching-rule-predict-the-sign) if deleting any input leaves the target independent of all remaining inputs together. |
 | [Two cameras and sound](audit/research/embodied-sensor-utility/OVERVIEW.md) | **A direct calculation suffices.** When the joint delivery pattern is independent of the complete data, seven subset information values determine the stated best log loss. | **Price calculation.** The project separated this question from the effect of pooling or dropping a reading. There is no measured control gain. [J5 accounts for delivery](#is-a-backup-worth-buying). Its [extension to groups](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#the-total-and-the-increment-have-different-weights) explains why one information value per received subset suffices. |
 
@@ -172,7 +175,7 @@ it changes a decision, has a close comparison on the same inputs and applies
 to more than one example. I also give weight to a calculation that can
 detect an error in later work. The [reasons for this order](audit/research/result-map/RANKING.md)
 include the strongest alternatives. The order measures neither
-scientific priority nor statistical significance. The [five applications](#what-worked-in-applications)
+scientific priority nor statistical significance. The [ten applications](#what-worked-in-applications)
 above rank experiments and uses. Several statements can serve one application.
 
 | Rank | Statement and practical question | What we can already show | What still needs a test |
@@ -236,7 +239,7 @@ synergy can mislead and a perfect copy can still pay.
 
 ### 1. Can we recover the labels?
 
-**Application.** See the [simulation of spike delivery](#the-five-most-useful-results-in-order). Counting exposed the fault. The theorem limits the possible error after a change of names.
+**Application.** See the [simulation of spike delivery](#ten-applications-in-order-of-practical-importance). Counting exposed the fault. The theorem limits the possible error after a change of names.
 
 **Explain first.** Show an example of a split label. Count the largest
 set of cases one can keep when no label can have two partners.
@@ -356,7 +359,7 @@ of recorded spikes to a table is a separate calculation.
 
 ### 2. What must a controller retain?
 
-**Application.** See the [storage in a neural recording](#the-five-most-useful-results-in-order). The two examples ask what each stored value preserves. The experiment requires its own counts.
+**Application.** See the [storage in a neural recording](#ten-applications-in-order-of-practical-importance). The two examples ask what each stored value preserves. The experiment requires its own counts.
 
 **Explain first.** Distinguish the probability of the outcome that
 occurred from the probability of contact. Count outcomes with each
@@ -421,7 +424,7 @@ different question.
 
 ### 3. Can the matching rule predict the sign?
 
-**Application.** See the [parity test](#what-the-mathematical-examples-establish). It shows when a rule makes the correct outcome less probable on average, even with exact population probabilities.
+**Application.** See the [parity test](#what-the-mathematical-examples-establish). It shows when pooling lowers the mean log score of the observed outcomes, even with exact population probabilities.
 
 **Explain first.** Define the prior as the target distribution before
 seeing any input. A group matches if every reading in it matches.
@@ -479,7 +482,7 @@ The general proof is written. The finite tests cover selected examples.
 
 ### 4. Can we check a reported sign?
 
-**Application.** See the [office and room sign check](#can-we-trust-the-numbers). Product arithmetic gave the reference signs. The comparison started with tables, after the file-reading step.
+**Application.** See the [office and room sign check](#ten-applications-in-order-of-practical-importance). Product arithmetic gave the reference signs. The comparison started with tables, after the file-reading step.
 
 **Explain first.** For the arithmetic start with
 [C4](audit/research/result-map/SCOPE.md#c4), which counts matches on
@@ -575,7 +578,7 @@ The compiled Rust code, its file handling and its rounding need separate tests.
 
 ### 5. When do shorter calculations decide the sign?
 
-**Application.** See the [test on small contributions](#can-we-trust-the-numbers). The mixture decided eight more signs than the basic two-moment interval. Exact products had decided them already.
+**Application.** See the [test on small contributions](#ten-applications-in-order-of-practical-importance). The mixture decided eight more signs than the basic two-moment interval. Exact products had decided them already.
 
 **Explain first.** [A9](audit/research/result-map/SCOPE.md#a9) writes one
 nonnegative contribution as an integral over a box. Start there.
@@ -665,7 +668,7 @@ numerical integration or a fitted distribution of sensor errors.
 
 ### 6. What does an extra stimulus bit add?
 
-**Application.** See the [neuron simulation](#other-recorded-data-and-simulations). The five contributions explain the cancellation. Predicting an omitted stimulus level is a separate test.
+**Application.** See the [neuron simulation](#ten-applications-in-order-of-practical-importance). The five contributions explain the cancellation. Predicting an omitted stimulus level is a separate test.
 
 **Explain first.** [A2](audit/research/result-map/SCOPE.md#a2) gives the
 sum of the contributions. [E1](audit/research/result-map/SCOPE.md#e1)
@@ -678,19 +681,19 @@ no sign assumption.
 **E2. The budget of a third source.** Keep two input ranges.
 How much can a third input change the explanation? Only five
 of the 18 three-input MGW positions remain after removing all
-terms for the original pair. Their informative parts sum to the
+terms for the original pair. Their mean informative parts sum to the
 uncertainty in the third input given the pair. Call this conditional
-entropy $A$. Their misinformative parts sum to the uncertainty
+entropy $A$. Their mean misinformative parts sum to the uncertainty
 left when we also know the target. Call that $B$. Each part is
 nonnegative. The five signed contributions sum to $A-B$. The sum
-of their magnitudes lies between $A-B$ and $A+B$.
+of their magnitudes lies between $A-B$ and $A+B$. First average each signed term over observations. Then take its absolute value.
 
 **Check on one archived simulation.** Give the 651 settings of
 the model of [Shai and colleagues](https://doi.org/10.1371/journal.pcbi.1004090)
 equal weight. The first two readings group the requested basal
 and tuft input counts into ranges of width 100, starting at zero.
-Keep one extra bit that says whether the original basal count was
-larger. The target distinguishes no spikes, one or two, and three
+Set the extra bit to one if the original basal count exceeds the
+original tuft count. Set it to zero otherwise, including at a tie. The target distinguishes no spikes, one or two, and three
 or four.
 
 | Position | Signed categorical MGW contribution in nats |
@@ -712,7 +715,8 @@ It does not establish a biological mechanism.
 frequent class in each group gave 486 correct out of 651 either way.
 For each test, withhold one basal level or one tuft level in turn.
 Add one training count per class. Predict the most probable class,
-taking the lowest class at a tie. At width 100 the mean log loss fell
+taking the lowest class at a tie. An empty training group has three
+equal counts after the addition. At width 100 the mean log loss fell
 in both tests, but correct calls fell from 465 to 464 and from 461
 to 454. At width 50 both losses rose. Additional information on the
 full grid does not guarantee a better fitted rule on an omitted level.
@@ -728,7 +732,7 @@ establish a population law for repeated trials.
 
 ### 7. Which readings could be genuine?
 
-**Application.** See the [office fault experiment](#the-five-most-useful-results-in-order). The threshold specifies which rows to pool. The comparison of forecasts required a separate experiment.
+**Application.** See the [office fault experiment](#ten-applications-in-order-of-practical-importance). The threshold specifies which rows to pool. The comparison of forecasts required a separate experiment.
 
 **Explain first.** [J1](audit/research/result-map/SCOPE.md#j1) identifies
 the permitted sets of unchanged fields. Count the other fields.
@@ -847,7 +851,7 @@ the two PID definitions and the endpoint cases have separate arguments.
 
 ### 9. Did recoding change the explanation?
 
-**Application.** See the [test of stored sensor values](#other-recorded-data-and-simulations). This calculation detects a changed explanation. Scoring the recoded observations tests a different claim.
+**Application.** See the [test of stored sensor values](#ten-applications-in-order-of-practical-importance). This calculation detects a changed explanation. Scoring the recoded observations tests a different claim.
 
 **Explain first.** [F6](audit/research/result-map/SCOPE.md#f6) gives
 one sum of changes per subset. Draw one order of adding readings.
@@ -961,7 +965,7 @@ which readings arrive.
 
 ### Does equal synergy imply equal value?
 
-**Use.** See the [test of an extra sensor](#the-five-most-useful-results-in-order). This pair of distributions explains why we scored the extra reading directly.
+**Use.** See the [test of an extra sensor](#ten-applications-in-order-of-practical-importance). This pair of distributions explains why we scored the extra reading directly.
 
 **Explain first.** Start with the four contributions in
 [A2](audit/research/result-map/SCOPE.md#a2). Use the chain rule for
@@ -1125,7 +1129,7 @@ The proofs and [replay](audit/research/sensor-decisions/EXTENSION.md) use the st
 
 ## How the mathematical results fit together
 
-Start with the quantity to explain, the observations and the decision. The first map groups 98 selected mathematical statements, including prior results. The letters carry over to the applications. Each arrow gives a reading direction. The [topic register and sources](audit/research/result-map/README.md) explain the scope. The [formal dependency graph](audit/formal/sxpid3-count-intervals/DEPENDENCIES.md) gives proof dependencies for the count and interval work.
+Start with the quantity to explain, the observations and the decision. The first map groups 103 selected mathematical statements, including prior results. The letters carry over to the applications. Each arrow gives a reading direction. The [topic register and sources](audit/research/result-map/README.md) explain the scope. The [formal dependency graph](audit/formal/sxpid3-count-intervals/DEPENDENCIES.md) gives proof dependencies for the count and interval work.
 
 <a href="audit/research/result-map/research-routes.svg">
 <picture>
@@ -1151,12 +1155,12 @@ The [register](audit/research/result-map/topics.json) selects one title for each
 
 | Selection in this revision | Theorems | Propositions | Lemmas | Corollaries | Total |
 |---|---:|---:|---:|---:|---:|
-| All selected statements, including prior work | 36 | 46 | 5 | 11 | 98 |
-| Project derivation without a prior-result label | 28 | 40 | 4 | 10 | 82 |
-| With the formal-check label L | 13 | 13 | 2 | 4 | 32 |
-| With the execution label E | 12 | 16 | 0 | 5 | 33 |
+| All selected statements, including prior work | 37 | 50 | 5 | 11 | 103 |
+| Project derivation without a prior-result label | 29 | 44 | 4 | 10 | 87 |
+| With the formal-check label L | 14 | 17 | 2 | 4 | 37 |
+| With the execution label E | 12 | 20 | 0 | 5 | 37 |
 
-Read each row separately. The last two rows share 12 statements. L can cover one step of a proof. E can cover one set of inputs. The [statement review](audit/research/result-map/SCOPE.md) also points to relevant formal steps outside the labels. Dividing 32 by 98 would measure how often this register uses L. It would tell us little about how much of each proof a computer has checked. Of the 15 entries marked as prior results, the project also derives 12. One further entry records a bounded counterexample. Five entries in all carry the counterexample label. A project derivation can prove a known fact again. A proof in Lean covers the stated mathematical model. Tests of a program and checks with a logical solver have their own scope.
+Read each row separately. The last two rows share 16 statements. L can cover one step of a proof. E can cover one set of inputs. The [statement review](audit/research/result-map/SCOPE.md) also points to relevant formal steps outside the labels. The 37 entries with L are 35.9% of this selection. The percentage tells us little about how much of each proof a computer has checked. Of the 15 entries marked as prior results, the project also derives 12. One further entry records a bounded counterexample. Seven entries in all carry the counterexample label. A project derivation can prove a known fact again. A proof in Lean covers the stated mathematical model. Tests of a program and checks with a logical solver have their own scope.
 
 One [Lean project on finite alphabets](audit/formal/LEAN_4_33_FREEZE_AND_REPLAY.md#replay-and-nonclaims) has **246 named theorems** in eight modules. They are part of [339 declarations](audit/research/result-map/LEAN.md), which also include 84 definitions, 7 inductive types, a structure and an abbreviation. They include steps in longer proofs. A separate [Lean proof about relabelling](audit/research/partition-agreement/README.md) uses 15 named theorems for one entry in the first table. Two of those theorems test what fails if we raise the constant or drop an assumption. The [detailed count](audit/research/result-map/README.md#how-to-count-the-results) separates these steps, named bounds, counterexamples and solver checks.
 

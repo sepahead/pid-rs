@@ -1,0 +1,11 @@
+'Price.expandPrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price.commonLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price.commonWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price.tieFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price.variableWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price.sensorNeeded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price.sensorEnough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price.recognition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price.extraLimit' depends on axioms: [propext, Quot.sound]
+'Price.extraWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Price.positiveExample' does not depend on any axioms

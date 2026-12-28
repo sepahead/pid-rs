@@ -10,6 +10,10 @@ An **input** is a reading. The **target** is the quantity to predict. Partial in
 
 Match means equality to one fixed observation. Implication means that every case accepted by the first rule must also be accepted by the second. Test the same target value in each comparison.
 
+## [Can a good copy make a poor controller?](pictures-feedback.md)
+
+CREBAIN simulates a drone. The NEST simulator supplies spikes, the firing events of model neurons. First recover a requested acceleration from an exported table. Then train a rule to copy commands. A correct record, a close copy and a small position error are three different objectives.
+
 ## [How do counts give individual contributions?](pictures-counts.md)
 
 A cumulative value includes all weaker contributions. An atom is the remainder after removing them once each. Keep the signs. An exact sign for the observed table alone gives no error probability for a population.

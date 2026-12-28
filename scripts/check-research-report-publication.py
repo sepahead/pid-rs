@@ -28,7 +28,7 @@ REPORTS = {
         'Sepehr Mahmoudian 27 November 2026'),
     'mathematical-foundations-reader': (
         'Mathematical foundations of shared exclusions', '33', 4,
-        'Sepehr Mahmoudian Revised 27 December 2026'),
+        'Sepehr Mahmoudian Revised 28 December 2026'),
     'categorical-agreement-noisy-parity': (
         'When two source rules give the same target distribution', '4', 4,
         'Sepehr Mahmoudian 26 November 2026'),

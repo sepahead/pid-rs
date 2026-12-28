@@ -3,7 +3,7 @@ function Pandoc(doc)
   if doc.blocks[1].t ~= "Header" or pandoc.utils.stringify(doc.blocks[1]) ~= "Mathematical results guide for December 2026" then
     error("unexpected current guide title")
   end
-  if pandoc.utils.stringify(doc.blocks[2]) ~= "Sepehr Mahmoudian · 27 December 2026" then
+  if pandoc.utils.stringify(doc.blocks[2]) ~= "Sepehr Mahmoudian · 28 December 2026" then
     error("unexpected current guide byline")
   end
   doc.blocks:remove(1)
@@ -13,6 +13,16 @@ function Pandoc(doc)
     HorizontalRule = function() return pandoc.RawBlock("latex", "\\clearpage") end,
     Image = function(image)
       local figures = {
+        ["audit/research/wrist-command/figures/wrist-record.svg"] = "wrist-record.pdf",
+        ["audit/research/wrist-command/figures/wrist-labels.svg"] = "wrist-labels.pdf",
+        ["audit/research/wrist-command/figures/wrist-rejection.svg"] = "wrist-rejection.pdf",
+        ["audit/research/spiking-readout/figures/readout-step.svg"] = "readout-step.pdf",
+        ["audit/research/spiking-readout/figures/readout-grid.svg"] = "readout-grid.pdf",
+        ["audit/research/spiking-readout/figures/readout-gap.svg"] = "readout-gap.pdf",
+        ["audit/research/spiking-readout/figures/readout-prices.svg"] = "readout-prices.pdf",
+        ["audit/research/spiking-readout/figures/readout-availability.svg"] = "readout-availability.pdf",
+        ["audit/research/spiking-readout/figures/readout-loss.svg"] = "readout-loss.pdf",
+        ["audit/research/spiking-readout/figures/readout-motion.svg"] = "readout-motion.pdf",
         ["audit/research/component-bounds/figures/component-precision.svg"] = "component-precision.pdf",
         ["audit/research/recorded-imaging/figures/trace-forecast.svg"] = "trace-forecast.pdf",
         ["audit/research/recorded-imaging/figures/stored-action.svg"] = "stored-action.pdf",
@@ -53,6 +63,7 @@ function Pandoc(doc)
       if target == "renaming.pdf" or target == "robot-labels.pdf" then height = "0.40" end
       if target == "count-rules.pdf" or target == "middle-source.pdf" then height = "0.40" end
       if target == "small-sign.pdf" then height = "0.40" end
+      if target:match("^wrist%-") or target:match("^readout%-") then height = "0.47" end
       if target == "trace-forecast.pdf" or target == "face-forecast.pdf" or
          target == "stored-action.pdf" then height = "0.40" end
       return pandoc.RawInline("latex", "\\href{https://github.com/sepahead/pid-rs/blob/main/" ..

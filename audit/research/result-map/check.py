@@ -12,7 +12,7 @@ STEMS = ("research-routes", "research-decisions")
 ASSETS = {"topics.json"} | {
     stem + suffix for stem in STEMS for suffix in ("-source.svg", ".svg")
 }
-KINDS = dict(theorem=36, proposition=46, lemma=5, corollary=11)
+KINDS = dict(theorem=37, proposition=50, lemma=5, corollary=11)
 CODES = "ABCDEFGHIJ"
 
 
@@ -119,7 +119,7 @@ def self_test(manifest, files):
         data["A"]["statements"][0][1] = value
         reject(expected, **{"topics.json": json.dumps(data).encode()})
     for name, before, after, problem in (
-        ("research-routes", b"98 named", b"94 named", "statement total"),
+        ("research-routes", b"103 named", b"98 named", "statement total"),
         ("research-routes", b"F    Grouping", b"F    Other", "topic label F"),
         ("research-decisions", b"D   F   G", b"D   F   Z", "application topics"),
     ):

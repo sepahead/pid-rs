@@ -416,6 +416,16 @@
         "proposition",
         "Matching local information and different costs",
         "R,X"
+      ],
+      [
+        "proposition",
+        "A smaller disagreement bound can select a rule with more errors",
+        "R,X,L,E"
+      ],
+      [
+        "proposition",
+        "Error prices, averaging and advance knowledge can reverse a choice",
+        "R,X,L,E"
       ]
     ]
   },
@@ -536,6 +546,21 @@
         "proposition",
         "Availability-weighted gain",
         "R,L"
+      ],
+      [
+        "theorem",
+        "When intersections of surviving fields determine the target",
+        "R,L"
+      ],
+      [
+        "proposition",
+        "Minimum extra labels for recovering a requested acceleration",
+        "R,L,E"
+      ],
+      [
+        "proposition",
+        "Which command reports can be resolved without an extra label",
+        "R,L,E"
       ]
     ]
   }
