@@ -634,8 +634,8 @@
       {
         "git_mode": "100644",
         "path": "README.md",
-        "sha256": "386a45554eb1f81907a9cab39daae31d1a2426cf374c1d68ad8eeedbc57eca6d",
-        "size_bytes": 178237
+        "sha256": "fbdae198d260f61ab3b9e1c7dadacf3d1bbcd6300d5f76e8a9c575148f5f451c",
+        "size_bytes": 179279
       },
       {
         "git_mode": "100644",
@@ -870,6 +870,36 @@
         "path": "assets/figures/current-versus-proposed.png",
         "sha256": "6247784c2f04f092ba09f4e76225c3ac967f462b6b81287589a3f4b0612cb3ea",
         "size_bytes": 542614
+      },
+      {
+        "git_mode": "100644",
+        "path": "assets/figures/dark/renaming-dark.svg",
+        "sha256": "2c410ca408670bd626eb106ae1c512354d33993388b5d45df221ac363ef87b2a",
+        "size_bytes": 12145
+      },
+      {
+        "git_mode": "100644",
+        "path": "assets/figures/dark/research-decisions-dark.svg",
+        "sha256": "140dc17f861bc2f5f2290dd354f7c84c84ece581e6eccd3d3e71a071cb6b7544",
+        "size_bytes": 994776
+      },
+      {
+        "git_mode": "100644",
+        "path": "assets/figures/dark/research-routes-dark.svg",
+        "sha256": "53b3ae81a496af780f6f13a7bf9db788037bb0eec30a446e097048713875741f",
+        "size_bytes": 835886
+      },
+      {
+        "git_mode": "100644",
+        "path": "assets/figures/dark/robot-labels-dark.svg",
+        "sha256": "8968e81bc5e3462f9cc39da5f72dd7d69b5bdbca50e1d6534966aa2c6a10ea23",
+        "size_bytes": 15508
+      },
+      {
+        "git_mode": "100644",
+        "path": "assets/figures/dark/small-sign-dark.svg",
+        "sha256": "ba3d7bccff25fe57d29e3b04aedb65e21209e38e033521bac94c5e3b33627718",
+        "size_bytes": 3768
       },
       {
         "git_mode": "100644",
@@ -20200,7 +20230,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/mathematical-results-guide-current/edition.json",
-        "sha256": "4eec7c5aa96f96dfaae3152649bdb14cd5fb7e1d8db1d674df15d7cc2c77583d",
+        "sha256": "775c2e8bf81ec59707aed33c57a5599ed59b6b6d755712f62fedb30f0954acf8",
         "size_bytes": 955019
       },
       {
@@ -54232,7 +54262,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/current_guide.py",
-        "sha256": "c5a3cfd4733b588691b66c81499b707e299246b569f98db5369c4b28f6fa196a",
+        "sha256": "a5ebe70a8f5793575118195c1bec12029297f71c177dcce59e38dd2fc094b7c9",
         "size_bytes": 4482
       },
       {
@@ -54376,8 +54406,8 @@
       {
         "git_mode": "100644",
         "path": "scripts/reader_pages.py",
-        "sha256": "6d1234ed9a025af4224203082fa40132c9389559a6980fe69e0b59ed1a196681",
-        "size_bytes": 29020
+        "sha256": "1e3f60aac41083a9e32c2d2f7df5d03e6ff98e60c398e9c47a7e909fc5be2d78",
+        "size_bytes": 30187
       },
       {
         "git_mode": "100644",
@@ -54390,6 +54420,12 @@
         "path": "scripts/regenerate-mathematical-results-guide-open-font-figures.py",
         "sha256": "732f43a795630daa9344dd1a1b30e4cb55b034f4a5c59f43e9d066c54c100c3e",
         "size_bytes": 44186
+      },
+      {
+        "git_mode": "100644",
+        "path": "scripts/render-dark-readme-figures.py",
+        "sha256": "949b30c1649c1e6708b6050c5126f74b6a7c1653bba5d469e20466eda43216c1",
+        "size_bytes": 11352
       },
       {
         "git_mode": "100644",
@@ -54434,8 +54470,8 @@
         "size_bytes": 8040
       }
     ],
-    "entries_sha256": "f1b2a3034f515e707095e19c48c29a55957fccc943d85374f551cf0369f75022",
-    "entry_count": 9048
+    "entries_sha256": "c91bb13ffdb0b7b89941d1394ec090aec009fdd7f432df6c4378fb3facc54367",
+    "entry_count": 9054
   },
   "subprojections": [
     {
@@ -54447,7 +54483,7 @@
       ]
     },
     {
-      "entries_sha256": "f516ee3593b8119c6815318ff90f603ae9e3cb99f64f683a87d241163a1bdabf",
+      "entries_sha256": "f4bfe203363fe20c265dd289235c534d73bdf73f335d852fa4235e6ed561cbc5",
       "entry_count": 2669,
       "name": "formal_sources_and_receipts",
       "selectors": [
@@ -54463,7 +54499,7 @@
       ]
     },
     {
-      "entries_sha256": "96fbea84655ebc7928619bdf744e0dc4def38965aa37744b1a649b502b970623",
+      "entries_sha256": "da94e3c09e233e247c8712954f636f411a842491e1a59fe4d019c414b82028be",
       "entry_count": 3,
       "name": "release_documents",
       "selectors": [

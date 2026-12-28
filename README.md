@@ -50,7 +50,12 @@ choose the most common position in each event row. Now several rows
 can give the same answer. The first rule keeps 31 cases. The second
 keeps 36. No decomposition is needed to count them.
 
-![Of the same 47 robot transfers, 31 agree after a one-to-one pairing and 36 have the most common position in their event row.](audit/research/partition-agreement/figures/robot-labels.svg)
+<a href="audit/research/partition-agreement/figures/robot-labels.svg">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/dark/robot-labels-dark.svg">
+  <img alt="Of the same 47 robot transfers, 31 agree after a one-to-one pairing and 36 have the most common position in their event row." src="audit/research/partition-agreement/figures/robot-labels.svg">
+</picture>
+</a>
 
 <a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/robot-labels.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
@@ -249,7 +254,12 @@ errors, including labels without a partner. Let $e$ be the smallest
 possible fraction of errors. The theorem guarantees that a suitable
 dictionary exists. Finding it is a separate task.
 
-![After a split, two different codes can both stand for A. After a merge, one code cannot identify both B and C.](audit/research/partition-agreement/figures/renaming.svg)
+<a href="audit/research/partition-agreement/figures/renaming.svg">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/dark/renaming-dark.svg">
+  <img alt="After a split, two different codes can both stand for A. After a merge, one code cannot identify both B and C." src="audit/research/partition-agreement/figures/renaming.svg">
+</picture>
+</a>
 
 <a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/renaming.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
@@ -536,7 +546,12 @@ At $3(1+10^{17})$ observations the true negative mean is much closer
 to zero. A common cutoff large enough to remove the first error
 would remove the second value even with perfect arithmetic.
 
-![Two different count tables. The error at zero exceeds the magnitude of the real negative mean.](audit/research/categorical-decoded-inversion/figures/small-sign.svg)
+<a href="audit/research/categorical-decoded-inversion/figures/small-sign.svg">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/dark/small-sign-dark.svg">
+  <img alt="Two different count tables. The error at zero exceeds the magnitude of the real negative mean." src="audit/research/categorical-decoded-inversion/figures/small-sign.svg">
+</picture>
+</a>
 
 <a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/small-sign.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
@@ -1112,11 +1127,21 @@ The proofs and [replay](audit/research/sensor-decisions/EXTENSION.md) use the st
 
 Start with the quantity to explain, the observations and the decision. The first map groups 98 selected mathematical statements, including prior results. The letters carry over to the applications. Each arrow gives a reading direction. The [topic register and sources](audit/research/result-map/README.md) explain the scope. The [formal dependency graph](audit/formal/sxpid3-count-intervals/DEPENDENCIES.md) gives proof dependencies for the count and interval work.
 
-![From categorical matches or continuous reference measures to ten groups of mathematical results](audit/research/result-map/research-routes.svg)
+<a href="audit/research/result-map/research-routes.svg">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/dark/research-routes-dark.svg">
+  <img alt="From categorical matches or continuous reference measures to ten groups of mathematical results" src="audit/research/result-map/research-routes.svg">
+</picture>
+</a>
 
 <a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/research-routes.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 
-![How neural trials, robot measurements, sensor placement, control and continuous signals use the results](audit/research/result-map/research-decisions.svg)
+<a href="audit/research/result-map/research-decisions.svg">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/dark/research-decisions-dark.svg">
+  <img alt="How neural trials, robot measurements, sensor placement, control and continuous signals use the results" src="audit/research/result-map/research-decisions.svg">
+</picture>
+</a>
 
 <a href="https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/research-decisions.png"><img src="assets/zoom.svg" alt="Zoom in" width="100" height="28"></a>
 

@@ -352,12 +352,30 @@ def load_figures():
          "vector drawing inventory")
     for k in ("source", "image", "title"):
         need(len({row[k] for row in rows}) == len(rows), "duplicate "+k)
-    need({p.name for p in (ROOT/ASSETS).iterdir() if not p.name.startswith(".")} ==
+    dark_dir = ROOT / ASSETS / "dark"
+    need({p.name for p in (ROOT/ASSETS).iterdir()
+          if not p.name.startswith(".") and p != dark_dir} ==
          {r["image"] for r in rows}, "unlisted preview")
+    if dark_dir.exists():
+        need(dark_dir.is_dir() and not dark_dir.is_symlink(), "dark preview directory")
+        need(all(p.is_file() and not p.is_symlink() and p.name.endswith("-dark.svg")
+                 for p in dark_dir.iterdir() if not p.name.startswith(".")),
+             "unlisted dark preview")
     return rows
 
 
-ARTICLE_IMAGE = re.compile(r"(?m)^!\[([^]]+)\]\(([^)\n]+)\)$")
+ARTICLE_IMAGE = re.compile(
+    r"(?m)^(?:"
+    r"!\[(?P<md_alt>[^]]+)\]\((?P<md_src>[^)\n]+)\)"
+    r"|"
+    r'<a href="(?P<href>[^"\n]+)">\n'
+    r"<picture>\n"
+    r'  <source media="\(prefers-color-scheme: dark\)" srcset="(?P<dark>[^"\n]+)">\n'
+    r'  <img alt="(?P<html_alt>[^"\n]+)" src="(?P<html_src>[^"\n]+)">\n'
+    r"</picture>\n"
+    r"</a>"
+    r")$"
+)
 FIXED = ("MATHEMATICAL_RESULTS_GUIDE.md", "MATHEMATICAL_FOUNDATIONS_2026_11.md")
 FOUNDATION = "audit/formal/latex/mathematical-foundations/print.md.in"
 
@@ -387,7 +405,15 @@ def article_views(entries, pictures, texts, insert=False):
         hits = list(ARTICLE_IMAGE.finditer(text))
         need(len(hits) == len(sources) and hits, "article image count "+doc)
         for hit, source in reversed(list(zip(hits, sources, strict=True))):
-            dest = (ROOT / Path(doc).parent / hit[2]).resolve()
+            if hit.group("md_src") is not None:
+                img_src = hit.group("md_src")
+            else:
+                need(hit.group("href") == hit.group("html_src"), "article picture link "+doc)
+                dark_path = (ROOT / Path(doc).parent / hit.group("dark")).resolve()
+                need(dark_path.is_file() and dark_path.is_relative_to(ROOT / ASSETS / "dark"),
+                     "article dark drawing "+doc)
+                img_src = hit.group("html_src")
+            dest = (ROOT / Path(doc).parent / img_src).resolve()
             need(source in pictures and dest == ROOT / source, "article drawing "+doc)
             if role != "article":
                 continue

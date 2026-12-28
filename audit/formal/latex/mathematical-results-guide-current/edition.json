@@ -25,7 +25,7 @@
     "PID_ALTERNATIVES_AND_INCREMENTAL_VALUE.md": "20f853c081ccec4345d812a30ff3557e2f65679de435a43504f3de7152a53295",
     "PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md": "9817efadba2abbc438599c8b9ba9050ea6eb31fd1b90f3393e7c8e1d42626146",
     "READING_INDEX.md": "c71a138a3ad92a75e3235019246356475c9b0e5715bee1d72ca0b33574e05648",
-    "README.md": "386a45554eb1f81907a9cab39daae31d1a2426cf374c1d68ad8eeedbc57eca6d",
+    "README.md": "fbdae198d260f61ab3b9e1c7dadacf3d1bbcd6300d5f76e8a9c575148f5f451c",
     "RESEARCH_PROCESS_EVIDENCE_2026_10_10.md": "5ea5f1feaf1f08855b145ea47c9685f856fbd638248ad1071f3b0cb18450a6ea",
     "RESEARCH_RESULTS_2026_10_10.md": "586c228baf05a8382138f5a46e00b824500c32ddae89437bc20a50da29803418",
     "RUST_IMPLEMENTATION_AND_COST.md": "1f0b2db30a058ec8216be47dce05caa60a7077d1d76ac16f2a46b1bf1d9d4f20",
@@ -2868,7 +2868,7 @@
     "scripts/check-zeta-pid-transfer-firewall-self-test.py": "5ac5aa06ff274cd150fc020b315513894b0fc0c287faa6d6e5ed8b8d0eb9fd53",
     "scripts/check-zeta-pid-transfer-firewall.py": "99932ac36373dc34bccaf857e7ad53da9e704ca439e4ecd1442aa37e5710c96a",
     "scripts/pid_core_build.py": "4c28d35369aa41b7b48446fdd36f301ded13a9b86fe4e38ef702dcdc6a6bc388",
-    "scripts/reader_pages.py": "6d1234ed9a025af4224203082fa40132c9389559a6980fe69e0b59ed1a196681",
+    "scripts/reader_pages.py": "1e3f60aac41083a9e32c2d2f7df5d03e6ff98e60c398e9c47a7e909fc5be2d78",
     "scripts/render-reader-figures.py": "ec146f744b078a41783524e56db01c55928cc9d24c3d0ae2a9c16ec6530b797e"
   },
   "pdf_sha256": "4a9d15d617b6503606489c394f755aae22b939b681236033e904ff342adf481a",
