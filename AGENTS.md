@@ -585,6 +585,8 @@ A link can resolve while a hosting service omits the body of the file.
 Check both themes. Every new figure needs a caption, a large view that
 opens from the caption and a reproducible drawing with the source data.
 Test the source and zoom destinations against the same figure.
+Pair README figures in `<picture>` light and dark SVGs with subtle hairline borders and no thick left-side vertical accent bars. Keep the `assets/zoom.svg` zoom button aligned and verify with `python3 -I -S -B scripts/render-dark-readme-figures.py --check` and `python3 -I -S -B scripts/reader_pages.py --check`.
+Use the warm parchment light palette (`#F7F3E9` canvas, `#FCFBF7` card, `#EFE9DB` surface, `#D2E0E2` rule, `#2C3E50` ink, `#1F3F60`/`#1F6968`/`#916400`/`#743E37`/`#187052` accents) and the midnight sapphire dark palette (`#0D1826` canvas, `#142336` card, `#1B2E43` surface, `#2C435D` rule, `#FAF8F2` ink, `#6FA8DC`/`#4EC6C2`/`#E5BA48`/`#E0867B`/`#4BD19E` accents).
 Even a web-only link can change a source-derived PDF identifier.
 Rebuild dependent reports. Reopen each altered test file and check
 the intended change before claiming a successful rejection.

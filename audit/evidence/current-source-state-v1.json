@@ -406,8 +406,8 @@
       {
         "git_mode": "100644",
         "path": "AGENTS.md",
-        "sha256": "e84270b6774046c83ee2d11d19138b0f3b272780e9ee8ca035590c2c3c8d9980",
-        "size_bytes": 48388
+        "sha256": "6df4f861aab68081d059e46c972cb2016dccb4d36f34a4ead284260ec698fd0d",
+        "size_bytes": 49066
       },
       {
         "git_mode": "100644",
@@ -20230,7 +20230,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/mathematical-results-guide-current/edition.json",
-        "sha256": "775c2e8bf81ec59707aed33c57a5599ed59b6b6d755712f62fedb30f0954acf8",
+        "sha256": "24f89773a96de18d6a3735d6501d1cf1f0cbfc43786c89392c8a8cc86e9b9781",
         "size_bytes": 955019
       },
       {
@@ -53368,7 +53368,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-lean-toolchain-freeze.py",
-        "sha256": "1f71d7d1377decf5b6690d1a289bc01689bc9883b676552f8921257f8db141f1",
+        "sha256": "0ee60bb0c6c611c7bf0cacb9462bddba968399568e6c6fcb98e203d3d5910105",
         "size_bytes": 141265
       },
       {
@@ -54262,7 +54262,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/current_guide.py",
-        "sha256": "a5ebe70a8f5793575118195c1bec12029297f71c177dcce59e38dd2fc094b7c9",
+        "sha256": "44c36fdf19af53c6047cbc0cb54c091fd195f7dd58883d085ea631a4857cf5cf",
         "size_bytes": 4482
       },
       {
@@ -54470,7 +54470,7 @@
         "size_bytes": 8040
       }
     ],
-    "entries_sha256": "c91bb13ffdb0b7b89941d1394ec090aec009fdd7f432df6c4378fb3facc54367",
+    "entries_sha256": "07141507338b5683b8011afa17a0d243c0082f8ab07b5fb887182a4a2549b6c3",
     "entry_count": 9054
   },
   "subprojections": [
@@ -54483,7 +54483,7 @@
       ]
     },
     {
-      "entries_sha256": "f4bfe203363fe20c265dd289235c534d73bdf73f335d852fa4235e6ed561cbc5",
+      "entries_sha256": "a40b78735d2a8a9a1215e5da4831e26cf1205126aab64482e6bde5a088daf561",
       "entry_count": 2669,
       "name": "formal_sources_and_receipts",
       "selectors": [
