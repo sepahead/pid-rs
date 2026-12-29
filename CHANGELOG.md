@@ -7,6 +7,11 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- [Explain the two rankings](README.md#ten-applications-in-order-of-practical-importance)
+  in the third person. The reader guide and reading index name the
+  program or study responsible for each decision. The earlier section
+  links still work. The ranks, measurements and proof records are unchanged.
+
 - [Trace two feedback paths](audit/research/wrist-command/FEEDBACK.md) across
   80 simulated histories from two NEST versions. With the input known,
   no single fixed side retained every distinction. The contribution for

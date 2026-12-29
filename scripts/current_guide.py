@@ -11,7 +11,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITION = ROOT / "audit/formal/latex/mathematical-results-guide-current/edition.json"
-EXPECTED = "bcabbd1f9dc5d3a2ab6c6bcaec5a994634b477ec85a81f07784faeca269c77fc"
+EXPECTED = "f6d8bd4c9c88ef585c1ba94ae779f159fc221f3b9a9ad28bf9154f8ef22a0377"
 KEYS = {"edition", "scope", "inputs", "pdf_sha256", "pdfinfo",
         "embedded_font_entries", "page_text", "uri_targets"}
 FIELDS = {"Author", "Encrypted", "JavaScript", "Page size", "Pages", "Subject", "Tagged", "Title"}

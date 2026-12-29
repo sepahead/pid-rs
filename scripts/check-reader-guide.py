@@ -114,7 +114,7 @@ def extract(pandoc, name, text):
 
 
 APPLICATIONS = MAP + "applications.json"
-ROUTES = "d842b448af8ba8d8fe317694e92f1b229c4514e03172dada2c47203daa163fe0"
+ROUTES = "287be384f5e9ea8f5d7a00bc136526feb481e758e373d193e74a066e7deb84b2"
 
 
 def check_applications(raw, topics, source, visible, headings):
@@ -138,7 +138,7 @@ def check_applications(raw, topics, source, visible, headings):
         return number
 
     start = heading("## What worked in applications?")
-    table = heading("## Ten mathematical results and what they let us decide")
+    table = heading("## Ten mathematical results and the decisions they support")
     evidence = heading("### How to read the evidence")
     end = heading("## Two shorter decision examples")
     require(end < heading("## What pid-rs adds to shared exclusions"), "decision examples")
@@ -362,20 +362,20 @@ def self_test(paths, data, pandoc):
     reject("guide edition", INDEX, "Current mathematical results guide", "Earlier mathematical results guide")
     reject("print edition", INDEX, "earlier print, later rebuilt", "current formal proof")
     reject("application register", APPLICATIONS, '"G13"', '"G2"')
-    reject("application evidence", README, "[What must a sensor send?]", "[What can we predict?]")
+    reject("application evidence", README, "[What must a sensor send?]", "[What can a sensor predict?]")
     app, = [v for v in data[README].splitlines() if v.startswith("| **5. [Did a simulator")]
     reject("application rows", README, app + "\n", "")
     reject("application rows", README, app, app + "\n" + app)
-    target = "[G2 limits disagreement after renaming](#1-can-we-recover-the-labels)"
+    target = "[G2 limits disagreement after renaming](#1-can-a-reader-recover-the-labels)"
     for hidden in ("", "`" + target + "`", "<!-- " + target + " -->",
-                   target.replace("G2 ", "G1 "), target.replace("#1-can-we-recover-the-labels",
+                   target.replace("G2 ", "G1 "), target.replace("#1-can-a-reader-recover-the-labels",
                                                                  "#2-what-must-a-controller-retain")):
         reject("application results", README, target, hidden)
-    reject("rank route", README, "| 1 | [G2. Can we recover", "| 1 | [G1. Can we recover")
+    reject("rank route", README, "| 1 | [G2. Can a reader recover", "| 1 | [G1. Can a reader recover")
     reject("rank count", README, "### 2. What must a controller retain?", "## 2. What must a controller retain?")
     reject("rank statement", README, "**G2. Sharp bound", "**G2. Loose bound")
     reject("application return", README, "[simulation of spike delivery](#ten-applications-in-order-of-practical-importance)",
-           "[simulation of spike delivery](#can-we-trust-the-numbers)")
+           "[simulation of spike delivery](#which-checks-support-the-numbers)")
     reject("application role", README, " | **Error bound.** ", " | **Proof of failure.** ")
     reject("prerequisite paragraph", README, "**Explain first.** Show an example",
            "**To understand.** Show an example")
@@ -383,7 +383,7 @@ def self_test(paths, data, pandoc):
     for hidden in ("", "`" + needed + "`", "<!-- " + needed + " -->",
                    needed.replace("[A8]", "[A9]"), needed.replace("#a8", "#a9")):
         reject("prerequisite links", README, needed, hidden)
-    reject("prerequisite links", README, "[C5](#4-can-we-check-a-reported-sign)",
+    reject("prerequisite links", README, "[C5](#4-can-a-reader-check-a-reported-sign)",
            "[C5](#2-what-must-a-controller-retain)")
     mri, = [v for v in data[README].splitlines() if v.startswith("| [Can a brain scan retain")]
     reject("application rows", README, mri + "\n", "")
@@ -402,7 +402,7 @@ def self_test(paths, data, pandoc):
     reject("application wording", README, "in 1 of 5 people", "in 4 of 5 people")
     reject("opening route 1", README, "[Keep the original command record.](#recovering-a-flight-command)",
            "[Keep the original command record.](#teaching-a-drone-to-hold-position)")
-    reject("opening examples", README, "We imposed the faults.", "We observed the faults.")
+    reject("opening examples", README, "The study introduced the faults after recording.", "The study observed the faults during recording.")
     reject("methods and software scope", README, "and may contain bugs.", "and are error-free.")
     reject("methods and software scope", README, "categorical shared-exclusions method",
            "continuous shared-exclusions method")

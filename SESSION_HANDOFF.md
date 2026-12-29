@@ -47,7 +47,7 @@ can be checked. Never add occurrences of proofs to results from the list.
 Read the [December review and open questions](audit/evidence/december-review-2026-12-26.md)
 for the preceding edition. It locates the calculations, alternative explanations, formal
 scope and checks for each corrected claim. The
-[ranked results](README.md#ten-mathematical-results-and-what-they-let-us-decide)
+[ranked results](README.md#ten-mathematical-results-and-the-decisions-they-support)
 link the assumptions, prerequisite statements, comparisons and limitations.
 
 ### Recover the current evidence

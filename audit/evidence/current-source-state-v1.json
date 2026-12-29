@@ -418,8 +418,8 @@
       {
         "git_mode": "100644",
         "path": "CHANGELOG.md",
-        "sha256": "9b68e228ce5359834af89dc46660bb14edd8e5649965e8d0e14b50c644bffa2c",
-        "size_bytes": 382827
+        "sha256": "286693750ddea8d7cde406e2106d78b87c8103c2cdc5ff91ad264c9581d50596",
+        "size_bytes": 383132
       },
       {
         "git_mode": "100644",
@@ -628,14 +628,14 @@
       {
         "git_mode": "100644",
         "path": "READING_INDEX.md",
-        "sha256": "82e3c2e2489db5f08debd3688fffdfc2409201411a42cf7c5a319bcd7a86e33f",
-        "size_bytes": 28649
+        "sha256": "357961010a75c1c407648329089a64a667c6ea7fb1ff35d63bb26838a23e5e2c",
+        "size_bytes": 28666
       },
       {
         "git_mode": "100644",
         "path": "README.md",
-        "sha256": "465ccb75ff45416aa0fa413f67b7ce33012413b2f6cd34300f35f648fca6a10b",
-        "size_bytes": 212155
+        "sha256": "0485d33e4cb02303cd78dcc4b189d0baf7eec0dacd77450b66f46abb4745b296",
+        "size_bytes": 212815
       },
       {
         "git_mode": "100644",
@@ -700,8 +700,8 @@
       {
         "git_mode": "100644",
         "path": "SESSION_HANDOFF.md",
-        "sha256": "e01910ff8d2bc499cb302f26a988eea949cd675826850ed7497e002e902650c4",
-        "size_bytes": 22744
+        "sha256": "67ebe3edc45a2d021248866a0afdc7a7fb9fd29e0353123431c8a5e72b29fa55",
+        "size_bytes": 22747
       },
       {
         "git_mode": "100644",
@@ -20338,7 +20338,7 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/mathematical-results-guide-current/edition.json",
-        "sha256": "bcabbd1f9dc5d3a2ab6c6bcaec5a994634b477ec85a81f07784faeca269c77fc",
+        "sha256": "f6d8bd4c9c88ef585c1ba94ae779f159fc221f3b9a9ad28bf9154f8ef22a0377",
         "size_bytes": 1164508
       },
       {
@@ -43954,8 +43954,8 @@
       {
         "git_mode": "100644",
         "path": "audit/research/result-map/applications.json",
-        "sha256": "d842b448af8ba8d8fe317694e92f1b229c4514e03172dada2c47203daa163fe0",
-        "size_bytes": 16006
+        "sha256": "287be384f5e9ea8f5d7a00bc136526feb481e758e373d193e74a066e7deb84b2",
+        "size_bytes": 16224
       },
       {
         "git_mode": "100644",
@@ -54814,7 +54814,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-lean-toolchain-freeze.py",
-        "sha256": "23dadf157e9a73681576803295b386b8ed36d9c361807e742b03d64a189a9d64",
+        "sha256": "699e49e873bc474e3176e31fbadc3003946fdd5abef9c22f7d13670c1c456731",
         "size_bytes": 141265
       },
       {
@@ -55384,8 +55384,8 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-reader-guide.py",
-        "sha256": "c8c515bd8aa642cb8cf076b05ef6280855617841f58ac937375d3f536c02f5a5",
-        "size_bytes": 26492
+        "sha256": "74b5372cf3fd81837a534107ff9f54bb9b4f64064c60433eb206f3aeab9bd4dc",
+        "size_bytes": 26589
       },
       {
         "git_mode": "100644",
@@ -55708,7 +55708,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/current_guide.py",
-        "sha256": "26b661ef3cfec80f40600b4e39c4788a28980df52fe82594df66c99cd4e2ca8e",
+        "sha256": "0ec486c06ada6977b46f7a70aad5a4970affff190d8e25330b5946d5d26fa360",
         "size_bytes": 4484
       },
       {
@@ -55916,7 +55916,7 @@
         "size_bytes": 8040
       }
     ],
-    "entries_sha256": "13c3b56f2e55eaf2beabba3da7db2f8b059ccda51071c00b2150db39f1820e3b",
+    "entries_sha256": "335442bde94c146137da1cbac78daefd507dff563af08660a893a7e3e25668b8",
     "entry_count": 9295
   },
   "subprojections": [
@@ -55929,7 +55929,7 @@
       ]
     },
     {
-      "entries_sha256": "ef848157b2427adb5a104adda6a982a807d10f0c1051e318d73f4afe0a9c261d",
+      "entries_sha256": "a552d6df096dddbc622eb89794b3cfee83c416af4009adc80cd28fa7c7277ab9",
       "entry_count": 2669,
       "name": "formal_sources_and_receipts",
       "selectors": [
@@ -55945,7 +55945,7 @@
       ]
     },
     {
-      "entries_sha256": "23e0355e2008a8e9d76cef2bb0ebafccac34b5bf12d72915927a67f78bfcb4ab",
+      "entries_sha256": "52be86915c3e89246511b725e7eab1a79210045c1c06a5e1d050dc8fa6b49ffc",
       "entry_count": 3,
       "name": "release_documents",
       "selectors": [
