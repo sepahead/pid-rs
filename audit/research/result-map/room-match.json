@@ -1,0 +1,179 @@
+{
+  "case": "constructed",
+  "false_alarm_cost": 1,
+  "false_miss_cost": {
+    "all": [
+      [
+        0,
+        6,
+        6
+      ],
+      [
+        10,
+        0,
+        10
+      ]
+    ],
+    "both": [
+      [
+        1,
+        1,
+        2
+      ],
+      [
+        2,
+        0,
+        2
+      ]
+    ],
+    "either": [
+      [
+        0,
+        3,
+        3
+      ],
+      [
+        1,
+        1,
+        3
+      ]
+    ]
+  },
+  "miss_costs": [
+    1,
+    2
+  ],
+  "queries": [
+    {
+      "all": {
+        "decisions": [
+          0,
+          1
+        ],
+        "occupied": 6,
+        "total": 16
+      },
+      "both": {
+        "decisions": [
+          1,
+          1
+        ],
+        "occupied": 2,
+        "total": 3
+      },
+      "either": {
+        "decisions": [
+          0,
+          1
+        ],
+        "occupied": 5,
+        "total": 14
+      }
+    },
+    {
+      "all": {
+        "decisions": [
+          0,
+          1
+        ],
+        "occupied": 6,
+        "total": 16
+      },
+      "both": {
+        "decisions": [
+          1,
+          1
+        ],
+        "occupied": 3,
+        "total": 3
+      },
+      "either": {
+        "decisions": [
+          1,
+          1
+        ],
+        "occupied": 6,
+        "total": 8
+      }
+    },
+    {
+      "all": {
+        "decisions": [
+          0,
+          1
+        ],
+        "occupied": 6,
+        "total": 16
+      },
+      "both": {
+        "decisions": [
+          0,
+          0
+        ],
+        "occupied": 0,
+        "total": 8
+      },
+      "either": {
+        "decisions": [
+          0,
+          0
+        ],
+        "occupied": 3,
+        "total": 13
+      }
+    },
+    {
+      "all": {
+        "decisions": [
+          0,
+          1
+        ],
+        "occupied": 6,
+        "total": 16
+      },
+      "both": {
+        "decisions": [
+          0,
+          1
+        ],
+        "occupied": 1,
+        "total": 2
+      },
+      "either": {
+        "decisions": [
+          0,
+          0
+        ],
+        "occupied": 4,
+        "total": 13
+      }
+    }
+  ],
+  "rows": [
+    [
+      1,
+      0,
+      2,
+      1
+    ],
+    [
+      1,
+      1,
+      3,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      8
+    ],
+    [
+      0,
+      1,
+      1,
+      1
+    ]
+  ],
+  "tie": 0
+}

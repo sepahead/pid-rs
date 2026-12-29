@@ -114,7 +114,7 @@ def extract(pandoc, name, text):
 
 
 APPLICATIONS = MAP + "applications.json"
-ROUTES = "646651314e65c08cd5628de4e603b79b43b2e740369c130edbb86033877c181c"
+ROUTES = "d842b448af8ba8d8fe317694e92f1b229c4514e03172dada2c47203daa163fe0"
 
 
 def check_applications(raw, topics, source, visible, headings):
@@ -173,6 +173,40 @@ def check_applications(raw, topics, source, visible, headings):
         require(sha256(line.encode()).hexdigest() == routes["table_sha256"][title],
                 "application wording " + title)
 
+    first_ten = seen[:10]
+    require(set(routes["cases"]) == set(first_ten) and
+            set(routes["basis_sha256"]) == set(order), "ranked context keys")
+    issues = [routes["cases"][title] for title in first_ten]
+    place = [heading("### " + item["heading"]) for item in issues]
+    tail = heading("### Why add mathematics, statistics and software?")
+    app = heading("### Ten applications in order of practical importance")
+    other = heading("### Other recorded data and simulations")
+    row_numbers = [i for i in range(app + 1, table) if lines[i] in material]
+    require(len(row_numbers) == 21 and start < app < row_numbers[0] and
+            row_numbers[9] < min(place) and place == sorted(set(place)) and
+            place[-1] < tail < other < row_numbers[10], "ranked case order")
+
+    def block(lo, hi):
+        return sha256(("\n".join(lines[lo:hi]) + "\n").encode()).hexdigest()
+
+    # Each link at the top and each link in the table has to survive rendering.
+    for j, (item, a, b) in enumerate(zip(issues, place, place[1:] + [tail], strict=True)):
+        url = "#" + PARSER["github_slug"](headings[a])
+        require(visible[row_numbers[j]].count(("How it works", url, True)) == 1,
+                "ranked example link " + str(j + 1))
+        if j < 3:
+            require(sum(to == url and not cell for i in range(1, start)
+                        for _, to, cell in visible.get(i, [])) == 1, "opening route " + str(j + 1))
+        require(block(a, b) == item["sha256"], "ranked example text " + str(j + 1))
+    first_count = [i for i in range(1, start) if lines[i].startswith("- **") and
+                   " selected statements** include " in lines[i]]
+    require(len(first_count) == 1 and block(1, first_count[0]) == routes["entry_sha256"],
+            "opening examples")
+    require(block(app, row_numbers[0]) == routes["intro_sha256"], "methods and software scope")
+    compare = [i for i in range(tail, other) if lines[i].startswith("**When other summaries")]
+    require(len(compare) == 1 and block(tail, compare[0]) == routes["tools_sha256"],
+            "purpose of the extensions")
+
     ranks = [i for i in range(table + 1, evidence) if lines[i].startswith("| ") and "](" in lines[i]]
     starts = [i for i in range(evidence + 1, end) if lines[i].startswith("### ")]
     require(len(ranks) == len(starts) == len(order), "rank count")
@@ -183,6 +217,10 @@ def check_applications(raw, topics, source, visible, headings):
         require(lines[row].startswith(f"| {pos} | [") and headings[a].startswith(prefix) and
                 visible.get(row) == [(code + ". " + question, links[code], True)] and
                 links[code] == "#" + PARSER["github_slug"](headings[a]), "rank route " + code)
+        basis = [i for i in range(a + 1, b) if lines[i].startswith("**Starting point and gap.** ")]
+        require(basis == [a + 2] and
+                sha256(lines[basis[0]].encode()).hexdigest() == routes["basis_sha256"][code],
+                "statement basis " + code)
         section_text = " ".join(" ".join(lines[a + 1:b]).split())
         require(section_text.count(f"**{code}. {titles[code]}.**") == 1, "rank statement " + code)
         first = [i for i in range(a + 1, b) if lines[i].startswith("**Explain first.**")]
@@ -362,8 +400,37 @@ def self_test(paths, data, pandoc):
     reject("application wording", README, "refused 1,062 cases", "refused 1,061 cases")
     reject("application wording", README, "2.561 versus 2.472", "2.472 versus 2.561")
     reject("application wording", README, "in 1 of 5 people", "in 4 of 5 people")
+    reject("opening route 1", README, "[Keep the original command record.](#recovering-a-flight-command)",
+           "[Keep the original command record.](#teaching-a-drone-to-hold-position)")
+    reject("opening examples", README, "We imposed the faults.", "We observed the faults.")
+    reject("methods and software scope", README, "and may contain bugs.", "and are error-free.")
+    reject("methods and software scope", README, "categorical shared-exclusions method",
+           "continuous shared-exclusions method")
+    reject("purpose of the extensions", README, "Neither checks an unstated premise.",
+           "Both verify all implementation choices.")
+    reject("ranked example text 1", README, "Both changes copy values", "The logs always copy values")
+    reject("ranked example text 2", README, "the same 270 available steps", "the same 300 available steps")
+    reject("ranked example text 3", README, "27/58 and 104/201", "27/58 and 104/301")
+    reject("ranked example text 5", README, "70.23% of active intervals", "70.23% of all intervals")
+    reject("ranked example text 6", README, "The first rule keeps 31 cases.", "The first rule keeps 36 cases.")
+    reject("ranked example text 8", README, "31 gave that response", "32 gave that response")
+    reject("ranked example text 10", README, "0.148113 to 0.188528", "0.188528 to 0.148113")
+    reject("statement basis G2", README, "No separate target is needed.", "A continuous target is needed.")
+    reject("statement basis G1", README, "two distinct definitions.", "two identical definitions.")
+    reject("statement basis D6", README, "bounds the change in the average", "proves the local value")
+    card = "### Recovering a flight command"
+    reject("hidden heading ### Recovering a flight command", README, card, "<!--\n" + card + "\n-->")
+    early, middle, late = [data[README].index("### " + t) for t in
+                           ("Teaching a drone", "Rounding a forecast", "Allowing faulty office")]
+    reject("ranked case order", README, data[README][early:late],
+           data[README][middle:late] + data[README][early:middle])
+    reject("application wording", README, "[How it works](#recovering-a-flight-command)",
+           "[How it works](#teaching-a-drone-to-hold-position)")
+    reject("ranked example text 1", README, "114 of 640 steps", "141 of 640 steps")
+    reject("ranked example text 1", README, "the minimum to 10.", "the minimum to 9.")
+    reject("ranked example text 1", README, "every local MGW synergy is zero", "one average is zero")
     reject("missing route", add="audit/research/partition-agreement/new/RESULTS.md")
-    require(tests == 59, "wrong control total")
+    require(tests == 80, "wrong control total")
     print(tests, "guide changes rejected for the expected reasons")
 
 

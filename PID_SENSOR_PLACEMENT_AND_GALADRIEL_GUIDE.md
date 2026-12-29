@@ -2,39 +2,56 @@
 
 ## Current use, proposed research, and evidence gates
 
-**Document revision:** 26 December 2026\
+**Document revision:** 29 December 2026\
 **Ecosystem inspection date:** 30 August 2026\
 **Scope:** pid-rs, the inspected Galadriel revision and a proposed sensor placement study\
-**Status:** Galadriel computes PID offline. The placement study has no field results.
+**Status:** Galadriel computes partial information decomposition (PID) offline.
+The proposed placement study has no field results.
 
 The 21 December edition corrected the diagrams and tested the greedy rule in Section 4.2.
-This edition explains why the four decisions in Section 8.4 depend on ties.
+The 26 December edition explains why the four decisions in Section 8.4 depend on ties.
 “Current” refers to the inspected revision. The dates distinguish a change to this
 guide from a new test of Galadriel.
 
-This guide answers two different questions:
+Where does Galadriel use PID? Could it help someone place cameras,
+microphones, radar or thermal sensors on a map?
 
-1. Where does Galadriel use partial information decomposition (PID) now, and what does that use
-   establish?
-2. Could PID help select or place cameras, microphones, radar, or thermal sensors on a map?
+**What a calculation tells us.** A source is an input such as a sensor
+reading. A target is the quantity we want to know. A PID divides the
+information about a target into parts called atoms. With two sources,
+these parts are the information they share, the part unique to each
+and the part available only together. Net atoms can be negative.
+PID2 and PID3 mean two and three
+sources. Specify the rule for sharing before comparing numbers.
+One physical device can supply several inputs.
 
-The short answer is precise. Galadriel currently uses PID only in three separate **offline synthetic
-studies**. One is a deterministic conformance study of categorical Makkeh-Gutknecht-Wibral (MGW)
-shared exclusions on a frozen CREBAIN fixture. A second evaluates categorical MGW PID2 on generated
-independent fair bits with an XOR target. A third evaluates the distinct continuous Ehrlich
-shared-exclusions PID2 estimator on a generated sign-parity law. None drives Galadriel fusion,
-alerts, authorization, or commands. The sensor analysis in this guide is grounded in the
-categorical CREBAIN path; results from the categorical XOR and continuous studies are not
-transferred to it.
-Galadriel does not currently optimize sensor locations. A defensible placement study would use a
-mission objective such as held-out task loss, coverage, mutual information (MI), robust utility, or
-Fisher information as the primary optimizer. PID can then audit a small shortlist of two- to
-four-source portfolios. It should become a placement objective only if a separately defined,
-tested objective beats those baselines without violating its assumptions.
+Galadriel has three **offline synthetic studies**. The first uses
+the categorical shared exclusions of Makkeh, Gutknecht and Wibral (MGW).
+For two single inputs, a row that matches at least one observed input
+counts once in the shared event. The study checks a fixed table from CREBAIN,
+which simulates drone bodies. The second uses MGW for independent fair
+bits. Their exclusive OR (XOR) is one when the bits differ. The third uses
+the distinct continuous estimator of Ehrlich and colleagues. Its target
+depends on the signs of continuous inputs. None of these studies directs
+fusion, alerts, authorization or commands.
 
-The distinction is not cosmetic. A successful PID calculation does not prove that a sensor detects
-a drone, that a location is optimal, that a result is causal, or that a system is safe. Conversely,
-a strong detector or placement optimizer may need no PID at all.
+The placement discussion starts from the fixed table. Neither the XOR
+experiment nor the continuous study supplies field evidence for it.
+Galadriel does not currently optimize sensor locations. First specify
+what matters, such as the cost of errors on new cases. Compare simple
+rules, coverage, mutual information (MI) and ways to handle sensor
+failure. PID can help examine a short list of sets of sensors. To justify
+using PID to choose among them, test the proposed rule against those
+alternatives on the same cases.
+
+**How to read the diagram.** A binary here is an executable program.
+An application programming interface (API) specifies how to call a
+program. JavaScript Object Notation (JSON) is a format for storing
+records. Low arity means few sources. A portfolio is a set of devices.
+Test on separate sites with reference labels obtained without the
+candidate readings. A shared environment can still make readings
+and labels dependent. A correct calculation alone cannot establish
+that a drone was detected, a placement was optimal or a system is safe.
 
 ![Current Galadriel use and the separate proposed placement research lane.](audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/current-versus-proposed.svg)
 
@@ -60,6 +77,70 @@ ecosystem compositions are implementation or project-defined work. The proposed 
 this guide is also project-defined. It is not attributed to the authors of shared exclusions, and
 it is not presented as an established placement method.
 
+**What changed on 29 December?** Two other studies concern what to keep
+in a record from CREBAIN. A
+[recovery test](audit/research/wrist-command/RESULTS.md) informed a check
+on exports of requested accelerations. A [feedback experiment](audit/research/wrist-command/FEEDBACK.md)
+asks whether the commands reveal which velocity signals returned to a
+controller. Put the feedback settings in the record if possible.
+Compare only runs with the same input and simulator release.
+Among five command fields, two preserved all distinctions available
+at the end. Three were necessary to see them as early as possible.
+This result covers ten inputs, four settings and two simulator releases.
+It concerns the choice of fields in these records. It gives no rule for
+the physical placement of a sensor or the combination of its readings.
+Neither result requires running a PID calculation in a control loop.
+Both use specified revisions of research software that may contain bugs.
+Neither changes the Galadriel inspection below.
+
+**How to read Section 2.** A fixture is a fixed test dataset.
+In the CREBAIN fixture, a visual measurement gives a north coordinate
+$N_{\mathrm{visual}}$. An acoustic measurement gives a height
+$U_{\mathrm{acoustic}}$. Radar gives range, azimuth and elevation.
+The two angles are zero in all 64 rows. Here the radar points east,
+so its positive range equals the east coordinate $E_{\mathrm{radar}}$.
+A rotated sensor would require a conversion. All distances are in
+metres (m).
+
+The three bits $V$, $R$ and $A$ record the visual, radar and acoustic
+threshold tests in that order. The targets $T_H$ and $T_V$ record entry
+into a horizontal region and a volume. The subscript $V$ means volume.
+Each test returns one for true and zero for false. The symbol
+$\mathbf 1$ converts a condition into this number, $\land$ means
+that both conditions hold and $\le$ includes equality. None of these readings lies on its test threshold. The three
+coordinates with stars give the simulated reference position in
+east, north and up order. The program uses this position to compute
+both targets. The sensors and targets depend on the same position.
+
+Use the natural logarithm $\ln$. The unit of information is the nat. The symbol $\approx$
+indicates an approximation. Section 2 rounds each atom separately.
+
+**Would a microphone prevent errors?** Count each of the 64 rows
+in Section 2.2 once. A false alarm and a miss cost one each.
+For each observed input, choose the more frequent target and choose
+zero on a tie. Predicting zero throughout misses 16 horizontal entries
+or eight volume entries. It gives no false alarms. Visual and radar
+bits together decide every horizontal case. Adding audio changes
+nothing for that target.
+
+For entry into the volume, the 16 rows with both of the first two
+bits equal to one split evenly. Without audio, the rule misses
+eight entries and gives no false alarms. Choosing one on ties gives
+eight false alarms and no misses. All three bits together give no
+errors on these rows. The test uses the same rows to choose and to
+score the rule. Here audio means a simulated acoustic bit. Counting suffices. The analysis in Section 2.3 also
+measures the uncertainty removed by audio. In the three-source MGW
+calculation, five atoms contribute to this
+gain. The unique audio atom gives only about 0.031583942 nats of
+about 0.173286795 nats. See the Galadriel study in the references.
+
+**Which version?** Section 2 examines Galadriel revision `4669864`.
+The CREBAIN study entered the main branch in `054d3be`. Its files
+were unchanged in `20ddc41` and `8cf510d`. All four revisions select
+the same version of `pid-core`. This comparison checks the files in
+`crates/galadriel-justify` and the dependency selection. It does
+not establish that every program built from them runs the same way.
+
 ## 2. What Galadriel uses now
 
 ### 2.1 Exact source boundary
@@ -83,7 +164,7 @@ The categorical path is implemented in
 `galadriel-crebain-mgw` binary reads one byte-pinned fixture, validates its schema and provenance,
 preflights each PID call, executes stable pid-core categorical entry points, checks algebraic
 identities and controls, and emits JSON or Markdown evidence. CREBAIN itself does not consume the
-PID output.
+PID output on that route.
 
 A second offline binary, `galadriel-justify`, emits plain-text reports. Among its other synthetic
 dependence studies, it executes the generated categorical XOR MGW PID2 route and the generated
@@ -169,15 +250,14 @@ categorical labels and target, not the raw coordinate arrays.
 
 The primary study computes the four averaged PID2 atoms for ordered sources `(V,R)` about `T_H`.
 Each coordinate retains an informative component $\Pi^+$, a misinformative component
-$\Pi^-$, and signed net value $\Pi=\Pi^+-\Pi^-$:
+$\Pi^-$ and their signed difference $\Pi=\Pi^+-\Pi^-$. Write $\mathbb R$ for the real numbers.
 
 $$
 \Pi^+\ge0,\qquad \Pi^-\ge0,\qquad \Pi\in\mathbb R.
 $$
 
-These inequalities describe the exact MGW quantities; binary64 output near an exact zero still
-needs a declared numerical policy. "Misinformative" names the nonnegative magnitude that is
-subtracted. It is not itself a negative number. Only the signed-net coordinate can be negative.
+These inequalities hold in exact arithmetic. Only the net can be negative. Double precision
+(binary64) needs a separate error check near zero.
 
 | PID2 coordinate | Informative | Misinformative | Net, nats |
 |---|---:|---:|---:|
@@ -186,16 +266,17 @@ subtracted. It is not itself a negative number. Only the signed-net coordinate c
 | Unique radar | 0.405465108 | 0.274653072 | 0.130812036 |
 | Synergy | 0.287682072 | 0.071920518 | 0.215761554 |
 
-The four net atoms reconstruct
+The four net atoms reconstruct the mutual information $I$ between the pair and the target
 
 $$
-I(V,R;T_H)=0.562335145\ \text{nats}.
+I(V,R;T_H)\approx 0.562335145\ \text{nats}.
 $$
 
-The table prints each atom to nine decimal places. Those four displayed values sum to
-`0.562335144`; reconstruction uses the unrounded binary64 values, whose sum is
-`0.5623351446188083` and rounds to the displayed MI. The one-unit final-decimal difference is
-display rounding, not a failed PID identity.
+The four displayed values sum to `0.562335144`. Use the exact
+probabilities before rounding. The inputs fix the target. It is
+one in 16 of 64 rows. Its entropy, $-(1/4)\ln(1/4)-(3/4)\ln(3/4)$,
+is $0.56233514461880835\ldots$ nats. It rounds to `0.562335145`.
+Appendix A gives the calculation of each atom.
 
 **Hold the target fixed.** Adding the acoustic bit leaves horizontal information unchanged.
 For the volumetric target, only $V=R=1$ leaves uncertainty. That cell has probability $1/4$.
@@ -2467,19 +2548,19 @@ The pointwise cumulatives are:
 
 | Node | $i^+$ | $i^-$ | $i^{\mathrm{sx}}=i^+-i^-$ |
 |---|---:|---:|---:|
-| $\alpha_V$ | $\ln2=0.693147181$ | $\ln(3/2)=0.405465108$ | $\ln(4/3)=0.287682072$ |
-| $\alpha_R$ | $\ln2=0.693147181$ | $\ln3=1.098612289$ | $\ln(2/3)=-0.405465108$ |
-| $\alpha_{VR}$ | $\ln4=1.386294361$ | $\ln3=1.098612289$ | $\ln(4/3)=0.287682072$ |
-| $\alpha_{\mathrm{red}}$ | $\ln(4/3)=0.287682072$ | $\ln(3/2)=0.405465108$ | $\ln(8/9)=-0.117783036$ |
+| $\alpha_V$ | $\ln2\approx 0.693147181$ | $\ln(3/2)\approx 0.405465108$ | $\ln(4/3)\approx 0.287682072$ |
+| $\alpha_R$ | $\ln2\approx 0.693147181$ | $\ln3\approx 1.098612289$ | $\ln(2/3)\approx -0.405465108$ |
+| $\alpha_{VR}$ | $\ln4\approx 1.386294361$ | $\ln3\approx 1.098612289$ | $\ln(4/3)\approx 0.287682072$ |
+| $\alpha_{\mathrm{red}}$ | $\ln(4/3)\approx 0.287682072$ | $\ln(3/2)\approx 0.405465108$ | $\ln(8/9)\approx -0.117783036$ |
 
 Applying the four PID2 Möbius rows gives:
 
 | Pointwise atom | $\pi^+$ | $\pi^-$ | Signed net |
 |---|---:|---:|---:|
-| Unique visual | $\ln(3/2)=0.405465108$ | $0$ | $\ln(3/2)=0.405465108$ |
-| Unique radar | $\ln(3/2)=0.405465108$ | $\ln2=0.693147181$ | $\ln(3/4)=-0.287682072$ |
-| Synergy | $\ln(4/3)=0.287682072$ | $0$ | $\ln(4/3)=0.287682072$ |
-| Redundancy | $\ln(4/3)=0.287682072$ | $\ln(3/2)=0.405465108$ | $\ln(8/9)=-0.117783036$ |
+| Unique visual | $\ln(3/2)\approx 0.405465108$ | $0$ | $\ln(3/2)\approx 0.405465108$ |
+| Unique radar | $\ln(3/2)\approx 0.405465108$ | $\ln2\approx 0.693147181$ | $\ln(3/4)\approx -0.287682072$ |
+| Synergy | $\ln(4/3)\approx 0.287682072$ | $0$ | $\ln(4/3)\approx 0.287682072$ |
+| Redundancy | $\ln(4/3)\approx 0.287682072$ | $\ln(3/2)\approx 0.405465108$ | $\ln(8/9)\approx -0.117783036$ |
 
 Every plus and minus atom is nonnegative, while two signed atoms are negative. The signed atoms sum
 to $\ln(4/3)$, the joint pointwise mutual information at this anchor. These are pointwise values.

@@ -1,6 +1,6 @@
 # How far does the recovery evidence reach?
 
-Sepehr Mahmoudian · 28 December 2026. Cite the exact project commit. [Results with definitions](RESULTS.md) · [Executable checks](REPLAY.md) · [Software citation](../../../CITATION.cff)
+Sepehr Mahmoudian · 29 December 2026. Cite the exact project commit. [Results with definitions](RESULTS.md) · [Executable checks](REPLAY.md) · [Software citation](../../../CITATION.cff)
 
 The decision is whether to accept, reject or recover a requested acceleration in an **offline table**. For the available simulator, keep the full recording and compare the export with it. When only a reduced report remains, ask which original commands could have produced it. Use the complete set of possibilities if it is justified. Return no answer when the report has zero or several possible commands. If every legal report must have one answer, a label computed before a fault can help under the conditions in [the proof](RESULTS.md#the-pair-test-and-its-proof). No live intervention or physical measurement follows.
 
@@ -122,7 +122,7 @@ The first repair trial stopped during import. The source edit had not applied to
 
 On 28 December 2026 the full check ran from 16:58:39 to 17:16:57
 in Coordinated Universal Time. The two Python modes gave the same
-output. Each verified all 61 inputs in [the list](files.sha256),
+output. Each verified all 61 inputs in [the earlier list](https://github.com/sepahead/pid-rs/blob/c03972a37d57e4793e75eb251c0c9c32673d981b/audit/research/wrist-command/files.sha256),
 whose SHA-256 digest was
 `39f6a9e47573874d55b6b5eef7684be46482dbdc078c717f1c42cda8840e72cb`.
 Each compared the two readers with the possible answers on all
@@ -134,7 +134,7 @@ program works on every representation of its inputs. Use the
 
 ## Publication checks
 
-The three scientific diagrams use [generated values](figures/draw.py). The review considered these twenty properties.
+The original three scientific diagrams use [generated values](figures/draw.py). The review considered these twenty properties.
 
 1. **Hierarchy, typography, grid and spacing.** Check the title, units, labels, numerical alignment, long minus signs and column boundaries at reading size and at increased size.
 2. **Narrative order, motif source, motif consistency and restraint.** The figures proceed from one collision to the minimum labels and then to rejection. They use the shared project drawing code. No decorative marks represent unmeasured signals.
@@ -143,3 +143,62 @@ The three scientific diagrams use [generated values](figures/draw.py). The revie
 5. **Deterministic output, source separation, portable dependencies and rendered inspection.** The standard-library program reads the saved results. It compares all drawings in both Python modes. The drawing source, data and rendered views are distinct. Inspect the geometry of the rendered file with the specified fonts. See [the common rendering procedure](../../../reading/reproduction.md).
 
 [Return to the calculation](RESULTS.md)
+
+## Two worlds
+
+29 December 2026. [What the decision means](FEEDBACK.md) · [Run the comparison](REPLAY.md#repeat-the-two-world-comparison). Earlier dated records above retain their original scope.
+
+**Object and custody.** The claim concerns exact signed requests after every addition and limit. The setting task concerns equality of **ordered sequences**, with the input known. The finite distribution gives equal weight to all four settings within each of ten schedules, then averages over those schedules. Use the complete case list for each simulator release separately. See [the address question](WORLDS.md), [controlled comparison](feedback-plan.md), [prior checks](feedback-checks.md), [history analysis](history-plan.md), [field subsets](field-plan.md), [Rust comparison](rust-history-plan.md) and [drawing plan](figure-plan.md). The hash table in [worlds.json](worlds.json) identifies the first five. There is no claim that selection of the question or use of the records was blind.
+
+* **Setup.** Local program at CREBAIN `89ef72fe93ef155a39794dee6f580e0a23848308`, Neuro-Cybernetic Protocol software `52716db0f7448b1caf7ddc1bb9ddd788d34f69a0`, body and model digests in [the earlier packet](packet.json), dependency lists in [the repeat plan](repeat.json). The pinned [route](https://github.com/sepahead/crebain/blob/89ef72fe93ef155a39794dee6f580e0a23848308/integrations/ncp2-routes/examples/many-to-many.json) has its own plan version 1. This number does not select a wire protocol. East receives three coordinates and west receives six. Four of the nine coordinates across the two worlds are unused.
+* **Attribution.** [Makkeh, Gutknecht and Wibral, revision 5](https://arxiv.org/abs/2002.03356v5) supply the categorical functional. [The target-copy note](../../evidence/finite-target-copy-mgw-synergy.md) supplies the signed synergy formula G8. [The recovery argument](../../../reading/decisions.md#when-can-the-target-survive-a-false-reading) supplies the intersection test J6. The intervention, logged support, missing-field analysis and finite examples are project work. The original paper also suffices to compute each PID value directly. Neither G8 nor J6 is a prerequisite for direct enumeration. G8 explains what zero rules out. J6 tests when a clean match still fails under substitution.
+* **Alternatives and exposure.** The design compares twelve strategies. The full paired control output was visible in the earlier campaign. We analysed all settings and all inputs. After seeing the command differences we asked about PID and the best choice of side. The choices use the same cases for selection and description. A reviewer proposed a mixed pair of fields before the complete subset test. The additional search uses all 32 fixed subsets of the same data. The tests retain all outcomes. These results have no holdout credit.
+* **Scope of assistance.** An artificial intelligence assistant developed the programs and documentation, proposed checks, executed commands and reviewed the evidence. Separate runs of that assistant provided written advisory criticism. All shared the project context and input files. Computations that use different code paths can share conceptual errors. There is no independent institution, separate data collection, candidate-inaccessible judge or new human disposition. Source versions and selected diagnostics are retained. The model's training exposure, complete internal state, deterministic replay of its responses and private execution environments are not available in this record.
+
+### Pass one, trace the inputs
+
+The earlier twenty recordings, initial 392 runs and repeated 392 runs were read with `runs.py` under normal and optimized Python. Verified all three file inventories, simulation summaries and projected observations. In the 392-run sets only twenty long runs enter the address comparison. Single-step cases are controls. The new reader independently selected the world requests, adjustment fields, cell times and applied accelerations from the recorded message bodies. The old and both newer sets of twenty long runs gave the same projection. They provide no extra trials. The four settings study has its own 80 runs with 480 transcript files. It uses no earlier run to replace a failed new one.
+
+**Intervention.** Build a fresh plan for each setting. A disabled link is absent. An enabled link sending zero still includes the previous response identity. For enabled returns the program checks that identity and recomputes the addition from the previous observation. It compares all cell events through the exact time before an adjustment first differs. The first millisecond in a later recording window belongs to the preceding period. The controlled difference includes subsequent feedback in both loops. It does not isolate a particular synapse. No modified command was sent to a real device.
+
+**Sources outside the program.** The discussion takes a separate question from each paper. The following SHA-256 values refer to the copies consulted for this review. A new copy of an online page can differ. These papers neither specify the CREBAIN setup nor verify its outputs.
+
+| Source and question | Inspected bytes |
+|---|---|
+| [Rudin and colleagues](https://proceedings.mlr.press/v164/rudin22a.html), parallel simulation and physical transfer | PDF `420fc2ac08a7b3d04894e4ad36266e3c7cfc66f6fdc5662e5fcc2931715fdb10` |
+| [Ha and Schmidhuber](https://papers.neurips.cc/paper_files/paper/2018/hash/2de5d16682c3c35007e4e92982f1a2ba-Abstract.html), learning inside a model | Web page `b243992e81189a8daf6664370a2340837eb052af922eaeae5bbd9a2e3f042b0f` |
+| [Hafner and colleagues, PlaNet](https://proceedings.mlr.press/v97/hafner19a.html), action choice by planning | PDF `1c3aee51ab99649e970815a7f8bccae8c7711addbfc8d50c4853a0d2e742f26a` |
+| [Hafner and colleagues, Dreamer](https://pmc.ncbi.nlm.nih.gov/articles/PMC12003158/), policy learning with imagined sequences | Web page `b279b528ddfb0c7ff51a73d331fd5b5dcbd849f93bf47480c312fecb670964c3` |
+
+### Pass two, challenge the assumptions
+
+Two advisory reviews of the world example preceded comparison of their conclusions. One compared 1,280 steps in the earlier twenty journals with extracted message bodies and checked all requested axes. It selected bodies by internal message headers. That test omitted the outer recording checks. The main replay verified the full transcripts separately. The second review examined the body update, first counts and research references. It found an overstatement in a draft. Putting vehicles in one world here does not add collision or aerodynamic coupling. The new account identifies the feedback path and limits causal claims to that intervention.
+
+**A calculation that failed.** A first explanation of the west wrist at step one used brake cell zero instead of one and gave 2,500. The route and the actual recording both give 2,000. The checked reader rejects 2,500 in the request, in the answer and in the drawing. No original command changed. Another adverse example renames the first west drone. Names must be unique within a world. The same name can occur in two worlds. The reader that assumes global drone uniqueness would then fail. Test the scope again on any new plan.
+
+Two separate critiques of the switch design both predicted the silent-cell control before these runs. Their timing and actuator checks are in [the pre-run notes](feedback-checks.md). Prior interrupted review requests supplied no evidence. The test kept the zero effects. For example input 09 can change the spike times without changing any of the named requests. Do not interpret equal final actions as evidence of equal currents, events or settings.
+
+**A delay that a final score missed.** Two further readers used their own counts of the projected records in both Python modes. Both obtained the local factors and the 16 timing-preserving choices. One reader claimed either world separated the four settings at step 49 on input 04. That calculation looked at one pair. The other reader reported the west delay. The first nonmatching step of 10 and 00 is 49 on east and 54 on west. Check all six pairs and reject the earlier claim. This correction leaves the final losses and the constructed substitution at step 64 unchanged. We tested the proposed two-field and three-field choices directly against all subsets. The input identifier would be recoverable from either first request vector on these recordings. The constructed failure from missing context concerns a different table.
+
+**Review questions.** The following ten groups name the checks for this application. The two original uses of a command and the new switch question have different targets. These questions are coverage prompts. Counting them gives no extra evidence.
+
+| Area | Lenses and disposition |
+|---|---|
+| Definition | Why PID, which functional, target identity, source order, conditioning, logarithmic unit. The categorical value answers a question about local matches. Conditional on input, setting determines both histories. No continuous density or fitted estimator. |
+| Support | Prefix equality, impossible combinations, positive query mass, repeated targets, zero commands, silent cells. Use every measured setting once. A missing combination has no invented weight. |
+| Baselines | No PID, direct loss, ordinary mutual information, conditional mutual information, other PID, recording settings. Direct matching gives all minima. Ordinary entropy measures total uncertainty. The local overlap formula needs the selected definition. No evidence that this PID beats another. |
+| Decision | Equal weights, switch ties, wrong-answer loss, cost of refusal, alternative fault utility, identification. Count forced errors and required refusals separately. No price for a fault or refusal is inferred. |
+| Design | All input schedules, duplicate builds, paired starts, serial dependence, data reuse, generalization. Neither 640 steps nor two releases supply independent replications. No population error rate, stopping interval or significance claim. |
+| Intervention | Control run, damaged export, one link off, both links off, unchanged direct inputs, later common causes. Keep every loop internal to its own run. No causal inference from an observational PID. |
+| Computation | Time boundary, sender roster, route order, clipping, tie rounding, numerical products. Check exact integers before comparing the program's floating-point logs. |
+| Method choice | Fixed-model removal, retraining, coverage design, Bayesian design, Fisher information, resource budget. Removing a recording is different from removing feedback. No fitted policy, prior for faults, smooth parameter family or training budget. |
+| Failure | Known survivor, unknown survivor, absence versus zero, destination reuse, command versus motion, label preservation. Keep explicit metadata. Failure examples concern constructed changes to an export. |
+| Research limits | Selection after exposure, independent custody, version drift, proof scope, field realism, physical transfer. The earlier criterion informs recording practice. No proof covers the complete experimental system. |
+
+### Pass three, integrate and replay
+
+The first campaign launcher supplied an invalid input form to the local file checksum utility and exited before any simulation. The corrected launcher supplied a named file and checked the same four inputs before starting. The complete execution, normal readback and optimized readback returned zero, the same observation digest and the same recording inventory. The independent recount used raw journal intents, all nine positions, direct comparisons of the six pairs and exact loss counts. The [supplementary tests](test_worlds.py) include a moved boundary spike, a swapped input, negative sign, limits, wrong name, changed loss, delay and coverage. Both modes rejected all 38 alterations at their expected checks. The figure reader separately rejected four changed labels.
+
+The expanded checker used all 78 registered inputs, including the 61 earlier ones. It repeated every earlier result line apart from the input total. Both full local runs with `--compiled` and `--formal` returned zero. The checker and roster used on 29 December had SHA-256 values `1d763d055f00ffa499b1e395736eba6e3ad54ad6826c0907d334d1af1b7aaab9` and `2d68e88f905b93be25a78e9befa6fdc921e70b2335abbc5ea95a0e49673b80df`. The standard output of each check had SHA-256 `bbe4a7ab3656b0783e0c35d97ffa32f5c060acec5058c568e9d367052b74bc05`. See [the replay directions](REPLAY.md#repeat-the-two-world-comparison) for the numerical test. Retain the earlier proof scopes. The theorem and solver checks concern the command problems stated above. No new formal proof of the recordings, numerical implementation, controller or simulation follows from these checks.
+
+The new drawings use the same twenty visual review questions as the earlier diagrams. The first drafts could suggest a physical path from the trim cell to east or access to the plan in a guessing problem. We changed the diagram to show only the cells on the path to the opposite world. We named the hidden settings and the known input separately. Labels, letters and left-to-right order carry the comparisons without depending on colour. The drawing code checks both sets of measured values and regenerates the same three files under ordinary and optimized Python. Check the installed guide and the two web themes separately.

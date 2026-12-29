@@ -64,6 +64,10 @@ PARTS = (
      "Count every possible explanation. Find the smallest label that preserves the requested acceleration, or return only certain answers."),
     (269, "readout", "Can a disagreement bound train a useful controller?",
      "Compare two ways to fit a rule to spikes. Check imitation and position separately, with and without gaps in the observations."),
+    (306, "worlds", "Which simulation changed the command?",
+     "Disable one feedback path at a time. Find which commands distinguish the settings and when the first difference appears."),
+    (326, "room", "Can we tell whether the room is occupied?",
+     "Count matches for one light and motion reading. Compare a change in probability, an action and the cost of a mistake."),
 )
 # Page headings that already had incoming fragment links when the single
 # December page stopped rendering. Keep these headings in the index too.
@@ -141,20 +145,32 @@ def web_page(text, figures):
 def book(figures):
     src = read(PRINT).decode("utf-8").rstrip()
     pages = src.split("\n\n---\n\n")
-    need(len(pages) == 305 and src.count("![") == len(IMAGE.findall(src)) == 43, "print coverage")
+    need(len(pages) == 330 and src.count("![") == len(IMAGE.findall(src)) == 47, "print coverage")
     need(1 == PARTS[0][0] and sorted(set(p[0] for p in PARTS)) == [p[0] for p in PARTS],
          "chapter order")
     starts = [p[0] for p in PARTS] + [len(pages) + 1]
     result = {}
     title, author = pages[0].split("\n\n", 2)[:2]
     index = [title, author, (
+        "**How much must we record?** A simulated controller sends commands to two worlds. "
+        "Given the input, can we infer which feedback paths were active? "
+        "The best rule with one fixed record gets at least 12 of 40 cases wrong. "
+        "Both records together reduce this to 10. "
+        "[Why can the joint contribution still be zero?](reading/worlds.md)"),
+        "**Three practical tests.** [Recover a command after export](reading/recovery.md) · "
+        "[Find out if better imitation improves control](reading/readout.md) · "
+        "[Test the decisions left by rounding a neural forecast](reading/fish.md)",
+        "**Start small.** [Find out if a room is occupied](reading/room.md). "
+        "One calculation with light and motion separates a change in probability "
+        "from a change in action or cost.",
+        caption(figures["audit/research/result-map/figures/room-match.svg"], ""),
         "Can the event in a robot log tell us where the part ended up? "
         "Four of six front collisions moved it. In two cases the part was lost. "
         "[Count the errors in all 47 transfers](reading/robot.md). "
         "If you have the full table, counting suffices. "
-        "[What can two averages tell you if the table is gone?](reading/labels.md)"),
+        "[What can two averages tell you if the table is gone?](reading/labels.md)",
         f"**[Read from the beginning](reading/start.md)** · **[Complete PDF]({EDITION})** · "
-        "[All figures](reading/figures.md) · [Earlier mathematical results](MATHEMATICAL_RESULTS_GUIDE.md)",
+        "[All figures](reading/figures.md) · [Earlier links and corrections](MATHEMATICAL_RESULTS_GUIDE.md)",
         "The web chapters follow the printed text in order. Page numbers refer to the PDF. "
         "Choose **Zoom in** under a figure to open the full image. "
         "Use your browser’s zoom control to enlarge a detail.",
@@ -198,12 +214,13 @@ GROUPS = (
     ("matching", "Which rows count as a match?",
      "Match means equality to one fixed observation. Implication means that every case "
      "accepted by the first rule must also be accepted by the second. Test the same target value in each comparison.",
-     (33, 42, 41, 40, 39, 50, 63, 23, 90, 91)),
+     (120, 33, 42, 41, 40, 39, 50, 63, 23, 90, 91)),
     ("feedback", "Can a good copy make a poor controller?",
      "CREBAIN simulates a drone. The NEST simulator supplies spikes, the firing events of model neurons. "
-     "First recover a requested acceleration from an exported table. Then train a rule to copy commands. "
+     "Recover a requested acceleration from a table. Trace how two simulated worlds can affect "
+     "each other through a controller. Then train a rule to copy commands. "
      "A correct record, a close copy and a small position error are three different objectives.",
-     (110, 111, 112, 113, 114, 115, 116, 119, 117, 118)),
+     (110, 111, 112, 121, 122, 123, 113, 114, 115, 116, 119, 117, 118)),
     ("counts", "How do counts give individual contributions?",
      "A cumulative value includes all weaker contributions. An atom is the remainder "
      "after removing them once each. Keep the signs. An exact sign for the observed "
@@ -279,7 +296,7 @@ KEY = (
 
 def gallery(rows):
     order = [n for *_, ids in GROUPS for n in ids]
-    need(len(rows) == 119 and sorted(order) == list(range(1, len(rows)+1)), "figure coverage")
+    need(len(rows) == 123 and sorted(order) == list(range(1, len(rows)+1)), "figure coverage")
     result = {}
     home = ["# Find a figure", "[Mathematical results](../"+GUIDE+") · "
             "[Reproduce the figures](reproduction.md)",
@@ -339,7 +356,7 @@ def load_figures():
     rows = json.loads(data, object_pairs_hook=unique)
     need(data == (json.dumps(rows, indent=2, ensure_ascii=False)+"\n").encode(), "figure record spelling")
     lines = read("reading/rendered.tsv").decode().splitlines()
-    need(len(rows) == len(lines) == 119, "figure manifest")
+    need(len(rows) == len(lines) == 123, "figure manifest")
     need(sha(read(BUTTON)) == "48a8945c01f45bbdca196fe82c3ffbc710a0cdccad7456147f1d0925233755da",
          "zoom button")
     for row, line in zip(rows, lines, strict=True):
@@ -399,7 +416,7 @@ def article_button(doc, entry):
 
 def articles():
     entries = json.loads(read("reading/locations.json"), object_pairs_hook=unique)
-    need(len(entries) == 61 and sum(len(s) for _, s in entries.values()) == 109,
+    need(len(entries) == 63 and sum(len(s) for _, s in entries.values()) == 116,
          "article inventory")
     for doc, (role, sources) in entries.items():
         need(role in {"article", "print", "archive"} and sources and doc.endswith(".md"), "article role")

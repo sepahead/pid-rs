@@ -7,6 +7,29 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- [Trace two feedback paths](audit/research/wrist-command/FEEDBACK.md) across
+  80 simulated histories from two NEST versions. With the input known,
+  no single fixed side retained every distinction. The contribution for
+  information available only together was still zero for the categorical
+  shared exclusions of Makkeh, Gutknecht and Wibral. The target-copy
+  identity explains how this can occur. Direct matching gives each
+  error. Save both switch settings when they are the question.
+- [Check the drone sensor calculation](audit/evidence/feedback-and-room-2026-12-29.md#the-drone-test).
+  The earlier checks missed changes to the first redundancy, the
+  total and the visual threshold. The [placement guide](PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md)
+  now states the radar alignment, costs and ties. It derives the
+  total from exact counts. The new comparison checks the measured
+  axes, both targets, all 66 mean entries in the external study and
+  the two-source tables in print.
+- [Count light and motion matches](audit/research/result-map/ROOM.md).
+  In sixteen constructed cases, one bit can preserve the minimum cost
+  at two prices and change an answer on a tie. The
+  [current results guide](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md)
+  adds these two examples, four illustrations and the method and purpose
+  of each of the ten highlighted applications in the
+  [reader guide](README.md#ten-applications-in-order-of-practical-importance).
+  See [the checks, limits and draft corrections](audit/evidence/feedback-and-room-2026-12-29.md).
+
 - [Check whether an exported command can still be recovered](audit/research/wrist-command/RESULTS.md)
   and [test a trained rule in its own feedback loop](audit/research/spiking-readout/RESULTS.md).
   The shortened record needs 31 label values to handle one allowed group

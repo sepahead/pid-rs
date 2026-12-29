@@ -1,10 +1,10 @@
 # Reproduce the command recovery study
 
-Sepehr Mahmoudian · 28 December 2026. Cite the exact commit of this study. [Question, definitions and proofs](RESULTS.md) · [Review](REVIEW.md) · [Software citation](../../../CITATION.cff)
+Sepehr Mahmoudian · 29 December 2026. Cite the exact commit of this study. [Question, definitions and proofs](RESULTS.md) · [Review](REVIEW.md) · [Software citation](../../../CITATION.cff)
 
 The study asks when a reduced table still determines a requested acceleration. Run the checks separately. A plot rebuilt from a table does not show that the simulator ran. A successful replay of saved proof text does not show that a theorem prover ran.
 
-The [complete calculation](../../../output/pdf/mathematical-results-guide-current.pdf#page=246) is on pages 246–268 of the current guide. The online article and those pages use the same source.
+The [complete calculation](../../../output/pdf/mathematical-results-guide-current.pdf#page=246) is on pages 246–268 of the current guide. The online article and those pages use the same source. The [two-world study](FEEDBACK.md) has [separate replay instructions](#repeat-the-two-world-comparison).
 
 ## Start with the retained observations
 
@@ -207,7 +207,7 @@ For the first schedule in each release the script makes an extra unmeasured pass
 
 ## Recreate each diagram
 
-All three diagrams use [one script](figures/draw.py) and the standard library. Run `python3 -IBS figures/draw.py` to compare the drawings with the stored files. Use `python3 -IBS figures/draw.py --write` in a copy to redraw them. Then follow the [reader rendering procedure](../../../reading/reproduction.md) for the web images and the print edition.
+The three command-recovery diagrams use [one script](figures/draw.py) and the standard library. Run `python3 -IBS figures/draw.py` to compare the drawings with the stored files. Use `python3 -IBS figures/draw.py --write` in a copy to redraw them. Then follow the [reader rendering procedure](../../../reading/reproduction.md) for the web images and the print edition.
 
 - `wrist-record.svg` takes the first three steps from both releases in the [observation file](observations.json). It constructs the alternatives and compares them with the [command table](classes.json). A [separate check](practical.json) records the same example.
 - `wrist-labels.svg` computes both command examples and their ranks from the [single-step observations](observations.json). It also uses the [trajectory labels](classes.json), [pair totals](totals.json) and [code comparisons](results.json). The proof of the two general minima is in [the article](RESULTS.md#exactly-how-many-labels) and [the Lean source](ProjectionProof.lean).
@@ -215,3 +215,136 @@ All three diagrams use [one script](figures/draw.py) and the standard library. R
 - `wrist-rejection.svg` uses [the decision comparison](boundary.json) and checks the minima against [the original lag results](results.json). Each bar divides the number of rejected assignments by the total number of assignments in that column.
 
 A match of the vector image bytes does not check the installed fonts, the light and dark web views or the legibility of printed text. Inspect each output. Record the command, versions, exit status, any missing data and the exact revision with new results. Preserve different observations as a new calculation.
+
+## Repeat the two-world comparison
+
+[Read the full result](FEEDBACK.md) · [Guide pages 306–325](../../../output/pdf/mathematical-results-guide-current.pdf#page=306) · [Study decisions](REVIEW.md#two-worlds) · [Answer table](worlds.json)
+
+Use the commands in [the source setup](#prepare-immutable-sources-for-the-executable-checks)
+and [the simulation setup](#recreate-the-recordings). Work from the directory
+containing this document. Keep the script and [file list](files.sha256) from
+the same publication revision. For new calculations use the local executable
+paths `p310`, `p311` and `body` defined above. Use empty output directories.
+The input data need no additional Python packages. The current list has 78 inputs, including the 61 earlier ones. From a clean checkout run
+
+```sh
+python3 -IBS worlds.py --check
+python3 -OIBS worlds.py --check
+python3 -IBS test_worlds.py
+python3 -OIBS test_worlds.py
+python3 -IBS figures/draw_worlds.py
+python3 -OIBS figures/draw_worlds.py
+```
+
+[The validation program](histories.py) reads the [3.10](returns-3.10.0.json)
+and [3.11](returns-3.11.0.json) projections. Files are in sorted key order.
+The key is the version, a two-digit input number and two switch digits.
+Digit one keeps or drops east feedback and digit two does so for west.
+A 1 means present. Each record contains the plan digest, five lists of
+absolute spike times in tenths of a millisecond and 64 ordered rows.
+The seven fields of each row are as follows.
+
+1. Step from 1 to 64.
+2. Five integer spike counts in drive, drive, brake, brake, trim order.
+3. Nine requested accelerations in integer millimetres per second squared.
+   Use alpha, bravo, charlie, each with axes x, y and z. Named fields are
+   positions 0, 1, 3, 4 and 8, counting from zero.
+4. Two current corrections in picoamperes, drive first. A numerical zero
+   can come from either a disabled or an active return.
+5. The new velocity estimates in metres per second on alpha x and charlie z.
+6. Nine applied accelerations in metres per second squared, in request order.
+7. Three true or false saturation indicators, one per drone.
+
+The program checks time windows, sender order, individual and population
+counts in recording replay, units, feedback, route identity, all additions
+and unused axes. For the unmodified plan compare every event and command
+projection with [the earlier study](observations.json). The input responses,
+currents and commands are preserved without the transcript identifiers.
+Run [the recorder](record_returns.py) for the full check of the actual
+message fields, order, requests, replies and closed transcripts. A comparison
+of stored numbers cannot replace that check.
+
+```sh
+extract_revision "$PID_REPO" c03972a37d57e4793e75eb251c0c9c32673d981b library-feedback
+"$p311" -IB record_returns.py run "$app" "$work/switches" \
+    --body "$body" --engines "$p310" "$p311" > "$work/recorded.json"
+for opt in -IB -OIB
+do
+    "$p311" "$opt" record_returns.py read "$app" "$work/switches" > "$work/read.json"
+    cmp "$work/recorded.json" "$work/read.json"
+done
+for opt in -IBS -OIBS
+do
+    "$p311" "$opt" split_returns.py "$work/recorded.json" "$work/files$opt"
+    for version in 3.10.0 3.11.0
+    do
+        cmp "returns-$version.json" "$work/files$opt/returns-$version.json"
+    done
+    "$p311" "$opt" check.py --compiled "$work/library-feedback"
+done
+```
+
+Use a distinct directory if the files exist. A changed binary, release or
+projection needs a separate record. The original source, plan and observation
+hashes are checked before the campaign. The program refuses a different
+body binary in this exact comparison. To test a different build, record
+the changed configuration and the corresponding test in a new revision.
+Keep the existing observations. Recording identifiers can change. Matching
+identifiers are not the test. The complete file-table digest of the local
+80-run campaign was
+`94fca729bdba2a6c04b5af97c658653302b56a1e6338f603f642954c63e64da4`.
+The [two validated projections](split_returns.py) combine to the stable
+canonical output of the run and both reads, SHA-256
+`bf855cf47a5a1d1636d90c8072ed56741e49441902a24f870d2381cddda0a6c2`.
+The compact public files are sufficient for the finite analysis. The
+private transcripts are not included. Running the simulations creates
+new transcripts.
+
+**Optional earlier recording check.** With either complete parent
+campaign supplied as `parent`, run
+`"$p311" -IB record_returns.py parent "$app" "$parent"` and repeat
+with `-OIB`. It checks all twenty 64-step runs in the supplied directory
+and skips the separate single-step controls. Compare [the parent
+driver](runs.py) on the full supplied campaign before using its subset.
+The projection of twenty runs in the original comparison had SHA-256
+`49752021554ab320fdf0afdb6985717c797aa0b2ebcf905fee9a377a3bb3e267`.
+
+**How to read the output.** Each entry under `builds` in
+[worlds.json](worlds.json) contains three tables.
+
+* [destinations](destinations.py) groups the scheduled queries by the
+  surviving fields. It compares all conflicting pairs with a direct lookup.
+* [returns](changes.py) gives changes per input and the first step of
+  a change in the other world. Rows under `traces` use the first five
+  fields defined above. Changes in spike time, count, command and applied
+  acceleration are different tests. `other-1` means the opposite link
+  stays enabled. `other-0` means it stays disabled.
+* [switches](switches.py) gives ordered triples of distinct records,
+  wrong guesses and refusals. Use east, west and the two together.
+  A history is the sequence of named requests through the given step.
+  The six pairs are 11/01, 11/10, 11/00, 01/10, 01/00 and 10/00.
+  `null` in a comparison means no difference through step 64. Products
+  are numerator and denominator. For the cumulative quantities the order
+  is east, west, joint, either. For the atoms it is shared, unique east,
+  unique west, synergy. Take the natural log of a product, then divide by
+  the number of cases, four for one input and forty for all ten.
+  `E` and `W` in a choice give the world to record on inputs 00 to 09.
+
+[The Rust client](histories.rs) processes one history at a time for each
+of four settings. Its two constructed controls follow the 1,280 measured
+tables. [The reader](rust_history.py) compares every labelled local value,
+average and mutual information with the products, using decimal logarithms
+with 60 significant figures and the [declared tolerance](rust-history-plan.md).
+In the reference run the ordered client input and output had respective
+SHA-256 values `9214787cc9f69eec6e0d46d0083ad338bc05f984dcdf59e7d3e111ad66e928f3`
+and `4ffa2e15a97533754e7eaa66201a30a8ab16cf330c4f424c20602e440fb682cd`.
+The binary64 text can depend on the platform. Keep the numerical checks.
+The ordinary and optimized checks have the same acceptance tests.
+
+**Figures.** [The drawing program](figures/draw_worlds.py) reads only
+the two validated projections, plans and calculation with their local
+dependencies. Add `--out PATH` to create three drawings in a new folder.
+Compare them with [the feedback paths](figures/world-returns.svg),
+[the settings](figures/switch-histories.svg) and [the first differing
+commands](figures/earliest-fields.svg). Use the [publication instructions](../../../reading/reproduction.md)
+for the web and print formats.

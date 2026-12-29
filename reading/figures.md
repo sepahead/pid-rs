@@ -12,7 +12,7 @@ Match means equality to one fixed observation. Implication means that every case
 
 ## [Can a good copy make a poor controller?](pictures-feedback.md)
 
-CREBAIN simulates a drone. The NEST simulator supplies spikes, the firing events of model neurons. First recover a requested acceleration from an exported table. Then train a rule to copy commands. A correct record, a close copy and a small position error are three different objectives.
+CREBAIN simulates a drone. The NEST simulator supplies spikes, the firing events of model neurons. Recover a requested acceleration from a table. Trace how two simulated worlds can affect each other through a controller. Then train a rule to copy commands. A correct record, a close copy and a small position error are three different objectives.
 
 ## [How do counts give individual contributions?](pictures-counts.md)
 

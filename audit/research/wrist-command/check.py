@@ -14,7 +14,7 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 VERSION = "1.91.1"
 SOURCE = "88f656ee095b856045b542156400acfb702e547736aa19ac3b32b650f486c1c4"
-ROSTER = "39f6a9e47573874d55b6b5eef7684be46482dbdc078c717f1c42cda8840e72cb"
+ROSTER = "2d68e88f905b93be25a78e9befa6fdc921e70b2335abbc5ea95a0e49673b80df"
 
 
 def need(ok, reason):
@@ -98,6 +98,16 @@ def reader():
     need(script("limits.py") == b"Boundary files and hostile tests only. No external tool executed.\n",
          "boundary reader")
     print("Three figures and the six timing summaries agree. No fresh timings or simulations.")
+    exact("worlds.py", "worlds.json")
+    controls = script("test_worlds.py")
+    need(controls == (b"17 altered runs, 2 address and 4 inventory failures. Tie, clipping and sign controls.\n"
+                      b"15 altered totals and decisions rejected.\n"), "return comparison rejections")
+    pictures = script("figures/draw_worlds.py").decode().splitlines()
+    need(pictures == [name + " " + digest((HERE / "figures" / (name+".svg")).read_bytes())
+                      for name in ("world-returns", "switch-histories", "earliest-fields")],
+         "changed two-world figure")
+    print("Three feedback figures. All 80 projections, 32 subsets, 1024 choices and 38 rejection tests.")
+
     print(text.decode().strip())
 
 
@@ -140,6 +150,12 @@ def compiled(archive, temp):
     from decision import rust_check
     rust_check(data.decode(), json.loads((HERE / "results.json").read_bytes()))
     print("34 comparisons. Rust.txt byte match:", data == (HERE / "Rust.txt").read_bytes(), digest(data))
+    execute("rustc", *flags, "-Dwarnings", "-Coverflow-checks=on", "-O",
+            HERE / "histories.rs", "-o", "history")
+    stats = script("rust_history.py", temp / "history")
+    first = b"1282 inputs, 7692 records, 99996 numbers, 10 reader and 3 client rejections."
+    need(stats.splitlines()[0] == first and len(stats.splitlines()) == 3, "new client scope")
+    print(stats.decode(), end="")
     flags = ["--edition=2021", "-Dwarnings", "-Coverflow-checks=on", HERE / "search.rs"]
     execute("rustc", *flags, "--test", "-o", "tests")
     tests = execute(temp / "tests", "--test-threads=1")

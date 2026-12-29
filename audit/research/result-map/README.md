@@ -7,6 +7,15 @@ is the variable to explain. A source is an input. An atom is the part of
 the information assigned to a source combination after removing lower
 contributions. Its meaning depends on the measure.
 
+**Two starting examples.** Can we tell which of two feedback paths were
+active in a simulation? [A calculation from command histories](../wrist-command/FEEDBACK.md)
+explains why using both records can reduce errors even when the shared-exclusions
+atom for information available only from both is zero. See [pages 306–325](../../../output/pdf/mathematical-results-guide-current.pdf#page=306).
+For a smaller example, [start with light and motion](ROOM.md) on
+[pages 326–330](../../../output/pdf/mathematical-results-guide-current.pdf#page=326).
+Compute two different fractions from the same sixteen cases and compare
+the costs of a missed occupant and a false alarm.
+
 For categorical observations, [Makkeh, Gutknecht and Wibral](https://doi.org/10.1103/PhysRevE.103.032149)
 use a union of match events. [Schick-Poland and colleagues](https://arxiv.org/abs/2106.12393)
 extend the formulation with measure theory. [Ehrlich and colleagues](https://doi.org/10.1103/PhysRevE.110.014115)

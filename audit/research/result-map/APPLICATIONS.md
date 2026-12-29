@@ -1,6 +1,6 @@
 # Which applications changed a decision?
 
-Sepehr Mahmoudian · 28 December 2026. Cite the exact commit and the
+Sepehr Mahmoudian · 29 December 2026. Cite the exact commit and the
 [software](../../../CITATION.cff). The [ten applications](../../../README.md#ten-applications-in-order-of-practical-importance)
 rank uses. The [ten mathematical results](../../../README.md#ten-mathematical-results-and-what-they-let-us-decide)
 rank explanations. A result can contribute to several applications. A
@@ -57,6 +57,18 @@ mathematical choices.
    refusals than the count test. Direct enumeration suffices. Use the
    intact recordings when possible. The simulator logs showed no such
    substitution. There is no estimate of the field failure rate.
+
+   **Which fields are worth saving?** In a [second experiment](../wrist-command/FEEDBACK.md)
+   the commands reach two simulated worlds. We asked which of two feedback
+   links were on. With the input known, a reader using one fixed side
+   misses at least 12 of 40 settings. A reader using both misses ten.
+   Recording the two switches directly would remove the uncertainty.
+   [G8](SCOPE.md#g8) explains why the shared-exclusions contribution for
+   information available only together is zero in every case. The more
+   informative side depends on the input. Counting also gives that result.
+   Of five command fields, two suffice for the final distinction.
+   A third avoids six delays. These are results on the tested histories.
+   Neither a learned world model nor a change to the protocol was required.
 2. **Choose a readout.** A readout turns spike counts into a command.
    [Testing each rule in control](../spiking-readout/RESULTS.md) gave a
    practical reason to change the test for selecting a rule. The
@@ -178,6 +190,13 @@ other problems test the checkers. These numbers do not add to the
 [103 selected statements](README.md#how-to-count-the-results).
 No count measures the fraction of all possible mistakes excluded.
 Read the exact hypotheses before using any conclusion.
+
+The [two-world calculation](../wrist-command/REPLAY.md#repeat-the-two-world-comparison)
+uses G8 and J6 and the original definition of categorical shared
+exclusions. It adds finite tests on simulated records. The
+[room calculation](ROOM.md) uses sixteen constructed cases. Neither adds
+a formal declaration to these totals. There is no new sampling guarantee
+for the switch comparisons or the room decisions.
 
 The five entries below group several checks by the question they answer.
 
@@ -302,9 +321,11 @@ now gives the correct origin of the fourteen tables.
 Use the [reproduction commands](../../../reading/reproduction.md) and
 the [guide checks](../../../scripts/README.md#reader-guide). The
 [previous review](../../evidence/web-and-print-2026-12-27.md)
-covers the 245-page edition. The present results guide has 305 pages.
+covers the 245-page edition. The present results guide has 330 pages.
 Pages 246–268 explain the recovery calculation. Pages 269–305 explain
-the control test. The [foundations guide](../../../MATHEMATICAL_FOUNDATIONS_2026_11.md)
+the control test. Pages 306–325 trace the feedback links. Pages 326–330
+compare the two probabilities in the room example. See the [later review](../../evidence/feedback-and-room-2026-12-29.md).
+The [foundations guide](../../../MATHEMATICAL_FOUNDATIONS_2026_11.md)
 retains its own 33 pages. Compare the [registered inputs](../../formal/latex/mathematical-results-guide-current/edition.json)
 and printed pages after rebuilding. The visible revision dates differ
 from the fixed times used for reproducible rendering.

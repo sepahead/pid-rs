@@ -24,7 +24,7 @@ FIGURES = "audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide"
 REUSED = "audit/formal/latex/figures/real-occupancy-sensors/signed-cancellation"
 STEMS = ("current-versus-proposed", "measurement-to-estimand", "placement-evidence-funnel")
 VALIDATOR_SHA = "c4cfd2e1f267ca4db5ef83de7faed8363a7fe68662de1c3c4dad69a54c8e5197"
-FILTER_SHA = "769390a0e6b459eac1ac198e76011241cdd28e694a663e3cdac5381aa4b65d6f"
+FILTER_SHA = "e1d673361cf85721e21a26d6e0f92d7f2a1e814800044f78d34d7b9f4504bea2"
 START = b"""  python3 -I -B - "$FIGURE_MANIFEST" "$FIGURE_DIR" "$ROOT" <<'PY'
 """
 END = b"\nPY\n}\n\nvalidate_figure_assets\n"

@@ -21,6 +21,8 @@ The [evidence by statement](audit/research/result-map/SCOPE.md) gives the limits
 of each check. Use the [worked formal examples](audit/research/result-map/USES.md)
 to compare the statements that passed with the changes that failed.
 
+- [Which commands tell us whether feedback was active?](reading/worlds.md) · [Study and limitations](audit/research/wrist-command/FEEDBACK.md) · [Repeat the 80 runs](audit/research/wrist-command/REPLAY.md#repeat-the-two-world-comparison)
+- [How can a wrong probability still give a useful answer?](reading/room.md) · [Check the sixteen constructed cases](audit/research/result-map/ROOM.md)
 - [Can we recover the spike labels?](audit/research/partition-agreement/README.md)
 - [Which forecasts helped on recordings of brain activity?](audit/research/recorded-imaging/README.md)
 - [Can a contrast label replace a relaxation-time label in 7 tesla brain scans?](audit/research/recorded-imaging/quantitative/README.md) · [What if the acquisition changes?](audit/research/recorded-imaging/quantitative/transfer/README.md)

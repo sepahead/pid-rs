@@ -1,34 +1,34 @@
-# Mathematical results guide
+# Earlier links and corrections
 
-**Sepehr Mahmoudian · Revised 28 December 2026**
+Sepehr Mahmoudian · Revised 29 December 2026
 
-If two sensors report different labels for the same cases, could a change of names fix the discrepancy? Suppose four cases have original labels A, A, B and C. Their codes are 7, 7, 9 and 9. A dictionary can send 7 to A. It cannot send 9 to both B and C. Even the best dictionary gets at least one of the four cases wrong.
+**[Open the current Mathematical results guide](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md)** · **[Same text in print](output/pdf/mathematical-results-guide-current.pdf)**
 
-**[Work through the definitions](MATHEMATICAL_FOUNDATIONS_2026_11.md)** · **[Current results and applications](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md)** · [All figures](reading/figures.md)
+Earlier reports and bookmarks point here. The section titles below preserve
+those links. Use the current guide for the statements, examples and checks.
+The [foundations](MATHEMATICAL_FOUNDATIONS_2026_11.md) give the definitions
+and longer arguments for the first studies.
 
-A **one-to-one pairing** uses each label at most once on each side. A **prediction** gives one answer for each code. It can reuse an answer for different codes. For example, split A into 7 and 8 and give B and C their own codes. All original labels are then recoverable by prediction. No one-to-one pairing recovers both copies of A.
+## 1. Reading conventions and semantic firewall
+
+The earlier heading describes a precaution. A result about one mathematical
+definition carries over to another only if an argument justifies that step.
+[Compare the methods](reading/methods.md). For example, changing a name and
+combining two distinct labels can have different consequences. [Check both
+operations on a robot record](reading/robot.md).
 
 ![A merge loses a distinction. A split allows recovery in one direction. A change of names alone loses none of the four cases.](assets/figures/renaming.png)
 
 [![Zoom in](assets/zoom.svg)](https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/renaming.png) A merge loses a distinction. A split allows recovery in one direction. A change of names alone loses none of the four cases. [Original figure](audit/research/partition-agreement/figures/renaming.svg)
 
-**What counts as evidence?** The example is constructed. The [robot comparison](reading/robot.md) counts 47 recorded transfers. The full table answers both questions by counting. The [new bound](reading/labels.md) addresses a different situation. Only two information summaries remain and we want an upper limit on the best pairing error. A limit above the tolerance cannot prove failure.
-
-## 1. Reading conventions and semantic firewall
-
-The earlier term **semantic firewall** means that every transfer of a result between methods needs an argument. Before asking which method is better, fix the observation, target, available inputs and cost of a wrong decision. Then ask which quantity each method measures.
-
-**Partial information decomposition** (PID) divides information about a target into contributions from different groups of inputs. A **source** is one input. A **target** is the quantity to predict. The categorical shared exclusions of [Makkeh, Gutknecht and Wibral](https://arxiv.org/abs/2002.03356v5) apply a matching rule to one reference observation. Each group requires every input in it to match. The rule accepts at least one matching group. A row is counted once even if two groups match. Compare the chance of the reference target before and after the match.
-
-For example, consider two independent fair switches. Each pair of settings has probability one quarter. Let the target give both settings in order. With reference 00, either switch matches in 00, 01 and 10. Only 00 has the required target. Its chance rises from one quarter to one third. The ratio is four thirds. The shared amount is the natural logarithm of this ratio, in nats. The joint probability makes the example exact. It says nothing about how many trials are needed to estimate the result.
-
-The continuous density formula of Ehrlich and colleagues uses specified reference measures and scales. The minimum specific information of Williams and Beer and the optimization of Bertschinger, Rauh, Olbrich, Jost and Ay are distinct definitions. The nearest-neighbour method of Kraskov, Stögbauer and Grassberger estimates mutual information. The [comparison of five methods](MATHEMATICAL_FOUNDATIONS_2026_11.md#five-distinct-lanes) states their inputs, operations and assumptions. Use the [corrected diagram](reading/pictures-methods.md) for this comparison. The earlier picture could suggest that an equality is impossible. A particular equality requires its own proof.
-
 ### Lattice positions versus audit coordinates
 
-A rule is weaker than a second rule if every match permitted by the second also satisfies the first. The rules form a **lattice**. Each pair has a greatest common lower rule and a least common upper rule. A **cumulative value** includes the contributions from all rules below it and its own contribution. An **atom** is the part that remains after subtracting the individual contributions strictly below the rule, once each.
-
-For each rule, keep the cumulative value and the atom. Each has an informative part, a misinformative part and their signed difference. These are six related quantities per rule. The earlier term **audit coordinate** means one of those six quantities at a specified rule.
+A position is a rule for matching inputs. The order tells us which rules
+imply others. The report stores six numbers per rule. It gives a cumulative
+value and an individual contribution. For each it stores the informative
+part, the misinformative part and their difference. Three inputs give
+18 rules and 108 numbers. With four inputs start with 168 monotone
+true or false functions. Remove the two constants to get 166 rules.
 
 ![Three inputs have 18 rules and six reported quantities per rule. Four inputs have 168 monotone rules before removing the two constant answers.](assets/figures/audit-coordinate-crosswalk.png)
 
@@ -38,27 +38,9 @@ The [counting argument](MATHEMATICAL_FOUNDATIONS_2026_11.md#lattice-positions-ve
 
 ## 2. Result map
 
-For a decision with a physical consequence, start with the
-[command that a simulator received](reading/recovery.md) or
-[what happened when an imitation rule took control](reading/readout.md).
-The first asks which records suffice to recover a command. The second
-tests a training objective derived from the disagreement bound. Read
-the [application comparisons](audit/research/result-map/APPLICATIONS.md)
-for the assumptions and simpler rules.
-
-The [complete foundations](MATHEMATICAL_FOUNDATIONS_2026_11.md#2-result-map) give the nine original questions, the six related studies, assumptions, calculations, sources and limitations. The [current statement guide](reading/scope.md) groups 103 selected statements by question. The project gives derivations for 99, including 12 also labelled as prior work. There is no verified total of distinct results across all reports. Use the [reading index](READING_INDEX.md) for the individual reports.
-
-| What do you need to decide? | Start here |
-|---|---|
-| Which contribution can be negative? | [Matching and subtraction](reading/start.md) |
-| Do observed proportions approach the intended value? | [Finite alphabets](MATHEMATICAL_FOUNDATIONS_2026_11.md#32-fixed-finite-alphabet-plug-in-convergence) and [a change of support](MATHEMATICAL_FOUNDATIONS_2026_11.md#33-support-change-tolerant-averaged-sx-continuity) |
-| Can observations share input rows? | [Dependence groups](MATHEMATICAL_FOUNDATIONS_2026_11.md#41-dependency-color-concentration) |
-| Is the sign exact for the supplied counts? | [Integer products, signs and error limits](reading/precision.md) |
-| What if the inputs have three components? | [Which entries use the third component](reading/counts.md) |
-| What does the program round? | [Arithmetic on stored values](MATHEMATICAL_FOUNDATIONS_2026_11.md#52-represented-binary64-and-quantizer-assurance) |
-| What happens at a tied neighbour distance? | [Neighbour counts and the boundary of the proof](reading/methods.md) |
-| Can we replace categories by shrinking regions? | [The conditions and a counterexample](#a-proved-population-level-transfer-and-why-it-stops-there) |
-| What does a short sequence of rows measure? | [The two denominators in the row experiment](MATHEMATICAL_FOUNDATIONS_2026_11.md#71-a-row-experiment-whose-mean-approaches-an-mgw-atom) |
+- [Browse the mathematical questions](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) or [start with the room example](reading/room.md).
+- [Find a proof and its scope](reading/scope.md) or [check the application comparisons](audit/research/result-map/APPLICATIONS.md).
+- [Find an individual report](READING_INDEX.md) or [repeat a calculation](reading/reproduction.md).
 
 ### A proved population-level transfer, and why it stops there
 

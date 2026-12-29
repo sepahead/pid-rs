@@ -1,11 +1,31 @@
 # Session handoff for pid-rs
 
-Updated 28 December 2026 by project date. Start with the [reader guide](README.md), the [current results](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) and [instructions for contributors](AGENTS.md). Use the [method catalog](METHODS.md) for definitions and the [assurance registry](audit/evidence/assurance-registry.json) for decisions about specific claims.
+Updated 29 December 2026 by project date. Start with the [reader guide](README.md), the [current results](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) and [instructions for contributors](AGENTS.md). Use the [method catalog](METHODS.md) for definitions and the [assurance registry](audit/evidence/assurance-registry.json) for decisions about specific claims.
 
 ## Start here
 
+For the fixed sensor comparison, start with the
+[drone test and three earlier missed errors](audit/evidence/feedback-and-room-2026-12-29.md#the-drone-test).
+Run the [source, observation and PDF comparison](scripts/README.md#galadriel-placement-checks).
+Check the two targets separately. The five atoms that account for
+the extra information include the term unique to audio. The error
+counts come from the same 64 constructed rows.
+
+The [reader comparison](audit/evidence/feedback-and-room-2026-12-29.md)
+covers the corrections and negative tests of 29 December. The
+[feedback study](audit/research/wrist-command/FEEDBACK.md) asks when
+a record first distinguishes settings. It adds 80 simulated histories
+under a declared study design. For each of ten inputs and each release,
+compare four settings. Every setting has one record at that input.
+Recheck [the calculation](audit/research/wrist-command/REPLAY.md#repeat-the-two-world-comparison)
+before changing the controller or the record format. A record of the
+switches would answer a different, simpler question. CREBAIN and the
+Neuro-Cybernetic Protocol software can contain bugs. The [small room example](audit/research/result-map/ROOM.md)
+uses constructed counts. Both examples reuse earlier mathematics.
+Neither changes the number of selected statements.
+
 Read the [applications and corrections](audit/research/result-map/APPLICATIONS.md)
-for this 305-page edition. The [command](audit/research/wrist-command/REPLAY.md)
+for this 330-page edition. The [command](audit/research/wrist-command/REPLAY.md)
 and [control](audit/research/spiking-readout/REPLAY.md) checks have
 different models, recordings and decisions. The [additional proof checks](audit/research/result-map/decisions/REPLAY.md)
 test individual logical steps. They do not prove the physical model
@@ -53,7 +73,7 @@ link the assumptions, prerequisite statements, comparisons and limitations.
    prediction or imaging performance.
 4. Repeat the [reader checks](scripts/README.md#reader-guide) in ordinary
    and optimized Python. Inspect the final source and figures against the
-   305-page guide, including pages 51, 123 and 175 with [two observed
+   330-page guide, including pages 51, 123 and 175 with [two observed
    extraction orders](audit/evidence/web-and-print-2026-12-27.md).
    Compare the eight human rows on page 142 using
    [the frequency calculation](audit/research/recorded-imaging/printed.py).

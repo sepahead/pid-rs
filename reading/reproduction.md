@@ -44,10 +44,40 @@ The reader checks source and image identity, dimensions, opaque colour
 channels, file structure, captions and button destinations. A button under
 a figure opens the large image **on main**. For an exact older revision use
 the local preview or its path in that revision, since main can change.
-Browser zoom enlarges the picture. The view on a light and a dark page uses
-the same background inside the drawing. A fixed background prevents dark
-letters from disappearing against a dark page. The vector source remains
-available for larger magnification.
+Browser zoom enlarges the picture. The gallery and large views have a
+fixed light background. The root reader guide also offers a separate dark
+vector drawing for each of its eight illustrations. Its button opens the
+same light large view in both themes. Reproduce the dark drawings with
+`python3 -IBS scripts/render-dark-readme-figures.py`. Repeat with
+`--check` to compare all eight byte for byte.
+
+## Repeat the four opening calculations
+
+For the command and controller examples, use the [command check](../audit/research/wrist-command/REPLAY.md)
+and [control check](../audit/research/spiking-readout/REPLAY.md).
+For the three additional drawings of the two simulations,
+[read the switch experiment](../audit/research/wrist-command/REPLAY.md#repeat-the-two-world-comparison).
+The instructions distinguish recomputing from saved records, drawing
+from totals and running the simulators. The three switching diagrams
+share the same 80 runs.
+
+The [light and motion example](../audit/research/result-map/ROOM.md) is constructed.
+From the repository root run
+
+```sh
+for opt in -IBS -OIBS; do
+  python3 "$opt" audit/research/result-map/room.py || exit 1
+  python3 "$opt" audit/research/result-map/articles.py || exit 1
+done
+```
+
+The first command reads the four pairs of counts in the script. It
+derives and compares the stored table and drawing. To produce both
+in a new directory add `--out PATH` to that command. The only other
+drawing code it loads is the [shared vector writer](../audit/research/symmetric-response/figures/draw.py).
+The second command checks the order, text, pictures and links of the
+four articles against pages 246–330 in the print input. It cannot
+establish the truth of a claim repeated in all formats.
 
 ## Recreate the large images
 

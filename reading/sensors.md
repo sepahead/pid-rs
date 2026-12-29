@@ -12,7 +12,7 @@ Compare additional readings at the same cost. Separate absent measurements from 
 
 I rank a change to a working reader first, then a direct test of training in a feedback loop. Next come storage, faults and checks on the numbers. These ranks express a judgement. No study establishes a performance record.
 
-**1. Recover a command.** The [CREBAIN study](../audit/research/wrist-command/RESULTS.md) led to a check against complete recordings. We found no mixed steps there. Allow one of four groups to change in an exported table. Among 186 possible inputs to the simulated controller, the last five command bits left 48 conflicting pairs of rows. A different five-bit label left none. See J6–J8 and pages 246–268.
+**1. Recover a command.** The [CREBAIN study](../audit/research/wrist-command/RESULTS.md) led to a check against complete recordings. No mixed steps appeared. Allow one of four groups to change on export. In 186 possible rows, the last five command bits left 48 conflicting pairs. Another five-bit label left none. See J6–J8 and pages 246–268. For [two worlds](../audit/research/wrist-command/FEEDBACK.md) see G8 and pages 306–325.
 
 **2. Test the controller.** With [sensor gaps](../audit/research/spiking-readout/RESULTS.md), two rules made 552 and 580 imitation errors on the same 3,240 decisions. In control the first gave worse position error at all 12 starts. The mean root mean square errors were 2.561 and 2.472 metres. A sign rule gave 2.257. Minimizing the G2 bound and counting errors selected the same rule in training. See G14–G15 and pages 269–305.
 

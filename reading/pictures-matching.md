@@ -6,6 +6,12 @@ Match means equality to one fixed observation. Implication means that every case
 
 An **input** is a reading. The **target** is the quantity to predict. Partial information decomposition (PID) separates information into contributions from groups of inputs. Here **MGW** names the categorical shared exclusions of [Makkeh, Gutknecht and Wibral](https://arxiv.org/abs/2002.03356v5). Match every input in at least one group. Count each matching case once. A **nat** uses natural logarithms. A **bit** as an information unit uses logarithms to base two. A **signed atom** is an individual contribution that may be negative. For an example see [one calculation in four cases](start.md).
 
+## Can we use light or motion to decide if a room is occupied?
+
+![On and quiet occurs in three of sixteen constructed cases. Two of these three include a person. Light on or no motion matches fourteen cases, five with a person. If a miss and a false alarm have the same cost, these two fractions give opposite decisions.](../assets/figures/room-match.png)
+
+[![Zoom in](../assets/zoom.svg)](https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/room-match.png) On and quiet occurs in three of sixteen constructed cases. Two of these three include a person. Light on or no motion matches fourteen cases, five with a person. If a miss and a false alarm have the same cost, these two fractions give opposite decisions. [Original figure](../audit/research/result-map/figures/room-match.svg) · [Read the study](../audit/research/result-map/ROOM.md)
+
 ## Does one match imply another?
 
 ![A digit 1 means that an input equals its reference value. If both inputs match, at least one matches. Patterns 01 and 10 disprove the reverse implication.](../assets/figures/event-order.png)

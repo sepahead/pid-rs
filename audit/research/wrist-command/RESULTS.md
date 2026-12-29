@@ -1,12 +1,12 @@
 # Can we recover the acceleration a simulator requested?
 
-Sepehr Mahmoudian · 28 December 2026. Cite the exact commit of this study and the [software](../../../CITATION.cff).
+Sepehr Mahmoudian · 29 December 2026. Cite the exact commit of this study and the [software](../../../CITATION.cff).
 
 **Keep the original recording. Export each complete row with its run, step and sources.** A simplified table can give the same four numbers for two different commands. We constructed this ambiguity from a working simulation. We found no such error in the original recordings. The [CREBAIN reader](https://github.com/sepahead/crebain/blob/9e72281f0f6dd298504c757b8b61243d8f93b325/docs/NATIVE_NCP_SIMULATION.md#export-complete-rows-for-analysis) now checks an offline table against those recordings. This needs no extra command bits in the live system.
 
 **If only selected numbers survive** and every command must be recovered, the answer changes. Allow arbitrary replacement in one specified group. With only the clean command available to compute an extra label, five extra bits suffice for this neural model. Which five matters. Keeping the last five command bits can hide a difference of 3.2 metres per second squared. We reproduced the two clean commands with the neural simulator. The earlier example with a difference of 6.4 uses a wider range of counts. This neural model excludes one of its commands **at the required inputs**.
 
-**Scope.** We knew the earlier example before the study. This is a retrospective analysis. An artificial intelligence assistant developed arguments, wrote code and checked outputs. Other runs of the assistant challenged the work. They shared inputs and a host. No independent human replication or hardware test is claimed.
+**Scope.** We knew the earlier example before the study. This is a retrospective analysis. An artificial intelligence assistant developed arguments, wrote code and checked outputs. Other runs of the assistant challenged the work. They shared inputs and a host. No independent human replication or hardware test is claimed. CREBAIN and the Neuro-Cybernetic Protocol software are evolving research tools. They can share bugs across runs.
 
 [Reproduce the study](REPLAY.md) · [Review and limits](REVIEW.md) · [Numerical tables](results.json) · [Proof checks](ProjectionChecks.lean) · [Practical checks](PolicyChecks.lean)
 
@@ -28,7 +28,7 @@ A known step can help. It does not always suffice without the plan. At step 2 of
 
 Time matters when a table combines different streams. The [LatestTime policy in Robot Operating System 2](https://github.com/ros2/message_filters/blob/954ae02c9e100b42a33c9313f638179f0428a135/include/message_filters/sync_policies/latest_time.hpp#L28-L38) can reuse an earlier value. [Wu, Li, Zhan and Guan](https://doi.org/10.1109/TCAD.2024.3446709) analyse that policy. [Grafana](https://grafana.com/docs/grafana/latest/visualizations/panels-visualizations/query-transform-data/expression-queries/) can fill a gap with the previous sample. These operations are useful when the time of each observation is clear. A problem arises if someone removes this information and treats all entries as current.
 
-These examples establish a mechanism. They supply no incidence rate here. We have no evidence that a consumer used either operation on these recordings. The CREBAIN experiment has synchronized steps. A test replaced a decoded response step with a wrong one. Both worlds skipped the update. A separate edit to the stored command failed the replay check. The ambiguity concerns a possible **later export** with less evidence. It requires no wireless interference or physical sensor failure.
+These examples establish a mechanism. They supply no incidence rate here. We have no evidence that a consumer used either operation on these recordings. The CREBAIN experiment has synchronized steps. A test replaced a decoded response step with a wrong one. Both worlds skipped the update. A separate edit to the stored command failed the replay check. The ambiguity concerns a possible **later export** with less evidence. It requires no wireless interference or physical sensor failure. The [two-world experiment](FEEDBACK.md) asks a different question. Feedback from one simulation can change a request in the other. When a table combines worlds, keep the world as well as the name of the part. Save the feedback settings explicitly.
 
 ## From spikes to the integer in the table
 

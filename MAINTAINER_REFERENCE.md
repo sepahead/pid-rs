@@ -527,7 +527,7 @@ scripts/check-mathematical-results-guide-pdf.sh --cross-toolchain
 scripts/check-numerical-assurance-pdf.sh --exact  # represented-binary64 assurance, 23 pages
 scripts/check-numerical-assurance-pdf.sh --cross-toolchain
 scripts/check-numerical-assurance-pdf-self-test.sh  # 1 contract + 3 accepted + 44 hostile controls
-python3 -IBS scripts/check-placement-subsets.py --self-test  # 16 subsets, six orders, 19 refusals
+python3 -IBS scripts/check-placement-subsets.py --self-test  # 16 subsets, six orders, 19 original and 17 additional refusals
 python3 -OIBS scripts/check-placement-subsets.py --self-test
 scripts/check-pid-sensor-placement-and-galadriel-guide-pdf.sh --exact  # also tests labels and imports
 scripts/check-pid-sensor-placement-and-galadriel-guide-pdf.sh --cross-toolchain

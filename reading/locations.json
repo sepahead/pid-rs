@@ -33,6 +33,9 @@
   "README.md": [
     "article",
     [
+      "audit/research/result-map/figures/room-match.svg",
+      "audit/research/wrist-command/figures/world-returns.svg",
+      "audit/research/wrist-command/figures/switch-histories.svg",
       "audit/research/partition-agreement/figures/robot-labels.svg",
       "audit/research/partition-agreement/figures/renaming.svg",
       "audit/research/categorical-decoded-inversion/figures/small-sign.svg",
@@ -328,6 +331,12 @@
       "audit/research/result-map/research-decisions.svg"
     ]
   ],
+  "audit/research/result-map/ROOM.md": [
+    "article",
+    [
+      "audit/research/result-map/figures/room-match.svg"
+    ]
+  ],
   "audit/research/robot-wrist-copied-target/README.md": [
     "article",
     [
@@ -403,6 +412,14 @@
     "print",
     [
       "audit/research/two-source-synergy-bound-example/support-bounds.svg"
+    ]
+  ],
+  "audit/research/wrist-command/FEEDBACK.md": [
+    "article",
+    [
+      "audit/research/wrist-command/figures/world-returns.svg",
+      "audit/research/wrist-command/figures/switch-histories.svg",
+      "audit/research/wrist-command/figures/earliest-fields.svg"
     ]
   ],
   "audit/research/wrist-command/RESULTS.md": [

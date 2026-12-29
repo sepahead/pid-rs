@@ -146,6 +146,7 @@ validate_pdf() {
 
   for flags in -IBS -OIBS; do
     python3 "$flags" "$LABEL_CHECK" "$candidate" --self-test
+    python3 "$flags" "$SUBSET_CHECK" --self-test --pdf "$candidate"
   done
   LC_ALL=C pdfinfo "$candidate" >"$info"
   grep -Eq '^Pages:[[:space:]]+49$' "$info" || {
@@ -275,6 +276,22 @@ validate_pdf() {
   }
 
   LC_ALL=C pdftotext -layout "$candidate" "$text"
+  # These paragraphs can wrap. Keep each complete sentence on the reviewed page.
+  python3 -IBS - "$text" <<'PY'
+from pathlib import Path
+import sys
+pages = Path(sys.argv[1]).read_text(encoding="utf-8").split("\f")
+for page, passage in (
+    (3, "Document revision: 29 December 2026"),
+    (5, "Compare only runs with the same input and simulator release."),
+    (5, "Among five command fields, two preserved all distinctions available at the end."),
+    (5, "Three were necessary to see them as early as possible."),
+    (5, "This result covers ten inputs, four settings and two simulator releases."),
+    (5, "Neither changes the Galadriel inspection below."),
+):
+    if " ".join(pages[page-1].split()).count(passage) != 1:
+        raise SystemExit(f"missing or repeated text on page {page}: {passage}")
+PY
   for sentinel in \
       'Current Galadriel does not use PID for placement' \
       'The fixture has three ordered one-column sources and two targets' \
@@ -641,6 +658,8 @@ for page_number, page in enumerate(reader.pages, start=1):
             fail(f"page {page_number} link action is {action_type}")
 
 required_uris = {
+    "https://github.com/sepahead/pid-rs/blob/main/audit/research/wrist-command/RESULTS.md",
+    "https://github.com/sepahead/pid-rs/blob/main/audit/research/wrist-command/FEEDBACK.md",
     "https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf",
     "https://proceedings.mlr.press/v202/covert23a.html",
     "https://github.com/sepahead/pid-rs/blob/main/PID_ALTERNATIVES_AND_INCREMENTAL_VALUE.md",

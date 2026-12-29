@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate deterministic NCP Midnight Prussian Sapphire dark README SVGs.
 
-Reads the 5 existing thesis-light README figures under audit/research/ without
+Reads the eight light README figures under audit/research/ without
 modifying them and writes byte-exact dark counterparts under assets/figures/dark/.
 Handles both #RRGGBB hex attributes and Cairo/Poppler percentage rgb(...) values.
 
@@ -21,6 +21,18 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "assets" / "figures" / "dark"
 
 FIGURES: tuple[tuple[str, str], ...] = (
+    (
+        "audit/research/result-map/figures/room-match.svg",
+        "assets/figures/dark/room-match-dark.svg",
+    ),
+    (
+        "audit/research/wrist-command/figures/world-returns.svg",
+        "assets/figures/dark/world-returns-dark.svg",
+    ),
+    (
+        "audit/research/wrist-command/figures/switch-histories.svg",
+        "assets/figures/dark/switch-histories-dark.svg",
+    ),
     (
         "audit/research/partition-agreement/figures/robot-labels.svg",
         "assets/figures/dark/robot-labels-dark.svg",

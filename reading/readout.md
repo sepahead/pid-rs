@@ -1,4 +1,4 @@
-[Previous · Can a reduced command record survive a stale field?](recovery.md) · [Guide](../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) · [PDF pp. 269–305](../output/pdf/mathematical-results-guide-current.pdf)
+[Previous · Can a reduced command record survive a stale field?](recovery.md) · [Guide](../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) · [PDF pp. 269–305](../output/pdf/mathematical-results-guide-current.pdf) · [Next · Which simulation changed the command?](worlds.md)
 
 # Can a disagreement bound train a useful controller?
 
@@ -10,7 +10,7 @@ Compare two ways to fit a rule to spikes. Check imitation and position separatel
 
 ## Can a bound on disagreement train a useful controller?
 
-Sepehr Mahmoudian · 28 December 2026. Cite the exact study commit and the [software](../CITATION.cff).
+Sepehr Mahmoudian · 29 December 2026. Cite the exact study commit and the [software](../CITATION.cff).
 
 **If the aim is to hold position, test position with feedback.** We trained a small rule to read eight simulated neurons. We let the rule control a simulated drone. In a test with missing sensor readings, it copied the teacher more often in total than an alternative. It made fewer errors at six starts, more at four and the same number at two. Yet its position error was larger at every tested start.
 
@@ -18,7 +18,7 @@ Sepehr Mahmoudian · 28 December 2026. Cite the exact study commit and the [soft
 
 **What did pid-rs enable?** The project turned the mean sum of two informative unique contributions from categorical shared exclusions into a guarantee about changing names. This gave a reason to try that quantity as a training objective. The guarantee holds on the table used to compute it. We found a ten-case counterexample to using it as a substitute for the number of errors. The experiment also shows why the choice of a training objective and the choice of a control test need separate checks. We found no performance advantage specific to partial information decomposition.
 
-**Scope.** This is an exploratory simulation. The primary comparison used uninterrupted observations. Two further comparisons withheld observations. NEST 3.11.0 and 3.10.0 gave byte-identical numerical recordings after removal of session details, with the same ranks and scores. A second build reproduced the same values. Across both builds and releases we checked 5,760 files for 1,920 episodes. Repetition gave no new test starts. The project controlled both collection and testing. An artificial intelligence assistant developed the comparison and checked the evidence. There is no independent human confirmation or claim of improved flight performance.
+**Scope.** This is an exploratory simulation. The primary comparison used uninterrupted observations. Two further comparisons withheld observations. NEST 3.11.0 and 3.10.0 gave byte-identical numerical recordings after removal of session details, with the same ranks and scores. A second build reproduced the same values. Across both builds and releases we checked 5,760 files for 1,920 episodes. Repetition gave no new test starts. The project controlled both collection and testing. An artificial intelligence assistant developed the comparison and checked the evidence. There is no independent human confirmation or claim of improved flight performance. CREBAIN and the Neuro-Cybernetic Protocol software are evolving research tools and may contain bugs. The readout chooses commands. It does not [model their consequences](https://github.com/sepahead/pid-rs/blob/main/audit/research/wrist-command/FEEDBACK.md#does-this-experiment-use-a-learned-world-model).
 
 [Study plan](../audit/research/spiking-readout/PLAN.md) · [Reproduce the results](../audit/research/spiking-readout/REPLAY.md) · [Review, choices and failures](../audit/research/spiking-readout/REVIEW.md) · [Training results](../audit/research/spiking-readout/results/ranks.json) · [Test results](../audit/research/spiking-readout/results/metrics.json) · [Formal scope](https://github.com/sepahead/pid-rs/blob/main/audit/research/spiking-readout/RESULTS.md#what-did-the-proofs-check)
 
@@ -666,4 +666,4 @@ For use after training, A or B requires the eight counts, two differences summed
 
 ---
 
-[Previous · Can a reduced command record survive a stale field?](recovery.md) · [Guide](../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) · [PDF pp. 269–305](../output/pdf/mathematical-results-guide-current.pdf)
+[Previous · Can a reduced command record survive a stale field?](recovery.md) · [Guide](../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) · [PDF pp. 269–305](../output/pdf/mathematical-results-guide-current.pdf) · [Next · Which simulation changed the command?](worlds.md)

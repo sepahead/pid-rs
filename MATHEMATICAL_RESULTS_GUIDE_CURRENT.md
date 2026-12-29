@@ -1,10 +1,20 @@
 # Mathematical results guide for December 2026
 
-**Sepehr Mahmoudian · 28 December 2026**
+**Sepehr Mahmoudian · 29 December 2026**
+
+**How much must we record?** A simulated controller sends commands to two worlds. Given the input, can we infer which feedback paths were active? The best rule with one fixed record gets at least 12 of 40 cases wrong. Both records together reduce this to 10. [Why can the joint contribution still be zero?](reading/worlds.md)
+
+**Three practical tests.** [Recover a command after export](reading/recovery.md) · [Find out if better imitation improves control](reading/readout.md) · [Test the decisions left by rounding a neural forecast](reading/fish.md)
+
+**Start small.** [Find out if a room is occupied](reading/room.md). One calculation with light and motion separates a change in probability from a change in action or cost.
+
+![On and quiet occurs in three of sixteen constructed cases. Two of these three include a person. Light on or no motion matches fourteen cases, five with a person. If a miss and a false alarm have the same cost, these two fractions give opposite decisions.](assets/figures/room-match.png)
+
+[![Zoom in](assets/zoom.svg)](https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/room-match.png) On and quiet occurs in three of sixteen constructed cases. Two of these three include a person. Light on or no motion matches fourteen cases, five with a person. If a miss and a false alarm have the same cost, these two fractions give opposite decisions. [Original figure](audit/research/result-map/figures/room-match.svg)
 
 Can the event in a robot log tell us where the part ended up? Four of six front collisions moved it. In two cases the part was lost. [Count the errors in all 47 transfers](reading/robot.md). If you have the full table, counting suffices. [What can two averages tell you if the table is gone?](reading/labels.md)
 
-**[Read from the beginning](reading/start.md)** · **[Complete PDF](output/pdf/mathematical-results-guide-current.pdf)** · [All figures](reading/figures.md) · [Earlier mathematical results](MATHEMATICAL_RESULTS_GUIDE.md)
+**[Read from the beginning](reading/start.md)** · **[Complete PDF](output/pdf/mathematical-results-guide-current.pdf)** · [All figures](reading/figures.md) · [Earlier links and corrections](MATHEMATICAL_RESULTS_GUIDE.md)
 
 The web chapters follow the printed text in order. Page numbers refer to the PDF. Choose **Zoom in** under a figure to open the full image. Use your browser’s zoom control to enlarge a detail.
 
@@ -97,6 +107,14 @@ Count every possible explanation. Find the smallest label that preserves the req
 **[Can a disagreement bound train a useful controller?](reading/readout.md)** · pp. 269–305
 
 Compare two ways to fit a rule to spikes. Check imitation and position separately, with and without gaps in the observations.
+
+**[Which simulation changed the command?](reading/worlds.md)** · pp. 306–325
+
+Disable one feedback path at a time. Find which commands distinguish the settings and when the first difference appears.
+
+**[Can we tell whether the room is occupied?](reading/room.md)** · pp. 326–330
+
+Count matches for one light and motion reading. Compare a change in probability, an action and the cost of a mistake.
 
 ## Find a calculation by its printed heading
 

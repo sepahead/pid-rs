@@ -831,5 +831,33 @@
     "article": "audit/research/spiking-readout/RESULTS.md",
     "caption": "A uses the bound. B uses variation of information. L uses the pair of spike differences. Prices give the cost of each error in copying the teacher. The shaded regions show when A can cost less for some choice of prices in the other two tests. With advance knowledge of sensor loss, B and L can take turns. Only the thin triangle remains. The listed totals use illustrative prices.",
     "title": "Does advance warning of sensor loss change the choice?"
+  },
+  {
+    "source": "audit/research/result-map/figures/room-match.svg",
+    "image": "room-match.png",
+    "article": "audit/research/result-map/ROOM.md",
+    "caption": "On and quiet occurs in three of sixteen constructed cases. Two of these three include a person. Light on or no motion matches fourteen cases, five with a person. If a miss and a false alarm have the same cost, these two fractions give opposite decisions.",
+    "title": "Can we use light or motion to decide if a room is occupied?"
+  },
+  {
+    "source": "audit/research/wrist-command/figures/world-returns.svg",
+    "image": "world-returns.png",
+    "article": "audit/research/wrist-command/FEEDBACK.md",
+    "caption": "In this CREBAIN configuration the two simulated worlds send velocities to the same neural controller. Remove one feedback path at a time. Compare requests on the other side at 64 steps for each of ten inputs. Both builds of the neural simulator gave the same counts.",
+    "title": "Can two separate simulations affect one another?"
+  },
+  {
+    "source": "audit/research/wrist-command/figures/switch-histories.svg",
+    "image": "switch-histories.png",
+    "article": "audit/research/wrist-command/FEEDBACK.md",
+    "caption": "Each group of four letters compares the command histories for four equally weighted settings. Identical letters in a group mean identical histories. For each of ten known inputs, choose one answer per letter. Even using both sides forces ten errors in forty cases. Decline all ambiguous cases to avoid a wrong answer.",
+    "title": "Can the records identify the feedback settings?"
+  },
+  {
+    "source": "audit/research/wrist-command/figures/earliest-fields.svg",
+    "image": "earliest-fields.png",
+    "article": "audit/research/wrist-command/FEEDBACK.md",
+    "caption": "Each pair of rows switches west feedback on and off at the same input. East feedback stays on. Compare all five commands at the first difference. The east elbow and west lift preserve every distinction by the end. Include the west wrist to preserve when each first appears. All three are needed among fixed choices of fields in these runs.",
+    "title": "Which commands preserve the first sign of a difference?"
   }
 ]

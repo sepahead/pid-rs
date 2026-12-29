@@ -29,7 +29,7 @@ def digest(path):
 
 
 def command(args, *, work=None, env=None):
-    # Each complete TeX pass now typesets 305 pages. The old 120-second
+    # Each complete TeX pass now typesets 330 pages. The old 120-second
     # budget for 86 pages expired while rendering the 94th page on a busy
     # host. A timeout is still a failure. Keep the shorter limit for readers.
     limit = 600 if args[0] == "lualatex" else 120
@@ -73,6 +73,10 @@ OPENING = (
     ("Page 208", "Why the nominal 95% range has coverage 64/81"),
     ("Pages 209–237", "What did a proof or a test establish?",
      "Availability-weighted gain"),
+    ("Pages 306–325", "Which simulation changed the command?",
+     "The client limits input"),
+    ("Pages 326–330", "Can we tell whether the room is occupied?",
+     "The exact calculation needs only the eight"),
     ("Pages 238–245", "How far can four atoms move when one input stops varying?",
      "What the binary bound cannot guarantee"),
     ("Pages 246–268", "Can we recover the acceleration a simulator requested?",
@@ -114,6 +118,8 @@ PORTALS = (
     ("audit/research/result-map/binary/REVIEW.md", "pages 238–245", (238, 245)),
     ("audit/research/wrist-command/REPLAY.md", "pages 246–268", (246, 268)),
     ("audit/research/spiking-readout/REPLAY.md", "pages 269–305", (269, 305)),
+    ("audit/research/wrist-command/REPLAY.md", "pages 306–325", (306, 325)),
+    ("audit/research/result-map/README.md", "pages 326–330", (326, 330)),
 )
 SUBJECT = {
     43: "How many independent test tables do we need?",
@@ -141,6 +147,10 @@ SUBJECT = {
     268: OPENING[-2][2],
     269: OPENING[-1][1],
     305: OPENING[-1][2],
+    306: OPENING[-5][1],
+    325: OPENING[-5][2],
+    326: OPENING[-4][1],
+    330: OPENING[-4][2],
 }
 
 
@@ -159,7 +169,7 @@ def entry_points(pages):
                 if n > len(flat) or SUBJECT[n] not in flat[n - 1]:
                     raise ValueError(f"wrong guide topic on page {n}")
 
-    if len(PORTALS) != 19 or {n for _, _, group in PORTALS for n in group} != set(SUBJECT):
+    if len(PORTALS) != 21 or {n for _, _, group in PORTALS for n in group} != set(SUBJECT):
         raise ValueError("guide entry roster")
     check(PORTALS, texts)
     for name, label, positions in PORTALS:
@@ -195,6 +205,12 @@ def test_references(pages):
         (268, OPENING[-2][2], "No such result", "wrong destination on page 268: " + OPENING[-2][2]),
         (269, OPENING[-1][1], "Different example", "wrong destination on page 269: " + OPENING[-1][1]),
         (305, OPENING[-1][2], "No such result", "wrong destination on page 305: " + OPENING[-1][2]),
+        (1, "Pages 306–325", "Pages 306–324", "missing locator on page 1: Pages 306–325"),
+        (306, OPENING[-5][1], "Different example", "wrong destination on page 306: " + OPENING[-5][1]),
+        (325, OPENING[-5][2], "No such result", "wrong destination on page 325: " + OPENING[-5][2]),
+        (1, "Pages 326–330", "Pages 326–329", "missing locator on page 1: Pages 326–330"),
+        (326, OPENING[-4][1], "Different example", "wrong destination on page 326: " + OPENING[-4][1]),
+        (330, OPENING[-4][2], "No such result", "wrong destination on page 330: " + OPENING[-4][2]),
         (1, "Page 167", "Page 131", "missing locator on page 1: Page 167"),
         (65, "on page 64", "on page 57", "missing locator on page 65: on page 64"),
         (54, OPENING[4][1], "Different example", "wrong destination on page 54: " + OPENING[4][1]),
@@ -312,6 +328,14 @@ def test_pages(pages, rows):
                 (142, "0.63939 1", "0.63939 0"),
                 (123, ORDERINGS[123][0][0], ORDERINGS[123][0][1]),
                 (51, ORDERINGS[51][0][0], ORDERINGS[51][0][1]),
+                (310, "2,560", "1,280"),
+                (313, "114 of 640", "114 of 320"),
+                (317, "The first coordinate", "The second coordinate"),
+                (318, "four equally weighted", "four unequally weighted"),
+                (319, "needs step 54", "needs step 49"),
+                (321, "all 60", "only 40"),
+                (327, "20/21", "21/20"),
+                (328, "three and two", "two and three"),
                 (1, "for December 2026", "for December 2026 extra")):
             changed = correct.copy()
             text = correct[page - 1]
@@ -355,8 +379,8 @@ def verify(path, profile):
                  if line.strip()}
     test_targets()
     md_links = guide_targets(SOURCE.read_text(encoding="utf-8"))
-    if len(md_links) != 656:
-        raise ValueError("expected 656 inline links and figures")
+    if len(md_links) != 698:
+        raise ValueError("expected 698 inline links and figures")
     expected = {url if url.startswith("https://") else BASE + url for url in md_links}
     if pdf_links != expected or expected != set(profile["uri_targets"]):
         raise ValueError("PDF, Markdown and reviewed link destinations differ")
@@ -383,6 +407,10 @@ def build_figures(work, env):
         ("wrist-command", "wrist-record"),
         ("wrist-command", "wrist-labels"),
         ("wrist-command", "wrist-rejection"),
+        ("wrist-command", "world-returns"),
+        ("wrist-command", "switch-histories"),
+        ("wrist-command", "earliest-fields"),
+        ("result-map", "room-match"),
         ("spiking-readout", "readout-step"),
         ("spiking-readout", "readout-grid"),
         ("spiking-readout", "readout-gap"),

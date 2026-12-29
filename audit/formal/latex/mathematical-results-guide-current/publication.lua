@@ -3,7 +3,7 @@ function Pandoc(doc)
   if doc.blocks[1].t ~= "Header" or pandoc.utils.stringify(doc.blocks[1]) ~= "Mathematical results guide for December 2026" then
     error("unexpected current guide title")
   end
-  if pandoc.utils.stringify(doc.blocks[2]) ~= "Sepehr Mahmoudian · 28 December 2026" then
+  if pandoc.utils.stringify(doc.blocks[2]) ~= "Sepehr Mahmoudian · 29 December 2026" then
     error("unexpected current guide byline")
   end
   doc.blocks:remove(1)
@@ -34,6 +34,10 @@ function Pandoc(doc)
         ["audit/research/categorical-decoded-inversion/figures/middle-source.svg"] = "middle-source.pdf",
         ["audit/research/categorical-decoded-inversion/figures/small-sign.svg"] = "small-sign.pdf",
         ["audit/research/partition-agreement/figures/matching.svg"] = "matching.pdf",
+        ["audit/research/wrist-command/figures/world-returns.svg"] = "world-returns.pdf",
+        ["audit/research/wrist-command/figures/switch-histories.svg"] = "switch-histories.pdf",
+        ["audit/research/wrist-command/figures/earliest-fields.svg"] = "earliest-fields.pdf",
+        ["audit/research/result-map/figures/room-match.svg"] = "room-match.pdf",
         ["audit/research/partition-agreement/figures/spike-agreement.svg"] = "spike-agreement.pdf",
         ["audit/research/symmetric-response/figures/symmetric-response.svg"] = "symmetric-response.pdf",
         ["audit/research/symmetric-response/figures/equal-information.svg"] = "equal-information.pdf",
@@ -64,6 +68,8 @@ function Pandoc(doc)
       if target == "count-rules.pdf" or target == "middle-source.pdf" then height = "0.40" end
       if target == "small-sign.pdf" then height = "0.40" end
       if target:match("^wrist%-") or target:match("^readout%-") then height = "0.47" end
+      if target == "world-returns.pdf" or target == "switch-histories.pdf" or
+         target == "earliest-fields.pdf" or target == "room-match.pdf" then height = "0.47" end
       if target == "trace-forecast.pdf" or target == "face-forecast.pdf" or
          target == "stored-action.pdf" then height = "0.40" end
       return pandoc.RawInline("latex", "\\href{https://github.com/sepahead/pid-rs/blob/main/" ..

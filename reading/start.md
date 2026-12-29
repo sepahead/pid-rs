@@ -4,21 +4,19 @@
 
 # Mathematical results guide for December 2026
 
-**Sepehr Mahmoudian · 28 December 2026**
+**Sepehr Mahmoudian · 29 December 2026**
 
-A robot transfers a part. A log says that the arm struck something in front. Can we recover the final position from that description? Four of six such parts moved. Two were lost. Even with the complete table, a single answer will be wrong at least twice in these six cases.
+**Which measurements can we discard?** Two simulated worlds use a controller with five model nerve cells. In each world a simulated drone can send a velocity estimate back to the controller. From the recorded commands, can we infer which of these two links were active? Suppose we know the input. Give ten inputs equal weight. Test four equally likely settings per input. With the east record alone, even the best rule makes 12 mistakes in 40 cases. With the west record it makes 14. With both it makes 10. Two trusted bits for the switches settle the question.
 
-**Two decisions.** A transfer is one case. A label names a group of cases, such as a front collision. To predict position, allow several events to give the same answer. To test if only the names differ, pair each label with at most one label on the other side. This tests a one-to-one translation.
+**Why compute information?** Partial information decomposition separates what the readings share, what each adds and what they reveal only together. Here the last quantity is zero with the categorical definition of Makkeh, Gutknecht and Wibral. Yet the more useful record depends on the input. Counting which settings give identical records explains both results. Pages 306–325 show why and which three of five commands preserve the earliest distinctions. Pages 326–330 start from a smaller example with light and motion.
 
-**Check by hand.** Four back collisions also gave moved parts. A one-to-one translation cannot use moved twice. Assigning lost to front and moved to back gives six correct in the two groups. Over all 47 transfers the best translation gets 31 right. Prediction without this restriction gets 36. We chose and scored both rules on the same records. Future accuracy is unknown.
-
-**What did the mathematics add?** Direct counting suffices with the full table. A letter and number identify a statement in the register. G2 gives an error limit from two information averages. Here it guarantees at most 21 translation errors. A comparison using conditional entropies guarantees at most 37. Neither finds the exact count of 16. See pages 110–112. C5 concerns exact values in a three-input information report. Page 167 ranks ten applications and reports the limits.
+**Three decisions.** Keep the original command record when checking an export. Test a trained controller on the task it will perform. Check whether stored probabilities still give the intended decisions. Page 167 ranks ten examples. A letter and number identify a statement. For example, G2 bounds errors when translating robot event labels to final positions. Require a one-to-one translation. Each event gets at most one position and each position at most one event. Over all 47 transfers the best translation gets 31 right. Prediction without this restriction gets 36. We chose and scored both rules on the same records. Two information averages guarantee at most 21 translation errors. The full table gives the exact 16 on pages 110–112.
 
 ## How to use this guide
 
 Read the next five pages in order for the definitions. Pages 7–10 compare neural responses and robot records. Read pages 31–37 for exact signs, 54–78 for matching and decisions, 79–86 for neural bounds, 87–98 for synergy and cost, 99–118 for labels and spike delivery, and 119–166 for brain recordings. Pages 168–183 test sensor choices and proofs. Pages 184–207 explain exact zeros and tiny values. Page 208 explains coverage. Pages 209–237 give the limits of 103 statements. Pages 238–245 bound a sensor change. Pages 246–268 test command recovery. Pages 269–305 compare imitation with control.
 
-A reference to a page means a physical page in this edition. The [foundation guide](../MATHEMATICAL_FOUNDATIONS_2026_11.md) explains earlier results. For an exact citation, name the commit or release. A project result here is a proof, check or calculation made in pid-rs. The phrase does not establish priority. A program check and a mathematical proof answer different questions.
+A reference to a page means a physical page in this edition. The [foundation guide](../MATHEMATICAL_FOUNDATIONS_2026_11.md) explains earlier results. Cite the exact commit or release. A project result here is a proof, check or calculation made in pid-rs. The phrase does not establish priority. A program check and a mathematical proof answer different questions.
 
 ---
 

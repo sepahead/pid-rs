@@ -1959,25 +1959,43 @@ and, with `--with-lean`, the Lean compile and axiom receipt, and compares every 
 retained copy. The Lean file compiles against the pinned project in `audit/formal/lean` without
 adding files to it.
 
+### Galadriel placement checks
+
 `build-pid-sensor-placement-and-galadriel-guide-pdf.sh` projects
 `PID_SENSOR_PLACEMENT_AND_GALADRIEL_GUIDE.md` through Pandoc and LuaLaTeX.
-Read the [placement checks and limits](../audit/evidence/placement-and-editions-2026-12-21.md).
-The [finite check](check-placement-subsets.py) reads all eight rows of the
-printed count table in the source. It checks both targets and the placement
-examples. It needs no packages. To compare the original observations too,
-export the fixture from a CREBAIN clone. Set `CREBAIN` to its root. Use a
-fresh directory for each export.
+Read the [first placement review](../audit/evidence/placement-and-editions-2026-12-21.md)
+and [what the later checks add](../audit/evidence/feedback-and-room-2026-12-29.md#the-drone-test).
+The [finite check](check-placement-subsets.py) starts from the eight
+printed rows. It reconstructs the two targets, the error counts, the
+two-source tables and the extra information supplied by audio. It
+also tests the placement examples. Set `CREBAIN` and `GALADRIEL` to
+the clone roots. The following comparison also needs Poppler for
+`pdftotext`. Export the two exact versions to a fresh directory.
 
 ```sh
 set -eu
 work="$(mktemp -d)"
 fixture=src-tauri/tests/fixtures/crebain_drone_mgw_v1.json
+study=docs/CREBAIN-DRONE-MGW-STUDY.md
+copy=crates/galadriel-justify/fixtures/crebain_drone_mgw_v1.json
 git -C "$CREBAIN" archive 6ef60fabbf8c8a8008e7a77304d3e095b6b9e91d "$fixture" > "$work/source.tar"
+git -C "$GALADRIEL" archive 466986416a711d2868b94dc26710e03e1761a57b "$study" "$copy" > "$work/study.tar"
 tar -xf "$work/source.tar" -C "$work"
+tar -xf "$work/study.tar" -C "$work"
+cmp "$work/$fixture" "$work/$copy"
 for flags in -IBS -OIBS; do
-  python3 "$flags" scripts/check-placement-subsets.py --self-test --fixture "$work/$fixture"
+  python3 "$flags" scripts/check-placement-subsets.py --self-test --fixture "$work/$fixture" \
+    --study "$work/$study" --pdf output/pdf/pid-sensor-placement-and-galadriel-guide.pdf
 done
 ```
+
+With no options the script needs only Python 3.11 or later. Each
+external input adds a check. `--fixture` recomputes all 64 rows from
+the measured axes and latent coordinates. `--study` compares all 66
+printed mean components, including all 18 three-source atoms.
+`--pdf` compares 14 passages and tables in the report. The optional
+`--self-test` checks rejection of changes after each file has been read.
+Keep the temporary exports for inspection or remove just those exports.
 
 To reproduce the three placement diagrams, use the versions recorded in
 [figure-assets.json](../audit/formal/latex/figures/pid-sensor-placement-and-galadriel-guide/figure-assets.json)
@@ -2033,8 +2051,10 @@ rows are admitted only as structurally exact, zero-area, nonpainting U+0020 spac
 three figure pages. The [text check](check-sensor-diagram-labels.py) separately compares
 110 ordered SVG labels with the diagrams and pages 4, 17 and 22. It also checks 17
 passages in the report. It runs 45 refusals on each PDF in each mode. The [subset check](check-placement-subsets.py)
-runs on the source table with 19 refusals per mode. It needs the optional fixture to establish
-the correspondence to the original 64 rows.
+retains all 19 refusals per mode. It adds 17 for formulas, decisions and
+tables and 14 for the printed text of each PDF. The separate replay above
+adds 17 checks on changed measurements or labels and three on copies of the
+external tables. Only the replay with the fixture checks the original readings.
 Before rebuilding, the leaf runs
 `check-pid-sensor-placement-and-galadriel-guide-figure-import-self-test.py` in normal and optimized
 Python. Each mode tests 37 cases against the actual pinned asset-validation body and two cases
@@ -2048,6 +2068,8 @@ otherwise requires exact layout-text equality after both files pass the complete
 object checks. That fallback is a bounded text-and-geometry relation; it is not raw PDF equality,
 PDF/UA, font/render equivalence, mathematical verification, benchmark comparability, estimator
 calibration, sensor-placement validity, or a real-time qualification.
+
+### Checks for other studies and reports
 
 The [eighteen-family study](../audit/research/three-source-w02/README.md) supplies two checks of the archived test W02. Run `python3 -I -S -B audit/research/three-source-w02/replay.py --check-sources` to compare both original-source readers, the Lean transcription and the named declaration records. Give the same script `--lean-bin PATH` in place of `--check-sources` to compile its eight modules and replay each with stock Lean 4.34.1. The dedicated hosted replay pins the official Linux distribution. The aggregate publication gate additionally checks the report and its PDF. [Public native workflow](../.github/workflows/finite-three-source-stock-replay.yml)
 
@@ -4368,8 +4390,15 @@ supplies the ten ranked applications first, then the remaining eleven.
 Check the words, numbers, costs and source data before updating a row
 digest. The digest covers the UTF-8 bytes of one line without its line
 ending. The script checks order, rank numbers and wording separately.
-It cannot validate the science behind a row. Its 59 changes include
-altering a win count, swapping two rows and reversing two position errors.
+Each of the ten ranks has a visible link to its explanation. The first
+three also have opening links. For each explanation include its heading
+and the blank line before the next heading when computing the digest.
+For a statement's starting point, hash just that line. Check which
+definition supplies the starting point and what remains to be proved.
+The script checks the opening, the method and software limits, and
+the purpose of the extensions. It cannot validate the science behind
+a row. Its 80 changes include altering a win count, swapping two cases,
+misidentifying a method and removing a software warning.
 
 ```bash
 for opt in '' -O; do
@@ -4396,9 +4425,15 @@ The [response study](../audit/research/symmetric-response/README.md#repeat-the-c
 gives the commands for the compiled comparisons and the two supplementary
 stock Lean replays. The read-only path above checks the records only.
 The [guide reader](build-current-mathematical-results-guide.py) compares
-all 305 pages and the source and printed link destinations. Two versions
+all 330 pages and the source and printed link destinations.
+[Check the four complete articles](../audit/research/result-map/articles.py)
+against pages 246–330. The two-world comparison uses one setting per row,
+four settings per table. [Repeat the exact room calculation](../audit/research/result-map/ROOM.md)
+and [the simulation and recording checks](../audit/research/wrist-command/REPLAY.md#repeat-the-two-world-comparison)
+separately. Two versions
 of Poppler place the same text in different orders on three pages.
-The [current review](../audit/research/result-map/APPLICATIONS.md), the
+The [current review](../audit/evidence/feedback-and-room-2026-12-29.md),
+[the application review](../audit/research/result-map/APPLICATIONS.md), the
 [245-page reading](../audit/evidence/web-and-print-2026-12-27.md) and the
 [240-page reading](../audit/evidence/guide-extraction-2026-12-27.md) each
 apply to one PDF digest. A new reading needs a separate review of the
