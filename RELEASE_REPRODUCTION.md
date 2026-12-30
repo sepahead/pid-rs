@@ -205,6 +205,18 @@ scope records before commenting.
 
 ## Reserved later registry qualification
 
+**Publication is blocked.** [The name on crates.io](https://crates.io/crates/pid-core)
+belongs to a control library. The [final workflow](.github/workflows/release.yml)
+stops before checkout. Otherwise it could upload `pid-runlog` before discovering
+the name conflict. This restriction leaves the separate source review intact.
+
+The first prerequisite for a registry release is to select distinct package
+names and verify who can publish each one. The review must cover all manifests,
+the lockfile, examples, installed documentation, language bindings, source
+checks and downstream users. Check both clean installation and migration.
+Then repeat the package tests with those names. The local registry test checks
+the contents of a package. It cannot show that a name is available.
+
 The heavyweight publication path is deliberately outside the 0.9 source prerelease. A later,
 separately approved registry release must qualify its own exact version, tag, commit, lockfile, and
 artifacts before any upload. That process includes, at minimum:

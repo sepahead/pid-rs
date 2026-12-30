@@ -5,7 +5,7 @@
       "role": "method_provenance_and_availability",
       "schema": "pid-rs/method-catalog",
       "schema_revision": 1,
-      "sha256": "b7257101682350519191658ba10f0bcaea6d06e95f451d083c786f27ff254360"
+      "sha256": "994bcd9b81e1d0d590901c77d5edae7adaa1312a445bde671f8eeeddd3bce61e"
     },
     {
       "path": "audit/source-errata.json",
@@ -1260,7 +1260,7 @@
           "doi": null,
           "locator": "method-catalog.json schema revision 1",
           "observed_revision": "pid-rs/method-catalog revision 1",
-          "observed_sha256": "b7257101682350519191658ba10f0bcaea6d06e95f451d083c786f27ff254360",
+          "observed_sha256": "994bcd9b81e1d0d590901c77d5edae7adaa1312a445bde671f8eeeddd3bce61e",
           "pin_status": "project_catalog_revision",
           "reference_id": "pid-rs-project-definition",
           "title": "pid-rs project-defined wrapper and composition records"

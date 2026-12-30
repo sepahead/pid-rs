@@ -1,5 +1,11 @@
 # Tests of the two studies on a new checkout
 
+**Execution record of 30 December 2026.** From `1b8faa3a` through `8f1f9b6c`,
+the combined study check stopped before running the calculations.
+The [reproduction and correction](./verification-and-packages-2026-12-30.md#study-results-and-the-missing-workflow-check)
+separate the failed jobs from the archived-library and current-source repeats.
+Use the combined command in the corrected checkout.
+
 22 December 2026. **Retrospective development.** The proof and recordings were known when we designed these checks. This is a new way to repeat a check. It cannot supply fresh observations or independent proof discovery.
 
 The question is whether the published programs still evaluate the physical examples and whether the kernel still checks the bound. The original observation used the archived pid-core at `9ccb3580bcafa63f6982a08f8669efddb6b0585a`. Record a current checkout run separately. Keep the two [earlier](../research/symmetric-response/README.md) proof replays and their exact acceptance tests.

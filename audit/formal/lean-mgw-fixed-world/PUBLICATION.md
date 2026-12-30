@@ -79,13 +79,15 @@ This was a citation defect, not a mathematical counterexample or a proof failure
 
 ## Current reference and publication controls
 
-The current [v18 input profile](../latex/mgw-fixed-world/publication-inputs-v18.json)
+The current [v19 input profile](../latex/mgw-fixed-world/publication-inputs-v19.json)
 binds the following nine-page report. The revision is part of the identity.
 
 | Current file | Bytes | SHA-256 |
 |---|---:|---|
 | [Nine-page PDF](../../../output/pdf/mgw-fixed-world-added-information.pdf) | 247,556 | `2f20d8eb73a797503ddc0fb60e51b1fa305de339515157e2c46ecaeb180fc6e4` |
-| [v18 input profile](../latex/mgw-fixed-world/publication-inputs-v18.json) | 77,348 | `9dd62f3f30a9f5aa3befd0878ff25de1063a5e4aa62a1f01a27a275dda1a55fb` |
+| [v19 input profile](../latex/mgw-fixed-world/publication-inputs-v19.json) | 77,357 | `58b12375e7313d342cd17e71126f9ba9d464b37bf96a5e99882cdfbcedb1290f` |
+
+The [v18 profile](../latex/mgw-fixed-world/publication-inputs-v18.json) at `8f1f9b6c` selected the same report. It used the earlier method catalog. The [diagnostic review](../../evidence/verification-and-packages-2026-12-30.md) explains the change.
 
 At `5d3b1be3a9cffdd1db432c74f5cf1435ca1ea138` the v18 file selected the
 259,008-byte predecessor with SHA-256

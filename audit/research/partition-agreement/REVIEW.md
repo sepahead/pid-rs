@@ -1,5 +1,11 @@
 # Review of the sharp bound on disagreement after relabelling
 
+**Execution record of 30 December 2026.** From `1b8faa3a` through `8f1f9b6c`,
+the combined study check stopped before running the calculations.
+The [reproduction and correction](../../evidence/verification-and-packages-2026-12-30.md#study-results-and-the-missing-workflow-check)
+separate the failed jobs from the archived-library and current-source repeats.
+Use the combined command in the corrected checkout.
+
 22 December 2026 · Sepehr Mahmoudian
 
 The [study](README.md) asks what can be guaranteed from two informative parts of a categorical decomposition. It also checks two ways of describing the same archived simulation. [Complete derivation and worked cases](../../../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#can-two-records-agree-after-relabelling).

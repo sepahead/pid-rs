@@ -7,6 +7,23 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- [Separate a completed diagnostic from its scientific verdict](audit/evidence/verification-and-packages-2026-12-30.md#what-a-successful-command-means).
+  Protect the original files on export. Reject unsafe log locations and
+  report interrupted writes. Test a case where two complementary ratios
+  disagree under the chosen margins. The thresholds are unchanged.
+- [Require every expected test row](audit/evidence/verification-and-packages-2026-12-30.md#test-names-dependency-changes-and-earlier-evidence).
+  Check the earlier dependency change and the current source separately.
+  Repeat the study comparisons after checking the three added commands
+  and both changed imaging programs. Preserve the failed checks.
+- [Read the Python archive before installation](audit/evidence/verification-and-packages-2026-12-30.md#which-package-did-the-python-job-check).
+  Verify the file record, typing files and direct local Rust dependency
+  in both Python modes. Preserve the earlier, narrower job outcomes.
+- [Correct the policy-text scan](audit/evidence/verification-and-packages-2026-12-30.md#what-the-scanner-read).
+  Record the two public values, insert positive controls and retain
+  job-level outcomes. Map two historical identities for display only.
+  [Identify the source package](README.md#source-use-and-registry-status)
+  and stop final registry publication under the occupied name.
+
 - [Explain the two rankings](README.md#ten-applications-in-order-of-practical-importance)
   in the third person. The reader guide and reading index name the
   program or study responsible for each decision. The earlier section

@@ -1,5 +1,11 @@
 # Which transfer labels can the robot keep?
 
+**Execution record of 30 December 2026.** From `1b8faa3a` through `8f1f9b6c`,
+the combined study check stopped before running the calculations.
+The [reproduction and correction](../../../evidence/verification-and-packages-2026-12-30.md#study-results-and-the-missing-workflow-check)
+separate the failed jobs from the archived-library and current-source repeats.
+Use the combined command in the corrected checkout.
+
 Sepehr Mahmoudian · 26 December 2026. Cite the study at its exact commit.
 
 **Keep both descriptions if both are needed.** The two files describe

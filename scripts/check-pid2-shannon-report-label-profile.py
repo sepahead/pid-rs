@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check five exact rustdoc changes above the qualified two-paragraph source profile."""
+"""Preserve the rustdoc profiles and check the dependency and output changes separately."""
 
 import argparse
 import hashlib
@@ -211,7 +211,7 @@ COORDINATE_CHECKER = "scripts/check-pid2-represented-coordinate-v4.py"
 CURRENT_CHECKER_SHA256 = "c25af032b2d4fcd8234eab71ac929bd8ade830164841b7c2cd965dbd5c8f184f"
 
 
-def current_files(root):
+def corrected_files(root):
     previous, _, historic = expectation(root)
     old = {p: previous.blob(root, REPORT_LABEL, p) for p in historic}
     previous.compare(historic, old, "issued report-label files")
@@ -229,29 +229,97 @@ def current_files(root):
     return previous, old, required
 
 
+DEPENDENCY_UPDATE = "90e25145a09c570e85f72cd138bd8bb8fe074010"
+BEFORE_EXPORT_REPAIR = "8f1f9b6cabe0cedb91f87b94c231eed55461ffc3"
+RUNLOG_MANIFEST = "crates/pid-runlog/Cargo.toml"
+EXPORT_SOURCES = {
+    # Old and new whole-file digests. The Rust execution tests remain separate.
+    "crates/pid-core/src/bin/exp0.rs": (
+        "1d6e7d9731b0b33cd3e9134707085f02342f8f6505022ad7478929196951367d",
+        "914757b858a36f8e05a5f090c4ae66fac2251e2cbb683bc106f784944d5319bd",
+    ),
+    "crates/pid-runlog/src/lib.rs": (
+        "4ad909a8d3c8fb00634d46e49a5a4c4346c87a952ef5a868b4030957b4396af7",
+        "21656d3d996b14018ed0ecbaaaf3913b1b22e27610c39643dd5aecea38409213",
+    ),
+    "crates/pid-runlog/src/bin/replay.rs": (
+        "47724259bc8f6cff5485d94062481a7352a2b5277c4763c2c64b297dee8f1d2b",
+        "a792ae429cb302c51e7fc4da2e57892496b125c2b6e78eb6d1c8846668908a7d",
+    ),
+    COORDINATE_CHECKER: (
+        CURRENT_CHECKER_SHA256,
+        "89e4e2e7be362496ef682f0db6c38c0cffb3c4bd15f533fb3daa2682e4a950ca",
+    ),
+}
+
+
+def substitute(data, old, new, path):
+    require(data.count(old) == 1 and new not in data, f"wrong transition input: {path}")
+    return data.replace(old, new, 1)
+
+
+def current_files(root):
+    previous, issued, required = corrected_files(root)
+    git(root, "merge-base", "--is-ancestor", CORRECTED_INPUTS, DEPENDENCY_UPDATE)
+    git(root, "merge-base", "--is-ancestor", DEPENDENCY_UPDATE, BEFORE_EXPORT_REPAIR)
+    # First restore the exact dependency transition. A working-tree edit to
+    # either manifest or to a different lock entry cannot pass this projection.
+    for path, before, after in (
+        ("Cargo.toml", b'serde_json = "1.0"', b'serde_json = "1.0.157"'),
+        ("Cargo.lock", b'name = "serde_json"\nversion = "1.0.150"',
+         b'name = "serde_json"\nversion = "1.0.157"'),
+        ("Cargo.lock", b'e8014e44b4736ed0538adeecded0fce2a272f22dc9578a7eb6b2d9993c74cfb9',
+         b'debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc'),
+    ):
+        required[path] = substitute(required[path], before, after, path)
+    for commit in (DEPENDENCY_UPDATE, BEFORE_EXPORT_REPAIR):
+        previous.compare(required, {p: previous.blob(root, commit, p) for p in required},
+                         "dependency update at " + commit)
+    # Include the producer and consumer paths. The original profiles did not
+    # bind the run-log manifest, library and replay binary.
+    for path in (RUNLOG_MANIFEST, "crates/pid-runlog/src/lib.rs", "crates/pid-runlog/src/bin/replay.rs"):
+        issued[path] = required[path] = previous.blob(root, BEFORE_EXPORT_REPAIR, path)
+    require(sha(required[RUNLOG_MANIFEST]) ==
+            "b0bd7c7e4cf453ce5be58e53ba5dc66bab01ae289fdc22479a8f6610dbae2bb3",
+            "old run-log manifest differs")
+    for crate in ("pid-core", "pid-runlog"):
+        path = f"crates/{crate}/Cargo.toml"
+        required[path] = substitute(
+            required[path], f'documentation = "https://docs.rs/{crate}"'.encode(),
+            f'documentation = "https://github.com/sepahead/pid-rs/blob/main/crates/{crate}/README.md"'.encode(),
+            path)
+    for path, (prior, revised) in EXPORT_SOURCES.items():
+        data = previous.regular(root, path)
+        require(sha(required[path]) == prior and sha(data) == revised,
+                f"pre-repair or current export source differs: {path}")
+        required[path] = data
+    require(len(required) == len(issued) == 19, "source count changed")
+    return previous, issued, required
+
+
 def current_source(root):
     previous, _, expected = current_files(root)
     head = git(root, "rev-parse", "--verify", "HEAD^{commit}").decode("ascii").strip()
-    git(root, "merge-base", "--is-ancestor", CORRECTED_INPUTS, head)
+    git(root, "merge-base", "--is-ancestor", BEFORE_EXPORT_REPAIR, head)
     previous.compare(expected, {p: previous.blob(root, head, p) for p in expected},
                      "committed current files")
     previous.compare(expected, {p: previous.regular(root, p) for p in expected},
                      "working current files")
     for path in expected:
         now = git(root, "ls-tree", head, "--", path).split(None, 1)[0]
-        original = git(root, "ls-tree", REPORT_LABEL, "--", path).split(None, 1)[0]
+        original = git(root, "ls-tree", BEFORE_EXPORT_REPAIR, "--", path).split(None, 1)[0]
         require(now == original and now in (b"100644", b"100755")
                 and bool((root / path).stat().st_mode & 0o111) == (now == b"100755"),
                 f"source mode differs: {path}")
     return {"commit": head, "report_label_commit": REPORT_LABEL, "corrected_inputs": CORRECTED_INPUTS,
+            "dependency_update": DEPENDENCY_UPDATE, "before_export_repair": BEFORE_EXPORT_REPAIR,
             "protected_files": {p: sha(data) for p, data in expected.items()}}
 
 
 def current_controls(root):
     previous, old, expected = current_files(root)
     previous.compare(expected, expected.copy(), "positive control")
-    changed = {p: old[p] for p in (*CURRENT_SOURCES, COORDINATE_CHECKER)}
-    changed["crates/pid-core/src/exact_binary64.rs"] = expected["crates/pid-core/src/exact_binary64.rs"] + b"\n"
+    changed = {p: old[p] if old[p] != data else data + b"\n" for p, data in expected.items()}
     diagnostics = {}
     for path, other in changed.items():
         try:
@@ -261,6 +329,15 @@ def current_controls(root):
             diagnostics[path] = str(error)
         else:
             raise ValueError(f"accepted an altered file: {path}")
+    require(set(diagnostics) == set(expected), "unexercised input")
+    for key, invalid in (("absent", {}), ("extra", expected | {"unexpected": b""})):
+        try:
+            previous.compare(expected, invalid, "control")
+        except ValueError as error:
+            require(str(error) == "control membership differs", f"wrong diagnosis: {key}")
+            diagnostics[key] = str(error)
+        else:
+            raise ValueError(f"accepted a change to the file set: {key}")
     return {"accepted": 1, "refused": diagnostics}
 
 def main():

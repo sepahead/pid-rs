@@ -1383,6 +1383,11 @@ Keep the position, the complete state for a pointwise value and the exact suppor
 
 Use one checkout for the examples, library and Python bindings. Record the commit and any local changes before running them. The workspace requires Rust 1.89 or later.
 
+**Select the source as well as the name.** In this repository `pid-core` means
+[partial information decomposition](crates/pid-core/README.md).
+The [registry entry with the same name](https://crates.io/crates/pid-core)
+implements a feedback controller. [Use a specific Git revision](#source-use-and-registry-status).
+
 ```bash
 git rev-parse HEAD
 git status --short
@@ -1610,6 +1615,8 @@ python -m pip install maturin numpy pytest
 maturin develop --release --locked -m crates/pid-python/Cargo.toml
 pytest crates/pid-python/tests -q
 ```
+
+For an installable archive, [check the wheel and its local Rust dependency](scripts/README.md#check-a-python-wheel) before installation. The component list identifies the declared dependency. It cannot certify the binary.
 
 `compute_mi_report` and continuous diagnostics accept finite two-dimensional `float64` arrays.
 `compute_categorical_sxpid2/3` and `compute_categorical_sxpid` accept two-dimensional `int64`
@@ -1872,18 +1879,35 @@ Start with the [independent formulas and implementation comparisons](audit/evide
 - Williams–Beer $I_{\min}$, co-information, O-information, bootstrap/permutation semantics, and
   serial/parallel equality against hand-derived or deterministic fixtures.
 
-`exp0` is a diagnostic, not a conventional pass/fail benchmark. Its default sweep deliberately
-enters high-dimensional regimes where kNN estimates fail and may report a `NO-GO` MI/coherence
-verdict or a separate non-gating `PIVOT` geometry disposition while exiting successfully.
-Atom-measure validation remains `not_adjudicated`, and atom-estimator validation remains `blocked`.
+**Did the calculation finish and did it pass the scientific check?**
+These are separate questions. The `exp0` program can complete its default
+sweep and still report `NO-GO`. For example, with `--seeds 1` the local
+repeat produced 12 cases. Three of the 24 single-source comparisons
+failed. Only three cases reached the minimum joint estimate of 0.05 nats
+for testing the two ratios. One of those three failed. The nine skipped
+cases supply no evidence that the ratios met the limits.
+[Individual cases and calculation](audit/evidence/verification-and-packages-2026-12-30.md#which-cases-contributed-to-the-failures)
+
+Either type of failure suffices for
+`NO-GO` in this mutual information check. A separate `PIVOT` warning
+concerns geometry. It does not decide the result.
+Atom-measure validation remains `not_adjudicated` and atom-estimator
+validation remains `blocked`. [Inputs, failures and repeat](audit/evidence/verification-and-packages-2026-12-30.md#what-a-successful-command-means)
 Unavailable optional estimates and diagnostics carry machine-readable produced/abstained/
 not-requested states and reason codes without numeric placeholders. `--strict-gate` enforces `GO`
 only on a separately scoped curated one-dimensional Gaussian band with analytic MI values.
 
 ```bash
-cargo run -p pid-core --all-features --bin exp0 -- --seeds 4 --summary-json summary.json --runlog run.jsonl
-cargo run -p pid-runlog --bin pid-runlog-replay -- --validate run.jsonl
+cargo run --locked -p pid-core --all-features --bin exp0 -- --seeds 4 --summary-json summary.json --runlog run.jsonl
+cargo run --locked -p pid-runlog --bin pid-runlog-replay -- --validate run.jsonl
 ```
+
+This example uses four seeds. Use new file names in a trusted directory.
+With both outputs, the program checks the closed log and the digest of
+the original summary. Keep the three [replay file names](crates/pid-runlog/README.md#durable-sidecars-and-external-anchors)
+free. A later `--validate` checks the log only. A changed or missing
+external file can leave that check green.
+[One-seed command and failure tests](scripts/check-exp0-outputs.py)
 
 ## Software identity
 
@@ -1972,6 +1996,13 @@ The 0.9 review prerelease is distributed only through GitHub as source, scope re
 and checksum manifests. Version 0.9.0 is not published to crates.io or PyPI, and docs.rs does not
 host 0.9.0 documentation. Do not treat registry installation commands for 0.9.0 as
 available.
+
+The package name alone is ambiguous. A proportional–integral–derivative controller
+also uses the abbreviation PID. Its [published package](https://docs.rs/crate/pid-core/0.1.0)
+has different authors and a different purpose. Local Cargo builds resolve the workspace
+library by path. The current final-release workflow stops before any upload.
+The [verification record](audit/evidence/verification-and-packages-2026-12-30.md) explains the collision,
+the two failed hosted checks and the evidence that had to be corrected.
 
 To reproduce the prerelease, use the checksum-verified source archive or its peeled commit.
 For the examples on this page, replace the placeholder below with the full commit ID of

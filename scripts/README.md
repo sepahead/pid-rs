@@ -4,6 +4,42 @@
 
 Operational helper scripts for maintaining **pid-rs** and its downstream consumers.
 
+## Check a Python wheel
+
+A wheel is an installable Python package. Run these commands in a fresh
+Python environment from the repository root. This example uses CPython
+3.14 and the default features. Use an empty output directory. Keep the
+checkout, toolchain and directory unchanged between the build, the two
+checks and the installation.
+
+```sh
+set -eu
+python -m pip install maturin==1.14.1 numpy==2.5.1 pytest==9.1.1 mypy==1.19.1
+mkdir -p .local
+mkdir .local/wheel-check
+maturin build --release --locked --manifest-path crates/pid-python/Cargo.toml --out .local/wheel-check
+python -I -S -B scripts/check-python-wheel.py .local/wheel-check
+python -O -I -S -B scripts/check-python-wheel.py .local/wheel-check
+python -m pip install --no-index --no-deps --force-reinstall .local/wheel-check/*.whl
+python -m pip check
+python -m pytest crates/pid-python/tests -q
+python -m mypy.stubtest pid_core_rs --allowlist crates/pid-python/stubtest.allowlist
+```
+
+To exercise the experimental functions, repeat the build in another
+environment with `--features python-experimental` and a new directory.
+Repeat both archive checks, the installation and `pip check` for that
+directory. Then run `PID_CORE_RS_EXPECT_EXPERIMENTAL=1 python -m pytest crates/pid-python/tests -q`.
+The interface comparison above covers the default build.
+
+The [archive checker](check-python-wheel.py) checks file contents,
+type declarations and the direct dependency between two local packages.
+Cargo identifies both packages from this checkout. A wheel can carry
+local build paths. Inspect the records before distributing it.
+The test assumes trusted tools and stable inputs. It does not certify
+the origin of a compiled binary. See the [earlier failures and corrected
+scope](../audit/evidence/verification-and-packages-2026-12-30.md#which-package-did-the-python-job-check).
+
 ## Publication authorship
 
 `python3 scripts/check-publication-authorship.py` uses `pypdf` to check that each
@@ -3499,7 +3535,7 @@ checks do not replace the external caller's custody or rendered-page review.
 
 The [recorded office-sensor document](../audit/evidence/real-occupancy-sensors-example-2026-09-08.md)
 uses `build-recorded-office-sensors-pdf.py` and the fixed input profile in
-`audit/formal/latex/real-occupancy-sensors/publication-inputs-v15.json`. The current reader checks the seven named local inputs and the LuaLaTeX format in a new recorder file on each pass. The 36 synthetic controls include missing and empty records. The v14 profile bound the method catalog after the logistic, experimental count-score and distance-spread corrections. The v13 profile records the office report’s recording order, door conditions and occupancy tie rule, along with the finite-source theorem premises in `METHODS.md`. The v12 profile records the structural-paper citation and descriptor-transfer condition in `METHODS.md`. The v11 profile records the distinction between FA-2 ergodic convergence and finite-sample dependence bounds. The v10 profile bound the clarification of ergodic sampling, tuple-copy targets and the binary64 denominator threshold for Shannon ratios. The v9 profile bound the target-based Shannon degree arithmetic. The v8 profile bound the source and typeset definition of the two forecast scores. Profiles v1–v7 retain the prior bindings.
+`audit/formal/latex/real-occupancy-sensors/publication-inputs-v16.json`. The v16 profile binds the revised catalog for the recorded diagnostic. The v15 profile retains the earlier catalog. The current reader checks the seven named local inputs and the LuaLaTeX format in a new recorder file on each pass. The 36 synthetic controls include missing and empty records. The v14 profile bound the method catalog after the logistic, experimental count-score and distance-spread corrections. The v13 profile records the office report’s recording order, door conditions and occupancy tie rule, along with the finite-source theorem premises in `METHODS.md`. The v12 profile records the structural-paper citation and descriptor-transfer condition in `METHODS.md`. The v11 profile records the distinction between FA-2 ergodic convergence and finite-sample dependence bounds. The v10 profile bound the clarification of ergodic sampling, tuple-copy targets and the binary64 denominator threshold for Shannon ratios. The v9 profile bound the target-based Shannon degree arithmetic. The v8 profile bound the source and typeset definition of the two forecast scores. Profiles v1–v7 retain the prior bindings.
 The v5 successor added the negative OR-forecast comparison, its portable reproduction
 evidence and the third figure. The v6 successor only pins the regenerated `METHODS.md` after the
 intrinsic-dimension provenance correction. The v7 successor pins the November revision of
@@ -3550,7 +3586,7 @@ bind the citation corrections and Sepehr Mahmoudian author header and byline. Se
 hashes bind each figure PDF. Citation controls retain the author header and change only the label
 or URL; separate Markdown controls reject a missing or changed author and unrelated source changes.
 The current input profile is
-`audit/formal/latex/mgw-fixed-world/publication-inputs-v18.json`. The v17 profile bound the method catalog after the logistic, experimental count-score and distance-spread corrections. The v16 profile records the finite-source theorem premises in `METHODS.md` and the revised account of the recordings and occupancy tie rule in the linked office report. The v15 profile records the structural-paper citation and descriptor-transfer condition in `METHODS.md`. The v14 profile records the distinction between FA-2 ergodic convergence and finite-sample dependence bounds. The v13 profile bound the clarification of ergodic sampling, tuple-copy targets and the binary64 denominator threshold for Shannon ratios. The v12 profile bound the target-based Shannon degree arithmetic. The v11 profile bound the cited office report's scoring-rule revision. Profiles v1–v10 retain the earlier source identities.
+`audit/formal/latex/mgw-fixed-world/publication-inputs-v19.json`. The v19 profile records the diagnostic checks in the linked method catalog. The v18 profile retains the earlier catalog. The v17 profile bound the method catalog after the logistic, experimental count-score and distance-spread corrections. The v16 profile records the finite-source theorem premises in `METHODS.md` and the revised account of the recordings and occupancy tie rule in the linked office report. The v15 profile records the structural-paper citation and descriptor-transfer condition in `METHODS.md`. The v14 profile records the distinction between FA-2 ergodic convergence and finite-sample dependence bounds. The v13 profile bound the clarification of ergodic sampling, tuple-copy targets and the binary64 denominator threshold for Shannon ratios. The v12 profile bound the target-based Shannon degree arithmetic. The v11 profile bound the cited office report's scoring-rule revision. Profiles v1–v10 retain the earlier source identities.
 The v8 profile was a dependency-only successor of v7. It pinned the revised recorded-office
 Markdown, which this paper's source map binds, and kept the v7 authored-paper references. The v9
 profile pinned the September revision of `METHODS.md`. The v10 profile pinned its November revision.
@@ -4320,9 +4356,18 @@ cargo install cargo-local-registry --locked --version 0.2.12
 scripts/verify-package-archives.sh
 ```
 
-The temporary registry is deleted on exit. The script neither publishes nor contacts an upload
-endpoint. A true crates.io `cargo publish --dry-run -p pid-core` remains intentionally sequenced
-after `pid-runlog` registry visibility in the release workflow.
+The temporary registry is deleted on exit. There is no upload.
+The test requires a Git checkout. An exported source archive can lack
+the package marker and must fail that part of the test.
+
+The [registry entry](https://crates.io/crates/pid-core) belongs to a
+control library. The [final workflow](../.github/workflows/release.yml)
+refuses publication before checkout. The release self-test checks both
+documentation links, the first step, its exit status and the dependency
+order. It rejects four changes. The test for a simulated version 1.0
+checks metadata only. The ordinary `pid-runlog` dry run and local archive
+tests still run. A real release needs a
+[separate naming and migration review](../RELEASE_REPRODUCTION.md#reserved-later-registry-qualification).
 
 ## `repin-pidrs.sh`
 
@@ -4365,6 +4410,26 @@ consumer checkout.
 Licensed under either of [MIT](../LICENSE-MIT) or [Apache-2.0](../LICENSE-APACHE) at your option.
 
 The cross-toolchain figure check reads every recorded count, rejection and SVG digest for the categorical count-order charts. It renders each verified SVG again with the installed renderer and compares the two PDF files byte for byte. It checks the issued PDF by digest and compares its page size and searchable labels with the local render. The exact publication check also compares the native PDF bytes with the original print. [Figure comparison](check-categorical-figure-replay.py)
+
+## Check a diagnostic and its files
+
+On a system with Unix pipes, run `just smoke` from the project root.
+The [executable check](check-exp0-outputs.py) uses Cargo's messages to
+locate both binaries. It runs the one-seed diagnostic with the locked
+dependencies, checks the printed verdict against its counts and compares
+the recorded file name and digest with the original. It requests all three
+companion files twice. It then changes and removes the original in a
+private directory. The log still validates. The separate file check fails.
+The test also requires 15 refusals from the producer. These include a
+closed output pipe and all three reserved names. It checks refusal of a
+legacy collision before the replay program writes any companion file.
+The [review](../audit/evidence/verification-and-packages-2026-12-30.md#what-a-successful-command-means)
+distinguishes command success, valid records and scientific results.
+
+```sh
+python3 -I -S -B scripts/check-exp0-outputs.py
+python3 -O -I -S -B scripts/check-exp0-outputs.py --release
+```
 
 ## Reader guide
 
@@ -4409,13 +4474,27 @@ for opt in '' -O; do
   python3 $opt -I -S -B scripts/check-reader-examples.py || exit 1
   python3 $opt -I -S -B audit/research/result-map/check.py --self-test || exit 1
   python3 $opt -I -S -B audit/research/result-map/counts.py --self-test || exit 1
+  python3 $opt -I -S -B audit/research/statement-proofs/records.py --self-test || exit 1
+  python3 $opt -I -S -B audit/research/recorded-imaging/printed.py || exit 1
+  python3 $opt -I -S -B audit/research/result-map/guide.py || exit 1
   python3 $opt -I -S -B audit/research/result-map/register.py || exit 1
   python3 $opt -I -S -B audit/research/result-map/articles.py || exit 1
   python3 $opt -I -S -B audit/research/symmetric-response/check.py || exit 1
   python3 $opt -I -S -B audit/research/symmetric-response/replay.py --read-only || exit 1
   python3 $opt -I -S -B scripts/check-reader-rust.py || exit 1
+  python3 $opt -I -S -B scripts/check-study-clients.py || exit 1
 done
 ```
+
+The [study check](check-study-clients.py) reads the recorded tables.
+It first checks the workflow and the six magnetic resonance imaging programs.
+It compares eight drawings, builds each Rust client in debug and release
+mode and checks the answers, including the reported numerical errors.
+Each child tests its unrounded differences. The parent tests the printed
+maximum against the same limit. The older source checks stopped before the
+studies ran. The [failure and correction](../audit/evidence/verification-and-packages-2026-12-30.md)
+list the affected revisions and the separate repeats. No recording, scanner
+acquisition, solver or Lean kernel runs in this command.
 
 The [recount](../audit/research/result-map/counts.py) checks the selected titles,
 evidence labels, PDF inventory, named Lean records and two solver input lists.

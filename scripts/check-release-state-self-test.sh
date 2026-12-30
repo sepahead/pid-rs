@@ -11,6 +11,74 @@ EXTERNAL_TMP="$TMP.external"
 mkdir -p "$EXTERNAL_TMP" "$TMP/fixture-home"
 trap 'rm -rf "$TMP" "$EXTERNAL_TMP"' EXIT
 
+# The final-release fixture below tests metadata only. The live workflow
+# must stop before any release action, including the first dependency upload.
+python3 -I -S -B - "$REPO_ROOT" <<'PY'
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tomllib
+
+root = Path(sys.argv[1])
+message = "::error::Registry publication blocked. The pid-core package on crates.io is a different project."
+command = 'echo "' + message + '"\nexit 1\n'
+block = """    steps:
+      - name: Stop before publication while another project owns the pid-core name
+        shell: bash
+        run: |
+""" + "".join("          " + line for line in command.splitlines(True))
+source = (root / ".github/workflows/release.yml").read_text()
+
+
+def verify(text):
+    jobs = re.split(r"^  ([a-z0-9-]+):\n", text.split("\njobs:\n", 1)[1], flags=re.M)
+    names = jobs[1::2]
+    first = "verify-tag-and-ci"
+    if not names or names[0] != first or len(names) != len(set(names)):
+        raise ValueError("first job")
+    if not jobs[2].partition("    steps:\n")[2].startswith(block.split("\n", 1)[1]):
+        raise ValueError("publication refusal")
+    verified = {first}
+    for name, body in zip(names[1:], jobs[4::2], strict=True):
+        needs = re.findall(r"^    needs: (.+)$", body, re.M)
+        if len(needs) != 1 or not set(needs[0].strip("[]").split(", ")) <= verified:
+            raise ValueError("release predecessor")
+        verified.add(name)
+    if "continue-on-error:" in text or re.search(r"^    if:", text, re.M):
+        raise ValueError("failure propagation")
+    if not {"publish-runlog-seed", "publish"} <= verified:
+        raise ValueError("publication jobs")
+
+
+verify(source)
+for old, new, cause in (
+    ("          exit 1\n", "          exit 0\n", "publication refusal"),
+    (block, "    steps:\n", "publication refusal"),
+    ("    needs: publish-runlog-seed", "    needs: absent", "release predecessor"),
+    ("    needs: finalize-artifacts", "    if: always()\n    needs: finalize-artifacts",
+     "failure propagation"),
+):
+    try:
+        verify(source.replace(old, new, 1))
+    except ValueError as error:
+        if str(error) != cause:
+            raise
+    else:
+        raise SystemExit("missed release control: " + cause)
+result = subprocess.run(["bash", "--noprofile", "--norc", "-e", "-c", command],
+                        env={}, capture_output=True, text=True, timeout=10)
+if (result.returncode, result.stdout, result.stderr) != (1, message + "\n", ""):
+    raise SystemExit("unexpected publication refusal")
+for name in ("pid-core", "pid-runlog"):
+    path = root / "crates" / name
+    package = tomllib.loads((path / "Cargo.toml").read_text())["package"]
+    url = f"https://github.com/sepahead/pid-rs/blob/main/crates/{name}/README.md"
+    if package["name"] != name or package["documentation"] != url or not (path / "README.md").is_file():
+        raise SystemExit("package documentation: " + name)
+print("Registry publication refused, four changes rejected, two source links checked.")
+PY
+
 isolated_git() (
   local root="$1"
   shift

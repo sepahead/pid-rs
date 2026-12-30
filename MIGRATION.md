@@ -18,6 +18,15 @@ Zenodo record is assigned, and earlier release commits remain reachable through 
 links after obsolete tag refs were retired. The heavyweight
 signed-review and registry workflow is reserved for a later qualification.
 
+### Which package does a project need?
+
+For partial information decomposition, use the [Git dependency](README.md#source-use-and-registry-status)
+with its full revision or the path to `crates/pid-core` in that checkout.
+The Rust import remains `pid_core`. The [registry name](https://crates.io/crates/pid-core)
+belongs to a feedback controller. It cannot replace this library. A future registry
+release needs a distinct name, an update to each consumer and a check of the
+actual package source. The review tag remains unchanged.
+
 ## Toolchain and dependency changes
 
 - The minimum supported Rust version is now **1.89** (formerly 1.83).

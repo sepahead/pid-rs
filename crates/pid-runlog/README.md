@@ -1,5 +1,9 @@
 # pid-runlog
 
+This crate belongs to [pid-rs](https://github.com/sepahead/pid-rs).
+Use the same Git commit as the calculation library. The 0.9 review release supplies
+source on GitHub. It has no crates.io package or hosted docs.rs manual.
+
 [![CI](https://github.com/sepahead/pid-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/sepahead/pid-rs/actions/workflows/ci.yml)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 
@@ -181,11 +185,29 @@ pid-runlog-replay --write-sidecars <run-log.jsonl>     # write validation/summar
 pid-runlog-replay --verify-sidecars <run-log.jsonl>    # re-derive and check sidecars
 ```
 
-Every command that writes JSON rejects any explicit or derived output which already identifies the
-input file, including exact paths, symbolic links, and hard links. The public sidecar-writing Rust
-API enforces the same check. This protects static aliases; it is not a filesystem synchronization
-or authorization boundary, so callers must not concurrently retarget either path while the command
-runs.
+A log can refer to an external file. The command `--validate` checks the
+events and the recorded location. The command `--verify-sidecars` compares
+three files derived from the log. Neither command opens the external file.
+A reader that needs the original must know its trusted path and compare
+its bytes with the recorded SHA-256 digest. A digest stored with the data
+does not authenticate either file.
+
+Reserve three names for a log named `run.jsonl`. They are
+`run.jsonl.validation.json`, `run.jsonl.summary.json` and
+`run.jsonl.manifest.json`. For example, an experiment can save its own
+diagnostic as `experiment.json`. Calling that file `run.jsonl.summary.json`
+used to let the replay program overwrite it with a summary of events.
+
+All three export commands check the destination before writing. The Rust
+functions `write_summary_for_path`, `write_manifest_for_path` and
+`write_sidecars_for_path` perform the same checks. They reject an alias
+of the log, a symbolic link, a nonregular file, a recorded artifact path
+or existing bytes that match a recorded artifact digest. The digest check
+reads the requested output under the file size limit. It can refuse an
+independent copy. The exporter never follows paths supplied by the log.
+It can miss another spelling of a missing, changed or unhashed artifact.
+Use a trusted directory. Keep files and links stable until export ends.
+The generic `write_json_file` function receives no log and cannot do these checks.
 
 CLI exit codes are `0` for success/match/valid, `1` for a completed semantic check which reports a
 non-match or invalid log/sidecar, and `2` for usage, I/O, parsing, resource-limit, or other

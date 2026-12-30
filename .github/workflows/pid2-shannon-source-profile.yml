@@ -3,7 +3,7 @@ name: PID2 and exact-sum source qualification
 on:
   workflow_dispatch:
   push:
-    branches: ['review/**']
+    branches: ['review/**', 'main']
     paths:
       - .github/workflows/pid2-shannon-source-profile.yml
       - scripts/check-pid2-shannon-source-profile.py
@@ -18,6 +18,9 @@ on:
       - crates/pid-core/src/bin/exp0.rs
       - crates/pid-core/tests/pid2.rs
       - crates/pid-core/Cargo.toml
+      - crates/pid-runlog/Cargo.toml
+      - crates/pid-runlog/src/lib.rs
+      - crates/pid-runlog/src/bin/replay.rs
       - Cargo.lock
       - Cargo.toml
 
@@ -66,17 +69,17 @@ jobs:
           git -C profile worktree add --detach "$report_label" 570c9c67800affde745032cd9d7296f29839f2ba
           python3 --version > "$result/python-version.txt"
           for mode in normal optimized; do
-            flags=()
-            if test "$mode" = optimized; then flags=(-O); fi
+            flags=(-I -S -B)
+            if test "$mode" = optimized; then flags+=(-O); fi
             for op in source controls; do
-              python3 -I -S -B "${flags[@]}" profile/scripts/check-pid2-shannon-rustdoc-profile.py "$op" --repo-root "$previous" > "$result/rustdoc-$op-$mode.json"
-              python3 -I -S -B "${flags[@]}" "$report_label/scripts/check-pid2-shannon-report-label-profile.py" "$op" --repo-root "$report_label" > "$result/report-label-$op-$mode.json"
-              python3 -I -S -B "${flags[@]}" "$report_label/scripts/check-pid2-shannon-source-profile.py" "$op" --repo-root production > "$result/$op-$mode.json"
+              python3 "${flags[@]}" profile/scripts/check-pid2-shannon-rustdoc-profile.py "$op" --repo-root "$previous" > "$result/rustdoc-$op-$mode.json"
+              python3 "${flags[@]}" "$report_label/scripts/check-pid2-shannon-report-label-profile.py" "$op" --repo-root "$report_label" > "$result/report-label-$op-$mode.json"
+              python3 "${flags[@]}" "$report_label/scripts/check-pid2-shannon-source-profile.py" "$op" --repo-root production > "$result/$op-$mode.json"
             done
             for op in current current-controls; do
-              python3 -I -S -B "${flags[@]}" profile/scripts/check-pid2-shannon-report-label-profile.py "$op" --repo-root profile > "$result/$op-$mode.json"
+              python3 "${flags[@]}" profile/scripts/check-pid2-shannon-report-label-profile.py "$op" --repo-root profile > "$result/$op-$mode.json"
             done
-            python3 -I -S -B "${flags[@]}" profile/scripts/check-pid2-represented-coordinate-v4-self-test.py > "$result/pid2-controls-$mode.txt"
+            python3 "${flags[@]}" profile/scripts/check-pid2-represented-coordinate-v4-self-test.py > "$result/pid2-controls-$mode.txt"
           done
           cmp "$result/report-label-source-normal.json" "$result/report-label-source-optimized.json"
           cmp "$result/current-normal.json" "$result/current-optimized.json"
@@ -99,10 +102,10 @@ jobs:
           report_label="$RUNNER_TEMP/pid2-issued-report-label"
           python3 -I -S -B "$report_label/scripts/check-pid2-shannon-source-profile.py" native --repo-root production --output "$result/native" > "$result/native.json"
           for mode in normal optimized; do
-            flags=()
-            if test "$mode" = optimized; then flags=(-O); fi
-            python3 -I -S -B "${flags[@]}" "$report_label/scripts/check-pid2-represented-coordinate-v4.py" --scope full --repo-root production > "$result/full-$mode.txt"
-            python3 -I -S -B "${flags[@]}" profile/scripts/check-pid2-represented-coordinate-v4.py --scope full --repo-root profile > "$result/current-full-$mode.txt"
+            flags=(-I -S -B)
+            if test "$mode" = optimized; then flags+=(-O); fi
+            python3 "${flags[@]}" "$report_label/scripts/check-pid2-represented-coordinate-v4.py" --scope full --repo-root production > "$result/full-$mode.txt"
+            python3 "${flags[@]}" profile/scripts/check-pid2-represented-coordinate-v4.py --scope full --repo-root profile > "$result/current-full-$mode.txt"
           done
           cmp "$result/full-normal.txt" "$result/full-optimized.txt"
           cmp "$result/current-full-normal.txt" "$result/current-full-optimized.txt"

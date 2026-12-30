@@ -326,12 +326,13 @@ fn main() {
         Ok(Some(a)) => a,
         Ok(None) => {
             let mut out = io::BufWriter::new(io::stdout());
-            if let Err(e) = print_usage(&mut out) {
+            if let Err(e) = print_usage(&mut out).and_then(|()| out.flush()) {
                 // If someone does `exp0 --help | head`, avoid panicking.
                 if e.kind() == io::ErrorKind::BrokenPipe {
                     return;
                 }
                 eprintln!("exp0: failed to write help: {e}");
+                std::process::exit(1);
             }
             return;
         }
@@ -347,7 +348,6 @@ fn main() {
     let mut out = io::BufWriter::new(io::stdout());
     if let Err(err) = run(&mut out, args) {
         match err {
-            Exp0Error::Io(e) if e.kind() == io::ErrorKind::BrokenPipe => (),
             Exp0Error::Pid(e) => {
                 eprintln!("exp0: estimator error: {e}");
                 std::process::exit(1);
@@ -382,7 +382,14 @@ fn parse_args() -> Result<Option<Args>, String> {
     let mut summary_json = None;
     let mut runlog = None;
     let mut uncertainty = UncertaintyConfig::default();
-    let mut args = std::env::args().skip(1);
+    let mut args = std::env::args_os()
+        .skip(1)
+        .map(|arg| {
+            arg.into_string()
+                .map_err(|_| "arguments must be valid UTF-8".to_string())
+        })
+        .collect::<Result<Vec<_>, _>>()?
+        .into_iter();
     while let Some(arg) = args.next() {
         match arg.as_str() {
             "--csv" => csv = true,
@@ -400,12 +407,18 @@ fn parse_args() -> Result<Option<Args>, String> {
                 }
             }
             "--summary-json" => {
+                if summary_json.is_some() {
+                    return Err("--summary-json can only be given once".to_string());
+                }
                 summary_json = Some(
                     args.next()
                         .ok_or_else(|| "--summary-json requires a path".to_string())?,
                 );
             }
             "--runlog" => {
+                if runlog.is_some() {
+                    return Err("--runlog can only be given once".to_string());
+                }
                 runlog = Some(
                     args.next()
                         .ok_or_else(|| "--runlog requires a path".to_string())?,
@@ -655,12 +668,42 @@ fn artifact_paths_alias(left: &Path, right: &Path) -> io::Result<bool> {
     }
 }
 
+fn regular_destination(path: &Path) -> Result<(), Exp0Error> {
+    if path.file_name().is_none() {
+        return Err(Exp0Error::Config("an output needs a file name".into()));
+    }
+    match std::fs::metadata(path) {
+        Ok(meta) if meta.is_file() => Ok(()),
+        Ok(_) => Err(Exp0Error::Config("an output must be a regular file".into())),
+        Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(()),
+        Err(error) => Err(error.into()),
+    }
+}
+
 fn validate_artifact_paths(args: &Args) -> Result<(), Exp0Error> {
+    if let (Some(summary), Some(_)) = (&args.summary_json, &args.runlog) {
+        pid_runlog::validate_local_artifact_path(summary)
+            .map_err(|error| Exp0Error::Config(format!("--summary-json: {error}")))?;
+    }
+    for path in [&args.summary_json, &args.runlog].into_iter().flatten() {
+        regular_destination(Path::new(path))?;
+    }
     if let (Some(summary), Some(runlog)) = (&args.summary_json, &args.runlog) {
-        if artifact_paths_alias(Path::new(summary), Path::new(runlog))? {
+        let summary = Path::new(summary);
+        if artifact_paths_alias(summary, Path::new(runlog))? {
             return Err(Exp0Error::Config(
                 "--summary-json and --runlog must refer to distinct files".to_string(),
             ));
+        }
+        // A later sidecar export would replace the original diagnostic.
+        let paths = pid_runlog::runlog_sidecar_paths(runlog);
+        for path in [&paths.summary, &paths.manifest, &paths.validation] {
+            regular_destination(path)?;
+            if artifact_paths_alias(summary, path)? {
+                return Err(Exp0Error::Config(
+                    "--summary-json must be distinct from all run-log sidecars".into(),
+                ));
+            }
         }
     }
     Ok(())
@@ -692,6 +735,14 @@ fn print_usage(out: &mut dyn Write) -> io::Result<()> {
     writeln!(
         out,
         "  --runlog PATH   Write canonical run-log events for the Exp0 summary."
+    )?;
+    writeln!(
+        out,
+        "  Use separate regular files. With a log, the summary path must be local,"
+    )?;
+    writeln!(
+        out,
+        "  contain no parent steps (..) and differ from the three log sidecars."
     )?;
     writeln!(
         out,
@@ -787,13 +838,9 @@ const SUBSAMPLE_SCHEME: &str = "random_origin_circular_blocks_without_replacemen
 // scenarios are still RUN at d in STRICT_BAND_DIAG_DIMS as an INFORMATIONAL diagnostic
 // (printed, NOT gated) so the documented d<=8 sweep is exercised and the findings surfaced.
 const STRICT_BAND_N: usize = 500;
-/// Sample size for the ANALYTIC d=1 Gaussian gate. Larger than `STRICT_BAND_N` because the gate
-/// asserts recovery of the closed-form MI terms within the scale-aware noise floor (0.05 nats),
-/// which requires a larger sample in this deterministic regression: at n=500 the observed
-/// finite-sample discrepancy (~0.06 nats at moderate MI) sits right at that floor, whereas
-/// n=4000 satisfies the committed Gaussian grid used here and in
-/// tests/gaussian_pid_atoms.rs. This is a scoped test-design choice, not a population-level KSG
-/// guarantee; the tolerance is not loosened to accommodate the smaller-sample discrepancy.
+/// The one-dimensional Gaussian comparison uses the 4,000-row grid
+/// selected during development. The margin is a regression criterion.
+/// It does not estimate a standard error or guarantee population accuracy.
 const STRICT_BAND_GATE_N: usize = 4000;
 /// Informational (NON-gating) low-dimension scenario sweep run alongside the analytic gate so
 /// the documented d<=8 scenarios are still exercised and their estimator-hostility surfaced.
@@ -1233,11 +1280,23 @@ fn write_summary_json(
         );
     }
 
-    let mut file = File::create(path)?;
-    serde_json::to_writer_pretty(&mut file, &summary).map_err(|error| {
+    let mut encoded = serde_json::to_vec_pretty(&summary).map_err(|error| {
         Exp0Error::Config(format!("failed to serialize Exp0 summary JSON: {error}"))
     })?;
-    writeln!(file)?;
+    encoded.push(b'\n');
+    regular_destination(Path::new(path))?;
+    let mut file = File::create(path)?;
+    file.write_all(&encoded)?;
+    file.flush()?;
+    drop(file);
+    let mut read_back = Vec::new();
+    use std::io::Read;
+    File::open(path)?
+        .take(encoded.len() as u64 + 1)
+        .read_to_end(&mut read_back)?;
+    if read_back != encoded {
+        return Err(io::Error::other("summary read-back differs from the intended bytes").into());
+    }
     Ok(())
 }
 
@@ -1550,6 +1609,7 @@ fn write_exp0_runlog(
             band.scope.as_str().to_string(),
         );
     }
+    regular_destination(Path::new(path))?;
     let mut writer = RunLogWriter::create(path)?;
     writer.append(&RunLogEvent::RunStarted {
         schema_version: RUN_LOG_SCHEMA_VERSION,
@@ -1681,11 +1741,36 @@ fn write_exp0_runlog(
     writer.append(&RunLogEvent::RunEnded {
         run_id: "exp0-rust-quick-run".to_string(),
         timestamp_ns: next_timestamp,
-        status: run_status,
+        status: run_status.clone(),
         message: Some(message),
     })?;
     writer.flush()?;
-    Ok(())
+    drop(writer);
+    verify_outputs(path, summary_json_path, run_status)
+}
+
+fn verify_outputs(log: &str, summary: Option<&str>, status: RunStatus) -> Result<(), Exp0Error> {
+    let checked = pid_runlog::read_validated_runlog_from_path(log)?;
+    let state = checked.replay_state();
+    if state.run_id.as_deref() != Some("exp0-rust-quick-run") || state.status != Some(status) {
+        return Err(Exp0Error::RunLog(anyhow::anyhow!(
+            "unexpected run identity or status"
+        )));
+    }
+    match (summary, state.artifacts.as_slice()) {
+        (None, []) => Ok(()),
+        (Some(path), [item])
+            if item.name == "exp0_summary_json"
+                && item.kind == "summary_json"
+                && item.uri == path
+                && item.sha256.as_deref() == Some(pid_runlog::sha256_file(path)?.as_str()) =>
+        {
+            Ok(())
+        }
+        _ => Err(Exp0Error::RunLog(anyhow::anyhow!(
+            "the recorded summary does not match the output"
+        ))),
+    }
 }
 
 fn write_exp0_metric_events<W: Write>(
@@ -2004,6 +2089,9 @@ fn run(out: &mut dyn Write, args: Args) -> Result<(), Exp0Error> {
         None
     };
 
+    // A closed pipe can surface only when the buffer is flushed. Report
+    // this before recording completion or touching a requested artifact.
+    out.flush()?;
     if let Some(path) = args.summary_json.as_deref() {
         write_summary_json(
             path,
@@ -2019,6 +2107,9 @@ fn run(out: &mut dyn Write, args: Args) -> Result<(), Exp0Error> {
         )?;
     }
     if let Some(path) = args.runlog.as_deref() {
+        // Once the summary exists, compare file identities again. Distinct
+        // Unicode spellings can name one previously missing file.
+        validate_artifact_paths(&args)?;
         write_exp0_runlog(
             path,
             args.summary_json.as_deref(),
@@ -3143,9 +3234,8 @@ impl GateSummary {
         // separate "CMI nonnegativity" counter would be identical by construction —
         // it is reported once, here.
         //
-        // These are NOISY kNN estimates (SE ~0.01–0.05 nats), not exact identities, so we
-        // compare with a scale-aware tolerance: an exact-equality tolerance (1e-9) counts
-        // pure estimator noise as a violation on essentially every case.
+        // Count each of the two comparisons separately. These fixed
+        // margins describe the diagnostic, not a significance test.
         if metrics.mi_s1s2_t + estimate_tol(metrics.mi_s1_t) < metrics.mi_s1_t {
             self.monotonicity_violations += 1;
         }
@@ -3153,11 +3243,11 @@ impl GateSummary {
             self.monotonicity_violations += 1;
         }
 
-        // r̄/v̄ are ratios with the joint MI as denominator. At the estimator noise floor
-        // (e.g. a null system where all three MI estimates are near zero) they are explicitly
-        // undefined, not floating-point sentinels, and do not count as bound violations.
-        // Only test the [0,2] bound when the joint MI is resolvable, and with the same
-        // scale-aware tolerance. For n=2, v̄ = 2 − r̄, so the two checks are equivalent.
+        // The ratio API has its own small-denominator rule. Here the
+        // diagnostic skips the bound check below 0.05 nats, even when
+        // both ratios exist. For two sources the exact ratios add to two.
+        // The permitted deviations depend on each ratio, so the two
+        // comparisons can disagree. Count at most one failure per case.
         const INVARIANT_MI_FLOOR: f64 = 0.05;
         if metrics.mi_s1s2_t >= INVARIANT_MI_FLOOR {
             match (metrics.r_bar, metrics.v_bar) {
@@ -3372,12 +3462,9 @@ fn bounded_degree(value: f64, lo: f64, hi: f64, tol: f64) -> bool {
     value.is_finite() && value >= lo - tol && value <= hi + tol
 }
 
-/// Tolerance for declaring a *genuine* violation when comparing noisy kNN MI estimates (or
-/// degrees derived from them). KSG estimates carry finite-sample noise on the order of
-/// 0.01–0.05 nats, so comparing them with an exact-identity tolerance (1e-9) reports estimator
-/// noise as a violation. A violation counts only when it exceeds the larger of an absolute
-/// noise floor and a relative fraction of the quantity's own magnitude. Reserve 1e-9 for exact
-/// algebraic identities (e.g. the PID atom-sum reconstruction), not for cross-estimate checks.
+/// Project convention for comparisons of estimates. For mutual information
+/// the absolute term is in nats. For the ratios both terms are dimensionless.
+/// The threshold does not bound estimator bias or sampling error.
 fn estimate_tol(scale: f64) -> f64 {
     const ABS_TOL: f64 = 0.05;
     const REL_TOL: f64 = 0.1;
@@ -4046,6 +4133,44 @@ mod tests {
     }
 
     #[test]
+    fn artifact_path_rules_apply_to_the_recorded_spelling_only() {
+        let log = temp_path("log.jsonl");
+        for (summary, diagnostic) in [
+            ("../x", "parent traversal"),
+            (r"a\..\b", "parent traversal"),
+            ("x/../y", "parent traversal"),
+            ("https://example.invalid/path", "URI syntax"),
+            ("x\u{200b}y", "control, format"),
+        ] {
+            let args = args_with_artifacts(summary.to_string(), log.clone());
+            assert!(matches!(
+                validate_artifact_paths(&args),
+                Err(Exp0Error::Config(msg)) if msg.contains(diagnostic)
+            ));
+        }
+        validate_artifact_paths(&args_with_artifacts(temp_path("α 100%.json"), log.clone()))
+            .unwrap();
+        let mut args = args_with_artifacts("../only.json".to_string(), log);
+        args.runlog = None;
+        validate_artifact_paths(&args).unwrap();
+    }
+
+    #[test]
+    fn artifact_paths_reserve_all_three_sidecars_before_writing() {
+        let log = temp_path("future.jsonl");
+        let paths = pid_runlog::runlog_sidecar_paths(&log);
+        for path in [paths.validation, paths.summary, paths.manifest] {
+            let args = args_with_artifacts(path.to_str().unwrap().to_string(), log.clone());
+            assert!(matches!(
+                validate_artifact_paths(&args),
+                Err(Exp0Error::Config(msg)) if msg.contains("distinct from all run-log sidecars")
+            ));
+            assert!(!path.exists());
+        }
+        assert!(!Path::new(&log).exists());
+    }
+
+    #[test]
     fn artifact_paths_reject_exact_and_normalized_aliases_before_writing() {
         let path = PathBuf::from(temp_path("artifact-alias"));
         let normalized_alias = path
@@ -4441,8 +4566,39 @@ mod tests {
                 if name.contains("red_zero") || name.contains("atom")
         )));
 
-        let _ = std::fs::remove_file(summary_path);
-        let _ = std::fs::remove_file(runlog_path);
+        let expected = std::fs::read(&summary_path).unwrap();
+        let actual = pid_runlog::read_validated_runlog_from_path(&runlog_path).unwrap();
+        let item = &actual.replay_state().artifacts[0];
+        assert_eq!(item.uri, summary_path);
+        assert_eq!(item.sha256, Some(pid_runlog::sha256_hex(&expected)));
+        let verify = || verify_outputs(&runlog_path, Some(&summary_path), RunStatus::Succeeded);
+        verify().unwrap();
+        let paths = pid_runlog::write_sidecars_for_path(&runlog_path).unwrap();
+        assert_eq!(std::fs::read(&summary_path).unwrap(), expected);
+        assert!(matches!(
+            verify_outputs(&runlog_path, None, RunStatus::Succeeded),
+            Err(Exp0Error::RunLog(error)) if error.to_string().contains("recorded summary")
+        ));
+        assert!(matches!(
+            verify_outputs(&runlog_path, Some(&summary_path), RunStatus::Failed),
+            Err(Exp0Error::RunLog(error)) if error.to_string().contains("identity or status")
+        ));
+        std::fs::write(&summary_path, b"changed").unwrap();
+        // Log validity alone does not check the external file.
+        pid_runlog::read_validated_runlog_from_path(&runlog_path).unwrap();
+        assert!(matches!(
+            verify(),
+            Err(Exp0Error::RunLog(error)) if error.to_string().contains("recorded summary")
+        ));
+        std::fs::remove_file(&summary_path).unwrap();
+        assert!(matches!(
+            verify(),
+            Err(Exp0Error::RunLog(error)) if error.to_string().contains("failed to open artifact")
+        ));
+        for output in [paths.validation, paths.summary, paths.manifest] {
+            std::fs::remove_file(output).unwrap();
+        }
+        std::fs::remove_file(runlog_path).unwrap();
     }
 
     #[test]
@@ -4639,6 +4795,47 @@ mod tests {
             four_point_delta_normalized_mean_s2: produced(1.0),
             four_point_delta_normalized_mean_s12: produced(1.0),
             four_point_delta_normalized_mean_t: produced(1.0),
+        }
+    }
+
+    #[test]
+    fn complementary_degrees_can_disagree_under_the_diagnostic_margins() {
+        // Constructed estimates, not the exact mutual informations of a law.
+        // Each marginal is 17/16 nats and the joint estimate is 1 nat.
+        let marginal = 17.0 / 16.0;
+        let joint = 1.0;
+        let r = average_degree_of_redundancy(&[marginal, marginal], joint)
+            .value
+            .unwrap();
+        let v = average_degree_of_vulnerability(joint, &[marginal, marginal])
+            .value
+            .unwrap();
+        assert_eq!((r, v), (2.125, -0.125));
+        assert!(bounded_degree(r, 0.0, 2.0, estimate_tol(r)));
+        assert!(!bounded_degree(v, 0.0, 2.0, estimate_tol(v)));
+        let mut metrics = metrics_with_invariants(joint, Some(r), Some(v));
+        metrics.mi_s1_t = marginal;
+        metrics.mi_s2_t = marginal;
+        let mut gates = GateSummary::default();
+        gates.observe_case("constructed", metrics, quiet_diagnostics());
+        assert_eq!(gates.monotonicity_violations, 0);
+        assert_eq!(gates.normalized_invariant_violations, 1);
+        assert_eq!(gates.status(), "NO-GO");
+
+        // The diagnostic threshold is inclusive. A lower, positive joint
+        // value can still give two defined ratios.
+        for (total, count) in [(0.05_f64.next_down(), 0), (0.05, 1)] {
+            let inputs = [total * marginal; 2];
+            let first = average_degree_of_redundancy(&inputs, total).value.unwrap();
+            let second = average_degree_of_vulnerability(total, &inputs)
+                .value
+                .unwrap();
+            let mut scaled = metrics_with_invariants(total, Some(first), Some(second));
+            scaled.mi_s1_t = inputs[0];
+            scaled.mi_s2_t = inputs[1];
+            let mut result = GateSummary::default();
+            result.observe_case("scaled", scaled, quiet_diagnostics());
+            assert_eq!(result.normalized_invariant_violations, count);
         }
     }
 
@@ -5266,9 +5463,8 @@ mod tests {
 
     #[test]
     fn strict_band_gate_is_go_in_analytically_checked_regime() {
-        // The curated analytic band (d=1 Gaussian grid at STRICT_BAND_GATE_N) must return GO:
-        // this is the regime where the KSG estimator recovers the closed-form MI terms within
-        // the documented scale-aware noise floor, so a regression here is a genuine signal.
+        // The selected one-dimensional Gaussian grid passed this margin
+        // during development. This test detects changes on that grid.
         // This is the only sweep `--strict-gate` enforces. Default high-dimensional MI/coherence
         // NO-GO or geometry PIVOT findings stay informative and ungated.
         let mut sink = Vec::new();

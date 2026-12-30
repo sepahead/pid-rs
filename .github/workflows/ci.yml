@@ -1608,12 +1608,10 @@ jobs:
       - uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2
       - run: cargo run --locked --release -p pid-core --all-features --example ksg_and_pid
       - run: cargo run --locked --release -p pid-core --example discrete_sxpid
-      - shell: bash
+      - name: Check the diagnostic, the log and the original files together
         run: |
-          cargo run --locked -p pid-core --all-features --bin exp0 -- \
-            --seeds 1 --summary-json /tmp/summary.json --runlog /tmp/run.jsonl
-          cargo run --locked -p pid-runlog --bin pid-runlog-replay -- \
-            --validate /tmp/run.jsonl
+          python3 -I -S -B scripts/check-exp0-outputs.py
+          python3 -O -I -S -B scripts/check-exp0-outputs.py --release
 
   supply-chain:
     name: Supply chain without advisory exceptions
@@ -1808,7 +1806,11 @@ jobs:
                       stderr=subprocess.PIPE,
                       text=True,
                   )
-                  findings = json.loads(report.read_text(encoding="utf-8")) if report.exists() else []
+                  if not report.is_file() or report.is_symlink():
+                      raise SystemExit("Gitleaks did not create its report")
+                  findings = json.loads(report.read_text(encoding="utf-8"))
+                  if not isinstance(findings, list) or completed.returncode != int(bool(findings)):
+                      raise SystemExit("Gitleaks status and findings disagree")
                   return completed.returncode, findings, completed.stderr
 
           intended_files = positive_only + tuple((path, intended) for path, intended, _ in cases)
@@ -2006,9 +2008,20 @@ jobs:
                       )
                   carrier_adjacent += 1
 
-          code, findings, stderr = scan(((".gitleaks.toml", config.read_text(encoding="utf-8")),))
+          # Gitleaks can skip its own configuration name, including a positive control.
+          policy_copy = "policy-copy.toml"
+          body = config.read_text(encoding="utf-8")
+          if not body.endswith("\n"):
+              raise SystemExit("empty or incomplete scanner configuration")
+          code, findings, stderr = scan(((policy_copy, body[:-1]),))
           if code != 0 or findings:
               raise SystemExit(f"public carrier policy text produced a new finding: {stderr}")
+          code, findings, stderr = scan(((policy_copy, body + synthetic_token_line),))
+          if (code != 1 or len(findings) != 1 or findings[0]["File"] != policy_copy
+                  or findings[0]["RuleID"] != "generic-api-key"
+                  or findings[0]["StartLine"] != len(body.splitlines()) + 1
+                  or findings[0]["EndLine"] != findings[0]["StartLine"]):
+              raise SystemExit("scanner did not detect the policy text control")
           if (carrier_intended, carrier_rejected, carrier_adjacent) != (10, 38, 80):
               raise SystemExit(
                   "carrier policy control inventory drifted: "
@@ -2016,10 +2029,10 @@ jobs:
               )
           print(
               "Gitleaks carrier-policy self-test passed: 10 intended contexts, 38 rejected shapes/paths, "
-              "80 retained adjacent credentials, 1 policy-text control"
+              "80 retained adjacent credentials, 2 policy text controls"
           )
           PY
-      - name: Check the guide's three published file checksums
+      - name: Check the public file digests and recorded command field
         shell: bash
         run: |
           python3 -I -S -B scripts/check-guide-artifact-checksum-scan.py --scanner /tmp/gitleaks
@@ -2071,7 +2084,13 @@ jobs:
       - uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2
       - run: python -m pip install maturin==1.14.1 numpy==${{ matrix.numpy }} pytest==9.1.1 mypy==1.19.1
       - run: maturin build --release --locked --manifest-path crates/pid-python/Cargo.toml --out dist
-      - run: python -m pip install --no-index --find-links dist pid-core-rs==0.9.0
+      - name: Check and install the single new wheel
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -S -B scripts/check-python-wheel.py dist
+          python -O -I -S -B scripts/check-python-wheel.py dist
+          python -m pip install --no-index --no-deps --force-reinstall dist/*.whl
       - run: python -m pip check
       - run: pytest crates/pid-python/tests -q
       # Maturin exposes one private native submodule; the narrow allowlist keeps the public package
@@ -2079,20 +2098,6 @@ jobs:
       - run: >-
           python -m mypy.stubtest pid_core_rs
           --allowlist crates/pid-python/stubtest.allowlist
-      - shell: bash
-        run: |
-          python - <<'PY'
-          import pathlib
-          import zipfile
-
-          wheels = list(pathlib.Path("dist").glob("*.whl"))
-          assert len(wheels) == 1, wheels
-          with zipfile.ZipFile(wheels[0]) as archive:
-              names = archive.namelist()
-          assert any(name.endswith("pid_core_rs/__init__.pyi") for name in names), names
-          assert any(name.endswith("py.typed") for name in names), names
-          assert any(".dist-info/sboms/" in name for name in names), names
-          PY
 
   python-experimental-smoke:
     name: Python experimental namespace smoke
@@ -2114,7 +2119,13 @@ jobs:
           maturin build --release --locked
           --manifest-path crates/pid-python/Cargo.toml
           --features python-experimental --out dist
-      - run: python -m pip install --no-index --find-links dist pid-core-rs==0.9.0
+      - name: Check and install the single new wheel
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -I -S -B scripts/check-python-wheel.py dist
+          python -O -I -S -B scripts/check-python-wheel.py dist
+          python -m pip install --no-index --no-deps --force-reinstall dist/*.whl
       - run: python -m pip check
       - run: pytest crates/pid-python/tests -q
         env:

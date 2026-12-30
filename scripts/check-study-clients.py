@@ -4,6 +4,7 @@ Use both -IBS and -OIBS. No downloads of human or fish signals. The historical
 source archive is checked separately by partition-agreement/build-readers.py.
 """
 
+from decimal import Decimal
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -24,7 +25,24 @@ SOURCES = {
     A: "04daace1ceed0ab581590f34e75e234ad3633bc52e30fb3cfa4488d9f2e31968",
     B: "a69543df63e3dc3471398de1386e466b8d059b8b37144130df1039838aa2e2b3",
 }
-WORKFLOW = "e50c44588a63fb38e8885a99ebd07a5e76f2879fad1905c138833b2912d10856"
+WORKFLOW = "6fe356240405cd1f86d631e8cde3bb473a8e9d736913906cb20817b77bb15ae6"
+REQUIRED = (
+    "statement-proofs/records.py --self-test",
+    "recorded-imaging/printed.py",
+    "result-map/guide.py",
+)
+MRI = ("compare", "order", "entropy", "transfer/score", "transfer/printed", "published")
+# The earlier decimal calculation summed terms in two orders. The corrected
+# frequency calculation must give exact equality in the child process.
+OLD_DIFFERENCES = [
+    ("e1ra", "second", "-4E-60"),
+    ("e2ra", "second", "3E-60"),
+    ("e5ra", "second", "-4E-60"),
+    ("f1ra", "first", "4E-60"),
+    ("f3ra", "first", "-4E-60"),
+    ("f4ra", "first", "-4E-60"),
+    ("f5ra", "first", "4E-60"),
+]
 TABLES = (
     "54337 tables 238788 positive cells per target "
     "35bd7adbaef40ef97a41e701003149d863e2acbd78dc8f6d743369f9643358c6"
@@ -46,10 +64,17 @@ def reject(reason, call, *args):
     raise ValueError(f"accepted damaged evidence for {reason}")
 
 
+def command(name):
+    return "            python $opt -I -S -B audit/research/" + name + "\n"
+
+
 def workflow(text):
     """Check the reviewed instructions. Only the hosted log records execution."""
     need(text.count("--execute ") == 6, "live replay missing")
     need(text.count("scripts/check-study-clients.py") == 1, "client command")
+    lines = text.splitlines(keepends=True)
+    for name in REQUIRED:
+        need(lines.count(command(name)) == 1, "guide command " + name)
     modules = re.findall(r"^ +(?P<root>Mathlib\.[A-Za-z0-9._]+)$", text, re.M)
     sources = [
         *A.glob("Partition*.lean"),
@@ -90,7 +115,7 @@ def workflow(text):
 def instructions():
     text = (ROOT / ".github/workflows/reader-guide.yml").read_bytes().decode()
     workflow(text)
-    for reason, drop in [
+    removals = [
         ("live replay missing", "--execute "),
         ("client command", "scripts/check-study-clients.py"),
         ("Lean imports", "Mathlib.Analysis.Convex.Birkhoff"),
@@ -108,10 +133,19 @@ def instructions():
         ("proof command", "statement-proofs/extensions/replay"),
         ("proof command", "statement-proofs/replay"),
         ("unreviewed workflow", "set -euo pipefail"),
-    ]:
+    ]
+    need(len(removals) == 14 and len(REQUIRED) == 3, "workflow control inventory")
+    for reason, drop in removals:
         reject(reason, workflow, text.replace(drop, ""))
+    omitted = text
+    for name in REQUIRED:
+        line = command(name)
+        omitted = omitted.replace(line, "")
+        for value in ("", line.replace("python ", "# python "), line + line):
+            reject("guide command " + name, workflow, text.replace(line, value))
+    reject("guide command " + REQUIRED[0], workflow, omitted)
     print(
-        "Workflow source, 27 direct imports and 14 adverse changes checked. No Lean execution here."
+        "Workflow source, 27 direct imports and 24 adverse changes checked. No Lean execution here."
     )
 
 
@@ -160,6 +194,22 @@ def checked_output(rows, patterns):
         need(re.fullmatch(pattern, line) is not None, "wrong study")
 
 
+def maximum(line):
+    """Check the printed maximum too. Each child checks its unrounded differences."""
+    value = line.split()[-1]
+    need(
+        re.fullmatch(r"[0-9]+(?:\.[0-9]+)?(?:e[+-]?[0-9]{1,3})?", value) is not None,
+        "invalid maximum",
+    )
+    need(Decimal(value) <= Decimal("1e-11"), "excessive maximum")
+
+
+def maxima(rows):
+    need(len(rows) == 3, "missing maximum")
+    for row in rows:
+        maximum(row)
+
+
 def studies(readers, env):
     flag = "-OIBS" if sys.flags.optimize else "-IBS"
 
@@ -186,10 +236,10 @@ def studies(readers, env):
         == "Two trace assignments, one subset, five name changes and five extra errors."
         and re.fullmatch(
             r"Eight tables, two targets each, maximum difference [0-9.e+-]+", tables[1]
-        )
-        and 0 <= float(tables[1].split()[-1]) <= 1e-11,
+        ),
         "robot table coverage",
     )
+    maximum(tables[1])
     patterns = [
         r"Four-row pair: products 16 and 9, errors 2 and 1, equal variation product 16",
         "Rust refusals 6",
@@ -206,6 +256,14 @@ def studies(readers, env):
     patterns.append(TABLES)
     observed = run(A / "check.py", readers[A])
     checked_output(observed, patterns)
+    differences = [row for row in observed if row.startswith("Rust: ")]
+    maxima(differences)
+    reject("missing maximum", maxima, differences[:-1])
+    maximum("boundary 1e-11")
+    for value in ("88.8", "1.00000000000000001e-11", "1e+308"):
+        reject("excessive maximum", maximum, "maximum " + value)
+    for value in ("-1e-500", "0.1.1", "inf", "nan", "1e+65536"):
+        reject("invalid maximum", maximum, "maximum " + value)
     reject("incomplete study", checked_output, observed[:-1], patterns)
     reject("wrong study", checked_output, list(reversed(observed)), patterns)
     for name, result in SCANS.items():
@@ -221,10 +279,16 @@ def studies(readers, env):
     checked_output(
         run(B / "check.py", "--rust", readers[B]),
         [
-            r"order differences \[.+\]",
+            re.escape(f"order differences {OLD_DIFFERENCES}"),
             "imaging 105 rejections including seven Rust refusals",
         ],
     )
+
+
+def sources(expected, observed):
+    need(tuple(expected) == tuple(observed) == MRI, "map inventory")
+    for name in MRI:
+        need(observed[name] == expected[name][0], "map source " + name)
 
 
 def map_tables(env):
@@ -278,16 +342,29 @@ def map_tables(env):
             ],
         ),
         "transfer/printed": (
-            "8d601f6a7f2ba499f0224c0dd198d7921b42dce8e7583de87af32fd0d9463a00",
+            "c1e6836e72bb36653e1a79528857fbf735657af37a7e5015c657ea2194e13c2a",
             [
                 "36 paired settings, 96 coordinate choices, six printed tables and 12 changed tables refused"
             ],
         ),
         "published": (
-            "0b72bd40fcb6bb67551e7470c5432d8a26aa20f8c0c51bbf4e0f577a21c34689",
+            "4c2834f4d32c01b1f4c1bf589d5fe8f230340d258091b45b898beb255c5cdd82",
             ["150 cases, two documents, ten changed tables rejected"],
         ),
     }
+
+    def snapshot():
+        return {name: stamp(folder / (name + ".py")) for name in expected}
+
+    initial = snapshot()
+    sources(expected, initial)
+    need(len(initial) == 6, "map count")
+    for name in MRI:
+        damaged = dict(initial)
+        damaged.pop(name)
+        reject("map inventory", sources, expected, damaged)
+        reject("map source " + name, sources, expected, {**initial, name: "0" * 64})
+    completed = []
     for name, (identity, lines) in expected.items():
         script = folder / (name + ".py")
         need(stamp(script) == identity, "map source " + name)
@@ -312,13 +389,15 @@ def map_tables(env):
         reject(
             "wrong study", checked_output, [rows[0] + " changed", *rows[1:]], patterns
         )
-    print("Six MRI table checks and twelve output controls. No scan or Rust run here.")
+        completed.append(name)
+    need(tuple(completed) == MRI and snapshot() == initial, "map coverage")
+    print("Six MRI table checks, twelve source controls and twelve output controls.")
+    print("MRI scripts before and after", initial)
 
 
 def main():
     instructions()
     env = PAPER["controlled_env"]()
-    map_tables(env)
     for tool in ("cargo", "rustc"):
         subprocess.run([tool, "-Vv"], cwd=ROOT, env=env, check=True, timeout=60)
     inputs = [root / "read.rs" for root in SOURCES] + [ROOT / "Cargo.lock"]
@@ -332,6 +411,7 @@ def main():
         sys.flags.optimize,
     )
     need(before[:2] == list(SOURCES.values()), "reader source")
+    map_tables(env)
     for root, figures in [
         (A, ("matching", "spike-agreement", "renaming", "robot-labels")),
         (B, ("trace-forecast", "stored-action", "face-forecast", "contrast-bands")),

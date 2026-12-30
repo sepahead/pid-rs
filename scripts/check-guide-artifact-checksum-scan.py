@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check three published guide checksums and the full-history scanner's narrow policy."""
+"""Test public checksums, a recorded command field and the secret scanner's policy."""
 import argparse
 from collections import Counter
 from dataclasses import dataclass
@@ -11,6 +11,11 @@ import tempfile
 
 
 ORIGIN = "45c4ef6f037f4b826230a065aab563119a744df1"
+IMAGE_ORIGIN = "747e606f4e3ec79d933b9b99bb3b660fb181808e"
+WRIST_ORIGIN = "9b0b0269043b024f4a73739ca228d959afe2556a"
+BEFORE_REPAIR = "8f1f9b6cabe0cedb91f87b94c231eed55461ffc3"
+DEFAULT = "generic-api-key"
+EXTRA = "indented-credential"
 GUIDE = "audit/formal/latex/mathematical-results-guide-current/"
 APPLICATION_PROFILE = GUIDE + "edition-2026-11-26-categorical-applications-and-measured-force-copy.json"
 PROFILES = (
@@ -46,8 +51,8 @@ def git(repository, *words):
     return subprocess.check_output(["git", "-C", repository, *words])
 
 
-def original_blob(repository, path):
-    tree = git(repository, "ls-tree", "-z", ORIGIN, "--", path)
+def original_blob(repository, path, revision=ORIGIN):
+    tree = git(repository, "ls-tree", "-z", revision, "--", path)
     mode, kind, rest = tree.split(b" ", 2)
     oid, returned_path = rest.split(b"\t", 1)
     require((mode, kind, returned_path) == (b"100644", b"blob", path.encode() + b"\0"),
@@ -100,15 +105,15 @@ def native(binary, policy, root, report):
     run = subprocess.run(
         [binary, "dir", ".", "--config", policy, "--gitleaks-ignore-path", "/dev/null",
          "--redact", "--no-banner", "--report-format", "json", "--report-path", report],
-        cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, check=False,
+        cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, check=False, timeout=30,
     )
     require(run.returncode in (0, 1) and report.is_file(), "native scanner did not return a report")
     rows = json.loads(report.read_bytes())
     require(isinstance(rows, list) and (run.returncode == 1) == bool(rows),
             "native status disagrees with its redacted report")
-    require(all(isinstance(row, dict) and row["RuleID"] == "generic-api-key" for row in rows),
+    require(all(isinstance(row, dict) and row["RuleID"] in (DEFAULT, EXTRA) for row in rows),
             "unexpected scanner rule in the public checksum control")
-    return Counter((row["File"], row["StartLine"], row["EndLine"]) for row in rows)
+    return Counter((row["File"], row["StartLine"], row["EndLine"], row["RuleID"]) for row in rows)
 
 
 @dataclass(frozen=True)
@@ -138,6 +143,101 @@ def cases(key, value, replacement):
     yield Case("other directory", "other/" + PROFILES[0], original, (1,), (1,))
 
 
+def trace_public_lines(repository):
+    """Recover the two exact lines without depending on current line numbers."""
+    image = "assets/figures/quoted-token-boundaries.png"
+    value = hashlib.sha256(original_blob(repository, image, IMAGE_ORIGIN)).hexdigest()
+    profile = original_blob(repository, PROFILES[0], IMAGE_ORIGIN)
+    inputs = json.loads(profile, object_pairs_hook=unique_fields)["inputs"]
+    require(inputs[image] == value, "original PNG checksum")
+    entry = line_for(image, value)
+    require(profile.splitlines(keepends=True)[103] == entry.encode(), "original PNG line")
+    field = "actuator_intent_acceleration_mps2"
+    wrist = "audit/research/wrist-command/"
+    reader = wrist + "record_returns.py"
+    source = original_blob(repository, reader, WRIST_ORIGIN).decode()
+    assignment = " " * 12 + "key = " + json.dumps(field) + "\n"
+    require(source.splitlines(keepends=True)[109] == assignment, "original command field")
+    require('message["body"][key]' in source and 'frame["frame"][key]' in source,
+            "original request and frame lookup")
+    other = original_blob(repository, wrist + "runs.py", WRIST_ORIGIN).decode()
+    require('message["body"][' + json.dumps(field) + ']' in other, "second command field lookup")
+    return ((reader, assignment, "key", field), (PROFILES[0], entry, image, value))
+
+
+def new_cases(path, original, key, value):
+    """The two new exceptions accept one exact line each."""
+    adjacent = line_for("test_access_" + "token", "fixture" + "0123456789abcdef" * 3)
+    altered = ("7" if value[0] != "7" else "8") + value[1:]
+    yield Case("exact", path, original, (1,), ())
+    yield Case("preceding context", path, "before\n" + original, (2,), ())
+    yield Case("changed value", path, original.replace(value, altered), (1,), (1,))
+    yield Case("extended value", path, original.replace(value, value + "af"), (1,), (1,))
+    yield Case("other name", path, original.replace(key, "access_" + key), (1,), (1,))
+    yield Case("wrong path", "other/" + path, original, (1,), (1,))
+    yield Case("path suffix", path + ".txt", original, (1,), (1,))
+    yield Case("other indentation", path, " " + original, (1,), (1,))
+    yield Case("other field before", path, adjacent + original, (1, 2), (1,))
+    yield Case("other field after", path, original + adjacent, (1, 2), (2,))
+    yield Case("same line left", path, adjacent.rstrip() + original, (1, 1), (1, 1))
+    yield Case("same line right", path, original.rstrip() + adjacent, (1, 1), (1, 1))
+    extended = original.replace(value, value + "ab")
+    yield Case("extension before", path, extended + original, (1, 2), (1,))
+    yield Case("extension after", path, original + extended, (1, 2), (2,))
+    # Compare both sides of the original scanner's detection limit.
+    for width in (0, 3, 4, 8, 12):
+        split = adjacent.replace('": "', '":\n' + " " * width + '"')
+        if width < 4:
+            yield Case("split before", path, split + original, ((1, 2), 3), ((1, 2),))
+            yield Case("split after", path, original + split, (1, (2, 3)), ((2, 3),))
+        else:
+            yield Case("indented before", path, split + original, (3,), ((1, 2, EXTRA),))
+            yield Case("indented after", path, original + split, (1,), ((2, 3, EXTRA),))
+
+
+def expected_rows(case, expectations):
+    result = Counter()
+    for entry in expectations:
+        if isinstance(entry, int):
+            entry = (entry, entry)
+        start, end, *rule = entry
+        result[case.path, start, end, rule[0] if rule else DEFAULT] += 1
+    return result
+
+
+def compare_cases(candidates, previous, policy, binary, root, report, size):
+    seen = set()
+    for case in candidates:
+        require((case.path, case.content) not in seen, "repeated native case")
+        seen.add((case.path, case.content))
+        item = root / case.path
+        item.parent.mkdir(parents=True, exist_ok=True)
+        item.write_text(case.content, encoding="utf-8")
+        for rules, expected in ((previous, case.before), (policy, case.after)):
+            got = native(binary, rules, root, report)
+            require(got == expected_rows(case, expected),
+                    f"native result differs for {case.label} at {case.path} with {rules.name}")
+        item.unlink()
+    require(len(seen) == size, "native case count")
+    return len(seen)
+
+
+def check_policy_text(policy, binary, root, report):
+    # The tool can skip its own configuration name. Read identical bytes as ordinary text.
+    name = "policy-copy.toml"
+    item = root / name
+    data = policy.read_bytes()
+    require(data and data.endswith(b"\n"), "empty or truncated policy")
+    item.write_bytes(data)
+    require(not native(binary, policy, root, report), "policy text produced a finding")
+    marker = line_for("test_access_" + "token", "fixture" + "0123456789abcdef" * 3).encode()
+    for contents, number in ((marker + data, 1), (data + marker, len(data.splitlines()) + 1)):
+        item.write_bytes(contents)
+        require(native(binary, policy, root, report) == Counter({(name, number, number, DEFAULT): 1}),
+                "missing or unexpected finding in policy text control")
+    item.unlink()
+
+
 def run_checks(repository, binary, policy):
     version = subprocess.check_output([binary, "version"], text=True).strip()
     require(version == "8.30.1", "these finite checks require Gitleaks 8.30.1")
@@ -149,23 +249,23 @@ def run_checks(repository, binary, policy):
         root.mkdir()
         former = base / "original.toml"
         former.write_bytes(original_blob(repository, ".gitleaks.toml"))
+        previous = base / "previous.toml"
+        previous.write_bytes(original_blob(repository, ".gitleaks.toml", BEFORE_REPAIR))
         count = 0
         fields = list(originals)
+        public = trace_public_lines(repository)
+        require(len(fields) == 3 and len(public) == 2, "public field count")
+        report = base / "findings.json"
         for index, key in enumerate(fields):
             replacement = originals[fields[(index + 1) % len(fields)]]
-            for case in cases(key, originals[key], replacement):
-                item = root / case.path
-                item.parent.mkdir(parents=True, exist_ok=True)
-                item.write_text(case.content, encoding="utf-8")
-                for rules, expected in ((former, case.before), (policy, case.after)):
-                    got = native(binary, rules, root, base / "findings.json")
-                    wanted = Counter((case.path, n, n) for n in expected)
-                    require(got == wanted, "native result differs for " + case.label + " at " + case.path)
-                item.unlink()
-                count += 1
-        (root / ".gitleaks.toml").write_bytes(policy.read_bytes())
-        require(not native(binary, policy, root, base / "findings.json"), "policy text produced a finding")
-    print(f"Verified 3 immutable public files, {present} matching profile entries and {count} paired native cases.")
+            count += compare_cases(cases(key, originals[key], replacement), former, policy,
+                                   binary, root, report, 42)
+        for row in public:
+            count += compare_cases(new_cases(*row), previous, policy, binary, root, report, 24)
+        require(count == 174, "total native case count")
+        check_policy_text(policy, binary, root, report)
+    print(f"Verified 3 original files, {present} matching entries, the PNG and the command field.")
+    print(f"{count} paired native cases and three policy text controls.")
 
 
 def main():

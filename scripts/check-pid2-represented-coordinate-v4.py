@@ -44,7 +44,7 @@ SOURCE_SHA256 = {
         "967a26dac7633841ac14670e5f4d3362e0a4cfcf35beed72ef264d8b9d5b70bf"
     ),
     "crates/pid-core/src/bin/exp0.rs": (
-        "1d6e7d9731b0b33cd3e9134707085f02342f8f6505022ad7478929196951367d"
+        "914757b858a36f8e05a5f090c4ae66fac2251e2cbb683bc106f784944d5319bd"
     ),
 }
 
@@ -69,25 +69,69 @@ PID2_UNIT_TESTS = (
 )
 
 PID2_INTEGRATION_REQUIRED = (
+    "configured_heuristic_pid2_scalar_route_succeeds_while_report_route_rejects",
     "pid2_checked_constructor_accepts_inclusive_32_position_near_zero_boundary",
-    "pid2_checked_constructor_rejects_33_position_near_zero_boundary",
     "pid2_checked_constructor_accepts_negative_31_position_near_zero_boundary",
-    "pid2_checked_constructor_rejects_negative_32_position_near_zero_boundary",
-    "pid2_checked_constructor_obeys_all_field_local_signed_zero_rules",
     "pid2_checked_constructor_exact_synergy_is_source_order_independent",
+    "pid2_checked_constructor_kills_represented_coordinate_source_order_residual",
+    "pid2_checked_constructor_obeys_all_field_local_signed_zero_rules",
     "pid2_checked_constructor_recovers_representable_synergy_after_intermediate_overflow",
+    "pid2_checked_constructor_recovers_tiny_synergy_after_finite_cancellation",
+    "pid2_checked_constructor_rejects_33_position_near_zero_boundary",
+    "pid2_checked_constructor_rejects_negative_32_position_near_zero_boundary",
+    "pid2_checked_constructor_rejects_nonfinite_inputs_and_atom_overflow",
     "pid2_checked_constructor_rejects_tiny_identity_erased_by_exact_atom_reconstruction",
+    "pid2_estimator_composition_matches_exact_real_identities_within_tolerance",
+    "pid2_provenance_rejects_empty_descriptions",
+    "pid2_rejects_all_row_mismatches_before_estimating_any_term",
+    "pid2_rejects_incoherent_estimator_configs",
+    "pid2_rejects_unequal_source_dimensions_before_estimating_mi_terms",
+    "pid2_report_keeps_restricted_status_configuration_and_provenance_attached",
 )
 
 EXP0_REQUIRED = (
+    "complementary_degrees_can_disagree_under_the_diagnostic_margins",
+    "abstained_csv_outcomes_have_reason_and_no_numeric_placeholder",
+    "abstained_uncertainty_json_omits_numeric_value_fields",
+    "artifact_path_rules_apply_to_the_recorded_spelling_only",
+    "artifact_paths_reject_dangling_symbolic_link_aliases",
+    "artifact_paths_reject_exact_and_normalized_aliases_before_writing",
+    "artifact_paths_reject_hard_link_aliases",
+    "artifact_paths_reject_missing_case_only_aliases_on_case_insensitive_filesystems",
+    "artifact_paths_reject_missing_destinations_through_symlinked_parents",
+    "artifact_paths_reject_symbolic_link_aliases",
+    "artifact_paths_reserve_all_three_sidecars_before_writing",
     "atom_estimator_instability_is_typed_and_non_gating",
+    "coherent_resampling_failure_counts_as_a_gate_instability",
+    "curated_scope_serializers_omit_high_dimensional_counter_placeholders",
+    "exp0_runlog_export_is_valid_and_summarizable",
+    "exp0_runlog_records_non_go_status_as_recoverable_error",
+    "gaussian_mi_truth_matches_closed_form",
+    "geometry_warning_is_reported_as_non_gating_pivot",
+    "high_dimensional_mi_monotonicity_failure_is_no_go",
+    "non_finite_produced_diagnostic_is_rejected",
+    "optional_ambiguous_shell_is_a_typed_abstention",
     "optional_synergy_uses_checked_exact_pid2_arithmetic",
+    "permutation_only_uncertainty_csv_has_fixed_width",
+    "permutation_only_uncertainty_ignores_bootstrap_block_constraints",
     "pid2_synergy_classification_propagates_unexpected_errors",
+    "positive_independent_additive_shared_exclusions_redundancy_cannot_fail_mi_gate",
+    "produced_uncertainty_runlog_retains_points_and_valid_counts",
+    "runlog_config_hash_commits_to_uncertainty_parameters",
+    "seed_schedule_capacity_overflow_returns_config_error_without_panicking",
+    "strict_band_gate_is_go_in_analytically_checked_regime",
+    "strict_gate_failure_is_recorded_in_summary_and_runlog",
+    "support_incompatible_projection_is_typed_abstention",
+    "uncertainty_callback_and_statistic_are_mi_only",
+    "uncertainty_recovers_marginal_truth_table",
+    "uncertainty_runlog_is_valid_and_keeps_gate_metric_family_separate",
+    "uncertainty_violations_block_go_but_not_when_clean",
+    "undefined_normalized_invariants_are_explicit_and_gate_by_resolution",
 )
 
 EXPECTED_PID2_UNIT_COUNT = 17
 EXPECTED_PID2_INTEGRATION_COUNT = 18
-EXPECTED_EXP0_COUNT = 34
+EXPECTED_EXP0_COUNT = 37
 COMPILED_PROFILES = ("debug", "release")
 COMMAND_TIMEOUT_SECONDS = 900
 MAX_CAPTURE_BYTES = 2 * 1024 * 1024
@@ -114,7 +158,7 @@ FULL_OUTPUT = (
     "Neumaier steps, the "
     "declared boundary/overflow controls, and all 5 conditioning outcomes; source=4 exact files; "
     "compiled=2 profiles with "
-    "17 PID2 unit, 18 PID2 integration, and 34 exp0 tests per profile; no estimator, "
+    "17 PID2 unit, 18 PID2 integration, and 37 exp0 tests per profile; no estimator, "
     "calibration, paper-defect, or Rust-refinement claim"
 )
 
@@ -884,25 +928,55 @@ def run_cargo_test(repo_root: Path, command: tuple[str, ...], label: str) -> str
     return process.stdout
 
 
+def check_transcript(
+    stdout: str,
+    expected_count: int,
+    required_names: tuple[str, ...],
+    label: str,
+    prefix: str,
+) -> None:
+    require(len(required_names) == len(set(required_names)) == expected_count,
+            f"{label} declared test membership changed")
+    lines = [line for line in stdout.split("\n") if line]
+    require(bool(lines) and lines[0] == f"running {expected_count} tests",
+            f"{label} test count changed")
+    # Only the PID2 unit command passes a filter to the test harness.
+    filtered = r"[0-9]+" if prefix == "pid2::tests::" else "0"
+    summary = (
+        rf"test result: ok\. {expected_count} passed; 0 failed; 0 ignored; 0 measured; "
+        rf"{filtered} filtered out; finished in [0-9]+(?:\.[0-9]+)?s"
+    )
+    require(bool(re.fullmatch(summary, lines[-1])), f"{label} exact success summary changed")
+    expected = [f"test {prefix}{name} ... ok" for name in required_names]
+    require(sorted(lines[1:-1]) == sorted(expected), f"{label} exact test rows changed")
+
+
 def require_test_output(
     stdout: str,
     expected_count: int,
     required_names: tuple[str, ...],
     label: str,
+    prefix: str,
 ) -> None:
-    require(stdout.count(f"running {expected_count} tests\n") == 1, f"{label} test count changed")
-    summary = re.compile(
-        rf"test result: ok\. {expected_count} passed; 0 failed; 0 ignored; 0 measured; "
-        r"[0-9]+ filtered out; finished in [^\n]+\n"
-    )
-    require(len(summary.findall(stdout)) == 1, f"{label} exact success summary changed")
-    for test_name in required_names:
-        require(
-            stdout.count(f"test {test_name} ... ok\n") == 1
-            or stdout.count(f"test pid2::tests::{test_name} ... ok\n") == 1
-            or stdout.count(f"test tests::{test_name} ... ok\n") == 1,
-            f"{label} did not execute {test_name} exactly once",
-        )
+    def check(text: str) -> None:
+        check_transcript(text, expected_count, required_names, label, prefix)
+
+    check(stdout)
+    row = f"test {prefix}{required_names[-1]} ... ok"
+    # Retain the successful summary in every row mutation. A missing, extra
+    # or substituted test cannot be detected from the summary alone.
+    for replacement in (
+        "", row + "\n" + row, "test unregistered ... ok", row.replace(" ... ok", " ... FAILED"),
+        f"test {prefix}{required_names[0]} ... ok", row.replace("test ", "test other::"),
+    ):
+        altered = stdout.replace(row, replacement, 1)
+        require(altered != stdout, f"{label} inactive test-row control")
+        try:
+            check(altered)
+        except AssuranceError as error:
+            require(str(error) == f"{label} exact test rows changed", f"{label} wrong row refusal")
+        else:
+            raise AssuranceError(f"{label} altered test rows accepted")
 
 
 def check_compiled(repo_root: Path) -> None:
@@ -930,6 +1004,7 @@ def check_compiled(repo_root: Path) -> None:
             EXPECTED_PID2_UNIT_COUNT,
             PID2_UNIT_TESTS,
             f"PID2 unit {profile}",
+            "pid2::tests::",
         )
 
         integration_stdout = run_cargo_test(
@@ -953,6 +1028,7 @@ def check_compiled(repo_root: Path) -> None:
             EXPECTED_PID2_INTEGRATION_COUNT,
             PID2_INTEGRATION_REQUIRED,
             f"PID2 integration {profile}",
+            "",
         )
 
         exp0_stdout = run_cargo_test(
@@ -976,6 +1052,7 @@ def check_compiled(repo_root: Path) -> None:
             EXPECTED_EXP0_COUNT,
             EXP0_REQUIRED,
             f"exp0 {profile}",
+            "tests::",
         )
 
 

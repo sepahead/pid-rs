@@ -14,6 +14,10 @@ This 0.9.0 review prerelease makes no 1.x compatibility promise.
 This release is authored and maintained solely by Sepehr Mahmoudian. No software DOI or Zenodo
 record has been assigned to 0.9.0; the top-level software DOI field intentionally remains absent.
 
+The current [source instructions](README.md#source-use-and-registry-status)
+distinguish this Git project from the unrelated controller on crates.io.
+The release archive preserves the original metadata.
+
 Stable by default:
 
 - direct empirical categorical shared-exclusions PID for two to four sources;

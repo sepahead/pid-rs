@@ -396,8 +396,8 @@ RUSTDOCFLAGS="-D warnings" cargo rustdoc --locked -p pid-runlog --all-features -
 # worked example: MI + 2-source PID on a synthetic system (fast sanity check)
 cargo run --release -p pid-core --features experimental-continuous --example ksg_and_pid
 # smoke: the exp0 diagnostic + a run-log round-trip
-cargo run -p pid-core --all-features --bin exp0 -- --seeds 1 --summary-json /tmp/summary.json --runlog /tmp/run.jsonl
-cargo run -p pid-runlog --bin pid-runlog-replay -- --validate /tmp/run.jsonl
+python3 -I -S -B scripts/check-exp0-outputs.py
+python3 -O -I -S -B scripts/check-exp0-outputs.py --release
 python3 scripts/check-software-identity.py               # identity/schema/feature/digest/package coherence
 python3 scripts/check-software-identity-self-test.py     # fail-closed mutation suite
 python3 -I -S -B scripts/check-advisory-councils-archive.py  # bounded inert archive accounting
@@ -850,7 +850,7 @@ Wiring rules for the READMEs that do exist:
     `s1_data` / `n`) → ` ```rust,ignore `.
   The bar is: `cargo test --doc -p <crate>` and
   `RUSTDOCFLAGS="-D warnings" cargo doc --no-deps -p <crate>` both pass clean. Each such crate's
-  `Cargo.toml` also carries `readme = "README.md"`, `documentation = "https://docs.rs/<crate>"`, and
+  `Cargo.toml` also carries `readme = "README.md"`, a `documentation` URL for the crate README on GitHub, and
   a `[package.metadata.docs.rs]` block (`all-features = true`, `rustdoc-args = ["--cfg", "docsrs"]`).
 - **maturin / PyO3 extension crates** (`pid-python`): wire the README with the `readme = "README.md"`
   manifest key **only** — do **not** add `#![doc = include_str!(...)]`. Their rustdoc is not the

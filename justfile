@@ -62,8 +62,8 @@ examples:
 
 # exp0 diagnostic + run-log round-trip smoke
 smoke:
-    cargo run --locked -p pid-core --all-features --bin exp0 -- --seeds 1 --summary-json /tmp/summary.json --runlog /tmp/run.jsonl
-    cargo run --locked -p pid-runlog --bin pid-runlog-replay -- --validate /tmp/run.jsonl
+    python3 -I -S -B scripts/check-exp0-outputs.py
+    python3 -O -I -S -B scripts/check-exp0-outputs.py --release
 
 # Build + test the Python bindings via maturin (needs: pip install maturin numpy pytest)
 py-test:

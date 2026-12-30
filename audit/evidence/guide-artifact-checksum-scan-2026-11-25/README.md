@@ -1,5 +1,11 @@
 # Three file checksums in the mathematical results guide
 
+**Correction of 30 December 2026.** The policy file could pass its own
+text check without being read. That part of the old self-test gives no
+evidence. The public file comparisons and the Git history scan were separate.
+[Reproduction, affected jobs and replacement checks](../verification-and-packages-2026-12-30.md#what-the-scanner-read)
+The following record describes the earlier revision.
+
 The full-history credential scan reported three fields in the guide at commit
 45c4ef6f037f4b826230a065aab563119a744df1. Each field gives the SHA-256 checksum
 of a published file. SHA-256 maps the file bytes to a 64-digit hexadecimal value.
@@ -22,8 +28,8 @@ an earlier published file.
 
 To repeat the finite tests, use Python 3 and a local copy of Gitleaks 8.30.1.
 Run the following command from a complete Git checkout that contains the original
-commit. The scanner makes 78 paired comparisons with the original and current
-policies. Each comparison checks the scanner exit status and the locations of
+commit. The November version made 78 paired comparisons. The current checker
+makes 174 and tests the policy text in three cases. Each comparison checks the scanner exit status and the locations of
 all findings. The tests include changed files, changed values, another field on
 the same line and a neighboring field.
 

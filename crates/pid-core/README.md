@@ -1,5 +1,11 @@
 # pid-core
 
+**Which package?** This library computes partial information decomposition (PID).
+The [registry package with the same name](https://crates.io/crates/pid-core) implements
+a feedback controller. To use the information theory library, select a specific commit
+of [pid-rs](https://github.com/sepahead/pid-rs) or its local `crates/pid-core` directory.
+The Rust import name is `pid_core`.
+
 [![CI](https://github.com/sepahead/pid-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/sepahead/pid-rs/actions/workflows/ci.yml)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 
@@ -565,6 +571,20 @@ KSG preserves signed finite-sample estimates by default; clamping to zero is an 
 presentation transform and must not precede identities or inference. Same-sample supervised PLS
 wrappers are exploratory and require explicit acknowledgement; fit projectors and choose
 hyperparameters on training rows before estimating PID on a separate evaluation set.
+
+## Save a diagnostic
+
+The `exp0` binary needs the `experimental-all` feature. Its high-dimensional
+sweep studies mutual information estimates. Read the verdict even after a
+successful command. A run can finish with a negative scientific result.
+
+Use distinct regular files in a stable directory. To record a local summary
+in the log, supply its name once, without a parent directory step (`..`),
+a control character or an address such as `file://`. Reserve the log name
+and its three suffixes `.summary.json`, `.validation.json` and `.manifest.json`.
+The program checks the requested files after writing. A failed write can
+leave partial files. A later reader must check the original file against
+the recorded digest before relying on it. [Worked example and failure cases](https://github.com/sepahead/pid-rs/blob/main/audit/evidence/verification-and-packages-2026-12-30.md#what-a-successful-command-means)
 
 ## License
 

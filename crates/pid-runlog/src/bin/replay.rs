@@ -1,26 +1,6 @@
-use anyhow::{bail, Context, Result};
-use std::io::ErrorKind;
-use std::path::{Path, PathBuf};
+use anyhow::{bail, Result};
+use std::path::PathBuf;
 use std::process::ExitCode;
-
-fn reject_output_alias(input: &Path, output: &Path) -> Result<()> {
-    match same_file::is_same_file(input, output) {
-        Ok(true) => bail!(
-            "refusing to replace run-log input {} through output alias {}",
-            input.display(),
-            output.display()
-        ),
-        Ok(false) => Ok(()),
-        Err(error) if error.kind() == ErrorKind::NotFound => Ok(()),
-        Err(error) => Err(error).with_context(|| {
-            format!(
-                "failed to compare run-log input {} with output {}",
-                input.display(),
-                output.display()
-            )
-        }),
-    }
-}
 
 fn main() -> ExitCode {
     match run() {
@@ -136,9 +116,7 @@ fn run() -> Result<ExitCode> {
     if args.len() == 4 && args.get(1).and_then(|s| s.to_str()) == Some("--summary-json") {
         let input = PathBuf::from(args[2].clone());
         let output = PathBuf::from(args[3].clone());
-        reject_output_alias(&input, &output)?;
-        let summary = pid_runlog::summarize_path(&input)?;
-        pid_runlog::write_json_file(&output, &summary)?;
+        pid_runlog::write_summary_for_path(&input, &output)?;
         println!("wrote {}", output.display());
         return Ok(ExitCode::SUCCESS);
     }
@@ -146,9 +124,7 @@ fn run() -> Result<ExitCode> {
     if args.len() == 4 && args.get(1).and_then(|s| s.to_str()) == Some("--manifest-json") {
         let input = PathBuf::from(args[2].clone());
         let output = PathBuf::from(args[3].clone());
-        reject_output_alias(&input, &output)?;
-        let manifest = pid_runlog::manifest_for_path(&input)?;
-        pid_runlog::write_json_file(&output, &manifest)?;
+        pid_runlog::write_manifest_for_path(&input, &output)?;
         println!("wrote {}", output.display());
         return Ok(ExitCode::SUCCESS);
     }

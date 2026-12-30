@@ -82,7 +82,7 @@ id = "generic-api-key"
   regexTarget = "line"
   # Gitleaks can retain the preceding physical line in this rule's scan context. Multiline anchors
   # keep the exception bound to exactly one complete physical line in that larger context.
-  regexes = ['''(?m)^18-key serialization order, 108-coordinate certificate, resource policy, independent-verification$''']
+  regexes = ['''(?m)^18-key[ ]serialization order, 108-coordinate certificate, resource policy, independent-verification$''']
   paths = ['''^claims/SX-CERTIFIED-AVERAGED-PID3-001/claim-v1\.md$''']
 
   [[rules.allowlists]]
@@ -94,6 +94,25 @@ id = "generic-api-key"
     '''^audit/evidence/sxpid3-mgw-v5-program-a-semantic-bridge-v4\.json$''',
     '''^scripts/check-sxpid3-mgw-v5-program-a-semantic-bridge-v4\.py$''',
   ]
+
+  # Two public values reported on 30 December 2026. Match only their exact
+  # file, complete physical line and detected value. Check the original blobs
+  # and adjacent credentials with scripts/check-guide-artifact-checksum-scan.py.
+  [[rules.allowlists]]
+  description = "Acceleration field name used to read the recorded command"
+  condition = "AND"
+  regexTarget = "line"
+  regexes = ['''(?m)^            key[ ]=[ ]"actuator_intent_acceleration_mps2"$''']
+  stopwords = ["actuator_intent_acceleration_mps2"]
+  paths = ['''^audit/research/wrist-command/record_returns[.]py$''']
+
+  [[rules.allowlists]]
+  description = "Checksum of the published PNG that illustrates quoted values"
+  condition = "AND"
+  regexTarget = "line"
+  regexes = ['''(?m)^    "assets/figures/quoted-token-boundaries[.]png": "8ddabb4b2d2d02d7dd835fb6128b4b753366610ed74199ba15222b6cace25e39",$''']
+  stopwords = ["8ddabb4b2d2d02d7dd835fb6128b4b753366610ed74199ba15222b6cace25e39"]
+  paths = ['''^audit/formal/latex/mathematical-results-guide-current/edition[.]json$''']
 
   # Each value below is the SHA-256 of a public report or figure. The separate
   # rule for each file binds its full manifest key, its content digest and its value.
@@ -334,3 +353,12 @@ id = "generic-api-key"
   paths = [
     '''^audit/research/categorical\-decoded\-product\-checks/original/field/FROZEN\.json$''',
   ]
+
+# Retain the standard rules. Also check quoted assignments split across two
+# lines in indented text. The tests compare the old and new native results.
+[[rules]]
+id = "indented-credential"
+description = "Credential field with an indented quoted value on the next line"
+regex = '''(?im)^[ \t]*["']?(?:[a-z0-9]+[_-])*(?:api[_-]?key|access[_-]?token|client[_-]?secret|secret|password|token|credential|key)["']?[ \t]*[:=][ \t]*\r?\n[ \t]{4,}["']([^"'\r\n]{12,})["']'''
+secretGroup = 1
+entropy = 3.5

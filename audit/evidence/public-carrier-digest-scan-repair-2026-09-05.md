@@ -1,5 +1,11 @@
 # Public carrier-digest scanner repair
 
+**Correction of 30 December 2026.** The policy file could pass its own
+text check without being read. That part of the old self-test gives no
+evidence. The public file comparisons and the Git history scan were separate.
+[Reproduction, affected jobs and replacement checks](./verification-and-packages-2026-12-30.md#what-the-scanner-read)
+The following record describes the earlier revision.
+
 The full-history scanner classified a public mathematical digest as a credential at four
 historical locations. This repair adds one exception for that exact value, key, and pair of
 files. It preserves detection of the tested changed values and nearby credentials. It changes

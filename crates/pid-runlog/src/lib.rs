@@ -2805,6 +2805,55 @@ pub fn sidecars_for_path_with_limits(
     })
 }
 
+/// Write the replay summary without replacing the input or a recognized artifact.
+///
+/// Keep the input and destination stable during the operation. As for
+/// [`write_sidecars_for_path`], treat all export paths as reserved names.
+pub fn write_summary_for_path(input: impl AsRef<Path>, output: impl AsRef<Path>) -> Result<()> {
+    let (input, output) = (input.as_ref(), output.as_ref());
+    check_replay_destination(input, output)?;
+    let inspection = inspect_path(input)?;
+    protect_artifacts(
+        output,
+        inspection
+            .replay_state
+            .artifacts
+            .iter()
+            .map(|a| (a.uri.as_str(), a.sha256.as_deref())),
+        RunLogLimits::default(),
+    )?;
+    let summary = summary_from_parts(
+        &inspection.replay_state,
+        inspection.validation,
+        inspection.hash_identities,
+    )?;
+    write_json_file(output, &summary)
+}
+
+/// Write the manifest under the same conditions as [`write_summary_for_path`].
+pub fn write_manifest_for_path(input: impl AsRef<Path>, output: impl AsRef<Path>) -> Result<()> {
+    let (input, output) = (input.as_ref(), output.as_ref());
+    check_replay_destination(input, output)?;
+    let manifest = manifest_for_path(input)?;
+    protect_artifacts(
+        output,
+        manifest
+            .artifacts
+            .iter()
+            .map(|a| (a.uri.as_str(), a.sha256.as_deref())),
+        RunLogLimits::default(),
+    )?;
+    write_json_file(output, &manifest)
+}
+
+/// Export three companion files next to a stable input in a trusted directory.
+///
+/// Reserve the three sidecar names. Before writing any file, this rejects
+/// input aliases, non-regular destinations, names that match recorded paths
+/// and existing files whose digest matches a recorded artifact. The last
+/// check can reject a separate copy. It cannot recognize every alias of a
+/// missing, changed or unhashed artifact. It never opens a path from the log.
+/// Each replacement is atomic. The set of three is not a transaction.
 pub fn write_sidecars_for_path(path: impl AsRef<Path>) -> Result<RunLogSidecarPaths> {
     write_sidecars_for_path_with_limits(path, RunLogLimits::default())
 }
@@ -2815,14 +2864,80 @@ pub fn write_sidecars_for_path_with_limits(
 ) -> Result<RunLogSidecarPaths> {
     let path = path.as_ref();
     let paths = runlog_sidecar_paths(path);
-    for output in [&paths.validation, &paths.summary, &paths.manifest] {
-        reject_runlog_output_alias(path, output)?;
+    let outputs = [&paths.validation, &paths.summary, &paths.manifest];
+    for output in outputs {
+        check_replay_destination(path, output)?;
     }
     let sidecars = sidecars_for_path_with_limits(path, limits)?;
+    for output in outputs {
+        protect_artifacts(
+            output,
+            sidecars
+                .manifest
+                .artifacts
+                .iter()
+                .map(|a| (a.uri.as_str(), a.sha256.as_deref())),
+            limits,
+        )?;
+    }
     write_json_file_with_limits(&paths.validation, &sidecars.validation, limits)?;
     write_json_file_with_limits(&paths.summary, &sidecars.summary, limits)?;
     write_json_file_with_limits(&paths.manifest, &sidecars.manifest, limits)?;
     Ok(paths)
+}
+
+// Only open the caller's destination. A record can contain an arbitrary URI.
+// Comparing the existing bytes also covers alternate spellings of a path.
+fn protect_artifacts<'a>(
+    output: &Path,
+    artifacts: impl Iterator<Item = (&'a str, Option<&'a str>)>,
+    limits: RunLogLimits,
+) -> Result<()> {
+    let mut digest = None;
+    let exists = output.try_exists()?;
+    for (uri, hash) in artifacts {
+        if output == Path::new(uri) {
+            anyhow::bail!(
+                "refusing to replace a recorded artifact at {}",
+                output.display()
+            );
+        }
+        if let Some(expected) = hash.filter(|_| exists) {
+            if digest.is_none() {
+                digest = Some(sha256_file_with_limit(output, limits.max_file_bytes)?);
+            }
+            if digest
+                .as_deref()
+                .is_some_and(|s| expected.eq_ignore_ascii_case(s))
+            {
+                anyhow::bail!(
+                    "refusing to replace bytes matching a recorded artifact at {}",
+                    output.display()
+                );
+            }
+        }
+    }
+    Ok(())
+}
+
+fn check_replay_destination(input: &Path, output: &Path) -> Result<()> {
+    let metadata = match std::fs::symlink_metadata(output) {
+        Ok(meta) => meta,
+        Err(error) if error.kind() == ErrorKind::NotFound => return Ok(()),
+        Err(error) => return Err(error.into()),
+    };
+    // A file-identity comparison can block when it opens a pipe.
+    if !metadata.is_file() && !(metadata.is_symlink() && output.is_file()) {
+        anyhow::bail!("replay output must be a regular file: {}", output.display());
+    }
+    reject_runlog_output_alias(input, output)?;
+    if metadata.is_symlink() {
+        anyhow::bail!(
+            "refusing a symbolic link as replay output: {}",
+            output.display()
+        );
+    }
+    Ok(())
 }
 
 fn reject_runlog_output_alias(input: &Path, output: &Path) -> Result<()> {
@@ -3203,6 +3318,18 @@ fn validate_nonempty(field: &'static str, value: &str) -> Result<()> {
         anyhow::bail!("{field} must not be empty");
     }
     Ok(())
+}
+
+/// Check the exact text of a local path before storing it in a run log.
+///
+/// This applies the same path rules as the log validator. A name with
+/// `://` would be read as a URI, so a local producer must refuse it.
+/// This check does not open the path, follow links or verify file contents.
+pub fn validate_local_artifact_path(location: &str) -> Result<()> {
+    if location.contains("://") {
+        anyhow::bail!("a local artifact path must not use URI syntax");
+    }
+    validate_artifact_location(location)
 }
 
 fn validate_artifact_location(location: &str) -> Result<()> {
@@ -6821,6 +6948,84 @@ mod tests {
     }
 
     #[test]
+    fn replay_exports_protect_named_and_hashed_artifacts_before_any_write() {
+        let payload = b"original diagnostic";
+        let input = unique_temp_path("sidecar-artifact");
+        let paths = runlog_sidecar_paths(&input);
+        let destinations = [&paths.validation, &paths.summary, &paths.manifest];
+        for protected in destinations {
+            for by_digest in [false, true] {
+                let mut events = sample_events();
+                let (uri, sha256, message) = if by_digest {
+                    (
+                        "independent/source.json".to_string(),
+                        Some(sha256_hex(payload).to_uppercase()),
+                        "refusing to replace bytes matching a recorded artifact",
+                    )
+                } else {
+                    (
+                        protected.to_str().unwrap().to_string(),
+                        None,
+                        "refusing to replace a recorded artifact",
+                    )
+                };
+                events.insert(
+                    events.len() - 1,
+                    RunLogEvent::ArtifactLogged {
+                        timestamp_ns: 4,
+                        name: "original".to_string(),
+                        kind: "fixture".to_string(),
+                        uri,
+                        sha256,
+                        metadata: BTreeMap::new(),
+                    },
+                );
+                let mut writer = RunLogWriter::create(&input).unwrap();
+                for event in events {
+                    writer.append(&event).unwrap();
+                }
+                writer.flush().unwrap();
+                drop(writer);
+                assert!(validate_events_from_path(&input).unwrap().is_valid());
+                if !by_digest {
+                    let failure = write_sidecars_for_path(&input).unwrap_err();
+                    assert!(failure.to_string().contains(message), "{failure:#}");
+                    assert!(destinations.iter().all(|p| !p.exists()));
+                }
+                std::fs::write(protected, payload).unwrap();
+                for failure in [
+                    write_sidecars_for_path(&input).unwrap_err(),
+                    write_summary_for_path(&input, protected).unwrap_err(),
+                    write_manifest_for_path(&input, protected).unwrap_err(),
+                ] {
+                    assert!(failure.to_string().contains(message), "{failure:#}");
+                }
+                for file in destinations {
+                    if file == protected {
+                        assert_eq!(std::fs::read(file).unwrap(), payload);
+                    } else {
+                        assert!(!file.exists());
+                    }
+                }
+                std::fs::remove_file(protected).unwrap();
+                if by_digest {
+                    // A distinct report may be written and refreshed safely.
+                    for _ in 0..2 {
+                        write_sidecars_for_path(&input).unwrap();
+                        let report = verify_sidecars_for_path(&input).unwrap();
+                        assert!(report.is_valid());
+                        assert_eq!(report.checked, 3);
+                    }
+                    for file in destinations {
+                        std::fs::remove_file(file).unwrap();
+                    }
+                }
+            }
+        }
+        std::fs::remove_file(input).unwrap();
+    }
+
+    #[test]
     fn write_sidecars_emits_validation_summary_and_manifest() {
         let stamp = SystemTime::now()
             .duration_since(UNIX_EPOCH)
@@ -7784,6 +7989,26 @@ mod tests {
         let report = validate_events(&events).unwrap();
 
         assert!(report.errors >= 2, "{:?}", report.issues);
+    }
+
+    #[test]
+    fn local_artifact_paths_use_the_replay_rules_and_refuse_uri_syntax() {
+        for name in [
+            "summary.json",
+            "./results/α 100%.json",
+            r"C:\test\result.json",
+            "results/..backup/summary.json",
+        ] {
+            validate_local_artifact_path(name).unwrap();
+            validate_artifact_location(name).unwrap();
+        }
+        for name in [" ", "../a", r"a\..\b", "a/../b", "\u{200b}", "a\nb"] {
+            assert!(validate_artifact_location(name).is_err());
+            assert!(validate_local_artifact_path(name).is_err());
+        }
+        let remote = "https://example.invalid/summary.json";
+        validate_artifact_location(remote).unwrap();
+        assert!(validate_local_artifact_path(remote).is_err());
     }
 
     #[test]

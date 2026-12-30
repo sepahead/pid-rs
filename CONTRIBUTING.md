@@ -29,8 +29,8 @@ cargo test --locked -p pid-core --all-features         # default-off research su
 cargo fmt --all                            # format
 cargo clippy --locked --workspace --all-targets --all-features -- -D warnings  # lint every surface
 cargo run --locked --release -p pid-core --features experimental-continuous --example ksg_and_pid  # experimental PID2 worked example
-cargo run --locked -p pid-core --all-features --bin exp0 -- --seeds 1 --summary-json /tmp/summary.json --runlog /tmp/run.jsonl  # exp0 diagnostic + run-log
-cargo run --locked -p pid-runlog --bin pid-runlog-replay -- --validate /tmp/run.jsonl  # replay/validate the run-log
+python3 -I -S -B scripts/check-exp0-outputs.py  # diagnostic, saved files, replay and refusal cases
+python3 -O -I -S -B scripts/check-exp0-outputs.py --release  # repeat on the release binaries
 RUSTDOCFLAGS="-D warnings" cargo doc --locked -p pid-core --no-default-features --no-deps  # stable docs
 RUSTDOCFLAGS="-D warnings" cargo doc --locked --workspace --all-features --no-deps  # full docs
 cargo +1.89 check --locked --workspace --all-features  # minimum supported Rust version
@@ -106,6 +106,13 @@ attestations. Earlier release commits remain reachable through immutable changel
 obsolete pre-review tag refs have been retired. The published prerelease must
 use GitHub release immutability, contain exactly the six documented attached files, remain outside
 the latest-production slot, and expose GitHub's automatic signed release attestation.
+
+The [registry workflow](.github/workflows/release.yml) stops before the first
+upload because another project owns the name `pid-core`. Use a local path or
+[pin the Git source](README.md#source-use-and-registry-status). The offline
+package test cannot establish registry ownership. The
+[qualification steps](RELEASE_REPRODUCTION.md#reserved-later-registry-qualification)
+describe the review needed before publication.
 
 Repository tags are annotated but deliberately unsigned. The later registry-publication workflow
 is a separate qualification path: it requires reproducible packages, SBOMs, build-provenance

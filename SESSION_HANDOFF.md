@@ -1,8 +1,24 @@
 # Session handoff for pid-rs
 
-Updated 29 December 2026 by project date. Start with the [reader guide](README.md), the [current results](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) and [instructions for contributors](AGENTS.md). Use the [method catalog](METHODS.md) for definitions and the [assurance registry](audit/evidence/assurance-registry.json) for decisions about specific claims.
+Updated 30 December 2026 by project date. Start with the [reader guide](README.md), the [current results](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) and [instructions for contributors](AGENTS.md). Use the [method catalog](METHODS.md) for definitions and the [assurance registry](audit/evidence/assurance-registry.json) for decisions about specific claims.
 
 ## Start here
+
+Read the [source and verification corrections](audit/evidence/verification-and-packages-2026-12-30.md)
+first. The [attempt register](audit/evidence/verification-and-packages-2026-12-30.tsv)
+ends at the pre-repair history. Check the exact published objects and
+their own workflow runs. The combined study job failed on two earlier
+main pushes. The historical policy-text self-test could skip its input.
+Check the [new Python archive comparison](scripts/README.md#check-a-python-wheel)
+in the original build directory. The test reader now checks all 37 named
+diagnostic tests in both Rust profiles. The diagnostic can still report a negative scientific verdict on a completed run.
+Use `just smoke` and the [study commands](scripts/README.md#reader-guide).
+The recorded experiments did not acquire new signals.
+
+The [source instructions](README.md#source-use-and-registry-status)
+describe the package name collision. The final registry workflow is
+blocked. Reopening publication needs new package identities and a review
+of downstream use. Leave historical tags and proof receipts unchanged.
 
 For the fixed sensor comparison, start with the
 [drone test and three earlier missed errors](audit/evidence/feedback-and-room-2026-12-29.md#the-drone-test).

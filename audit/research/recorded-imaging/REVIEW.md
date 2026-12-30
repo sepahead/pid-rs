@@ -1,5 +1,11 @@
 # Review of recorded imaging and the use of a probability as a code
 
+**Execution record of 30 December 2026.** From `1b8faa3a` through `8f1f9b6c`,
+the combined study check stopped before running the calculations.
+The [reproduction and correction](../../evidence/verification-and-packages-2026-12-30.md#study-results-and-the-missing-workflow-check)
+separate the failed jobs from the archived-library and current-source repeats.
+Use the combined command in the corrected checkout.
+
 **Sepehr Mahmoudian · 22 December 2026**
 
 [Study](README.md) · [Calculations and figures](../../../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#does-a-second-reading-improve-a-forecast) · [Software citation](../../../CITATION.cff). Cite the exact study revision, the named methods and each recording separately. This is a review of the declared comparisons. There is no clinical or field-performance conclusion.

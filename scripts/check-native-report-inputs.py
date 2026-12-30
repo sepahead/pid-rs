@@ -307,7 +307,7 @@ TABLES = {
     ),
     "audit/formal/lean-mgw-fixed-world/PUBLICATION.md": (
         "output/pdf/mgw-fixed-world-added-information.pdf",
-        "audit/formal/latex/mgw-fixed-world/publication-inputs-v18.json",
+        "audit/formal/latex/mgw-fixed-world/publication-inputs-v19.json",
     ),
     "audit/formal/lean-mgw-target-copy/PUBLICATION.md": (
         "audit/evidence/finite-target-copy-mgw-synergy.md",

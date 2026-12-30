@@ -1,5 +1,9 @@
 # Proposed pid-rs 1.0 implementation and evidence record (under 0.9 review)
 
+[The registry release is blocked](RELEASE_REPRODUCTION.md#reserved-later-registry-qualification).
+Another library owns the name `pid-core`. An archive test can establish that
+a package builds locally. It cannot establish the right to publish that package.
+
 This record maps the proposed 1.0 implementation, published first as a 0.9 review surface, against
 the current adversarial handoff frozen at
 `85b3d3e463cad77e4fd36c434dfe1633e2420825`. The exact package identities, complete read scope,

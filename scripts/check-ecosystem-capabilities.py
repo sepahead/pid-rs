@@ -127,7 +127,7 @@ EXPECTED_CURRENT_KSG_AUTHORITY_SHA256 = {
         "355fb84902fb344657e04f36767ac3a0865f24539496b28e174f03eaf3789e51"
     ),
     "method-catalog": (
-        "b7257101682350519191658ba10f0bcaea6d06e95f451d083c786f27ff254360"
+        "994bcd9b81e1d0d590901c77d5edae7adaa1312a445bde671f8eeeddd3bce61e"
     ),
     "release-scope": (
         "98473c97b3f49877e6231350c6a798c1a8745fa2c78eff9abf624b9a88f60ecf"
