@@ -27,6 +27,27 @@ belongs to a feedback controller. It cannot replace this library. A future regis
 release needs a distinct name, an update to each consumer and a check of the
 actual package source. The review tag remains unchanged.
 
+## Same version, different source
+
+Record the source commit. The [review tag](https://github.com/sepahead/pid-rs/tree/a9a275157237999c8da6ab813130d74f6113dec9)
+and the [later interface](https://github.com/sepahead/pid-rs/tree/297c11caeacc7db3aade55a33490f6b16e630a44)
+both declare `0.9.0`. The tag is the source for reproducing the prerelease.
+Later examples can require a newer commit. The [comparison](audit/evidence/interface-and-merge-checks-2026-12-31.md)
+uses this difference as a required test.
+
+| Code built against the tag | What the later caller needs to do |
+|---|---|
+| `stable::categorical::SxAtom` | Use `SxPointwiseAtom` for one observation and `SxAveragedAtom` for an average. Keep the units and interpretation with the value. |
+| `SxPointwise2`, `SxPointwise3` or `SxPointwiseN` with field `prob` | Read `empirical_probability`. Preserve `empirical_count` for the integer count. A sample frequency need not equal a population probability. |
+| A literal construction or equality comparison on `QuantizedSxPid2BootstrapResult` with experimental features | Read the new status and provenance. The layout and the derived `PartialEq` implementation changed. Check the [replicate outcomes](#categorical-and-quantized-inputs) before comparing summaries. |
+| Same-sample equal-width labels in a stable encoding | Keep the transformation record in the exploratory wrapper. Its inner categorical result describes only the supplied labels. |
+| Hyperbolic variants in the stable types | Follow the [separate entry points](#continuous-estimates). Match on named variants. Integers derived from their order changed for three support variants. |
+
+These steps describe specific differences found in this comparison.
+A complete application check also needs the caller's features, data formats
+and behavior tests. Recompile downstream programs and check the meaning
+of any saved results before reuse.
+
 ## Toolchain and dependency changes
 
 - The minimum supported Rust version is now **1.89** (formerly 1.83).

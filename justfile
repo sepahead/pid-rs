@@ -780,6 +780,6 @@ release-audit: lint test test-stable test-parallel test-all-features test-releas
     cargo publish --locked -p pid-runlog --dry-run
     scripts/verify-package-archives.sh
 
-# Core local gates. CI additionally runs OS/Python matrices, coverage, fuzz, SBOM, semver/package,
-# a full-history secret scan, and the pinned MSRV matrix.
+# Additional CI runs cover OS/Python matrices, coverage, fuzz, SBOM, both Rust
+# interfaces, packages, Git additions against every merge parent and the MSRV matrix.
 ci: lint test test-stable test-parallel test-all-features doc deny smoke version-check advisory-archive durability-ledgers negative-evidence lean-toolchain-freeze

@@ -1,8 +1,17 @@
 # Session handoff for pid-rs
 
-Updated 30 December 2026 by project date. Start with the [reader guide](README.md), the [current results](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) and [instructions for contributors](AGENTS.md). Use the [method catalog](METHODS.md) for definitions and the [assurance registry](audit/evidence/assurance-registry.json) for decisions about specific claims.
+Updated 31 December 2026 by project date. Start with the [reader guide](README.md), the [current results](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) and [instructions for contributors](AGENTS.md). Use the [method catalog](METHODS.md) for definitions and the [assurance registry](audit/evidence/assurance-registry.json) for decisions about specific claims.
 
 ## Start here
+
+Read the [interface, merge and proof checks](audit/evidence/interface-and-merge-checks-2026-12-31.md)
+and [commands](scripts/README.md#which-code-and-which-history).
+A version number alone cannot select between the tagged and later interfaces.
+The archived workflow at `7ae321a7` had an empty compatibility comparison and
+a stale catalog reference in a preservation check. Keep its failure on record.
+Use the [attempt table](audit/evidence/interface-and-merge-checks-2026-12-31.tsv)
+to separate historical observations from unavailable logs. Check Linux and
+macOS evidence separately. A Python control suite cannot replace a Lean replay.
 
 Read the [source and verification corrections](audit/evidence/verification-and-packages-2026-12-30.md)
 first. The [attempt register](audit/evidence/verification-and-packages-2026-12-30.tsv)

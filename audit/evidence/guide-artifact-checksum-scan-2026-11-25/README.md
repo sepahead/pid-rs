@@ -4,6 +4,8 @@
 text check without being read. That part of the old self-test gives no
 evidence. The public file comparisons and the Git history scan were separate.
 [Reproduction, affected jobs and replacement checks](../verification-and-packages-2026-12-30.md#what-the-scanner-read)
+The Git command used then could miss additions made at a merge.
+[Review of 31 December](../interface-and-merge-checks-2026-12-31.md#changes-that-first-appear-at-a-merge)
 The following record describes the earlier revision.
 
 The full-history credential scan reported three fields in the guide at commit

@@ -2,6 +2,11 @@
 
 **Sepehr Mahmoudian · 1 December 2026**
 
+**Scope correction of 31 December.** The earlier Git scan did not check
+additions against each merge parent. The 212 comparisons below describe
+the file tests. The two missed synthetic changes remain on record.
+[New comparison on real merges](interface-and-merge-checks-2026-12-31.md#changes-that-first-appear-at-a-merge)
+
 ## What was recovered and checked
 
 Ten studies concern three categorical sources and a categorical target. Nine have individual print editions. The tenth supplies the cumulative part of a larger proof. The public index names the question and its assumptions for each study. A fresh check ran 19 original test commands in ordinary Python and repeated them in optimized Python. All 38 commands passed. The counts apply to these commands. The full mathematical statements and Lean checks have separate records. [Ten studies and their reports](../research/categorical-studies-index.md) · [Real-valued result](../formal/sxpid3-decoded-real-means/README.md)

@@ -333,6 +333,9 @@ id = "generic-api-key"
     '''^audit/research/categorical\-counted\-events/stock/contract/RUNTIME\.json$''',
     '''^audit/research/categorical\-state\-arrays/stock/contract/RUNTIME\.json$''',
     '''^audit/research/categorical\-whole\-count\-input/stock/contract/RUNTIME\.json$''',
+    '''^audit/research/nested-categorical-sources/stock/contract/RUNTIME\.json$''',
+    '''^audit/research/signed-log-certificate-enclosure/formal/fixed/RUNTIME\.json$''',
+    '''^audit/research/signed-log-certificate-enclosure/grid/fixed/RUNTIME\.json$''',
   ]
 
   [[rules.allowlists]]

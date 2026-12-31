@@ -447,6 +447,8 @@ python3 -I -S -B scripts/check-lean-kernel-14576-self-test.py  # local packet: 1
 python3 -O -I -S -B scripts/check-lean-kernel-14576-self-test.py
 python3 -I -S -B scripts/check-lean-toolchain-custody-self-test.py  # local custody: 740 negative + 21 positive; Q1 retained at zero credit
 python3 -O -I -S -B scripts/check-lean-toolchain-custody-self-test.py
+python3.15 -I -S -B scripts/check-custody-imports.py   # two lazy imports and ten malformed flags
+python3.15 -O -I -S -B scripts/check-custody-imports.py
 python3 scripts/check-z3-ksg-integer-harmonic.py         # 4 premise-explicit QF_UFLIRA obligations
 python3 -O scripts/check-z3-ksg-integer-harmonic.py
 python3 scripts/check-z3-ksg-integer-harmonic-self-test.py   # 12 semantic + 52 separate firewall controls
@@ -671,8 +673,11 @@ historical evidence; never rewrite an observed old run to look like a 4.33 execu
 These commands track CI's core gates but are not byte-identical to `.github/workflows/ci.yml`.
 CI also sets `RUSTFLAGS=-D warnings`, checks every individual feature on Ubuntu and default/all
 features on macOS and Windows, verifies MSRV 1.89, runs deterministic property and fuzz corpora,
-enforces coverage, reviews package/semver/unused-dependency state, generates an SBOM, scans history
-for secrets, and builds/installs the Python wheel across its minimum/current matrix. `just ci`
+enforces coverage, checks package contents and unused dependencies, generates an SBOM,
+and tests installed wheels. [Two further checks](scripts/README.md#which-code-and-which-history)
+compare both Rust interfaces with the recorded source and scan additions against
+each parent on fetched refs. A green job with no active compatibility rules
+supplies no comparison. The Git scan excludes objects outside its inputs. `just ci`
 covers the practical local subset. Use the broader `just release-audit` only for a release or a
 current lifecycle that requires it, after checking its modes and prerequisites. Use the
 release-state check's `candidate` mode only for a tree whose metadata declares that state.

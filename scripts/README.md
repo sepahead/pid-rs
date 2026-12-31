@@ -4544,3 +4544,102 @@ Require three passed examples and none ignored. Also run the publication, releas
 source checks for the change. Read the actual text and compare it with the
 primary sources. The [review record](../audit/evidence/reader-guide-2026-12-20.md)
 explains the scope. A valid link can still lead to an unsuitable conclusion.
+
+## Which code and which history?
+
+A package version cannot identify the code at a later commit.
+Check [what changed in the Rust interface](../MIGRATION.md#same-version-different-source)
+and the [limits of each check](../audit/evidence/interface-and-merge-checks-2026-12-31.md).
+Use a full Git checkout with the tags and history. Work at the root on
+a fixed tree. The history checks use the commits reachable from the
+fetched refs. Commit the intended changes before relying on the result.
+
+For the Rust check use Python 3.11 or later, Rust 1.98.0 and
+`cargo-semver-checks` 0.49.0. This program compares the declarations
+that Rust exposes to other programs. A failure can indicate that an old
+caller no longer compiles. The checker uses a fresh target directory.
+Use a writable temporary directory outside ignored repository paths.
+Leave the registry and network available for the tool's temporary
+dependency resolution. This step does not use a copy of the workspace
+lock file for those temporary clients.
+
+```sh
+set -eu
+export RUSTUP_TOOLCHAIN=1.98.0
+cargo install cargo-semver-checks --locked --version 0.49.0
+for mode in IBS OIBS
+do
+  python3 -"$mode" scripts/check-interface-attempts.py
+  python3 -"$mode" scripts/check-rust-interface.py
+done
+```
+
+Require 223 distinct passing rules for each of the three combinations
+of library and features. The actual dependency files must identify the
+intended source and feature selection. The tag `v0.9.0` supplies a
+separate test. The tool must report the removal of one structure and
+three fields. The earlier major-change setting selects zero rules.
+The reader must reject it. These checks complement the ten
+[declaration snapshots](check-public-api-snapshots.sh).
+
+Use [Gitleaks 8.30.1](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1).
+Run the controls alone to test the command on a small history. Add
+`--scan` to repeat the historical comparison and scan the fetched refs.
+The command below does both in each Python mode.
+
+```sh
+set -eu
+for mode in IBS OIBS
+do
+  python3 -"$mode" scripts/check-guide-artifact-checksum-scan.py --scanner "$(command -v gitleaks)"
+  python3 -"$mode" scripts/check-history-scan.py --scanner "$(command -v gitleaks)" --scan
+done
+```
+
+If a real scan fails, reproduce it locally with redaction. Restrict
+access to the output and follow [the security policy](../SECURITY.md).
+A change to one of the checked public files needs a new review. A new
+match alone does not establish that the text is confidential.
+
+### Python syntax in the Lean archive checks
+
+The [earlier controls](check-lean-toolchain-custody-self-test.py)
+use Python 3.11 or later with `-I -S -B`. Python 3.15 records whether
+an import has a `lazy` modifier. The earlier parser had no such field.
+The [new tests](check-custody-imports.py) require 3.15 syntax. Use
+ordinary and optimized Python. They leave the source under test
+unchanged and check both altered forms in memory.
+
+```sh
+set -eu
+for mode in IBS OIBS
+do
+  python3.15 -"$mode" scripts/check-lean-toolchain-custody-self-test.py
+  python3.15 -"$mode" scripts/check-custody-imports.py
+done
+```
+
+For the **separate archive check** use the recorded macOS arm64 release,
+an absolute path `ARCHIVE` to its original compressed file and an absolute
+path `ZSTD` to the decompressor. The file name, size and digest are in
+[the metadata](../audit/formal/lean/toolchain-release-v4.32.2.json).
+The command extracts and runs the reviewed binaries. Keep each result
+outside the checkout. The result includes local file names.
+
+```sh
+set -eu
+umask 077
+mkdir "$OUT"
+for mode in IBS OIBS
+do
+  python3 -"$mode" scripts/check-lean-toolchain-custody.py \
+    --platform darwin-aarch64 --archive "$ARCHIVE" --zstd "$ZSTD" \
+    > "$OUT/$mode.json" 2> "$OUT/$mode.err"
+  test ! -s "$OUT/$mode.err"
+done
+```
+
+Check both results for the archive digest before and after execution,
+equal extracted files, three compilations and three fresh kernel replays.
+Keep the printed qualification limits. This local command does not create
+a published receipt or validate results made with other Lean versions.

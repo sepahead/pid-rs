@@ -3586,6 +3586,12 @@ def version_independent_ast_projection(value: object) -> object:
         fields: list[list[object]] = []
         for field in sorted(value._fields):
             observed = getattr(value, field)
+            # Python 3.15 records the absence of the lazy import modifier as
+            # integer zero. Earlier parsers have no field for this syntax.
+            if field == "is_lazy" and type(value) in {ast.Import, ast.ImportFrom}:
+                require(type(observed) is int and observed in (0, 1), "invalid import syntax flag")
+                if observed == 0:
+                    continue
             if observed is None or observed == [] or observed == ():
                 continue
             fields.append([field, version_independent_ast_projection(observed)])

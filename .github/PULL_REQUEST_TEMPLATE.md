@@ -14,7 +14,7 @@
 
 ## Checklist
 
-Covers most locally reproducible core gates in [`.github/workflows/ci.yml`](https://github.com/sepahead/pid-rs/blob/main/.github/workflows/ci.yml). GitHub also runs the OS/Python matrix and a full-history secret scan.
+Covers most locally reproducible core gates in [`.github/workflows/ci.yml`](https://github.com/sepahead/pid-rs/blob/main/.github/workflows/ci.yml). GitHub also runs the OS/Python matrix and scans additions on fetched refs against each merge parent.
 
 - [ ] `cargo fmt --all --check` passes
 - [ ] `cargo clippy --locked --workspace --all-targets --all-features -- -D warnings` is clean
@@ -24,7 +24,8 @@ Covers most locally reproducible core gates in [`.github/workflows/ci.yml`](http
 - [ ] Still builds on the MSRV (Rust 1.89): `cargo +1.89 check --locked --workspace --all-features`
 - [ ] `cargo deny --all-features --locked check` passes with no advisory exception
 - [ ] Relevant deterministic property tests and fixed fuzz targets pass; resource/known-failure cases were added when applicable
-- [ ] `cargo package --list`, version coherence, semver, and package/wheel contents were reviewed
+- [ ] `cargo package --list`, version coherence and package/wheel contents were reviewed
+- [ ] [The Rust comparison](https://github.com/sepahead/pid-rs/blob/main/scripts/README.md#which-code-and-which-history) ran the expected rules on both libraries and detected the known removal
 - [ ] `scripts/check-version-coherence.sh` and the `exp0` + run-log replay smoke in `CONTRIBUTING.md` pass
 - [ ] `python3 scripts/check-method-catalog.py` passes; affected paper/code/origin entries and source markers are updated
 - [ ] Tests added/updated (prefer independent ground truth for estimator changes — Gaussian-channel MI; Williams–Beer $I_{\min}$ XOR/redundant-copy fixtures; shared-exclusions reference atoms; mutual information of independent variables equals 0)

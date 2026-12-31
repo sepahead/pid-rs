@@ -2002,7 +2002,16 @@ also uses the abbreviation PID. Its [published package](https://docs.rs/crate/pi
 has different authors and a different purpose. Local Cargo builds resolve the workspace
 library by path. The current final-release workflow stops before any upload.
 The [verification record](audit/evidence/verification-and-packages-2026-12-30.md) explains the collision,
-the two failed hosted checks and the evidence that had to be corrected.
+two failed study checks and their corrections.
+
+**Which source will compile an existing program?** The tag `v0.9.0` and
+later code both declare version `0.9.0`. The later code distinguishes a
+contribution at one observation from its average. It replaced `SxAtom`
+and renamed three `prob` fields. Use the [migration steps](MIGRATION.md#same-version-different-source)
+and specify the exact commit. An earlier compatibility job skipped
+all 253 rules. The [check of both libraries](audit/evidence/interface-and-merge-checks-2026-12-31.md)
+explains the 223 active rules, the 30 omitted by the tool and the
+known change that the check must find.
 
 To reproduce the prerelease, use the checksum-verified source archive or its peeled commit.
 For the examples on this page, replace the placeholder below with the full commit ID of

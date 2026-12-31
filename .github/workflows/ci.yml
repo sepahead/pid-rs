@@ -547,6 +547,15 @@ jobs:
       - run: python3 -O scripts/check-lean-ksg-integer-harmonic-self-test.py
       - run: python3 scripts/check-lean-citation-edge-countermodel.py
       - run: python3 scripts/check-lean-citation-edge-countermodel-self-test.py
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.15"
+      - name: Check both import forms and replay the existing custody controls on Python 3.15
+        run: |
+          python3 -I -S -B scripts/check-custody-imports.py
+          python3 -O -I -S -B scripts/check-custody-imports.py
+          python3 -I -S -B scripts/check-lean-toolchain-custody-self-test.py
+          python3 -O -I -S -B scripts/check-lean-toolchain-custody-self-test.py
 
   formal-pdf-structure:
     name: Formal LaTeX / PDF inventory and cross-toolchain structure
@@ -1577,19 +1586,12 @@ jobs:
       - run: scripts/check-repository-snapshot-self-test.sh
       - run: scripts/repin-pidrs-self-test.sh
       - run: cargo machete
-      - name: Check SemVer against the latest earlier 1.x tag
-        shell: bash
+      - name: Check both Rust libraries against the recorded interface and test a known removal
         run: |
-          baseline="$(git tag --list 'v1.*' --sort=-version:refname \
-            | awk -v current="${GITHUB_REF_NAME:-}" '$0 != current { print; exit }')"
-          if [[ -n "$baseline" ]]; then
-            cargo semver-checks check-release -p pid-core --baseline-rev "$baseline"
-          else
-            # The 0.9 review boundary is intentionally breaking from 0.4. The permissive major
-            # policy inventories those breaks; it does not claim that 1.x compatibility has begun.
-            cargo semver-checks check-release -p pid-core \
-              --baseline-rev ad489f5bf5e15c164c599d069a6bee0f338c0e48 --release-type major
-          fi
+          python -I -S -B scripts/check-interface-attempts.py
+          python -O -I -S -B scripts/check-interface-attempts.py
+          python -I -S -B scripts/check-rust-interface.py
+          python -O -I -S -B scripts/check-rust-interface.py
       - run: cargo publish --locked -p pid-runlog --dry-run
       - name: Build and test the exact package archives against a temporary registry
         run: scripts/verify-package-archives.sh
@@ -2037,7 +2039,10 @@ jobs:
         run: |
           python3 -I -S -B scripts/check-guide-artifact-checksum-scan.py --scanner /tmp/gitleaks
           python3 -O -I -S -B scripts/check-guide-artifact-checksum-scan.py --scanner /tmp/gitleaks
-      - run: /tmp/gitleaks git --redact --no-banner --log-opts="--all" .
+      - name: Check history controls and scan additions against every merge parent
+        run: |
+          python3 -I -S -B scripts/check-history-scan.py --scanner /tmp/gitleaks
+          python3 -O -I -S -B scripts/check-history-scan.py --scanner /tmp/gitleaks --scan
 
   python:
     name: Python ${{ matrix.python }} / NumPy ${{ matrix.numpy }} / ${{ matrix.os }}

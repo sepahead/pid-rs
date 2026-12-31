@@ -5,6 +5,11 @@ record. The starting point is `8f1f9b6cabe0cedb91f87b94c231eed55461ffc3`.
 This is a retrospective review of verification and packaging. It supplies
 no new sample, theoretical result or performance comparison.
 
+**Follow-up of 31 December.** The Git command used at the time could
+omit changes made at a merge. The package check could select zero rules.
+See the [comparison, attempts and limits](interface-and-merge-checks-2026-12-31.md).
+This record retains the observed outcomes of the earlier commands.
+
 **A successful process can leave a question unanswered.** For example,
 the diagnostic below checked twelve cases and found violations. It completed
 successfully. Its scientific verdict was negative. For a second example,
@@ -392,7 +397,7 @@ standard Python jobs in each attempt. A job can pass in a failed attempt.
 |---|---|---|
 | `policy_case` | 111 successful steps, one absent | Withdraw evidence for the policy file's own text. Other test files had separate checks. |
 | `guide_cases` | 39 successful steps, 73 absent | The same exclusion applies to the policy text in that command. These 39 overlap the previous row. |
-| `history_scan` | 110 successes, one failure, one absent | Separate Git scan. A clean result covers only the selected refs, matching rules and scanner version. |
+| `history_scan` | 110 successes, one failure, one absent | The earlier Git scan did not require a separate comparison against each merge parent. [Review](interface-and-merge-checks-2026-12-31.md#changes-that-first-appear-at-a-merge) |
 | `pair_and_validate` | 109 successes, three cancellations | The command ran the diagnostic and validated the log. It made no independent comparison with the saved diagnostic. |
 
 The date and run conclusion in each row refer to the workflow run.

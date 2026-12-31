@@ -664,13 +664,13 @@ PRESERVED_R14_OPERATIONAL_WIRING_HASHES = {
 EXPECTED_OPERATIONAL_WIRING_HASHES = {
     **PRESERVED_R14_OPERATIONAL_WIRING_HASHES,
     "scripts/check-release-state-self-test.sh": "c059ce3006913b8e625e091f002336c521a23550c8b9910492b20222a280a0e8",
-    ".github/workflows/ci.yml": "83bba62872cdecf18a6ff2387b9b308f6a44acbdda55ec0d04f38a6abeb2e651",
+    ".github/workflows/ci.yml": "e7fa07cbe2163f0307fb84d11e6c78f2b3fdb98529212c92d7270a881975c517",
     ".github/workflows/ksg-m1a-composite-v9.yml": "77c39e60cb965ee97abdc8e755b6e9c8f3c65c4db8e9568f0bc9e692d10195da",
     ".github/workflows/ksg-m1a-composite-v12.yml": (
         "c4b658a58f5afa93a25d918183de2f4e53559050c64f0bd723b5ed8f39a5e318"
     ),
     "AGENTS.md": "6df4f861aab68081d059e46c972cb2016dccb4d36f34a4ead284260ec698fd0d",
-    "CHANGELOG.md": "3e7bb8b90178f53796f0df6c70047b69faea30a51b28c2ed46fee649a6d94a44",
+    "CHANGELOG.md": "1950c4cd6216a45f63d341fa33e92c0cc7d902533aab686fb3e9b79d91bc775f",
     "MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md": (
         "464d2efb68160d857972c23288a1742f094a36b879afc4a3710dab424a561715"
     ),
@@ -696,19 +696,19 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
     "audit/schemas/ksg-rev4-m1a-composite-v12-terminal-failure.schema.json": (
         "2152411c804df3a75f6b106ae97761f4812adf2ae8ca963a98a296df812c0e5e"
     ),
-    "justfile": "72075134f93de37f3c1fd076db7329c478d457b79850fc0367476a42d6537498",
+    "justfile": "a066ffe17869ef17a8f3e261ca78073c6a06c1a134d79d713cc20e1930a31c25",
     "output/pdf/mathematical-problem-solving-workflow.pdf": (
         "573f47023287daa6105830d474c269fe6a956287b51c0d96940a1f5bea7343ab"
     ),
     "output/pdf/mathematical-problem-solving-workflow.rendering-receipt.tsv": (
         "171076686a6a82c2003cec7fa14556dc8a864760a913192386d1fd5bc2fc2243"
     ),
-    "scripts/README.md": '0c50131feabeea89b77bb337914a4a12135918afdf38796068a5cea63ca2408e',
+    "scripts/README.md": '8489d5679c9c7eab5f1bb1f02057ed1d5bd56158e547f0e5d69480eeef2b4525',
     "scripts/check-certified-sxpid2-claim-self-test.py": (
         "d148606d7e2772e204cd5f686672d2fd981ed49b05d84e7796622675245ab6ab"
     ),
     "scripts/check-certified-sxpid2-claim.py": (
-        '731c5ee30f3df80892e98fb5fff54cc2e124baea965e1529edc1d475c980bf05'
+        'c37cd9f764d6b445e83ce0f327ccdcdf627afa7a2404eba3615903ca00f83fed'
     ),
     "scripts/check-cargo-deny-toolchain-self-test.sh": (
         "f1cf41670f187b622b1da2d5ca03faebad4cdc8111dfe6de6ac53e769f8c15cf"

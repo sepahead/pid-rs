@@ -7,6 +7,18 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- [Require active comparisons of Rust interfaces](audit/evidence/interface-and-merge-checks-2026-12-31.md).
+  The earlier policy skipped all 253 rules in each of 70 available logs.
+  Check both libraries against the recorded source. Require the exact
+  changes to the earlier tagged interface. Add [migration examples](MIGRATION.md#same-version-different-source).
+- [Scan changes against each merge parent](audit/evidence/interface-and-merge-checks-2026-12-31.md#changes-that-first-appear-at-a-merge).
+  Reproduce the missed inputs with public files and synthetic histories.
+  Limit the policy change to verified checksums at three more paths.
+- [Preserve the checks across tool changes](audit/evidence/interface-and-merge-checks-2026-12-31.md#which-verification-ran).
+  Check both Python import forms on 3.15. Keep the earlier proof records
+  and failed runs. Verify the two updated catalog references before
+  binding the current checker to the new source.
+
 - [Separate a completed diagnostic from its scientific verdict](audit/evidence/verification-and-packages-2026-12-30.md#what-a-successful-command-means).
   Protect the original files on export. Reject unsafe log locations and
   report interrupted writes. Test a case where two complementary ratios
