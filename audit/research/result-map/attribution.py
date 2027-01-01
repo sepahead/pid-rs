@@ -7,7 +7,7 @@ from decimal import Decimal
 from fractions import Fraction
 from hashlib import sha256
 from itertools import combinations, permutations, product
-from math import fsum, log, prod
+from math import fsum, log, prod, sqrt
 from operator import eq
 from pathlib import Path
 
@@ -163,6 +163,105 @@ def products(table):
     return p, q
 
 
+def same_counts(observed, expected):
+    """Compare nested integer lists without treating True or 1.0 as 1."""
+    if type(expected) is int:
+        return type(observed) is int and observed == expected
+    return (
+        type(observed) is list
+        and len(observed) == len(expected)
+        and all(same_counts(x, y) for x, y in zip(observed, expected, strict=True))
+    )
+
+
+def count_matrix(m, nr, nc):
+    return (
+        type(m) is list
+        and len(m) == nr
+        and all(
+            type(row) is list and len(row) == nc and all(type(v) is int and v >= 0 for v in row)
+            for row in m
+        )
+    )
+
+
+def training_scores(training, names):
+    # Rows are predictions. Columns are commands from the teacher.
+    actions = range(3)
+    scores = training["scores"]
+    reference = scores["bound"]["matrix"]
+    for k in (*names, "variation"):
+        s = scores[k]
+        m = s["matrix"]
+        need(
+            count_matrix(m, 3, 3) and (k == "variation" or m == reference),
+            "training matrix",
+        )
+        actual = list(map(sum, zip(*m, strict=True)))
+        predicted = list(map(sum, m))
+        n = sum(actual)
+        errors = [actual[i] - m[i][i] for i in actions]
+        by_start = [r["errors"][k] for r in training["per_start"]]
+        need(
+            n == 3600
+            and actual == [488, 2624, 488]
+            and all(
+                same_counts(s[key], value)
+                for key, value in [
+                    ("n", n),
+                    ("actual", actual),
+                    ("predicted", predicted),
+                    ("by_class", errors),
+                    ("errors", sum(errors)),
+                ]
+            )
+            and all(type(e) is int and 0 <= e <= 300 for e in by_start)
+            and sum(by_start) == sum(errors)
+            and (
+                k == "variation"
+                or by_start == [r["errors"]["bound"] for r in training["per_start"]]
+            ),
+            "training margins",
+        )
+        if k == "majority":
+            need("one_refit_for_diagnosis" not in s, "majority diagnosis")
+            continue
+        diagnosis = s["one_refit_for_diagnosis"]
+        costs = [n - sum(m[i][p[i]] for i in actions) for p in permutations(actions)]
+        optima = [j for j, cost in enumerate(costs) if cost == min(costs)]
+        # A training assignment may use each command exactly once.
+        # A separate, less restricted decoder can repeat a command.
+        need(
+            optima == [0]
+            and costs[0] == sum(errors)
+            and all(
+                same_counts(diagnosis[key], value)
+                for key, value in [
+                    ("table", m),
+                    ("costs", costs),
+                    ("permutations", optima),
+                    ("errors", min(costs)),
+                    ("unrestricted_errors", n - sum(map(max, m))),
+                    ("unrestricted_actions", [r.index(max(r)) - 1 for r in m]),
+                ]
+            ),
+            "training permutations",
+        )
+        p, q = products(m)
+        for value, key in [(p, "bound"), (q, "variation_bound")]:
+            limit = diagnosis[key]
+            need(
+                type(limit) is int and 0 <= limit <= 2 * n and 4**limit <= value < 4 ** (limit + 1),
+                "training limit",
+            )
+        need(
+            diagnosis["bound"] >= min(costs)
+            and same_counts(diagnosis["cap"], 2 * n // 3)
+            and same_counts(diagnosis["capped"], min(2 * n // 3, diagnosis["bound"])),
+            "training cap",
+        )
+
+
 def steer(read):
     metrics = read("spiking-readout/results/metrics.json")
     training = metrics["train"]
@@ -178,6 +277,7 @@ def steer(read):
         all(training["action_differences"][i][j] == 0 for i, j in combinations(indices, 2)),
         "training agreement",
     )
+    training_scores(training, names)
     score = training["scores"]["bound"]
     m = score["matrix"]
     p, _ = products(m)
@@ -213,11 +313,18 @@ def steer(read):
 
 def fish(read):
     counts = read("recorded-imaging/zebrafish/counts.json")
-    need(len(counts) == 64, "fish tables")
+    totals = {0: 446, 1: 1232, 2: 451, 4: 909, 5: 406, 6: 681, 7: 451, 8: 412}
+    need(set(counts) == {f"z{i}{j}" for i in totals for j in range(8)}, "fish tables")
     result = Counter()
+    checked = 0
+    ties = set()
     for name, row in counts.items():
+        need(count_matrix([row["train"]], 1, 8), "fish counts")
         low, high = row["train"][::2], row["train"][1::2]
-        need(len(low) == len(high) == 4, "four input pairs")
+        need(
+            len(low) == len(high) == 4 and all(a + b > 0 for a, b in zip(low, high, strict=True)),
+            "four input pairs",
+        )
         pooled = [
             Fraction(1 + sum(high) - high[j], 2 + sum(high) + sum(low) - high[j] - low[j])
             for j in reversed(range(4))
@@ -229,22 +336,35 @@ def fish(read):
                 and pooled[1:3] == [Fraction(27, 58), Fraction(104, 201)],
                 "pooled fractions",
             )
-        actions = [a < b for a, b in zip(low, high, strict=True)]
+        need(sum(row["train"]) == totals[int(name[1])], "fish training size")
+        actions = [int(a < b) for a, b in zip(low, high, strict=True)]
+        ties.update((name, i) for i in range(4) if low[i] == high[i] and actions[i] == 0)
         ok = []
         for digits in [0, 1]:
             reports = [round(x, digits) for x in pooled]
-            ok.append(
-                all(
-                    reports[i] != reports[j] or actions[i] == actions[j]
-                    for i, j in combinations(range(4), 2)
-                )
-            )
+            # One conflict refutes any lookup that only sees this report.
+            # Otherwise each report has a unique required action.
+            clashes = [
+                (i, j)
+                for i, j in combinations(range(4), 2)
+                if reports[i] == reports[j] and actions[i] != actions[j]
+            ]
+            codes = sorted(set(reports))
+            matches = []
+            for assignment in product((0, 1), repeat=len(codes)):
+                rule = dict(zip(codes, assignment, strict=True))
+                if [rule[x] for x in reports] == actions:
+                    matches.append(assignment)
+                checked += 1
+            need(len(matches) == int(not clashes), "fish decoder")
+            ok.append(not clashes)
         result[tuple(ok)] += 1
+    need(ties == {("z11", 2), ("z72", 1), ("z75", 2)} and checked == 784, "fish coverage")
     need(
         result == {(True, False): 51, (False, True): 3, (True, True): 4, (False, False): 6},
         "lookup",
     )
-    print(3, dict(result))
+    print(3, dict(result), checked, "binary lookups, three tied queries assigned low")
 
 
 def office_faults(read):
@@ -278,8 +398,195 @@ def office_faults(read):
     print(4, sum(v > 0 for v in tests), sum(v < 0 for v in channels))
 
 
+def train_fields(run, threads):
+    # This identity depends on the uniform block copies in these recordings.
+    # Only a replay of the archived events can establish the copy pattern.
+    need(type(run) is dict and set(run) == {"train", "bins", "observed", "ids"}, "train record")
+    observed = run["observed"]
+    need(
+        type(observed) is list
+        and len(observed) == 7
+        and all(type(v) is int and v >= 0 for v in observed),
+        "event counts",
+    )
+    local, received, missing, extra, m_time, e_time, intact = observed
+    need(
+        local - missing == received - extra >= 0
+        and local - m_time == received - e_time
+        and m_time <= missing
+        and e_time <= extra,
+        "event totals",
+    )
+    train = run["train"]
+    need(
+        set(train) == {"groups", "literal", "best", "D", "bound", "conditional_bound"}, "train keys"
+    )
+    groups = train["groups"]
+    need(type(groups) is int and groups * threads == 1000, "distinct trains")
+    need(intact * threads == 1000, "intact channels")
+    need(
+        type(train["best"]) is type(train["literal"]) is float
+        and train["best"] == (1000 - groups) / 1000
+        and train["literal"] == (1000 - intact) / 1000,
+        "train errors",
+    )
+    # Each complete input train has mass 1/1000. Each received train
+    # represents exactly 'threads' such inputs. Keep the untruncated bound.
+    need(
+        all(
+            type(train[k]) is float and abs(train[k] - v) < 1e-12
+            for k, v in (
+                ("D", log(threads)),
+                ("bound", {1: 0, 2: 0.5, 4: 1, 8: 1.5}[threads]),
+                ("conditional_bound", 1 - 1 / threads),
+            )
+        ),
+        "train limits",
+    )
+    bins = run["bins"]
+    need(
+        type(bins) is dict
+        and set(bins)
+        == {
+            "cells",
+            "duplicates",
+            "D",
+            "VI",
+            "VI_bound",
+            "bound",
+            "first",
+            "second",
+            "best",
+            "best_permutation",
+            "errors",
+            "false_rate",
+            "miss_rate",
+        },
+        "activity keys",
+    )
+    cells = bins["cells"]
+    need(
+        type(cells) is list and len(cells) == 4 and all(type(v) is int and v >= 0 for v in cells),
+        "activity counts",
+    )
+    a, b, c, d = cells
+    duplicates = bins["duplicates"]
+    need(
+        type(duplicates) is list
+        and len(duplicates) == 2
+        and all(type(v) is int and v >= 0 for v in duplicates)
+        and duplicates == [local - c - d, received - b - d],
+        "event bins",
+    )
+    # Each active bin contains one event here. In a joint active bin
+    # the ticks can differ. The exact match still needs the two raw lists.
+    need(
+        duplicates == [0, 0]
+        and missing + extra >= 1000 - intact
+        and (intact == 1000) == (missing == extra == 0)
+        and 0 <= missing - c == extra - b <= d
+        and received % threads == 0
+        and local - missing >= received // threads
+        and d >= received // threads,
+        "event agreement",
+    )
+    ids = run["ids"]
+    need(
+        type(ids) is list
+        and len(ids) == 2
+        and all(
+            type(v) is str and len(v) == 64 and all(c in "0123456789abcdef" for c in v) for v in ids
+        )
+        and (ids[0] == ids[1]) == (intact == 1000),
+        "stream identifiers",
+    )
+    counts = {"identity": b + c, "reversed": a + d, "silent": c + d, "active": a + b}
+    need(
+        type(bins["errors"]) is dict
+        and all(type(k) is int for k in bins["errors"].values())
+        and bins["errors"] == counts
+        and bins["best"] == [name for name, v in counts.items() if v == min(counts.values())],
+        "binary actions",
+    )
+    need(
+        a + b > 0
+        and c + d > 0
+        and sum(cells) == 2_000_000
+        and all(
+            type(bins[k]) is float and bins[k] == v
+            for k, v in (
+                ("best_permutation", min(b + c, a + d) / 2_000_000),
+                ("false_rate", b / (a + b)),
+                ("miss_rate", c / (c + d)),
+            )
+        ),
+        "activity rates",
+    )
+
+
+def seed_summaries(runs, summary):
+    # Recalculate the five columns from the eight seed values for each form.
+    # The sample standard deviation has denominator 7. The two forms repeat
+    # the data here. They are never pooled as sixteen independent observations.
+    def columns(row):
+        bins = row["bins"]
+        return {
+            **{"train_" + k: v for k, v in row["train"].items()},
+            **{"count_" + k: v for k, v in bins["errors"].items()},
+            **{
+                name + str(i): v
+                for name in ("cells", "duplicates")
+                for i, v in enumerate(bins[name])
+            },
+            **{
+                name: bins[name]
+                for name in (
+                    "D",
+                    "VI",
+                    "VI_bound",
+                    "best_permutation",
+                    "bound",
+                    "false_rate",
+                    "first",
+                    "miss_rate",
+                    "second",
+                )
+            },
+        }
+
+    need(
+        type(summary) is dict
+        and set(summary) == {f"{n}-{form}" for n in (1, 2, 4, 8) for form in ("each", "list")},
+        "summary cases",
+    )
+    for test, entries in summary.items():
+        rows = [columns(runs[f"{seed}-{test}"]) for seed in range(20261025, 20261033)]
+        need(type(entries) is dict and set(entries) == set(rows[0]), "summary keys")
+        for field, reported in entries.items():
+            ordered = sorted(row[field] for row in rows)
+            mean = fsum(ordered) / 8
+            dev = sqrt(fsum((v - mean) ** 2 for v in ordered) / 7)
+            expected = [mean, dev, (ordered[3] + ordered[4]) / 2, ordered[0], ordered[-1]]
+            need(
+                type(reported) is list
+                and len(reported) == 5
+                and all(
+                    type(x) is type(y) and (x == y if i != 1 else abs(x - y) < 1e-12)
+                    for i, (x, y) in enumerate(zip(reported, expected, strict=True))
+                ),
+                "seed summaries",
+            )
+
+
 def trains(read):
-    runs = read("partition-agreement/observed.json")["runs"]
+    report = read("partition-agreement/observed.json")
+    need(
+        type(report) is dict
+        and set(report) == {"runs", "summary"}
+        and type(report["runs"]) is dict,
+        "train report",
+    )
+    runs = report["runs"]
     need(
         set(runs)
         == {
@@ -293,21 +600,34 @@ def trains(read):
     identity, missed = [], []
     improved = 0
     for name, run in runs.items():
+        threads = int(name.split("-")[1])
+        train_fields(run, threads)
         a, b, c, d = run["bins"]["cells"]
         total = a + b + c + d
         need(total == 2000000 and c + d > 0, "cell milliseconds")
         # Clipping the limit at 1 can erase strict order. Check that the
         # comparison is below 1 here as well as comparing cell factors.
-        p, q = 0.0, 0.0
+        p, q, first_part, second_part = 0.0, 0.0, 0.0, 0.0
         for r, s, v in [(a + b, a + c, a), (a + b, b + d, b), (c + d, a + c, c), (c + d, b + d, d)]:
             if v:
+                first_part += v * log((r + s - v) / r)
+                second_part += v * log((r + s - v) / s)
                 p += v * log((r + s - v) ** 2 / (r * s))
                 q += v * log(r * s / v**2)
         b1, b2 = [v / (total * log(4)) for v in (p, q)]
         need(
             0 <= b1 <= b2 < 1
-            and abs(b1 - run["bins"]["bound"]) < 1e-12
-            and abs(b2 - run["bins"]["VI_bound"]) < 1e-12,
+            and all(
+                type(run["bins"][k]) is float and abs(run["bins"][k] - v) < 1e-12
+                for k, v in (
+                    ("bound", b1),
+                    ("VI_bound", b2),
+                    ("D", p / total),
+                    ("VI", q / total),
+                    ("first", first_part / total),
+                    ("second", second_part / total),
+                )
+            ),
             "activity limits",
         )
         if b + c:
@@ -324,14 +644,25 @@ def trains(read):
                     strict |= (r + s - count) * count < r * s
             need(strict and b2 - b1 > 1e-6, "strict gain")
             improved += 1
-        if name.split("-")[1] == "4":
+        need((b + c > 0) == (threads > 1), "activity by thread count")
+        if threads == 4:
             identity.append((b + c) / total)
             missed.append(c / (c + d))
+    need(
+        all(
+            runs[f"{seed}-{threads}-list"] == runs[f"{seed}-{threads}-each"]
+            for seed in range(20261025, 20261033)
+            for threads in (1, 2, 4, 8)
+        ),
+        "paired recordings",
+    )
+    seed_summaries(runs, report["summary"])
     first = runs["20261025-4-each"]
-    local, received, *_, distinct = first["observed"]
+    local, received, *_, intact = first["observed"]
     need(
         received - local == 30
-        and distinct == 250
+        and first["train"]["groups"] == 250
+        and intact == 250
         and first["train"]["bound"] == 1
         and first["train"]["best"] == 0.75,
         "complete trains",
@@ -373,11 +704,68 @@ def before(a, b):
     return all(any(x & y == x for x in a) for y in b)
 
 
+def count_width(counts):
+    # These retained tables use integer codes and contain occupied cells only.
+    need(type(counts) in (dict, Counter) and counts, "count table")
+    first = next(iter(counts))
+    need(type(first) is tuple and len(first) in (3, 4), "count table")
+    need(
+        all(
+            type(row) is tuple
+            and len(row) == len(first)
+            and all(type(x) is int for x in row)
+            and type(k) is int
+            and k > 0
+            for row, k in counts.items()
+        ),
+        "count table",
+    )
+    return len(first) - 1
+
+
+def reference_rules(n):
+    """Enumerate all increasing match rules independently of decompose."""
+    need(type(n) is int and n in (2, 3), "source count")
+    full = frozenset(range(n))
+    proper = [frozenset(s) for k in range(1, n) for s in combinations(range(n), k)]
+    rules = {}
+    # A match rule rejects no agreement and accepts complete agreement.
+    # Enumerate its values on the remaining 2 or 6 possible patterns.
+    for flags in product((False, True), repeat=len(proper)):
+        truth = {full} | {s for s, hit in zip(proper, flags, strict=True) if hit}
+        if any(a < b and b not in truth for a in truth for b in proper):
+            continue
+        minimal = [s for s in truth if not any(t < s for t in truth)]
+        family = tuple(sorted(sum(2**i for i in s) for s in minimal))
+        need(family not in rules, "repeated minimal groups")
+        rules[family] = frozenset(truth)
+    need(len(rules) == len(set(rules.values())) == (4 if n == 2 else 18), "logical cover")
+    return rules
+
+
+def validate_products(atoms, rules):
+    # Python equates 1, True, 1.0 and Fraction(1). Check types before set equality.
+    need(
+        type(atoms) is dict
+        and all(type(f) is tuple and all(type(g) is int for g in f) for f in atoms)
+        and atoms.keys() == rules.keys(),
+        "family roster",
+    )
+    for triple in atoms.values():
+        need(
+            type(triple) is tuple
+            and len(triple) == 3
+            and all(type(k) is Fraction and k > 0 for k in triple),
+            "product type",
+        )
+        p, q, net = triple
+        need(p >= 1 and q >= 1 and p / q == net, "component identity")
+
+
 def decompose(counts):
     # A group uses its input bits. For each family of incomparable groups
     # form the union of the matches with a single scan per occupied row.
-    n = len(next(iter(counts))) - 1
-    need(n in (2, 3) and all(len(v) == n + 1 for v in counts), "alphabet dimension")
+    n = count_width(counts)
     fs = [
         s
         for k in range(1, 2**n)
@@ -422,11 +810,104 @@ def decompose(counts):
         p, q = map(value, pair)
         need(p >= 1 and q >= 1, "negative component")
         result[a] = p, q, p / q
+    validate_products(result, reference_rules(n))
     return result
+
+
+def sensor_partitions(data):
+    # The five daily tables are a partition of one later block. The
+    # presence target folds 1, 2 and 3 people into the same class.
+    daily = {
+        "later_day_" + day: n
+        for day, n in [
+            ("2017-12-24", 126),
+            ("2017-12-25", 1716),
+            ("2017-12-26", 1063),
+            ("2018-01-10", 997),
+            ("2018-01-11", 1048),
+        ]
+    }
+    block = daily | {"later_block": 4950}
+    expected = {
+        ("UCI357", "original"): {"earlier_exposed": 2665, "later_exposed": 9752},
+        ("UCI864", "original"): block,
+        ("UCI864", "presence"): block,
+    }
+    tables = {}
+    for s in data["results"]:
+        pair = (s["collection"], s["target"])
+        need(pair in expected and pair not in tables, "collection and target")
+        classes = list(range(4 if pair == ("UCI864", "original") else 2))
+        need(
+            same_counts(s["classes"], classes)
+            and s["source_order"] == ["light", "CO2", "temperature"],
+            "sensor variables",
+        )
+        tables[pair] = {}
+        for e in s["evaluations"]:
+            key = e["partition"]
+            need(key not in tables[pair], "repeated partition")
+            d = e["diagnostics"]
+            c = rows(d["joint_counts"], 4)
+            need(
+                key in expected[pair]
+                and type(d["n"]) is int
+                and sum(c.values()) == d["n"] == expected[pair][key],
+                "partition size",
+            )
+            need(
+                all(t in classes and all(i in range(4) for i in (x, y, z)) for x, y, z, t in c)
+                and same_counts(
+                    d["target_counts"],
+                    [sum(v for k, v in c.items() if k[-1] == t) for t in classes],
+                ),
+                "target counts",
+            )
+            tables[pair][key] = c
+        need(tables[pair].keys() == expected[pair].keys(), "partitions")
+    need(tables.keys() == expected.keys(), "sensor tables")
+    for target in ("original", "presence"):
+        series = tables["UCI864", target]
+        pooled = Counter()
+        for day in daily:
+            pooled.update(series[day])
+        need(dict(pooled) == series["later_block"], "sum over days")
+    for key in block:
+        folded = Counter()
+        for (x, y, z, t), v in tables["UCI864", "original"][key].items():
+            folded[x, y, z, int(t > 0)] += v
+        need(dict(folded) == tables["UCI864", "presence"][key], "presence coding")
+    return tables
+
+
+def stored_values(nodes):
+    reference = reference_rules(3)
+    stored = {}
+    for item in nodes:
+        masks = item["source_masks"]
+        need(
+            type(masks) is list
+            and all(type(m) is int for m in masks)
+            and tuple(masks) in reference
+            and item["key"] == "+".join(f"{m:02d}" for m in masks),
+            "source masks",
+        )
+        need(tuple(masks) not in stored, "repeated masks")
+        raw = item["decimal80"]
+        need(
+            type(raw) is list
+            and len(raw) == 6
+            and all(type(t) is str and Decimal(t).is_finite() for t in raw),
+            "decimal fields",
+        )
+        stored[tuple(masks)] = raw
+    need(reference.keys() == stored.keys(), "stored nodes")
+    return stored
 
 
 def signs(read, *, compute=decompose):
     data = read(ARCHIVE)
+    checked = sensor_partitions(data)
     wanted = {("presence", "later_block", (3, 5, 6), i) for i in (0, 2)}
     wanted |= {("original", "later_day_2018-01-10", (j,), 1) for j in (5, 7)}
     result = Counter()
@@ -437,11 +918,10 @@ def signs(read, *, compute=decompose):
             key = study["collection"], target, partition
             need(key not in seen, "repeated partition")
             seen.add(key)
-            counts = rows(ev["diagnostics"]["joint_counts"], 4)
-            need(sum(counts.values()) == ev["diagnostics"]["n"], "partition size")
+            counts = checked[key[:2]][partition]
             atoms = compute(counts)
-            stored = {tuple(x["source_masks"]): x["decimal80"] for x in ev["mgw"]["nodes"]}
-            need(len(ev["mgw"]["nodes"]) == 18 and atoms.keys() == stored.keys(), "stored nodes")
+            stored = stored_values(ev["mgw"]["nodes"])
+            need(atoms.keys() == stored.keys(), "stored nodes")
             for a, triple in atoms.items():
                 for j, factor in enumerate(triple):
                     display = Decimal(stored[a][3 + j])
@@ -461,7 +941,7 @@ def signs(read, *, compute=decompose):
                         )
                 result[(triple[2] > 1) - (triple[2] < 1)] += 1
     need(len(seen) == 14 and not wanted and result == {0: 148, 1: 89, -1: 15}, "sign totals")
-    print(7, len(seen), dict(result))
+    print(7, len(seen), dict(result), "four exact zeros in residuals, one signed")
 
 
 def nats(ratio, total):
@@ -592,17 +1072,26 @@ def sensors(read, *, compute=decompose):
     )
     models = read("recorded-light-and-motion/RESULT.json")["forecasts"]
     a, b = [models[k] for k in ["light", "light_motion"]]
+    for field, reason in [
+        ("train_counts", "training inputs by motion"),
+        ("later_counts", "joint inputs"),
+    ]:
+        coarse, fine = a[field], b[field]
+        need(
+            count_matrix(coarse, 2, 4)
+            and count_matrix(fine, 8, 4)
+            and [[sum(v) for v in zip(*fine[i : i + 4], strict=True)] for i in (0, 4)] == coarse,
+            reason,
+        )
     need(
-        a["guesses"] == [0, 0] and b["guesses"] == [r.index(max(r)) for r in b["train_counts"]],
+        a["guesses"] == [0, 0]
+        and all(
+            same_counts(model["guesses"], [r.index(max(r)) for r in model["train_counts"]])
+            for model in (a, b)
+        ),
         "motion actions",
     )
     hits = errors = same = total = 0
-    need(
-        len(b["later_counts"]) == 8
-        and [[sum(v) for v in zip(*b["later_counts"][i : i + 4], strict=True)] for i in [0, 4]]
-        == a["later_counts"],
-        "joint inputs",
-    )
     for group, guess in zip(b["later_counts"], b["guesses"], strict=True):
         need(group[1] == 0, "missing class")
         total += sum(group)
@@ -713,23 +1202,11 @@ def decode(name, raw):
 
 def direct_checks(counts, atoms):
     """Check all cumulative products by matching tuples and by logical implication."""
-    n = len(next(iter(counts))) - 1
-    # Retain exact agreement patterns on all coordinates, including those
-    # missing from the observed law. Logical implication cannot use only
-    # the patterns present in the file.
-    patterns = list(product((False, True), repeat=n))
-
-    def event(groups, matches):
-        return any(all(matches[i] for i in group) for group in groups)
-
-    rules = {}
-    for family in atoms:
-        groups = [tuple(i for i in range(n) if (mask // 2**i) % 2) for mask in family]
-        rules[family] = frozenset(s for s in patterns if event(groups, s))
-    need(
-        n in (2, 3) and len(atoms) == len(set(rules.values())) == (4 if n == 2 else 18),
-        "logical cover",
-    )
+    n = count_width(counts)
+    # Construct the entire order before looking at the supplied labels.
+    # Include patterns which do not occur in the observed distribution.
+    rules = reference_rules(n)
+    validate_products(atoms, rules)
     total = sum(counts.values())
     for a, truth in rules.items():
         p = q = Fraction(1)
@@ -737,7 +1214,7 @@ def direct_checks(counts, atoms):
             same = hits = both = 0
             for y, v in counts.items():
                 target = y[n] == z[n]
-                match = tuple(y[i] == z[i] for i in range(n)) in truth
+                match = frozenset(i for i in range(n) if y[i] == z[i]) in truth
                 same += v * target
                 hits += v * match
                 both += v * (target and match)
@@ -752,12 +1229,105 @@ def direct_checks(counts, atoms):
     return 3 * len(rules)
 
 
+def product_controls():
+    # The two copies below cannot distinguish "either" from "both".
+    # An equal-weight parity table can. Each query has three matches
+    # and one match with the observed target. The target occurs twice.
+    parity = {(x, y, (x + y) % 2): 1 for x, y in product(range(2), repeat=2)}
+    atoms = decompose(parity)
+    need(
+        atoms[1, 2] == (Fraction(4, 3) ** 4, Fraction(2) ** 4, Fraction(2, 3) ** 4)
+        and direct_checks(parity, atoms) == 12,
+        "overlap control",
+    )
+    rejected = Counter()
+
+    def reject(counts, changed, reason):
+        try:
+            direct_checks(counts, changed)
+        except ValueError as exc:
+            if exc.args != (reason,):
+                raise
+            rejected[reason] += 1
+        else:
+            raise RuntimeError(("missed product change", reason))
+
+    for n in (2, 3):
+        counts = {tuple([x] * (n + 1)): 1 for x in range(2)}
+        good = decompose(counts)
+        need(direct_checks(counts, good) == (12 if n == 2 else 54), "copy control")
+        for label in [
+            (),
+            (0,),
+            (1 + 2**n,),
+            (1 - 2**n,),
+            (1, 1),
+            (1, 3),
+            (True,),
+            (1.0,),
+            (Fraction(1),),
+        ]:
+            changed = good.copy()
+            item = changed.pop((1,))
+            changed[label] = item
+            reject(counts, changed, "family roster")
+        changed = good.copy()
+        changed[2, 1] = changed.pop((1, 2))
+        reject(counts, changed, "family roster")
+        changed = good.copy()
+        del changed[1,]
+        reject(counts, changed, "family roster")
+        reject(counts, good | {(2**n,): good[1,]}, "family roster")
+        for triple in [(True,) * 3, (1.0,) * 3, (Fraction(1),) * 2, (Fraction(0),) * 3]:
+            reject(counts, good | {(1,): triple}, "product type")
+        reject(counts, good | {(1,): (Fraction(1), Fraction(2), Fraction(1))}, "component identity")
+        reject(counts, good | {(1,): (Fraction(2), Fraction(2), Fraction(1))}, "cumulative product")
+        for bad in [
+            {},
+            {(0,): 1},
+            counts | {(0,): 1},
+            counts | {(2,) * (n + 1): 0},
+            counts | {(0,) * (n + 1): -1},
+            counts | {(0,) * (n + 1): True},
+        ]:
+            reject(bad, good, "count table")
+
+    # A constant second input makes the two unique products different.
+    # This tests the association between a valid label and its value.
+    one = {(0, 0, 0): 1, (1, 0, 1): 1}
+    swapped = decompose(one)
+    need(
+        direct_checks(one, swapped) == 12 and swapped[1,][2] == 4 and swapped[2,][2] == 1,
+        "distinct inputs",
+    )
+    swapped[1,], swapped[2,] = swapped[2,], swapped[1,]
+    reject(one, swapped, "cumulative product")
+    need(
+        rejected
+        == {
+            "family roster": 24,
+            "product type": 8,
+            "component identity": 2,
+            "cumulative product": 3,
+            "count table": 12,
+        },
+        "product control count",
+    )
+    print(sum(rejected.values()), "invalid tables, labels or products rejected")
+    altered_atoms()
+
+
 def altered_atoms():
     # Keep both the component products and their quotient plausible.
     # This error cancels at the top. An intermediate cumulative must detect it.
     counts = Counter({(0, 0, 0): 1, (1, 1, 1): 1})
     atoms = decompose(counts)
-    need(direct_checks(counts, atoms) == 12, "two-input control")
+    need(
+        direct_checks(counts, atoms) == 12
+        and atoms[1, 2] == (4, 1, 4)
+        and all(atoms[label] == (1, 1, 1) for label in [(1,), (2,), (3,)]),
+        "two-input control",
+    )
     changed = dict(atoms)
     for a, scale in [((1, 2), Fraction(1, 2)), ((1,), Fraction(2))]:
         p, q, r = atoms[a]
@@ -800,12 +1370,56 @@ def run(products=False):
     if products:
         need(totals == [54] * 15 + [12] + [54] * 2 and sum(totals) == 930, "direct coverage")
         print(len(totals), "tables,", sum(totals), "cumulative products verified")
-        altered_atoms()
+        product_controls()
     need(
         PINNED.keys() == opened and len(opened) == 16 and len(STUDIES_TO_CHECK) == 10,
         "study coverage",
     )
     print("10 comparisons, 16 inputs, 2 simulator releases")
+
+
+def coupled_checks():
+    source = "partition-agreement/observed.json"
+    cases = {
+        "all intact": "event agreement",
+        "too few": "event agreement",
+        "absent": "train record",
+        "identifier": "stream identifiers",
+        "extra": "activity keys",
+        "summary": "seed summaries",
+        "top": "train report",
+    }
+    for case, reason in cases.items():
+        data = decode(source, (STUDIES / source).read_bytes())
+        if case == "summary":
+            data["summary"]["4-each"]["train_groups"][0] = 249.0
+        elif case == "top":
+            data["unused"] = 0
+        else:
+            t = 1 if case == "all intact" else 4
+            for form in ("each", "list"):
+                run = data["runs"][f"20261025-{t}-{form}"]
+                if case == "all intact":
+                    run["observed"][2:4] = [1, 1]
+                elif case == "too few":
+                    run["observed"][2:6] = [0, 30, 0, 30]
+                elif case == "absent":
+                    del run["ids"]
+                elif case == "identifier":
+                    run["ids"][1] = "g" * 64
+                elif case == "extra":
+                    run["bins"]["unexpected"] = None
+                else:
+                    raise RuntimeError(case)
+        try:
+            trains(lambda name: data)
+        except ValueError as exc:
+            if exc.args != (reason,):
+                raise
+        else:
+            raise RuntimeError(("accepted change in both forms or summary", case))
+    need(len(cases) == 7, "coupled controls")
+    print("Two impossible event records and five invalid reports rejected")
 
 
 def self_test():
@@ -824,7 +1438,11 @@ def self_test():
                 obj = data
                 for item in path[:-1]:
                     obj = obj[item]
-                need(obj[path[-1]] != value and not changed, "inactive change")
+                old = obj[path[-1]]
+                need(
+                    (type(old) is not type(value) or old != value) and not changed,
+                    "inactive change",
+                )
                 obj[path[-1]] = value
                 changed = True
             return data
@@ -944,6 +1562,106 @@ def self_test():
     )
     need(rejected == 16, "wrong control count")
     print(rejected, "alterations rejected for the expected reasons")
+    # Corrupt labels and scores after the file identities have passed.
+    before_application = rejected
+    f = "recorded-imaging/zebrafish/counts.json"
+
+    def renamed(name):
+        need(name == f, "wrong study")
+        table = decode(name, (STUDIES / name).read_bytes())
+        table["wrong-label"] = table.pop("z00")
+        return table
+
+    try:
+        fish(renamed)
+    except ValueError as exc:
+        if exc.args != ("fish tables",):
+            raise
+        rejected += 1
+    else:
+        raise RuntimeError("renamed training table")
+    reject(fish, f, ["z11", "train", 4], 34.0, "fish counts")
+    reject(fish, f, ["z75", "train", 4], 13, "fish training size")
+    name = "spiking-readout/results/metrics.json"
+    where = ["train", "scores", "error"]
+    diag = where + ["one_refit_for_diagnosis"]
+    reject(steer, name, where + ["matrix", 0, 0], 247, "training matrix")
+    reject(steer, name, where + ["matrix", 0, 1], 28.0, "training matrix")
+    reject(steer, name, where + ["predicted", 0], 277, "training margins")
+    reject(steer, name, diag + ["permutations"], [1], "training permutations")
+    reject(steer, name, diag + ["permutations", 0], False, "training permutations")
+    reject(steer, name, diag + ["costs", 5], 1027, "training permutations")
+    reject(steer, name, diag + ["bound"], 1370, "training limit")
+    reject(steer, name, diag + ["cap"], 2399, "training cap")
+    name = "recorded-light-and-motion/RESULT.json"
+    base = ["forecasts", "light"]
+    reject(sensors, name, base + ["train_counts", 0], [2, 0, 0, 1821], "training inputs by motion")
+    reject(sensors, name, base + ["guesses", 1], False, "motion actions")
+    reject(sensors, name, ["forecasts", "light_motion", "guesses", 2], 3, "motion actions")
+    p = ["results", 0, "evaluations", 0]
+    reject(signs, ARCHIVE, p + ["mgw", "nodes", 7, "source_masks", 0], True, "source masks")
+    reject(signs, ARCHIVE, p + ["mgw", "nodes", 0, "key"], "01+02", "source masks")
+    reject(signs, ARCHIVE, p + ["mgw", "nodes", 1, "decimal80", 2], "NaN", "decimal fields")
+    reject(signs, ARCHIVE, p + ["diagnostics", "n"], 2665.0, "partition size")
+    reject(signs, ARCHIVE, p + ["diagnostics", "target_counts", 0], 1694, "target counts")
+    reject(signs, ARCHIVE, ["results", 1, "source_order", 1], "temperature", "sensor variables")
+    for collection, day, node, component in [
+        (1, 4, 15, 4),
+        (1, 4, 17, 4),
+        (2, 0, 10, 3),
+        (2, 0, 10, 5),
+    ]:
+        path = [
+            "results",
+            collection,
+            "evaluations",
+            day,
+            "mgw",
+            "nodes",
+            node,
+            "decimal80",
+            component,
+        ]
+        reject(signs, ARCHIVE, path, "0", "residue locations")
+    need(rejected - before_application == 24, "application controls")
+    print("24 changes to labels, counts, training decisions and residuals rejected")
+    # A name-preserving channel and a distinct sequence happened to give
+    # identical counts. Test the original fields separately in every run.
+    source = "partition-agreement/observed.json"
+    runs = decode(source, (STUDIES / source).read_bytes())["runs"]
+    before_changes = rejected
+    for name, row in runs.items():
+        for group, key, reason in (
+            ("train", "groups", "distinct trains"),
+            ("observed", 6, "intact channels"),
+            ("train", "literal", "train errors"),
+            ("train", "best", "train errors"),
+            ("train", "D", "train limits"),
+            ("train", "bound", "train limits"),
+            ("train", "conditional_bound", "train limits"),
+        ):
+            old = row[group][key]
+            new = old - 1 if type(old) is int else old + 0.001
+            reject(trains, source, ["runs", name, group, key], new, reason)
+    need(rejected - before_changes == 7 * 64, "train control coverage")
+    print(rejected - before_changes, "changes to complete spike trains rejected")
+    first = ["runs", "20261025-4-each"]
+    for field, new, reason in (
+        (["observed", 0], 116857, "event totals"),
+        (["observed", 6], 250.0, "event counts"),
+        (["train", "groups"], 250.0, "distinct trains"),
+        (["bins", "cells", 0], 1801372.0, "activity counts"),
+        (["bins", "duplicates", 0], 1, "event bins"),
+        (["bins", "best"], ["identity"], "binary actions"),
+        (["bins", "miss_rate"], 0.0, "activity rates"),
+        (["bins", "errors", "identity"], 163509, "binary actions"),
+        (["bins", "VI"], 0.0, "activity limits"),
+    ):
+        reject(trains, source, first + field, new, reason)
+    need(rejected - before_changes == 457, "additional spike controls")
+    print("Nine further changes to types, events, rates and decisions rejected")
+    coupled_checks()
+    product_controls()
 
 
 if __name__ == "__main__":

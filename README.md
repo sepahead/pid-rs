@@ -55,7 +55,7 @@ Some studies use only the event to select rows. Studies 2, 5 and 6 use only info
 
 - **Mathematics.** The project proved a general limit on translation errors from two informative averages. On [47 robot transfers](#a-worked-example-with-47-robot-transfers), the best one-to-one pairing of names misses at most 21 cases. The full table gives 16. The proof matters when only the averages survive.
 - **Statistics.** The project compared fitted rules on the same evaluation cases. In the [office fault study](#allowing-faulty-office-sensors) it also averaged over every allowed fault choice. A separate calculation used groups of consecutive readings to examine uncertainty.
-- **Software engineering.** The [command recovery test](#recovering-a-flight-command) informed a check against the original simulation log. Separate [arithmetic checks](#checking-a-number-close-to-zero) distinguished four exact zeros from tiny numbers left by rounding.
+- **Software engineering.** The [command recovery test](#recovering-a-flight-command) informed a check against the original simulation log. Separate [arithmetic checks](#checking-a-number-close-to-zero) distinguished four exact zeros from tiny numbers left by rounding. A [four-row example](audit/evidence/workflow-reference-checks-2027-01-01.md) shows how several tests can agree on the wrong sign. Checking the group labels separately left all 930 exact comparisons unchanged. [What does a complete search decide?](#how-do-the-tests-know-the-right-answer)
 
 In each row, **PID** identifies the question, **MGW** identifies the part actually used, and **pid-rs** identifies the project contribution. Some decisions need only a count. **Log loss** is the surprise of the observed outcome under a forecast. A forecast that gives it zero probability incurs infinite loss. Lower mean loss need not mean fewer wrong actions. “New in pid-rs” describes work done here. Scientific priority and a performance record each need separate evidence.
 
@@ -69,7 +69,7 @@ In each row, **PID** identifies the question, **MGW** identifies the part actual
 | **4. [How should a controller handle faulty readings?](audit/research/fault-tolerant-shared-exclusions/EXPOSITION.md)** Predict whether anyone is in an office when some of four readings may be wrong. [How it works](#allowing-faulty-office-sensors) | **Better in 39 of 40 tests** of mean log loss against five simple forecasts with imposed faults. Rules using the fault model beat the tested rule in 9 of 16 tests. | **PID.** What can different groups of sensors report in common?<br>**MGW.** Use the union of matches on triples or pairs.<br>**pid-rs.** [J2](#7-which-readings-could-be-genuine) identifies all rows within the allowed number of changes. [J3](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#how-much-information-does-that-rule-cost) gives the mean gain in log score on clean rows. The project scored fitted forecasts under faults separately. |
 | **5. [Did a simulator preserve the spike trains?](audit/research/partition-agreement/README.md)** A simulator sent the firing times of 1,000 cells. Did each channel keep a distinct sequence? [How it works](#checking-the-arrival-of-neural-spikes) | **Many copies, similar totals.** In one four-thread run the totals differed by 30 events. Only 250 different sequences arrived. | **PID.** Do the sent and received records group cases alike?<br>**MGW.** Compare the informative parts for whole sequences or for one millisecond of activity.<br>**pid-rs.** [G2 limits errors after renaming](#1-can-a-reader-recover-the-labels). It improved the limit for activity bits. At four threads it gave no useful limit for whole sequences. Counting exposed the copies. |
 | **6. [Can a robot log replace one label with another?](audit/research/partition-agreement/robot/RESULTS.md)** A robot log records what happened and where a part ended up. Can the log omit one field? [How it works](#a-worked-example-with-47-robot-transfers) | **Keep both.** Pairing names one to one missed 16 of 47 transfers. Letting several events predict the same position missed 11. | **PID.** Which distinctions in event and position labels overlap?<br>**MGW.** Measure each label’s surprise beyond that of matching either label.<br>**pid-rs.** [G2](#1-can-a-reader-recover-the-labels) guarantees at most 21 errors after one-to-one pairing. A bound from conditional entropies gives 37. The table gives 16. |
-| **7. [Could a displayed tiny number be zero?](audit/research/component-bounds/README.md#recorded-tables-and-results)** Are tiny contributions from light, carbon dioxide and temperature genuine or caused by rounding? [How it works](#checking-a-number-close-to-zero) | **All four disputed values were exactly zero.** They came from room data. The study also checked all 252 signed mean atoms in 12 room and two office tables. | **PID.** Which part of the total might vanish?<br>**MGW.** Subtract one nonnegative part from the other for each atom.<br>**pid-rs.** [C5 on exact products](#4-can-a-reader-check-a-reported-sign) settles signs from integer counts. [A13](#5-when-do-shorter-calculations-decide-the-sign) gives upper and lower limits. Three disputed numbers were parts of atoms. One was a signed mean. |
+| **7. [Could a displayed tiny number be zero?](audit/research/component-bounds/README.md#recorded-tables-and-results)** Are tiny contributions from light, carbon dioxide and temperature genuine or caused by rounding? [How it works](#checking-a-number-close-to-zero) | **All four disputed values were exactly zero.** They came from room data. The study also checked all 252 signed mean atoms in 12 room and two office tables. | **PID.** Which part of the total might vanish?<br>**MGW.** Subtract one nonnegative part from the other for each atom.<br>**pid-rs.** Counts give an exact test. [C5](#4-can-a-reader-check-a-reported-sign) proves the file case. [A13](#5-when-do-shorter-calculations-decide-the-sign) gives bounds. Three disputed numbers were parts of atoms. One was a signed mean. |
 | **8. [Neuron simulation by Shai and colleagues](audit/research/dendritic-stimulus-resolution/README.md)** A simulated neuron receives two groups of inputs. Save their ranges. Does it help to store which group had more inputs? [How it works](#recording-one-more-stimulus-bit) | **It depends on the ranges.** At width 100, the best rule on the full table stayed at 486 correct out of 651. Fitted log loss improved in both tests at that width and worsened in both at width 50. | **PID.** Where does the extra information about firing appear?<br>**MGW.** For ranges 100 inputs wide, four positive terms outweigh the negative one for the bit alone.<br>**pid-rs.** [E2](#6-what-does-an-extra-stimulus-bit-add) bounds the sum of the five absolute values. The project tested prediction by holding out whole input levels. Counts alone give the class scores. |
 | **9. [Does an extra sensor improve the forecast?](#occupancy-in-an-office)** Use carbon dioxide with light to detect office occupancy. In a separate room, use motion with light to count people. [How it works](#deciding-whether-to-add-a-sensor) | **The office result reversed.** Adding carbon dioxide to light reduced log loss on an earlier file and raised it on a later one. In the room, motion corrected 149 answers and spoiled five. | **PID.** What do carbon dioxide and motion add to light?<br>**MGW.** In the later office file the carbon dioxide term and synergy nearly cancel.<br>**pid-rs.** [G4](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#what-does-an-extra-observation-buy) on ideal gain and [G3](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#what-does-an-extra-observation-buy) on fitting error are classical. The project compared fitted losses. [G5](#does-equal-synergy-imply-equal-value) shows why synergy alone cannot rank sensors. |
 | **10. [Storing fewer sensor values](audit/research/source-coupling-compression/EXPOSITION.md)** Keep light and replace two more yes-or-no readings with one bit. Fit a new probability table. [How it works](#reducing-storage-for-a-sensor-pair) | **Check each class.** Mean log loss improved in the office and worsened in the room. Even in the office the loss rose when people were present. | **PID.** Can a fixed total hide a change in its parts?<br>**MGW.** Compare the 18 signed means at the same three input positions before and after decoding.<br>**pid-rs.** [F7](#9-did-recoding-change-the-explanation) bounds the sum of absolute changes from below. The project also compared costs and refitted forecasts. [G3](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#what-does-an-extra-observation-buy) explains the fitting effect. |
@@ -228,9 +228,9 @@ predictor or a better deployed controller.
 
 **Why extra arithmetic?** For categorical MGW, ask how surprising a match is, first among all observations and then among those with the observed target. Surprise is minus the logarithm of the match probability. The first quantity is the **informative part**. The second is the **misinformative part**. Subtract the second from the first to obtain the signed value. The same subtraction applies to their atoms. A negative mean compares magnitudes. It does not count how often a forecast was wrong.
 
-Even when the counts are exact, two rounded logarithms can leave a small difference. C5 converts the sign question into a comparison of products of integers. For example, twice the logarithm of two minus the logarithm of four is exactly zero because twice multiplying by two gives four. For three sources the check distinguishes 18 rules for matching, three quantities per rule and two stages, before and after removing earlier contributions. This gives 108 positions.
+Even when the counts are exact, two rounded logarithms can leave a small difference. For a positive product and a positive count, the sign of the logarithm divided by the count is the sign of the product minus one. [C11](audit/research/result-map/SCOPE.md#c11) proves this general identity. [C5 for decoded counts](#4-can-a-reader-check-a-reported-sign) also proves the sign for values from an accepted three-source count file. For example, twice the logarithm of two minus the logarithm of four is exactly zero because twice multiplying by two gives four. For three sources the check distinguishes 18 rules for matching, three quantities per rule and two stages, before and after removing earlier contributions. This gives 108 positions.
 
-**What changed.** In the [recorded tables](audit/research/component-bounds/README.md#recorded-tables-and-results) one informative, two misinformative and one signed mean were zero despite printed residues of magnitude 10⁻⁸⁰ nats. The earlier exact sign decisions stood. A separate calculation using A13 and a fallback settled all 252 signs of signed mean atoms across 14 tables. A shorter approximation left 55 open. Eight tables each contained just one distinct combination of inputs and target. These checks start from counts. A proof about their arithmetic cannot check how a device measured a room or how a file reader prepared the counts.
+**What changed.** In the [recorded tables](audit/research/component-bounds/README.md#recorded-tables-and-results) one informative, two misinformative and one signed mean were zero despite printed residues of magnitude 10⁻⁸⁰ nats. The earlier exact sign decisions stood. [A14](audit/research/result-map/SCOPE.md#a14) gives the ratios used in one exact check. Take an exact pattern of agreements with the query that fails the rule but passes if any other input agrees too. Its probability is a **width**. These tables need at most three widths per calculation. A separate calculation using A13 settled all 252 signs of signed mean atoms across 14 tables. It used the basic interval for a single positive width and zero if any width vanished. A shorter approximation left 55 open. Eight tables each contained just one distinct combination of inputs and target. These checks start from counts. A proof about their arithmetic cannot check how a device measured a room or how a file reader prepared the counts.
 
 ### Recording one more stimulus bit
 
@@ -252,7 +252,11 @@ Give each of the 651 settings equal weight. E2 splits the extra information abou
 
 **What the signed values explain.** On the later office file the contribution assigned to carbon dioxide alone was −0.178691 nats. Synergy was +0.180249 nats. Their sum gives only about 0.001558 nats of extra information on that table. These values use the observed counts.
 
-**What to check before using either result.** The project fitted forecasts by adding one count for each outcome to the matching training rows. Matching both readings gave four extra correct calls on the later office file, all dependent on calling ties occupied. Matching either reading gave worse log loss than light alone on all three office files. In the room, motion improved the number correct from 5,594 to 5,738 on 5,888 later rows. No later row had exactly one person. The test cannot assess that class. Counting and scoring the forecasts establishes the gains and losses. PID explains the allocation of information under a specified definition.
+**Office forecasts.** Add one count for each of the two outcomes to the matching training rows. Matching both readings gave four extra correct calls on the later office file. This required calling ties occupied. Matching either reading gave worse log loss than light alone on all three office files.
+
+**Room forecasts.** Add half a count for each possible number of people, from zero to three. Choose the smaller number in a tie. Adding two motion readings to light changed 240 decisions on 5,888 later rows. Of these, 149 became correct, five became wrong and 86 changed to a different wrong answer. The total correct rose from 5,594 to 5,738. None had exactly one person. The test cannot assess that class.
+
+**Why the distinction matters.** A group with fitting counts 2, 4, 108 and 110 gives three people probability 110.5/226. Adding one per class instead gives 111/228. Both rules predict three. With light and both motion readings, the [second calculation](audit/research/result-map/ROOM-FORECAST.md) gave the same decisions but a different mean log loss, 0.223321 instead of 0.222496 nats per row. Counting and scoring the forecasts establish the gains and losses. PID explains the allocation of information under a specified definition.
 
 ### Reducing storage for a sensor pair
 
@@ -325,6 +329,20 @@ The [Mathematical Results Guide](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) ([PDF](o
 
 ### Which checks support the numbers?
 
+A **test oracle** is a rule that supplies an expected answer.
+A **complete separation oracle** checks whether a stated claim can
+fail anywhere in its specified domain. It must return a counterexample
+or justify why none exists. For example, can two commands give the
+same surviving fields? Comparing every allowed pair of states settles
+this for a finite command model. The answer applies to a simulator
+only if its possible states, exports and faults satisfy that model.
+
+The [ten results and their proof steps](audit/research/result-map/DEPENDENCIES.md)
+and [ten applications and their checks](audit/research/result-map/DEPENDENCIES.md#what-supports-each-application)
+say where such a check was possible. See [the worked examples](#how-do-the-tests-know-the-right-answer)
+and the [four rows](audit/evidence/workflow-reference-checks-2027-01-01.md#what-supplies-the-expected-answer)
+that distinguish three ways to count matches.
+
 | Question | What the check showed | How did PID, MGW and pid-rs contribute? |
 |---|---|---|
 | [Do repeated rows count as new trials?](audit/research/sensor-decisions/README.md#can-30000-observations-settle-the-sign) | With the same hypothetical counts, a lower bound was positive for independent trials. With repeated trials the interval included zero. | **PID.** Is population synergy positive?<br>**MGW.** The empirical signed atom stays the same if every trial is copied equally often.<br>**pid-rs.** [D6](#10-what-if-a-rare-case-is-missing) bounds the change in the mean. [D7](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#from-dependent-observations-to-a-bound-on-averaged-atoms) uses a sampling model. Counts alone cannot distinguish 30,000 independent trials from 10,000 trials stored three times each. |
@@ -356,6 +374,16 @@ A calculation also carries weight if it can detect an error in later work. The [
 include the strongest alternatives. The order measures neither
 scientific priority nor statistical significance. The [ten applications](#what-worked-in-applications)
 above rank experiments and uses. Several statements can serve one application.
+
+**Which other results matter?** The [proof map](audit/research/result-map/DEPENDENCIES.md)
+identifies twelve other entries used at the first step of these ten
+arguments. In the reverse direction, four other main arguments use
+the result on a third input. Thus the ten and these four account for
+14 of the 103 entries. The two rankings together name 20 entries.
+Including the suggested reading, first steps and comparisons gives 42.
+The [scope of each check](audit/research/result-map/DEPENDENCIES.md#which-formal-checks-count)
+explains why this number cannot measure proof coverage.
+[Tables for programs and steps to repeat the count](audit/research/result-map/DEPENDENCIES.md#how-to-recount)
 
 | Rank | Statement and practical question | What the evidence shows | What still needs a test |
 |---:|---|---|---|
@@ -812,7 +840,10 @@ of the distribution of the sum to obtain a still narrower interval.
 The latter method uses a mixture of uniform distributions. Both
 limits move strictly inwards for at least two positive widths and
 no zero width. With one positive width alone use the basic comparison.
-For rational masses all these endpoints are rational.
+For rational masses all these endpoints are rational. Lean checks the
+[strict inequalities](audit/research/component-bounds/Nested.lean#L59)
+for a positive component with at least two widths. This says nothing
+about a relative error for the difference between two components.
 
 **What changed on the office and room tables?** The same 14 overlapping
 tables give 18 signed means each, or 252. The two accuracy columns
@@ -1580,7 +1611,7 @@ gives zero synergy in the empirical law and a small negative software result.
 Use an exact sign calculation before interpreting such a residual.
 
 The complete bit-width and rounding derivations, scoped counterexamples, rejected
-transfers of local results and of $I_{\min}$ to the three-source method, cost model, oracle boundary, practical examples, and migration
+transfers of local results and of $I_{\min}$ to the three-source method, cost model, limits of the reference calculation, practical examples, and migration
 guidance are documented in the [numerical-assurance note](NUMERICAL_ASSURANCE.md) and its checked
 [PDF projection](output/pdf/numerical-assurance.pdf).
 
@@ -1884,6 +1915,46 @@ Other metrics, small samples, and high-dimensional joints use the brute-force pa
 
 ## Validation
 
+### How do the tests know the right answer?
+
+A **test oracle** is a rule that supplies the expected result for a
+specific input. The [mathematical workflow](MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md)
+asks which error could affect both the program and the reference.
+The [printed guide to the workflow](output/pdf/mathematical-problem-solving-workflow.pdf)
+illustrates this risk with five hypothetical test suites.
+
+Here is what the project actually checked.
+
+- **A value.** The [four rows](audit/evidence/workflow-reference-checks-2027-01-01.md#what-supplies-the-expected-answer)
+  give a negative local value for categorical shared exclusions.
+  Counting an overlap twice gives zero. Requiring both matches gives
+  a positive value. A separate calculation checked 930 exact products
+  from 18 study tables. A test using row numbers also checked 54,240
+  products on all 1,132 binary count tables with two or three inputs,
+  one binary target and one to three rows.
+- **A logical implication.** A **complete separation oracle** must
+  finish and give a checkable answer for every case in a specified
+  domain. Does matching at least one of two inputs imply matching
+  both? Matching only the first refutes this. In reverse, matching
+  both guarantees a match of the first. The [complete search](audit/evidence/workflow-reference-checks-2027-01-01.md#which-answer-can-be-proved-by-a-complete-search)
+  returned reasons for all 340 ordered pairs of rules on two or three
+  inputs. Of these, 138 implications hold. The remaining 202 have
+  counterexamples. A particular table can omit the distinguishing row.
+- **A forecast.** One [sensor comparison](audit/research/fault-tolerant-shared-exclusions/EXPOSITION.md)
+  gives a predictor the simulated failure mechanism and the number
+  of fields selected. The study calls it an oracle. Its probabilities
+  still depend on training counts. It can predict the wrong outcome.
+
+[Gutknecht, Wibral and Makkeh](https://arxiv.org/pdf/2008.09535v2)
+give the logical order. The [pid-rs formalization](audit/formal/lean-sx-dnf-order/EXPOSITION.md)
+proves the logical relation. The project adds the [tests](audit/research/result-map/attribution_tables.py)
+and [one checkable reason for each pair](audit/research/result-map/match-implications.tsv).
+The ordering tells the calculation which terms to subtract. A correct
+order alone cannot establish that the program used the right numbers,
+or that a simulation represents the intended physical system.
+
+### Numerical and implementation checks
+
 Start with the [independent formulas and implementation comparisons](audit/evidence/cross-implementation-reverification-2026-09-26.md). The checks below refer to specific examples and software versions.
 
 - For a nonsingular scalar Gaussian pair with correlation $\rho$, the reference mutual information is $-\tfrac12\ln(1-\rho^2)$ nats.
@@ -1906,7 +1977,7 @@ Start with the [independent formulas and implementation comparisons](audit/evide
   `pid_goettingen` paths, after converting bits to nats; all compared values agree within `1e-12`.
   Those fixtures have no checked-in generator or environment lock and are not complete external
   reproduction bundles.
-- Two-source categorical SxPID against a standard-library-only, 80-digit Decimal oracle that
+- Two-source categorical SxPID against a standard-library-only, 80-digit decimal reference calculation that
   directly evaluates the published event-probability definition. The committed corpus exhausts
   all 494 nonempty binary count tables with at most four samples; every Rust atom component and MI
   term agrees within four binary64 epsilons. This finite implementation-path cross-check is not an

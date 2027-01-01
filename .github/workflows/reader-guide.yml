@@ -81,6 +81,12 @@ jobs:
             python $opt -I -S -B audit/research/result-map/check.py --self-test
             python $opt -I -S -B audit/research/result-map/counts.py --self-test
             python $opt -I -S -B audit/research/result-map/attribution.py --self-test
+            python $opt -I -S -B audit/research/result-map/attribution_tables.py
+            python $opt -I -S -B audit/research/result-map/attribution.py --products
+            python $opt -I -S -B audit/research/result-map/sequence_check.py --self-test
+            python $opt -I -S -B audit/research/result-map/training_grid.py --self-test
+            python $opt -I -S -B audit/research/result-map/reliance.py --self-test
+            python $opt -I -S -B audit/research/result-map/room_rule.py --self-test
             python $opt -I -S -B audit/research/statement-proofs/records.py --self-test
             python $opt -I -S -B audit/research/recorded-imaging/printed.py
             python $opt -I -S -B audit/research/result-map/guide.py

@@ -7,6 +7,10 @@ is the variable to explain. A source is an input. An atom is the part of
 the information assigned to a source combination after removing lower
 contributions. Its meaning depends on the measure.
 
+The [proof map](DEPENDENCIES.md) follows the ten ranked results in
+both directions and gives the limits of each application check.
+See also the [room forecast check](ROOM-FORECAST.md).
+
 **Two starting examples.** Can we tell which of two feedback paths were
 active in a simulation? [A calculation from command histories](../wrist-command/FEEDBACK.md)
 explains why using both records can reduce errors even when the shared-exclusions

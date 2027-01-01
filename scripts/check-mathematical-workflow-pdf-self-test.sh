@@ -7,7 +7,7 @@ if [[ "$SCRIPT_DIRECTORY" == "${BASH_SOURCE[0]}" ]]; then
 fi
 ROOT="$(cd "$SCRIPT_DIRECTORY/.." && pwd -P)"
 CHECK_NAME="mathematical workflow PDF checker self-test"
-EXPECTED_PAGES=91
+EXPECTED_PAGES=96
 EXPECTED_DPI=120
 EXPECTED_HIGH_RESOLUTION_DPI=300
 # Standalone callers (including the aggregate PDF gate's preflight) remain portable. The
@@ -75,8 +75,8 @@ C3_FORMAT_CUSTODY_COUNT=0
 C8_TEXT_PORTABILITY_COUNT=0
 PYTHON_BYTECODE_COUNT=0
 VISUAL_RECEIPT_HOSTILE_COUNT=0
-V6_ACTUAL_VIEW_COUNT=0
-EXPECTED_V6_ACTUAL_VIEW_COUNT=162
+V7_ACTUAL_VIEW_COUNT=0
+EXPECTED_V7_ACTUAL_VIEW_COUNT=170
 SPLIT_VISUAL_HOSTILE_COUNT=0
 EXPECTED_SPLIT_VISUAL_HOSTILE_COUNT=0
 MACHINE_SCOPE_HOSTILE_COUNT=0
@@ -91,15 +91,15 @@ EXPECTED_C3_FORMAT_CUSTODY_COUNT=47
 EXPECTED_C8_TEXT_PORTABILITY_COUNT=71
 EXPECTED_PYTHON_BYTECODE_COUNT=12
 EXPECTED_VISUAL_RECEIPT_HOSTILE_COUNT=24
-EXPECTED_TOTAL_CONTROL_COUNT=588
+EXPECTED_TOTAL_CONTROL_COUNT=596
 # Cross-toolchain keeps every hostile case but replaces the primary exact positive with a
 # cross-toolchain positive. The two additional mode positives would then duplicate it or
 # reintroduce exact PNG identity, so only those two controls are omitted in this mode.
 if [[ "$VISUAL_TEST_MODE" == "--cross-toolchain" ]]; then
-  EXPECTED_V6_ACTUAL_VIEW_COUNT=160
-  EXPECTED_TOTAL_CONTROL_COUNT=586
+  EXPECTED_V7_ACTUAL_VIEW_COUNT=168
+  EXPECTED_TOTAL_CONTROL_COUNT=594
 fi
-# This suite never compiles the 91-page report.  Its locally observed slowest focused PDF-parser
+# This suite never compiles the 96-page report.  Its locally observed slowest focused PDF-parser
 # control completes in about 16 seconds; the common wrapper's three-minute decision deadline
 # retains more than 11x observed slack for hosted runners.  Publication, readiness, cleanup,
 # absence polling, and reaping are separately bounded stages under the declared progress premise.
@@ -1972,9 +1972,9 @@ copy_manifest_fixture() {
     "scripts/compare-formal-pdf-renders-self-test.py"
     "audit/evidence/x-thread-citation-edge-application.json"
     "audit/evidence/x-thread-citation-source-manifest.json"
-    "audit/evidence/mathematical-workflow-visual-receipt-2026-12-26.md"
+    "audit/evidence/mathematical-workflow-visual-receipt-2027-01-01.md"
+    "audit/evidence/mathematical-workflow-visual-review-2027-01-01/actual-views.json"
     "audit/evidence/mathematical-workflow-visual-review-2026-12-26/actual-views.json"
-    "audit/evidence/mathematical-workflow-visual-review-2026-12-20/actual-views.json"
 
     "audit/formal/latex/mathematical-problem-solving-workflow.tex"
     "audit/formal/latex/pid-rs-report-tables.sty"
@@ -2017,9 +2017,9 @@ copy_manifest_fixture "$BASE_REPOSITORY"
 CHECKER="$BASE_REPOSITORY/scripts/check-mathematical-workflow-pdf.sh"
 BASE_PDF="$BASE_REPOSITORY/output/pdf/mathematical-problem-solving-workflow.pdf"
 BASE_RENDERING_RECEIPT="$BASE_REPOSITORY/output/pdf/mathematical-problem-solving-workflow.rendering-receipt.tsv"
-BASE_VISUAL_RECEIPT="$BASE_REPOSITORY/audit/evidence/mathematical-workflow-visual-receipt-2026-12-26.md"
-BASE_VISUAL_RECORDS="$BASE_REPOSITORY/audit/evidence/mathematical-workflow-visual-review-2026-12-26/actual-views.json"
-PRIOR_VISUAL_RECORDS="$BASE_REPOSITORY/audit/evidence/mathematical-workflow-visual-review-2026-12-20/actual-views.json"
+BASE_VISUAL_RECEIPT="$BASE_REPOSITORY/audit/evidence/mathematical-workflow-visual-receipt-2027-01-01.md"
+BASE_VISUAL_RECORDS="$BASE_REPOSITORY/audit/evidence/mathematical-workflow-visual-review-2027-01-01/actual-views.json"
+PRIOR_VISUAL_RECORDS="$BASE_REPOSITORY/audit/evidence/mathematical-workflow-visual-review-2026-12-26/actual-views.json"
 BASE_MARKDOWN="$BASE_REPOSITORY/MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md"
 BASE_FIGURE_DIR="$BASE_REPOSITORY/audit/formal/latex/figures/mathematical-workflow"
 
@@ -2294,11 +2294,11 @@ import sys
 
 root = Path(sys.argv[1])
 variant = sys.argv[2]
-expected_pages = 91
+expected_pages = 96
 
 # Independent literal fixtures transcribed from retained real layout projections.
 # These data are never read or reconstructed from the candidate checker. Only the
-# complete diagram regions are real; surrounding prose and 91-page default text
+# complete diagram regions are real; surrounding prose and 96-page default text
 # below are compact synthetic controls, not a retained full PDF extraction.
 # Committed PDF: macOS layout 343661 bytes, SHA-256
 # eb8afb8442d2badf8a331ccb0f3479d36a0fa348bb48fabfa20944c4b13f4201;
@@ -2612,11 +2612,11 @@ expect_reject \
   run_text_portability_validator "$(text_portability_case invalid-utf8)"
 expect_reject \
   "text portability rejects a missing form feed" \
-  "committed default extraction form-feed inventory is 90, expected 91" \
+  "committed default extraction form-feed inventory is 95, expected 96" \
   run_text_portability_validator "$(text_portability_case missing-ff)"
 expect_reject \
   "text portability rejects an extra form feed" \
-  "committed default extraction form-feed inventory is 92, expected 91" \
+  "committed default extraction form-feed inventory is 97, expected 96" \
   run_text_portability_validator "$(text_portability_case extra-ff)"
 expect_reject \
   "text portability rejects bytes after the terminal form feed" \
@@ -4713,7 +4713,7 @@ expect_reject \
   "required TeX assurance-boundary wording must occur once: $direct_literal" \
   run_source_semantic_validator "$case_dir"
 
-direct_literal='Route A needs A1, A2, and C; route B needs B1 and C. The frozen example has three inclusion-minimal cuts. All shown routes are accepted; GO names only the illustrated terminal gate state.'
+direct_literal='Both routes use test oracle C, the rule for the expected answer. Route A also needs A1 and A2. Route B also needs B1. Three minimal sets meet both routes. GO means that the checks in this example passed.'
 case_dir="$(mktemp -d "$TEST_ROOT/source-figure2-caption.XXXXXX")"
 make_semantic_fixture "$case_dir"
 replace_once \
@@ -6200,7 +6200,7 @@ expect_visual_reject() {
 }
 
 expect_accept \
-  "visual receipt v6 accepts current artifact bindings and all twelve 300-dpi full pages ($VISUAL_TEST_MODE)" \
+  "visual receipt v7 accepts current artifact bindings and all twelve 300-dpi full pages ($VISUAL_TEST_MODE)" \
   run_visual_validator "$VISUAL_CONTROL" "$BASE_VISUAL_RECORDS" "$VISUAL_TEST_MODE"
 
 case_file="$TEST_ROOT/visual-private-path.md"
@@ -6213,7 +6213,7 @@ expect_visual_reject \
 
 case_file="$TEST_ROOT/visual-duplicate-field.md"
 cp "$VISUAL_CONTROL" "$case_file"
-printf "schema: \`pid-rs/mathematical-workflow-visual-review/v6\`\n" >>"$case_file"
+printf "schema: \`pid-rs/mathematical-workflow-visual-review/v7\`\n" >>"$case_file"
 expect_visual_reject \
   "visual receipt rejects duplicate canonical fields" \
   "visual receipt must contain exactly one canonical schema field" \
@@ -6231,7 +6231,7 @@ case_file="$TEST_ROOT/visual-pdf-digest.md"
 cp "$VISUAL_CONTROL" "$case_file"
 replace_once \
   "$case_file" \
-  'pdf_sha256: `573f47023287daa6105830d474c269fe6a956287b51c0d96940a1f5bea7343ab`' \
+  'pdf_sha256: `33701f9a2018734d02b717c2d808059a8e2c0dd205ef8ffdecaddf07eeb4155d`' \
   'pdf_sha256: `0000000000000000000000000000000000000000000000000000000000000000`'
 expect_visual_reject \
   "visual receipt rejects a stale PDF digest binding" \
@@ -6242,7 +6242,7 @@ case_file="$TEST_ROOT/visual-rendering-receipt-digest.md"
 cp "$VISUAL_CONTROL" "$case_file"
 replace_once \
   "$case_file" \
-  'rendering_receipt_sha256: `171076686a6a82c2003cec7fa14556dc8a864760a913192386d1fd5bc2fc2243`' \
+  'rendering_receipt_sha256: `73670860073064da33334af44988aacc55a427c552032d4f1e928d7fd0616d32`' \
   'rendering_receipt_sha256: `0000000000000000000000000000000000000000000000000000000000000000`'
 expect_visual_reject \
   "visual receipt rejects a stale rendering-receipt digest binding" \
@@ -6357,7 +6357,7 @@ case_file="$TEST_ROOT/visual-statement.md"
 cp "$VISUAL_CONTROL" "$case_file"
 replace_once \
   "$case_file" \
-  "No blank, clipped, misordered or visibly corrupt page was observed. Arrowheads meet on pages 10 and 12. One state label covers parts of the return lines on page 12. The routes, destinations and state labels remain distinguishable in both modes." \
+  "No blank, clipped, misordered or visibly corrupt page was reported in this printing. Several tables use long references. Links can be less distinct in grayscale. The row labels and surrounding sentences identify their subjects." \
   "No obvious layout defect was observed."
 expect_visual_reject \
   "visual receipt rejects weakened required review language" \
@@ -6422,62 +6422,71 @@ for context_mode in comment fence quote details reference-comment; do
     run_visual_validator "$case_file"
 done
 
-# v6 records use causal mutations before the frozen byte digest. Each case starts from
+# v7 records use causal mutations before the frozen byte digest. Each case starts from
 # the committed positive control, and runs in normal and optimized Python. Exact crop tests
 # invoke real Poppler; cross-toolchain tests still require every other predicate and the pin.
-expect_v6_accept() {
+expect_v7_accept() {
   expect_accept "$@"
-  V6_ACTUAL_VIEW_COUNT=$((V6_ACTUAL_VIEW_COUNT + 1))
+  V7_ACTUAL_VIEW_COUNT=$((V7_ACTUAL_VIEW_COUNT + 1))
 }
-expect_v6_reject() {
+expect_v7_reject() {
   expect_reject "$@"
-  V6_ACTUAL_VIEW_COUNT=$((V6_ACTUAL_VIEW_COUNT + 1))
+  V7_ACTUAL_VIEW_COUNT=$((V7_ACTUAL_VIEW_COUNT + 1))
 }
 if [[ "$VISUAL_TEST_MODE" == "--exact" ]]; then
-  expect_v6_accept "v6 records accept the committed cross-toolchain control" \
+  expect_v7_accept "v7 records accept the committed cross-toolchain control" \
     run_visual_validator "$VISUAL_CONTROL"
-  expect_v6_accept "v6 records accept all exact crops in optimized Python" \
+  expect_v7_accept "v7 records accept all exact crops in optimized Python" \
     run_visual_validator "$VISUAL_CONTROL" "$BASE_VISUAL_RECORDS" --exact optimized
 fi
-expect_v6_accept "v6 records accept the optimized cross-toolchain control" \
+expect_v7_accept "v7 records accept the optimized cross-toolchain control" \
   run_visual_validator "$VISUAL_CONTROL" "$BASE_VISUAL_RECORDS" --cross-toolchain optimized
 
 # The canonical receipt is also byte-closed after its content checks. Python's splitlines and
 # whitespace normalization must not turn noncanonical Markdown into a positive control.
 for whitespace_variant in terminal-blank trailing-spaces vertical-tab; do
-  case_file="$TEST_ROOT/visual-v6-$whitespace_variant.md"
+  case_file="$TEST_ROOT/visual-v7-$whitespace_variant.md"
   python3 -I -S -B - "$VISUAL_CONTROL" "$case_file" "$whitespace_variant" <<'PY_WHITESPACE'
 from pathlib import Path
 import sys
 
-raw = Path(sys.argv[1]).read_bytes()
+original = raw = Path(sys.argv[1]).read_bytes()
 variant = sys.argv[3]
 if variant == "terminal-blank":
     raw += b"\n"
 elif variant == "trailing-spaces":
-    raw = raw.replace(
-        b"state labels remain distinguishable in both modes.\n", b"state labels remain distinguishable in both modes.  \n", 1
-    )
+    # Change only the end of the first observation paragraph.
+    chunks = raw.split(b"\n\n")
+    if len(chunks) != 8 or not chunks[3].startswith(b"The 192 page observations"):
+        raise SystemExit("unrecognised visual receipt paragraph")
+    chunks[3] += b"  "
+    raw = b"\n\n".join(chunks)
 elif variant == "vertical-tab":
     raw = raw.replace(b"\n\nNo blank, clipped", b"\v\vNo blank, clipped", 1)
 else:
-    raise SystemExit("unknown v6 whitespace mutation")
-Path(sys.argv[2]).write_bytes(raw)
+    raise SystemExit("unknown v7 whitespace mutation")
+if raw == original:
+    raise SystemExit("inactive whitespace change: " + variant)
+output = Path(sys.argv[2])
+output.write_bytes(raw)
+if output.read_bytes() != raw:
+    raise SystemExit("altered receipt readback failed")
 PY_WHITESPACE
-  expect_v6_reject "v6 receipt rejects $whitespace_variant serialization" \
+  expect_v7_reject "v7 receipt rejects $whitespace_variant serialization" \
     "visual receipt does not have canonical Markdown serialization" \
     run_visual_validator "$case_file"
 done
 
-make_v6_mutant() {
-  python3 -I -S -B - "$BASE_VISUAL_RECORDS" "$1" "$2" <<'PY_V6_MUTANT'
+make_v7_mutant() {
+  python3 -I -S -B - "$BASE_VISUAL_RECORDS" "$1" "$2" <<'PY_V7_MUTANT'
 from copy import deepcopy
 from datetime import datetime, timedelta
 import json
 from pathlib import Path
 import sys
 
-records = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+original = Path(sys.argv[1]).read_text(encoding="utf-8")
+records = json.loads(original)
 variant = sys.argv[3]
 views = records["views"]
 page = next(view for view in views if view["kind"] == "page")
@@ -6507,7 +6516,9 @@ elif variant == "missing-target":
     views.remove(crop)
     expected = "actual-view crop target coverage differs"
 elif variant == "extra-target":
-    extra = deepcopy(views[-1])
+    extra = deepcopy(crop)
+    extra["recorded_after_view_utc"] = views[-1]["recorded_after_view_utc"]
+    extra["sitting"] = views[-1]["sitting"]
     extra["target"] = "undeclared-target"
     extra["image"] = "gray-300/undeclared-target.png"
     views.append(extra)
@@ -6546,7 +6557,7 @@ elif variant == "time-outside-sitting":
     page["recorded_after_view_utc"] = (datetime.fromisoformat(sitting["start_utc"]) - timedelta(seconds=1)).isoformat()
     expected = "actual-view time is outside its sitting"
 elif variant == "overlapping-sittings":
-    records["sittings"].append(dict(sitting, id="K"))
+    records["sittings"].append(dict(sitting, id="Q"))
     expected = "actual-view sittings overlap or are out of order"
 elif variant == "decreasing-times":
     # Several records share one second; swap the first view with the first strictly later one.
@@ -6585,9 +6596,9 @@ elif variant.startswith(("bool-", "float-")):
         crop["crop"][0] = value if value is not None else float(crop["crop"][0])
         expected = "actual-view crop coordinates must have exact integer type"
     else:
-        raise SystemExit("unknown typed v6 mutation")
+        raise SystemExit("unknown typed v7 mutation")
 elif variant == "url-not-host-path":
-    next(v for v in views if v["sitting"] == "I")["finding"] = "This finding cites https://example.org/path and stays otherwise valid."
+    next(v for v in views if v["sitting"] == "K")["finding"] = "This finding cites https://example.org/path and stays otherwise valid."
     expected = "actual-view frozen record digest differs"
 elif variant == "drive-letter-path":
     page["finding"] = "A Windows path C:\\reviewer\\image.png must not be published here."
@@ -6645,7 +6656,7 @@ elif variant == "sitting-empty-interval":
     expected = "actual-view sitting start must precede end"
 elif variant == "sitting-count":
     end = datetime.fromisoformat(records["sittings"][-1]["end_utc"])
-    records["sittings"].append({"id": "K", "start_utc": (end + timedelta(seconds=1)).isoformat(), "end_utc": (end + timedelta(seconds=2)).isoformat()})
+    records["sittings"].append({"id": "Q", "start_utc": (end + timedelta(seconds=1)).isoformat(), "end_utc": (end + timedelta(seconds=2)).isoformat()})
     expected = "actual-view sitting count differs from receipt"
 elif variant == "undeclared-sitting":
     page["sitting"] = "Z"
@@ -6671,34 +6682,58 @@ elif variant == "nonfinite-json":
 elif variant == "changed-historical-finding":
     page["sitting"] = "A"
     page["recorded_after_view_utc"] = sitting["start_utc"]
-    expected = "December changed page lacks a direct observation"
+    expected = "January changed page lacks a direct observation"
 elif variant in ("changed-page-sitting", "detail-sitting"):
-    old_sitting, new_sitting = ("I", "J") if variant == "changed-page-sitting" else ("J", "I")
+    old_sitting, new_sitting = ("K", "M") if variant == "changed-page-sitting" else ("M", "K")
     subject = next(v for v in views if v["sitting"] == old_sitting)
     subject["sitting"] = new_sitting
     subject["recorded_after_view_utc"] = next(s["end_utc"] for s in records["sittings"] if s["id"] == new_sitting)
     views.sort(key=lambda v: v["recorded_after_view_utc"])
-    expected = ("December changed page lacks a direct observation" if variant == "changed-page-sitting"
-                else "December detail is outside its declared sitting")
+    expected = ("January changed page lacks a direct observation" if variant == "changed-page-sitting"
+                else "January detail is outside its declared sitting")
 elif variant == "changed-historical-sitting":
     sitting["start_utc"] = (datetime.fromisoformat(sitting["start_utc"]) - timedelta(seconds=1)).isoformat()
     expected = "prior sitting or superseded-view provenance differs"
 elif variant == "changed-historical-superseded":
     superseded["finding"] = "This rewritten superseded page observation is historically unsupported."
     expected = "prior sitting or superseded-view provenance differs"
+elif variant == "missing-intermediate":
+    records["superseded_views"].pop()
+    expected = "January superseded-view provenance differs"
+elif variant == "changed-new-interval":
+    last = records["sittings"][-1]
+    last["end_utc"] = (datetime.fromisoformat(last["end_utc"]) + timedelta(seconds=1)).isoformat()
+    expected = "January sitting provenance differs"
+elif variant in ("reused-unchanged", "wrong-new-session"):
+    subject = next(v for v in views if v["pages"] == [4] and v["kind"] == "page")
+    target = "I" if variant == "reused-unchanged" else "L"
+    if subject["sitting"] == target:
+        raise SystemExit("inactive page transfer")
+    subject["sitting"] = target
+    subject["recorded_after_view_utc"] = next(s["end_utc"] for s in records["sittings"] if s["id"] == target)
+    views.sort(key=lambda row: row["recorded_after_view_utc"])
+    expected = ("January unchanged page lacks a new observation" if variant == "reused-unchanged"
+                else "January page to sitting assignment differs")
 elif variant == "record-digest-last":
-    next(v for v in views if v["sitting"] == "I")["finding"] = "This changed finding remains structurally valid but was never frozen."
+    next(v for v in views if v["sitting"] == "K")["finding"] = "This changed finding remains structurally valid but was never frozen."
     expected = "actual-view frozen record digest differs"
 else:
-    raise SystemExit(f"unknown v6 mutation: {variant}")
-raw = json.dumps(records, indent=1, ensure_ascii=False) + "\n"
+    raise SystemExit(f"unknown v7 mutation: {variant}")
+raw = json.dumps(records, indent=2, ensure_ascii=False) + "\n"
 if variant == "duplicate-json-member":
     raw = raw.replace('"dpi": 120,', '"dpi": 120, "dpi": 120,', 1)
 elif variant == "escaped-private-path":
+    if raw.count("/private/") != 1:
+        raise SystemExit("inactive path escape")
     raw = raw.replace("/private/", r"\u002fprivate\u002f")
-Path(sys.argv[2]).write_text(raw, encoding="utf-8", newline="\n")
+if raw == original:
+    raise SystemExit("inactive visual change: " + variant)
+output = Path(sys.argv[2])
+output.write_bytes(raw.encode("utf-8"))
+if output.read_bytes() != raw.encode("utf-8"):
+    raise SystemExit("altered record readback failed")
 print("visual receipt " + expected)
-PY_V6_MUTANT
+PY_V7_MUTANT
 }
 
 for variant in \
@@ -6717,27 +6752,28 @@ for variant in \
   extra-top-level-key scope reviewer records-pdf-binding records-render-binding \
   sittings-empty sitting-id sitting-id-duplicate sitting-time-format sitting-time-invalid \
   sitting-empty-interval sitting-count undeclared-sitting view-time-format \
+  missing-intermediate changed-new-interval reused-unchanged wrong-new-session \
   page-extra-key crop-extra-key unknown-kind multiple-pages nonfinite-json record-digest-last; do
-  case_file="$TEST_ROOT/actual-views-v6-$variant.json"
-  expected="$(make_v6_mutant "$case_file" "$variant")"
+  case_file="$TEST_ROOT/actual-views-v7-$variant.json"
+  expected="$(make_v7_mutant "$case_file" "$variant")"
   visual_mode=--cross-toolchain
   if [[ "$variant" == "crop-digest-exact" ]]; then
     visual_mode=--exact
   fi
   for python_mode in normal optimized; do
-    expect_v6_reject "v6 records reject $variant ($python_mode)" "$expected" \
+    expect_v7_reject "v7 records reject $variant ($python_mode)" "$expected" \
       run_visual_validator "$VISUAL_CONTROL" "$case_file" "$visual_mode" "$python_mode"
   done
 done
 
-# The carry-forward authority is a separately captured, immutable October record.
+# The previous printing is a separately captured, immutable December record.
 case_file="$TEST_ROOT/altered-historical-views.json"
 cp "$PRIOR_VISUAL_RECORDS" "$case_file"
 chmod u+w "$case_file"
 printf '\n' >> "$case_file"
 for python_mode in normal optimized; do
-  expect_v6_reject "v6 rejects an altered historical source ($python_mode)" \
-    "visual receipt 20 December actual-view source digest differs" \
+  expect_v7_reject "v7 rejects an altered historical source ($python_mode)" \
+    "visual receipt 26 December actual-view source digest differs" \
     run_visual_validator "$VISUAL_CONTROL" "$BASE_VISUAL_RECORDS" --cross-toolchain "$python_mode" "$case_file"
 done
 
@@ -6773,13 +6809,13 @@ for renderer_failure in stdout stderr exit missing-png; do
   esac
   chmod 0700 "$renderer_directory/pdftoppm"
   for visual_mode in --exact --cross-toolchain; do
-    expect_v6_reject "v6 rejects renderer $renderer_failure ($visual_mode)" \
+    expect_v7_reject "v7 rejects renderer $renderer_failure ($visual_mode)" \
       "visual receipt $expected" \
       run_visual_renderer_probe "$renderer_directory" "$visual_mode"
   done
 done
 
-# The November records distinguish carried October observations from fresh November views.
+# The January records distinguish earlier observations from the current ones.
 # The September split-review contract remains covered by check-workflow-publication-history.py.
 
 # Four separate controls reject a full-pass claim for each machine-scoped lens.
@@ -7729,7 +7765,7 @@ c3_control_count=$((
   + C3_EXECUTABLE_CUSTODY_COUNT
   + C3_FORMAT_CUSTODY_COUNT
 ))
-predecessor_control_count=$((PASS_COUNT - c3_control_count - C8_TEXT_PORTABILITY_COUNT - PYTHON_BYTECODE_COUNT - SPLIT_VISUAL_HOSTILE_COUNT - MACHINE_SCOPE_HOSTILE_COUNT - V6_ACTUAL_VIEW_COUNT))
+predecessor_control_count=$((PASS_COUNT - c3_control_count - C8_TEXT_PORTABILITY_COUNT - PYTHON_BYTECODE_COUNT - SPLIT_VISUAL_HOSTILE_COUNT - MACHINE_SCOPE_HOSTILE_COUNT - V7_ACTUAL_VIEW_COUNT))
 if [[ "$C3_ACTIVE_FAMILY" != "" \
     || "$C3_BOUNDED_PROBE_COUNT" -ne "$EXPECTED_C3_BOUNDED_PROBE_COUNT" \
     || "$C3_ENTRY_WRAPPER_COUNT" -ne "$EXPECTED_C3_ENTRY_WRAPPER_COUNT" \
@@ -7740,15 +7776,15 @@ if [[ "$C3_ACTIVE_FAMILY" != "" \
     || "$C8_TEXT_PORTABILITY_COUNT" -ne "$EXPECTED_C8_TEXT_PORTABILITY_COUNT" \
     || "$PYTHON_BYTECODE_COUNT" -ne "$EXPECTED_PYTHON_BYTECODE_COUNT" \
     || "$VISUAL_RECEIPT_HOSTILE_COUNT" -ne "$EXPECTED_VISUAL_RECEIPT_HOSTILE_COUNT" \
-    || "$V6_ACTUAL_VIEW_COUNT" -ne "$EXPECTED_V6_ACTUAL_VIEW_COUNT" \
+    || "$V7_ACTUAL_VIEW_COUNT" -ne "$EXPECTED_V7_ACTUAL_VIEW_COUNT" \
     || "$SPLIT_VISUAL_HOSTILE_COUNT" -ne "$EXPECTED_SPLIT_VISUAL_HOSTILE_COUNT" \
     || "$MACHINE_SCOPE_HOSTILE_COUNT" -ne "$EXPECTED_MACHINE_SCOPE_HOSTILE_COUNT" \
     || "$predecessor_control_count" -ne "$EXPECTED_PREDECESSOR_CONTROL_COUNT" \
     || "$PASS_COUNT" -ne "$EXPECTED_TOTAL_CONTROL_COUNT" ]]; then
-  fail "frozen control-family partition drifted: predecessor=$predecessor_control_count, bounded-probe=$C3_BOUNDED_PROBE_COUNT, entry-wrapper=$C3_ENTRY_WRAPPER_COUNT, runtime-map=$C3_RUNTIME_MAP_COUNT, fls-map-path=$C3_FLS_MAP_PATH_COUNT, executable-custody=$C3_EXECUTABLE_CUSTODY_COUNT, format-custody=$C3_FORMAT_CUSTODY_COUNT, c8-text-portability=$C8_TEXT_PORTABILITY_COUNT, python-bytecode=$PYTHON_BYTECODE_COUNT, visual-receipt-hostile=$VISUAL_RECEIPT_HOSTILE_COUNT, v6-actual-view=$V6_ACTUAL_VIEW_COUNT, split-visual-hostile=$SPLIT_VISUAL_HOSTILE_COUNT, machine-scope-hostile=$MACHINE_SCOPE_HOSTILE_COUNT, total=$PASS_COUNT"
+  fail "frozen control-family partition drifted: predecessor=$predecessor_control_count, bounded-probe=$C3_BOUNDED_PROBE_COUNT, entry-wrapper=$C3_ENTRY_WRAPPER_COUNT, runtime-map=$C3_RUNTIME_MAP_COUNT, fls-map-path=$C3_FLS_MAP_PATH_COUNT, executable-custody=$C3_EXECUTABLE_CUSTODY_COUNT, format-custody=$C3_FORMAT_CUSTODY_COUNT, c8-text-portability=$C8_TEXT_PORTABILITY_COUNT, python-bytecode=$PYTHON_BYTECODE_COUNT, visual-receipt-hostile=$VISUAL_RECEIPT_HOSTILE_COUNT, v7-actual-view=$V7_ACTUAL_VIEW_COUNT, split-visual-hostile=$SPLIT_VISUAL_HOSTILE_COUNT, machine-scope-hostile=$MACHINE_SCOPE_HOSTILE_COUNT, total=$PASS_COUNT"
 fi
 
-printf 'OK: %d bounded workflow-PDF checker controls/mutations passed; frozen families predecessor=%d, bounded-probe=%d, entry-wrapper=%d, runtime-map=%d, fls-map-path=%d, executable-custody=%d, format-custody=%d, c8-text-portability=%d; python-bytecode=%d; visual-receipt-hostile=%d; v6-actual-view=%d; split-visual-hostile=%d; machine-scope-hostile=%d; no report compilation was performed\n' \
+printf 'OK: %d bounded workflow-PDF checker controls/mutations passed; frozen families predecessor=%d, bounded-probe=%d, entry-wrapper=%d, runtime-map=%d, fls-map-path=%d, executable-custody=%d, format-custody=%d, c8-text-portability=%d; python-bytecode=%d; visual-receipt-hostile=%d; v7-actual-view=%d; split-visual-hostile=%d; machine-scope-hostile=%d; no report compilation was performed\n' \
   "$PASS_COUNT" \
   "$predecessor_control_count" \
   "$C3_BOUNDED_PROBE_COUNT" \
@@ -7760,6 +7796,6 @@ printf 'OK: %d bounded workflow-PDF checker controls/mutations passed; frozen fa
   "$C8_TEXT_PORTABILITY_COUNT" \
   "$PYTHON_BYTECODE_COUNT" \
   "$VISUAL_RECEIPT_HOSTILE_COUNT" \
-  "$V6_ACTUAL_VIEW_COUNT" \
+  "$V7_ACTUAL_VIEW_COUNT" \
   "$SPLIT_VISUAL_HOSTILE_COUNT" \
   "$MACHINE_SCOPE_HOSTILE_COUNT"

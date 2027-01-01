@@ -4,7 +4,7 @@
   <desc id="oracle-desc">Five named test suites all converge on one shared semantic oracle before reaching a comparison result. A candidate lower route uses a separate formulation and distinct verifier, but earns dependency-disjoint status only after its assumptions and cuts are audited. The shared oracle is a common cut, so suite count is not independence. PASS is the comparison-result state and OPEN is the independence-audit state; neither is an evidence class or claim disposition.</desc>
   <defs>
     <marker id="oracle-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L8,4 L0,8 z" fill="#1F6968"/>
+      <path d="M1,1 L7,4 L1,7 z" fill="#1F6968"/>
     </marker>
     <marker id="oracle-navy-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
       <path d="M0,0 L8,4 L0,8 z" fill="#1F3F60"/>
@@ -29,13 +29,13 @@
   <text x="52" y="122" class="heading">Five test suites may still be one semantic route</text>
 
   <g fill="none" stroke="#1F6968" stroke-width="4" marker-end="url(#oracle-arrow)">
-    <path d="M334 190 C470 190 495 260 620 329"/>
-    <path d="M334 275 C470 275 505 305 620 347"/>
-    <path d="M334 360 H620"/>
-    <path d="M334 445 C470 445 505 415 620 373"/>
-    <path d="M334 530 C470 530 495 460 620 391"/>
-    <path d="M910 360 H1040"/>
-    <path d="M1320 360 H1500"/>
+    <path d="M334 190 C460 190 477 296 613 296"/>
+    <path d="M334 275 C460 275 477 328 613 328"/>
+    <path d="M334 360 H613"/>
+    <path d="M334 445 C460 445 477 392 613 392"/>
+    <path d="M334 530 C460 530 477 424 613 424"/>
+    <path d="M910 360 H1033"/>
+    <path d="M1320 360 H1493"/>
   </g>
 
   <g>

@@ -1,0 +1,44 @@
+statement	ranked conclusions used in the main argument	other use	where to look
+A1-A8	-	-	event, support and order identities
+A9-A12	-	-	local inversion and earlier bounds
+A13	-	-	ranked
+A14-A15	-	-	separate ratio and series calculations
+B1-B8	-	-	comparisons of match events and their test inputs
+C1-C4	-	-	decoding and counting before inversion
+C5	-	-	ranked
+C6-C8	-	-	series and scalar interval widths
+C9	-	C5	definitions of products and examples on accepted files
+C10-C12	-	-	positive scalar logarithms and grid bounds
+D1-D5	-	-	convergence and continuity before transfer to atoms
+D6	-	-	ranked
+D7	-	D6	separate combination of deterministic and sampling bounds
+D8	-	-	overlapping window counterexample
+E1	-	-	enumeration of five positions
+E2	-	-	ranked
+E3	E2	-	zero component sums for a determined input
+E4	E2	-	equality and gap for the upper bound
+E5	-	E2	interpretation of cancellation with a copied target
+E6	E2	-	upper estimate in the limiting argument
+E7	E2	-	transfer of a decoder error bound
+E8-E10	-	-	nested sources and exact count gaps
+F1-F6	-	-	replacement and linear constraints
+F7	-	-	ranked
+F8	-	-	upper bound from a coupling
+F9	-	-	marginal constraints with an attaining constant
+F10-F11	-	-	grouping and component signs
+G1	-	-	ranked
+G2	-	-	ranked
+G3-G9	-	-	scores, risk, fixed tables and copied targets
+G10	-	-	ranked
+G11	-	G10	positive gain in the example with 84 observations
+G12	-	-	best action conditional on each stored report
+G13	-	-	ranked
+G14	-	G2	why the compared statistic bounds every assignment optimum
+G15	-	-	price comparisons on a fixed list
+H1-H7	-	-	finite prefixes and stopping times
+I1-I9	-	-	small balls, integrals, tails and neighbour geometry
+J1	-	-	matching at one surviving group
+J2	-	-	ranked
+J3	-	J2	identification of the threshold event with a distance ball
+J4-J5	-	-	possible targets and gains under availability
+J6-J8	-	-	intersections of surviving groups and command recovery

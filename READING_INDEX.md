@@ -1,6 +1,6 @@
 # How to find a result and check it
 
-Sepehr Mahmoudian · December 2026
+Sepehr Mahmoudian · January 2027
 
 **Start with the decision.** A partial information decomposition (PID) assigns information about a target to combinations of inputs. Its contributions depend on the definition. For categorical shared exclusions, Makkeh, Gutknecht and Wibral (MGW) use matches to an observed input. The [worked example](README.md#what-pid-rs-adds-to-shared-exclusions) separates a probability, the information in a report and the cost of an action. The [two maps](audit/research/result-map/README.md) connect the examples to the mathematics.
 
@@ -21,7 +21,11 @@ The [contribution review](audit/evidence/application-contributions-2027-01-01.md
 distinguishes the question about shared information, the published method
 and the project result. [All 21 answers for readers](README.md#what-worked-in-applications)
 · [Register for programs](audit/research/result-map/applications.json)
+· [How to check the expected answer](audit/evidence/workflow-reference-checks-2027-01-01.md)
 · [Repeat the ten numerical comparisons](audit/research/result-map/attribution.py)
+· [What depends on the ten results?](audit/research/result-map/DEPENDENCIES.md)
+· [Which count changes a room forecast?](audit/research/result-map/ROOM-FORECAST.md)
+
 The [evidence by statement](audit/research/result-map/SCOPE.md) gives the limits
 of each check. Use the [worked formal examples](audit/research/result-map/USES.md)
 to compare the statements that passed with the changes that failed.

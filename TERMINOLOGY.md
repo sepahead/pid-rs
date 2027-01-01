@@ -6,6 +6,18 @@ such as *allocation movement*. The middle column gives wording a report can use 
 reader outside the field. Define a technical term on first use. Keep its usual meaning when
 the mathematical argument depends on it. Code identifiers and file names retain their spelling.
 
+## Three uses of oracle
+
+A **test oracle** supplies an expected answer for a specified input.
+For example, the number of matching rows gives a reference probability.
+A shared error in the counting rule can survive the comparison. A
+**complete separation oracle** in the project workflow must finish and
+return a checkable violation or a justification that no violation exists
+on the declared domain. A **forecast with extra information** in a fault
+study can know the mechanism used in a simulation. The word *oracle*
+then describes the supplied information. It gives no guarantee of a
+correct prediction. [Examples and replay](audit/evidence/workflow-reference-checks-2027-01-01.md)
+
 ## Mathematical terms
 
 In partial information decomposition (PID), sources are the variables that supply information

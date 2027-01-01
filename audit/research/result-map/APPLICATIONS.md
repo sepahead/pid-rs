@@ -7,6 +7,10 @@ rank explanations. A result can contribute to several applications. A
 decision can need several results. The [21 questions](applications.json)
 are a reading list. They do not measure the number of independent studies.
 
+For the mathematical premises and the tests of each decision, read
+[what each application uses](DEPENDENCIES.md#what-supports-each-application).
+The [machine-readable list](steps-for-applications.tsv) keeps uses and comparisons separate.
+
 **How to use this list.** If the whole table survives, start by counting
 errors on that table. If only a summary survives, first ask which tables
 could have given that summary. If those tables require different actions,
@@ -51,7 +55,10 @@ The [ten ranked applications](../../../README.md#ten-applications-in-order-of-pr
 and eleven further examples name each contribution. See the [questions and checks](../../evidence/application-contributions-2027-01-01.md).
 The [register](applications.json) gives the same three answers for each
 question under `answers`. The [recount](attribution.py) checks numerical
-examples for the first ten. The continuous functional and estimator have
+examples for the first ten. A [second calculation](../../evidence/workflow-reference-checks-2027-01-01.md)
+checks every group name and 930 exact products. Both calculations
+use the same tables. The corrected group check changed no value.
+The continuous functional and estimator have
 [separate assumptions](../../../reading/methods.md).
 
 The MGW calculation alone can settle a question about a probability forecast.
@@ -146,8 +153,11 @@ mathematical choices.
    number to 21 using means alone. The table gives the exact answer.
    Two identical records stay in the data. Neither rule was tested on
    new transfers.
-7. **Resolve a tiny displayed value.** The [exact product](SCOPE.md#c5)
-   and the [interval check](../component-bounds/README.md) test arithmetic.
+7. **Resolve a tiny displayed value.** The [sign identity](SCOPE.md#c11)
+   and [small-width ratios](SCOPE.md#a14) check the reported signs.
+   The [interval proof](../component-bounds/README.md) supplies a
+   second check. The separate [file proof](SCOPE.md#c5) starts with
+   encoded counts. The room comparison starts with tables.
    All four residues were exact zeros. Only one was a signed mean.
    The other three were components of atoms. The fourteen tables consist of two
    office tables and twelve room tables. They overlap. All four residues
@@ -166,7 +176,10 @@ mathematical choices.
    to light improved an earlier log loss and worsened a later one. Four
    extra correct calls later required the tie rule. [G3](SCOPE.md#g3) separates information
    from the error in a fitted forecast. A later period in the same building
-   gives no general purchase rule.
+   gives no general purchase rule. The office rule added one count per
+   outcome. The separate [room calculation](ROOM-FORECAST.md) added
+   half a count. Using one in the room would change all three mean
+   log losses while preserving every predicted class.
 10. **Store fewer values.** The [change of coding](../source-coupling-compression/EXPOSITION.md) can
     change the terms in the explanation. The project found a lower mean
     log loss in the office and a higher one in the room after refitting.

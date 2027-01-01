@@ -46,6 +46,16 @@ The down-set includes the node and every node below it. The next steps
 do not identify this finite calculation with the continuous [functional
 and estimator of Ehrlich and colleagues](https://doi.org/10.1103/PhysRevE.110.014115).
 
+**Which steps does the proof actually cover?** In A13, the
+[proof of strict containment](../component-bounds/Nested.lean#L59)
+checks both endpoints for a positive component with two or more
+widths. The older summary of the weak bounds omitted this step.
+In C5 the [file-specific sign rule](../../formal/sxpid3-decoded-real-means/CoordinateProof.lean#L117)
+compares a positive product with one. C11 gives the general argument.
+A separate count of the office and room tables uses that argument.
+It does not run the formal file reader. The [map of uses](DEPENDENCIES.md)
+distinguishes steps in a proof from applications and comparisons.
+
 **Other checks.** See the [earlier derivations](../statement-proofs/README.md)
 and [component bounds](../component-bounds/README.md) for what the solver
 inputs, altered examples and proof replays test. The logic solvers check

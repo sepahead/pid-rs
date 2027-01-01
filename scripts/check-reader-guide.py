@@ -114,7 +114,7 @@ def extract(pandoc, name, text):
 
 
 APPLICATIONS = MAP + "applications.json"
-ROUTES = "87c679e744fcf6ef052643e55e7c9ace39be59ba0b4091941e0356ccebda34ca"
+ROUTES = "9fbca94f934c60bc00fb28f2710eac63533f3cd0af724a431effe830f234d1c8"
 
 
 CREDITS = ("PID", "MGW", "pid-rs")
@@ -361,6 +361,28 @@ def validate(paths, data, pandoc):
     require(data[README].count(f"map groups {total} selected") == 1 and
             data[MAP + README].count(f"each of {total} selected") == 1, "map totals")
     check_applications(data[APPLICATIONS], topics, data[README], visible, headings, doc)
+    for part in (
+        "identifies twelve other entries used at the first step of these ten",
+        "14 of the 103 entries. The two rankings together name 20 entries.",
+        "Including the suggested reading, first steps and comparisons gives 42.",
+        "The answer applies to a simulator\nonly if its possible states, exports and faults satisfy that model.",
+        "Lean checks the\n[strict inequalities](audit/research/component-bounds/Nested.lean#L59)",
+    ):
+        require(data[README].count(part) == 1, "range of the review")
+    for section in ("How do the tests know the right answer?", "Which checks support the numbers?"):
+        require(list(headings.values()).count(section) == 1, "visible review " + section)
+    for label, suffix in (("proof map", ""), ("ten applications and their checks", "#what-supports-each-application")):
+        expected = (label, MAP + "DEPENDENCIES.md" + suffix, False)
+        require(sum(row.count(expected) for row in visible.values()) == 1, "visible map " + label)
+    # A source match cannot distinguish an assertion from a hidden comment.
+    paragraphs = [PARSER["inline_text"](item["c"]) for block in doc["blocks"]
+                  if block["t"] == "Div" for item in block["c"][1] if item["t"] == "Para"]
+    for phrase in ("identifies twelve other entries used at the first step of these ten",
+                   "14 of the 103 entries. The two rankings together name 20 entries.",
+                   "Including the suggested reading, first steps and comparisons gives 42.",
+                   "The answer applies to a simulator only if its possible states, exports and faults satisfy that model.",
+                   "Lean checks the strict inequalities for a positive component with at least two widths."):
+        require(sum(p.count(phrase) for p in paragraphs) == 1, "hidden range of the review")
     version = tomllib.loads(data["Cargo.toml"])["workspace"]["package"]["rust-version"]
     require(f"Rust {version} or later" in data[README] and f"(MSRV) is {version}." in data[README],
             "minimum Rust version")
@@ -440,8 +462,23 @@ def self_test(paths, data, pandoc):
     for hidden in ("", "`" + needed + "`", "<!-- " + needed + " -->",
                    needed.replace("[A8]", "[A9]"), needed.replace("#a8", "#a9")):
         reject("prerequisite links", README, needed, hidden)
-    reject("prerequisite links", README, "[C5](#4-can-a-reader-check-a-reported-sign)",
-           "[C5](#2-what-must-a-controller-retain)")
+    route = "[C5](#4-can-a-reader-check-a-reported-sign)"
+    wrong = "[C5](#2-what-must-a-controller-retain)"
+    for reason, line in (("prerequisite links", " supplies a check for three inputs."),
+                         ("application results", " proves the file case.")):
+        require(data[README].count(route + line) == 1, "specific C5 link")
+        reject(reason, README, route + line, wrong + line)
+    for part, changed in (
+        ("twelve other entries used", "ten other entries used"),
+        ("rankings together name 20 entries.", "rankings together name 40 entries."),
+        ("first steps and comparisons gives 42.", "first steps and comparisons gives 41."),
+        ("only if its possible states", "even if its possible states"),
+        ("[strict inequalities](audit/research/component-bounds/Nested.lean#L59)",
+         "[weak inequalities](audit/research/component-bounds/Nested.lean#L59)"),
+    ):
+        reject("range of the review", README, part, changed)
+    reject("visible map proof map", README, "[proof map](" + MAP + "DEPENDENCIES.md)",
+           "[proof map](" + MAP + "SCOPE.md)")
     mri, = [v for v in data[README].splitlines() if v.startswith("| [Can a brain scan retain")]
     reject("application rows", README, mri + "\n", "")
     reject("application role", README, mri, mri.replace("**pid-rs.**", "**Found a better scanner.**"))
@@ -469,6 +506,9 @@ def self_test(paths, data, pandoc):
     reject("ranked example text 3", README, "27/58 and 104/201", "27/58 and 104/301")
     reject("ranked example text 5", README, "70.23% of active intervals", "70.23% of all intervals")
     reject("ranked example text 6", README, "The first rule keeps 31 cases.", "The first rule keeps 36 cases.")
+    reject("ranked example text 9", README, "Add half a count for each possible number",
+           "Add one count for each possible number")
+    reject("ranked example text 7", README, "C5 for decoded counts", "C5 for all estimates")
     reject("ranked example text 8", README, "31 gave that response", "32 gave that response")
     reject("ranked example text 10", README, "0.148113 to 0.188528", "0.188528 to 0.148113")
     reject("statement basis G2", README, "No separate target is needed.", "A continuous target is needed.")
@@ -513,7 +553,14 @@ def self_test(paths, data, pandoc):
     reject("ranked example text 4", README, "earlier test with 20 draws", "complete enumeration with 20 draws")
     reject("ranked example text 9", README, "−0.178691 nats", "+0.178691 nats")
     reject("ranked example text 10", README, "only three more bytes", "only three more bits")
-    require(tests == 97, "wrong control total")
+    question = "### How do the tests know the right answer?"
+    reject("visible review How do", README, question, "<!--\n" + question + "\n-->")
+    other_map = "[ten applications and their checks](" + MAP + "DEPENDENCIES.md#what-supports-each-application)"
+    reject("visible map ten applications", README, other_map, other_map.replace("DEPENDENCIES", "SCOPE"))
+    for phrase in ("Including the suggested reading, first steps and comparisons gives 42.",
+                   "The answer applies to a simulator\nonly if its possible states, exports and faults satisfy that model."):
+        reject("hidden range of the review", README, phrase, "<!-- " + phrase + " -->")
+    require(tests == 110, f"wrong control total {tests}")
     print(tests, "guide changes rejected for the expected reasons")
 
 

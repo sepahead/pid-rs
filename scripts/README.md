@@ -3206,7 +3206,7 @@ transition—not multi-name atomicity, a validation shortcut, or a publication c
 
 The PDF includes the canonical repository protocol plus a novice-oriented primer, worked negative
 examples, bounded evolutionary-search rules, and a typed evidence-aggregation model. The checker
-binds the exact 91-entry outline depth/title/page manifest and, in exact/refresh mode, the 232-entry
+binds the exact 91-entry outline depth/title/page manifest and, in exact/refresh mode, the 243-entry
 named-destination page/type/coordinate manifest. The Markdown table renderer requires eight
 baseline skips of remaining page space before entering each `longtable`, forcing an earlier page
 break otherwise; this resolves the page boundary before its automatic named destination is
@@ -3231,7 +3231,7 @@ proofs, prove any PID claim, establish semantic correctness from visual structur
 toolchain, or turn correlated checks of the same bytes into independent evidence.
 
 The November printing corrected page 73 of the October protocol edition.
-The comparison now appears on pages 76–77. The **hat** and
+The comparison now appears on pages 78–79. The **hat** and
 **tilde** systems have total mutual information of 3 and 2 bits. Total mutual information
 measures how much all sources together reduce uncertainty about the target. Both systems
 have the same **descriptor vector**. This vector lists the joint entropy of each group of
@@ -3245,22 +3245,27 @@ vectors differ. If one function calculates the atom vector from the descriptor v
 every system, the two atom vectors must agree here. A common list of component labels gives
 no such guarantee. [Foundational study](../FOUNDATIONAL_SHARED_EXCLUSIONS_PID_AUDIT.md)
 
-The 26 December printing has 91 pages. The [review](../audit/evidence/mathematical-workflow-visual-receipt-2026-12-26.md)
-and [observations](../audit/evidence/mathematical-workflow-visual-review-2026-12-26/actual-views.json)
-cover each page in color and grayscale at 120 dots per inch. None of the 182 images has
-the same bytes at the same position in the [previous printing](../audit/evidence/mathematical-workflow-visual-review-2026-12-20/actual-views.json).
-Sitting I groups two concurrent model reviews. Sitting J records the twelve full-page images at
-300 dots per inch. They cover all four figures and both pages of the comparison in each mode.
-The arrowheads meet at a shared destination on pages 10 and 12. The text gives the destinations
-and the state names. The review does not certify the proofs or a physical print.
+The 1 January 2027 printing has 96 pages. The [review](../audit/evidence/mathematical-workflow-visual-receipt-2027-01-01.md)
+and [observations](../audit/evidence/mathematical-workflow-visual-review-2027-01-01/actual-views.json)
+cover each page in color and grayscale at 120 dots per inch. Only pages 4 and 7 kept
+the same images in both modes as the [December printing](../audit/evidence/mathematical-workflow-visual-review-2026-12-26/actual-views.json).
+The reviewers examined both again. The twelve full pages at 300 dots per inch cover
+the four figures and both pages of the comparison in each mode. On page 10 the arrowheads
+meet at a common test. The caption explains how all five tests can miss the same
+mistake. A wrong reference alone does not force the program to give the same answer.
 
-The checker preserves the earlier times and superseded observations. Only the new views
-supply current coverage. See the [October](../audit/evidence/mathematical-workflow-visual-receipt-2026-10-28.md),
-[November](../audit/evidence/mathematical-workflow-visual-receipt-2026-11-20.md) and
-[20 December](../audit/evidence/mathematical-workflow-visual-receipt-2026-12-20.md) records
-for earlier printings. Both modes render the twelve detail images and check their size.
-Exact mode also compares the image digests. The test program defines 588 controls in
-exact mode and 586 in cross-toolchain mode. Of these, 162 and 160 examine the visual records.
+Sittings K through P record the January inspections. The checker compares each
+image with the record at the same page, resolution and mode. It checks which
+sitting recorded it. Older pictures from intermediate versions that differ in
+any of these respects supply no current coverage. The [October](../audit/evidence/mathematical-workflow-visual-receipt-2026-10-28.md),
+[November](../audit/evidence/mathematical-workflow-visual-receipt-2026-11-20.md),
+[20 December](../audit/evidence/mathematical-workflow-visual-receipt-2026-12-20.md) and
+[26 December](../audit/evidence/mathematical-workflow-visual-receipt-2026-12-26.md)
+records describe earlier printings. Both modes render the twelve detail images
+and check their size. Exact mode also compares the image digests. The test
+program defines 596 controls in exact mode and 594 in cross-toolchain mode.
+Of these, 170 and 168 examine the visual records. These checks cannot
+certify a mathematical result or the legibility of a physical print.
 
 The September 5 split visual receipt and the authorship-only check bound the previous PDF and no
 longer bind the current one. `check-workflow-publication-history.py` keeps them verifiable: it
@@ -3728,7 +3733,7 @@ route requires `PID_RS_MGW_TARGET_COPY_TEX_ROOT`. The controller and eleven disp
 are checked in both Python modes by `check-finite-target-copy-mgw-pdf-self-test.py`; the actual
 native build is separate. See its [publication record](../audit/formal/lean-mgw-target-copy/PUBLICATION.md)
 for reproduction commands and the retained predecessor limitations.
-For the 91-page mathematical
+For the 96-page mathematical
 workflow, that relation requires strict-UTF-8, terminal-form-feed page partitions; byte-identical
 default Poppler extraction; exact per-page layout-token order after collapsing only ASCII space,
 tab, and line-feed runs, with exactly two admitted complete diagram profiles on each of pages 10
@@ -4462,8 +4467,10 @@ For a statement's starting point, hash just that line. Check which
 definition supplies the starting point and what remains to be proved.
 The script checks the opening, the method and software limits, and
 the purpose of the extensions. It cannot validate the science behind
-a row. The 97 controls include a changed win count, two exchanged
-cases, a wrong method and a missing software warning.
+a row. The 110 controls include a changed win count, two exchanged
+cases, a wrong method and a missing software warning. They also
+test a change from half a count to one count, a stronger sign
+claim and a hidden explanation of how a test gets its answer.
 
 The [reader](check-reader-guide.py) compares the three visible answers
 in each row with `answers` in the register. Use `PID` for the question
@@ -4484,9 +4491,34 @@ values after reading the correct bytes. A new measurement, model fit or
 proof replay needs its own study command. For a separate, slower
 comparison, run `python3 -I -S -B audit/research/result-map/attribution.py --products`
 and repeat with `-O`. It tests all 930 cumulative products using a
-second ordering calculation. A control moves two terms in opposite
-directions while keeping the total fixed. The hosted reader uses the
-first command with `--self-test`. It does not run `--products`.
+second ordering calculation. It builds all permitted match rules
+before reading the group numbers. Both commands check the four-row
+overlap example, 49 changes to tables, groups and products, and a
+pair of errors that cancel in the total. The [label review](../audit/evidence/workflow-reference-checks-2027-01-01.md)
+explains why this matters. The separate [enumeration](../audit/research/result-map/attribution_tables.py)
+checks every binary table with two or three inputs and one to three rows.
+The hosted reader specifies all three commands. It also checks
+the [small channel cases](../audit/research/result-map/sequence_check.py)
+and the [224 original settings](../audit/research/result-map/training_grid.py).
+The first of these two uses constructed examples. [Replaying the
+recordings](../audit/research/partition-agreement/README.md) needs the
+separate archive. The second uses the stored teaching episodes.
+It fits the original rules and checks all choices. It cannot certify
+performance in feedback. The longer calculation with `--products`
+checks the 18 study tables. The enumeration checks 1,132 small tables.
+It also checks the [340 implications and counterexamples](../audit/evidence/workflow-reference-checks-2027-01-01.md#what-ran).
+The command without arguments tests the reasons, the group order,
+the complete products and [the saved list](../audit/research/result-map/match-implications.tsv).
+The option `--reasons` writes a fresh list only. The first valid
+choice need not be the only one.
+
+The [review of the two rankings](../audit/research/result-map/DEPENDENCIES.md)
+describes the arrows checked by `reliance.py`. The [room forecast](../audit/research/result-map/ROOM-FORECAST.md)
+uses a different added count from the office forecast. The test
+reconstructs both choices on all the room rows. These two commands
+also run in both Python modes. The [workflow check](check-study-clients.py)
+checks the exact instructions, 27 direct Lean imports and 45 adverse
+changes. Only the run log shows whether a hosted command ran.
 
 ```bash
 for opt in '' -O; do
@@ -4498,6 +4530,12 @@ for opt in '' -O; do
   python3 $opt -I -S -B audit/research/result-map/check.py --self-test || exit 1
   python3 $opt -I -S -B audit/research/result-map/counts.py --self-test || exit 1
   python3 $opt -I -S -B audit/research/result-map/attribution.py --self-test || exit 1
+  python3 $opt -I -S -B audit/research/result-map/attribution_tables.py || exit 1
+  python3 $opt -I -S -B audit/research/result-map/attribution.py --products || exit 1
+  python3 $opt -I -S -B audit/research/result-map/sequence_check.py --self-test || exit 1
+  python3 $opt -I -S -B audit/research/result-map/training_grid.py --self-test || exit 1
+  python3 $opt -I -S -B audit/research/result-map/reliance.py --self-test || exit 1
+  python3 $opt -I -S -B audit/research/result-map/room_rule.py --self-test || exit 1
   python3 $opt -I -S -B audit/research/statement-proofs/records.py --self-test || exit 1
   python3 $opt -I -S -B audit/research/recorded-imaging/printed.py || exit 1
   python3 $opt -I -S -B audit/research/result-map/guide.py || exit 1

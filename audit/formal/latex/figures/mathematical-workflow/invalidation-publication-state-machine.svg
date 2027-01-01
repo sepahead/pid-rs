@@ -7,7 +7,7 @@
       <path d="M0,0 L8,4 L0,8 z" fill="#1F6968"/>
     </marker>
     <marker id="stale-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L8,4 L0,8 z" fill="#B28218"/>
+      <path d="M1,1 L7,4 L1,7 z" fill="#B28218"/>
     </marker>
     <pattern id="stale-hatch" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
       <line x1="0" y1="0" x2="0" y2="13" stroke="#B28218" stroke-width="3"/>
@@ -36,8 +36,8 @@
     <path d="M770 253 H822"/>
   </g>
   <g fill="none" stroke="#B28218" stroke-width="5" stroke-dasharray="11 8" marker-end="url(#stale-arrow)">
-    <path d="M1020 253 H1072"/>
-    <path d="M1270 253 H1322"/>
+    <path d="M1020 253 H1065"/>
+    <path d="M1270 253 H1315"/>
   </g>
 
   <g>
@@ -82,8 +82,8 @@
   </g>
   <g>
     <rect x="72" y="467" width="278" height="120" rx="18" fill="#F7F3E9" stroke="#1F3F60" stroke-width="4"/>
-    <rect x="91" y="482" width="80" height="34" rx="17" fill="#1F3F60"/>
-    <text x="131" y="506" class="badge">OPEN</text>
+    <rect x="91" y="482" width="102" height="34" rx="17" fill="#1F3F60"/>
+    <text x="142" y="506" class="badge">OPEN</text>
     <text x="211" y="540" class="state">Evidence incomplete</text>
     <text x="211" y="568" class="node-body">claim is not current</text>
 
@@ -107,12 +107,12 @@
   </g>
 
   <g fill="none" stroke="#B28218" stroke-width="4" stroke-dasharray="10 8" marker-end="url(#stale-arrow)">
-    <path d="M594 587 C594 710 365 730 242 600"/>
-    <path d="M994 587 C994 754 420 780 225 602"/>
-    <path d="M1383 587 C1383 803 385 817 210 603"/>
+    <path d="M594 587 Q594 636 546 636 H322 Q290 636 290 614 V595"/>
+    <path d="M994 587 Q994 658 923 658 H259 Q210 658 210 614 V595"/>
+    <path d="M1383 587 Q1383 680 1290 680 H202 Q130 680 130 614 V595"/>
   </g>
-  <rect x="480" y="690" width="640" height="52" rx="12" fill="#F7F3E9" stroke="#B28218" stroke-width="3"/>
-  <text x="800" y="723" class="state">invalidating prerequisite change → OPEN + STALE</text>
+  <rect x="480" y="702" width="640" height="52" rx="12" fill="#F7F3E9" stroke="#B28218" stroke-width="3"/>
+  <text x="800" y="735" class="state">invalidating prerequisite change → OPEN + STALE</text>
 
   <text x="52" y="812" class="small">Workflow state ≠ evidence class or claim disposition; unreachable nodes retain their governed state.</text>
 </svg>

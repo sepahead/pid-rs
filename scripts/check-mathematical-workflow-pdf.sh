@@ -27,9 +27,9 @@ SOURCE="audit/formal/latex/mathematical-problem-solving-workflow.tex"
 MARKDOWN="MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md"
 COMMITTED="output/pdf/mathematical-problem-solving-workflow.pdf"
 RENDERING_RECEIPT="output/pdf/mathematical-problem-solving-workflow.rendering-receipt.tsv"
-VISUAL_RECEIPT="audit/evidence/mathematical-workflow-visual-receipt-2026-12-26.md"
-VISUAL_RECORDS="audit/evidence/mathematical-workflow-visual-review-2026-12-26/actual-views.json"
-PRIOR_VISUAL_RECORDS="audit/evidence/mathematical-workflow-visual-review-2026-12-20/actual-views.json"
+VISUAL_RECEIPT="audit/evidence/mathematical-workflow-visual-receipt-2027-01-01.md"
+VISUAL_RECORDS="audit/evidence/mathematical-workflow-visual-review-2027-01-01/actual-views.json"
+PRIOR_VISUAL_RECORDS="audit/evidence/mathematical-workflow-visual-review-2026-12-26/actual-views.json"
 SHARED_STYLE="audit/formal/latex/pid-rs-report-tables.sty"
 PUBLICATION_STYLE="audit/formal/latex/pid-rs-workflow-publication.sty"
 FIGURE_DIR="audit/formal/latex/figures/mathematical-workflow"
@@ -44,7 +44,7 @@ PARSER_RECEIPT_NAME="pid-rs-markdown-gc-receipt.tsv"
 SOURCE_DATE_EPOCH_VALUE="1786752000"
 RENDER_DPI=120
 HIGH_RESOLUTION_DPI=300
-EXPECTED_PAGES=91
+EXPECTED_PAGES=96
 EXPECTED_PYPDF_VERSION="7.4.2"
 MODE="${1:---exact}"
 CHECK_NAME="mathematical workflow PDF check"
@@ -1194,9 +1194,13 @@ direct_source_literals = (
     "The assurance chain has four distinct objects and three separately justified assurance transitions.",
     "An AND/OR directed acyclic graph has frozen admissible universe U = {A1, A2, B1, C}, route A = {A1, A2, C}, and route B = {B1, C}.",
     "The complete inclusion-minimal cut family is {C}, {A1, B1}, and {A2, B1}; the common goal and synthetic route aggregators are excluded from the admissible cut universe.",
-    "Route A needs A1, A2, and C; route B needs B1 and C. The frozen example has three inclusion-minimal cuts. All shown routes are accepted; GO names only the illustrated terminal gate state.",
+    "Both routes use test oracle C, the rule for the expected answer. Route A also needs A1 and A2. Route B also needs B1. Three minimal sets meet both routes. GO means that the checks in this example passed.",
 )
 direct_source_literals += (
+    "The test oracle C gives the expected answer. PASS means agreement with C. If C is wrong, a suite may still detect the error. All five can miss it if the program makes the same mistake.",
+    "A later commit may store that record.",
+    r"A \emph{test oracle} gives the expected answer for a specified input.",
+    "A failed proof alone supplies no such witness.",
     "When a density exists, the law fixes it only almost everywhere.",
     "This changes\nno integral with respect to length.",
     r"L=U=0\Longrightarrow x=0",
@@ -1270,6 +1274,21 @@ semantic_literals = (
     "Neither suffices alone. Keep alternative proofs separate.",
     "The image of $f_s$ must equal the kernel of $g_s$.",
     "Failure of every listed proof can still leave the conclusion open.",
+    "The identity check must reject a substitution.",
+    "A *test oracle* is the rule",
+    "The sign describes one observation under this law.",
+    "The second law",
+    "Their equality hid the mistake.",
+    "Changing one field at a time",
+    "What did a complete test settle in an application?",
+    "The smallest exact product",
+    "394 training errors",
+    "This pattern passes the first rule",
+    "138 implications",
+    "counterexample on unrestricted patterns can disappear",
+    "The earlier test accepted it in place of one.",
+    "A mistake in a shared input can survive both.",
+    "A proof for an arbitrary",
     "The display has no terminal zero.",
     "13b95999f060c0be2142089cfb8b17b75e9231c3c1f3fa0980445ff1b35f0b3b",
     "64b900d5fae6fe22f2ae1b8e3b712d20055194a6c81cf343a2455e5898ac7dd6",
@@ -1327,7 +1346,9 @@ semantic_literals = (
     "arXiv:2604.03869v2",
     "experimental::isx_heuristics",
     "project-defined target-free $\\mathrm{Red}^{\\circ}$/$\\mathrm{Vul}^{\\circ}$ ratios",
-    "A semidecision search that may run forever in the no-violator case",
+    "A search that can run forever may find an error.",
+    "A time limit or a random sample with no failure cannot prove universal agreement.",
+    "A partial search can refute a claim with one valid example.",
     "physical PDF page 5 prints $dt\\,ds_1\\,ds_1$",
     "complete right-hand side must be divided by $\\ln 2$",
     "_compute_n_T(T,eps)",
@@ -1420,10 +1441,10 @@ for forbidden in (
 # byte bindings close the residual framing/style parser boundary. Updating either digest is an
 # explicit custody transition, not a claim that the bytes are semantically correct by hashing.
 markdown_digest = hashlib.sha256(markdown_bytes).hexdigest()
-if markdown_digest != "464d2efb68160d857972c23288a1742f094a36b879afc4a3710dab424a561715":
+if markdown_digest != "7bac79b1564cbc0c99e8551536276c84c61b882b573dfd33b2f884788085042b":
     fail(f"canonical Markdown exact-byte custody drifted: {markdown_digest}")
 primer_digest = hashlib.sha256(primer.encode("utf-8")).hexdigest()
-if primer_digest != "8b45d1687ac421e0809af9109476b7514bc265db4d98f68fa10e907339245941":
+if primer_digest != "cc944e4b6a2c8fd9593469fec244ab66e649b2dd4cde9be796c24f4f4768c9d5":
     fail(f"typeset-only primer exact-byte custody drifted: {primer_digest}")
 style_digest = hashlib.sha256(style_bytes).hexdigest()
 if style_digest != "1e7792b6234e702b079c6bdf4ec1f8f86867b25fba2ddfc0abd704505cb21d8b":
@@ -1474,8 +1495,8 @@ mode = sys.argv[8]
 build_root = Path(sys.argv[9])
 if mode not in ("--exact", "--cross-toolchain"):
     fail("validation mode is not exact or cross-toolchain")
-if expected_pages != 91:
-    fail(f"expected-page argument differs from the reviewed value 91: {expected_pages}")
+if expected_pages != 96:
+    fail(f"expected-page argument differs from the reviewed value 96: {expected_pages}")
 if expected_normal_dpi != 120:
     fail(f"normal-DPI argument differs from the reviewed value 120: {expected_normal_dpi}")
 if expected_high_resolution_dpi != 300:
@@ -1559,34 +1580,34 @@ def field(name: str) -> str:
     return field_values[name]
 
 
-# These literals describe the 26 December printing and its actual observations. A new review must
+# These literals describe the 1 January printing and its actual observations. A new review must
 # re-pin the date, changed pages, sittings, record digest, roster and review paragraphs together.
 # Subject and rendering digests bind the captured current files, never a historical PDF copy.
 actual_pdf_sha256 = hashlib.sha256(pdf_path.read_bytes()).hexdigest()
 actual_rendering_receipt_sha256 = hashlib.sha256(rendering_receipt_path.read_bytes()).hexdigest()
 expected_fields = {
-    "schema": "pid-rs/mathematical-workflow-visual-review/v6",
+    "schema": "pid-rs/mathematical-workflow-visual-review/v7",
     "subject": "output/pdf/mathematical-problem-solving-workflow.pdf",
     "pdf_sha256": actual_pdf_sha256,
     "rendering_receipt": "output/pdf/mathematical-problem-solving-workflow.rendering-receipt.tsv",
     "rendering_receipt_sha256": actual_rendering_receipt_sha256,
-    "pages": "91",
+    "pages": "96",
     "normal_dpi": "120",
     "high_resolution_dpi": "300",
-    "color_pages_reviewed": "1-91",
-    "grayscale_pages_reviewed": "1-91",
+    "color_pages_reviewed": "1-96",
+    "grayscale_pages_reviewed": "1-96",
     "detail_targets": "12",
     "figure_pages_reviewed": "4-5,10,12",
-    "changed_pages": "1-91",
-    "previous_publication_pdf_sha256": "94754850d9de050adc6ce623eeccf211e983d3b6250885eb5d9d766c6b8922bd",
+    "changed_pages": "1-3,5-6,8-96",
+    "previous_publication_pdf_sha256": "573f47023287daa6105830d474c269fe6a956287b51c0d96940a1f5bea7343ab",
     "lens_count": "20",
     "status": "passed",
-    "review_date_utc": "2026-12-26",
+    "review_date_utc": "2027-01-01",
     "reviewer_kind": "dated-model-visual-inspections",
-    "sittings": "10",
-    "actual_view_records": "audit/evidence/mathematical-workflow-visual-review-2026-12-26/actual-views.json",
-    "actual_view_records_sha256": "e576b7657221a6b66e29efccf6d5379b3cab6c005bcf0df4379ce92050247528",
-    "timing_scope": "December-observations-after-view-for-all-182-page-images-and-twelve-details;times-self-reported",
+    "sittings": "16",
+    "actual_view_records": "audit/evidence/mathematical-workflow-visual-review-2027-01-01/actual-views.json",
+    "actual_view_records_sha256": "37aae6e90f4d1697b4f72bd4afbd7ee5652711b24aa93b25284bccd2ff2a4c1e",
+    "timing_scope": "January-observations-after-view-for-all-192-page-images-and-twelve-details-times-self-reported",
 }
 for name, expected in expected_fields.items():
     observed = field(name)
@@ -1646,7 +1667,7 @@ expected_lens_rows = (
     ),
     (
         "grayscale legibility",
-        "All 91 grayscale pages remain legible, including the four workflow figures and color-coded callouts.",
+        "All 96 grayscale pages remain legible, including the four workflow figures and color-coded callouts.",
     ),
     (
         "real-text searchability and logical extraction order",
@@ -1752,13 +1773,13 @@ for (expected_name, expected_evidence), (name, outcome, evidence) in zip(
     if evidence != expected_evidence:
         fail(f"lens evidence differs for {name}: {evidence!r}")
 
-# The 26 December review used complete 300-dpi pages. The records bind those exact
+# The 1 January review used complete 300-dpi pages. The records bind those exact
 # images. The printed figures and corrected paragraph were inspected at magnification.
 detail_roster = {
     f"{target}-{mode}": (mode, page, [0, 0, 2481, 3508])
     for target, page in (
         ("p04-figure-1", 4), ("p05-figure-2", 5), ("p10-figure-3", 10),
-        ("p12-figure-4", 12), ("p76-descriptor", 76), ("p77-descriptor", 77),
+        ("p12-figure-4", 12), ("p78-descriptor", 78), ("p79-descriptor", 79),
     )
     for mode in ("color", "gray")
 }
@@ -1831,9 +1852,9 @@ exact_keys(records, {
     "views", "superseded_views",
 }, "actual-view top-level")
 for name, expected in (
-    ("schema", "pid-rs/workflow-actual-views/v4"),
-    ("scope", "December model inspections of all 91 pages in color and grayscale and twelve 300-dpi detail targets. No human or institutional review is claimed."),
-    ("reviewer", "dated October, November, and December model-review records"),
+    ("schema", "pid-rs/workflow-actual-views/v5"),
+    ("scope", "January model inspections of all 96 pages in color and grayscale and twelve 300-dpi detail targets. No human or institutional review is claimed."),
+    ("reviewer", "dated October, November, December and January model-review records"),
     ("pdf_sha256", field_values["pdf_sha256"]),
     ("rendering_receipt_sha256", field_values["rendering_receipt_sha256"]),
 ):
@@ -1876,7 +1897,7 @@ for line in rendering_receipt_path.read_text(encoding="utf-8").splitlines()[5:]:
         fail("actual-view rendering page/mode is duplicated")
     digest(cells[5], "actual-view rendering digest")
     render_rows[key] = cells[5]
-if set(render_rows) != {(m, p) for m in ("color", "gray") for p in range(1, 92)}:
+if set(render_rows) != {(m, p) for m in ("color", "gray") for p in range(1, 97)}:
     fail("actual-view rendering page inventory differs")
 
 common_keys = {
@@ -1891,8 +1912,8 @@ def view_metadata(view, label):
         fail(f"{label} pages must contain exactly one page")
     if type(pages[0]) is not int:
         fail(f"{label} page must have exact integer type")
-    if not 1 <= pages[0] <= 91:
-        fail(f"{label} page is outside 1..91")
+    if not 1 <= pages[0] <= 96:
+        fail(f"{label} page is outside 1..96")
     if type(view["mode"]) is not str or view["mode"] not in ("color", "gray"):
         fail(f"{label} mode must be color or gray")
     if type(view["dpi"]) is not int:
@@ -1986,7 +2007,7 @@ for view in views:
     if view["outcome"] == "advisory":
         advisory_pages.add(page)
 for render_mode, pages in normal.items():
-    if pages != set(range(1, 92)):
+    if pages != set(range(1, 97)):
         fail(f"actual-view page coverage differs: {render_mode}")
 if set(crops) != set(detail_roster):
     fail("actual-view crop target coverage differs: " + ",".join(sorted(set(detail_roster) - set(crops))))
@@ -2028,10 +2049,10 @@ def compact_pages(pages):
 
 # The reviewed prose is literal; a new review re-pins it with the fields above.
 required_statements = (
-    "The 182 page observations cover pages 1–91 at 120 dpi. Two model reviews in sitting I inspected the color and grayscale images separately. No image at the same position matched the previous printing. Sitting J covers twelve full pages at 300 dpi. Both modes show Figures 1–4 on pages 4, 5, 10 and 12 and the comparison of the two systems on pages 76–77.",
-    "No blank, clipped, misordered or visibly corrupt page was observed. Arrowheads meet on pages 10 and 12. One state label covers parts of the return lines on page 12. The routes, destinations and state labels remain distinguishable in both modes.",
-    "Sittings A–H retain their original times. Only I and J supply observations for this printing. Times are self-reported. The two reviews share the source and renderer. These observations establish no mathematical, human or institutional approval.",
-    "The two earlier views of page 59 remain in the superseded October record. They supply no current coverage. The cover dates this revision to 26 December. The comparison continues on page 77, where the sources determine the target in each system.",
+    "The 192 page observations cover pages 1–96 in color and grayscale at 120 dpi. Twelve further observations cover full pages at 300 dpi in both modes. Figures 1–4 are on pages 4, 5, 10 and 12. The comparison of two systems spans pages 78–79.",
+    "No blank, clipped, misordered or visibly corrupt page was reported in this printing. Several tables use long references. Links can be less distinct in grayscale. The row labels and surrounding sentences identify their subjects.",
+    "Sittings A–J retain their original times. Sittings K–P cover the January work. K and L cover the first page reviews. M covers high resolution. N covers revised pages at both resolutions. O and P cover subsequent changes. A sitting can include concurrent reviews. The model reviews share sources and rendering tools. The times are self-reported. These observations establish no mathematical, human or institutional approval.",
+    "Only pages 4 and 7 matched the previous printing in both modes. Both were inspected again. A view of an earlier build counts here only if the page, mode, resolution and image bytes match. The two October views and 90 earlier January observations in the superseded list give no current coverage.",
 )
 tail_text = "\n".join(lines[table_cursor + 1 :])
 paragraphs = [
@@ -2043,7 +2064,7 @@ for statement in required_statements:
     if paragraphs.count(statement) != 1:
         fail(f"required top-level review paragraph is absent or duplicated: {statement}")
 advisory_prefix = "Advisory observations, none of which prevents publication, concern pages "
-advisory_suffix = ": dense text, long identifiers and line wraps, changes in the meaning of letters between examples, shared arrow endpoints, labels across lines, and the division of the comparison between pages 76 and 77."
+advisory_suffix = ". The observations cover long identifiers, line breaks, the position of material across page turns, contrast in grayscale and uneven use of space."
 advisory_paragraphs = [paragraph for paragraph in paragraphs if paragraph.startswith(advisory_prefix)]
 if len(advisory_paragraphs) != 1 or not advisory_paragraphs[0].endswith(advisory_suffix):
     fail("required top-level advisory paragraph is absent or duplicated")
@@ -2065,32 +2086,66 @@ if raw != canonical_receipt.encode("utf-8"):
     fail("does not have canonical Markdown serialization")
 
 # The older JSON is captured in the same private snapshot as the current PDF.
-# Derive eligible carry-forwards from its actual page digests and this rendering
-# receipt. New observations are required for every changed image.
+# Compare its actual page digests with this rendering receipt. January
+# requires new observations even for unchanged pages.
 prior_bytes = Path(sys.argv[10]).read_bytes()
-if hashlib.sha256(prior_bytes).hexdigest() != "6a1e5eaf215619444db7e9fb910e8eaa9a162777ade7e087788c09941790ab5f":
-    fail("20 December actual-view source digest differs")
+if hashlib.sha256(prior_bytes).hexdigest() != "e576b7657221a6b66e29efccf6d5379b3cab6c005bcf0df4379ce92050247528":
+    fail("26 December actual-view source digest differs")
 prior = json.loads(prior_bytes)
-if (sittings[:8] != prior["sittings"] or superseded != prior["superseded_views"]
-        or [s["id"] for s in sittings] != ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]):
+if (sittings[:10] != prior["sittings"] or superseded[:2] != prior["superseded_views"]
+        or [s["id"] for s in sittings] != list("ABCDEFGHIJKLMNOP")):
     fail("prior sitting or superseded-view provenance differs")
 prior_pages = {(row["mode"], row["pages"][0]): row for row in prior["views"] if row["kind"] == "page"}
-if set(prior_pages) != {(m, p) for m in ("color", "gray") for p in range(1, 88)}:
-    fail("20 December page inventory differs")
+if set(prior_pages) != {(m, p) for m in ("color", "gray") for p in range(1, 92)}:
+    fail("26 December page inventory differs")
 changed = {key for key, value in render_rows.items()
            if key not in prior_pages or prior_pages[key]["sha256"] != value}
-if changed != set(render_rows):
-    fail("20 to 26 December changed page inventory differs")
+same = {(m, p) for m in ("color", "gray") for p in (4, 7)}
+if set(render_rows) - changed != same or compact_pages({p for m, p in changed}) != field("changed_pages"):
+    fail("26 December to 1 January changed page inventory differs")
+# The first two records remain the original October observations. The rest concern
+# intermediate January builds and supply no coverage of the delivered page images.
+def reviewed_digest(value):
+    encoded = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return hashlib.sha256(encoded.encode()).hexdigest()
+
+
+if len(superseded) != 92 or reviewed_digest(superseded[2:]) != "24e664b53775f38496d96d707cd34e69c1d3069501ca2be54e0eb53d1c77bc3c":
+    fail("January superseded-view provenance differs")
+if reviewed_digest(sittings[10:]) != "dd1e69a1406949a1262f8e6cbb5ae5444aac11f1f6ef5da60efcd79be32b9b08":
+    fail("January sitting provenance differs")
+# Every page was viewed again, including both unchanged positions. Associate each
+# with the exact sitting that observed its bytes in this mode and resolution.
+expected_sittings = {
+    ('page', 'color', 'K'): "1,3-7,9,11,13-14,17-20,23-29,33,35-51,57-60",
+    ('page', 'color', 'L'): "61-65,68-69,76-81,83,85,88-94",
+    ('page', 'color', 'N'): "8,10,12,16,21-22,30,32,66,70-71,86-87,95-96",
+    ('page', 'color', 'O'): "2,15,31,53,55-56,67,72-75,82",
+    ('page', 'color', 'P'): "34,52,54,84",
+    ('page', 'gray', 'K'): "1,3-7,9,11,13-14,17-20,23-29,33,35-51",
+    ('page', 'gray', 'L'): "57-65,68-69,76-81,83,85,88-94",
+    ('page', 'gray', 'N'): "8,10,12,16,21-22,30,32,66,70-71,86-87,95-96",
+    ('page', 'gray', 'O'): "2,15,31,53,55-56,67,72-75,82",
+    ('page', 'gray', 'P'): "34,52,54,84",
+    ('crop', 'color', 'M'): "4-5,78-79",
+    ('crop', 'color', 'N'): "10,12",
+    ('crop', 'gray', 'M'): "4-5,78-79",
+    ('crop', 'gray', 'N'): "10,12",
+}
+groups = {}
 for view in views:
     key = (view["mode"], view["pages"][0])
-    if view["kind"] == "crop":
-        if view["sitting"] != "J":
-            fail("December detail is outside its declared sitting")
-    elif key in changed:
-        if view["sitting"] != "I":
-            fail("December changed page lacks a direct observation")
-    elif view != prior_pages[key]:
-        fail("prior carried page differs from its original observation")
+    kind, session = view["kind"], view["sitting"]
+    if kind == "crop":
+        if session not in ("M", "N"):
+            fail("January detail is outside its declared sitting")
+    elif session not in ("K", "L", "N", "O", "P"):
+        if key in changed:
+            fail("January changed page lacks a direct observation")
+        fail("January unchanged page lacks a new observation")
+    groups.setdefault((kind, view["mode"], session), set()).add(key[1])
+if {key: compact_pages(group) for key, group in groups.items()} != expected_sittings:
+    fail("January page to sitting assignment differs")
 
 # The shell launches this block with render_pdf_page_set's clean environment, using only
 # captured tools and snapshot inputs. Each fixed target is rendered afresh in a private
@@ -2128,8 +2183,8 @@ with tempfile.TemporaryDirectory(prefix="visual-crops.", dir=build_root) as temp
 # Cross-toolchain mode skips only the comparison with the recorded crop digest: Poppler
 # versions may encode different PNG bytes. Rendering failures/diagnostics, schema, roster,
 # coverage, receipt bindings and the frozen records-byte check still fail in both modes.
-if len(observed_images) != 194:
-    fail("actual-view image inventory must be exactly 194")
+if len(observed_images) != 204:
+    fail("actual-view image inventory must be exactly 204")
 if hashlib.sha256(records_raw).hexdigest() != field_values["actual_view_records_sha256"]:
     fail("actual-view frozen record digest differs")
 
@@ -2163,8 +2218,8 @@ expected_geometry = {
 expected_svg_sha256 = {
     "four-object-assurance-chain": "9cd110dcecdd839ea37046cccc8a3a387557ca710c2589faacc367bdb1f7e324",
     "obligation-dag-minimal-cuts": "127942939fa8fabcabb541fa31401ad8afc46215542130a0940104731f9ad999",
-    "shared-oracle-correlated-routes": "81d75b0deb6623d9230cabba297ed8855cc0421d2ae7949164d551bd2e89eb1f",
-    "invalidation-publication-state-machine": "ff3b8f2e6df87ecec544d5a11c11329464621e7134f7ba6ec51cfc70f2f88c6e",
+    "shared-oracle-correlated-routes": "d8b3d3e7cc1a1f85640d4818de3805b1c776bd83e90dbd9be011b2ada945580f",
+    "invalidation-publication-state-machine": "1305e9b2626db54ad2ebb07ee3daf607c318417f8eac1d0d9fb36281f526cc27",
 }
 allowed_palette = {
     "#1F3F60",
@@ -4806,7 +4861,7 @@ for expected in (
     "Python with optimization enabled (the -O option)",
     "the three-component vector (functional/mechanism, epistemic/dependency, institutional/custody)",
     "the displayed Z/2 exact-sequence witness above as the minimal human-readable regression",
-    "0/108 coordination rows are separately derived on 15 August 2026",
+    "0/108 rows separately on 15 August 2026",
     "108 keyed scalar audit expressions per table",
     "it does not mean 108 PID atoms, lattice positions, independent degrees of freedom, or certified coordinates",
 ):
@@ -4994,9 +5049,9 @@ outline_manifest = "".join(
     for depth, title, page_index in outline_rows
 ).encode("utf-8")
 outline_manifest_digest = hashlib.sha256(outline_manifest).hexdigest()
-if outline_manifest_digest != "221702ae42dcb387a02c509bd58096a42adb393ca3923f0ebe5a2f7d49e314a9":
+if outline_manifest_digest != "c66aaaf9953dbd564e88243eb478493a575761449953c7f191e976057a576bd1":
     fail(f"outline title/depth/target manifest drifted: {outline_manifest_digest}")
-if len(reader.named_destinations) != 236:
+if len(reader.named_destinations) != 243:
     fail(f"named-destination inventory drifted: {len(reader.named_destinations)}")
 
 raw_destination_root = names.get("/Dests")
@@ -5093,7 +5148,7 @@ _raw_first, _raw_last, raw_destination_entries = walk_destination_name_tree(
 )
 raw_destination_names = [name for name, _destination in raw_destination_entries]
 logical_destination_names = sorted(map(str, reader.named_destinations))
-if len(raw_destination_names) != 236 or raw_destination_names != logical_destination_names:
+if len(raw_destination_names) != 243 or raw_destination_names != logical_destination_names:
     fail("raw destination name-tree inventory differs from the logical destination inventory")
 
 
@@ -5151,13 +5206,13 @@ for destination_name, destination in sorted(reader.named_destinations.items()):
 named_destination_route_digest = hashlib.sha256(
     "".join(named_destination_route_rows).encode("utf-8")
 ).hexdigest()
-if named_destination_route_digest != "e3b1a954eab178dc02d99a8aaba388e5f3e838b66e6f3d26bcefd20b75adb50f":
+if named_destination_route_digest != "6441f8cd89d6c83fb84d4847d57abd54e2e0a53bce118b74d0ea3f2dc231181a":
     fail(f"named-destination name/page/type manifest drifted: {named_destination_route_digest}")
 if validation_mode in {"--exact", "--refresh"}:
     named_destination_digest = hashlib.sha256(
         "".join(named_destination_rows).encode("utf-8")
     ).hexdigest()
-    if named_destination_digest != "fa8f3d5ad85f264ba5f628e50a2171f81900c0954b2bc630505cd0a5c9bd29c7":
+    if named_destination_digest != "4c64359eb4bfdf9b9b24e7221b3001424257fe592a54265de403b06d252818e7":
         fail(f"exact named-destination manifest drifted: {named_destination_digest}")
 outline_pages = {
     normalized_heading(re.sub(r"^\s*\d+(?:\.\d+)*\s+", "", title)): page_index
@@ -5941,8 +5996,8 @@ try:
     expected_pages = int(expected_pages_raw)
 except (IndexError, ValueError):
     fail("expected-page argument is not a decimal integer")
-if expected_pages_raw != str(expected_pages) or expected_pages != 91:
-    fail("expected-page argument is not the exact reviewed value 91")
+if expected_pages_raw != str(expected_pages) or expected_pages != 96:
+    fail("expected-page argument is not the exact reviewed value 96")
 
 built_default_raw, built_default_pages = validate_projection(
     Path(sys.argv[1]), "built default", expected_pages

@@ -7,6 +7,49 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- [Trace the two rankings](audit/research/result-map/DEPENDENCIES.md) in both directions.
+  Identify which results supply a proof step and which supply background
+  or a comparison. The ten results and ten application rows together
+  name 20 of the 103 entries. Check the wider list of 42 before using
+  the rankings to decide what to review. A link does not establish a
+  theorem. Clarify that the proof of A13 covers
+  strict containment of both endpoints for a positive component
+  with at least two widths. The December guide mentions the weaker
+  conclusion. The current [scope](audit/research/result-map/SCOPE.md)
+  links the stronger step.
+- [Correct the room forecast instructions](audit/research/result-map/ROOM-FORECAST.md).
+  The earlier summary could lead a reader to add one case per class
+  in both buildings. The room study used half a case per class. Both
+  amounts give the same 5,738 correct decisions with light and motion.
+  They give different probabilities and losses. Adding motion to
+  light corrected 149 decisions and introduced five errors. Another
+  86 changed to a different wrong count. Recheck all groups and dates.
+  No original estimate or simulation changed.
+- [Check the printed workflow](audit/evidence/mathematical-workflow-visual-receipt-2027-01-01.md).
+  [Trace the checks and the failed trial](audit/evidence/workflow-review-2027-01-01.md).
+  Preserve the 26 December observations. Bind each page to its own
+  review time and image, including a new inspection of two pages that
+  kept their appearance. Extend the current operational file check to
+  the two sets of review records. Earlier Lean receipts keep their
+  original scope.
+- [Check the expected answer and the source groups separately](audit/evidence/workflow-reference-checks-2027-01-01.md).
+  The earlier helper could ignore an out-of-range position or a
+  duplicate. Generate all permitted match rules. Test invalid labels,
+  the treatment of overlap, an exchange of two inputs and errors that
+  cancel in the total. The 930 exact comparisons on 18 tables agree.
+  A complete search returned checkable reasons for all 340 ordered pairs
+  of two-input or three-input match rules. Separate tests of 3,710 possible
+  reasons and 54,240 small-table products include alternative proofs and
+  malformed input checks. The workflow distinguishes references from a
+  forecast and from a complete search. No experiment, theorem or
+  statement count changed.
+- Revise the [workflow](MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md) and
+  [PDF](output/pdf/mathematical-problem-solving-workflow.pdf). Explain
+  a test oracle before its first diagram. Check that assumptions can
+  hold together. Fix the controls before proof search. Keep the
+  mappings, premises and proof on one route. Separate the identity
+  of a theorem from its truth and the subject of a run from a later
+  record of it.
 - [Detect an unusable Python cache in two self-tests](audit/evidence/adjacent-cache-2027-01-01.md).
   The earlier checks could pass with an invalid cache header. They
   now compare direct execution with a directory that must read the

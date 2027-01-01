@@ -4,6 +4,43 @@ Updated 1 January 2027 by project date. Start with the [reader guide](README.md)
 
 ## Start here
 
+Read the [reference check](audit/evidence/workflow-reference-checks-2027-01-01.md)
+with the [mathematical workflow](MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md)
+and [printed examples](output/pdf/mathematical-problem-solving-workflow.pdf).
+At `4cc41ba44808` a helper could treat group 5 as group 1 with two
+inputs. The current program constructs the list independently. Its
+[quick test](audit/research/result-map/attribution.py) checks examples
+and controls. Run `--products` separately in both Python modes for
+the 930 comparisons. Keep a check of the labels, values, permitted
+alternatives and actual cases. Do not infer proof of a false statement
+from the failure of one attempt to prove it.
+
+Run [the finite comparison](audit/research/result-map/attribution_tables.py)
+in both modes without arguments. Its [saved reasons](audit/research/result-map/match-implications.tsv)
+cover all 340 ordered pairs of rules for two or three positions,
+including self-pairs. The checks use every agreement pattern.
+A pattern may be absent from a study table. The [examples](audit/evidence/workflow-reference-checks-2027-01-01.md#how-to-check-every-reason)
+explain the direction of implication and the separate coverage checks.
+The program also checks 54,240 products on 1,132 count tables. The
+five test suites in the printed workflow are an illustration.
+
+The [two rankings](audit/research/result-map/DEPENDENCIES.md) share
+seven statements. The list of 42 includes comparisons and background.
+Recheck the uses from the proof before changing the
+[directed list](audit/research/result-map/uses-of-ten.tsv). The
+[scope](audit/research/result-map/SCOPE.md) identifies the strict
+endpoint argument for A13, which the December summary did not explain.
+Keep that hypothesis in the next edition. For the [room forecast](audit/research/result-map/ROOM-FORECAST.md)
+compare guesses on the same row. The amount added to each class
+changes the probabilities. Adding motion changes 240 decisions.
+The [script instructions](scripts/README.md#reader-guide) cover both.
+
+The [January printing](audit/evidence/mathematical-workflow-visual-receipt-2027-01-01.md)
+has 96 pages. The [observations](audit/evidence/mathematical-workflow-visual-review-2027-01-01/actual-views.json)
+cover color and grayscale. Check both rendered pages and the
+source on any further revision. The observations concern printed
+appearance. The formal and numerical checks keep their separate scope.
+
 Read the [application review](audit/evidence/application-contributions-2027-01-01.md).
 The [21 decisions](audit/research/result-map/APPLICATIONS.md) now distinguish
 the general question, the role of categorical shared exclusions and the

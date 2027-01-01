@@ -134,6 +134,14 @@ or an improvement in the simulator.
 
 ## How to repeat the numerical comparisons
 
+**Later check of the labels.** The [separate group review](workflow-reference-checks-2027-01-01.md)
+gives the first failure at `4cc41ba44808`, both controls and the new
+test results. The earlier helper could accept an invalid group. The
+calculation used valid groups on all 18 tables. The check now
+constructs the complete list before reading the offered labels.
+All 930 products agree. The earlier comparisons below retain their
+original scope.
+
 Run from the root of the same revision. The calculation uses the Python
 standard library. Run the positive cases with the adverse inputs in
 each mode. Use the [study instructions](../research/result-map/APPLICATIONS.md)
@@ -258,7 +266,7 @@ human approval or independent experimental replication.
   stays fixed. These checks do not run a proof assistant, establish
   a Rust refinement or verify the source of a measurement.
 
-The positive calculation and sixteen changes ran under Python
+At `4cc41ba44808` the positive calculation and sixteen changes ran under Python
 3.11.6, 3.12.16, 3.13.7, 3.14.9 and 3.15.0, with and without `-O`.
 A byte change and a duplicate key have separate tests. Fourteen
 other tests change individual values in memory after the correct

@@ -661,7 +661,7 @@
     "source": "audit/formal/latex/figures/mathematical-workflow/shared-oracle-correlated-routes.svg",
     "image": "shared-oracle-correlated-routes.png",
     "article": "MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md",
-    "caption": "An oracle here supplies expected answers. Two checks that use the same answer source can both accept a wrong result.",
+    "caption": "A test oracle gives the expected answer. Here the five sets of tests all use one rule C. This shared dependence is the shared cut in the diagram. A pass means agreement with C. If C is wrong, a test may still detect the error. All five can miss it if the program makes the same mistake. The lower route still needs a check for shared assumptions.",
     "title": "Can separate checks share one error?"
   },
   {
@@ -675,7 +675,7 @@
     "source": "audit/formal/latex/figures/mathematical-workflow/invalidation-publication-state-machine.svg",
     "image": "invalidation-publication-state-machine.png",
     "article": "MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md",
-    "caption": "When a premise changes, revisit each published conclusion that depends on it. Passing the new check does not change the result of a previous run.",
+    "caption": "Each arrow in the top row goes from an input to a step that needs it. Here the check for the meaning of the result changed. The rule for acceptance and the publication now need review. The return arrows below show when to reopen the question. A new success leaves the earlier outcome on record. Other claims need review if they share the changed premise.",
     "title": "What happens after a correction?"
   },
   {

@@ -117,6 +117,27 @@ All earlier requirements still apply.
    Update the top of the README, reading index, guides, claim pointers,
    tests, changelog and handoff as applicable. List remaining gaps.
 
+### State where the expected answer comes from
+
+For each ranked result and application, trace the statements used in
+the calculation. Distinguish prerequisites from related work. Use the
+[worked test and search](audit/evidence/workflow-reference-checks-2027-01-01.md)
+as an example. A test oracle supplies a reference answer on a stated
+input. Show its assumptions, arithmetic or accuracy, the parts shared
+with the code under test and an error the comparison can miss. Test
+labels, exact types and the full shape of the data before comparing
+values. Include the last case and verify that it ran.
+
+For a complete separation oracle, define the question and allowed
+inputs. Prove coverage, termination, the cost bound and both directions
+of the decision. Retain the answer and check the reason independently
+of which valid reason the search finds first. Record the cases that
+actually ran. Test missing, extra and false reasons and a different
+valid one. A mathematical counterexample can lie outside an observed
+support. A search over recorded cases cannot settle future performance.
+Identify the input a forecast receives when a study calls it an oracle.
+Do not give a forecast the status of an exact answer.
+
 ## Commit & attribution policy (READ FIRST)
 
 Use the human contributor's Git identity. Leave commits and tags unsigned.

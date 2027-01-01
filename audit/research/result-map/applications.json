@@ -23,7 +23,7 @@
     "Could a displayed tiny number be zero?": {
       "MGW": "Subtract one nonnegative part from the other for each atom.",
       "PID": "Which part of the total might vanish?",
-      "pid-rs": "C5 on exact products settles signs from integer counts. A13 gives upper and lower limits. Three disputed numbers were parts of atoms. One was a signed mean."
+      "pid-rs": "Counts give an exact test. C5 proves the file case. A13 gives bounds. Three disputed numbers were parts of atoms. One was a signed mean."
     },
     "Did a simulator preserve the spike trains?": {
       "MGW": "Compare the informative parts for whole sequences or for one millisecond of activity.",
@@ -211,7 +211,7 @@
     },
     "Could a displayed tiny number be zero?": {
       "heading": "Checking a number close to zero",
-      "sha256": "d200f08bd7f92b93ad607dc7a17c086f7250794ebcaa8ad6a0ca9d63c033edf2"
+      "sha256": "7963c73fd6d154ace11e6c919de7c3b6ae01ba0e4b5f98d05c062299ce18b20d"
     },
     "Did a simulator preserve the spike trains?": {
       "heading": "Checking the arrival of neural spikes",
@@ -223,7 +223,7 @@
     },
     "Does an extra sensor improve the forecast?": {
       "heading": "Deciding whether to add a sensor",
-      "sha256": "c38ec399a0c9cff176a018606450316fcd0a39b22632d88b47ea1fa0207604db"
+      "sha256": "555ecc783708a111dadf9ed5dfc2fd5613e32192840a09474ebfe7e73c980511"
     },
     "How should a controller handle faulty readings?": {
       "heading": "Allowing faulty office sensors",
@@ -396,7 +396,7 @@
       "J4"
     ]
   },
-  "intro_sha256": "a0cb17b57747b29ff4909421da78cc00c96f235698152257b54572e181cd1f23",
+  "intro_sha256": "acdd9d211b618ffaed248b6e774efe7fc15f22da7b47593f8bc51eb35968c457",
   "links": {
     "A13": "#5-when-do-shorter-calculations-decide-the-sign",
     "C11": "MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#exact-signs-from-a-supplied-two-source-count-table",
@@ -477,7 +477,7 @@
     "Can a reader recover a requested acceleration?": "f25498315c8e7ce467997363b8b5970f5e2de47fa1992a24dd2b32589cb236da",
     "Can a robot log replace one label with another?": "b6bed7f098bad3d5f7471d78d6a5cd9ef83fa4bd6cbf3d4d29d359b0777d2446",
     "Can a spare sensor repair a false reading?": "4e3744116fb2d65cd2f52997fea10a0b6547db2e1aeed4a825d3be4455efc33b",
-    "Could a displayed tiny number be zero?": "07cd758b64db1fd0d516cf7f004954a24d8a21b9114257a18f9dee9de3822f52",
+    "Could a displayed tiny number be zero?": "58a2444cb8acef47c2580d13457ebdc558a916cf7ac92d836e9d469802f55620",
     "Did a simulator preserve the spike trains?": "d3e89b60567d29b25a81f3d6801e37e1285dcdb7b6385f2028303e6cad2ee4f9",
     "Do repeated rows count as new trials?": "d9472afdd82557a1938032076949be96977beb15a8e42a2792bd648e6100d895",
     "Do two brain measurements beat each one alone?": "eb58acb8d61d7a26e7e0f77ced2b1683cc8ad78636b4f39284118844a9e8a88d",

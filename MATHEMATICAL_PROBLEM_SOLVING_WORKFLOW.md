@@ -17,6 +17,29 @@ For a correction, keep the first failing case, trace every use and test the corr
 answer and a false variant. For a publication, read the final pages. Check the original
 numbers again. Keep each result at the strength its own evidence permits.
 
+**How does a test know the right answer?** A *test oracle* is the rule
+that supplies the expected result for a specified input. A person can
+count the matching rows. A program can compute an exact fraction or
+two limits that enclose it. Each can use the wrong rule. Five tests
+can agree because all five use the same mistake.
+
+Before a run, record the input, the source of the rule, the expected
+answer, its allowed error and an example that distinguishes the rule
+from a plausible mistake. Name the parts shared with the program under
+test. Check the original case, the changed case and the reason for the
+difference. Keep a case in which a valid alternative must still pass.
+A record of which cases actually ran is essential.
+
+For a concrete example, a test put a compiled copy of a Python program
+next to its source. That copy would write a marker if loaded. Running
+the source left no marker. An unreadable copy would give the same result.
+A second run through the directory entry point had to load the same
+compiled bytes and produce the marker. Only the pair of observations
+distinguishes these two explanations under the specified interpreter
+and file conditions. The [cache test](https://github.com/sepahead/pid-rs/blob/4cc41ba448087d42b5a2aedee8f3096d5673a043/audit/evidence/adjacent-cache-2027-01-01.md)
+records the old failure and both controls. It tests program loading.
+It supplies no proof of a mathematical claim.
+
 The canonical note has two parts. The first records observations from external sources. The second
 defines a protocol for pid-rs. The LaTeX file adds a primer and a supplement on how to
 combine evidence. It embeds every byte of this Markdown file. The PDF
@@ -53,7 +76,8 @@ This note gives project guidance. It has no defining method paper. Individual ch
 implement parts of the guidance. There is no single program that proves compliance.
 The protocol defines no new method or estimator for partial information decomposition (PID).
 
-Suggested citation: Sepehr Mahmoudian (2026), *Mathematical problem-solving workflow for pid-rs*.
+Sepehr Mahmoudian, *Mathematical problem-solving workflow for pid-rs*.
+Original edition 2026. Revised 1 January 2027.
 Include the exact repository commit or release. For the software, use
 [CITATION.cff](https://github.com/sepahead/pid-rs/blob/main/CITATION.cff); the sources cited below
 identify their separate authorship.
@@ -152,9 +176,10 @@ Model confidence, polished prose, and agreement among models are not evidence cl
   physical PDF page 10 is a natural-log/digamma expression. To reproduce the paper's base-2
   definitions and bit-valued examples, the complete right-hand side must be divided by $\ln 2$;
   pid-rs intentionally retains the natural-unit expression and converts an upstream bit fixture by
-  $\text{nats}=\text{bits}\cdot\ln 2$. Third, the source-consistent Algorithm 6 wiring on physical
-  PDF page 28 passes the antichain $\alpha$ to both `_compute_epsilons(S,T,antichain)` and
-  `_compute_n_alpha(S,antichain,eps)`, and target counts must come from `_compute_n_T(T,eps)`.
+  $\text{nats}=\text{bits}\cdot\ln 2$. Third, on physical PDF page 28, Algorithm 6 needs the
+  antichain $\alpha$ twice as an input.
+  For distances, use `_compute_epsilons(S,T,antichain)`. For the counts of matching sources,
+  use `_compute_n_alpha(S,antichain,eps)`. For the target, use `_compute_n_T(T,eps)`.
   The printed pseudocode omits $\alpha$ twice and calls the source
   count routine on $T$. Algorithm 5 also advertises an unused $\alpha$ argument, while Algorithm
   6's result header describes distances although the algorithm returns the redundancy scalar. The
@@ -174,8 +199,9 @@ Model confidence, polished prose, and agreement among models are not evidence cl
   This is the local fail-closed contract, not a claim that no different KSG theorem could weaken a
   premise. Observed uniqueness and a support declaration do not prove those premises.
 - **Estimand:** the exact population quantity a procedure is intended to estimate.
-- **Oracle:** a reference implementation or value source used to adjudicate another route. An
-  oracle is evidence only within its stated construction and error contract.
+- **Test oracle.** A reference calculation or rule for an expected answer.
+  State its input, output, assumptions and error limits. A comparison can miss
+  a defect that affects both the reference and the program under test.
 - **Antichain and redundancy order:** an antichain is a nonempty collection of nonempty source
   subsets in which no member contains another. The explicitly typed finite partial order indexes
   PID cumulatives. This invokes neither category theory nor an infinite-poset inversion theorem.
@@ -191,10 +217,11 @@ Model confidence, polished prose, and agreement among models are not evidence cl
   arithmetic, respectively.
 - **Lean and SMT:** Lean is a proof assistant with a small proof-checking kernel; satisfiability
   modulo theories (SMT) solvers decide or search within supported logical theories.
-- **Complete separation oracle:** a total algorithm on an exactly declared domain, with a proved
-  termination/resource bound, that returns either a violating object or a checkable certificate
-  that no violator exists. A search guaranteed only to find a violator if it eventually returns is
-  a falsifier search, not a universal-closure oracle.
+- **Complete separation oracle.** In this project, a procedure that always
+  finishes on the stated domain. It returns a checkable violation or a
+  certificate that there is none. Prove correctness, termination and a bound
+  on the resources. A search that can run forever may find an error. It
+  cannot establish the absence of an error by running for a long time.
 - **Confidence limits and multiplicity control:** sampling-uncertainty bounds and procedures that
   control an error criterion across multiple reported hypotheses or cells.
 - **Holdout:** data set aside to evaluate a fixed procedure. A controlled holdout needs
@@ -205,10 +232,137 @@ Model confidence, polished prose, and agreement among models are not evidence cl
   file bytes as lowercase hexadecimal digits. Re-encoding the same content can
   change this value. Matching digests support byte identity if the hash
   is collision resistant. They do not prove that the calculation is correct.
-- **Ecosystem projects:** Prisoma analyzes learned representations; Galadriel monitors
-  cross-sensor consistency; Haldir concerns authorization/reference monitoring; and Crebain is a
-  sensor-fusion visualization consumer. Their versioned requirements are tracked in
-  `ECOSYSTEM_CAPABILITIES.md`.
+- **Projects that can use a result.** See `ECOSYSTEM_CAPABILITIES.md`.
+  The earlier comparisons cover learned representations in
+  Prisoma, sensor consistency in Galadriel, access decisions in Haldir
+  and sensor displays in CREBAIN. Later CREBAIN studies use simulated
+  movement and a separate check of saved commands. Record the version
+  and actual use. A check of saved data gives no guarantee about live
+  control.
+
+**Can the reference calculation detect a wrong definition?** The following
+table tests the categorical rule of Makkeh, Gutknecht and Wibral (MGW).
+Each row has two inputs followed by a target. Consider a law that assigns
+probability $1/4$ to each of $000,011,101,110$ and zero to all other
+binary triples. The target is one exactly when the inputs differ.
+For the observation $000$, a match on either input selects $000,011,101$.
+Exactly one of these three rows has target zero. Two of all four rows
+have target zero. With $\ln$ the natural logarithm, the local shared
+information is $\ln((1/3)/(2/4))=\ln(2/3)$ nats, a negative number.
+Equation (1) in Section II defines the union. Equations (2) and (3)
+use logarithms to base two.
+Multiplication by $\ln 2$ converts the value in bits to nats.
+In general, the informative term is the negative logarithm of the
+match probability. The misinformative term uses the match probability
+given the observed target instead. Subtract the second from the first.
+By the definition of conditional probability the result equals the
+logarithm of the probability ratio above.
+
+Requiring both inputs to match leaves just $000$. The result then
+becomes $\ln(1/(2/4))=\ln 2$. Adding the two lists of matches without
+removing the repeat counts $000$ twice. Two of four entries then have
+target zero and the result becomes $\ln 1=0$. Thus the same small
+table tests the direction of the match and the treatment of overlap.
+The sign describes one observation under this law. It says nothing
+about the quality of a fitted predictor on future observations.
+
+The table keeps the prior probability of target zero at one half.
+Each column after the rule shows one step of the calculation.
+
+| Rule at $000$ | Rows counted, with repeats | Frequency of zero | Ratio to one half | Sign of logarithm |
+|---|---|---|---|---|
+| Either input, count once | $000,011,101$ | $1/3$ | $2/3$ | Negative |
+| Both inputs | $000$ | $1$ | $2$ | Positive |
+| Add both lists | $000,011,000,101$ | $2/4$ | $1$ | Zero |
+
+**Can the total stay right when two parts are wrong?** Use a second
+law with just $000$ and $111$, each of probability $1/2$. Either input
+alone gives the target. Each match rule, including the union, now
+selects only the observed row. The local and mean values are all
+$\ln 2$ nats. The shared part is $\ln 2$. Each unique part equals
+the value for that input minus the shared part, so both vanish.
+The part left after subtracting these three from the value for both
+inputs also vanishes. These four parts are the signed PID atoms.
+
+Let $a$ denote any one of these means in nats. Its product in this
+example is $\exp(2a)$, the exponential of twice the mean.
+Adding the means multiplies these factors. In order of shared, first
+unique, second unique and remainder, the factors are $(4,1,1,1)$.
+A faulty answer $(2,2,1,1)$ still gives four for the total and four for
+the first input. It gives two for the shared part and two for the
+second input, each of which should give four. Check every cumulative
+quantity, the sum of all the parts that it contains. The second law
+alone can hide the overlap error in a signed value. Counting the only
+match twice doubles both counts in the fraction of target matches.
+The fraction stays one. The separate informative and misinformative
+terms can still expose that error. For the observed target the count
+would be two out of one, which is impossible.
+
+Check the names of the groups separately. In the two-input code the
+first position contributes one to a group number, the second two.
+Only one, two and three are valid group numbers. An earlier check
+read only these two positions. Five adds a third position worth four.
+The check ignored it. It interpreted five as one and could also accept
+a repeated group. The corrected check builds every permitted
+match rule before reading the proposed labels. It checks the complete
+list of groups and their values. These are tests of a finite calculation
+in pid-rs. The match definition belongs to MGW. The
+[example and replay](https://github.com/sepahead/pid-rs/blob/main/audit/evidence/workflow-reference-checks-2027-01-01.md)
+give the earlier failure and the tests.
+
+The word *oracle* also has two other uses here. In a sensor study it
+labels a forecast given the simulated fault mechanism and the number
+of selected fields. Its fitted probabilities can be wrong. A complete
+separation oracle, defined above, must settle a search over its whole
+declared domain. No agreement on test cases supplies that guarantee.
+
+**Which searches actually finished?** The checks in pid-rs used
+two different kinds of evidence. A test oracle counted matches to
+check 930 products from 18 study tables. Another calculation used
+row numbers to check 54,240 products on all 1,132 binary count
+tables with two or three inputs, a binary target and one to three
+rows. Each repeated row contributes its own count. These exact
+comparisons use the same definitions. They do not measure prediction
+on new data.
+
+A complete separation oracle answered a narrower logical question.
+Does every pattern that passes a first match rule also pass a second?
+Use only rules that require matches. A rule has one or more groups.
+Each group contains one or more input positions. All positions within
+a group must match. One such group suffices. Omit a group if a smaller
+group of the same rule is already enough. The groups then form an
+antichain. This is the logic in [Gutknecht, Wibral and Makkeh,
+equation (4.1) and Theorem 1](https://arxiv.org/pdf/2008.09535v2).
+It does not specify which numerical decomposition to use.
+
+For each group of the first rule find a group of the second that
+it contains. If each search succeeds, return the list of choices.
+Any row passing the first rule matches a whole group on that list.
+If a search fails, return the pattern in which exactly the positions
+in the unsuccessful group match. This pattern passes the first rule
+and fails the second. These two arguments prove both answers.
+
+For example, at a query with inputs $00$, matching both implies
+matching at least one. Either single input is a valid choice.
+In reverse, the row with inputs $01$ matches only the first.
+If the only possible pairs are $00$ and $11$, the two rules agree
+on both. A counterexample on unrestricted patterns can disappear on
+the actual support. Check that the pattern can occur before using
+it to draw a conclusion about observations.
+
+With two inputs the four rules use one or two groups. With three
+inputs the eighteen rules use at most three. This follows by listing
+the nonempty subsets and discarding families that contain a nested
+pair. Thus at most nine group comparisons suffice per ordered pair.
+Each compares membership on at most three positions. One returned
+reason suffices for a decision. A separate check tries every pattern,
+including no match, and each list of choices.
+
+Among $4^2+18^2=340$ ordered pairs including self-pairs, 138 implications
+hold and 202 fail. The [replay and reasons](https://github.com/sepahead/pid-rs/blob/main/audit/evidence/workflow-reference-checks-2027-01-01.md)
+show what ran. The logical result is prior work. The supplied reasons
+and tests belong to pid-rs. This complete search says nothing about
+the accuracy of an estimator or the behaviour of a particular sensor.
 
 ## Primary-source pins for PID vocabulary and routing
 
@@ -358,15 +512,16 @@ candidate.
 
 ### Grothendieck-constant case study: discovery, certification, and state loss
 
-The public thread on X that announced the human--AI case study (14 August 2026, 14:02 UTC), the
-exact arXiv v2 papers
+A public post on X announced the human--AI case study on 14 August 2026
+at 14:02 UTC. The review on 15 August covered the post, two papers and a
+code repository. The papers were
 [*Long-Horizon AI Research for Grothendieck Constant*](https://arxiv.org/abs/2608.11195v2) and
-[*New Lower and Upper Bounds for the Grothendieck Constant*](https://arxiv.org/abs/2608.11158v2),
-and the public
-[`trishullab/grothendieck-bounds`](https://github.com/trishullab/grothendieck-bounds) repository at
-version-pinned commit
-[`17de8e2331859d37322c199a3d56fb81d740764f`](https://github.com/trishullab/grothendieck-bounds/commit/17de8e2331859d37322c199a3d56fb81d740764f)
-were inspected on 2026-08-15. The downloaded case-study PDF was 1,094,088 bytes, 17 pages, SHA-256
+[*New Lower and Upper Bounds for the Grothendieck Constant*](https://arxiv.org/abs/2608.11158v2).
+The reviewed code is in
+[`trishullab/grothendieck-bounds`](https://github.com/trishullab/grothendieck-bounds).
+The exact commit was
+[`17de8e2331859d37322c199a3d56fb81d740764f`](https://github.com/trishullab/grothendieck-bounds/commit/17de8e2331859d37322c199a3d56fb81d740764f).
+The downloaded case-study PDF was 1,094,088 bytes, 17 pages, SHA-256
 `da428c740ab9af973220823673094e2c031b4522f0fdb531d22e52cfed574fd4`; the mathematics PDF was
 678,634 bytes, 56 pages, SHA-256
 `d1a6bd20324712eef290dea920fafcd2fd33f0f00a06028ac7fb633adcbbb377`. These downloaded PDFs are
@@ -776,10 +931,12 @@ does not identify a map unambiguously. Keep this review interpretation
 separate from any correction by the authors.
 
 There is a stronger source-based check. The proof of Theorem 7.2.1 invokes the stable 1-line
-calculation of Røndigs--Spitzweck--Østvær. Its version-pinned
-[`1604.00365v2`](https://arxiv.org/abs/1604.00365v2) artifact, downloaded here with SHA-256
-`bdcf6f0ef128457740c09c5fb38c1a187951b29119d5ec2b8ba0339cb7887966`, states in equation (1.1)
-and Theorem 5.5, for the relevant fields and range, the exact sequence
+calculation of Røndigs--Spitzweck--Østvær
+[`1604.00365v2`](https://arxiv.org/abs/1604.00365v2). The review recorded the following SHA-256 digest.
+
+`bdcf6f0ef128457740c09c5fb38c1a187951b29119d5ec2b8ba0339cb7887966`.
+
+Equation (1.1) and Theorem 5.5 give the following exact sequence for the stated fields and range.
 
 $$
  0 \longrightarrow K^M_2(F)/24
@@ -888,7 +1045,7 @@ Two long collections obtained from OpenAI CDN URLs were reviewed at exact source
 
 | Source | Exact reviewed artifact | Coverage boundary |
 |---|---|---|
-| [How the Ideas Came Together (`reasoning-walkthroughs.pdf`)](https://cdn.openai.com/pdf/reasoning-walkthroughs.pdf) | 441,468 bytes; SHA-256 `13b95999f060c0be2142089cfb8b17b75e9231c3c1f3fa0980445ff1b35f0b3b`; 62 PDF pages | 62/62 pages text-reviewed and rendered in page order |
+| [How the Ideas Came Together](https://cdn.openai.com/pdf/reasoning-walkthroughs.pdf) | 441,468 bytes; SHA-256 `13b95999f060c0be2142089cfb8b17b75e9231c3c1f3fa0980445ff1b35f0b3b`; 62 PDF pages | 62/62 pages text-reviewed and rendered in page order |
 | [Ten Advances in Mathematics and Theoretical Computer Science](https://cdn.openai.com/pdf/ten-proofs-oai.pdf) | 2,266,371 bytes; SHA-256 `64b900d5fae6fe22f2ae1b8e3b712d20055194a6c81cf343a2455e5898ac7dd6`; 249 PDF pages | 249/249 pages text-reviewed and rendered in page order; physical and printed page numbers were distinguished |
 
 Below, “Reasoning” denotes the first collection. “Ten Proofs” denotes the second.
@@ -956,23 +1113,25 @@ page is the first artifact in the table below. The posts and the image communica
 are not additional mathematical evidence. The snapshot covered the first post, every visible reply
 by the same author up to the historical explanation, and the quoted announcement; third-party
 replies and visibility change over time. The HTML alternative-text field of the image was empty.
-Its large JPEG rendition was 1168 by 1709 pixels, MIME `image/jpeg`, SHA-256
-`2f4549670ad8fb66f071ef9dff73c78d4b8c71936204e9f473715bdd28257c41`, and it renders the first page
-of the informal note in the table below, not a separate derivation. A WebP rendition of the same
+The JPEG had 1168 by 1709 pixels and type `image/jpeg`. Its SHA-256 digest was
+
+`2f4549670ad8fb66f071ef9dff73c78d4b8c71936204e9f473715bdd28257c41`.
+
+It showed the first page of the informal note in the table below. A WebP rendition of the same
 dimensions has different bytes and receives no identity credit here. pid-rs retains no copy of the
 posts or the image. The Anthropic page's hero alt text says “Illustration of a mathematical
 compass,” while its social card labels the compass image “Anthropic logo”; that metadata mismatch
 has no mathematical content.
 
-The exact source set was:
+In this table all retrieval times refer to 11 August 2026, two hours ahead of UTC.
 
 | Artifact | Reviewed identity and boundary |
 |---|---|
-| [Anthropic research page](https://www.anthropic.com/research/riemann-zeta) | Source landing page and project summary; an institutional web post/communication, not scholarly publication or journal peer review. HTML observed at local retrieval `2026-08-11T08:48:40+02:00`: 138,150 bytes, SHA-256 `68a7ea183b8f517820c730abea1d1f0e8a2204ad70b1390e5e17fa71ce1343ce`; an `09:10:21+02:00` refetch matched. These are local observations of a mutable page, not server-signed receipts. |
+| [Anthropic research page](https://www.anthropic.com/research/riemann-zeta) | The institution describes the work on a web page. This gives no evidence of journal review. The 08:48:40 copy had 138,150 bytes and SHA-256 digest `68a7ea183b8f517820c730abea1d1f0e8a2204ad70b1390e5e17fa71ce1343ce`. A second retrieval at 09:10:21 matched. These observations of a page that can change lack a server signature. |
 | Claude, [*More Than Two Thirds of the Zeros of the Riemann Zeta Function Lie on the Critical Line*](https://www-cdn.anthropic.com/564f962e60643842f5fcb4a17c9dbc8f608f1c37.pdf), 10 August 2026 | 35 pages; 631,785 bytes; SHA-256 `6792988e6cd0e17690621ce898abd5d534f98407741bc7cb14bbe7d07c77d72f` |
 | [5-page informal note](https://www-cdn.anthropic.com/23455459f8832d06bb175cc0f88d019aed962ef8.pdf) | 191,249 bytes; SHA-256 `45e0330ad37965e5531fa1f4f11e5bebcae147a5237a3e5b3d029efa7ddf759d` |
-| Anthropic, [*How the two-thirds argument was found: two agent runs and their literature*](https://www-cdn.anthropic.com/d7f3ecf1d01392d887f8bc974ca187e2a121b1ed.pdf) | 95 pages; 1,058,230 bytes; SHA-256 `271aba2d2083ffa778a53c2994f2061fad7fdda450bc296ec49c7cc41e91dd2d`; model-authored process record, not independently verified mathematics |
-| [116-page annotated transcripts](https://www-cdn.anthropic.com/8a0d1add3c637b858a9a181e98c40e9548c3f44f.pdf) | The CDN URL was mutable during review. Retrieval A completed at local file mtime `2026-08-11T08:38:36+02:00`: 2,081,416 bytes, SHA-256 `68f7b5d5676952cb6a5060dac4889e5d0e412d3422a303458cb0cac8c4180c28`. Retrieval B completed at `2026-08-11T08:58:44+02:00`: 1,952,068 bytes, SHA-256 `ebb34c5ed65b1dc96a72bdf76068814a34da9ceb1675624f68a2088180123ada`. Both produced 543,654-byte `pdftotext` output with `-layout`, SHA-256 `b4a64a2907d2aa543fd8b6d7b0965ec0338cacd920a6e78931c68194001685b8`; sampled page renders 1/69/116 matched, but no full raw-PDF equality is claimed. The timestamps are local observations, not server-signed receipts. The artifact typesets the complete exported visible message record for the two named subagent runs, summarizes most tool calls, and includes only selected surrounding coordinator records; hidden reasoning is absent and infrastructure fields are redacted. It is not a raw or complete campaign execution trace. |
+| Anthropic, [*How the two-thirds argument was found: two agent runs and their literature*](https://www-cdn.anthropic.com/d7f3ecf1d01392d887f8bc974ca187e2a121b1ed.pdf) | 95 pages, 1,058,230 bytes. SHA-256 digest `271aba2d2083ffa778a53c2994f2061fad7fdda450bc296ec49c7cc41e91dd2d`. This model account describes the process. It gives no independent verification of the mathematics. |
+| [116-page annotated transcripts](https://www-cdn.anthropic.com/8a0d1add3c637b858a9a181e98c40e9548c3f44f.pdf) | The same address gave two files. File A had a local modification time of 08:38:36 and 2,081,416 bytes. Its SHA-256 digest was `68f7b5d5676952cb6a5060dac4889e5d0e412d3422a303458cb0cac8c4180c28`. File B arrived at 08:58:44 and had 1,952,068 bytes. Its SHA-256 digest was `ebb34c5ed65b1dc96a72bdf76068814a34da9ceb1675624f68a2088180123ada`. Both produced 543,654-byte `pdftotext` output with `-layout`, SHA-256 `b4a64a2907d2aa543fd8b6d7b0965ec0338cacd920a6e78931c68194001685b8`; sampled page renders 1/69/116 matched, but no full raw-PDF equality is claimed. The timestamps are local observations, not server-signed receipts. The artifact typesets the complete exported visible message record for the two named subagent runs, summarizes most tool calls, and includes only selected surrounding coordinator records; hidden reasoning is absent and infrastructure fields are redacted. It is not a raw or complete campaign execution trace. |
 | [Lean repository, annotated tag object `82ee6340d6fb15d51fc73ba1ba7b8cac672a7bba` peeling to commit `3635e74826a4c1fcece7d1cd2b6fa75e43a00510`](https://github.com/anthropics/zeta-23-lean/tree/3635e74826a4c1fcece7d1cd2b6fa75e43a00510) | Static source inspection only. The v1.0 tag object contains an SSH signature and GitHub reports that object verified; independent signer identity still depends on a key/allowed-signers custody policy. The repository pins Lean 4.33.0-rc2 and [Mathlib `51e6992efd06126df61a496bebf8f49482a4e129`](https://github.com/leanprover-community/mathlib4/tree/51e6992efd06126df61a496bebf8f49482a4e129), different from the target worktree's pinned Lean 4.32.0 finite-convergence toolchain at source-review time. Static inspection found 33 intentional `sorry` placeholders only in the 15+12+6 trusted challenge statements, none in `Zeta23` or `Solution`, and no executable project axiom declaration. The 15 core comparator statements are closed epsilon, dyadic-window, or cumulative theorems tying zeros to Mathlib's zeta and multiplicity to `analyticOrderAt`; the separate PairCeiling route carries `EnclOK`. The recorded headline axiom inventories contain only `propext`, `Classical.choice`, and `Quot.sound`; comparator configurations request nanoda replay. These facts do not establish paper-to-Lean correspondence. `AUDIT.md` records a 9,010-job build and 343/335/345-second comparator runs, but these are self-recorded: the repository exposes no GitHub Release or Actions workflow, and this review did not replay them. XiPrime and PairCeiling commits landed after the 7 August initial-release commit `cac1c55684ee31ed76a4c0573e974c01794851c5` but before the 10 August announcement; they are beyond the core Theorems A--E/headline result. In particular v1.0 contains six XiPrime comparator statements and README claims about `0.85838`/`0.92919` flat and `0.86864`/`0.93432` quartic bounds, while its docstrings cite an authors' technical supplement not present in the reviewed tree. Those statements were inventoried but not paper-correspondence-reviewed and supply no PID-transfer evidence. |
 | [Comparator, reviewer-inspection commit `273294467ce06429e6667ece7f5699f8678c9f4e`](https://github.com/leanprover/comparator/tree/273294467ce06429e6667ece7f5699f8678c9f4e) | Inspected as a formal-assurance architecture: a small trusted statement layer, an untrusted solution layer, exact statement comparison, Lean kernel replay, and an optional second kernel. This commit postdates the zeta tag and is the reviewer's architecture-inspection pin, not evidence of the comparator revision or executable bytes used by the self-recorded zeta runs. Inspection is not local replay or paper-to-Lean correspondence review. |
 
@@ -1462,19 +1621,23 @@ a bundle transfers selected refs and reachable objects, but not this other local
 | **Premature cleanup:** a worktree is deleted because it appears old, clean, or mostly superseded. | Require a process-ownership check, dirty/untracked/ignored disposition, path-level semantic comparison, verified bundle or successor, remote reachability, and a post-removal object inventory. | Retain on ambiguity. Remove a linked worktree with Git's worktree-removal command; remove its branch only after all retirement predicates pass. Delete reproducible caches last. |
 | **Formal-scope inflation:** a checked algebraic theorem is described as probability, estimator, or application assurance. | Read the exact theorem statement, imports, axiom roster, source map, and nonclaims. Ask which random variables, laws, quantifiers, limits, and executable representations actually occur in the formal object. | Narrow the wording. Open separate obligations for paper correspondence, probability, estimator calibration, executable refinement, numerical stability, and consumer qualification. |
 
-The revision-pin failure has a bounded repository instance. Archived primary-worktree commit
-`86faa9a0850ca416f54a467230106b01d4162687` preserves two untracked
-`KSG-INTEGER-HARMONIC-001` checkers that select a missing Lean `v3` path and the absent
-`ksg-local-bound-v3.smt2`, while the same snapshot contains the revision-4 Lean source and
-`ksg-local-bound-v4.smt2`. The exact hashes and custody boundary are recorded in
-`audit/evidence/worktree-and-branch-preservation-2026-08-27.md`. That mixed packet must fail. Pin
+Commit `86faa9a0850ca416f54a467230106b01d4162687` preserves two untracked checkers.
+Both expected revision 3 for `KSG-INTEGER-HARMONIC-001` in the archived checkout of pid-rs. Neither the Lean `v3` file nor the solver input
+`ksg-local-bound-v3.smt2` was present. Instead the checkout had
+`ksg-local-bound-v4.smt2` and the revision-4 Lean source.
+See
+`audit/evidence/worktree-and-branch-preservation-2026-08-27.md` for the hashes
+and limits. That mixed packet must fail. Pin
 drift alone does not show that the theorem is false or true; it shows that the named replay cannot
 establish the claim from that checkout. First adjudicate which revision is intended. The valid
 routes are to restore one complete revision-3 packet, migrate the complete packet to revision 4, or
-retire the lane as obsolete while preserving its evidence. The accepted source tree uses the
-coherent revision-4 route: `scripts/check-lean-ksg-integer-harmonic.py` selects
-`audit/formal/lean-ksg-harmonic/v4/PidKsgIntegerHarmonic.lean`, and
-`scripts/check-z3-ksg-integer-harmonic.py` selects `ksg-local-bound-v4.smt2`. Checker pins,
+retire that route while preserving its evidence. The accepted source tree uses revision 4.
+
+- `scripts/check-lean-ksg-integer-harmonic.py` checks the Lean source in
+  `audit/formal/lean-ksg-harmonic/v4/PidKsgIntegerHarmonic.lean`.
+- `scripts/check-z3-ksg-integer-harmonic.py` selects `ksg-local-bound-v4.smt2`.
+
+Checker pins,
 artifacts, theorem roster, and hostile controls move together and are replayed in ordinary and
 optimized modes. It is not correct to remove the revision check, accept whichever file exists, or
 edit the expected digest until the test passes. This is a certification defect, not automatically
@@ -1517,14 +1680,13 @@ Apply the following sequence to each lane. Do not skip directly from a green tes
 11. **Verify the mainline event.** Run or observe the required hosted workflows on the exact
     `main` commit. A prior side-branch run is useful preflight evidence but is not the mainline
     publication event.
-12. **Retire conservatively.** Delete a ref or worktree only after every accepted byte in that lane
-    is reachable from remote `main`, every remaining adjudicating or selection/load-bearing byte
-    (including a rejected route) remains retrievable under a typed negative/archive disposition,
-    and every byte selected for destruction is separately established as non-load-bearing and
-    outside the required retention scope with its rejection reason recorded. A rejection label or
-    digest without a retrievable preimage never satisfies a load-bearing retention obligation.
-    Re-run reachability, bundle, branch, worktree, process, disk, and cleanliness inventories after
-    removal.
+12. **Check before deletion.** Check that remote `main` contains each accepted change in
+    the history. Retrieve every file needed to judge or select the result. Include the
+    rejected attempts. Record each file as accepted, rejected or archived. A digest alone
+    cannot recover a missing file. For each file to discard, establish that no result
+    depends on it and that no rule requires retention. Record why it was rejected.
+    Only then remove the reference or worktree. Check reachability, bundles, branches,
+    worktrees, processes, disk usage and uncommitted changes again.
 
 #### Formal verification inside an isolated lane
 
@@ -1533,11 +1695,11 @@ First, freeze the mathematical proposition with all variables, domains, distribu
 conditions, units, quantifiers, and boundary cases. Second, map each paper definition or
 repository-defined construction to the formal symbol that represents it. Third, pin the proof
 assistant or solver, dependency commits, imports, declarations, axioms, options, and checker bytes.
-Fourth, run the kernel or solver and inventory the theorem and axiom output. Fifth, preregister a
-suite of well-formed fault mutations. Name the obligation that each mutation violates and the
-causal rejection that is expected; require those fault mutations to fail for the named reason.
-Equivalent or stronger statements and irrelevant import changes are not fault mutations and need
-not fail. Sixth, compare with a separately developed route when feasible, and record the shared
+Fourth, before the first attempt, fix the valid cases, the deliberate changes and the
+expected result of each check. Name the obligation and the required diagnostic.
+Fifth, run the kernel or solver. Record the statement, term or certificate,
+dependencies, axioms and results of the controls. Account for every planned case.
+Sixth, compare with a separately developed route when feasible, and record the shared
 cuts between the routes. Seventh, test executable refinement, binary64 behavior, estimator
 calibration, and application behavior as separate obligations. Finally, bind the exact source tree
 and result to a hosted run and a durable mainline commit.
@@ -1558,7 +1720,7 @@ The dated
 is a bounded case record for this repository. It documents an actual temporary-state loss,
 reconstruction boundary, dirty-state capture, divergent-tip comparison, verified bundle roster,
 and cleanup preconditions. The
-[machine-readable retirement ledger](https://github.com/sepahead/pid-rs/blob/main/audit/evidence/worktree-and-branch-retirement-ledger-2026-09-01.json)
+[retirement record in JSON](https://github.com/sepahead/pid-rs/blob/main/audit/evidence/worktree-and-branch-retirement-ledger-2026-09-01.json)
 binds the dated 1 September 2026 primary-common-Git-directory snapshot to a strict schema and
 fail-closed checker.
 It explicitly excludes sibling repositories and authorizes no deletion. Neither record replaces
@@ -1568,9 +1730,10 @@ The separate
 [sibling-registry retirement ledger](https://github.com/sepahead/pid-rs/blob/main/audit/evidence/sibling-registry-retirement-ledger-2026-09-01.json)
 records a bounded read-only observation of 10 common Git directories and 12 worktrees, including
 all four C12-family worktrees. It distinguishes the documentation candidate from the then-live
-remote `main` in every target-specific C12 comparison; records one configured `blob:none` promisor
-registry without turning a zero-missing observed-head traversal into global object completeness;
-and binds three live-ref-unreachable C12 commits to their exact public-receipt bundle custody. Its
+remote `main` in each C12 comparison. One Git repository used `blob:none` to allow later
+retrieval of file contents. A search from the observed branch tips found no missing objects.
+It did not cover all possible Git objects. The record locates three C12 commits in a
+verified bundle. No current reference at the time led to those commits. Its
 checker validates the recorded snapshot. Its companion self-test demonstrates rejection of 75
 hostile mutations and three path-custody attacks. Neither script revisits those registries,
 bundles, remotes, or processes. The ledger authorizes no ref, worktree, registry, cache, or
@@ -1609,10 +1772,10 @@ a rejected route, remains retrievable from remote `main` or a checked durable lo
 typed disposition; and that every artifact selected for destruction has been established as
 non-load-bearing and outside the required retention scope with its rejection reason recorded.
 
-This is deliberately problem-specific. The project does not build a generic self-improving harness
-or reward submission volume. It uses automation to widen and test the hypothesis space while
-preserving the right to leave an obligation open, a claim `blocked`, a route abstained, or a search
-without improvement; each uses its canonical gate, route, or claim namespace. A claim about
+Automation tests more hypotheses. The number of submissions earns no credit. A reviewer
+can leave a question open, mark a claim `blocked` or decline to judge a proposed approach.
+A search can also yield no improvement. Record each outcome in the field for that test,
+approach or claim. A claim about
 research-process quality is eligible for a scoped methods report only if the protocol, attempt
 population, adaptive exposures, selection decisions, failures, inconclusive outcomes, deviations,
 resource use, model/tool/AI roles, and limitations are reported. Such a report should additionally
@@ -2081,28 +2244,41 @@ source/derived separation, portable dependencies, and normal-size plus high-reso
 Passing that visual gate does not establish mathematical correctness, accessibility conformance,
 or the availability of an external link.
 
-Compact harness transition rule:
+Keep one route through all its checks. For example, a proof on a
+categorical law may have no map to a continuous estimator. A second
+route may have a correct definition of the estimator but no proof of
+its error bound. Combining the proof from one route with the definition
+from the other leaves the bound open. A new route can combine them
+only if it also proves the missing connection.
+
+The following rule describes the proposed check. A leaf has direct
+evidence. An internal node requires an argument. An incoming hyperedge
+represents one such argument, with all its premises together.
 
 ```text
 local_closure(node) :=
   (leaf(node) AND accepted_evidence_of_declared_class(node))
   OR
   (internal(node)
-   AND exists permitted incoming hyperedge e -> node
-   AND every tail node of e is accepted
-   AND implication_of(e) is discharged)
+   AND exists permitted incoming hyperedge e -> node such that
+     (every tail of e is accepted
+      AND implication_of(e) is discharged
+      AND every required mapping of e is discharged
+      AND all required checks of e pass
+      AND no dependency used by e is invalid))
 
 accept(node) :=
   schema_valid(node)
   AND exact_subject_identity(node)
   AND local_closure(node)
-  AND every_required_mapping_on_selected_route_discharged(node)
-  AND negative_controls_fail_closed(node)
+  AND all_common_obligations_including_mappings_discharged(node)
+  AND controls_complete_and_outcomes_as_specified(node)
   AND limitations_and_non_implications_present(node)
-  AND no_invalid_dependency_in_accepted_argument(node)
+  AND no_unresolved_refutation_of(node)
 
 publish(claim_revision) :=
-  all_applicable_required_gates_passed
+  accept(claim_revision)
+  AND all_applicable_required_gates_passed
   AND decision_receipt_acyclic
   AND machine_human_artifacts_coherent
   AND release_subject_matches_reviewed_subject
@@ -2128,7 +2304,10 @@ the accepted evidence classes or the claim dispositions defined in the acceptanc
 - `CONSUMER-QUALIFIED`; or
 - `REJECTED-BY-COUNTEREXAMPLE`.
 
-Each route memo must record:
+The next form lists the required entries for each route.
+Include the exact assumptions, the result that would refute a step
+and the other routes that share its inputs. Keep an unfilled entry
+visible. It indicates that the review is incomplete.
 
 ```text
 Route ID:
@@ -2166,7 +2345,7 @@ create a claim revision instead.
 
 The rest of this note defines a repository protocol. It is an adaptation, not a source claim.
 
-### 1. Write an exact-claim packet
+### Write an exact-claim packet
 
 Create one packet before work starts. Give the packet a stable claim ID. Include these fields:
 
@@ -2245,22 +2424,24 @@ and review obligations.
 
 #### Historical pid-rs/Wibral-program inventory snapshot (15 August 2026)
 
-The following is a **historical**, non-additive status snapshot, not a current status report and
-not a novelty score. It is bound to base commit
-`bc3aa80fb6025e709c2906a08bce25a4fac40578`, `method-catalog.json` (401,485 bytes; SHA-256
+These **historical** counts describe commit
+`bc3aa80fb6025e709c2906a08bce25a4fac40578`.
+They overlap. They do not measure novelty. The source files were
+`method-catalog.json` (401,485 bytes, SHA-256
 `6e8fb1143019b3f2bffe982636586705d5e99cca5decfe17a810d694b50ed8aa`), and its generated
 `METHODS.md` (488,874 bytes; SHA-256
 `a24a7c9a789902bd92dadcae442bdcf96e3d47de1632764fdcc0d67c9c125af4`).
-The landed inventory rows below derive from those base-commit objects. The mutable `0/7`, `0/5`,
-and `0/108` coordination rows are separately derived on 15 August 2026 from the same base commit's
-`audit/evidence/wibral-pid-program-active-plan-2026-08-12.md` (17,112 bytes; SHA-256
-`4940532a46dcb345f5992bb3aa148f3262d1fef11f0b8e3114c8f78c52525417`) and the absence of completed
-claim packets; they are historical coordination observations, not base-tree scientific results
-and not instructions for the present tree.
+The review counted the `0/7`, `0/5` and `0/108` rows separately on 15 August 2026.
+It used the plan at the same commit and the absence of completed claim packets.
 
-| Object class | Landed or claimed count | Exact boundary |
+`audit/evidence/wibral-pid-program-active-plan-2026-08-12.md` (17,112 bytes, SHA-256
+`4940532a46dcb345f5992bb3aa148f3262d1fef11f0b8e3114c8f78c52525417`).
+These fractions describe work still open on that date. Check the current
+evidence for later results.
+
+| Object class | Count at that date | Exact boundary |
 |---|---:|---|
-| Globally novel PID theories/functionals claimed | 0 | The current catalog makes no scientific-priority claim. |
+| Globally novel PID theories/functionals claimed | 0 | That catalog made no scientific-priority claim. |
 | Published PID theory/functional lineages with an implemented decomposition route | 3 | Williams--Beer $I_{\min}$; MGW categorical shared exclusions; Ehrlich continuous shared exclusions. Schick--Poland's separately represented general construction has no implementation here and is excluded. This is a lineage count, not a novelty claim. |
 | Implemented PID decomposition method routes | 4 | Williams--Beer categorical $I_{\min}$; categorical MGW shared-exclusions SxPID; Ehrlich continuous PID2; research-only mixed-dimensional continuous PID3. PID3 is a distinct 18-node mixed-dimensional implementation route within the Ehrlich lineage, not a fourth theory lineage or a new PID. |
 | Separately cataloged PID-defining redundancy dependencies | 1 | Ehrlich continuous shared-exclusions redundancy; it is not counted again as a decomposition or as another theory lineage. |
@@ -2318,7 +2499,7 @@ premises, map, preserved property, and conclusion match the claim packet. If tha
 mark the edge `OPEN` or `BLOCKED` and abstain from the transfer. Keep empirical-versus-population
 and exact-real-versus-binary64 obligations on separate nodes even when the formulas look identical.
 
-### 2. Build an obligation graph
+### Build an obligation graph
 
 Split the claim into named obligations. A proof step may need several
 premises together. Bind the whole list to that step and show why the list
@@ -2370,13 +2551,13 @@ finite set of possible values alone does not require category theory.
    binary64 refinement, computation, custody, or application?
 
 Keep MGW categorical shared exclusions, Schick--Poland general shared exclusions, Ehrlich
-continuous shared exclusions, Williams--Beer `I_min`, Blackwell-order proposals, PID2, PID3, and
+continuous shared exclusions, Williams--Beer $I_{\min}$, Blackwell-order proposals, PID2, PID3, and
 project diagnostics on distinct nodes. “Categorical” in MGW's data domain remains unrelated to
 category theory. Do not add a Cargo dependency, plugin layer, schema abstraction, or CI mechanism
 for this notation unless a later object-specific proposal demonstrates a smaller trusted surface or
 a proof obligation that the existing typed graph cannot express adequately.
 
-### 3. Keep a separate-approach registry
+### Keep a separate-approach registry
 
 Use one row for each mathematical idea. Do not use one row for each worker or prompt.
 
@@ -2400,7 +2581,7 @@ optimization, exact finite enumeration, and certified interval analysis.
 Do not give every route the current preferred answer. First, let each route state its own
 assumptions and failure modes. Combine routes only after this step.
 
-### 4. Retain blockers and failed routes
+### Retain blockers and failed routes
 
 Record every failed route. Keep its exact statement and its failure reason. Use one of these failure
 classes:
@@ -2453,7 +2634,7 @@ claim revision. Preserve the narrower proof and its evidence. Re-open all obliga
 new quantifiers, uniform constants, exceptional families, or imported theorems. Agreement on the
 old special case does not validate the generalization.
 
-### 5. Convert computation into certificates
+### Convert computation into certificates
 
 Use numerical work to find structure. Do not treat a plot or a floating-point match as a proof.
 Use this conversion path when it applies:
@@ -2510,7 +2691,7 @@ Rational probabilities do not imply rational logarithmic information values. Use
 identity or a certified interval for a proof claim. Label an uncertified high-precision value as a
 reference. Do not call a decimal reference an exact entropy oracle.
 
-### 6. Run the required 20-core/50-lens adversarial audit
+### Run the required 20-core/50-lens adversarial audit
 
 Complete one applicability matrix for every major claim and every live artifact that states or
 transfers it. Every row receives exactly one disposition: `PASS` with evidence, `CORRECT` with the
@@ -2548,7 +2729,7 @@ answers do not transfer to a different artifact.
 | 13. Route dependency diversity | Is the functional/epistemic/institutional independence vector stated, with shared cut sets and common causes, without treating model/session/role separation as independence? |
 | 14. Numerical/binary64 | Are exact-real, high-precision, interval, and binary64 claims separated with bounds for rounding, cancellation, overflow, underflow/subnormals, signed zero, NaN/±Inf propagation, rounding mode and FMA contraction, platform `libm`, and compiler/target variation; and is one total error budget smaller than every strict claimed margin? |
 | 15. Compiled/wrapper parity | Is every claimed Rust feature/build path, backend, Python wrapper, serialization, and failure surface checked? |
-| 16. Counterexample/mutation | Are boundary falsifiers, malformed fixtures, wrong mappings, target/definition/judge edits, axiom/import expansion, weakened premises, coordinated status reseals, and optimized-mode mutations required to fail closed? |
+| 16. Counterexample/mutation | Does the identity check detect changes to the target, definition, premises, judge, imports or axioms, even after a coordinated change of status records? Do malformed inputs, wrong mappings and false boundary cases fail the intended checks in both modes? |
 | 17. Custody/threat/refusal | For each freeze, are the object, pre-candidate task revision, candidate write scope, judge authority, error threat, enforcement refusal point, same-actor limit, and theorem need recorded? |
 | 18. Citations/novelty | Are primary sources version-pinned, exact imported statements and application hypotheses preserved, and the provenance class and no-novelty boundary correct? |
 | 19. Ecosystem/authority | Are consumer snapshots, authority direction, capability gaps, acceptance status, and stale derived projections explicit? |
@@ -2765,6 +2946,14 @@ correspondence, or prove anything about PID.
 
 #### Cheap invariant probes
 
+First check that the assumptions can hold together. Give an admissible
+example, or prove that one exists. Suppose three distinct cells of a
+probability table each need mass at least $0.4$. Their masses would
+sum to at least $1.2$. No such table exists. Every statement about
+all such tables then holds vacuously. Record an empty or unresolved
+domain explicitly. A correct conditional theorem can still have no
+established use. Check existence separately for each proposed use.
+
 Before a long proof or expensive certificate run, derive low-cost invariants that every candidate
 must satisfy. Use them as early falsifiers and retain the smallest failure. Examples include:
 
@@ -2787,7 +2976,7 @@ an error, add a durable correction-ledger entry and retain a negative control wh
 licensing, security, and custody permit. Otherwise record the omitted fixture and its exact reason;
 never claim that an unavailable control was preserved.
 
-### 7. Use a blind holdout protocol
+### Use a blind holdout protocol
 
 A proof and a holdout test answer different questions. A proof can establish a theorem under stated
 assumptions. A holdout test can estimate the behavior of an estimator or implementation on a
@@ -2878,7 +3067,7 @@ This protocol reduces result-dependent tuning and selective reporting. It does n
 benchmark distribution representative, prove that an analytic target is correct, or replace a
 theorem.
 
-### 8. Maintain a claim-to-evidence matrix
+### Maintain a claim-to-evidence matrix
 
 Use the matrix to prevent evidence substitution.
 
@@ -2892,7 +3081,7 @@ Use the matrix to prevent evidence substitution.
 | Rust implementation conformance | Separately specified oracle with a recorded independence vector, mutation test, feature-path parity, and boundary tests | A paper citation |
 | Scoped estimator calibration | Declared data-generating family, repeated preregistered holdout draws, confidence limits, and acceptance criteria | Reused development fixtures or one unqualified draw |
 | Dependence-aware inference | Valid dependence assumptions plus block or permutation design checks | An independent-row test |
-| Downstream suitability | Consumer-specific input contract and acceptance fixture | A generic PID example |
+| Fit for a task | Input rules and a reference test | Only a general PID example |
 | Limitation or impossibility | Explicit counterexample or proved obstruction | Failure to find a proof |
 
 Each new or revised scientific claim must identify its applicable claim class or classes, evidence,
@@ -2997,10 +3186,11 @@ not infer full-dimensional absolute continuity from unique observed rows.
   enclosure is a defect. Binary64 arithmetic alone supplies no universal tolerance. MGW
   informative and misinformative component atoms are separately nonnegative in the
   exact-real theorem, while their signed nets may be negative. Ehrlich continuous raw PID atom
-  estimates may be signed. Population mutual information is nonnegative, but a finite-sample raw
-  KSG estimate may be negative and has its own scalar `NegativeHandling` policy. Componentwise
-  clamping of a negative estimated input or atom inside a PID composition can break raw identities
-  unless the other atoms are changed.
+  estimates may be signed. A raw KSG estimate can be negative even though
+  population mutual information is nonnegative. The scalar option
+  `NegativeHandling` controls what the program reports in this case.
+  Setting a negative input estimate or a negative atom to zero can break
+  a decomposition identity if all other atoms stay fixed.
   Ehrlich's suggested atom rebalancing can retain consistency equations (physical PDF page 18), but
   it is a transformed decomposition rather than the raw atoms. No pid-rs continuous-PID API
   implements that atom rebalancing; KSG scalar clamping is a separate MI reporting policy, not a
@@ -3089,9 +3279,28 @@ same cases through the Rust API and any claimed Python wrapper.
 
 Run checkers under normal Python and Python with optimization enabled (the `-O` option);
 assertions must not be the acceptance mechanism. Require mutation tests for proof and evidence
-scripts. Malformed fixtures, wrong theorem bindings, weakened premises, altered source
-counts/orders, missing branches, and false conclusions must fail closed. Where two solvers or
-implementations are claimed, state their
+scripts. Keep three questions separate.
+
+1. Does the submitted statement match the one agreed in advance?
+   For a real number $x$, the claim that $x\geq 0$ implies $x^2\geq 0$
+   is true. Dropping the premise gives a stronger true statement.
+   The identity check must reject a substitution. A proof checker can
+   correctly accept both theorems under their own names.
+2. Does the given proof establish its stated conclusion? An error
+   in a proof can invalidate that proof while leaving the claim open.
+   Test a valid term and a deliberately wrong term against the fixed
+   statement. Require the intended error. A parse error, missing import
+   or timeout cannot demonstrate a failed implication.
+3. Is the altered conclusion false? For $x=0$, the premise $x\geq 0$
+   holds but $x^2>0$ fails. Retain the witness and check it against
+   every assumption. The witness refutes the stronger conclusion.
+   Rejection of one proposed proof alone cannot do this.
+
+List the expected cases and compare their identities with those that
+actually ran. Check the original inputs, malformed versions, altered
+counts, order, mappings and missing branches. Reject an empty required
+suite, a repeated case in place of another and a failure for the wrong
+reason. Where two solvers or implementations are claimed, state their
 functional/epistemic/institutional independence vector and ensure a mechanistically separate
 checker recomputes the obligation rather than merely parsing the producer's claimed answer. A
 different model lineage may improve epistemic diversity but is not institutional independence;
@@ -3129,8 +3338,9 @@ renamed, deleted, empty, or wrong-FQN targets; direct/helper/imported `sorry`/`a
 opaque/unsafe/partial paths; a forbidden axiom combined with an alpha-equivalent type diagnostic;
 ambient `LEAN_PATH`/`LEAN_SRC_PATH`/`LEAN_SYSROOT`/`ELAN_TOOLCHAIN`; replacement modules and stale
 `.olean` files; missing/skipped/crashed/timed-out verification; structured-report deletion; and a
-file change between checking and verdict recording. A positive canonical baseline must pass, and
-every mutation must reject under normal and applicable optimized execution.
+file change between checking and verdict recording. The unchanged case must pass. Each of these changes violates the agreed
+contract. The responsible check must reject it in normal execution and
+in each applicable optimized mode.
 
 Comparator credit is conditional on its own preconditions. Bind the complete trusted Challenge
 import closure and Lake files; prove that no earlier adversarial Solution build contaminated the
@@ -3189,8 +3399,9 @@ from general unit tests.
 
 ## Full semantic closure
 
-A model, solver, proof assistant, generator, or test must check the complete object in the claim
-packet. For a PID claim, this can include:
+Cover the complete object specified in the claim. A proof for an arbitrary
+admissible input can do this directly. For a PID claim, check which of
+the following objects occur in its scope.
 
 - every nonempty antichain for the declared source count;
 - every event union and target intersection in the definition;
@@ -3201,11 +3412,24 @@ packet. For a PID claim, this can include:
 - every API, feature, serial or parallel path, and specialized or general path named by the claim;
 - every fitted transform and split named by a consumer contract.
 
-If complete enumeration is impossible, supply a proved reduction or a complete separation oracle
-that terminates on the declared domain and returns either a violator or a checkable no-violation
-certificate. A semidecision search that may run forever in the no-violator case remains a falsifier
-search. Random examples do not establish a universal equivalence statement. State the exact domain
-and resource bound of every finite search or oracle call.
+For a finite claim, an exhaustive calculation needs evidence that
+every required case ran. With a reduction, prove that the cases
+examined cover the original question and check those cases. A complete
+separation oracle can also settle a search. Check its proof and the
+returned witness or certificate. A partial search can refute a claim
+with one valid example. A time limit or a random sample with no failure
+cannot prove universal agreement. Record the domain and resource bound
+of each search.
+
+For a result used in an application, list each dependency by name.
+For each one, give the inputs, the expected answer and its source.
+State which parts the reference and the program share. Record the
+precise domain searched, what ran, a counterexample or a checkable
+reason for the answer and any unknown step. Distinguish a test on a
+fixture from an exhaustive search, a formal proof and a measurement.
+When the question concerns all population laws or future observations,
+a complete search on a finite sample cannot answer it. A universal
+argument needs its own premises and proof.
 
 ## PID exceptional-case checklist
 
@@ -3303,3 +3527,150 @@ smallest disputed obligation, and resolve it before either route can close the c
 Never mutate a record or change a disposition without new evidence. Append an invalidation or
 supersession event and link every artifact to the claim ID. This ledger exposes gaps; it does not
 prove the claim.
+
+**What can a reader conclude?** Record the following for each
+result. This example concerns the test of group labels.
+
+1. **Decision.** Can the application analysis use the labelled parts
+   of a categorical decomposition? A correct sum alone cannot answer
+   this question.
+2. **Scope.** The inputs are eighteen fixed tables of counts. Each
+   has two or three inputs and one target. The test concerns the
+   distribution given by the counts. Repeated rows need no
+   independence assumption for this calculation.
+3. **Expected answer.** For each possible pattern of agreement, a rule
+   either accepts or rejects. It rejects a complete mismatch and accepts
+   a complete match. Adding agreements must preserve acceptance. Enumerate
+   all such rules. Keep the minimal sets of agreements sufficient to
+   accept. They recover the original rule because each accepted pattern
+   contains a minimal one and each larger pattern is also accepted.
+4. **Challenge.** With two inputs, group five is invalid. The earlier
+   test accepted it in place of one. The new test must reject both this
+   change and a repeated group. Exchanging two valid names also needs
+   a test in which their values differ. When the target copies the first
+   input and the second is constant, only the first input distinguishes
+   the two equally likely targets.
+5. **Calculation.** Seventeen tables have eighteen match rules
+   each and one has four. For each rule, count matches among all rows
+   and then among those with the observed target. The negative natural
+   logarithms of the two match frequencies give the informative and
+   misinformative terms. Their difference gives the signed term. Check
+   the products of the ratios over all rows. Taking each logarithm
+   and dividing by the row count gives the corresponding mean.
+   All $3(17\times18+4)=930$ comparisons agreed.
+6. **Limit.** These comparisons use the same tables, interpreter and
+   source definitions. A mistake in a shared input can survive both.
+   The result concerns these tables. It establishes no forecast accuracy,
+   population sign or general proof of the implementation.
+7. **Next check.** A change to a table, the grouping, the definition or
+   the program reopens the corresponding comparison. Retain the earlier
+   output and its revision. Check the changed list of inputs and the
+   altered cases before interpreting a new total.
+
+Run `audit/research/result-map/attribution.py` with `--self-test` for
+the controls and with `--products` for the study tables.
+
+**How can a reader check the coverage?** The two program options
+above answer different questions. One checks the examples and deliberate
+changes. The other compares the products on the study tables.
+
+In the same directory, `attribution_tables.py` uses sets of row
+numbers to check all binary count tables with one to three rows.
+With two inputs and one target there are eight possible rows.
+With three inputs there are sixteen. For each size, list the rows
+in sorted order, allowing repeats. This counts each table once.
+There are $8+36+120=164$ tables for two inputs and
+$16+136+816=968$ for three. All $164+968=1132$ tables passed
+$164\times12+968\times54=54240$ product comparisons in total.
+
+One valid reason per ordered pair of rules gives 340 answers. To test
+the checker, try all possible reasons of the two allowed forms. Let
+$u$ be the number of groups in the first rule, $v$ the number in the
+second and $n$ the number of inputs. Then $v^u$ lists assign one
+choice per first group. There are also $2^n$ patterns of agreement.
+For each explanation, check the positions directly.
+
+| Inputs | Pairs | Valid lists out of all lists | Valid counterexamples out of all patterns |
+|---:|---:|---:|---:|
+| 2 | 16 | 10 of 22 | 8 of 64 |
+| 3 | 324 | 176 of 1032 | 390 of 2592 |
+
+A question can have more than one valid answer of the same kind.
+All $10+8+176+390=584$ valid reasons passed. The other
+$3710-584=3126$ failed for the expected reason. Repeating the same
+choice can be correct. For example, the first input must match if
+the first two inputs match or the first and third match. The check
+may use the first input for both alternatives.
+
+**Which assumption can the tests still miss?** Two columns in a
+record can contain the same number for different reasons. For example,
+three channels can carry three different sequences. Exchanging the
+first two sequences keeps three distinct sequences but leaves only
+one channel unchanged. Conversely, let each channel initially carry
+its own distinct sequence. Copy the third sequence into the first
+two channels. Again, one channel is unchanged. This time there is only
+one distinct sequence.
+
+A summary check in pid-rs read the count of unchanged channels for
+a question about distinct sequences. In a four-thread simulation
+both counts were 250 out of 1000. Their equality hid the mistake. Changing one field at a time
+exposed the error. A review must check the definitions in the
+original records, the field selected by each calculation and the
+effect on every use. Repeat the checks with Python optimisation on
+and off. Keep the earlier result, the failing case, the corrected
+comparison and any question still open.
+
+**What did a complete test settle in an application?** Consider a
+simulated vehicle with three commands. The teacher requests an
+acceleration of $-2$, $0$ or $2$ metres per second squared.
+Use the labels $-1,0,1$ in this order. A rule reads eight spike counts
+in the same step. Call the counts $c_1,\ldots,c_8$ in recorded order.
+Define the signed differences $p=c_1-c_2+c_5-c_6$ and
+$q=c_3-c_4+c_7-c_8$. A setting consists of two weights $i,j$ and
+a threshold $h$. The symbol is $1$ if $ip+jq>h$, $-1$ if
+$ip+jq<-h$ and zero otherwise. Equality gives zero.
+
+The original study first tried the constant zero setting. It then
+tried all pairs of integers $i,j$ from 0 to 4 with greatest common
+divisor 1, in order of $(i+j,i,j)$. For each pair it tried all
+integer thresholds from 0 through $6\max(i,j)$. This gives 224
+settings. There were 300 teaching steps from each of 12 initial
+states, with equal weight per step. The steps on a path are dependent.
+
+For each setting, put the symbol in the row and the teacher label
+in the column. At setting $(3,1,18)$ the counts in label order were
+
+$$
+\begin{pmatrix}
+248&28&2\\
+238&2568&238\\
+2&28&248
+\end{pmatrix}.
+$$
+
+Try all six assignments of distinct labels to rows. The number of
+errors is 3600 minus the sum of the three selected cells. The diagonal
+gives $3600-248-2568-248=536$. In lexicographic order the costs are
+536, 3086, 3086, 3332, 3332 and 1028. No other assignment improves
+the first one. Allowing repeated labels gives $3^3=27$ choices.
+Here the largest count in each row is on the diagonal, so this extra
+freedom saves no errors.
+
+The two inputs to the categorical shared exclusions calculation are
+the symbol and the teacher label. For a cell with positive count $c$,
+let $a$ and $b$ count its row and column. The union has $u=a+b-c$
+steps. The two informative unique terms are $\ln(u/a)$ and
+$\ln(u/b)$ nats. The pid-rs theorem G2 bounds the best assignment
+error count by the largest integer $k$ with
+$4^k\leq\prod (u^2/(ab))^c$, over occupied cells. The test finds
+$k=1371$. Counting the errors gives a sharper answer.
+
+`training_grid.py` checks the 224 settings by marking which steps
+have each label. It checks all six assignments and all 27 choices
+per setting. The smallest exact product and the fewest assignment
+errors selected the same setting. A lookup chose the most frequent teacher
+label for each observed pair $(p,q)$, preferring 0, then $-1$, then
+1 on ties. It made 394 training errors and stored 299 entries.
+The comparison proves no advantage over that lookup. A complete
+test on this grid cannot settle a larger search, a new starting
+state or the effect of repeatedly acting on the predicted commands.

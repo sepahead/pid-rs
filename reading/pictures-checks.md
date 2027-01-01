@@ -14,9 +14,9 @@ An **input** is a reading. The **target** is the quantity to predict. Partial in
 
 ## Can separate checks share one error?
 
-![An oracle here supplies expected answers. Two checks that use the same answer source can both accept a wrong result.](../assets/figures/shared-oracle-correlated-routes.png)
+![A test oracle gives the expected answer. Here the five sets of tests all use one rule C. This shared dependence is the shared cut in the diagram. A pass means agreement with C. If C is wrong, a test may still detect the error. All five can miss it if the program makes the same mistake. The lower route still needs a check for shared assumptions.](../assets/figures/shared-oracle-correlated-routes.png)
 
-[![Zoom in](../assets/zoom.svg)](https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/shared-oracle-correlated-routes.png) An oracle here supplies expected answers. Two checks that use the same answer source can both accept a wrong result. [Original figure](../audit/formal/latex/figures/mathematical-workflow/shared-oracle-correlated-routes.svg) · [Read the study](../MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md)
+[![Zoom in](../assets/zoom.svg)](https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/shared-oracle-correlated-routes.png) A test oracle gives the expected answer. Here the five sets of tests all use one rule C. This shared dependence is the shared cut in the diagram. A pass means agreement with C. If C is wrong, a test may still detect the error. All five can miss it if the program makes the same mistake. The lower route still needs a check for shared assumptions. [Original figure](../audit/formal/latex/figures/mathematical-workflow/shared-oracle-correlated-routes.svg) · [Read the study](../MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md)
 
 ## Which failed step blocks a conclusion?
 
@@ -26,9 +26,9 @@ An **input** is a reading. The **target** is the quantity to predict. Partial in
 
 ## What happens after a correction?
 
-![When a premise changes, revisit each published conclusion that depends on it. Passing the new check does not change the result of a previous run.](../assets/figures/invalidation-publication-state-machine.png)
+![Each arrow in the top row goes from an input to a step that needs it. Here the check for the meaning of the result changed. The rule for acceptance and the publication now need review. The return arrows below show when to reopen the question. A new success leaves the earlier outcome on record. Other claims need review if they share the changed premise.](../assets/figures/invalidation-publication-state-machine.png)
 
-[![Zoom in](../assets/zoom.svg)](https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/invalidation-publication-state-machine.png) When a premise changes, revisit each published conclusion that depends on it. Passing the new check does not change the result of a previous run. [Original figure](../audit/formal/latex/figures/mathematical-workflow/invalidation-publication-state-machine.svg) · [Read the study](../MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md)
+[![Zoom in](../assets/zoom.svg)](https://raw.githubusercontent.com/sepahead/pid-rs/main/assets/figures/invalidation-publication-state-machine.png) Each arrow in the top row goes from an input to a step that needs it. Here the check for the meaning of the result changed. The rule for acceptance and the publication now need review. The return arrows below show when to reopen the question. A new success leaves the earlier outcome on record. Other claims need review if they share the changed premise. [Original figure](../audit/formal/latex/figures/mathematical-workflow/invalidation-publication-state-machine.svg) · [Read the study](../MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md)
 
 ## How an earlier check avoided a circular dependency
 

@@ -1,8 +1,31 @@
 # Which results change a decision?
 
-For the 28 December edition see [the application order and the five
-additions](APPLICATIONS.md). The following record describes the earlier
-choice of mathematical results.
+## Current order and evidence
+
+The [current table](../../../README.md#ten-mathematical-results-and-the-decisions-they-support)
+starts with the limit on translation errors (G2). It applies to labels
+without assuming a sensor model. The next two entries separate a loss
+of distinctions in storage (G13) from the sign of a mean log score
+under a particular independence assumption (G10). Two results check
+what a computer reports (C5 and A13). The third-input bound (E2)
+then shows what a small sum can conceal. The last four entries
+concern permitted faults (J2), choice of information measure (G1),
+recoding (F7) and missing support (D6).
+
+The order gives more weight to a precise decision with a repeatable
+comparison on the same inputs than to effect size on a single table.
+The earlier list placed more weight on numerical checks. The current
+list gives storage and forecast decisions more space because it now
+includes explicit cases with the same summary and different costs.
+The [two shorter examples](../../../README.md#two-shorter-decision-examples)
+keep G5 and J5 available. This editorial judgement is separate from
+the [application order](APPLICATIONS.md) and from any claim of priority.
+
+The [proof and application map](DEPENDENCIES.md) identifies which
+other entries are needed for each derivation, what a test can decide
+completely and what still depends on the data or software.
+
+## Historical proposal of 26 December 2026
 
 26 December 2026. Retrospective reader navigation. Use the register by topic
 and the 94-row frozen selection with the proposed four additions in
