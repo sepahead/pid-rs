@@ -80,6 +80,7 @@ jobs:
             python $opt -I -S -B scripts/check-reader-examples.py
             python $opt -I -S -B audit/research/result-map/check.py --self-test
             python $opt -I -S -B audit/research/result-map/counts.py --self-test
+            python $opt -I -S -B audit/research/result-map/attribution.py --self-test
             python $opt -I -S -B audit/research/statement-proofs/records.py --self-test
             python $opt -I -S -B audit/research/recorded-imaging/printed.py
             python $opt -I -S -B audit/research/result-map/guide.py

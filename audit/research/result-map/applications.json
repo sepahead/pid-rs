@@ -1,4 +1,111 @@
 {
+  "answers": {
+    "Can a brain scan retain just one set of rank labels?": {
+      "MGW": "Compare the informative parts for rank labels, without a separate target.",
+      "PID": "Do two images group the same positions together?",
+      "pid-rs": "G2 bounds the best error from two means. Direct counts gave the translation. A different bound from entropies was tighter on all 150 original tables. Its small-error condition failed on all 36 tables for the other acquisition. G2 added no pass at a planned tolerance. This tests labels, with no measure of scanner accuracy."
+    },
+    "Can a reader recover a requested acceleration?": {
+      "MGW": "Pool records matching any one group of fields. For feedback, measure synergy.",
+      "PID": "When do readings give the whole answer?",
+      "pid-rs": "J6 compares what two explanations must both preserve. J7 gives a minimum code. J8 tests refusal. G8 explains zero synergy in the separate feedback test."
+    },
+    "Can a robot log replace one label with another?": {
+      "MGW": "Measure each label’s surprise beyond that of matching either label.",
+      "PID": "Which distinctions in event and position labels overlap?",
+      "pid-rs": "G2 guarantees at most 21 errors after one-to-one pairing. A bound from conditional entropies gives 37. The table gives 16."
+    },
+    "Can a spare sensor repair a false reading?": {
+      "MGW": "Pool records that match any pair of sensors.",
+      "PID": "Is a redundant sensor useless?",
+      "pid-rs": "J1 lists possibilities. J2 handles one bad field here. J6 tests whether two answers can give the same report. Majority vote works here. A joint failure can defeat it."
+    },
+    "Could a displayed tiny number be zero?": {
+      "MGW": "Subtract one nonnegative part from the other for each atom.",
+      "PID": "Which part of the total might vanish?",
+      "pid-rs": "C5 on exact products settles signs from integer counts. A13 gives upper and lower limits. Three disputed numbers were parts of atoms. One was a signed mean."
+    },
+    "Did a simulator preserve the spike trains?": {
+      "MGW": "Compare the informative parts for whole sequences or for one millisecond of activity.",
+      "PID": "Do the sent and received records group cases alike?",
+      "pid-rs": "G2 limits errors after renaming. It improved the limit for activity bits. At four threads it gave no useful limit for whole sequences. Counting exposed the copies."
+    },
+    "Do repeated rows count as new trials?": {
+      "MGW": "The empirical signed atom stays the same if every trial is copied equally often.",
+      "PID": "Is population synergy positive?",
+      "pid-rs": "D6 bounds the change in the mean. D7 uses a sampling model. Counts alone cannot distinguish 30,000 independent trials from 10,000 trials stored three times each."
+    },
+    "Do two brain measurements beat each one alone?": {
+      "MGW": "The shared mean was positive in every primary test table. The project also used the matching event to fit a forecast.",
+      "PID": "What do two signals share about the picture?",
+      "pid-rs": "It scored the same pictures within each visit. G3 separates fitting error. G9 explains why fixed image dimensions add nothing within one person. Direct scores give the wins. The storage test asks what can be recovered."
+    },
+    "Does a better imitation steer better?": {
+      "MGW": "Use the informative part unique to each set of labels.",
+      "PID": "Which distinctions do the teacher and the trained rule share?",
+      "pid-rs": "G2 turns the means into an error limit for training. G14 tests the ranking. G15 compares error costs. Counting selected the same rule here."
+    },
+    "Does an extra sensor improve the forecast?": {
+      "MGW": "In the later office file the carbon dioxide term and synergy nearly cancel.",
+      "PID": "What do carbon dioxide and motion add to light?",
+      "pid-rs": "G4 on ideal gain and G3 on fitting error are classical. The project compared fitted losses. G5 shows why synergy alone cannot rank sensors."
+    },
+    "Does audio help a simulated drone?": {
+      "MGW": "Five terms account for the gain about entry into a volume. The audio term alone misses part of it.",
+      "PID": "How does audio help in combination with vision and radar?",
+      "pid-rs": "The project compared targets on the same 64 simulated cases. G9 needs one fixed target per comparison. Direct counts give the eight misses. These are offline tests."
+    },
+    "Does pooling help with a parity target?": {
+      "MGW": "The sign of the shared term compares the pooled forecast with the overall rate.",
+      "PID": "Can sharing make the observed answer less likely?",
+      "pid-rs": "G10 classifies families of rules if removing any input leaves the target independent of all remaining inputs together. Direct counts solve each case."
+    },
+    "Forecast the next calcium measurement": {
+      "MGW": "In 12 test tables with only one input pair, all empirical information values vanished.",
+      "PID": "What does an older reading add?",
+      "pid-rs": "The pair still improved loss on all 12 because the training probabilities differed. G3 explains the fitting effect. G4 concerns ideal forecasts. The 5,224 test windows reuse 653 times from one animal. Calling ties high gave 789 pair errors."
+    },
+    "How should a controller handle faulty readings?": {
+      "MGW": "Use the union of matches on triples or pairs.",
+      "PID": "What can different groups of sensors report in common?",
+      "pid-rs": "J2 identifies all rows within the allowed number of changes. J3 gives the mean gain in log score on clean rows. The project scored fitted forecasts under faults separately."
+    },
+    "Neuron simulation by Shai and colleagues": {
+      "MGW": "For ranges 100 inputs wide, four positive terms outweigh the negative one for the bit alone.",
+      "PID": "Where does the extra information about firing appear?",
+      "pid-rs": "E2 bounds the sum of the five absolute values. The project tested prediction by holding out whole input levels. Counts alone give the class scores."
+    },
+    "Robot wrist forces and torques": {
+      "MGW": "The signed terms can cancel. A separate test copies one input into the target.",
+      "PID": "What does each trend tell a reader about the event?",
+      "pid-rs": "C11 tests the signs. Exact products showed that probabilities changed on all five tasks. G8 handles two inputs with a copy. E5 explains the cancellation with a constant middle input."
+    },
+    "Should a neuron or an alarm use a second signal?": {
+      "MGW": "The shared event can give positive synergy even when the first input predicts perfectly.",
+      "PID": "Does synergy justify a second signal?",
+      "pid-rs": "G1 bounds the difference from the BROJA comparison for binary signs when reversing all signs preserves probabilities. Direct losses give the purchase decision."
+    },
+    "Storing fewer sensor values": {
+      "MGW": "Compare the 18 signed means at the same three input positions before and after decoding.",
+      "PID": "Can a fixed total hide a change in its parts?",
+      "pid-rs": "F7 bounds the sum of absolute changes from below. The project also compared costs and refitted forecasts. G3 explains the fitting effect."
+    },
+    "Two cameras and sound": {
+      "MGW": "A pooled forecast needs a separate calculation. The best forecast on each received subset needs no PID.",
+      "PID": "Which information survives missing deliveries?",
+      "pid-rs": "J5 and its extension to groups weight the available information by delivery probabilities. No control gain was measured."
+    },
+    "What must a sensor send?": {
+      "MGW": "The event that matches either reading selects training rows for the stored estimate.",
+      "PID": "What do the two readings share about the next high signal?",
+      "pid-rs": "The study added one count per outcome, rounded the estimate and tested each pair's action. G13 gives a separate reason to test storage. The fish counts give the result."
+    },
+    "Which three sensors should the system use?": {
+      "MGW": "No MGW calculation is needed for this decision.",
+      "PID": "Can the most useful group include weak inputs?",
+      "pid-rs": "The project checked each subset. G9 gives the ideal gain at one step. All six greedy orders missed the triple that determines the target."
+    }
+  },
   "applications": {
     "Can a brain scan retain just one set of rank labels?": [
       "G2"
@@ -96,7 +203,7 @@
   "cases": {
     "Can a reader recover a requested acceleration?": {
       "heading": "Recovering a flight command",
-      "sha256": "3e7746e573bc9f3565ca890d849b1f2d807d698648704f50c4ab2abfc1de2b4d"
+      "sha256": "65cf5f1551b1d7f1592a17e186209ecded40f68f5dc7c6aeb043a53bbf7304f2"
     },
     "Can a robot log replace one label with another?": {
       "heading": "A worked example with 47 robot transfers",
@@ -108,31 +215,31 @@
     },
     "Did a simulator preserve the spike trains?": {
       "heading": "Checking the arrival of neural spikes",
-      "sha256": "f2377b786ad0ca41e27f9b4e0206e61cce2c898a788302c74c1c161c1f8e1892"
+      "sha256": "9e1b59fffa02760af3ea83dad25194e6e5c5af6b61734ad684f5c1a6ac0f2ad5"
     },
     "Does a better imitation steer better?": {
       "heading": "Teaching a drone to hold position",
-      "sha256": "6e839ca96bbeee504da8b6a251249be94ec24f1dcaab69072c0b23fc3b64cd7e"
+      "sha256": "381fffc327ac20b3398fafe53b4eee6894e05b93aaf4a9f531c6314092792a9c"
     },
     "Does an extra sensor improve the forecast?": {
       "heading": "Deciding whether to add a sensor",
-      "sha256": "ea782889908ffe02f53768a36833275dcc7e1c2d176e5ccc985e54e361234961"
+      "sha256": "c38ec399a0c9cff176a018606450316fcd0a39b22632d88b47ea1fa0207604db"
     },
     "How should a controller handle faulty readings?": {
       "heading": "Allowing faulty office sensors",
-      "sha256": "7da76b7e3cb00fbf836ae748b57a3d692e858cf378257cda1553d1da9724d387"
+      "sha256": "0c0abf1438f3c11df1b7cf3867a80ff49e661ca9c824da12d56283fc3db35c81"
     },
     "Neuron simulation by Shai and colleagues": {
       "heading": "Recording one more stimulus bit",
-      "sha256": "9ddc38311297e0f8535f28e5c6aa219f5ee69c5882188032d23a3a42af711d67"
+      "sha256": "b44896363d2b14ef2b7d6d74f4c2ad8f65aaf0155bc6d809f0ef6c304f882b9d"
     },
     "Storing fewer sensor values": {
       "heading": "Reducing storage for a sensor pair",
-      "sha256": "bdb3f8c596062ffae9763f48f0311fb77700b811233153209b3b61ee8edcdea5"
+      "sha256": "939c29662092f5cd52d374e0889a00b4196b9aabcfa912cd7699a19cfda66505"
     },
     "What must a sensor send?": {
       "heading": "Rounding a forecast of neural activity",
-      "sha256": "8d8068f0a3eeb7e65a291385eb0ad85ebbdf3a63dc2f3c1d2e906ea5d76519ca"
+      "sha256": "d08174142f31532159f4c80931d652c25f9fa6e9a042f3920ec436b7910b2e48"
     }
   },
   "contribution": {
@@ -244,7 +351,7 @@
       "#what-the-mathematical-examples-establish"
     ]
   },
-  "entry_sha256": "92da890aa0b526fff6b8231e5abe6811135321a4719a7d72873ea6f02a287ed5",
+  "entry_sha256": "db9fb00b9dc84802dede957ace63e4fe654c0b5726295005bea588f0d622447a",
   "explain": {
     "A13": [
       "A9",
@@ -289,7 +396,7 @@
       "J4"
     ]
   },
-  "intro_sha256": "d1fdadf1da292e493d2d6a250e014bf14d8d08a48716a66f5a2abec454646774",
+  "intro_sha256": "a0cb17b57747b29ff4909421da78cc00c96f235698152257b54572e181cd1f23",
   "links": {
     "A13": "#5-when-do-shorter-calculations-decide-the-sign",
     "C11": "MATHEMATICAL_RESULTS_GUIDE_CURRENT.md#exact-signs-from-a-supplied-two-source-count-table",
@@ -366,27 +473,27 @@
     "Two cameras and sound"
   ],
   "table_sha256": {
-    "Can a brain scan retain just one set of rank labels?": "7c971e0b98f6582e2a808c74c4c1ff6694fb1b26d889fb1deafef6ad92d3f11c",
-    "Can a reader recover a requested acceleration?": "9f930fabe93269330fb24df5e431b04493986c85214e6493026f3d0d36c130c0",
-    "Can a robot log replace one label with another?": "732d5b783d952c3be64d51be8faa630ea6935f1bbb4e78a5f0e6931b9c26347d",
-    "Can a spare sensor repair a false reading?": "a7f827be627b100a6ee23198cac2d2f6b6274af6b4be6e29309fd73bbb7a4938",
-    "Could a displayed tiny number be zero?": "850cf9b5b329a0ec63cbbb7ece32b23a58d1f1c31bffd2b60cc478a6d9167d11",
-    "Did a simulator preserve the spike trains?": "7705180e651c968b1eff116ea5805be7437486f49f0dc65b01fbebb935de86c8",
-    "Do repeated rows count as new trials?": "f340ff45b3f7bb856df15c2e18a614e28c28ddaad97475cf99786a5fc960a37c",
-    "Do two brain measurements beat each one alone?": "870ccf5c37d95d4a71bf21bc8d6c5d87fb3ae17a3d073713781755f2a4c75745",
-    "Does a better imitation steer better?": "99631e34604ee889a10aba355c6af41bc13d605c5e18a679ae5c4c88a1a93114",
-    "Does an extra sensor improve the forecast?": "e0ef600d6eb71e242973fd972bc5b7b5e4dcbe0292a11555201026db76fe8a3b",
-    "Does audio help a simulated drone?": "5c00cbc3f727e825e7398bace24e7e8b1eed58f0c3898e17a93e284d4f53e96f",
-    "Does pooling help with a parity target?": "3cf1c0a8e11a74003714e98ed45151a174f9dec74d24fc448cdf276f1b6b80d5",
-    "Forecast the next calcium measurement": "be6ab34c79a5aaa4e577e7206608cdad6fbf903dd2ae30cebd765c4cf35cf7be",
-    "How should a controller handle faulty readings?": "6b8615c4b34fa94d4f6d439625ee9bd00f4509cf13cca802006a73ad10b0cd27",
-    "Neuron simulation by Shai and colleagues": "1400a8555012787b4518ba1a96b58164fe78e0ef0177d84beb9623fe564ebc86",
-    "Robot wrist forces and torques": "930c99c9fc926b0801358eeedb5a887e6007d575810e3389cf034a1f5576786f",
-    "Should a neuron or an alarm use a second signal?": "583c5c5b6be5be6ff4c373a068477d5f2624b4d8ea935ddd54d36bd366fbea08",
-    "Storing fewer sensor values": "e4a431025fce5c2fbc6f236de627a128272d34e8f7621b0d69e2ce3054754e46",
-    "Two cameras and sound": "6a15ee5ec1667ec9e90bb336947f9d7ea85cd0e5e38ece62e0a4ca6ce4eca67c",
-    "What must a sensor send?": "a8bcbc54dc224f6b67f7aac335c114de15de50f65618655fd2739db9ae968a0e",
-    "Which three sensors should the system use?": "40b0dcacd53f2e89323f0a310905e9e02fca587bfa1b8483a8fef36199337667"
+    "Can a brain scan retain just one set of rank labels?": "b4adfb2307fd06b47f15649d3efc1536fc1c5734c290eb77f126e3363495c75a",
+    "Can a reader recover a requested acceleration?": "f25498315c8e7ce467997363b8b5970f5e2de47fa1992a24dd2b32589cb236da",
+    "Can a robot log replace one label with another?": "b6bed7f098bad3d5f7471d78d6a5cd9ef83fa4bd6cbf3d4d29d359b0777d2446",
+    "Can a spare sensor repair a false reading?": "4e3744116fb2d65cd2f52997fea10a0b6547db2e1aeed4a825d3be4455efc33b",
+    "Could a displayed tiny number be zero?": "07cd758b64db1fd0d516cf7f004954a24d8a21b9114257a18f9dee9de3822f52",
+    "Did a simulator preserve the spike trains?": "d3e89b60567d29b25a81f3d6801e37e1285dcdb7b6385f2028303e6cad2ee4f9",
+    "Do repeated rows count as new trials?": "d9472afdd82557a1938032076949be96977beb15a8e42a2792bd648e6100d895",
+    "Do two brain measurements beat each one alone?": "eb58acb8d61d7a26e7e0f77ced2b1683cc8ad78636b4f39284118844a9e8a88d",
+    "Does a better imitation steer better?": "ab35f4b5b393ef8be84acfec1e5c2104707049838ca0d23b09b2ae9490c7dd26",
+    "Does an extra sensor improve the forecast?": "eb53736913e2e3a2442d4cb1a053cd8a3bbabbdba793a683e06f6b3639d88d94",
+    "Does audio help a simulated drone?": "6a969eeb7d7ae57a31712d7abad7c4153d39a799c0913003274912106ec30500",
+    "Does pooling help with a parity target?": "729072185ba0b8b58bfa723d28dc7689156b5f0d034ce091e42f7fc890ca503c",
+    "Forecast the next calcium measurement": "410aa6831d85d681317f3d8f68ffbc70d6df52c698606c4fa5e7116f01119a7d",
+    "How should a controller handle faulty readings?": "30141a7091c0656bae4c9178635d18dafaa590ac97d3e5f8398ee491e8affa31",
+    "Neuron simulation by Shai and colleagues": "81d8096a7d6dd5fdd90ccae0db4425ef6f94ac72e5b73498b1d2b55f758b0459",
+    "Robot wrist forces and torques": "30e7eaf3efec771045fcefbe64a94ac265395a6af0db206af5c3bfb0f869fca2",
+    "Should a neuron or an alarm use a second signal?": "7501ea8dd1b9fe1a9c6e2a8d2e3952d91007185f63ce49af06f21236742b5a15",
+    "Storing fewer sensor values": "737cf47ad7cb448ac196584527b90ff095087dcaf01542dadd81b0d2682ffe25",
+    "Two cameras and sound": "2298c7bbc4e1f27b0fa1f14531837569a7a7cc6fec9f797b86f5f4fb554531f5",
+    "What must a sensor send?": "e5bed10a1c92054df0923941543d7b143773554bb21a9e9a2212fe844b0e5f5e",
+    "Which three sensors should the system use?": "de389d562d1eda8098dbf06ed292ff08159de5c0defcc8eaa6d2d9abeaffb14d"
   },
-  "tools_sha256": "9a164d8a3bba75f41fb7c6eb074bfa425bc94142843264247b57d2c2fb5347b9"
+  "tools_sha256": "a05a20fbf12c1893b0295a29902794c8f9c24eb5585f95a62597c58adeb29272"
 }

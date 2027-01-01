@@ -1,8 +1,8 @@
 # Which applications changed a decision?
 
-Sepehr Mahmoudian · 29 December 2026. Cite the exact commit and the
+Sepehr Mahmoudian · 1 January 2027. Cite the exact commit and the
 [software](../../../CITATION.cff). The [ten applications](../../../README.md#ten-applications-in-order-of-practical-importance)
-rank uses. The [ten mathematical results](../../../README.md#ten-mathematical-results-and-what-they-let-us-decide)
+rank uses. The [ten mathematical results](../../../README.md#ten-mathematical-results-and-the-decisions-they-support)
 rank explanations. A result can contribute to several applications. A
 decision can need several results. The [21 questions](applications.json)
 are a reading list. They do not measure the number of independent studies.
@@ -13,20 +13,48 @@ could have given that summary. If those tables require different actions,
 a better explanation of the same summary cannot fix the problem. Keep another
 field or accept that some answers are unknown.
 
-## What came from the method?
+<a name="what-came-from-the-method"></a>
 
-In partial information decomposition (PID), several inputs can give
-information about the same target. For finite labels, [Makkeh, Gutknecht and
-Wibral](https://arxiv.org/abs/2002.03356v5) pool rows that match at least
-one specified group of inputs. Count a row once even when both groups
-match. Compare the probability this pool assigns to the observed target
+## What did partial information decomposition contribute?
+
+[Williams and Beer](https://arxiv.org/abs/1004.2515v1) gave a framework for
+sharing out the mutual information between inputs and a target. The target
+is the quantity to explain. Two inputs can share information. Each can
+also give some information of its own. The remaining part, called synergy,
+belongs to their joint use. The framework needs a definition of sharing
+to give these parts numbers. The [opening example](../../../README.md#what-did-pid-contribute)
+uses a room with two sensors.
+
+## What did Makkeh, Gutknecht and Wibral contribute?
+
+For finite labels, [Makkeh, Gutknecht and Wibral (MGW), equations
+6–8, 13 and 15](https://arxiv.org/abs/2002.03356v5) define the following
+method of partial information decomposition (PID). At a given observation,
+a group matches if all of its inputs match. Pool rows that match at least
+one group. Count a row once even when several groups match. Compare the probability this pool assigns to the observed target
 with its frequency in the whole table. The natural logarithm of their
 ratio gives the local shared information in nats. Its mean gives the
 improvement in average log loss over that constant forecast on this law.
 A log loss is minus the natural logarithm of the probability of the answer.
 A lower value is better.
 
-This calculation alone can settle a question about a probability forecast.
+The shared term compares probabilities under one law. A forecast fitted
+on earlier rows can give a different probability. The law also gives
+another quantity. The surprise of a match is minus the logarithm of its
+probability. The informative part uses this surprise on all rows, with
+no target required. The misinformative part uses only the rows with the
+observed target. Their difference gives the signed term above.
+
+## What did pid-rs add?
+
+The [ten ranked applications](../../../README.md#ten-applications-in-order-of-practical-importance)
+and eleven further examples name each contribution. See the [questions and checks](../../evidence/application-contributions-2027-01-01.md).
+The [register](applications.json) gives the same three answers for each
+question under `answers`. The [recount](attribution.py) checks numerical
+examples for the first ten. The continuous functional and estimator have
+[separate assumptions](../../../reading/methods.md).
+
+The MGW calculation alone can settle a question about a probability forecast.
 It does not tell a reader when to act, which recorded fields could be wrong,
 or how the action changes the next input. Each link below identifies the
 extra reasoning, the plain comparison and what the evidence leaves open.
@@ -37,10 +65,10 @@ all previous work.
 ## What determined the order?
 
 The review started with 18 questions in the earlier selection at
-`ffb2168bca9fc6683349d9621639403dee51800f`. We included three more.
+`ffb2168bca9fc6683349d9621639403dee51800f`. The new list adds three.
 They concern a requested acceleration, a rule trained on neural spikes
-and a translation of robot labels. We retained the original questions,
-including negative results. We considered the evidence before ranking.
+and a translation of robot labels. The list retains the original questions,
+including negative results. The evidence was available before ranking.
 The order is a retrospective judgement. It does not estimate an effect
 across fields. The [old selection](RANKING.md) explains the separate
 mathematical choices.
@@ -53,15 +81,19 @@ mathematical choices.
    for the stated 186 inputs. [J8](SCOPE.md#j8) covers the decision to
    refuse. A different encoding fits in five bits. Keeping the last five
    bits fails. With no added label, compare 1,062, 749 and 728 refusals on
-   the same 2,520 imposed substitutions. The full test avoided 21 more
-   refusals than the count test. Direct enumeration suffices. Use the
+   the same 2,520 attempted substitutions per release. Of these, 1,073
+   changed values and 369 changed requests. There were 120 distinct
+   reports. The full test corrected 21 wrong requests that the count
+   test refused. A further restriction to the recorded histories and
+   preceding steps left 564 refusals. Direct enumeration suffices. Use the
    intact recordings when possible. The simulator logs showed no such
    substitution. There is no estimate of the field failure rate.
 
    **Which fields are worth saving?** In a [second experiment](../wrist-command/FEEDBACK.md)
-   the commands reach two simulated worlds. We asked which of two feedback
-   links were on. With the input known, a reader using one fixed side
-   misses at least 12 of 40 settings. A reader using both misses ten.
+   the commands reach two simulated worlds. The question concerns which
+   of two feedback links were on. With the input known, a reader using one fixed side
+   misses 12 or 14 of 40 cases. A reader using both misses ten. Of 1,024
+   tables that select one side from the input, 128 also miss ten.
    Recording the two switches directly would remove the uncertainty.
    [G8](SCOPE.md#g8) explains why the shared-exclusions contribution for
    information available only together is zero in every case. The more
@@ -73,11 +105,12 @@ mathematical choices.
    [Testing each rule in control](../spiking-readout/RESULTS.md) gave a
    practical reason to change the test for selecting a rule. The
    [G2](SCOPE.md#g2) bound and counting imitation errors selected the
-   same rule here. [G14](SCOPE.md#g14) gives a case where they disagree.
+   same rule here. Maximising mutual information also gave that rule.
+   [G14](SCOPE.md#g14) gives a case where they disagree.
    With gaps, the rule that imitated better on the same recorded inputs
    tracked position less well when it drove the simulation. A sign rule
    did better on position. [G15](SCOPE.md#g15) shows why the prices and
-   the way we average errors matter. The simulation tests the controller.
+   the choice of average matter. The simulation tests the controller.
    The proof alone cannot do so.
 3. **Choose a storage format.** In [the fish study](../recorded-imaging/README.md#one-larval-zebrafish)
    27/58 rounds to zero and 104/201 to one at whole precision. Both round
@@ -88,18 +121,23 @@ mathematical choices.
    predict those frequencies. Transmit the action bit if the costs and
    action never change.
 4. **Allow an unknown error.** On [office rows with imposed faults](../fault-tolerant-shared-exclusions/EXPOSITION.md),
-   [J2](SCOPE.md#j2) gives the possible inputs. Each contributes once
-   to the tested forecast. Counting differences gives the same set. The
+   [J2](SCOPE.md#j2) gives the possible originals under a limit on
+   the number of fields that can change. Matching rows enter once each.
+   Counting differences gives the same set. A particular fault mechanism
+   can exclude some of those originals or give them different weights. The
    reader knew how many fields were selected, even if a selected value
    stayed unchanged. Gains in 39 of 40 comparisons with simple rules
    coexist with losses in nine of 16 comparisons against rules that use
    more of the failure mechanism. All four worst cases favoured the
-   constant forecast. These comparisons reuse rows.
+   constant forecast. These comparisons reuse rows. The win counts use
+   the complete average. The published block intervals use the earlier
+   20 draws per row.
 5. **Check a spike delivery.** A [four-thread exchange](../partition-agreement/README.md)
    left 250 distinct trains from 1,000 different inputs. Giving each
    received name one original name can recover at most 250. Totals alone
    hide the scale of the loss. G2 adds a bound on disagreement for
-   activity bits. Counting groups is stronger for the whole trains here.
+   activity bits. G2 uses only informative terms, as in ranks 2 and 6.
+   Counting groups is stronger for the whole trains here.
    The result concerns the tested run.
 6. **Translate robot labels.** A [robot transfer](../partition-agreement/robot/RESULTS.md)
    has both an event label and a location label. On the 47 retained
@@ -110,12 +148,15 @@ mathematical choices.
    new transfers.
 7. **Resolve a tiny displayed value.** The [exact product](SCOPE.md#c5)
    and the [interval check](../component-bounds/README.md) test arithmetic.
-   All four residues were zeros. The fourteen tables consist of two
+   All four residues were exact zeros. Only one was a signed mean.
+   The other three were components of atoms. The fourteen tables consist of two
    office tables and twelve room tables. They overlap. All four residues
    came from the room. Certifying a sign and estimating the size of a
    component to a specified tolerance are different tasks.
 8. **Store a stimulus detail.** In the [neuron simulation](../dendritic-stimulus-resolution/README.md)
-   we tested the extra bit at three resolutions. At width 100 the best
+   [Kay, Schulz and Phillips](https://doi.org/10.3390/e24081021) had already
+   applied five two-input methods to the simulation. The project tested
+   an extra comparison bit at three resolutions. At width 100 the best
    action on the whole table of 651 settings still got 486 right.
    Log loss improved in the two tests that left out entire input levels
    while the number correct fell with ties called low. At width 50 both
@@ -131,7 +172,11 @@ mathematical choices.
     log loss in the office and a higher one in the room after refitting.
     In the office even the lower overall loss hid a higher loss on occupied
     rows. Counting by outcome reveals that cost. [F7](SCOPE.md#f7) concerns the change
-    of the terms. It makes no promise about a fitted predictor.
+    of the terms. On the office test days a simpler bound gave the same
+    limit of 0.291415 nats. The actual change was 0.582280 nats. Keeping
+    both original pairs cost only three more bytes than merging the
+    mixed pairs in the tested format. A bound on changes in the atoms
+    gives no guarantee for a fitted predictor.
 
 ## What the shorter list would hide
 
@@ -146,7 +191,7 @@ or the information supplied to the comparator changes.
   [Rank labels in images from the same scan](../recorded-imaging/quantitative/README.md)
   can translate well. In [a change of acquisition](../recorded-imaging/quantitative/transfer/README.md)
   the error rose above half on the covered positions. The two people
-  who supplied the scans limit generalization. The earlier entropy bound
+  who supplied the scans limit generalization. A later calculation from entropies
   was tighter than G2 in all 150 original tables. These measurements do
   not justify a change of scanner or clinical procedure.
 - **Other classifications.** On the [fish windows](../recorded-imaging/README.md#one-larval-zebrafish)
@@ -228,21 +273,23 @@ The five entries below group several checks by the question they answer.
   answer on a list is weaker than being able to recover it. The list
   can contain other answers.
 
-We classed J6 as a theorem about all models with the stated freedom
-to fill missing fields. We used propositions for the four narrower
+The register classifies J6 as a theorem about all models with the stated freedom
+to fill missing fields. It uses propositions for the four narrower
 results, including the sharp minimum in J7. Calling that minimum a
 theorem instead would change the table of names without changing the
 proof. These five additions to the map have different subjects. They
 are not five claims of historical priority.
 
-## How we challenged the selection
+<a name="how-we-challenged-the-selection"></a>
+
+## Which alternatives did the review consider?
 
 Two separate advisory reviews examined the five additions. Both kept
 them. One considered the sharp J7 result a possible theorem. The
 classification above uses the specificity of its model. A separate pair
 of reviews of the applications agreed on the first two choices. One
 ranked the fish storage result third and the other preferred the fault
-study. We put storage first of those two because its practical failure
+study. Storage ranks first of those two because its practical failure
 needs no assumed fault frequency. One reviewer favoured the sampling
 and greedy-selection examples and the other favoured the imaging case.
 The shorter list keeps the recording studies with a direct coding or
@@ -262,7 +309,7 @@ the failed learner. A list of only formal results cannot show a
 controller acting. A list of only deployments would lose the exact
 counterexamples. Ordering by the apparent need for PID can hide a
 simpler count. An unranked catalogue retains breadth but gives little
-guidance about where to start. We kept that catalogue with a shorter
+guidance about where to start. The guide keeps that catalogue with a shorter
 decision list. Matched trials of actual decisions, new counterexamples
 or evidence that a simpler rule answers the same question can change
 this order.
@@ -285,7 +332,9 @@ questions asked in the review. Counting questions supplies no evidence.
 | Interpretation | Estimation, prediction, mechanism, physical identifiability, transfer. Separate simulation from observation. |
 | Publication | Source location, figures, print, executable examples, earlier failures. Retain the version and limits of each claim. |
 
-## Which errors did we find?
+<a name="which-errors-did-we-find"></a>
+
+## Which errors did the review find?
 
 **A wrong claim could pass a link check.** At
 `51b6029b5db0611a3a50f72113d496141ba24ceb` the reader check linked

@@ -25,9 +25,10 @@ SOURCES = {
     A: "04daace1ceed0ab581590f34e75e234ad3633bc52e30fb3cfa4488d9f2e31968",
     B: "a69543df63e3dc3471398de1386e466b8d059b8b37144130df1039838aa2e2b3",
 }
-WORKFLOW = "6fe356240405cd1f86d631e8cde3bb473a8e9d736913906cb20817b77bb15ae6"
+WORKFLOW = "caef6fe4e158eb50103b7814f56bb5bf7c7672c8eefa488ec6a01ec91df23ce1"
 REQUIRED = (
     "statement-proofs/records.py --self-test",
+    "result-map/attribution.py --self-test",
     "recorded-imaging/printed.py",
     "result-map/guide.py",
 )
@@ -134,7 +135,7 @@ def instructions():
         ("proof command", "statement-proofs/replay"),
         ("unreviewed workflow", "set -euo pipefail"),
     ]
-    need(len(removals) == 14 and len(REQUIRED) == 3, "workflow control inventory")
+    need(len(removals) == 14 and len(REQUIRED) == 4, "workflow control inventory")
     for reason, drop in removals:
         reject(reason, workflow, text.replace(drop, ""))
     omitted = text
@@ -145,7 +146,7 @@ def instructions():
             reject("guide command " + name, workflow, text.replace(line, value))
     reject("guide command " + REQUIRED[0], workflow, omitted)
     print(
-        "Workflow source, 27 direct imports and 24 adverse changes checked. No Lean execution here."
+        "Workflow source, 27 direct imports and 27 adverse changes checked. No Lean execution here."
     )
 
 

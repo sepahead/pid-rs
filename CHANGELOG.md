@@ -7,6 +7,23 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- [Detect an unusable Python cache in two self-tests](audit/evidence/adjacent-cache-2027-01-01.md).
+  The earlier checks could pass with an invalid cache header. They
+  now compare direct execution with a directory that must read the
+  same cache. Register the observed CPython 3.15 format. The earlier
+  failures and the scientific scope of each check remain unchanged.
+- [Separate the contributions in 21 applications](audit/evidence/application-contributions-2027-01-01.md).
+  The reader can now see the general question, the role of categorical
+  shared exclusions and the project result together. Correct the opening
+  example about choosing a history. One side selected by input can equal
+  the two-history result. Separate possible original records from those
+  allowed by a particular fault mechanism.
+- [Check the ten ranked examples](audit/research/result-map/attribution.py)
+  from sixteen retained inputs. Compare the three visible answers in
+  each row with the [register](audit/research/result-map/applications.json).
+  Cover the numerical tests in the reader workflow. The 103 selected
+  statements and their formal scope are unchanged.
+
 - [Require active comparisons of Rust interfaces](audit/evidence/interface-and-merge-checks-2026-12-31.md).
   The earlier policy skipped all 253 rules in each of 70 available logs.
   Check both libraries against the recorded source. Require the exact

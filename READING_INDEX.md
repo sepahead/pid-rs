@@ -17,6 +17,11 @@ Select **Zoom in** below a diagram to open a large image. For drawings in a pres
 Choose an [application](README.md#what-worked-in-applications) or one of
 [ten results](README.md#ten-mathematical-results-and-the-decisions-they-support).
 The [ranking criteria](audit/research/result-map/RANKING.md) explain the order.
+The [contribution review](audit/evidence/application-contributions-2027-01-01.md)
+distinguishes the question about shared information, the published method
+and the project result. [All 21 answers for readers](README.md#what-worked-in-applications)
+· [Register for programs](audit/research/result-map/applications.json)
+· [Repeat the ten numerical comparisons](audit/research/result-map/attribution.py)
 The [evidence by statement](audit/research/result-map/SCOPE.md) gives the limits
 of each check. Use the [worked formal examples](audit/research/result-map/USES.md)
 to compare the statements that passed with the changes that failed.

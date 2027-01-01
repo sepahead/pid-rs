@@ -1,8 +1,23 @@
 # Session handoff for pid-rs
 
-Updated 31 December 2026 by project date. Start with the [reader guide](README.md), the [current results](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) and [instructions for contributors](AGENTS.md). Use the [method catalog](METHODS.md) for definitions and the [assurance registry](audit/evidence/assurance-registry.json) for decisions about specific claims.
+Updated 1 January 2027 by project date. Start with the [reader guide](README.md), the [current results](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) and [instructions for contributors](AGENTS.md). Use the [method catalog](METHODS.md) for definitions and the [assurance registry](audit/evidence/assurance-registry.json) for decisions about specific claims.
 
 ## Start here
+
+Read the [application review](audit/evidence/application-contributions-2027-01-01.md).
+The [21 decisions](audit/research/result-map/APPLICATIONS.md) now distinguish
+the general question, the role of categorical shared exclusions and the
+work done in pid-rs. The opening examples use finite labels. Check the
+match rule, the role of any target and the direct alternative before
+changing the [answers](audit/research/result-map/applications.json).
+Run the [reader and study checks](scripts/README.md#reader-guide) in both
+Python modes. Keep the 103 selected statements separate from these
+uses. No formal check has gained scope from a change of wording.
+
+Read the [cache control correction](audit/evidence/adjacent-cache-2027-01-01.md).
+Both active Python self-tests must now demonstrate a working cache.
+The December failure on CPython 3.15 remains on record. The repair
+does not extend the historical KSG checks.
 
 Read the [interface, merge and proof checks](audit/evidence/interface-and-merge-checks-2026-12-31.md)
 and [commands](scripts/README.md#which-code-and-which-history).
@@ -13,8 +28,8 @@ Use the [attempt table](audit/evidence/interface-and-merge-checks-2026-12-31.tsv
 to separate historical observations from unavailable logs. Check Linux and
 macOS evidence separately. A Python control suite cannot replace a Lean replay.
 
-Read the [source and verification corrections](audit/evidence/verification-and-packages-2026-12-30.md)
-first. The [attempt register](audit/evidence/verification-and-packages-2026-12-30.tsv)
+The [source and verification corrections](audit/evidence/verification-and-packages-2026-12-30.md)
+explain the earlier failures. The [attempt register](audit/evidence/verification-and-packages-2026-12-30.tsv)
 ends at the pre-repair history. Check the exact published objects and
 their own workflow runs. The combined study job failed on two earlier
 main pushes. The historical policy-text self-test could skip its input.

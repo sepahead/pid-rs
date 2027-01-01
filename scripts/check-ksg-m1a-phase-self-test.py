@@ -71,6 +71,7 @@ PYC_MAGIC_BY_MINOR = {
     (3, 12): bytes.fromhex("cb0d0d0a"),
     (3, 13): bytes.fromhex("f30d0d0a"),
     (3, 14): bytes.fromhex("2b0e0d0a"),
+    (3, 15): bytes.fromhex("520e0d0a"),
 }
 
 
@@ -101,7 +102,7 @@ class PolicyEntry:
 
 
 def malicious_adjacent_cache_payload() -> None:
-    """Payload embedded in an unchecked-hash cache; it must never execute."""
+    """Only the separate directory control may write this marker."""
 
     with open(  # noqa: PTH123 -- intentionally self-contained hostile bytecode.
         "adjacent-pyc-executed", "wb"
@@ -339,6 +340,48 @@ def write_exclusive(path: Path, raw: bytes) -> None:
         os.close(descriptor)
 
 
+def confirm_cache_is_readable(
+    source: Path, cache: Path, expected: bytes, request: bytes
+) -> None:
+    """Check that the direct-script test used a working cache."""
+    folder = source.parent
+    marker = folder.parent / "adjacent-pyc-executed"
+    require(
+        cache.parent == folder / "__pycache__"
+        and cache.name.startswith(source.stem + ".")
+        and stable_source(cache) == expected
+        and not os.path.lexists(marker),
+        "direct checker fixture changed or used the wrong cache location",
+    )
+    # A directory entry point looks up __main__ with the normal import
+    # rules. Keep the two files, the cache suffix and the interpreter flags.
+    source.rename(folder / "__main__.py")
+    control = cache.rename(cache.with_name("__main__" + cache.name[len(source.stem) :]))
+    try:
+        result = subprocess.run(
+            [*PYTHON_CHILD_PREFIX, os.fspath(folder), "--self-test-vectors"],
+            cwd=folder.parent,
+            env=safe_environment(),
+            input=request,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            timeout=120,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError) as error:
+        raise SelfTestError(f"directory control could not run: {error}") from error
+    require(
+        result.returncode == 0
+        and result.stdout == b""
+        and result.stderr == b""
+        and marker.is_file()
+        and stable_source(marker) == b"unchecked hash cache executed"
+        and stable_source(control) == expected,
+        "directory control did not load the unchanged adjacent cache",
+    )
+    print("Direct file ignored the adjacent cache. Directory control read it.")
+
+
 def validate_adjacent_unchecked_hash_pyc_nonexecution(
     baseline_vector: bytes,
 ) -> None:
@@ -397,6 +440,9 @@ def validate_adjacent_unchecked_hash_pyc_nonexecution(
             and completed.stdout == PASS_OUTPUT
             and completed.stderr == b"",
             "adjacent unchecked-hash cache changed fixed direct-script execution",
+        )
+        confirm_cache_is_readable(
+            fixture_checker, cache_path, malicious_cache, baseline_vector
         )
 
 

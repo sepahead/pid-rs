@@ -4462,8 +4462,31 @@ For a statement's starting point, hash just that line. Check which
 definition supplies the starting point and what remains to be proved.
 The script checks the opening, the method and software limits, and
 the purpose of the extensions. It cannot validate the science behind
-a row. Its 80 changes include altering a win count, swapping two cases,
-misidentifying a method and removing a software warning.
+a row. The 97 controls include a changed win count, two exchanged
+cases, a wrong method and a missing software warning.
+
+The [reader](check-reader-guide.py) compares the three visible answers
+in each row with `answers` in the register. Use `PID` for the question
+about partial information decomposition. Use `MGW` for the role of
+Makkeh, Gutknecht and Wibral's categorical definition. Use `pid-rs`
+for the specific mathematical, statistical or software contribution.
+The `contribution` field retains the short classification from the
+earlier register. The text of each answer includes the visible link
+labels. The statement destinations and row bytes have separate checks.
+Read the [contribution review](../audit/evidence/application-contributions-2027-01-01.md)
+before changing these fields.
+
+The [application calculation](../audit/research/result-map/attribution.py)
+checks ten examples from sixteen retained inputs. It compares exact
+counts and products where possible. It also checks some rounded numerical
+results. The controls include altered input bytes and changes to individual
+values after reading the correct bytes. A new measurement, model fit or
+proof replay needs its own study command. For a separate, slower
+comparison, run `python3 -I -S -B audit/research/result-map/attribution.py --products`
+and repeat with `-O`. It tests all 930 cumulative products using a
+second ordering calculation. A control moves two terms in opposite
+directions while keeping the total fixed. The hosted reader uses the
+first command with `--self-test`. It does not run `--products`.
 
 ```bash
 for opt in '' -O; do
@@ -4474,6 +4497,7 @@ for opt in '' -O; do
   python3 $opt -I -S -B scripts/check-reader-examples.py || exit 1
   python3 $opt -I -S -B audit/research/result-map/check.py --self-test || exit 1
   python3 $opt -I -S -B audit/research/result-map/counts.py --self-test || exit 1
+  python3 $opt -I -S -B audit/research/result-map/attribution.py --self-test || exit 1
   python3 $opt -I -S -B audit/research/statement-proofs/records.py --self-test || exit 1
   python3 $opt -I -S -B audit/research/recorded-imaging/printed.py || exit 1
   python3 $opt -I -S -B audit/research/result-map/guide.py || exit 1
@@ -4544,6 +4568,15 @@ Require three passed examples and none ignored. Also run the publication, releas
 source checks for the change. Read the actual text and compare it with the
 primary sources. The [review record](../audit/evidence/reader-guide-2026-12-20.md)
 explains the scope. A valid link can still lead to an unsuitable conclusion.
+
+## Did the Python test actually present a usable cache?
+
+The two-source claim and the historical phase self-tests now compare
+the direct file and the directory that contains it. The direct file
+must ignore a compiled cache. The directory must read it. Both calls
+must complete. See the [failure, commands and adverse tests](../audit/evidence/adjacent-cache-2027-01-01.md).
+The registered CPython formats in these two tests cover 3.11 to 3.15.
+Keep separate version limits for the other tools.
 
 ## Which code and which history?
 

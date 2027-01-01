@@ -7,7 +7,7 @@ Start with the decision. For example, G2 can bound how often two sets
 of labels must disagree after the best change of names. A reader who
 must keep the names needs a different calculation. The examples below
 identify such changes of question. Use the [results guide](../../../MATHEMATICAL_RESULTS_GUIDE_CURRENT.md)
-for worked calculations, the [opening guide](../../../README.md#ten-mathematical-results-and-what-they-let-us-decide)
+for worked calculations, the [opening guide](../../../README.md#ten-mathematical-results-and-the-decisions-they-support)
 for the ten longer introductions and the [research map](README.md)
 for the counting rule.
 
