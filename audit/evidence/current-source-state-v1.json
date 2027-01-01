@@ -196,8 +196,8 @@
       {
         "git_mode": "100644",
         "path": ".github/workflows/ci.yml",
-        "sha256": "e7fa07cbe2163f0307fb84d11e6c78f2b3fdb98529212c92d7270a881975c517",
-        "size_bytes": 107499
+        "sha256": "6d009c393ab72296fd5517ff95b4fbf756b69403de8a6491d91e41711303531a",
+        "size_bytes": 107926
       },
       {
         "git_mode": "100644",
@@ -418,8 +418,8 @@
       {
         "git_mode": "100644",
         "path": "CHANGELOG.md",
-        "sha256": "91ff0197c15077e00285d01dbd6641bfb1e88b12bb72cd3b0a665c01df021614",
-        "size_bytes": 389511
+        "sha256": "59de79109172f096d5b847f7d722b952319bf666d7a94201a5e3950ff7549948",
+        "size_bytes": 390156
       },
       {
         "git_mode": "100644",
@@ -700,8 +700,8 @@
       {
         "git_mode": "100644",
         "path": "SESSION_HANDOFF.md",
-        "sha256": "b09004a4cd54b104cbebb2a288c6726e8456b45f002412097036c3c85ef7a446",
-        "size_bytes": 27849
+        "sha256": "df27b8f16566e44a5bf32d18071d10d26f3caa4c8ced3afc2c2a82d3bd4f5933",
+        "size_bytes": 28298
       },
       {
         "git_mode": "100644",
@@ -17481,6 +17481,12 @@
       },
       {
         "git_mode": "100644",
+        "path": "audit/evidence/workflow-inputs-2027-01-02.md",
+        "sha256": "735689775a71ad545aaa7c9dcb71e563ebad3c5cf6d2c7f65b5926ecf04ee063",
+        "size_bytes": 8270
+      },
+      {
+        "git_mode": "100644",
         "path": "audit/evidence/workflow-pdf-aggregate-resource-failure-2026-09-13.md",
         "sha256": "bb74cd6156f05fd9d7c99bfcdb7d4de4c4e4ffe1252838d3917bf0092e3d9b38",
         "size_bytes": 4037
@@ -20398,8 +20404,8 @@
       {
         "git_mode": "100644",
         "path": "audit/formal/latex/mathematical-results-guide-current/edition.json",
-        "sha256": "e4418f0ac603d7cfba97095cdf76a478a280926d91ea91d2b0008e55ac9cf8e3",
-        "size_bytes": 1173302
+        "sha256": "c0c3d4b41b38f1dde6bf93190226c4b466bd0325312dd52804d5d72c3e10d9fe",
+        "size_bytes": 1173682
       },
       {
         "git_mode": "100644",
@@ -54034,8 +54040,8 @@
       {
         "git_mode": "100644",
         "path": "scripts/README.md",
-        "sha256": "e4dc46c998ada33b4bbdb3345187ec74f26a9d5f79cb2d3bb17d4dabc10ccd7c",
-        "size_bytes": 351004
+        "sha256": "8c8807d6dca9284fa584e0385f784f29d474ee61ae72efdee77db6e1a007de75",
+        "size_bytes": 351612
       },
       {
         "git_mode": "100755",
@@ -54352,7 +54358,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-certified-sxpid2-claim.py",
-        "sha256": "d46b2177ee4da1aa44a9b5dc6a5ced9348abcdbd8778aa944fd0610028ce6b2f",
+        "sha256": "84d446fec77670cfaf2ddc636baccaad2981828cdc137d88b0e3ebcbb531d5ca",
         "size_bytes": 91174
       },
       {
@@ -54982,7 +54988,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-lean-toolchain-freeze.py",
-        "sha256": "ac6d2cbedf25171c0b44246864d19c3cf21d41336b16de2b4c86aca49b4c5af4",
+        "sha256": "d54f8e6955597d0d1853ffe12e06e3e3c3f80309dbd4ee5bfbffcfaf14200858",
         "size_bytes": 142441
       },
       {
@@ -55492,14 +55498,14 @@
       {
         "git_mode": "100644",
         "path": "scripts/check-primegaps-to-pid-transfer-ledger-self-test.py",
-        "sha256": "3260f613d348356de7525aca4e5fd4a53d64b684951d42c9d7dc10033a2c8d79",
-        "size_bytes": 21119
+        "sha256": "fb358180cc95553b41ba260fdd74aa094d75e13540ccf6c96bb1b04c886e080f",
+        "size_bytes": 24693
       },
       {
         "git_mode": "100644",
         "path": "scripts/check-primegaps-to-pid-transfer-ledger.py",
-        "sha256": "9b2547234b4c0bd272da4beb7c1fc0e4b506547c0871cfc9f122ecd6a3c12d7e",
-        "size_bytes": 32301
+        "sha256": "90b7fbad52a538322c57b32f824000e96bf032e070c6d5f9e222f61e671f5c82",
+        "size_bytes": 33956
       },
       {
         "git_mode": "100755",
@@ -55852,13 +55858,13 @@
       {
         "git_mode": "100755",
         "path": "scripts/check-zeta-pid-transfer-firewall-self-test.py",
-        "sha256": "5ac5aa06ff274cd150fc020b315513894b0fc0c287faa6d6e5ed8b8d0eb9fd53",
-        "size_bytes": 11656
+        "sha256": "43cfb4b94005358cd5ca4330b3436218a3e3ddd8f3be593d24c69e412838122a",
+        "size_bytes": 12393
       },
       {
         "git_mode": "100755",
         "path": "scripts/check-zeta-pid-transfer-firewall.py",
-        "sha256": "99932ac36373dc34bccaf857e7ad53da9e704ca439e4ecd1442aa37e5710c96a",
+        "sha256": "4f9b5f3f7320246e0183ccf7072c93a398e8d076b6e77c1e57371dea6f61c676",
         "size_bytes": 19668
       },
       {
@@ -55888,7 +55894,7 @@
       {
         "git_mode": "100644",
         "path": "scripts/current_guide.py",
-        "sha256": "c443fe53f53a6015b28478cb53f19f08c457386c43a8fbfc5e91c403c401ce4d",
+        "sha256": "f8669a5f0f74216a2572b4b9469cc8efc7349d2b460e1b80fda887a84e075e20",
         "size_bytes": 4484
       },
       {
@@ -56096,8 +56102,8 @@
         "size_bytes": 8040
       }
     ],
-    "entries_sha256": "5c24ad93246d34b822e1b4ba84c56a01cb9d246086b54666724be5b6aa19c073",
-    "entry_count": 9325
+    "entries_sha256": "77cfa92dce1a4787f8abb03a596eee2ee9331f4d0af6df9ca0e9e7f6dea396d9",
+    "entry_count": 9326
   },
   "subprojections": [
     {
@@ -56109,7 +56115,7 @@
       ]
     },
     {
-      "entries_sha256": "89564431912c12e1ba0dc4cf5a926592e83d5475beb49f40424276180ccbc062",
+      "entries_sha256": "67e8d482bdc59c84bcb19f25976975f184a9b7e65e8338a04d77c66bf8ac7b83",
       "entry_count": 2671,
       "name": "formal_sources_and_receipts",
       "selectors": [
@@ -56125,7 +56131,7 @@
       ]
     },
     {
-      "entries_sha256": "614f6e523fc2835c0ef59c82127e6b1b6eb80ee069647b3c00144ae1e7e95104",
+      "entries_sha256": "0be5049f203597d0d2d32bec6c554d5deaeb89c02690c098f8a943c8cc81123c",
       "entry_count": 3,
       "name": "release_documents",
       "selectors": [

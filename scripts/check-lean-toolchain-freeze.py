@@ -664,13 +664,13 @@ PRESERVED_R14_OPERATIONAL_WIRING_HASHES = {
 EXPECTED_OPERATIONAL_WIRING_HASHES = {
     **PRESERVED_R14_OPERATIONAL_WIRING_HASHES,
     "scripts/check-release-state-self-test.sh": "c059ce3006913b8e625e091f002336c521a23550c8b9910492b20222a280a0e8",
-    ".github/workflows/ci.yml": "e7fa07cbe2163f0307fb84d11e6c78f2b3fdb98529212c92d7270a881975c517",
+    ".github/workflows/ci.yml": "6d009c393ab72296fd5517ff95b4fbf756b69403de8a6491d91e41711303531a",
     ".github/workflows/ksg-m1a-composite-v9.yml": "77c39e60cb965ee97abdc8e755b6e9c8f3c65c4db8e9568f0bc9e692d10195da",
     ".github/workflows/ksg-m1a-composite-v12.yml": (
         "c4b658a58f5afa93a25d918183de2f4e53559050c64f0bd723b5ed8f39a5e318"
     ),
     "AGENTS.md": "093345e6a367a91776a30d6e227f799bb9eeffab1efc8169e01135100baed2f0",
-    "CHANGELOG.md": "91ff0197c15077e00285d01dbd6641bfb1e88b12bb72cd3b0a665c01df021614",
+    "CHANGELOG.md": "59de79109172f096d5b847f7d722b952319bf666d7a94201a5e3950ff7549948",
     "MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md": (
         "7bac79b1564cbc0c99e8551536276c84c61b882b573dfd33b2f884788085042b"
     ),
@@ -703,12 +703,12 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
     "output/pdf/mathematical-problem-solving-workflow.rendering-receipt.tsv": (
         "73670860073064da33334af44988aacc55a427c552032d4f1e928d7fd0616d32"
     ),
-    "scripts/README.md": 'e4dc46c998ada33b4bbdb3345187ec74f26a9d5f79cb2d3bb17d4dabc10ccd7c',
+    "scripts/README.md": '8c8807d6dca9284fa584e0385f784f29d474ee61ae72efdee77db6e1a007de75',
     "scripts/check-certified-sxpid2-claim-self-test.py": (
         "8849dcba47eb4e316503fe443d1314cec59b80bffa41c4c131f3796e8234d5a0"
     ),
     "scripts/check-certified-sxpid2-claim.py": (
-        'd46b2177ee4da1aa44a9b5dc6a5ced9348abcdbd8778aa944fd0610028ce6b2f'
+        '84d446fec77670cfaf2ddc636baccaad2981828cdc137d88b0e3ebcbb531d5ca'
     ),
     "scripts/check-cargo-deny-toolchain-self-test.sh": (
         "f1cf41670f187b622b1da2d5ca03faebad4cdc8111dfe6de6ac53e769f8c15cf"
@@ -795,8 +795,8 @@ EXPECTED_OPERATIONAL_WIRING_HASHES = {
     'scripts/check-ksg-m1a-composite-v5-boundary-pdf-self-test.sh': '7fa7c0e8f4663ac041f62a201a2a10b42d35d25053a1cac19d2609810bc9b38a',
     'scripts/check-ksg-m1a-composite-v6-boundary-pdf-self-test.sh': '47595a2a44800fabb327fffafde396acce89ea80608addb3ed585eaa6e12d7cd',
     'scripts/check-ksg-m1a-composite-v7-boundary-pdf-self-test.sh': 'bb91773d23906cc440a12e64b769b85845f9a414457be379ca12ac0bd35e9e5d',
-    "scripts/check-zeta-pid-transfer-firewall-self-test.py": "5ac5aa06ff274cd150fc020b315513894b0fc0c287faa6d6e5ed8b8d0eb9fd53",
-    "scripts/check-zeta-pid-transfer-firewall.py": "99932ac36373dc34bccaf857e7ad53da9e704ca439e4ecd1442aa37e5710c96a",
+    "scripts/check-zeta-pid-transfer-firewall-self-test.py": "43cfb4b94005358cd5ca4330b3436218a3e3ddd8f3be593d24c69e412838122a",
+    "scripts/check-zeta-pid-transfer-firewall.py": "4f9b5f3f7320246e0183ccf7072c93a398e8d076b6e77c1e57371dea6f61c676",
 }
 EXPECTED_C12_TERMINAL_OPERATIONAL_PATHS = frozenset(
     {

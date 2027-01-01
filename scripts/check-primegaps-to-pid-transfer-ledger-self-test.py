@@ -347,10 +347,70 @@ def main() -> int:
         )
         workflow_path = temporary / "workflow-lens-name.md"
         workflow_path.write_text(workflow_mutated, encoding="utf-8")
+        require(workflow_path.read_bytes() == workflow_mutated.encode(), "workflow readback")
         expect_rejection(
             "workflow-lens-name", "WORKFLOW.lens_registry", workflow=workflow_path
         )
         mutation_count += 1
+
+        # Check the two tables in place. Earlier tables use the same names.
+        first, second_title, table, after = workflow_lens_registry.split("\n\n", 3)
+        require(second_title.startswith("#### Lenses 11--20:"), "second heading")
+        final = table.splitlines()[-1]
+        question = next(row for row in table.splitlines() if row.startswith("| 16. "))
+        heading = lens_registry_marker.rstrip()
+        header = "| Lens | Required applicability question |\n|---|---|\n"
+        title = "### Run the required 20-core/50-lens adversarial audit"
+        require(first.startswith("\n" + header), "first table location")
+        tables = heading + "\n" + first + "\n\n" + second_title + "\n\n" + table
+        reverse = second_title + "\n\n" + table + "\n\n" + heading + "\n" + first
+        cases = {
+            "swapped-tables": ("table_order", (tables, reverse)),
+            "incomplete-first": ("table_extent", (first, first.rsplit("\n", 1)[0])),
+            "no-header": ("table_extent", (first, first.replace(header, ""))),
+            "new-header": ("table_layout", (first, first.replace("Required", "Optional"))),
+            "extra-row": ("extra_row", (final, final + "\n|21. Extra | Other |")),
+            "third-column": ("table_cells", (final, final + " third |")),
+            "empty-question": ("table_cells", (final, final.split(" | ")[0] + " |   |")),
+            "new-question": (
+                "table_sha256",
+                (question, "| 16. Counterexample/mutation | Allow incorrect statements? |"),
+            ),
+            "wrong-last": ("lens_registry", (final, final.replace("release", "drift", 1))),
+            "repeated-title": ("table_titles", (heading, heading + "\n" + heading)),
+            "misplaced-title": ("table_order", (heading, "#### Other\n" + heading)),
+            "row-gap": ("table_extent", (first, first.replace("\n| 9.", "\n\n| 9."))),
+            "leading-zero": ("lens_registry", (first, first.replace("| 1.", "| 01."))),
+            "duplicate-last": ("extra_row", (final, final + "\n" + final)),
+            "repeated-section": ("section_start", (title, title + "\n" + title)),
+        }
+        seen = set()
+        for label, (diagnostic, (old, new)) in cases.items():
+            value = replace_once(workflow_base, old, new, label).encode()
+            require(value != workflow_base.encode() and value not in seen, label)
+            workflow_path.write_bytes(value)
+            require(workflow_path.read_bytes() == value, f"{label}: readback")
+            expect_rejection(label, "WORKFLOW." + diagnostic, workflow=workflow_path)
+            seen.add(value)
+            mutation_count += 1
+        require(len(seen) == 15, "table control count")
+
+        # Replacing the next paragraph must leave the ledger output unchanged.
+        rest = after.split("\n\n", 1)[1]
+        revised = replace_once(workflow_base, after, "Other prose.\n\n" + rest, "prose")
+        workflow_path.write_bytes(revised.encode())
+        require(
+            revised != workflow_base and workflow_path.read_bytes() == revised.encode(),
+            "replacement paragraph readback",
+        )
+        for opt in (False, True):
+            changed = run(optimized=opt, workflow=workflow_path)
+            require(
+                changed.returncode == 0
+                and not changed.stderr
+                and changed.stdout == baseline.stdout,
+                "unrelated prose changed the ledger check",
+            )
 
         reject_ledger(
             "duplicate-transfer-id",
@@ -578,9 +638,9 @@ def main() -> int:
             ),
         )
 
-    require(mutation_count == 36, f"mutation registry count: {mutation_count}")
+    require(mutation_count == 51, f"mutation registry count: {mutation_count}")
     print(
-        "OK: PrimeGaps transfer-ledger checker rejected 36 causal schema, roster, "
+        "OK: PrimeGaps transfer-ledger checker rejected 51 schema, table, roster, "
         "anchor, URI, source-custody, autoresearch, independence, and reseal mutations "
         "in normal and optimized isolated modes"
     )

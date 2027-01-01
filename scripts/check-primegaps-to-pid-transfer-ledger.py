@@ -388,13 +388,14 @@ AUTORESEARCH_SOURCE_SEMANTICS: Final[str] = (
     "an exact checked witness rather than the discovery trajectory."
 )
 
-WORKFLOW_SECTION_START: Final[str] = (
-    "### 6. Run the required 20-core/50-lens adversarial audit\n"
+AUDIT_TITLE: Final[str] = "### Run the required 20-core/50-lens adversarial audit"
+TABLE_TITLES: Final[tuple[str, str]] = (
+    "#### Lenses 1--10: scientific object and inference contract",
+    "#### Lenses 11--20: evidence, custody, implementation, and release contract",
 )
-WORKFLOW_SECTION_END: Final[str] = (
-    "For every strict sign, ranking, or separation claim, bind an exact or enclosed positive margin"
-)
-WORKFLOW_LENS_RE = re.compile(r"^\| ([0-9]+)\. ([^|]+?) \|", re.MULTILINE)
+# These two tables in the current Markdown include the questions. This
+# separate check does not change the names or decisions in the dated ledger.
+TABLE_SHA256: Final[str] = "2e1e5da7e50829235d6e258f5691a32e91d08d026c8ab1b032c77f21c69accef"
 GITHUB_ANCHOR_RE = re.compile(
     r"^https://github\.com/AxiomMath/PrimeGapsLib/blob/([^/]+)/"
     r"([^#]+)#L([0-9]+)-L([0-9]+)$"
@@ -535,17 +536,45 @@ def registry_ids(
 
 
 def parse_workflow_lenses(path: Path) -> tuple[tuple[int, str], ...]:
-    text = path.read_text(encoding="utf-8", errors="strict")
-    require(text.count(WORKFLOW_SECTION_START) == 1, "WORKFLOW.section_start")
-    start = text.index(WORKFLOW_SECTION_START)
-    require(text.count(WORKFLOW_SECTION_END, start) == 1, "WORKFLOW.section_end")
-    end = text.index(WORKFLOW_SECTION_END, start)
-    rows = tuple(
-        (int(number), name.strip())
-        for number, name in WORKFLOW_LENS_RE.findall(text[start:end])
-    )
-    require(rows == CANONICAL_LENSES, "WORKFLOW.lens_registry")
-    return rows
+    """Check the two source tables. Rendering and actual review are separate."""
+    lines = path.read_bytes().decode("utf-8").split("\n")
+    require(lines.count(AUDIT_TITLE) == 1, "WORKFLOW.section_start")
+    require(all(lines.count(t) == 1 for t in TABLE_TITLES), "WORKFLOW.table_titles")
+    start = lines.index(AUDIT_TITLE)
+    left, right = (lines.index(title) for title in TABLE_TITLES)
+    headings = [
+        i for i in range(start + 1, len(lines)) if re.match(r"^#{1,4} ", lines[i])
+    ]
+    require(headings[:2] == [left, right], "WORKFLOW.table_order")
+    # Use the next heading, never a sentence in the paragraph after the tables.
+    stop = headings[2] if len(headings) > 2 else len(lines)
+    rows = []
+    header = ["", "| Lens | Required applicability question |", "|---|---|"]
+    first = 1 + len(header)
+    extent = first + 10
+    end = right + extent
+    require(right == left + extent + 1 and end < stop, "WORKFLOW.table_extent")
+    outside = lines[start + 1 : left] + lines[end:stop]
+    require(not any(line.lstrip().startswith("|") for line in outside), "WORKFLOW.extra_row")
+    for pos in (left, right):
+        require(
+            lines[pos + 1 : pos + first] == header and lines[pos + extent] == "",
+            "WORKFLOW.table_layout",
+        )
+        for line in lines[pos + first : pos + extent]:
+            cells = line.split("|")
+            require(
+                len(cells) == 4 and cells[0] == cells[3] == "" and bool(cells[2].strip()),
+                "WORKFLOW.table_cells",
+            )
+            match = re.fullmatch(r" ([1-9][0-9]?)\. (.+) ", cells[1])
+            if match is None:
+                raise RuntimeError("WORKFLOW.lens_registry")
+            rows.append((int(match[1]), match[2]))
+    require(tuple(rows) == CANONICAL_LENSES, "WORKFLOW.lens_registry")
+    block = "\n".join(lines[left:end]) + "\n"
+    require(hashlib.sha256(block.encode()).hexdigest() == TABLE_SHA256, "WORKFLOW.table_sha256")
+    return tuple(rows)
 
 
 def validate_anchor(locator: str, entry_id: str, index: int) -> None:

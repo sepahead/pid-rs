@@ -11,7 +11,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 EDITION = ROOT / "audit/formal/latex/mathematical-results-guide-current/edition.json"
-EXPECTED = "e4418f0ac603d7cfba97095cdf76a478a280926d91ea91d2b0008e55ac9cf8e3"
+EXPECTED = "c0c3d4b41b38f1dde6bf93190226c4b466bd0325312dd52804d5d72c3e10d9fe"
 KEYS = {"edition", "scope", "inputs", "pdf_sha256", "pdfinfo",
         "embedded_font_entries", "page_text", "uri_targets"}
 FIELDS = {"Author", "Encrypted", "JavaScript", "Page size", "Pages", "Subject", "Tagged", "Title"}
@@ -34,7 +34,7 @@ def decode(raw):
     profile = json.loads(raw, object_pairs_hook=unique)
     require(type(profile) is dict and set(profile) == KEYS, "publication fields")
     inputs = profile["inputs"]
-    require(type(inputs) is dict and len(inputs) == 3186 and all(
+    require(type(inputs) is dict and len(inputs) == 3189 and all(
         type(digest) is str and re.fullmatch("[0-9a-f]{64}", digest)
         for digest in inputs.values()), "publication inputs")
     fields = profile["pdfinfo"]

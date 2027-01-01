@@ -83,7 +83,7 @@ SECTION_HEADING: Final[str] = (
 )
 SECTION_END: Final[str] = "\n## AI model operating protocol\n"
 EXPECTED_SECTION_SHA256: Final[str] = (
-    "6b27e0bd421c3c165c12eb468341b75147f93a18edf51f038dae95e69766d846"
+    "b12bbcd28485b0fe6bd3cb6f9cfabb4ff318f9b43a578659b4f6ef6e28884b0e"
 )
 WORKFLOW_SENTINELS: Final[tuple[str, ...]] = (
     "Split by zero ordinate as $G=A+E$",

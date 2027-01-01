@@ -56,7 +56,7 @@ EXPECTED_JUST_RELEASE_AUDIT_LINE_SHA256 = (
 )
 EXPECTED_EXECUTION_CONTAINER_SHA256 = {
     ".github/workflows/ci.yml": (
-        "e7fa07cbe2163f0307fb84d11e6c78f2b3fdb98529212c92d7270a881975c517"
+        "6d009c393ab72296fd5517ff95b4fbf756b69403de8a6491d91e41711303531a"
     ),
     "justfile": ("a066ffe17869ef17a8f3e261ca78073c6a06c1a134d79d713cc20e1930a31c25"),
     "scripts/check-cargo-deny-toolchain-self-test.sh": (
@@ -171,7 +171,7 @@ EXPECTED_REVIEWED_DOCUMENTATION_SHA256 = {
         "e4a4db2ed9d7066258fd30ad1bb7bbe1b2d36280ba0c626c257aa2f82ec26c25"
     ),
     "scripts/README.md": (
-        'e4dc46c998ada33b4bbdb3345187ec74f26a9d5f79cb2d3bb17d4dabc10ccd7c'
+        '8c8807d6dca9284fa584e0385f784f29d474ee61ae72efdee77db6e1a007de75'
     ),
 }
 EXPECTED_CATALOG_METHOD_PROJECTION_SHA256 = (

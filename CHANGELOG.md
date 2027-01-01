@@ -7,6 +7,16 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+- [Repair two checks of the mathematical workflow](audit/evidence/workflow-inputs-2027-01-02.md).
+  The PrimeGaps check could accept an incomplete table. On 27 December
+  2026 a change to the following paragraph stopped it. A later change
+  to a heading also stopped it. Check the two tables directly. Keep
+  the 20 names and decisions in the historical record. The zeta check
+  rejected the new source description on 1 January. Verify the revised
+  text and the expected output. Test a changed time in both copies.
+  Run both checks near the start of the hosted publication job. The
+  decision against transferring the argument to PID stands.
+
 - [Trace the two rankings](audit/research/result-map/DEPENDENCIES.md) in both directions.
   Identify which results supply a proof step and which supply background
   or a comparison. The ten results and ten application rows together

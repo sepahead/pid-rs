@@ -1,8 +1,16 @@
 # Session handoff for pid-rs
 
-Updated 1 January 2027 by project date. Start with the [reader guide](README.md), the [current results](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) and [instructions for contributors](AGENTS.md). Use the [method catalog](METHODS.md) for definitions and the [assurance registry](audit/evidence/assurance-registry.json) for decisions about specific claims.
+Updated 2 January 2027 by project date. Start with the [reader guide](README.md), the [current results](MATHEMATICAL_RESULTS_GUIDE_CURRENT.md) and [instructions for contributors](AGENTS.md). Use the [method catalog](METHODS.md) for definitions and the [assurance registry](audit/evidence/assurance-registry.json) for decisions about specific claims.
 
 ## Start here
+
+Read the [two workflow checks](audit/evidence/workflow-inputs-2027-01-02.md)
+before changing the mathematical workflow. The PrimeGaps checker reads
+the two tables of questions. The zeta checker compares a whole section
+and the embedded Markdown. Run both programs and both self-tests in
+normal and optimized Python. Check the reason for a refusal before
+changing any expected value. A successful build alone missed both
+problems at `53663ba8d0c1`.
 
 Read the [reference check](audit/evidence/workflow-reference-checks-2027-01-01.md)
 with the [mathematical workflow](MATHEMATICAL_PROBLEM_SOLVING_WORKFLOW.md)

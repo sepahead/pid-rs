@@ -3335,6 +3335,8 @@ python3 scripts/check-citation-edge-countermodel-self-test.py
 This proves only that the local adjacent-arrow inference schema is invalid. It does not interpret
 the motivic source theorem, validate any surviving manuscript result, or establish PID correctness.
 
+#### Checking the zeta source record
+
 `check-zeta-pid-transfer-firewall.py` checks three exact, pure-standard-library countermodels to
 shortcut transfers from the reviewed zeta rank--trace argument: independent and parity systems
 with the same covariance but different mutual information; diagonal Hermitian matrices with the
@@ -3343,8 +3345,11 @@ inertia while changing trace and squared Frobenius norm. It also exercises a nin
 firewall and exact local reviewed-source-record fields, requires the canonical Markdown/TeX
 enclosure and its publication sentinels, and reports `ABSTAIN_NO_PID_MAPPING_SUBMITTED`. The source
 record is not a retained elaborated Challenge signature, trusted-statement digest, or external
-comparator replay. The companion self-test rejects five mechanism/record overclaims and twelve
-source/publication mutations at exact causal codes in normal and optimized modes.
+comparator replay. The companion self-test checks five incorrect claims and
+13 changes to the sources in normal and optimized Python. Each case must fail
+for its stated reason. Changing a time in both Markdown and TeX preserves
+agreement between the copies. The section digest detects the change.
+See the [earlier refusal and correction](../audit/evidence/workflow-inputs-2027-01-02.md).
 
 ```text
 python3 -I -S -B scripts/check-zeta-pid-transfer-firewall.py
@@ -3356,6 +3361,8 @@ python3 -O -I -S -B scripts/check-zeta-pid-transfer-firewall-self-test.py
 This gate is negative-control and workflow evidence only. It does not verify the external zeta
 paper, prove that no future PID mapping can exist, validate a PID method or estimator, or establish
 exact-real-to-binary64 refinement or numerical stability.
+
+#### Checking the citation example in Lean
 
 `check-lean-citation-edge-countermodel.py` checks the same `C2` sequence independently at the
 implementation layer using frozen Lean 4.33.0, Mathlib additive homomorphisms, image/kernel
@@ -3778,11 +3785,18 @@ lenses plus 50 additional artifact-specific lenses and compares ten materially d
 without rewriting that historical ledger; a separately dated 3 September evidence delta reports
 later Program-A-v4 work without retroactively changing either review. External web,
 paper, CI, and certificate observations are hash-only references: the checker does not turn them
-into recovered bytes, publisher authentication, theorem truth, or independent review. Its hostile
-self-test reseals and rejects 36 causal mutations in normal and optimized isolated Python. The
-workflow parser follows the current 20-core/50-lens section title but binds exactly the first 20
-canonical core rows; the additional rows are artifact-specific review evidence, not a fixed global
-registry.
+into recovered bytes, publisher authentication, theorem truth, or independent review.
+
+The [table check](../audit/evidence/workflow-inputs-2027-01-02.md) compares
+the 20 ordered names in the historical record with the two current tables.
+It also checks the structure and exact text of the two tables, including the
+questions. A change to a question needs a review of that change. Keep the
+historical record intact. Additional questions depend on the individual study.
+
+The self-test keeps 36 earlier checks and adds 15 changes to the tables or
+headings. All 51 cases must fail for their stated reasons. Replacing the next
+paragraph must preserve the output. Each case runs in normal and optimized
+isolated Python.
 
 `build-pid-discovery-verification-blueprint.sh` derives the human PDF only from the canonical
 Markdown, reviewed header/filter, and four handcrafted SVGs. The filter preserves portable

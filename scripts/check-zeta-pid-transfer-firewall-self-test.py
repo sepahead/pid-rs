@@ -33,7 +33,7 @@ EXPECTED_REVIEWED_SOURCE_RECORD = {
     ),
 }
 EXPECTED_STDOUT_SHA256 = (
-    "229b824be81402fc6d02093a61f47e4fb3a704940719ff144da75f031b3a6eb6"
+    "eb6c5e4ee404c8f8cd840f6dcdfd5d7ee6e2432ab7ab2b307d24450479f89673"
 )
 EXPECTED_MAPPING_FIELDS = [
     "M1_domain_to_hermitian",
@@ -93,7 +93,14 @@ def expect_rejection(label: str, expected_code: str, *arguments: str) -> None:
 
 def replace_exact_once(text: str, old: str, new: str, label: str) -> str:
     require(text.count(old) == 1, f"{label}: expected one source occurrence")
+    require(old != new, f"{label}: no change")
     return text.replace(old, new, 1)
+
+
+def write_case(path: Path, text: str) -> None:
+    raw = text.encode("utf-8")
+    path.write_bytes(raw)
+    require(path.read_bytes() == raw, f"source mutation readback: {path.name}")
 
 
 def main() -> int:
@@ -101,6 +108,7 @@ def main() -> int:
     optimized = run(optimized=True)
     require(normal.returncode == 0, normal.stdout + normal.stderr)
     require(optimized.returncode == 0, optimized.stdout + optimized.stderr)
+    require(normal.stderr == optimized.stderr == "", "baseline wrote stderr")
     require(normal.stdout == optimized.stdout, "normal and optimized outputs differ")
     require(
         hashlib.sha256(normal.stdout.encode("utf-8")).hexdigest()
@@ -176,13 +184,14 @@ def main() -> int:
     )
     require(
         payload["workflow_section_sha256"]
-        == "6b27e0bd421c3c165c12eb468341b75147f93a18edf51f038dae95e69766d846",
+        == "b12bbcd28485b0fe6bd3cb6f9cfabb4ff318f9b43a578659b4f6ef6e28884b0e",
         "workflow section identity",
     )
     require(
         payload["workflow_sentinels"] == EXPECTED_WORKFLOW_SENTINELS,
         "workflow sentinel registry",
     )
+    require(len(MUTATION_EXPECTATIONS) == 5, "mechanism and record control count")
     for mutation, expected_code in MUTATION_EXPECTATIONS.items():
         expect_rejection(mutation, expected_code, "--mutation", mutation)
 
@@ -193,13 +202,16 @@ def main() -> int:
         workflow_copy = temporary / "workflow.md"
         tex_copy = temporary / "workflow.tex"
 
+        checked: set[str] = set()
+
         def reject_source_mutation(
             label: str, expected_code: str, old: str, new: str
         ) -> None:
             mutated_workflow = replace_exact_once(workflow, old, new, label)
             mutated_tex = replace_exact_once(tex, old, new, label)
-            workflow_copy.write_text(mutated_workflow, encoding="utf-8")
-            tex_copy.write_text(mutated_tex, encoding="utf-8")
+            write_case(workflow_copy, mutated_workflow)
+            write_case(tex_copy, mutated_tex)
+            require(label not in checked, f"duplicate control: {label}")
             expect_rejection(
                 label,
                 expected_code,
@@ -208,6 +220,7 @@ def main() -> int:
                 "--tex",
                 str(tex_copy),
             )
+            checked.add(label)
 
         reject_source_mutation(
             "wrong-load-bearing-constant",
@@ -280,14 +293,22 @@ def main() -> int:
             "The claimed advance is unconditional and  asymptotic.",
         )
 
+        reject_source_mutation(
+            "changed-transcript-time",
+            "WORKFLOW.section_sha256",
+            "File B arrived at 08:58:44",
+            "File B arrived at 08:58:45",
+        )
+        require(len(checked) == 12, "paired source control count")
+
         mismatched_workflow = replace_exact_once(
             workflow,
             "The claimed advance is unconditional and asymptotic.",
             "The claimed advance is conditionally described.",
             "embedded-byte-mismatch",
         )
-        workflow_copy.write_text(mismatched_workflow, encoding="utf-8")
-        tex_copy.write_text(tex, encoding="utf-8")
+        write_case(workflow_copy, mismatched_workflow)
+        write_case(tex_copy, tex)
         expect_rejection(
             "embedded-byte-mismatch",
             "WORKFLOW.embedded_bytes",
@@ -298,7 +319,7 @@ def main() -> int:
         )
 
     print(
-        "OK: zeta-to-PID firewall rejected 5 mechanism/record overclaims and 12 "
+        "OK: zeta-to-PID firewall rejected 5 mechanism/record overclaims and 13 "
         "source/publication mutations at exact causal codes in normal and optimized modes"
     )
     return 0
